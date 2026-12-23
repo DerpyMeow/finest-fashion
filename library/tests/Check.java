@@ -1,5 +1,5 @@
-package dev.rubydress;
-import static dev.rubydress.Rudbeckia.*;
+package dev.finestfashion;
+import static dev.finestfashion.FinestFashion.*;
 import net.minecraftforge.client.event.*;
 import net.minecraftforge.event.TickEvent;
 import net.minecraft.client.Minecraft;
@@ -40,7 +40,7 @@ public class Check{
  }
  static void off(){Events.before(new RenderLivingEvent.Pre<>());assert !d.masked;}
  public static void main(String[] args)throws Exception{
-  assert Rudbeckia.class.getAnnotation(net.minecraftforge.fml.common.Mod.class)!=null;
+  assert FinestFashion.class.getAnnotation(net.minecraftforge.fml.common.Mod.class)!=null;
   for(var c:new Class<?>[]{Setup.class,Events.class}){
    assert c.getAnnotation(net.minecraftforge.fml.common.Mod.EventBusSubscriber.class)!=null;
    for(var m:c.getDeclaredMethods())if(!m.getName().startsWith("wearing"))assert m.getAnnotation(net.minecraftforge.eventbus.api.SubscribeEvent.class)!=null;

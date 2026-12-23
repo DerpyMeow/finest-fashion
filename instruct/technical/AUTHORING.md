@@ -81,7 +81,7 @@ Each motion preset is [mass, stiffness, damping retention, flexibility, flutter]
 
 The export command writes a diagnostic OBJ, MTL, atlas and packed binary per input. The OBJ shows all authored pieces together, including mutually exclusive variants. Hide groups by ID to isolate them. It excludes inherited geometry and runtime deformation. Character profiles export their own portraits. Its axes are converted to Y-up and positive Z front. Undo those two sign changes before importing an exported OBJ.
 
-The runtime reads a build-time list under assets/rudbeckia/wardrobe. Each RW01 file stores a big-endian header, flags, then attachment, visibility, motion and triangle-compatible quad data per panel. Each vertex holds XYZ in blocks, UV and a normal. Indices are unsigned 16-bit. Split a panel before 65,536 vertices. Entries load on first selection and are cached until the world session changes. Generated options have no menu or persistent settings yet.
+The runtime reads a build-time list under assets/finest_fashion/wardrobe. Each RW01 file stores a big-endian header, flags, then attachment, visibility, motion and triangle-compatible quad data per panel. Each vertex holds XYZ in blocks, UV and a normal. Indices are unsigned 16-bit. Split a panel before 65,536 vertices. Entries load on first selection and are cached until the world session changes. Generated options have no menu or persistent settings yet.
 
 ## Winter Duchess
 

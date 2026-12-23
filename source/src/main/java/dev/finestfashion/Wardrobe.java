@@ -1,4 +1,4 @@
-package dev.rubydress;
+package dev.finestfashion;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -7,15 +7,15 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.renderer.*;
 import net.minecraft.resources.ResourceLocation;
 import com.mojang.blaze3d.vertex.PoseStack;
-import static dev.rubydress.Rudbeckia.*;
+import static dev.finestfashion.FinestFashion.*;
 import static java.lang.Math.max;
 
 /** Optional catalog. All resources are compiled into the mod by wardrobe.py. */
 final class Wardrobe {
-    static final String DIR="/assets/rudbeckia/wardrobe/";
+    static final String DIR="/assets/finest_fashion/wardrobe/";
     static final int GRAND=1, HAIR=2, GLOVES=4, OUTER=8, HAT=16, VEIL=32, FAN=64;
-    static final KeyMapping hat=new KeyMapping("key.rudbeckia.hat",89,"key.categories.rudbeckia");
-    static final KeyMapping veil=new KeyMapping("key.rudbeckia.veil",73,"key.categories.rudbeckia");
+    static final KeyMapping hat=new KeyMapping("key.finest_fashion.hat",89,"key.categories.finest_fashion");
+    static final KeyMapping veil=new KeyMapping("key.finest_fashion.veil",73,"key.categories.finest_fashion");
     static InputStream read(String path) throws IOException {
         InputStream s=Wardrobe.class.getResourceAsStream(DIR+path);
         if(s==null)throw new IOException("Missing wardrobe resource "+path);
@@ -89,7 +89,7 @@ final class Wardrobe {
             largest=n;
             if(in.read()!=-1)throw new IOException("Trailing data for "+id);
         }catch(IOException e){throw new UncheckedIOException(e);}
-        var tex=new ResourceLocation("rudbeckia","wardrobe/"+id+".png");
+        var tex=new ResourceLocation("finest_fashion","wardrobe/"+id+".png");
         solid=RenderType.m_110458_(tex);transparent=RenderType.m_110473_(tex);
     }
     static int state(){

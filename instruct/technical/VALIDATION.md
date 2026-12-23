@@ -20,7 +20,7 @@ The winter test exercises 32 combinations of length, hair, glove, cape and hat s
 
 ## Framework regression suite
 
-Tested with Python 3.12, NumPy 2.3.5 and a JDK 21 compiler targeting Java 17 class files. A full JDK with the compiler module is required for the build. No external Python dependency beyond NumPy is needed. The Java compilation uses the recovered VV1.4 API fixtures in tests/stubs. Only Rudbeckia and Wardrobe runtime classes ship in the mod. Game, Forge and test classes are excluded.
+Tested with Python 3.12, NumPy 2.3.5 and a JDK 21 compiler targeting Java 17 class files. A full JDK with the compiler module is required for the build. No external Python dependency beyond NumPy is needed. The Java compilation uses the recovered VV1.4 API fixtures in tests/stubs. Only FinestFashion and Wardrobe runtime classes ship in the mod. Game, Forge and test classes are excluded.
 
 | Check | Outcome |
 |---|---|

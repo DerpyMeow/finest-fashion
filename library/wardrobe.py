@@ -10,11 +10,25 @@ def check_base():
     if digest(BASE)!=SHA:raise ValueError('Restore the untouched VV1.4 JAR in baseline')
 def java(*args,cwd):
     subprocess.run([os.getenv('WARDROBE_JAVA','java'),*map(str,args)],cwd=cwd,check=True)
-def compile_sources(work):
-    target=work/'classes'
+def compile_sources(work,legacy=False):
+    target=work/('legacy' if legacy else 'classes')
     target.mkdir()
     sources=sorted((ROOT/'tests').rglob('*.java'))+sorted((ROOT.parent/'source/src/main/java').rglob('*.java'))
+    if legacy:
+        # VV1.4 predates the FinestFashion class and package. Give its tests the original names.
+        folder=work/'legacy_source'
+        folder.mkdir()
+        renamed=[]
+        for i,file in enumerate(sources):
+            copy=folder/str(i)/file.name.replace('FinestFashion','Rudbeckia')
+            copy.parent.mkdir()
+            copy.write_text(file.read_text(encoding='utf8').replace('FinestFashion','Rudbeckia').replace('dev.finestfashion','dev.rubydress'),encoding='utf8')
+            renamed.append(copy)
+        sources=renamed
     java('-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-source','17','-target','17','-Xlint:-options','-d',target,*sources,cwd=work)
+    if legacy:
+        # The baseline JAR must supply these, so it can never be compared with current code.
+        for file in (target/'dev/rubydress').glob('Rudbeckia*.class'):file.unlink()
     return target
 
 def collect(files):
@@ -33,13 +47,13 @@ def package(content,classes,dest):
     if dest.exists() and digest(dest)==SHA:raise ValueError('Refusing to overwrite VV1.4')
     resources=ROOT.parent/'source/src/main/resources'
     entries={p.relative_to(resources).as_posix():p.read_bytes() for p in resources.rglob('*') if p.is_file() and not p.name.startswith('.')}
-    if any(k.endswith('.class') or k.startswith('assets/rudbeckia/wardrobe/') for k in entries):
+    if any(k.endswith('.class') or k.startswith('assets/finest_fashion/wardrobe/') for k in entries):
         raise ValueError('Generated wardrobe and compiled classes must stay outside resources')
-    for f in (classes/'dev/rubydress').glob('*.class'):
-        if f.stem.split('$')[0] in ('Rudbeckia','Wardrobe'):
+    for f in (classes/'dev/finestfashion').glob('*.class'):
+        if f.stem.split('$')[0] in ('FinestFashion','Wardrobe'):
             assert f.read_bytes()[:8]==bytes.fromhex('cafebabe0000003d')
             entries[f.relative_to(classes).as_posix()]=f.read_bytes()
-    directory='assets/rudbeckia/wardrobe/'
+    directory='assets/finest_fashion/wardrobe/'
     entries[directory+'index.txt']=''.join(i+'\n' for i in content).encode()
     for name,(data,png) in content.items():
         entries[directory+name+'.bin']=data
@@ -53,24 +67,24 @@ def package(content,classes,dest):
                 z.writestr(info,value,compress_type=ZIP_DEFLATED,compresslevel=6)
         with ZipFile(jar) as z:
             if z.testzip() or any(z.read(k)!=v for k,v in entries.items()):raise ValueError('Corrupt output')
-            required=['Rudbeckia.class','Wardrobe.class','Wardrobe$Part.class']
-            for f in required:z.getinfo('dev/rubydress/'+f)
+            required=['FinestFashion.class','Wardrobe.class','Wardrobe$Part.class']
+            for f in required:z.getinfo('dev/finestfashion/'+f)
         os.replace(jar,dest)
     print('Built',dest,flush=True)
     return dest
 
 def launch(jar,cl,folder,cls,*options):
     folder.mkdir(exist_ok=True)
-    java('-Xverify:all','-ea',*options,'-cp',os.pathsep.join(map(str,[jar,cl])),'dev.rubydress.'+cls,cwd=folder)
+    java('-Xverify:all','-ea',*options,'-cp',os.pathsep.join(map(str,[jar,cl])),('dev.rubydress.' if cl.name=='legacy' else 'dev.finestfashion.')+cls,cwd=folder)
 def compare(work,classes,empty):
-    def snapshots(jar,folder):
+    def snapshots(jar,classes,folder):
         samples={}
         for case,args in [('Check',[]),('Check',['-Dgrand=true']),('VVCheck',[]),('Compare',[]),('FlowCheck',[])]:
             launch(jar,classes,folder,case,'-Dinspect=1',*args)
             for f in folder.glob('*.bin'):
                 samples[(case,tuple(args),f.name)]=digest(f);f.unlink()
         return samples
-    a=snapshots(BASE,work/'original');b=snapshots(empty,work/'modern')
+    a=snapshots(BASE,compile_sources(work,True),work/'original');b=snapshots(empty,classes,work/'modern')
     if len(a)<30 or a!=b:raise ValueError('Changed pose streams '+str(set(a.items())^set(b.items())))
     print('Identical reference streams:',len(a))
 

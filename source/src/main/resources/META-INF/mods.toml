@@ -2,18 +2,18 @@ modLoader="javafml"
 loaderVersion="[47,)"
 license="All Rights Reserved"
 [[mods]]
-modId="rudbeckia"
+modId="finest_fashion"
 version="6.1.1"
 displayName="Finest Fashion"
 description="Client-side character wardrobe. K toggles the model. J cycles outfits and automatically selects the matching character. G switches gown length, H switches hair, U toggles gloves and V/B control the fan. N, Y and I control outerwear, headwear and veils or pendants on supported outfits."
 displayTest="IGNORE_ALL_VERSION"
-[[dependencies.rudbeckia]]
+[[dependencies.finest_fashion]]
 modId="forge"
 mandatory=true
 versionRange="[47,48)"
 ordering="NONE"
 side="CLIENT"
-[[dependencies.rudbeckia]]
+[[dependencies.finest_fashion]]
 modId="minecraft"
 mandatory=true
 versionRange="[1.20.1]"

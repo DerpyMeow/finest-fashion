@@ -1,5 +1,5 @@
-package dev.rubydress;
-import static dev.rubydress.Rudbeckia.*;
+package dev.finestfashion;
+import static dev.finestfashion.FinestFashion.*;
 import net.minecraftforge.client.event.*;
 import net.minecraftforge.event.TickEvent;
 import net.minecraft.client.Minecraft;

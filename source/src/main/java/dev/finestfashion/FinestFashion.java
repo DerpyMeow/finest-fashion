@@ -1,4 +1,4 @@
-package dev.rubydress;
+package dev.finestfashion;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -18,10 +18,10 @@ import java.io.*;
 import java.util.IdentityHashMap;
 import static java.lang.Math.*;
 
-@Mod("rudbeckia")
-public final class Rudbeckia {
- public Rudbeckia(){}
- @Mod.EventBusSubscriber(modid="rudbeckia",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
+@Mod("finest_fashion")
+public final class FinestFashion {
+ public FinestFashion(){}
+ @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
  public static final class Setup {
   @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){ e.register(Events.toggle);e.register(Events.fanKey);e.register(Events.poseKey);e.register(Events.stoleKey);e.register(Events.styleKey);e.register(Events.outfitKey);e.register(Events.hairKey);e.register(Events.gloveKey); if(Wardrobe.ids.length>0){e.register(Wardrobe.hat);if(Wardrobe.ids.length!=1||!"winter".equals(Wardrobe.ids[0]))e.register(Wardrobe.veil);} }
   @SubscribeEvent public static void layers(EntityRenderersEvent.AddLayers e){
@@ -34,17 +34,17 @@ public final class Rudbeckia {
    }
   }
  }
- @Mod.EventBusSubscriber(modid="rudbeckia",value=Dist.CLIENT)
+ @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT)
  public static final class Events {
-  static final KeyMapping toggle=new KeyMapping("key.rudbeckia.switch",75,"key.categories.rudbeckia");
+  static final KeyMapping toggle=new KeyMapping("key.finest_fashion.switch",75,"key.categories.finest_fashion");
   static final IdentityHashMap<Object,Dress> active=new IdentityHashMap<>();
-  static final KeyMapping fanKey=new KeyMapping("key.rudbeckia.fan",86,"key.categories.rudbeckia");
-  static final KeyMapping poseKey=new KeyMapping("key.rudbeckia.pose",66,"key.categories.rudbeckia");
-  static final KeyMapping stoleKey=new KeyMapping("key.rudbeckia.stole",78,"key.categories.rudbeckia");
-  static final KeyMapping styleKey=new KeyMapping("key.rudbeckia.style",71,"key.categories.rudbeckia");
-  static final KeyMapping outfitKey=new KeyMapping("key.rudbeckia.outfit",74,"key.categories.rudbeckia");
-  static final KeyMapping hairKey=new KeyMapping("key.rudbeckia.hair",72,"key.categories.rudbeckia");
-  static final KeyMapping gloveKey=new KeyMapping("key.rudbeckia.glove",85,"key.categories.rudbeckia");
+  static final KeyMapping fanKey=new KeyMapping("key.finest_fashion.fan",86,"key.categories.finest_fashion");
+  static final KeyMapping poseKey=new KeyMapping("key.finest_fashion.pose",66,"key.categories.finest_fashion");
+  static final KeyMapping stoleKey=new KeyMapping("key.finest_fashion.stole",78,"key.categories.finest_fashion");
+  static final KeyMapping styleKey=new KeyMapping("key.finest_fashion.style",71,"key.categories.finest_fashion");
+  static final KeyMapping outfitKey=new KeyMapping("key.finest_fashion.outfit",74,"key.categories.finest_fashion");
+  static final KeyMapping hairKey=new KeyMapping("key.finest_fashion.hair",72,"key.categories.finest_fashion");
+  static final KeyMapping gloveKey=new KeyMapping("key.finest_fashion.glove",85,"key.categories.finest_fashion");
   static boolean gloves=true,crimsonGrand,firstCurls,crimsonCurls=true;
   static boolean wearingCurls(){return crimson?crimsonCurls:firstCurls;}
   static boolean worn,fan,stole,grand,crimson;
@@ -258,7 +258,7 @@ public final class Rudbeckia {
    }
   }
   static Mesh[] wardrobe(){
-   try(var f=new DataInputStream(new BufferedInputStream(Rudbeckia.class.getResourceAsStream("/assets/rudbeckia/crimson.bin")))){
+   try(var f=new DataInputStream(new BufferedInputStream(FinestFashion.class.getResourceAsStream("/assets/finest_fashion/crimson.bin")))){
     Mesh[] list=new Mesh[23];
     for(int part:new int[]{2,3,4,5,8,12,1,6,7,9,10,13,14,15,16,17,18,19,20,21,22}){
      int bone=switch(part){case 9,10 -> part-6;case 13 -> 5;case 14 -> 8;case 15,19,22 -> 1;case 16,17 -> 0;case 18 -> 11;case 20 -> 6;case 21 -> 7;default -> part;};
@@ -287,7 +287,7 @@ public final class Rudbeckia {
    }catch(IOException ex){throw new UncheckedIOException(ex);}
   }
   static Mesh[] load(){
-   try(var f=new DataInputStream(new BufferedInputStream(Rudbeckia.class.getResourceAsStream("/assets/rudbeckia/vespers.bin")))){
+   try(var f=new DataInputStream(new BufferedInputStream(FinestFashion.class.getResourceAsStream("/assets/finest_fashion/vespers.bin")))){
     Mesh[] list=new Mesh[16];for(int i=0;i<list.length;i++)list[i]=new Mesh(f,i);
     return list;
    }catch(IOException ex){throw new UncheckedIOException(ex);}
@@ -303,11 +303,11 @@ public final class Rudbeckia {
    if(Events.crimsonGrand&&(slot==5||slot==8))return crimsonMeshes[slot==5?13:14];
    return crimsonMeshes[slot]!=null?crimsonMeshes[slot]:meshes[slot];
   }
-  static final RenderType silk=RenderType.m_110458_(new ResourceLocation("rudbeckia","textures/vespers.png"));
-  static final RenderType veilLayer=RenderType.m_110473_(new ResourceLocation("rudbeckia","textures/aubergine.png"));
-  static final ResourceLocation grandTexture=new ResourceLocation("rudbeckia","textures/grand.png");
+  static final RenderType silk=RenderType.m_110458_(new ResourceLocation("finest_fashion","textures/vespers.png"));
+  static final RenderType veilLayer=RenderType.m_110473_(new ResourceLocation("finest_fashion","textures/aubergine.png"));
+  static final ResourceLocation grandTexture=new ResourceLocation("finest_fashion","textures/grand.png");
   static final RenderType satin=RenderType.m_110458_(grandTexture);
-  static final RenderType crimsonFabric=RenderType.m_110458_(new ResourceLocation("rudbeckia","textures/crimson.png"));
+  static final RenderType crimsonFabric=RenderType.m_110458_(new ResourceLocation("finest_fashion","textures/crimson.png"));
   final ModelPart[] parts;
   final boolean[] saved=new boolean[12];
   boolean masked;

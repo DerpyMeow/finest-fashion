@@ -1,6 +1,6 @@
-package dev.rubydress;
-import static dev.rubydress.Rudbeckia.*;
-import static dev.rubydress.Wardrobe.*;
+package dev.finestfashion;
+import static dev.finestfashion.FinestFashion.*;
+import static dev.finestfashion.Wardrobe.*;
 import net.minecraftforge.client.event.*;
 import net.minecraft.client.KeyMapping;
 

@@ -1,6 +1,6 @@
 # Folding fans and grip geometry
 
-The folding fan has its own coordinate system. See winter.fan and handle, the palette adapters in rose and emerald, and Rudbeckia.Dress.drawFan. Use a prior fan as a shape baseline and give it a new textile before rewriting the mechanism.
+The folding fan has its own coordinate system. See winter.fan and handle, the palette adapters in rose and emerald, and FinestFashion.Dress.drawFan. Use a prior fan as a shape baseline and give it a new textile before rewriting the mechanism.
 
 1. Split the spread into 16 leaves. For leaf i and across-leaf coordinate u, a = −1 + (i + u)/8. Store a as X, negative radial distance as Y and narrow corrugation as Z. Do not bake the world-space spread into the vertices. X is converted back to an angle at draw time.
 2. The winter example starts the membrane at radius 1.4 and ends near 5.07 plus a .25 scallop. Set texture U to (a+1)/2 for continuity. Use 17 thin ribs on shared angular boundaries. Extend the guards slightly beyond the leaf edge. Orient a rigid pivot in slot 17. Check handle and wrist at both ends of travel.

@@ -11,7 +11,7 @@ def build():
     subprocess.run([sys.executable,str(root/'library/wardrobe.py'),'build','-o',str(output)],cwd=root/'library',check=True)
     with zipfile.ZipFile(output) as jar:
         if jar.testzip() or b'Finest Fashion' not in jar.read('META-INF/mods.toml'):raise ValueError('Broken mod or name')
-        ids=jar.read('assets/rudbeckia/wardrobe/index.txt').splitlines()
+        ids=jar.read('assets/finest_fashion/wardrobe/index.txt').splitlines()
         if ids[:4]!=[b'winter',b'rose',b'emerald',b'celestial']:raise ValueError('Catalog missing or reordered')
     with tempfile.TemporaryDirectory(dir=latest) as d:
         stage=Path(d)/'candidate'
