@@ -7,7 +7,6 @@
 /source/run/
 /source/runs/
 /library/build/
-/latest-jar/*.jar
 /latest-jar/tmp*/
 /other/legacy/releases/restored/
 /other/conversation-archive/private/
