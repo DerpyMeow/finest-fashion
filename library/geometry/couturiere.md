@@ -1,6 +1,6 @@
 # Couturiere • component ledger
 
-`outfits/rc1/couturiere.json` · 64,117 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
+`outfits/rc1/couturiere.json` · 64,736 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
 
 Defaults — grand, hair, outer, hat
 
@@ -17,21 +17,21 @@ Defaults — grand, hair, outer, hat
 |8|necklace|body|32 / 0|solid|1318|766|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |9|left_shoulder|left|0 / 0|solid|606|508|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |10|left_arm|left|0 / 0|solid|507|444|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|11|left_sleeve|left|0 / 0|solid|4373|4045|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|11|left_sleeve|left|0 / 0|solid|4535|4196|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |12|left_glove|left|4 / 0|alpha|565|500|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |13|right_shoulder|right|0 / 0|solid|606|508|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |14|right_arm|right|0 / 0|solid|507|444|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|15|right_sleeve|right|0 / 0|solid|4373|4045|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|15|right_sleeve|right|0 / 0|solid|4535|4196|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |16|right_glove|right|4 / 0|alpha|565|500|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |17|under_day|skirt|0 / 1|solid|748|640|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
-|18|peplum_day|overskirt|0 / 1|solid|3694|3304|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
-|19|drapery_day|overskirt|0 / 1|solid|8652|6052|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
-|20|bustle_day|overskirt|0 / 1|solid|10027|6419|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
+|18|peplum_day|overskirt|0 / 1|solid|4118|3700|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
+|19|drapery_day|overskirt|0 / 1|solid|4858|4539|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
+|20|bustle_day|overskirt|0 / 1|solid|11434|7853|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
 |21|tiers_day|overskirt|0 / 1|alpha|3360|2400|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
 |22|under_grand|skirt|1 / 0|solid|748|640|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
-|23|peplum_grand|overskirt|1 / 0|solid|3694|3304|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
-|24|drapery_grand|overskirt|1 / 0|solid|8652|6052|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
-|25|bustle_grand|overskirt|1 / 0|solid|10027|6419|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
+|23|peplum_grand|overskirt|1 / 0|solid|4118|3700|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
+|24|drapery_grand|overskirt|1 / 0|solid|4858|4539|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
+|25|bustle_grand|overskirt|1 / 0|solid|11434|7853|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
 |26|tiers_grand|overskirt|1 / 0|alpha|3360|2400|[1.18, 0.205, 0.6, 0.86, 0.38, 9.8, 23.7]|
 |27|slippers|boots|0 / 0|solid|895|658|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |28|fan|fan|0 / 0|alpha|872|529|[1, 0.3, 0.32, 0, 0, 0, 8]|
@@ -82,7 +82,7 @@ The character and hairstyle profiles prepend their own panels. The list below fo
 * honey — `{'kind': 'rc_hair', 'color': '#e2c08c'}`
 * straw — `{'kind': 'rc_straw', 'color': '#f2ebdf'}`
 * bloom — `{'kind': 'rc_bloom', 'color': '#a3aa97'}`
-* silver — `{'kind': 'rc_silver', 'color': '#a9a8b4'}`
+* silver — `{'kind': 'rc_silver', 'color': '#d3d2dc'}`
 * crystal — `{'kind': 'rc_crystal', 'color': '#d9d8e6'}`
 * fan — `{'kind': 'rc_fan', 'color': '#f8dae2'}`
 * lace — `{'kind': 'rc_glove', 'color': '#f7ece6'}`

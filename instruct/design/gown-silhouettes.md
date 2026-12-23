@@ -29,16 +29,19 @@ Empress.gown is one closed run of 21 overlapping strips over a plain envelope, i
 
 ## Draped cloth
 
-Couturiere RC1 laid padded tubes on the skirt. The owner rejected them as cushions and petals. RC1.1 cuts flat cloth and lets it fold. Work in this order for any draped gown.
+Couturiere RC1 laid padded tubes on the skirt and read as cushions. RC1.1 pinned separate folded loops on the hip and read as petals with dark undersides. RC1.2 uses a few broad lengths of satin. Work in this order for any draped gown.
 
-* `generators/drape.py` settles a sheet over a `Body` with gravity, stretch limits, bending and pins. It runs only at design time. `generators/rosecloth.py` holds the patterns and writes `outfits/rc1/satin.npz`. The recipe reads that file, so builds stay fast and repeatable. After editing a pattern run `python -m generators.rosecloth [layers pouf left right]` from library. This takes about 15 seconds.
-* Use the solver where cloth is gathered: sleeves, the lower skirt, the waist flounce and sheets hung between two corners (`cowl`). Give the cloth more width than the space and few pins. The `stiff` term keeps creases few and broad. Without it satin wrinkles like paper.
-* Draw pressed folds instead (`flap`). The solver rounds a sharp crease into a pillow. Hold the face straight from fold to fold, let creases fan out from one pinched point, and close the sides against the hip.
-* `sag` adds the curved lines of a hung swag, deepest near the corners. It must be flat where the edge slips below a neighbour, or the ridges cut through it as shreds.
-* Settle on the practical shape. `grow` then carries every point by the difference between the practical and the grand envelope, so all layers keep their order on the train.
-* Layer overlapping loops by lift. Settling one on another prints the lower outline through the upper one.
+* `couturiere.swathe` makes one length of satin over a range of angles. `hips` lists its gathers as degrees, height and number of folds. Folds start in a gather and widen as they fall. A gather low on the cloth catches the edge up. Two lengths with different edges read as heavy drapery. Many equal swoops read as petals.
+* `pleat` is the fold section: a broad ridge, then a narrow valley. Vary spacing and depth, or the skirt turns into a row of cylinders.
+* `lined` gives every open edge a real inside. The game lights both faces of a sheet with the outer normal, so the underside of a single sheet looks like a dark hole. The edge turns under in a thin fold and runs back to the layer below. Keep the lining outside the foundation, which `land` measures.
+* `tucked` holds a drape below the waist flounce. Two drapes under one flounce need different gaps, or they flicker through each other.
+* `trimmed` takes needlework and stones from the edge row itself, and stops both where the cloth slips below its neighbour. Stones along a sheet's steep side wall stick out as rods.
+* Do not cut away hidden quads. The cut leaves torn peaks that show from below.
+* Let mesh rows follow a deep crease. A crease across the rows turns into a saw edge (`puff`).
+* Find normals over a whole row before splitting it into pieces. Piece by piece they jump at each join and leave a dark patch (`tiers`).
+* `generators/drape.py` settles a sheet over a `Body` with gravity, stretch limits, bending and pins, at design time only. It suits a sheet hung between two corners (`cowl`). `generators/rosecloth.py` holds that pattern for the back swag and writes `outfits/rc1/satin.npz`. Run `python -m generators.rosecloth` from library after changing it or `sweepskirt`, on which it rests. It takes a few seconds. `sag` adds the curved lines of a hung swag. Its ends sink flat in `swag` and the drape beside it overlaps them.
+* Shape on the practical skirt. `surface` takes the train as a setting, and `grow` carries settled cloth to it.
 * `shade` derives the light level from raised and hollow places. Texture y of `rc_cloth` is that level, so folds read under flat lighting. Embroidery is `stitched`: a thin cutout sheet that follows the same fold and is densest at the hem. A textile whose kind ends in `_vine` is drawn as cutout, not as sorted transparency.
 * `tiers` give each row its own gathers. Texture x follows the phase of the modeled wave, so painted and modeled pleats agree. Upper rows end below the back swag.
-* `buried` drops quads that lie well below another layer.
 * The two sides must differ in construction, not only in size: broad satin on the wearer's right, fine rows on the left, and one gathered fall between them.
-* The outfit reaches 64,117 of 65,000 quads.
+* The outfit reaches 64,736 of 65,000 quads.

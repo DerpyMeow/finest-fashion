@@ -159,7 +159,7 @@ def textile(kind,color,res):
         for i in range(150):t.crystal(rng.uniform(0,13),.55+5.2*rng.random()**2,.034+.030*rng.random())
         cover=np.maximum.reduce([t.silver,.95*(t.rose>.5),t.light]);edge=np.clip(cover-np.minimum.reduce([np.roll(cover,q,(0,1)) for q in ((2,0),(-2,0),(0,2),(0,-2))]),0,1)
         img=rgb('#b6b4c0')*np.ones((res,res,1));img=img+(rgb('#e9ccd4')-img)*(t.rose*(1-t.silver))[...,None]
-        img=img*(1-.38*edge)[...,None];img=img+(rgb('#f7f5fa')-img)*np.clip(t.light,0,1)[...,None]
+        img=img*(1-.26*edge)[...,None];img=img+(rgb('#f7f5fa')-img)*np.clip(t.light,0,1)[...,None]
         alpha=np.where(cover>.42,255,0)
         return out(img)
     if kind=='rc_tulle':
@@ -189,7 +189,7 @@ def textile(kind,color,res):
     if kind=='rc_silver':
         # Antique silver links. y follows the strand and reads as separate cut stones.
         link=.5+.5*cos(TAU*32*y);cut=.5+.5*cos(3*X+.6)
-        img=c*(.55+.44*link+.22*cut)[...,None]
+        img=c*(.70+.27*link+.12*cut)[...,None]
         return out(img+((link*cut)**4)[...,None]*[84,84,90])
     if kind=='rc_crystal':
         f=.5+.5*cos(5*X+2*Y);g=.5+.5*cos(3*Y-4*X)
@@ -291,6 +291,28 @@ def corset():
 
 # ---------------------------------------------------------------- sleeves
 def around(p):return np.sign(p)*abs(p)**.88
+def puff(seed,cols=84,rows=36):
+    """Gathered satin sleeve, x pointing away from the body and the arm as axis.
+
+    Folds fan out from the band above and again from the cuff below, on opposite slants. Creases from the inner elbow run out between them
+    and fade, so the halves stay one piece of cloth. The lower half sinks over the cuff and turns back up to it."""
+    rng=np.random.default_rng(seed);way=1 if seed%2 else -1;A=TAU*np.arange(cols)[None]/cols;u=np.linspace(0,1,rows)[:,None]
+    # The rows of the mesh lean the way the creases do. A crease that cuts across the rows turns into a saw edge.
+    row=u;u=row+.25*sin(A)*sin(pi*row)
+    ox=np.maximum(0,sin(A));fz=np.maximum(0,cos(A));bz=np.maximum(0,-cos(A));z=rng.uniform(0,TAU,8)
+    full=np.clip(sin(pi*u**1.02),0,1)**.66;reach=3.25*ox**.75+1.45*fz**1.2+1.75*bz**1.2+.12
+    y=3.12+5.95*np.minimum(1,u/.86)**.97-.72*ease((u-.86)/.14)+(.62*ox+.30*bz)*np.exp(-((u-.78)/.20)**2)*(.75+.45*sin(3*A+z[0]))
+    # Upper and lower gathers. Uneven spacing, each fold with a length of its own.
+    pa=8*A+1.3*sin(A+z[1])+.9*sin(2*A+z[2])+2.6*way*u;pb=6*A+1.5*sin(A+z[3])+.8*sin(3*A+z[4])-3.2*way*u
+    ga=np.exp(-((u-.20)/(.17+.05*sin(3*A+z[5])))**2);gb=np.exp(-((u-.80)/(.20+.06*sin(2*A+z[6])))**2)
+    r=full*reach+.42*ga*pleat(pa)*(.8+.3*sin(2*A+z[7]))+.50*gb*pleat(pb)*(.8+.3*sin(2*A+z[1]))
+    for c,slope,depth,wide,at,span in ((.50,.03,1.10,.060,-.10,1.20),(.67,-.05,.60,.055,.85,.70),(.33,-.04,.45,.052,2.4,.65),(.60,.05,.75,.058,2.9,.80)):
+        at=at*way+(0 if way>0 else pi);w=np.exp(-((np.arctan2(sin(A-at),cos(A-at)))/span)**2);d=row-c-slope*way*sin(A-at)
+        # Narrow pressed valley, broad roll of cloth hanging just above it.
+        r=r+w*depth*(-np.exp(-(d/wide)**2)+.55*np.exp(-((d+1.7*wide)/(1.5*wide))**2)+.30*np.exp(-((d-1.6*wide)/(1.4*wide))**2))*np.minimum(1,reach/1.6)
+    r=1.36+np.maximum(r,.06)*np.clip((1-u)/.07,0,1)**.5*np.clip(u/.05+.15,0,1);x=r*sin(A)
+    edge=np.array([3,3.6,5.2,6.6,8,9.3]);room=-(5.95-np.interp(y,edge,[4.62,4.5,4.12,3.72,3.42,3.6])-.20)
+    return np.stack([np.maximum(x,np.minimum(room,-1.05)),y,-r*cos(A)],-1)
 def sleeve(side=1):
     """Fitted jeweled band below the bare shoulder, then one settled length of taffeta."""
     cx=5.95*side;n=33
@@ -301,11 +323,14 @@ def sleeve(side=1):
     p=np.stack([cx+side*r[0]*around(sin(a)),y,-r[1]*around(cos(a))],-1)
     yield 'corset',uv(grid(p,True,reverse=side<0),(.20,.72),(.02,.45))
     yield beads(p[0]+[0,.03,0],n,.074,closed=True)
-    q=SATIN()['left' if side>0 else 'right']
-    q=q*[side,1,1]+[cx,0,0]
-    yield cloth(q,True,side<0,base=.60)
-    yield from stitched(q,(1,15),(4,38),.055,(.95,.10),side<0,True)
-    b=np.vstack([q[-1],q[-1][:1]]);yield beads(b+[0,.10,0],len(b),.055,4,closed=True)
+    q=puff(5 if side<0 else 8)*[side,1,1]+[cx,0,0]
+    yield cloth(q,True,side<0,base=.58)
+    yield from stitched(q,(1,16),(1,46),.05,(.10,.98),side<0)
+    # Fitted cuff. It closes the sleeve against the wrist from below.
+    a=np.linspace(0,TAU,29)[None];y=np.array([8.0,8.5,8.95,9.02,8.9])[:,None];o=np.array([.20,.20,.17,.10,.02])[:,None]
+    r=np.stack([np.interp(y,ARM[:,0],ARM[:,i])+o for i in (1,2)])
+    p=np.stack([cx+side*r[0]*around(sin(a)),y+0*a,-r[1]*around(cos(a))],-1);m=grid(p,True,reverse=side<0);m.vertices[:,4]=.60;yield 'cloth',m
+    yield beads(p[2]+[0,-.04,0],29,.055,4,closed=True)
 
 def glove(side=1):
     """Sheer lace over the bare forearm. The skin stays below it."""
@@ -344,6 +369,21 @@ def surface(turn,y,off,grand=0):
     p=p+unit(n+[0,.06,0])*off[...,None];p[...,1]=np.minimum(p[...,1],23.72)
     return p
 
+_LAND={}
+def land(p,grand=0):
+    """How far points lie outside the bare gown, measured level from the body axis."""
+    if grand not in _LAND:
+        h=np.linspace(8.5,24,156);b=np.linspace(-pi,pi,721);t=np.linspace(0,1,1441);R=[]
+        for y in h:
+            e=envelope(t,y,grand);a=np.arctan2(e[:,0],-e[:,2]);o=np.argsort(a);R.append(np.interp(b,a[o],np.hypot(e[:,0],e[:,2])[o],period=TAU))
+        _LAND[grand]=np.array(R)
+    a=(np.arctan2(p[...,0],-p[...,2])+pi)/TAU*720;y=np.clip((p[...,1]-8.5)*10,0,154.99);i=np.clip(a.astype(int),0,719);j=y.astype(int);f=a-i;g=y-j;R=_LAND[grand]
+    r=(R[j,i]*(1-f)+R[j,i+1]*f)*(1-g)+(R[j+1,i]*(1-f)+R[j+1,i+1]*f)*g
+    return np.hypot(p[...,0],p[...,2])-r
+def shift(p,d):
+    """Move points level, away from the body axis."""
+    return p+unit(p*[1,0,1])*np.asarray(d)[...,None]
+
 _SATIN={}
 def SATIN():
     """Settled cloth from rosecloth.py, in model pixels."""
@@ -357,16 +397,47 @@ def grow(p,grand):
     for h in np.unique(np.round(p[...,1],1)):
         k=np.round(p[...,1],1)==h;e=envelope(t,h);b=np.arctan2(e[:,0],-e[:,2])/TAU%1;b[0]=0;b[-1]=1;turn[k]=np.interp(a[k],b,t)
     return p+envelope(turn,p[...,1],1)-envelope(turn,p[...,1],0)
-def cloth(p,closed=False,reverse=False,base=.56,hidden=None):
+def cloth(p,closed=False,reverse=False,base=.56):
     """Satin sheet. The texture height is the light level, so depth of fold and color always agree."""
     v=shade(-p if reverse else p,closed,base) if not reverse else shade(p[:,::-1],closed,base)[:,::-1]
     if closed:p=np.concatenate([p,p[:,:1]],1);v=np.concatenate([v,v[:,:1]],1)
     m=grid(p,closed,reverse);m.vertices[:,4]=v.ravel()
-    if hidden is not None:
-        c=hidden[:-1,:-1]&hidden[1:,:-1]&hidden[:-1,1:]&hidden[1:,1:];m=prune(m,m.faces[~c.ravel()])
     return 'cloth',m
-def prune(m,faces):
-    used,index=np.unique(faces,return_inverse=True);return Mesh(m.vertices[used],index.reshape(-1,4))
+def lined(p,closed=False,base=.56,gap=.17,up=((.07,.20),(.20,.75)),inner=.74,grand=0):
+    """Satin with a real inside. The lowest edge turns under in a thin fold and runs back to the layer below, as one sheet.
+
+    A single sheet is lit from its outer side only, so its underside looks like a dark hole. up: (part of the face climbed, distance behind it)."""
+    v=shade(p,closed,base);n=normals(p,closed);k=len(p)-1;down=unit(p[-1]-p[-2]);flat=unit(p*[1,0,1])
+    back=[p[-1]+down*.05-n[-1]*.05,p[-1]+down*.02-n[-1]*gap*.8];light=[v[-1],np.full(p.shape[1],inner)]
+    for u,g in up:
+        r=k*(1-u);i=int(r);f=r-i;j=min(i+1,k);back.append(p[i]*(1-f)+p[j]*f-flat[i]*g);light.append(np.full(p.shape[1],inner-.5*u))
+    # The lining never sinks through the foundation.
+    back=np.array(back);back=shift(back,np.maximum(0,.02-land(back,grand)))
+    q=np.concatenate([p,back]);v=np.concatenate([v,np.array(light)])
+    if closed:q=np.concatenate([q,q[:,:1]],1);v=np.concatenate([v,v[:,:1]],1)
+    m=grid(q,closed);m.vertices[:,4]=v.ravel();return 'cloth',m
+def pleat(x):
+    """Section of heavy satin: a broad round ridge, then a narrow pressed valley."""
+    return 1-2*((1-cos(x))/2)**2.3
+def swathe(lo,hi,top,line,hips,lift,deep,cols,rows,seed=0,grand=0,belly=.35,ends=(.05,.05),fine=.05,gap=.20):
+    """One broad length of satin gathered at a few points. Its folds start in those gathers and widen as they fall.
+
+    lo, hi: degrees round the body. line: (degrees, height) of the lower edge. hips: (degrees, height, folds) of each gather.
+    A gather low on the cloth catches the edge up. ends: part of the width over which each side slips below its neighbour."""
+    rng=np.random.default_rng(seed);s=np.linspace(0,1,cols)[None];t=np.linspace(0,1,rows)[:,None];a=lo+(hi-lo)*s
+    L=np.array(line,float);q=path(np.c_[L,0*L[:,:1]],160);y1=np.interp(a[0],q[:,0],q[:,1])[None]
+    y=top+(y1-top)*(1-(1-t)**1.15);fold=0;total=0
+    for d0,h0,count in hips:
+        dx=(a-d0)*pi/180*np.interp(y,_Y,_X);dy=y-h0+.8;d=np.hypot(dx,dy);th=np.arctan2(dx,np.maximum(dy,-.4*d))
+        z=rng.uniform(0,TAU,4);ph=count*(th+.16*sin(3.1*th+z[0])+.07*sin(7.3*th+z[1]))+z[2]+.05*d*sin(2*th+z[3])
+        size=np.minimum(1,d/6)*(.78+.30*sin(2.3*th+z[1])+.18*sin(5.1*th+z[0]))
+        small=fine*np.exp(-(d/4.5)**2)*pleat(2*ph+1)*ease(np.minimum(1,d/2.5))
+        w=1/(d+.25)**2.4;fold=fold+w*(size*pleat(ph)+small);total=total+w
+    side=ease(np.minimum(1,s/ends[0]))*ease(np.minimum(1,(1-s)/ends[1]))
+    y=y+.16*np.minimum(1,(y-top)/6)*t**3*np.clip(fold/total,-1,1)
+    off=.10+(lift*ease(np.minimum(1,t/.34))+belly*sin(pi*t**.8)+deep*fold/total*np.minimum(1,t/.12))*1
+    a,y,off=np.broadcast_arrays(a,y,off);off=tucked(a/360,y,off,gap)
+    return surface(a/360,y,.04+np.maximum(off-.04,.10*np.minimum(1,t/.1))*side,grand),side[0]
 def stitched(p,rows,cols,gap,v,reverse=False,closed=False,width=13.):
     """Needlework laid over a settled sheet. v: texture height at the first and last row, 0 is the dense edge."""
     n=normals(p,closed)*(-1 if reverse else 1)
@@ -377,11 +448,16 @@ def stitched(p,rows,cols,gap,v,reverse=False,closed=False,width=13.):
         m=grid(q[:,start:stop+1],reverse=reverse);k=stop-start+1
         m.vertices[:,3]=np.tile(np.clip((a[start:stop+1]-a[start])/width,0,1),len(q));m.vertices[:,4]=np.repeat(np.linspace(*v,len(q)),k);yield 'vine',m
         start=stop
-def hem(q,count,size=.12,r=.066,step=1):
-    """Stones along an edge, with small drops below it."""
-    q=q[::step];yield beads(q,2*len(q),r,4)
+def hem(q,count,size=.12,r=.055):
+    """Stones along an edge, with small drops that hang from it."""
+    yield beads(q,2*len(q),r,4)
     for i,t in enumerate(np.linspace(.05,.95,count)*(len(q)-1)):
-        k=int(t);c=q[k]+(q[min(k+1,len(q)-1)]-q[k])*(t-k);z=size*(1 if i%2 else .74);yield tear(c+[0,z*1.2+.05*(i%3),0],z)
+        k=int(t);c=q[k]+(q[min(k+1,len(q)-1)]-q[k])*(t-k);z=size*(1 if i%2 else .74);yield tear(c+[0,z*1.2+.03*(i%3),0],z)
+def trimmed(p,side,part,count,v=(.98,.04)):
+    """Needlework and stones for the lower part of a face. Both stop where the cloth slips below its neighbour."""
+    c=np.flatnonzero(side>.9);c0,c1=c[0],c[-1]+1;n=normals(p,False)
+    yield from stitched(p,(int(len(p)*(1-part)),len(p)),(c0,c1),.045,v)
+    yield from hem((p[-1]+n[-1]*.05)[c0:c1],count)
 
 def under(grand=0):
     """Opaque lining below every layer. Only its shade is ever seen, through the organza."""
@@ -397,60 +473,73 @@ def tiers(grand=0):
         g=i/(TIERS-1);start=.024+.004*sin(1.3*i);end=np.interp(y0,[10.5,15,18,20.3,21.6],[.352,.385,.430,.468,.484])
         waves=round((16+10*g)*(end-start)/.456,1);n=5;cols=int(waves/n*5.4)+2;drop=2.42+.10*g+.10*sin(2.7*i)
         def phase(q):return TAU*waves*q+1.3*sin(TAU*(1.7*q+.31*i))+.8*sin(TAU*(4.1*q+.17*i))+2.1*i
+        # Light directions are found over the whole row. Found piece by piece, they jump at each join and leave dark patches.
+        q=np.linspace(0,1,n*(cols-1)+1);turn=start+(end-start)*q;t=np.array([0,.30,.70,1])[:,None]
+        side=ease(np.minimum(q/.05,(1-q)/.07));ph=phase(q)
+        amp=.80+.30*sin(TAU*(3.3*q+.27*i))+.18*sin(TAU*(7.9*q+.6*i));wave=cos(ph)+.18*cos(2*ph+1)
+        slow=sin(TAU*(1.9*q+.23*i))+.6*sin(TAU*(4.7*q-.19*i))
+        y=y0+.20*slow+(drop+.12*slow)*t-.10*t**3*wave*amp
+        y=y0+(y-y0)*np.minimum(1,(23.6-y0)/np.maximum(.1,(y-y0).max(0)))
+        off=.08+side*((.92+.42*g)*t**.7+(.22+.22*g)*t**.8*wave*amp+.14*t*slow)*(1-.75*(i==0)*np.exp(-((turn*360-24)/26)**2)-.25*(i==1)*np.exp(-((turn*360-24)/20)**2))
+        p=surface(turn[None]+.0030*side*t*sin(ph),y,off,grand);full=grid(p).vertices[:,5:].reshape(4,-1,3)
         for k in range(n):
-            q=np.linspace(k/n,(k+1)/n,cols);turn=start+(end-start)*q;t=np.array([0,.30,.70,1])[:,None]
-            side=ease(np.minimum(q/.05,(1-q)/.07));ph=phase(q)
-            amp=.80+.30*sin(TAU*(3.3*q+.27*i))+.18*sin(TAU*(7.9*q+.6*i));wave=cos(ph)+.18*cos(2*ph+1)
-            slow=sin(TAU*(1.9*q+.23*i))+.6*sin(TAU*(4.7*q-.19*i))
-            y=y0+.20*slow+(drop+.12*slow)*t-.10*t**3*wave*amp
-            y=y0+(y-y0)*np.minimum(1,(23.6-y0)/np.maximum(.1,(y-y0).max(0)))
-            off=.08+side*((.92+.42*g)*t**.7+(.22+.22*g)*t**.8*wave*amp+.14*t*slow)*(1-.75*(i==0)*np.exp(-((turn*360-24)/26)**2)-.25*(i==1)*np.exp(-((turn*360-24)/20)**2))
-            m=grid(surface(turn[None]+.0030*side*t*sin(ph),y,off,grand))
+            c=slice(k*(cols-1),(k+1)*(cols-1)+1);m=grid(p[:,c]);m.vertices[:,5:]=full[:,c].reshape(-1,3)
             # The painted gathers follow the modeled ones.
-            m.vertices[:,3]=np.tile(np.clip((ph-ph[0])/TAU/7+.0,0,1),4);yield ('organza',m)
+            m.vertices[:,3]=np.tile(np.clip((ph[c]-ph[c][0])/TAU/7,0,1),4);yield ('organza',m)
 
+def flounce(s,t):
+    """Shape of the waist flounce: turn, height and distance from the gown."""
+    deg=360*s;near=lambda c,w:np.exp(-(((deg-c+180)%360-180)/w)**2)
+    side=abs(sin(TAU*s))**2
+    drop=2.35+1.05*near(24,24)+.40*near(-32,20)+.55*near(182,30)-.30*side+.12*sin(TAU*5*s+1)
+    ph=TAU*(17*s+.42*sin(TAU*2*s+.6)+.22*sin(TAU*5*s+2))+.5*t*sin(TAU*3*s);fold=pleat(ph)*(.75+.35*sin(TAU*3*s+1))+.30*pleat(2*ph+1)*(1-t)
+    off=.27+(.80*ease(t/.75)+.10*sin(pi*t))*(1-.42*side)+.20*np.minimum(1,t/.8)*fold*(1-.35*side)
+    y=9.12+drop*t-.10*t**3*fold
+    return s+.0035*t*sin(ph),y,off
+def tucked(turn,y,off,gap=.20):
+    """Hold a drape below the waist flounce, and let it swell out only past the flounce's edge."""
+    t=np.linspace(0,1,25);b=np.linspace(0,1,361);_,h,o=flounce(b[None],t[:,None]);w=np.mod(turn,1)*360;k=np.clip(w.astype(int),0,359);out=off.copy()
+    # Lowest nearby fold and edge, so a ridge of the drape cannot find a gap between two folds.
+    low=np.min([np.roll(o[:,:-1],i,1) for i in range(-3,4)],0);end=np.max([np.roll(h[-1,:-1],i) for i in range(-3,4)],0)
+    d=y-9.12;lim=np.take_along_axis(low.T[k],np.clip(d/(end[k]-9.12)*24,0,24).astype(int)[...,None],-1)[...,0]-gap
+    lim=lim+1.1*np.maximum(0,y-end[k]-.05);x=np.maximum(lim,.05);q=.18
+    return -q*np.log(np.exp(-off/q)+np.exp(-x/q))
 def peplum(grand=0):
-    """Pouf at the waist, caught under at uneven heights. It droops over the first tiers."""
-    p=grow(SATIN()['pouf'],grand);yield cloth(p,True,base=.60)
-    yield from stitched(np.concatenate([p,p[:,:1]],1),(0,8),(0,p.shape[1]+1),.05,(.98,.10))
+    """Gathered flounce that covers the join of corset and skirt. Folds leave the waist seam and widen into a soft turned edge."""
+    n=150;turn,y,off=flounce((np.arange(n)/n)[None],np.linspace(0,1,12)[:,None])
+    p=surface(turn,y,off,grand);yield lined(p,True,.58,gap=.14,up=((.25,.18),(.6,.25)),grand=grand)
+    yield from stitched(np.concatenate([p,p[:,:1]],1),(1,9),(0,n+1),.045,(.98,.10))
     b=np.linspace(0,1,81);yield beads(onbody(b,9.13+.10*cos(TAU*b),.37),81,.075,closed=True)
 
-def buried(names):
-    """Parts of the first sheet that lie well below the others. They are left out."""
-    q=[SATIN()[n] for n in names];p=q[0];out=np.zeros(p.shape[:2],bool);r=np.hypot(p[...,0],p[...,2]);a=np.arctan2(p[...,0],-p[...,2])
-    for o in q[1:]:
-        R=np.hypot(o[...,0],o[...,2]).ravel();d=np.arctan2(sin(a[...,None]-np.arctan2(o[...,0],-o[...,2]).ravel()),cos(a[...,None]-np.arctan2(o[...,0],-o[...,2]).ravel()))*r[...,None]
-        h=p[...,1][...,None]-o[...,1].ravel();near=R-r[...,None]>.7
-        full=np.ones_like(out)
-        for dx,dy in ((.8,0),(-.8,0),(0,.8),(0,-.8)):full&=((abs(d-dx)<.42)&(abs(h-dy)<.42)&near).any(-1)
-        out|=full
-    return out
-ORDER=['skirt','rear','plain','back','lower','upper','side','front']
-def panel(name,grand,first=0,**k):
-    i=ORDER.index(name);return cloth(grow(SATIN()[name],grand)[first:],hidden=buried(ORDER[i:]+['pouf'])[first:],**k)
-def folded(name,grand,part,count,v=(.98,.04)):
-    """A folded loop: satin, needlework that thickens towards the lowest fold, and stones on the fold itself.
-
-    part: how much of the hanging face is embroidered, from the fold up."""
-    raw=SATIN()[name];y=raw[...,1].mean(1);f=int(y.argmax());top=int(y[:f].argmin());p=grow(raw,grand)
-    yield cloth(p,hidden=buried(ORDER[ORDER.index(name):]+['pouf']))
-    if part:
-        yield from stitched(p,(f-int((f-top)*part),f+2),(0,p.shape[1]),.05,v);yield from hem(p[f]+normals(p,False)[f]*.05,count)
 def fall(grand=0):
     """Long gathered length from the waist to the floor, between the satin half and the organza half."""
     s=np.linspace(0,1,49)[None];t=np.array([0,.10,.28,.50,.74,.93,1])[:,None];y=10.4+13.25*t
     ph=TAU*(9*s+.35*sin(TAU*1.6*s+1)+.10*sin(TAU*(2.3*s+.6*t)));edge=np.minimum(1,np.minimum(s,1-s)/.07)
     turn=(-13+26*s+3.5*t*(s-.2)+.35*sin(ph))/360
     off=.06+ease(t/.16)*(.24+edge*(.42+.38*t+(.16+.30*t)*cos(ph)*(1+.35*sin(TAU*2.1*s+2))))
-    m=grid(surface(turn,y,off,grand));m.vertices[:,4]=np.clip(.50+.30*cos(ph)*(.7+.3*t)+.06*sin(TAU*3*s)-.14*bell(t,.10),.08,.96).ravel();yield 'cloth',m
+    yield lined(surface(turn,y,off,grand),base=.52,gap=.12,up=((.10,.5),),grand=grand)
+def sweepskirt(grand=0):
+    """Satin half of the skirt: a few broad folds of unequal width. The hem breaks and settles just above the floor."""
+    cols=112;s=np.linspace(0,1,cols)[None];t=np.r_[np.linspace(0,.80,11),.88,.94,.98,1][:,None];a=-190+186*s
+    ph=TAU*(9.5*s+.55*sin(TAU*1.3*s+.4)+.24*sin(TAU*3.7*s+2)+.10*t*sin(TAU*2.1*s));broad=pleat(ph)*(.72+.42*sin(TAU*2.3*s+1.2))
+    crease=.16*pleat(2.6*ph+1.3)*(1-t)**.7+.07*pleat(2.1*ph)*t
+    pool=np.exp(-((t-.95)/.07)**2);break_=sin(TAU*(6.3*s+.3*sin(TAU*2*s)))
+    y=9.9+13.62*t-.42*(1-np.clip((1-t)/.05,0,1))*np.maximum(0,break_)*.5
+    off=.05+ease(t/.5)*(.45+.62*broad+crease)+pool*(.42+.30*break_)-.50*np.clip((t-.96)/.04,0,1)
+    p=surface((a+.8*t*sin(ph))/360,y,off,grand);return shift(p,np.maximum(0,.06-land(p,grand)))
 def drapery(grand=0):
-    """The wearer's right: billowing skirt, a plain sheet, and embroidered folded loops over it."""
-    yield panel('skirt',grand,base=.52);yield from fall(grand);yield panel('plain',grand,11)
-    p=grow(SATIN()['plain'],grand);yield from hem(p[-1,2:50],1)
-    yield from folded('side',grand,.55,8);yield from folded('front',grand,.58,12)
+    """The wearer's right: one plain length of satin, and an embroidered one over it. Each is caught up once, at its own place."""
+    yield lined(sweepskirt(grand),base=.52,up=((.12,.5),),grand=grand);yield from fall(grand)
+    p,side=swathe(-153,-3,10.0,[(-155,17.4),(-128,20.6),(-104,21.2),(-82,18.8),(-70,17.6),(-52,20.2),(-30,22.0),(-12,21.3),(-2,20)],[(-112,10.0,19),(-52,10.0,21),(-76,16.4,9)],1.30,.58,112,17,4,grand,.50,(.035,.05),gap=.38)
+    yield lined(p,grand=grand)
+def swag(grand=0):
+    """Back swag. Both ends sink flat, so the drapes beside it cover them."""
+    raw=SATIN()['rear'];a=np.arctan2(raw[...,0],-raw[...,2])*360/TAU%360;w=ease(np.clip((a-120)/12,0,1))*ease(np.clip((226-a)/20,0,1));p=grow(raw,grand);e=land(p,grand)
+    return shift(p,(np.minimum(e,.06)-e)*(1-w))
 def bustle(grand=0):
-    yield from folded('back',grand,.50,9);yield from folded('lower',grand,.55,9);yield from folded('upper',grand,.50,8);yield cloth(grow(SATIN()['rear'],grand))
-    p=grow(SATIN()['rear'],grand);yield from stitched(p,(15,24),(4,56),.05,(.98,.04));yield from hem(p[-1,3:57],13)
+    p,side=swathe(-134,-7,9.9,[(-136,16.2),(-122,18.6),(-108,17.9),(-94,15.6),(-84,14.2),(-70,15.7),(-52,17.9),(-34,19.7),(-19,20.7),(-6,20.2)],[(-90,10.0,20),(-54,10.0,22),(-83,13.4,8)],2.25,.74,118,19,9,grand,.75,(.05,.045))
+    yield lined(p,grand=grand);yield from trimmed(p,side,.55,26)
+    p=swag(grand);yield lined(p,up=((.05,.20),(.12,.8)),grand=grand);yield from stitched(p,(15,24),(4,56),.05,(.98,.04));yield from hem(p[-1,4:56]+normals(p,False)[-1,4:56]*.05,13)
 
 def slippers():
     for m,p in boot():yield dict(deep='satin',ivory='satin',silver='silver',ice='silver')[m],p

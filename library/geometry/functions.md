@@ -149,41 +149,48 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L258 to 258 — `tear(c, r)`
 * L260 to 290 — `corset()`
 * L293 to 293 — `around(p)`
-* L294 to 308 — `sleeve(side=1)`
-* L310 to 319 — `glove(side=1)`
-* L326 to 337 — `envelope(turn, y, grand=0)`
-* L338 to 345 — `surface(turn, y, off, grand=0)`
-* L348 to 352 — `SATIN()`
-* L353 to 359 — `grow(p, grand)`
-* L360 to 367 — `cloth(p, closed=False, reverse=False, base=0.56, hidden=None)`
-* L368 to 369 — `prune(m, faces)`
-* L370 to 379 — `stitched(p, rows, cols, gap, v, reverse=False, closed=False, width=13.0)`
-* L380 to 384 — `hem(q, count, size=0.12, r=0.066, step=1)`
-* L386 to 390 — `under(grand=0)`
-* L393 to 410 — `tiers(grand=0)`
-* L412 to 416 — `peplum(grand=0)`
-* L418 to 427 — `buried(names)`
-* L429 to 430 — `panel(name, grand, first=0, **k)`
-* L431 to 438 — `folded(name, grand, part, count, v=(0.98, 0.04))`
-* L439 to 445 — `fall(grand=0)`
-* L446 to 450 — `drapery(grand=0)`
-* L451 to 453 — `bustle(grand=0)`
-* L455 to 456 — `slippers()`
-* L460 to 466 — `thin(m)`
-* L467 to 472 — `taper(m)`
-* L473 to 475 — `knot()`
-* L476 to 478 — `sweep()`
-* L479 to 487 — `temples()`
-* L488 to 489 — `curls()`
-* L490 to 491 — `wisps()`
-* L496 to 499 — `onhat(a, r, h)`
-* L500 to 511 — `blossom(c, face, size, turn=0, mat='bloom')`
-* L512 to 516 — `leaf(c, d, face, size)`
-* L517 to 548 — `hat()`
-* L551 to 558 — `earrings()`
-* L559 to 566 — `necklace()`
-* L568 to 578 — `fan()`
-* L579 to 583 — `handle()`
+* L294 to 315 — `puff(seed, cols=84, rows=36)`
+* L316 to 333 — `sleeve(side=1)`
+* L335 to 344 — `glove(side=1)`
+* L351 to 362 — `envelope(turn, y, grand=0)`
+* L363 to 370 — `surface(turn, y, off, grand=0)`
+* L373 to 382 — `land(p, grand=0)`
+* L383 to 385 — `shift(p, d)`
+* L388 to 392 — `SATIN()`
+* L393 to 399 — `grow(p, grand)`
+* L400 to 405 — `cloth(p, closed=False, reverse=False, base=0.56)`
+* L406 to 418 — `lined(p, closed=False, base=0.56, gap=0.17, up=((0.07, 0.2), (0.2, 0.75)), inner=0.74, grand=0)`
+* L419 to 421 — `pleat(x)`
+* L422 to 440 — `swathe(lo, hi, top, line, hips, lift, deep, cols, rows, seed=0, grand=0, belly=0.35, ends=(0.05, 0.05), fine=0.05, gap=0.2)`
+* L441 to 450 — `stitched(p, rows, cols, gap, v, reverse=False, closed=False, width=13.0)`
+* L451 to 455 — `hem(q, count, size=0.12, r=0.055)`
+* L456 to 460 — `trimmed(p, side, part, count, v=(0.98, 0.04))`
+* L462 to 466 — `under(grand=0)`
+* L469 to 488 — `tiers(grand=0)`
+* L490 to 498 — `flounce(s, t)`
+* L499 to 506 — `tucked(turn, y, off, gap=0.2)`
+* L507 to 512 — `peplum(grand=0)`
+* L514 to 520 — `fall(grand=0)`
+* L521 to 529 — `sweepskirt(grand=0)`
+* L530 to 534 — `drapery(grand=0)`
+* L535 to 538 — `swag(grand=0)`
+* L539 to 542 — `bustle(grand=0)`
+* L544 to 545 — `slippers()`
+* L549 to 555 — `thin(m)`
+* L556 to 561 — `taper(m)`
+* L562 to 564 — `knot()`
+* L565 to 567 — `sweep()`
+* L568 to 576 — `temples()`
+* L577 to 578 — `curls()`
+* L579 to 580 — `wisps()`
+* L585 to 588 — `onhat(a, r, h)`
+* L589 to 600 — `blossom(c, face, size, turn=0, mat='bloom')`
+* L601 to 605 — `leaf(c, d, face, size)`
+* L606 to 637 — `hat()`
+* L640 to 647 — `earrings()`
+* L648 to 655 — `necklace()`
+* L657 to 667 — `fan()`
+* L668 to 672 — `handle()`
 
 ## drape.py
 
@@ -342,15 +349,12 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 ## rosecloth.py
 
 * L17 to 23 — `gown()`
-* L25 to 30 — `noise(rng, s, t, count=7, low=1.5, high=7)`
-* L32 to 56 — `flap(seed, line, cols, rows, tilt=0, rough=0.16, peak=0, curve=0, fan=(-0.3, 4), deep=0.5, belly=0.25)`
-* L58 to 76 — `cowl(body, seed, left, right, length, wide, cols, rows, out=0.2, spread=1.5, steps=280, swell=0.4)`
-* L78 to 82 — `sag(p, count, lean=0.25)`
-* L84 to 109 — `skirt()`
-* L111 to 126 — `pouf()`
-* L128 to 154 — `sleeve(seed)`
-* L156 to 168 — `layers()`
-* L170 to 171 — `cut(name)`
+* L24 to 29 — `noise(rng, s, t, count=7, low=1.5, high=7)`
+* L31 to 49 — `cowl(body, seed, left, right, length, wide, cols, rows, out=0.2, spread=1.5, steps=280, swell=0.4)`
+* L51 to 55 — `sag(p, count, lean=0.25)`
+* L57 to 61 — `dense(p, k=8)`
+* L62 to 65 — `layers()`
+* L67 to 68 — `cut(name)`
 
 ## winter.py
 
