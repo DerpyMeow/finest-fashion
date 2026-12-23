@@ -4,7 +4,7 @@
 
 Finest Fashion turns your player into an elegantly dressed manhwa lady. It adds seven detailed aristocratic outfits for two characters, with flowing gowns, long hair, expressive faces and folding fans. It is purely cosmetic and never changes gameplay or combat.
 
-The models follow your normal player movement, so they walk, turn, crouch, swim and ride with you. They look best in third person (**F5**).
+The models follow your normal player movement, so they walk, turn, crouch, swim and ride with you. They look best in third person (**F5**), and your first-person hand wears the matching sleeve or glove.
 
 ## Outfits
 

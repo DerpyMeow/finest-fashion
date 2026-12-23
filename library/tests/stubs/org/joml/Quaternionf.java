@@ -1,1 +1,1 @@
-package org.joml; public class Quaternionf{public float angle;public Quaternionf rotationX(float a){angle=a;return this;}}
+package org.joml; public class Quaternionf{public float angle;public Quaternionf rotationX(float a){angle=a;return this;}public Quaternionf rotationZ(float a){angle=a;return this;}}

@@ -20,3 +20,7 @@ Slot 18 holds a rope that belongs to neither arm. Only a recipe with bone `rope`
 * Wraps are normal arm panels on slots 3 and 4 that require `outer`. `Part.wrap` marks them. They shrink into the cuff as the pose fades.
 * `Dress.knot` poses one point per wrist with the same steps as sleeve vertices. `Dress.rope` bends the baked unit tube between those points after both arms are done. KNOT_X, KNOT_Y and KNOT_Z must match the knot centre in `accused.wraps`. AccusedCheck fails if they drift.
 * `Wardrobe.slim` is also limited to this outfit. It moves the sprint hands to the narrow skirt and pushes hip-length hair clear of the gown in a crouch.
+
+## First-person arm
+
+`Events.arm` cancels Forge's RenderArmEvent for the wearer. `Dress.firstPerson` repeats vanilla's straight arm pose and draws the current outfit's slot 3 or 4 panels, so new outfits need no extra work. The third-person fan, sprint and rope poses do not apply. Rope wraps still show while the rope pose is active. Ribbons use a fixed screen-down pose.

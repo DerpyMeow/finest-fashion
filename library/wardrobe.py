@@ -127,7 +127,7 @@ def main():
             foundation.check()
             content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json"]);cl=compile_sources(work)
             jar=package(content,cl,work/'candidate.jar')
-            jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'menu','MenuCheck')]
+            jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'menu','MenuCheck'),(launch,jar,cl,work/'arm','ArmCheck')]
             if 'winter' in content:jobs.append((launch,jar,cl,work/'winter','WinterWardrobeTest'))
             if 'rose' in content:jobs.append((launch,jar,cl,work/'rose','RoseCheck'))
             if 'emerald' in content:jobs.append((launch,jar,cl,work/'emerald','PenelopeCheck'))

@@ -86,6 +86,13 @@ public final class FinestFashion {
    d.restore();
    if(worn && e.getEntity()==Minecraft.m_91087_().f_91074_ && !e.getEntity().m_20145_() && !e.getEntity().m_5833_())d.hide();
   }
+  /** The outfit's own arm replaces the skin arm in first person, map holding included. */
+  @SubscribeEvent public static void arm(RenderArmEvent e){
+   if(!worn||active.isEmpty()||e.getPlayer()!=Minecraft.m_91087_().f_91074_)return;
+   active.values().iterator().next().firstPerson(e.getPoseStack(),e.getMultiBufferSource(),e.getPackedLight(),e.getPlayer(),
+     e.getArm()==net.minecraft.world.entity.HumanoidArm.LEFT?3:4);
+   e.setCanceled(true);
+  }
   @SubscribeEvent public static void after(RenderLivingEvent.Post<?,?> e){
    Dress d=active.get(e.getRenderer());
    if(d!=null)d.restore();
@@ -931,6 +938,28 @@ public final class FinestFashion {
    }
    if(Events.wearingStole())stole(root,buffers.m_6299_(Events.crimson?crimsonFabric:veilLayer),light);
    }finally{if(bend)stack.m_85849_();}
+  }
+  final PoseStack hanging=new PoseStack();
+  {hanging.m_252781_(new org.joml.Quaternionf().rotationX((float)PI));}
+  /** One straight arm in the pose vanilla gives its first-person arm. Ribbons hang down the screen. */
+  void firstPerson(PoseStack stack,MultiBufferSource buffers,int light,AbstractClientPlayer who,int slot){
+   float partial=clamp(Minecraft.m_91087_().m_91296_(),0,1),side=slot==3?1:-1;
+   amount=soft=0;
+   fanTime=who.f_19797_+partial;
+   tie=ease(mix(Events.motion.oldTie,Events.motion.tie,partial));
+   Wardrobe kit=Wardrobe.current;
+   if(kit!=null){
+    if(temp.length<kit.largest*6)temp=new float[kit.largest*6];
+    for(var part:kit.parts)part.sample(partial);
+   }
+   stack.m_85836_();
+   try{
+    stack.m_252880_(side*5/16f,2/16f,0);
+    stack.m_252781_(incline.rotationZ(-side*.1f));
+    stack.m_252880_(-side*5/16f,-2/16f,0);
+    if(kit!=null)kit.render(this,slot,stack.m_85850_(),hanging.m_85850_(),buffers,light);
+    else draw(slot,stack.m_85850_(),hanging.m_85850_(),buffers.m_6299_(Events.crimson?crimsonFabric:silk),light,false);
+   }finally{stack.m_85849_();}
   }
   void draw(int slot,PoseStack.Pose pose,PoseStack.Pose base,VertexConsumer out,int light,boolean closed){
    panel(slot,outfitMesh(slot),pose,base,out,light,closed,null);

@@ -9,3 +9,4 @@
 - [ ] Compare default lighting and the user's shader setup. Note any F5 frame time spikes. No offline fixture can certify a live shader or a visual clearance.
 - [ ] Record evidence and limitations. Preserve existing approved pieces. Ask for screenshots of the specific view needed if a visual report is unresolved.
 - [ ] The Accused Duchess: press N and stand, walk and turn. Hands, wraps and rope stay joined. Sprint, jump, crouch, ride, hit, use an item and hold an item: arms return to normal and the rope hides, then both come back. With a fan chosen, N hides it and N again returns it in the same pose.
+- [ ] In first person check the empty hand on every outfit, with gloves on and off, while hitting and while holding a map. Press K off and confirm the normal skin arm returns.
