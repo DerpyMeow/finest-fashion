@@ -62,3 +62,7 @@ Some options do nothing on outfits that don't have that item. The menu grays the
 - Pieces can't be mixed between outfits yet.
 
 To build or change the mod, see the [developer guide](source/README.md).
+
+## License
+
+Finest Fashion is released into the public domain under [The Unlicense](LICENSE).

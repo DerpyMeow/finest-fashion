@@ -1,6 +1,6 @@
 modLoader="javafml"
 loaderVersion="[47,)"
-license="All Rights Reserved"
+license="The Unlicense"
 [[mods]]
 modId="finest_fashion"
 version="6.1.1"
