@@ -34,7 +34,7 @@ final class Wardrobe {
     static Wardrobe current;
     int flags,pose;
     final int replace;
-    final boolean fur,winter,slim,couture,empress;
+    final boolean fur,winter,slim,couture,empress,paired;
     /** Optional couture poses, remembered with the outfit. */
     boolean walk,hold;
     final Part rope;
@@ -81,7 +81,7 @@ final class Wardrobe {
         }
     }
     Wardrobe(String id){
-        winter="winter".equals(id);slim="accused".equals(id);empress="empress".equals(id);
+        winter="winter".equals(id);slim="accused".equals(id);empress="empress".equals(id);paired="couturiere".equals(id);
         if(!id.matches("[a-z][a-z0-9_]{0,39}"))throw new IllegalArgumentException(id);
         try(var in=new DataInputStream(read(id+".bin"))){
             if(in.readInt()!=0x52573031)throw new IOException("Invalid data for "+id);
@@ -143,6 +143,7 @@ final class Wardrobe {
         if(!Events.crimson)return bit!=GLOVES&&bit!=HAT&&bit!=VEIL;
         if(current==null)return bit!=HAT&&bit!=VEIL;
         if(current.couture)return true;
+        if(bit==HAIR&&current.paired)return false;
         if(bit==HAIR&&!current.replaces(0)||bit==FAN||bit==OUTER&&current.fur)return true;
         for(Part p:current.parts)if(((p.on|p.off)&bit)!=0)return true;
         return false;
@@ -157,7 +158,7 @@ final class Wardrobe {
         boolean first=!Events.crimson;
         switch(bit){
             case GRAND->{if(first)Events.grand=!Events.grand;else Events.crimsonGrand=!Events.crimsonGrand;}
-            case HAIR->{if(first)Events.firstCurls=!Events.firstCurls;else Events.crimsonCurls=!Events.crimsonCurls;}
+            case HAIR->{if(current!=null&&current.paired)break;if(first)Events.firstCurls=!Events.firstCurls;else Events.crimsonCurls=!Events.crimsonCurls;}
             case GLOVES->{if(!first)Events.gloves=!Events.gloves;}
             case FAN->{if(first)Events.fan=!Events.fan;else Events.crimsonFan=!Events.crimsonFan;}
             case OUTER->{
@@ -192,7 +193,10 @@ final class Wardrobe {
         int state=state();
         boolean hair=slot==1||slot==6||slot==7;
         boolean alternate=hair&&!Events.crimsonCurls&&!replaces(0);
-        if(slot!=9&&(!replaces(slot)||alternate)){
+        boolean inherited=!replaces(slot)||alternate;
+        // The hat comes with its own updo. Without it she wears the long waves of the crimson look, unchanged.
+        if(paired&&hair)inherited=(state&HAT)==0;
+        if(slot!=9&&inherited){
             var old=(hair?Dress.silk:Dress.crimsonFabric);
             d.draw(slot,pose,root,buffers.m_6299_(old),light,false);
         }

@@ -421,6 +421,8 @@ public final class FinestFashion {
    if(Events.crimson){restY-=.025f;restZ-=.105f;restX+=side*.135f;}
    // The narrow pleated skirt gathers closer to the body, so the hands meet its folds there.
    if(Wardrobe.current!=null&&Wardrobe.current.slim){restX-=side*1.12f;restY+=.42f;restZ+=.16f;}
+   // The couture gown is gathered at the first deep fold of its side drapery.
+   if(Wardrobe.current!=null&&Wardrobe.current.paired){restX+=side*.16f;restY+=.78f;restZ-=.42f;}
    float osc=wave*(float)sin(fanTime*.39f);
    float fanX=side*(3.42f-1.15f*open-.85f*veil+.16f*osc);
    float fanY=8.33f-2.52f*open-3.10f*veil+.16f*osc+.055f*(float)sin(fanTime*.13f);
@@ -1158,6 +1160,8 @@ public final class FinestFashion {
        dx+=ends*(.31f*lateral-.16f*twist+.036f*x*wind);
        dz+=ends*(.25f*trail+.08f*abs(twist)+.12f*lean);
        if(Events.crimson&&Events.crimsonGrand)dz+=.064f*ease((y-.55f)/.31f);
+       // The long waves lie outside the raised bustle when the back tilts.
+       if(Wardrobe.current!=null&&Wardrobe.current.paired&&lean>0)dz+=lean*1.5f*ease((y-.15f)/.62f);
        if(Events.crimson&&Events.crimsonStole){
         float sweep=ease((y-.09f)/.33f);
         dz+=sweep*(.045f+.33f*max(0,lean));

@@ -1,13 +1,13 @@
 # Empress • component ledger
 
-`outfits/sv1/empress.json` · 63,540 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
+`outfits/sv1/empress.json` · 63,311 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
 
 Defaults — grand, gloves, outer, hat, veil
 
 | # | Part | Bone | On / off masks | Pass | Vertices | Quads | Motion (mass, k, drag, flex, flutter, start, end) |
 |---|---|---|---|---|---|---|---|
 |0|face|face|0 / 0|solid|609|560|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|1|fringe|head|0 / 0|solid|4872|4121|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|1|fringe|head|0 / 0|solid|4500|3892|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |2|updo|head|16 / 0|solid|14150|12339|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |3|tendrils|fringe|16 / 0|solid|1048|876|[0.88, 0.214, 0.57, 0.66, 0.6, -2.9, 1.4]|
 |4|crown|head|0 / 16|solid|4879|4189|[1, 0.3, 0.32, 0, 0, 0, 8]|

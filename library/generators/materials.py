@@ -60,6 +60,9 @@ def atlas(materials,res):
         elif spec["kind"].startswith("ob_"):
             from .obsidian import textile
             piece=textile(res=res-8,**spec)
+        elif spec["kind"].startswith("rc_"):
+            from .couturiere import textile
+            piece=textile(res=res-8,**spec)
         elif spec["kind"].startswith("sv_"):
             from .empress import textile
             piece=textile(res=res-8,**spec)

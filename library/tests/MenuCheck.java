@@ -58,7 +58,7 @@ public class MenuCheck extends WardrobeCheck.Scenario {
    if(a==b||Menu.person(a)==3||Menu.person(b)==3)continue;
    Menu.wear(a);Wardrobe.flip(Wardrobe.GRAND);int mine=items();
    Menu.wear(b);int other=items();Wardrobe.flip(Wardrobe.HAIR);
-   Menu.wear(a);assert items()==mine;Menu.wear(b);assert items()==(other^Wardrobe.HAIR);Wardrobe.flip(Wardrobe.HAIR);
+   Menu.wear(a);assert items()==mine;Menu.wear(b);assert items()==(Wardrobe.current!=null&&Wardrobe.current.paired?other:other^Wardrobe.HAIR);Wardrobe.flip(Wardrobe.HAIR);
    Menu.wear(a);Wardrobe.flip(Wardrobe.GRAND);
   }
   find("No outfit").click();assert !Events.worn;find("Done").click();assert screen()==null;

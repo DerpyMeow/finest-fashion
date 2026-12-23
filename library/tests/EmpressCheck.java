@@ -54,7 +54,7 @@ public class EmpressCheck extends WardrobeCheck.Scenario {
   d=Events.active.get(EntityRenderersEvent.AddLayers.current);
   step();press(Events.toggle);frame();press(Events.outfitKey);
   for(int i=0;i<ids.length;i++){press(Events.outfitKey);if(here())break;}
-  assert here()&&(ids.length==1||index==5&&ids.length==6):"Catalog order";
+  assert here()&&(ids.length==1||index==5&&ids[4].equals("accused")):"Catalog order";
   assert state()==START&&!Events.wearingFan()&&!current.couture&&current.rope==null&&!current.capelet&&!current.fur;
   assert has(GRAND)&&has(GLOVES)&&has(OUTER)&&has(HAT)&&has(VEIL)&&has(FAN)&&!has(HAIR);
   int plain=frame();press(Events.hairKey);assert frame()==plain;press(Events.hairKey);

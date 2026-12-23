@@ -14,67 +14,115 @@ def ease(t):
 
 # ---------------------------------------------------------------- face
 def portrait(n,color,closed):
-    """A new face on the shared eight-pixel square: long red eyes, level lids and a still mouth."""
+    """Painted in soft layers like the first accepted portrait: washes, then lids, iris and lashes as tapered brush strokes.
+
+    a is the distance from the middle of the face, so both halves match. Only the light falls from one side."""
     y,x=np.mgrid[:n,:n]/(n-1)
     X=(x-.5)*8;Y=y*8;a=abs(X)
     def mix(c,b,t):return c+(b-c)*np.clip(t,0,1)[...,None]
-    base=mix(rgb(color),rgb('#cf9ba4'),.22*(a/4)**4+.30*(1-y)**3+.20*y**14)
+    def tint(c):return rgb(c) if isinstance(c,str) else c
+    base=mix(rgb(color),rgb('#e3a7a0'),.20*(a/4)**4+.20*(1-y)**3+.16*y**12)
     def paint(c,t):
         nonlocal base
-        base=mix(base,rgb(c) if isinstance(c,str) else c,t)
+        base=mix(base,tint(c),t)
     def spot(dx,dy,w,h):return exp(-(dx/w)**2-(dy/h)**2)
-    def cut(t):return np.clip(.5+t*62,0,1)
-    def stroke(y0,start,end,weight,tint,opacity=1,taper=.57):
-        t=np.clip((a-start)/(end-start),0,1)
-        paint(tint,opacity*cut(weight*sin(t*pi)**taper-abs(Y-y0))*cut(a-start)*cut(end-a))
-    # Cool shade under the fringe, a trace of warmth on the cheek, a clean lit nose bridge.
-    paint('#c79aa8',.30*bell(Y-3.35,.62))
-    paint('#d98a90',.17*spot(a-2.45,Y-5.66,.95,.36))
-    paint('#fff6f0',.42*spot(X+.03,Y-5.45,.13,.42))
-    paint('#c58c8c',.34*spot(X-.19,Y-5.62,.10,.34))
-    paint('#a9646b',.50*spot(a-.10,Y-5.99,.085,.022))
-    paint('#fffaf4',.80*spot(X+.03,Y-5.82,.075,.075))
-    # Small closed mouth: dark rose, deeper upper lip, corners level.
-    s=a/.60;up=6.60+.018*cos(8.5*a)-.012*s*s
-    top=up-.105*np.maximum(0,1-s*s)**.8*(1-.34*bell(a,.085));bot=up+.150*np.maximum(0,1-(s/.86)**2)**.9
-    paint('#a63c50',.88*cut(Y-top)*cut(up-Y)*cut(.60-a))
-    paint('#c05766',.86*cut(Y-up)*cut(bot-Y)*cut(.54-a))
-    paint('#e9a0a2',.60*spot(X+.05,Y-6.695,.19,.026))
-    paint('#5d1c30',cut(.024*(1-s**4)-abs(Y-up))*cut(.62-a))
-    paint('#c58a8a',.42*spot(a,Y-6.90,.30,.05))
-    # Slim dark brows, one quiet angle at the inner end.
-    u=(a-1.88)/1.20
-    stroke(3.80-.20*u+.20*u*u+.05*u**3,.70,3.20,.060,'#2c2430',.95,.5)
-    # Long almond eye. The upper lid climbs outwards and flattens the iris.
-    paint('#a4606c',.30*spot(u-.15,Y-4.45+.22*u,1.0,.30))
-    tilt=-.215*u
-    lo=4.965+tilt+.335*np.maximum(0,1-u*u)**.85+.03*u
-    lid=np.maximum(0,1-u*u)**.62*(1+.10*u)
-    hi=4.965+tilt-.425*lid
-    stroke(hi-.175-.03*u,1.12,2.92,.020,'#8a5561',.78)
-    if closed:hi=4.99+.165*(1-u*u)+tilt
+    def cut(t,soft=1):return np.clip(.5+t*62/soft,0,1)
+    def curve(points,m=48):return path(np.array([[p[0],p[1],0] for p in points],float),m)[:,:2]
+    def brush(points,width,c,opacity=1,soft=1,across=None,fade=(0,0)):
+        """A stroke along a curve. width: half thickness along it. fade: share of each end that dissolves."""
+        q=curve(points);t=np.linspace(0,1,len(q));w=np.interp(t,np.linspace(0,1,len(width)),width)
+        H=a if across is None else across
+        pad=max(width)+.05*soft
+        box=(H>q[:,0].min()-pad)&(H<q[:,0].max()+pad)&(Y>q[:,1].min()-pad)&(Y<q[:,1].max()+pad)
+        if not box.any():return
+        P=np.stack([H[box],Y[box]],1);best=np.full(len(P),9.);at=np.zeros(len(P))
+        for k in range(len(q)-1):
+            d=q[k+1]-q[k];f=np.clip(((P-q[k])@d)/max(1e-9,d@d),0,1)
+            gap=np.hypot(*(P-q[k]-f[:,None]*d).T)-(w[k]+(w[k+1]-w[k])*f)
+            near=gap<best;best[near]=gap[near];at[near]=(t[k]+(t[k+1]-t[k])*f)[near]
+        ink=np.clip(.5-best*62/soft,0,1)*opacity
+        if fade[0]:ink*=ease(at/fade[0])
+        if fade[1]:ink*=ease((1-at)/fade[1])
+        layer=np.zeros((n,n));layer[box]=ink;paint(c,layer)
+    # Washes. Warm cheeks and lids, a light centre and gentle depth at the jaw.
+    paint('#ffe3d4',.55*spot(X,Y-5.2,1.5,2.2))
+    paint('#ea8f93',.26*spot(a-2.62,Y-5.50,.98,.42))
+    paint('#f4b3a6',.18*spot(a-2.30,Y-5.86,1.2,.60))
+    paint('#d99a94',.17*spot(a-3.95,Y-6.9,.85,1.5))
+    paint('#c98a94',.24*bell(Y-3.02,.62))
+    paint('#b9707e',.30*spot(a-2.15,Y-4.10,1.12,.36))
+    paint('#8d4a63',.20*spot(a-2.95,Y-4.24,.52,.30))
+    # Nose. One shaded side of the bridge, a lit tip and a short warm line.
+    paint('#d18d86',.24*spot(X-.23,Y-5.15,.12,.50))
+    paint('#e39a8f',.42*spot(X-.03,Y-5.77,.33,.20))
+    paint('#fff9f0',.60*spot(X+.05,Y-5.34,.070,.38)+.72*spot(X+.05,Y-5.67,.095,.105))
+    brush([(-.02,5.905),(.075,5.945),(.19,5.895)],[.004,.017,.004],'#a65c5c',.80,1.5,X)
+    paint('#b56c69',.30*spot(X+.17,Y-5.90,.055,.030))
+    # Mouth. Muted rose with soft borders. Only the parting is drawn.
+    s=np.clip(a/.56,0,1);seam=6.506+.026*cos(8.2*a)*ease((.46-a)/.2)-.024*s*s
+    top=seam-.100*(1-s*s)**.75*(1-.30*bell(a,.075));low=seam+.150*(1-s*s)**.80
+    paint('#d47a7c',.32*spot(X,Y-6.53,.60,.17))
+    paint('#b04a59',.74*cut(Y-top,4)*cut(seam-Y,2)*ease((.56-a)/.30))
+    paint('#ca6670',.66*cut(Y-seam,2)*cut(low-Y,6)*ease((.52-a)/.34))
+    paint('#ffe4dc',.62*spot(X+.05,Y-6.582,.150,.022))
+    brush([(0,6.523),(.10,6.497),(.24,6.503),(.40,6.494),(.55,6.478)],[.017,.017,.015,.012,.003],'#6a2135',.96)
+    paint('#bd7a74',.34*spot(X,Y-6.775,.27,.050))
+    # Brows. Slim, almost level, lifted towards the outer third.
+    line=[(.74,3.985),(1.26,3.815),(1.92,3.620),(2.56,3.490),(3.04,3.525),(3.40,3.665)]
+    brush(line,[.030,.066,.074,.062,.036,.004],'#5b4048',.50,3,None,(.30,.10))
+    brush(line,[.018,.050,.058,.047,.024,.003],'#2a2027',.93,1.4,None,(.26,0))
+    # Almond eye, narrower than the blonde portrait and lifted at the outer corner.
+    upper=[(.90,5.105),(1.20,4.835),(1.62,4.585),(2.12,4.430),(2.60,4.405),(2.94,4.475),(3.14,4.535)]
+    lower=[(.90,5.105),(1.24,5.195),(1.70,5.245),(2.20,5.180),(2.64,4.995),(2.95,4.750),(3.14,4.535)]
+    shut=[(.92,5.045),(1.26,5.115),(1.70,5.145),(2.20,5.080),(2.64,4.920),(2.95,4.715),(3.14,4.555)]
+    def level(points):
+        q=curve(points,90);return np.interp(a,q[:,0],q[:,1])
+    hi=level(upper);lo=level(lower)
+    brush([(1.22,4.610),(1.64,4.385),(2.14,4.230),(2.64,4.205),(3.06,4.290)],[.004,.013,.016,.013,.003],'#9a5660',.78,1.5)
+    if closed:
+        paint('#d79a92',.42*cut(Y-hi,8)*cut(level(shut)-Y,3)*cut(a-.92,6)*cut(3.08-a,6))
+        paint('#fff0e6',.34*spot(a-1.92,Y-4.68,.52,.16))
+        lid=shut
     else:
-        inside=cut(Y-hi)*cut(lo-Y)*cut(1-abs(u))
-        paint(mix(rgb('#fdf7f4'),rgb('#a78f9f'),exp(-np.maximum(0,Y-hi)*5.2)*.84),inside)
-        dx=a-1.86;dy=Y-4.862
-        r=np.hypot(dx/.97,dy)/.500;theta=np.arctan2(dy,dx)
-        iris=mix(rgb('#4d0a1a'),rgb('#a81e30'),(dy+.33)*1.9)
-        iris=mix(iris,rgb('#d8574a'),np.clip((dy-.03)*2.3,0,.78))
-        iris=mix(iris,rgb('#6e1022'),.36*bell(r-.80,.10)+.12*(1+cos(theta*21+3*r)))
-        iris=mix(iris,rgb('#eb9a6c'),.75*bell(r-.60,.15)*np.maximum(sin(theta*9+.5),0)**3*np.maximum(0,sin(theta)))
-        iris=mix(iris,rgb('#2c0713'),.94*cut(r-.915))
-        iris=mix(iris,rgb('#1b0510'),cut(.37-r))
-        paint(iris,inside*cut(1-r))
-        paint('#1e0913',.56*inside*exp(-np.maximum(Y-hi,0)*6.4))
-        for xx,yy,sz in [(-.17,-.15,.072),(.17,.19,.036)]:
-            paint('#fffaf6',cut(sz-np.hypot(dx*np.sign(X)-xx,dy-yy))*inside)
-        stroke(lo,1.25,3.05,.017,'#8a4f5c',.85)
-    stroke(hi-.035,.74,3.06,.085,'#1d1420',1,.42)
-    # Tapered outer lashes only. The lower lid stays clean.
-    paint('#1d1420',cut(.105-.25*(a-2.92)-abs(Y-(4.735-.52*(a-2.92))))*cut(a-2.86)*cut(3.36-a))
-    for x0,slope,end in ((2.56,1.05,.20),(2.76,.88,.26)):
-        z=(x0-1.88)/1.20;y0=(4.99+.165*(1-z*z) if closed else 4.965-.425*(1-z*z)**.62)-.215*z
-        stroke(y0-.05-slope*(a-x0),x0-.03,x0+end,.030,'#1d1420')
+        inside=cut(Y-hi)*cut(lo-Y)*cut(a-.90)*cut(3.14-a)
+        depth=np.maximum(0,Y-hi)
+        paint(mix(mix(rgb('#fffaf3'),rgb('#e9c9c6'),.45*spot(a-.98,Y-5.05,.22,.16)+.35*bell(a-3.0,.22)),rgb('#9c8193'),.80*exp(-depth*6.2)),inside)
+        # Iris: dark wine rim, ruby body, warm lower light, fibres and a clear pupil.
+        dx=a-1.94;dy=Y-4.835
+        r=np.hypot(dx/.985,dy)/.525;th=np.arctan2(dy,dx)
+        fibre=.5+.5*cos(th*37+2.6*sin(5*th)+3*r);wide=.5+.5*cos(th*13+1.1+1.7*sin(3*th))
+        iris=mix(rgb('#560a1d'),rgb('#b0203a'),(dy+.36)*1.75)
+        iris=mix(iris,rgb('#e0606a'),.86*ease((dy-.02)/.44)*(.72+.28*wide))
+        iris=mix(iris,rgb('#7c1229'),.42*fibre*ease((r-.36)/.22)*ease((1.02-r)/.24))
+        iris=mix(iris,rgb('#f39a8c'),.62*wide**3*fibre*bell(r-.63,.20)*ease((dy+.10)/.34))
+        iris=mix(iris,rgb('#6b0c22'),.62*bell(r-.44,.085))
+        iris=mix(iris,rgb('#2b0613'),.94*ease((r-.80)/.17))
+        iris=mix(iris,rgb('#1c0410'),cut((.375-r)*.545,1.6))
+        paint(iris,inside*cut((1-r)*.545,1.3))
+        paint('#f8b7ab',.70*inside*bell(r-.735,.050)*ease((sin(th)-.42)/.40))
+        paint('#1f0813',inside*(.72*exp(-depth*7.5)+.20*exp(-depth*2.6))*cut((1-r)*.545,1.3))
+        # Catchlights share one light, on the wearer's right, in both eyes.
+        side=dx*np.sign(X)
+        paint('#fffaf5',inside*cut(1-np.hypot((side+.185)/.112,(dy+.165)/.132),9))
+        paint('#fff1ec',.95*inside*cut(.044-np.hypot(side+.045,dy+.045),1.2))
+        paint('#ffe6e0',.90*inside*cut(.054-np.hypot(side-.215,dy-.185),1.4))
+        # Lower lid: a warm broken line, a light rim and a few short lashes.
+        brush([(1.30,5.210),(1.70,5.250),(2.20,5.186),(2.64,5.004),(2.96,4.755)],[.003,.013,.019,.023,.014],'#8a4650',.86,1.4,None,(.35,0))
+        paint('#fff3ea',.38*bell(Y-lo-.060,.034)*(a>1.2)*(a<2.7))
+        for x0,y0,x1,y1 in ((2.36,5.135,2.48,5.262),(2.58,5.040,2.73,5.155),(2.78,4.910,2.95,5.005)):
+            brush([(x0,y0),((x0+x1)/2+.012,(y0+y1)/2-.012),(x1,y1)],[.015,.011,.002],'#5a2c38',.88)
+        lid=upper
+    # Upper lid. It opens thin at the tear duct, swells past the iris and leaves in one lifted wing.
+    end=(3.50,4.160) if not closed else (3.48,4.300)
+    brush(lid[:-1]+[(3.17,lid[-1][1]-.035),end],[.010,.024,.041,.050,.058,.066,.054,.003],'#4b1f2b',.80,2.4)
+    brush([(p[0],p[1]-.016) for p in lid[:-1]]+[(3.18,lid[-1][1]-.045),end],[.006,.021,.037,.045,.052,.058,.045,.002],'#1b1118')
+    # Separate lashes. Each has its own length and bend.
+    top=curve(lid,90)
+    for x0,dx1,dy1,w in ((2.02,.035,-.105,.017),(2.24,.075,-.165,.021),(2.45,.125,-.205,.024),(2.64,.180,-.245,.026),(2.82,.245,-.255,.027),(2.98,.315,-.225,.026)):
+        y0=np.interp(x0,top[:,0],top[:,1])-.020
+        if closed:dx1,dy1=dx1*1.05,.36*abs(dy1)+.045
+        bend=.030 if not closed else -.02
+        brush([(x0,y0),(x0+.62*dx1+bend,y0+.46*dy1),(x0+dx1,y0+dy1)],[w,.70*w,.002],'#1b1118')
     return np.dstack((base,np.full_like(x,255))).clip(0,255).astype('uint8')
 
 # ---------------------------------------------------------------- textiles
@@ -329,21 +377,26 @@ def glove(side=1):
 
 # ---------------------------------------------------------------- hair
 def fringe():
-    """Fine straight fringe. Thin tapered sections leave a soft centre peak and end just above the lashes."""
-    tips=[(-3.62,-3.05,.84),(-3.24,-3.86,.98),(-2.76,-4.30,1.0),(-2.26,-4.02,.95),(-1.74,-4.42,1.0),(-1.20,-4.10,.95),(-.68,-3.86,.90),(-.20,-4.24,.80),
-          (.28,-3.74,.80),(.78,-4.18,.92),(1.30,-4.40,1.0),(1.84,-4.04,.95),(2.36,-4.36,1.0),(2.86,-4.00,.98),(3.32,-3.62,.92),(3.70,-2.90,.78)]
-    for i,(x,y,wide) in enumerate(tips):
-        t=abs(x)/3.7;s=np.sign(x);k=sin(2.3*i+.7)
-        q=[[.10*x,-8.92,-.35+.10*k],[.34*x,-9.14+.20*t*t,-2.15+.35*t],[.63*x,-8.62+.22*t*t,-3.62+.45*t*t],[.84*x+.05*k,-7.52+.10*t,-4.24+.50*t**3],
-           [.97*x+.04*k,-6.20,-4.40+.50*t**3-.05*k],[x+.05*s,-5.05,-4.32+.46*t**3-.05*k],[x+.06*k-.03*s,y+.42,-4.16+.44*t**3],[x+.13*k-.06*s,y,-4.06+.46*t**3]]
-        m=lock(q,np.array([.20,.46,.52,.45,.38,.28,.13,.005])*wide,28,flat=.40,twist=.16*k,sides=8)
-        v=m.vertices;blend=np.clip((-v[:,1]-4.6)/2.2,0,1)
-        v[:,5:]=unit(v[:,5:]+blend[:,None]*np.array([x*.10,-.50,-1.0]))
+    """Soft straight fringe of broad sculpted locks. They leave an off-centre part together and overlap down to the brow."""
+    part=.62
+    # Wide shaded under-locks close the forehead behind the visible ones.
+    for i,(x,y) in enumerate([(-3.05,-4.75),(-1.72,-5.05),(-.36,-4.85),(1.05,-5.10),(2.48,-4.80)]):
+        d=x-part;t=abs(x)/3.7
+        q=[[part+.12*d,-8.78,-.5],[part+.42*d,-8.93+.16*t*t,-2.25+.35*t],[part+.72*d,-8.36+.2*t*t,-3.52+.42*t*t],[part+.93*d,-7.2,-4.02+.48*t**3],[x,-5.95,-4.14+.46*t**3],[x+.05,y,-4.00+.44*t**3]]
+        m=lock(q,[.3,.66,.88,.98,1.0,.94,.70,.36,.02],20,flat=.20,sides=8)
+        yield 'wine',m
+    # Tip, height, bow and width. Neighbours differ in reach, so no two gaps match.
+    tips=[(-3.70,-2.30,.16,.84),(-3.12,-3.62,.34,1.04),(-2.40,-4.38,.42,1.12),(-1.66,-4.10,.38,1.06),(-.92,-4.52,.34,1.04),(-.26,-3.92,.28,.94),
+          (.46,-4.40,-.16,.92),(1.16,-4.12,-.32,1.06),(1.96,-4.52,-.40,1.12),(2.72,-4.06,-.40,1.08),(3.34,-3.30,-.30,.94),(3.76,-2.10,-.16,.80)]
+    order=[1,3,5,7,9,0,2,4,6,8,10,11]
+    for i in order:
+        x,y,bow,wide=tips[i];d=x-part;t=min(1,abs(x)/3.7);k=sin(2.3*i+.7);lift=.10*(i%2)
+        q=[[part+.10*d,-8.90,-.40],[part+.37*d,-9.10+.20*t*t,-2.20+.35*t],[part+.68*d,-8.56+.22*t*t,-3.68-lift*.6+.46*t*t],[part+.90*d-.25*bow,-7.42+.08*t,-4.32-lift+.50*t**3],
+           [x-.62*bow,-6.20,-4.50-lift+.50*t**3],[x-.78*bow,.5*y-3.02,-4.46-lift+.46*t**3],[x-.42*bow,y-.42,-4.27-.5*lift+.44*t**3],[x+.62*bow,y+.10,-4.08+.46*t**3]]
+        m=lock(q,np.array([.20,.42,.57,.66,.70,.70,.66,.58,.46,.31,.15,.006])*wide,30,flat=.30,twist=.14*k,sides=9,polish=.42)
+        v=m.vertices;f=np.clip((-v[:,1]-4.3)/2.2,0,1)
+        v[:,5:]=unit(v[:,5:]+f[:,None]*np.array([x*.10,-.46,-.80]))
         yield 'berry',m
-    # See-through hairs between the sections.
-    for i,(x,y) in enumerate([(-2.95,-3.42),(-1.92,-3.60),(-.86,-3.66),(.10,-3.55),(1.12,-3.62),(2.18,-3.52),(3.14,-3.30)]):
-        t=abs(x)/3.7;k=cos(2.1*i)
-        yield 'berry',lock([[.80*x,-7.7,-4.02+.2*t],[.95*x+.06*k,-6.5,-4.50+.46*t**3],[x+.08*k,-5.3,-4.45+.44*t**3],[x-.05*k,-4.3,-4.26+.42*t**3],[x+.12*k,y,-4.12+.42*t**3]],[.05,.11,.10,.06,.004],20,sides=5)
 
 def temple(q,w,s,n=30,flat=.42,twist=.3,sides=8,mat='berry'):
     return mat,lock(np.array(q,float)*[s,1,1],w,n,[0,0,1],flat,twist*s,sides)

@@ -12,3 +12,5 @@ Reference panels disagreed on how much hair was pinned. Rose uses a half-up read
 
 ## Empress
 The knot sits higher and further forward than Court's, so a separate seat closes the middle of the scalp under it. The jaw plane and rear skull are tucked in at the back, because their corners show from above on a bare neck. Headpiece, bun and loose curls share one switch with the long hair. The fringe is common to both, so the face never changes.
+## Couturiere
+Court's updo in champagne tones, with `temples` over it. Rudbeckia's portrait has square upper corners that Penelope's does not, so the corners need these broad locks. `taper` brings blunt strand roots to a point and `thin` halves the dense panels below the locks. The hat and updo are one switch. Without them the shared long waves are drawn unchanged, and one line in FinestFashion.java swings them back in a crouch for this outfit only.

@@ -2,7 +2,7 @@
 
 **A client-side wardrobe mod for Minecraft Java 1.20.1 on Forge 47.**
 
-Finest Fashion turns your player into an elegantly dressed manhwa lady. It adds eight detailed outfits for three characters, with flowing gowns, long hair, expressive faces and folding fans. It is purely cosmetic and never changes gameplay or combat.
+Finest Fashion turns your player into an elegantly dressed manhwa lady. It adds nine detailed outfits for three characters, with flowing gowns, long hair, expressive faces and folding fans. It is purely cosmetic and never changes gameplay or combat.
 
 The models follow your normal player movement, so they walk, turn, crouch, swim and ride with you. They look best in third person (**F5**), and your first-person hand wears the matching sleeve or glove.
 
@@ -18,6 +18,7 @@ The models follow your normal player movement, so they walk, turn, crouch, swim 
 | **Celestial Duchess** | Penelope | Tiered night-sky gown with twinkling stars, a jeweled comb and pinned-up hair |
 | **The Accused Duchess** | Penelope | Black pleated dress with a pinstripe waistcoat, ruffled jabot and long loose waves |
 | **The Crimson Empress** | Seraphina | Strapless crimson gown whose layered folds darken to near-black, with a sculptural headpiece, dark jewelry and opera gloves |
+| **The Rose Couturière** | Rudbeckia | Blush couture gown with a jeweled corset, puffed taffeta sleeves, silver-embroidered drapery on one side, organza tiers on the other and a flowered straw hat |
 
 ## Features
 
@@ -27,7 +28,7 @@ The models follow your normal player movement, so they walk, turn, crouch, swim 
 - **Folding fans.** The aristocratic outfits have a fan with four poses: closed, open, covering the face and waving.
 - **Mix of options.** Change the skirt length on every outfit and the hairstyle on most. Gloves, outerwear, headwear, veils and pendants are available where they suit the look.
 - **Wrist rope.** The Accused Duchess has an optional decorative rope with its own pose. It is only visual.
-- **Paired hairstyles.** The Crimson Empress wears a pinned-up bun with her headpiece and long loose hair without it.
+- **Paired hairstyles.** The Crimson Empress wears a pinned-up bun with her headpiece and long loose hair without it. The Rose Couturière wears her hair up under the hat and in long waves without it.
 
 ## Controls
 
@@ -47,14 +48,15 @@ Press **O** for the wardrobe menu, or use the keys directly. You can rebind them
 | **Y** | Headwear |
 | **I** | Veil or pendant |
 
-A few keys do something different on The Crimson Empress:
+A few keys do something different on The Crimson Empress and The Rose Couturière:
 
-| Key | Action on The Crimson Empress |
-|---|---|
-| **G** | Skirt: grand train or practical length |
-| **Y** | Headpiece and bun, or long loose hair |
-| **N** | Earrings |
-| **I** | Necklace |
+| Key | The Crimson Empress | The Rose Couturière |
+|---|---|---|
+| **G** | Grand train or practical length | Grand train or practical length |
+| **Y** | Headpiece and bun, or long loose hair | Hat and updo, or long waves |
+| **N** | Earrings | Earrings |
+| **I** | Necklace | Necklace |
+| **U** | Opera gloves | Sheer lace gloves |
 
 Some options do nothing on outfits that don't have that item. The menu grays them out.
 

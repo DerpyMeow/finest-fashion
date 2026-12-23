@@ -1,0 +1,915 @@
+FINEST FASHION
+COMBINED IMPLEMENTATION BRIEF
+PART A: SV1.1 — THE CRIMSON EMPRESS / SERAPHINA BEAUTY REFINEMENT
+PART B: THE ROSE COUTURIERE — NEW ELISE OUTFIT
+For Claude Code, using the owner's CURRENT local Finest Fashion repository.
+Minecraft Java 1.20.1 / Forge 47 client-side cosmetic wardrobe (verify local build).
+Approved planning handoff, not a request to rewrite the whole mod.
+
+======================================================================
+0. READ FIRST: TWO SPECIFIC TASKS, ONE CUMULATIVE RELEASE
+======================================================================
+
+The owner wants both changes in one implementation session and a single
+newest working JAR. They are entirely different tasks. Keep their scopes
+separate and verify each internally before the final cumulative build.
+
+A. Seraphina (existing SV1 Crimson Empress): improve the face and bangs,
+   with only tightly scoped secondary hair and necklace detailing.
+   The gown, train, colors, gloves, fan, headpiece, body proportions and
+   established animations are already successful. Do not remake them.
+
+B. Elise (new Rose Couturiere): create an extravagant original
+   blush-pink couture-inspired outfit using the supplied reference
+   photos. Reuse the actual accepted Elise/blonde avatar face and
+   established body, and repurpose the approved sculpted updo with a
+   champagne-blonde palette. Make the gown and its millinery the main
+   new technical/artistic work.
+
+The user was disappointed by the earlier realistic Anok experiments
+and the initial Seraphina face. The successful square anime-style
+Minecraft hybrid avatars are the standard. Never interpret luxury,
+maturity, sharper facial features or more visual detail as a reason to
+create a realistic head, human-sized head-to-body ratio, realistic
+anatomical facial mesh, different body, miniature runway figure, or an
+unrelated rendering system.
+
+Do not reintroduce Anok to the active wardrobe or change any previous
+approved outfit just because a common generator is convenient to edit.
+All old accepted faces, hairstyles, animations and garment resources
+must remain available unchanged. The only authorized existing appearance
+changes are SV1.1. Add the new Elise outfit after the existing wardrobe
+entries, retaining stable IDs/configuration. Use the actual next Elise
+wardrobe code in the current project; "Rose Couturiere" is the working
+display name, not permission to renumber an existing outfit. The two
+tasks are compatible but should have independent recipes and assets.
+
+Read AGENTS.md, CLAUDE.md, README, instruct/, library/ and build-log/.
+The user's local repository is authoritative; it may have evolved far
+beyond the original exported kit. Inspect the most recent version
+before changing anything. Do not replace it with an old export.
+Check git status and preserve unrelated edits. Keep the actual mod ID,
+loader, build tooling, key bindings, wardrobe configuration semantics
+and existing performance conventions. No UI work, gameplay, powers,
+server changes or equipping cutscenes.
+
+Design goal: unmistakably aristocratic, original stylized game assets.
+Use the visual vocabulary of the couture photos as garment inspiration,
+not imported face photographs, copied third-party game assets or an
+exact real-person likeness. Design original embellishment motifs, fold
+contours and millinery details within the established house style.
+
+======================================================================
+1. INPUT REFERENCE INDEX (OWNER'S reference/latest/)
+======================================================================
+
+Put this file in instruct/ or point Claude to it. Read the actual
+pictures in reference/latest/ before generating. The files may have
+been renamed locally; identify them visually rather than assuming
+every filename remains unchanged.
+
+SV1.1 existing Crimson Empress feedback screenshots:
+ image(20261223-064025).webp
+ image(20261223-064033).webp
+ image(20261223-064042).webp
+ image(20261223-064240).webp
+ image(20261223-064308).webp
+ image(20261223-064421).webp
+ These document the first SV1 build and include the comparison of
+ faces. The user judged the dress successful; face and bangs are
+ the primary problems. Do not use the red outfit screenshots as
+ instructions to reconstruct the entire gown.
+
+SV1 long-hair feedback:
+ image(20261223-064532).webp
+ image(20261223-064642).webp
+ image(20261223-064652).webp
+ The long hairstyle looks considerably better as a whole. It also
+ distracts from the weak shared fringe and face. Preserve its main
+ length, shape, volume and waves; improve the transition at the roots
+ and fringe only.
+
+Earlier Seraphina art direction:
+ image(20261223-060230).webp — black-haired, red-eyed illustrated
+ aristocratic woman; inspiration for original sharp, composed face.
+ image(20261223-060031).webp — accepted blonde in-game face; benchmark
+ for stylization, detail, shading and proportions.
+ image(20261223-060323).webp — sculpted flowing blonde hair; useful
+ construction reference. The accepted in-game assets are authoritative.
+
+Rose Couturiere couture references:
+ image(20261223-064812).webp — front/three-quarter full view: raised
+   tilted hat, bejeweled bodice, waist swag, exaggerated sleeves,
+   embroidered side drapes and tiered opposing skirt.
+ image(20261223-064842).webp — runway full-front composition: full
+   gown radius, relatively exposed hands, slightly off-center
+   center-front seam and overall balance.
+ image(20261223-064900).webp — most useful close construction view:
+   fitted silver-decorated corset, enormous pinched sleeve folds,
+   gathered waist peplum, distinct broad embroidered satin panels
+   versus many fine pleated translucent skirt flounces.
+ image(20261223-064914).webp — clear full view and material details:
+   champagne/blush tilt hat with flower clusters and concentric
+   millinery ridges, neckline jewelry, tulle/organza over satin,
+   billowing folded asymmetric hem.
+ image(20261223-064932).webp — side view: sleeve attachment, folded
+   hanging satin swags, considerable lower skirt volume. Explains
+   why the decorated side needs actual depth and not flat decals.
+
+Hair construction and palette:
+ image(20261223-065759).webp — approved blonde long hair from behind:
+   smooth lock paths, overlapping sculptural strands and gold tones.
+ image(20261223-065808).webp — approved magenta updo from behind:
+   compact smoothly sculpted gathered bun, crossing/twisting
+   sculpted locks, tapered side curls. Reuse this UPDO CONSTRUCTION
+   in champagne blonde; do not keep the magenta/pink coloring.
+
+The exact rear construction of the pink dress is not established by
+the photographs. Our proposed rear bustle and optional train, optional
+fan/gloves/necklace/earrings and paired hairstyle selection are original
+wardrobe design decisions. Do not pretend they are shown in the photos.
+The silhouette and materials of this reference set supersede generic
+"pink princess dress" ideas.
+
+======================================================================
+PART A — SV1.1: BEAUTY REFINEMENT ONLY
+======================================================================
+
+2. PROTECT THE SUCCESSFUL FIRST BUILD
+
+The owner explicitly says the face and cheap-looking bangs ruin the
+couture effect. The long hairstyle is much better, probably in part
+because it draws attention away from those issues. The goal is to
+make the ceremonial updo version beautiful even without the fan.
+Do not hide the face behind additional hair, hat ornaments or a fan.
+
+Treat the local SV1 build as approved for its:
+ - cascading original burgundy-to-black skirt and layered fabric;
+ - fitted red bodice and floor-length silhouette;
+ - grand/practical train geometry and motion;
+ - headpiece, black opera gloves, red fan and existing poses;
+ - square anime hybrid head/body dimensions;
+ - basic updo shape and alternative long-hair silhouette.
+
+Retain these exact meshes/materials/settings. A tiny necklace detail
+pass is permitted only after the face and fringe are satisfactory.
+No skirt re-generation redesign, palette shift, new ornaments, run
+animation overhaul or camera/scale adjustments. If regenerating the
+whole asset pipeline is necessary for packaging, compare untouched
+parts against the previous build to ensure no accidental changes.
+
+3. FACE: RECREATE THE PAINTING, NOT THE HEAD
+
+The current face is not refined enough. The user likes Elise's
+already successful face much more. The correct solution is to examine
+the ACTUAL accepted Elise facial texture, eyelash artwork, iris
+construction, tonal range, dimensions, location of facial features,
+UV layout and how it renders in game. Use that existing artwork as
+the craftsmanship template, not the failed SV1 texture as a template
+for merely darkening pixels. The character must still be distinctly
+Seraphina, not Elise with black hair.
+
+Keep the existing head mesh, UV layout, proportions, texture/atlas
+resolution and skin interfaces; if the established face uses a larger
+portrait tile, match that intentional quality instead of a low-res
+fallback. Do not invent realistic face geometry or a new head rig.
+
+Create an original face with the same compositional sophistication as
+Elise but a cooler, mature villainess identity:
+ - Eyes: almond-shaped, a bit narrower with a subtle upward sweep
+   toward the outer corner. Keep enough vertical opening and negative
+   space to remain expressive at F5 distance. Not gigantic surprised
+   pupils, thick angry rectangles or flat crimson disks.
+ - Irises: deep wine outer ring, a medium ruby-red body with varied
+   fine radial detail, muted crimson/rose inner gradient, defined
+   dark pupil and a small clear catchlight. Subtle darker upper iris
+   shading as from the upper eyelid. Avoid pure neon red, glow or
+   completely flat fills. Use the accepted face's existing iris
+   construction and comparable texture resolution as a reference.
+ - Upper lids: fine dark tapered shape, clean separated lashes,
+   graceful longer lashes near outer corner. Vary lash length and
+   direction, don't simply draw a thick black band across each eye.
+ - Lower lids: subtle warm rose/neutral shading and occasional
+   delicate lashes. Preserve the established illustrative style.
+ - Sclera: softly ivory, shaded at upper edge, no gray muddy eyes.
+ - Eyebrows: narrow, dark, carefully shaped, slightly angled but
+   not an exaggerated V scowl. They should contribute to the
+   expression and remain legible beneath the improved fringe.
+ - Complexion: preserve skin tone consistency with neck/arms, softly
+   porcelain with subtle warm-pink cheek and nose shading. Avoid the
+   flat gray or chalk-white look of the current face. Under-eye and
+   cheek shadows should be restrained, with balanced midtones.
+ - Nose: delicate illustrated suggestion of bridge and tip, fine
+   warm/cool values. No thick black outline, protruding 3D nose or
+   photorealistic nose contour.
+ - Mouth: small but artistically defined muted rose/red lips, a
+   restrained mouth line, softer lower lip light and faint shadow
+   under it. Neutral, dignified expression. No enormous pout,
+   caricature smirk or lipstick block.
+
+Use the successful portrait generation code where possible (face
+part placement, layered painting, antialiasing and texture sampling),
+but design new art. Match expression and facial identity across
+blink texture frames; adapt blink by closing the new eye shape
+instead of reusing an old unmatched eyelid. Preserve portrait alpha,
+face plane depth and neck/skin connection. Inspect the resulting
+portrait at native size and when rendered on the actual 3D head,
+in plain lighting, with no headpiece shadow hiding it.
+
+The user wants sharp, beautiful, intimidating aristocratic features,
+not an angry caricature or another generic anime face. Quality
+standard is the ACCEPTED Elise portrait. If it is unclear which local
+character ID corresponds to that blonde face, inspect the actual
+rendered sprites and the screenshot rather than trusting a guessed
+internal name. Do not modify the original Elise asset itself.
+
+4. FRINGE: COMPLETE GEOMETRY RECONSTRUCTION IN BOTH HAIR STATES
+
+The thin pointed strips across Seraphina's forehead are the biggest
+hair problem. They look like dangling plastic spikes rather than
+carefully sculpted hair. Rebuild the shared fringe using the
+successful blonde avatar's bangs construction as an actual code/mesh
+benchmark. Do not duplicate the old spike count and simply change
+the texture.
+
+A. Shape:
+ - ~8–12 primary visible shaped locks as a starting point, with a few
+   fine secondary pieces only if useful. No repeated thin rigid strips.
+ - Broader roots smoothly wrapped over the scalp, with broad curved
+   faces, tapered tips and gentle asymmetry. Locks blend and overlap.
+ - Slightly off-center part or lightly irregular straight fringe.
+   Do not turn it into a massive center-part curtain unless that fits
+   the approved black-haired reference. Preserve some forehead/eyebrow
+   exposure. The eyes must not be obscured by longest tips.
+ - Each main lock should be a continuous sculpted swept section.
+   Start embedded tangentially within the hair cap; emerge smoothly
+   into visible volume; taper the final 20–30% along a natural arc.
+   Roots must not look like separately glued-on strips.
+ - Subdivide at visible curvature changes, not at arbitrary high
+   density. Use continuous smooth normals, coherent cross-section and
+   UV mapping following strand direction. Avoid chunky cylinders,
+   literal horns, straight pointy wedges and flat paper planes.
+ - Keep clearance from face, eyebrows and upper eyelids; avoid
+   embedding the tips into face texture plane. Crouch/look-up must
+   not cause scalp gaps or bangs detachment.
+ - Back of each fringe lock terminates within the existing hair
+   volume. Inspect top, side, front and low angle.
+
+B. Color / shading:
+ - Dominant hair is deep black/espresso with restrained cool plum
+   nuance, not gray, fully purple, uniformly pure black or shiny
+   plastic. Keep the black identity.
+ - Suggested initial swatches: root #101017, body #1C1923,
+   highlight #312A3A, sparse soft highlight #43394B. Adjust to the
+   accepted existing SV1 blacks so roots and locks match.
+ - Use controlled broad directional highlights running along curved
+   lock paths, small darker seams and fine strand hints rather than
+   horizontal bands or noisy repetitive stripes.
+ - Avoid over-bright highlights or exaggerated facets. The point is
+   natural depth in the stylized mesh, not realistic strands rendered
+   individually. Keep the material faithful to the existing hair
+   except for necessary refined shading around the new fringe.
+
+C. Preserve the two existing hairstyles:
+ - Ceremony: keep sculpted bun/updo geometry, main shape and dramatic
+   red/black ornamental headpiece; only adjust root blend/overlap
+   where required to integrate the new fringe.
+ - Long hair: the owner likes its volume, length, contour and waves.
+   Keep these. Adjust fringe/crown contact and, if clearly necessary,
+   small highlight consistency changes. Do not start another long
+   hair redesign or change its length.
+ - Use the exact same refined face and coherent fringe language in
+   both states. Ensure toggle has no missing materials, orphaned
+   headpiece parts or residual hair collision.
+
+5. OPTIONAL MINOR JEWELRY FINISH
+
+The existing necklaces may benefit from subtle real link relief or
+fine silver/gunmetal link highlights, but this is strictly secondary
+to face and fringe. Preserve their spacing, delicate scale and
+attachment. Add only small dimensional detail, not huge obsidian
+stones, bright chunky chain links, new gems or a changed necklace
+silhouette. If this would require renderer changes or risk the good
+outfit, leave jewelry exactly as it is. No other clothing edits.
+
+6. SV1.1 GATE BEFORE PART B
+
+Render/inspect the real generated assets with the updo enabled and
+fan OFF as the primary approval view. Front portrait and close side
+view, plus ordinary full body at F5 distance. Then inspect long hair
+with fan off, and the usual toggles with fan on. Do not declare
+the problem solved if only the flattering long-hair/fan view works.
+
+Acceptance:
+ [ ] Square anime head/body are unchanged.
+ [ ] New face matches the accepted Elise quality and is clearly a
+     different, red-eyed black-haired character.
+ [ ] All expression/blink frames and seams are coherent.
+ [ ] Bangs look sculpted, broad at roots, tapered, soft and seamless.
+ [ ] Both hairstyles retain their original successful silhouettes.
+ [ ] Headpiece, gown, train, gloves, fan and all original SV1 poses
+     still work and their protected assets remain unchanged.
+ [ ] No accidental change to Elise or other approved characters.
+
+======================================================================
+PART B — ROSE COUTURIERE: ELISE'S NEW COUTURE WARDROBE ENTRY
+======================================================================
+
+7. CHARACTER AND HAIR: REUSE WHAT ALREADY WORKS
+
+This is another outfit for Elise, not a new face development project.
+Use the EXACT accepted Elise facial texture/profile and blink artwork
+unchanged, as well as her successful square Minecraft anime head and
+normal hybrid body. Do not attempt to improve it in the same pass!
+Do not copy the failed AV body or use the revised Seraphina face.
+If naming in the current project differs from conversation naming,
+identify the user's approved blonde face from the actual asset and
+screenshot. Reuse the correct model/portrait and maintain its original
+ID and usage in previous outfits.
+
+The hair is champagne blonde, with two well-integrated states:
+ - Hat ON: use the sculpted gathered bun/updo shown in 065808 (the
+   screenshot has magenta hair but its GEOMETRY is the benchmark).
+   Clone/parameterize the existing proven updo generator/mesh, retain
+   its crown wrapping and gathered crossing locks, recolor ALL hair
+   material regions to the successful champagne-blonde palette from
+   Elise/Ruby. Include restrained loose curls near temples/ears and
+   optional tiny tendrils, keeping the face readable.
+ - Hat OFF: approved flowing blonde hairstyle as seen in 065759.
+   Reuse the existing high-quality mesh, material and movement as
+   appropriate; no need to rebuild long-hair system. Long hair should
+   flow behind shoulders and reach its established lower back/hip
+   height, not the floor. Adjust only local clearance if the unusually
+   large sleeves require it. Preserve proven good fringe volume,
+   overlap, scalp coverage and soft gold strand shading.
+
+No recoloring or modification of shared original magenta updo or
+blonde face textures for existing outfits. Generate separate variant
+materials/asset references. Check atlas merge behavior so generated
+new hair materials are not overridden by a default source profile.
+Keep headpiece and both hair meshes as separable components internally,
+but the existing hat toggle pairs updo+hat with the long-hair version.
+The user wants the future ability to mix and match; no menu now.
+
+8. VISUAL SIGNATURE
+
+The outfit should evoke highly elaborate, aristocratic blush-pink
+historical fantasy couture. It is extravagance through fabric construction,
+embroidered satin, translucent pleated organza, densely refined silver
+corset embellishment and a tilted flowered hat. Not another plain
+pink bell-shaped princess gown, a recolor of Rose Princess, or three
+giant bow-shaped boxes glued onto existing geometry.
+
+The most important feature is asymmetry, clearly visible from front
+and oblique angles:
+  * Photo/viewer LEFT corresponds to the model's right side in an
+    approximately frontal picture: broad satin bows, gathered swags,
+    embroidered hanging flap ends and deep sculptural folds.
+  * Photo/viewer RIGHT (wearer's left): multiple cascading pleated
+    organza flounces; softer, finely translucent overlapping edges.
+  * Front center: vertical pulled satin/tulle drape and the transition
+    between the two skirt constructions.
+  * Rear: coherent continuation into full gathered skirt/bustle and
+    an optional sweeping train (original interpretation).
+
+Use this orientation after confirming the actual model's coordinates.
+If current mesh basis reverses signs, correct the mapping. Do not
+mirror the asymmetry accidentally. Embellishment placements differ,
+but both sides must still be one believable garment. Keep the
+underskirt subtly irregular, not a perfectly radial party skirt.
+
+Make this an especially grand, broad gown; the sleeve width and full
+skirt form should be its signature. The wearer maintains our usual
+body proportions. The extra width comes from the cut and folded
+fabric, not body scale or arbitrary shoulder enlargement. Baroque
+density is appropriate here, but it must remain focused: craftsmanship,
+large readable shapes first, refined details second.
+
+9. BODICE — FITTED, EMBROIDERED, OFF-SHOULDER
+
+A sculpted, fitted pink corset rises to a mostly straight/slightly
+curved neckline below the exposed shoulder line. Underlying opaque
+pink body coverage and off-shoulder fitted upper sleeve roots.
+Adapt it to accepted torso and arm anchors; do not model realistic
+body anatomy or anatomical compression. Keep a natural hybrid torso.
+A slight upper curve, refined waist seams, narrow skirt attachment and
+structured vertically shaped paneling make the fitted top feel tailored.
+
+Reference 064900/064914: ornate floral and scroll-like silver textile
+decoration, bright fine edging at the neckline, swooping strands
+across the front and small concentrated ornament at the waist.
+Translate those ideas into ORIGINAL embroidery motifs. Use:
+ - Fine silver/champagne accent along neckline, not a thick metal rim.
+ - Subtle vertical seaming/boning detail, tonal panels.
+ - Asymmetric small floral, leaf and curling vine motifs in silver
+   thread over blush satin; varied scale, fine and deliberately placed.
+ - A few graduated U/V-shaped draped crystal bead strands anchored near
+   upper corners or focal brooch points, following the front surface
+   where appropriate. No floating chains, glass blocks or massive gems.
+ - Refined small waist focal point tying the corset to the gathered
+   peplum. Make the primary design readable even when hand fan is on.
+
+Use the successful Celestial Duchess embroidery/material methods and
+texture-space highlights for most fine detail. A limited number of
+small 3D bead accents at important anchors may add glints and depth.
+Do not send thousands of tiny individual cubes to the renderer.
+Embroidery is not the same as covering all skin and fabric in noise.
+Keep some uninterrupted satin around seams and panels so the lovely
+blush tone remains visible. Use the existing controlled sparkle/glint
+implementation only if already performant; no particles, emissive
+neon, strobing, or new shader dependency. Render beautifully in
+ordinary daylight without shader packs.
+
+10. SLEEVES AND BARE HANDS
+
+The sleeves are an essential distinguishing feature. They should
+look like sculptural folded satin puffs wrapped around the upper
+arms and extending toward the elbow, not spherical shoulder pads,
+inflated biceps or detachable cubes. Photos 064900 and 064914 show
+two major folded lobes/loops with a gathered pinched waist between
+them; emulate the general language with original folds.
+
+Construction:
+ - Start with the accepted slim shoulder/arm foundation and a fitted
+   off-shoulder sleeve band in pink. Expose shoulders above it. The
+   oversized cloth lives mainly below this band, around upper arm,
+   not as an enlarged shoulder joint.
+ - Around each arm, build 2–3 asymmetric broad puff/loop sections
+   from closed curved fabric surfaces or variable-radius sweeps.
+   Their cross section swells outward and then compresses around
+   a gathered seam. Add 2–4 deep broad creases along the real
+   direction of the folds. Where sections overlap, bury roots
+   cleanly inside the inner sleeve.
+ - Make soft, structured taffeta folds with flattened shoulders,
+   slightly pinched corners, broad convex planes and gently
+   pointed lobes. Do not add jagged spiky edges, cubes or very
+   uniform spherical rings.
+ - Give the outer puff a few embroidered upper accents, with most
+   of its large surfaces pale pink satin so the folds read clearly.
+ - End before interfering with wrists/hands. Hands should remain
+   visible and natural in default idle and fan pose. The photo
+   doesn't require full opaque sleeves down to the wrists.
+ - Test both arms in neutral, swing, sprint, dress lift, fan and
+   crouch states. Follow accepted arm bones; use modest local
+   correction of cloth envelope rather than changing arm scale.
+   Keep puff inner radii smaller toward the torso, huge volume
+   outward. Avoid crossing the chest/face in fan pose. No "buff
+   person" silhouette from arm rotations.
+
+11. WAIST SWAG AND SKIRT FOUNDATION
+
+At the waist build a large satin/organza gathered peplum or rolled
+waist swag. It should read as a band of fabric pulled together into
+several soft pinches and asymmetric low folds, connecting strongly
+to the corset and partially overlaying both skirt treatments.
+Not a rigid belt or a torus doughnut.
+
+Create an opaque blush-pink undergown and full covered legs/shoes
+using the established system. This ensures that transparent layers
+look layered, not see-through to air or bare body. Reuse the accepted
+V4 rear drape/train principles. Make the broad skirt fuller than
+the simpler wardrobe gowns but within the existing renderer and
+F5 usability. Use real lower cloth folds and subtly varying hem
+height. No enormous flat collar-disc geometry on the ground.
+
+Indicative generator coordinates only (verify actual local rig;
+legacy examples +X wearer's left, -Z front, +Y down; shoulder y~0,
+waist y~9, floor y~24):
+ - waist fitted radius x~3.1–3.6, z~1.8–2.5
+ - peplum y~9–12, broad but anchored close at seam
+ - upper hip y~11–14, x~5.5–7.5, z~4–5.5
+ - middle skirt y~15–19, x~8–10.5, z~6–8.5
+ - floor y~24, x~11–13.5, z~9–12.
+ - grand mode adds ~4–7 model pixels to the rear lower envelope
+   where appropriate. Use actual existing grand dress scale for
+   comparison; decrease if it obscures all gameplay navigation.
+These are tuning estimates, not a mandate to enlarge the avatar.
+Choose a strong full oval silhouette with asymmetric contours and
+gentle ground clearance. Keep the waist seam and exposed upper torso
+stable when changing gown modes. Avoid feet disappearing into air
+when crouch/lift poses reveal the base.
+
+12. ASYMMETRIC SKIRT — TWO SEPARATE FABRIC SYSTEMS
+
+12A. Embroidered satin drapery side (wearer's right/front-right)
+
+This is the characteristic feature seen in 064900 and 064932: an
+enormous draped fabric assembly at hip and down one side, like
+asymmetric broad folded bows, long loops and layered hanging swags.
+They are not a pile of small coquette bows or uniformly scalloped
+horizontal tiers. The fabric should have major loop volumes, with
+embroidered free edges and visible cloth weight.
+
+Suggested original construction:
+ - Make one major asymmetric waist-linked bow/swag junction and
+   two to three sweeping irregular broad loop families. Upper
+   folded loop opens sideways from the hip; lower drapes descend
+   toward mid/lower skirt with varied reach and orientation. One
+   broad downward ribbon-like fold can catch light and wrap back
+   toward the underskirt. Use fewer, powerful sculptural shapes
+   rather than ten repetitive bow meshes.
+ - Model each drape from a swept surface defined by a path with
+   attachment, full convex volume, curling/pinched turn and
+   hanging end. Variable cross-section lets it flatten in gathers
+   and broaden into material loops. If a loop returns toward its
+   anchor, hide the inner attachment instead of showing a big
+   gap to nowhere.
+ - Use a surface parameter u along drape path and v across the
+   fabric width. Define a width curve w(u), center path P(u),
+   continuous normal/basis, and raised fold profile F(u,v).
+   w grows through the broad region and narrows near a pinch.
+   Sample enough where fabric curls to maintain smooth curves.
+   Bottom free edges should droop and curl softly, not zigzag.
+ - An underlying opaque blush shell fills behind these drapes.
+   Use original drape-specific shadows and lightly shaded
+   undersides. Seam roots are firmly buried in the gathered waist
+   and side skirt, not floating beside the body.
+ - Concentrate silver floral scroll embroidery along the free
+   edges, a few dense decorated zones and occasional fine crystals.
+   Follow UV orientation along fabric width and curves. Design
+   unique original ornamental motifs inspired by the elegance of
+   the photos; avoid using actual photo crops as textures.
+ - Let some central satin surfaces remain largely unornamented,
+   showing broad matte highlights and quiet fold transitions.
+ - At close range the embroidery should read as textile, not a
+   big solid silver stripe or painted noise. At F5 the silhouette
+   must read first as cloth bows and cascading drapes.
+
+12B. Pleated organza tier side (wearer's left / front-left)
+
+Build a different, much lighter textile language on the opposing
+side: thin translucent tiers, softly curled edges, closely repeated
+vertical pleats. Approximately 8–10 visible tiers is a good visual
+starting point (tune count and width against reference and scale).
+Not eight full 360-degree discs and not thick opaque ruffle slabs.
+
+Use a sector-based parametric flounce mesh:
+ - Choose a continuous angular zone from front-left around side
+   toward back-left, with smoothly tapered transitions at boundary.
+ - For tier i, attach along a curved seam y_i(theta), r_i(theta)
+   on a common skirt envelope. From seam to free edge parameter
+   u in [0,1], add controlled flaring radius, slight vertical
+   droop and small outward curl. Use pleat profiles that follow
+   vertical lines; amplitude grows near hem of each flounce.
+ - Several fine visible vertical gathers per tier and slight phase
+   differences between rows produce silk/organza pleats. Avoid
+   monotonous huge sine waves across the whole skirt. Align
+   groups enough to read as one continuous pleated fabric.
+ - Overlap tier seams; lower rows are a little larger. Each edge
+   has slight irregular height and elegant thin trim. Material
+   sheets individually thin. Subtle shadow and fabric transparency
+   reveal underlying layers, not an unlit wall.
+ - Avoid massive stacks of nested fully translucent complete shells.
+   The opaque base is visible beneath, while tier panels end at
+   their actual seams. Keep conservative overdraw.
+ - Treat near-side seam transition where tiers meet the embroidered
+   swags as intentional cloth layering, not a tall vertical gap or
+   a sudden rectangular cut. A narrow central vertical fall of pink
+   satin/organza can conceal junction edges naturally.
+
+12C. Rear continuation and grand train (original interpretation)
+
+The side-view photo provides useful volume but no exact rear view.
+Design a rear bustle that visually completes the asymmetry. Draw
+the waist drape around the back into broad gathered folds along
+the upper rear skirt, with tiers continuing a little around the
+pleated side and a larger folded fall on the ornate side. Sweeping
+past the trailing lower edge creates a coherent train. It should
+still look sophisticated from behind when updo exposes the detail.
+No giant back bow that covers the entire dress or rivals the
+primary side drapery. Keep the satin and organza shading consistent.
+Use proven original Ruby/Ronova-inspired attached drape methods,
+but not the old clothing mesh pasted directly on top. New train
+belongs to this blush couture silhouette and blends into its base.
+
+Practical mode: narrower rear extent and modestly more compact
+lower silhouette, with all principal embroidered swags, sleeves,
+tiers, corset and waist retained. Grand mode: full width and
+extended billowing rear train. Both remain floor-length designs.
+Do not globally scale/stretch all components or cut an elegant
+gown into a short skirt for the practical mode. Same anchor and
+skirt-lift behavior in both modes.
+
+13. COLOR AND TEXTILE MATERIALS
+
+Reference colors: very light blush pink / dusty rose, champagne
+ivory, fine luminous silver. Do not make it vivid bubblegum,
+uniform muddy beige or a flat monochrome pink shape. Use distinguishable
+fabric values even in Minecraft's default light engine.
+
+Indicative sRGB palette (tune under neutral lighting, not just shader):
+  satin lit blush          #F3D9E0
+  satin base pink          #DDB6C4
+  fabric mid rose          #CCA2B3
+  compressed fold shadow   #BC8C9E
+  deep tucked shade        #9B7088
+  organza light            #F3DBE3
+  organza edge             #EAD0DA
+  warm ivory               #F2E8E3
+  antique silver thread    #C5C5CE
+  silver highlight         #EEECEF
+  champagne hair accents   #E8D2A5 (match existing palette)
+  pale pink flower         #E8BCCB
+  soft leaf grey-green     #929B87 (sparse; no loud green contrast)
+
+A. Satin/taffeta: opaque, coherent broad highlight/shadow along fold
+curvature, fine subtle woven texture, darker fold undersides and
+fine smooth edges. No plastic toy shine, noisy pixel grain or
+every edge outlined in dark pink.
+
+B. Organza/tulle: soft partially translucent material with fine
+vertical pleat texture and delicate visible edge. Use proven
+renderer path for lace/transparent overlays and choose an opacity
+that reads as fabric on a pink opaque underlayer; indicative
+alpha ~0.55–0.8 for main layers and stronger edge, tuned visually.
+Do not blindly use the highly transparent veil settings. The user
+liked refined transparency on earlier fans/stoles, but disliked
+unreadably sheer lace on gowns. Correct sorting/culling; use an
+opaque/alpha-cutout fallback where blend path would flicker or
+overdraw excessively. Avoid expensive overlapping translucent
+shells. Preserve opaque base at all times.
+
+C. Embroidered lace: original floral vines and scroll patterns
+painted in silver/ivory/soft rose with tonal shadow, occasional
+fine translucent lace border if renderer supports it. Use high
+quality texture atlas and UV orientation rather than individual
+thousands of modeled stitch meshes.
+
+D. Crystals/silver: selective tiny dimensional highlights around
+neckline, corset, embroidered swags, hat and jewelry. In the
+approved PV2 sparkle outfit elegance was achieved with controlled
+detail. Borrow that proven technique when useful; no shader-only
+finish, animation particles, aggressive emission, huge gems or
+random noise scattered across all materials. Let fabrics remain
+legible underneath.
+
+14. HAT / MILLINERY — MAJOR ACCESSORY
+
+The photos show a small tilted hat, a light woven circular
+crown/brim with concentric ribbed detailing, ornamental blush
+flowers/ribbon and a styled updo. Create an original refined ivory
+straw/silk millinery piece. Avoid generic giant flat princess hats,
+opaque top-hat cylinders or a miniature flat hovering disk.
+
+ - Slightly tilted, elegantly asymmetrical oval brim and shallow
+   domed crown; seated directly on the sculpted updo. Brim visible
+   as narrow/lightweight rim around crown, particularly at front.
+ - Use surface of revolution / flattened oval mesh with a gentle
+   curved edge. Start modestly larger than crown/updo, roughly
+   0.8–1.15 accepted head widths across depending on tilt. Adjust
+   to F5 readability, keep eyes and expression visible.
+ - Fine concentric weave/ridges in texture or inexpensive shallow
+   relief, warm ivory body, blush ribbon band.
+ - Original flower cluster to one side and trailing subtle petals:
+   2–4 main small flowers made from shared curved overlapping
+   petal surfaces, several smaller rose/ivory buds, restrained
+   gray-green leaves and a few subtle pearl details. Carefully
+   arranged, not a floating wreath or giant block blossoms.
+ - Use tapered soft folded ribbon tails where appropriate, little
+   decorative accents rather than tall theatrical spikes. Maintain
+   silhouette like refined millinery from the photos.
+ - Ensure underside and head contact are convincing from above
+   and side. No brim passing through eyes, hair or scalp. Rotate
+   entire ornament coherently with head tilt and yaw. Test crouch
+   and look up/down, and ensure the bun remains when equipped.
+ - Removable through existing hat toggle. Hat OFF switches to
+   approved long blonde hair without leaving flowers or hat
+   shadow geometry behind. No extra wardrobe GUI.
+
+15. OPTIONAL ACCESSORIES
+
+All are original complementary pieces (not necessarily shown in the
+couture photographs). Preserve established cosmetic toggle behavior.
+Default recommendation: full grand gown, hat/updo on, earrings on,
+fan off until toggled, gloves and additional necklace optional/off
+so the corset shines. Follow existing saved preferences if applicable.
+
+Fan: elegant blush/ivory floral lace folding fan, narrowly refined
+silver ribs, slim handle/pivot, small original floral pattern matching
+corset, restrained pink edge. Use the high quality PV2/PV3 lace fan
+production and true open/closed pose logic. Deliberately visible fine
+ribs, not a single flat crescent or opaque block. Some translucency
+in lace leaf, with fine reliable trim and alpha cutout/blend where
+appropriate. Pose integration in same hand grip as existing fan. Do
+not obscure entire corset or face in default open pose.
+
+Gloves: optional thin ivory/light blush lace gloves, well-fitting
+hands and forearms with original fine floral design. Do not turn
+these into bulky mittens, long black opera gloves or opaque arm
+blocks. Use the old successful glove topology and texture transparency
+where appropriate. Ensure sleeve/forearm transition, fan grip and
+skin underlayer are seamless when on/off.
+
+Earrings: delicate floral silver-toned/crystal drops, modest size,
+no oversized stones. Necklace: optional fine crystal choker or
+slim draped silver pendant, kept restrained so it does not compete
+with decorated corset. Necklace and earrings should be separately
+generated pieces for future wardrobe mixing; use current compatible
+jewelry controls if available, or the local combined toggle if that's
+the existing architecture. No new global keybind conflicts.
+
+No fur stole or lace stole on this design: enormous puff sleeves
+and elaborate neckline already dominate. Do not add a third wrap
+over them. This is a recommendation selected to avoid bulk.
+
+======================================================================
+16. RUNTIME, MOVEMENT AND COMPATIBILITY (BOTH TASKS)
+======================================================================
+
+Use validated existing runtime motion architecture, especially PV3
+and finished Ruby. Do not create a new movement engine. Both
+tasks remain cosmetic and preserve the existing off-by-default
+(or current saved user-controlled) equipping behavior.
+
+Typical keys in prior designs: K enable/disable, J cycle outfit,
+G gown mode, Y headwear/hair, U gloves, V fan toggle, B fan pose.
+Verify actual local key mapping; do not create duplicate bindings.
+Jewelry uses the compatible existing control. Use outfit-specific
+flags only within its own entry. Avoid old mask numbers if local
+code has changed. Preserve all prior outfits' variant semantics.
+
+For Rose Couturiere:
+ - Idle: controlled subtle cloth/hair motion, no excessive flapping.
+ - Walk: lower skirt and rear drape trail lightly backward with
+   gradual curvature rather than stretched flat sheets. Keep
+   fitted corset and waist seam stable. Puff sleeves move with
+   appropriate arm transforms, not separately floating.
+ - Run: hand gathers one of the embroidered satin side drapes at
+   a chosen accessible upper edge. This is a new outfit-specific
+   lift target in the established dress lift system, not a new
+   running system. Do not grab/shear the translucent organza tiers.
+   Reuse pose code and adapt anchors for this ornate panel.
+ - Fan+run: fan remains secured to one hand and the other gathers
+   compatible folded satin material. If current handedness means
+   the free hand is opposite the prominent embroidered side, use
+   the reachable satin waist/center drape with a coherent local
+   lift rather than forcing an arm across all the dress or moving
+   the fan between hands unexpectedly. Maintain collision with
+   large sleeves; grip point and gathered fabric must align.
+ - Gown movement: share a smooth waist-to-hem deformation field
+   across opaque base, swags, tier families and rear train so
+   seams remain attached. Lower tips drift gently while roots
+   stay put. For layered organza, tiny relative phase variation
+   can suggest fabric softness but cannot make layers pierce
+   each other or detach. Favor bend/rotation over stretching.
+ - Turn in place: subtle yaw inertia with delayed settling, using
+   prior V4 approach. No rigid permanently stationary skirt or
+   huge fan-shaped cloth extrusion when turning. Walk left/right,
+   backwards, sprint, jump and land should behave well.
+ - Crouch: use proven leg/feet/body visibility, fan shoulder
+   correction and crouch hair transforms. Prevent a floating ghost,
+   fan arm staying high, skirt traveling through floor, visible
+   bare torso through transparency or long hair stuck above body.
+ - Fan poses: both open and closed variants where local system
+   supports them, plus default existing pose cycle (formerly four
+   poses). Hands matching gloves on/off. Fan and sleeves must not
+   clip through face, torso or hat under normal gameplay.
+ - Look around: hat and updo anchored to head; long hair roots move
+   with head, lower hair uses accepted motion. Minor corrections
+   to long hair envelope to clear puff sleeves, not a rewrite.
+
+SV1.1: no motion changes unless new fringe requires a minor
+attachment correction. Test existing gestures and toggles to verify
+the unchanged behavior. Do not introduce new cross-outfit pose
+defaults or apply new lift anchor to Seraphina.
+
+17. GENERATOR, MATERIALS AND PERFORMANCE
+
+Look at current local equivalents of original library/wardrobe.py,
+library/generators/core.py, build.py, patterns.py, materials.py,
+couture.py, rose.py, penelope.py and character/outfit preset specs.
+Reference approved builders for reusable geometry. The working loader/
+runtime in the original project included dev/rubydress/Rudbeckia.java
+and Wardrobe.java, but use actual local filenames/contracts.
+
+Keep original generator architecture: asset generation offline,
+dedicated per-outfit and character recipes, material atlas, mesh
+groups, established runtime transforms. Store separate drapery,
+tier, puff sleeve, neck embroidery, millinery, fan, gloves and hair
+component definitions with clear anchors and variant rules.
+Keep designs reproducible; no hand-edited final JAR as only source.
+Do not build a new pipeline for one dress or change dependencies.
+
+Efficiency targets:
+ - No noticeable F5 regression compared with accepted PV3/other gowns.
+   Do not claim FPS verified if not actually tested on user's game.
+ - Use curvature-adaptive tessellation; as indicative starting
+   resolution, 32–64 azimuth samples per full skirt circle or
+   equivalent sector sampling, ~4–12 cross-section subdivisions
+   where needed, fewer for shallow flat strips. Avoid a blanket
+   subdivision increase. Keep silhouette clean through purposeful
+   curves rather than indiscriminate facets.
+ - Merge compatible opaque material batches/transform groups where
+   supported by current renderer. Limit alpha layers to areas that
+   actually require transparency; avoid drawing multiple invisible
+   nested shells. Preserve correct normals, winding, bounds and UV.
+ - Texture details for most embroidery, beading, straw weave and
+   hair strands; only meaningful silhouette or focal accents need
+   geometry. Reuse approved flower / lace / pearl helpers where
+   possible. No per-frame procedural texture generation, cloth
+   simulation, costly vertex allocations or new shaders.
+ - Check local panel index/mesh limits and resource loading. Older
+   exporter uses per-panel unsigned-short indices (65,535 vertices),
+   bounded group counts and materials. Respect current constraints;
+   split compatible panels using existing logic if needed. All
+   material indices valid and all legal combination assets present.
+ - Compare active geometry, draw/material group counts and textures
+   to the most elaborate accepted outfit. A rough planning ceiling
+   of ~65k active generated quads excluding inherited base is
+   illustrative; use lower budgets if established models achieve the
+   look more efficiently. Don't reproduce hidden parts in every
+   active variant gratuitously. Report actual counts.
+ - Preserve no-lag performance target; fix visual quality by
+   principled geometry, UVs and material planning, not by multiplying
+   mesh density. Keep the dress readable at normal F5 distance.
+
+18. IMPLEMENTATION ORDER AND DELIVERY
+
+One final cumulative JAR, with independent internal steps:
+ 1. Read current project and baseline assets. Identify correct
+    Elise face, updo geometry, blonde palette, approved long hair
+    and SV1 version. Record accepted existing asset hashes, outfit
+    order and configuration semantics. Preserve user modifications.
+ 2. Complete SV1.1 face and shared fringe refinement. Inspect front
+    updo no fan, side and long-hair version using real generated
+    model or available project preview. Verify protected old assets.
+    Minor jewelry finish only if really needed.
+ 3. Create new Elise outfit spec, reference exact existing face and
+    independently generate/instantiate blonde updo/long hair.
+ 4. Build fitted decorated corset, puff sleeves, opaque skirt
+    foundation and peplum. Inspect proportions in neutral lighting.
+ 5. Build asymmetric satin loops and embroidered swags, then
+    opposing organza tier sector. Refine large cloth masses and
+    silhouette, rear transition, practical/grand envelopes. Do not
+    stop at placeholder shapes or symmetrical ruffles.
+ 6. Add hat flowers/ribbon/weave, refined embroidery, original
+    fan, gloves and delicate jewelry. Keep materials economical.
+ 7. Integrate mode/hat/hair/accessory toggles, existing pose and
+    motion system; tune new drape-lift anchor and sleeve clearance.
+ 8. Generate actual resources and validate every valid mask/
+    combination, bounds, topology, UVs, normals, file paths and
+    loader/material IDs. Inspect all legal outfits including those
+    not being modified.
+ 9. Use local visual preview tools if available to inspect actual
+    front / side / back / close-up assets (not a concept image).
+    Inspect in ordinary lighting too; address clear deficiencies
+    before final build. If Minecraft is available test F5 poses.
+ 10. Run current project's real Gradle/build workflow, including
+     configured copy to latest-jar/. Leave normal build output intact
+     and deliver only one newest final JAR in latest-jar/. Maintain
+     source and reproducible generation materials and scripts.
+ 11. Write new build-log file under per-AI counter convention,
+     documenting both subtasks separately, the references/decisions,
+     validation, actual geometry stats and any not-tested areas.
+     Update catalog/docs as necessary. Do not rewrite history or
+     commit unrelated image files. Preserve rollback point for
+     unchanged approved SV1 and previous accepted outfits.
+
+19. FINAL ACCEPTANCE CHECKLIST
+
+SV1.1:
+ [ ] Elise standard of facial detail, original Seraphina identity;
+     accurate blink and neckline skin tone.
+ [ ] Sharp composed red eyes, sophisticated brows/lips, subtle depth.
+ [ ] Seamless sculpted tapered bangs in BOTH hairstyle variants.
+ [ ] Updo beautiful with fan OFF, not just when face is obscured.
+ [ ] Existing long hair silhouette, updo, headpiece retained.
+ [ ] Existing skirt, train, colors, gloves, fan, body & motion retained.
+ [ ] No new realistic modeling or regression to approved characters.
+
+Rose Couturiere:
+ [ ] Correct existing Elise face unchanged, same successful body.
+ [ ] True champagne blonde version of proven updo and familiar
+     flowing long hair with hat off; no broken bangs or roots.
+ [ ] Big readable sculptural satin sleeves without buff shoulder look.
+ [ ] Fitted, luxurious silver-embroidered pink corset.
+ [ ] Gathered peplum and prominent asymmetry: broad folded embroidered
+     satin swags on one side, coherent fine organza tiers on the other.
+ [ ] Full opaque base, soft transparent layers, believable folds and
+     original rear bustle/train; no blocky seam or empty cavities.
+ [ ] Pink/ivory/silver materials, refined details without noise, works
+     in vanilla lighting as well as shaders.
+ [ ] Tilted fine woven ivory flowered hat, well seated and removable.
+ [ ] Fan/glove/jewelry toggles work; normal hands/skin when off.
+ [ ] Both gown modes retain couture construction.
+ [ ] Move/turn/run with dress lift, fan+lift, crouch and look around
+     without visible gaps, fan shoulder defect, ghost feet, clipping,
+     extreme stretch or ornament detachment. Test combined states.
+ [ ] Existing wardrobe still selects and renders properly; no AV model
+     revived, no old approved face overwritten, no forced skin equip.
+ [ ] Performance and model/texture limits respected.
+
+Report only tests actually performed. An offline preview and successful
+build do not prove in-game FPS, visual fidelity or lack of all clipping.
+If no Minecraft session is available, state the F5 checks the owner
+still needs to perform. The goal is complete first-pass craftsmanship
+on the level of our successful PV3 implementation, not a guarantee
+that no further aesthetic tweaks will ever be needed.
+
+Final design rule:
+Seraphina's dress is already couture; improve the person wearing it.
+Elise's face is already beautiful; preserve it and create couture
+worthy of that character. Reuse the lessons from previous successes,
+not their mistakes.
+
+END OF COMBINED BRIEF

@@ -27,7 +27,7 @@ final class Menu extends Screen {
         return switch(Wardrobe.ids[outfit]){
             case "winter"->"Winter Duchess";case "rose"->"Rose Princess";
             case "emerald"->"Emerald Heiress";case "celestial"->"Celestial Duchess";case "accused"->"The Accused Duchess";
-            case "empress"->"The Crimson Empress";
+            case "empress"->"The Crimson Empress";case "couturiere"->"The Rose Couturière";
             case "obsidian"->"Obsidian Couture";
             default->Wardrobe.ids[outfit];
         };
@@ -115,11 +115,23 @@ final class Menu extends Screen {
             default->null;
         };
     }
+    /** Rose Couture. The hat brings its own updo, so there is no separate hair switch. */
+    static String couturiere(int bit,boolean on){
+        return switch(bit){
+            case Wardrobe.GRAND->"Skirt: "+(on?"Grand":"Practical");
+            case Wardrobe.HAT->"Hat: "+(on?"ON (updo)":"OFF (long hair)");
+            case Wardrobe.OUTER->"Earrings: "+(on?"ON":"OFF");
+            case Wardrobe.VEIL->"Necklace: "+(on?"ON":"OFF");
+            case Wardrobe.HAIR->"Hair: -";
+            default->null;
+        };
+    }
     static String label(int item){
         if(Couture.active())return couture(item);
         if(item==BITS.length)return "Fan pose: "+(Events.wearingPose()+1);
         boolean on=Wardrobe.on(BITS[item]);
         if(Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.empress&&empress(BITS[item],on)!=null)return empress(BITS[item],on);
+        if(Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.paired&&couturiere(BITS[item],on)!=null)return couturiere(BITS[item],on);
         boolean rope=Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.rope!=null;
         if(BITS[item]==Wardrobe.OUTER&&rope)return "Wrist rope: "+(on?"ON":"OFF");
         if(BITS[item]==Wardrobe.FAN&&Wardrobe.bound())return "Fan: "+(on?"ON (rope)":"OFF");

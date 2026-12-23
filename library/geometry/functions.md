@@ -79,8 +79,8 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L20 to 22 — `valid(name)`
 * L23 to 24 — `mask(keys, flags=FLAGS)`
 * L25 to 36 — `templates()`
-* L53 to 183 — `make(file)`
-* L185 to 200 — `export(file, directory)`
+* L53 to 186 — `make(file)`
+* L188 to 203 — `export(file, directory)`
 
 ## celestial.py
 
@@ -136,6 +136,47 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L61 to 68 — `gathered_puff(profile, cx, depth, rows, count=9)`
 * L70 to 78 — `satin_loop(side)`
 
+## couturiere.py
+
+* L66 to 72 — `needlework(img, work, shade=1.0)`
+* L74 to 207 — `textile(kind, color, res)`
+* L209 to 213 — `uv(m, u=None, v=None)`
+* L216 to 218 — `neckline(turn)`
+* L219 to 219 — `onbody(turn, y, off)`
+* L220 to 223 — `beads(q, n, r, sides=5, closed=False)`
+* L224 to 226 — `jewel(c, r, shape=(1, 1, 0.62))`
+* L227 to 227 — `tear(c, r)`
+* L229 to 259 — `corset()`
+* L262 to 262 — `around(p)`
+* L263 to 287 — `puff(side, y0, y1, out, front, back, droop, seams, seed, slope=0, lean=0, band=False, n=53, rows=15)`
+* L288 to 308 — `sleeve(side=1)`
+* L310 to 319 — `glove(side=1)`
+* L326 to 337 — `envelope(turn, y, grand=0)`
+* L338 to 345 — `surface(turn, y, off, grand=0)`
+* L347 to 375 — `swag(spine, half, thick, folds=(3, 5), mat='satin', grand=0, n=34, sides=20, seed=0, depth=0.27, crush=0.42, span=(0, 1))`
+* L376 to 381 — `fringe(m, sides, count, size=0.13, span=(0.14, 0.86))`
+* L383 to 395 — `under(grand=0)`
+* L398 to 413 — `tiers(grand=0)`
+* L415 to 431 — `peplum(grand=0)`
+* L433 to 448 — `drapery(grand=0)`
+* L450 to 457 — `bustle(grand=0)`
+* L459 to 460 — `slippers()`
+* L464 to 470 — `thin(m)`
+* L471 to 476 — `taper(m)`
+* L477 to 479 — `knot()`
+* L480 to 482 — `sweep()`
+* L483 to 491 — `temples()`
+* L492 to 493 — `curls()`
+* L494 to 495 — `wisps()`
+* L500 to 503 — `onhat(a, r, h)`
+* L504 to 515 — `blossom(c, face, size, turn=0, mat='bloom')`
+* L516 to 520 — `leaf(c, d, face, size)`
+* L521 to 552 — `hat()`
+* L555 to 562 — `earrings()`
+* L563 to 570 — `necklace()`
+* L572 to 582 — `fan()`
+* L583 to 587 — `handle()`
+
 ## emerald.py
 
 * L9 to 42 — `textile(kind, res, color)`
@@ -162,45 +203,45 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 
 * L11 to 11 — `bell(t, w)`
 * L12 to 13 — `ease(t)`
-* L16 to 78 — `portrait(n, color, closed)`
-* L86 to 156 — `textile(kind, color, res, step=0)`
-* L159 to 176 — `bands(surface, lips, bulge, depth, shade, n)`
-* L179 to 182 — `neckline(turn)`
-* L184 to 187 — `raised(p, y)`
-* L189 to 193 — `skin()`
-* L195 to 211 — `bodice()`
-* L218 to 232 — `envelope(turn, y, off=0, grand=0)`
-* L234 to 246 — `shell(grand)`
-* L253 to 261 — `diagonal(turn, y)`
-* L263 to 287 — `gown(grand=0)`
-* L289 to 293 — `lining(grand=0)`
-* L295 to 296 — `shoes()`
-* L300 to 302 — `limb(rows, cx, off=0, n=28)`
-* L303 to 304 — `thumb(s, cx, w=0)`
-* L305 to 310 — `shoulder(side=1)`
-* L311 to 314 — `bare(side=1)`
-* L315 to 328 — `glove(side=1)`
-* L331 to 346 — `fringe()`
-* L348 to 349 — `temple(q, w, s, n=30, flat=0.42, twist=0.3, sides=8, mat='berry')`
-* L351 to 386 — `updo()`
-* L388 to 395 — `tendrils()`
-* L397 to 403 — `crown()`
-* L405 to 417 — `sides()`
-* L419 to 435 — `fall()`
-* L438 to 451 — `plate(spine, across, width, n=41, rows=9, camber=0.32, thick=0.1, mat='comb')`
-* L453 to 472 — `headpiece()`
-* L475 to 478 — `beadline(q, n, r, sides=5)`
-* L479 to 482 — `drop(c, size)`
-* L484 to 505 — `necklace()`
-* L507 to 516 — `earrings()`
-* L519 to 532 — `fan()`
-* L533 to 537 — `handle()`
+* L16 to 126 — `portrait(n, color, closed)`
+* L134 to 204 — `textile(kind, color, res, step=0)`
+* L207 to 224 — `bands(surface, lips, bulge, depth, shade, n)`
+* L227 to 230 — `neckline(turn)`
+* L232 to 235 — `raised(p, y)`
+* L237 to 241 — `skin()`
+* L243 to 259 — `bodice()`
+* L266 to 280 — `envelope(turn, y, off=0, grand=0)`
+* L282 to 294 — `shell(grand)`
+* L301 to 309 — `diagonal(turn, y)`
+* L311 to 335 — `gown(grand=0)`
+* L337 to 341 — `lining(grand=0)`
+* L343 to 344 — `shoes()`
+* L348 to 350 — `limb(rows, cx, off=0, n=28)`
+* L351 to 352 — `thumb(s, cx, w=0)`
+* L353 to 358 — `shoulder(side=1)`
+* L359 to 362 — `bare(side=1)`
+* L363 to 376 — `glove(side=1)`
+* L379 to 399 — `fringe()`
+* L401 to 402 — `temple(q, w, s, n=30, flat=0.42, twist=0.3, sides=8, mat='berry')`
+* L404 to 439 — `updo()`
+* L441 to 448 — `tendrils()`
+* L450 to 456 — `crown()`
+* L458 to 470 — `sides()`
+* L472 to 488 — `fall()`
+* L491 to 504 — `plate(spine, across, width, n=41, rows=9, camber=0.32, thick=0.1, mat='comb')`
+* L506 to 525 — `headpiece()`
+* L528 to 531 — `beadline(q, n, r, sides=5)`
+* L532 to 535 — `drop(c, size)`
+* L537 to 558 — `necklace()`
+* L560 to 569 — `earrings()`
+* L572 to 585 — `fan()`
+* L586 to 590 — `handle()`
 
 ## materials.py
 
 * L5 to 7 — `rgb(color)`
 * L9 to 46 — `tile(kind, color, res, seed=7, accent='#e2c995', embroidery=0.0, opacity=None, grain=1.0)`
-* L48 to 88 — `atlas(materials, res)`
+* L48 to 91 — `atlas(materials, res)`
 
 ## obsidian.py
 
