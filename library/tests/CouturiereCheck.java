@@ -47,7 +47,7 @@ public class CouturiereCheck extends WardrobeCheck.Scenario {
   until(30);inherited();int whole=silk;double open=prints;until(73);inherited();double shut=prints;assert shut!=open;
   int locks=0;for(int slot:new int[]{1,6,7})locks+=Dress.crimsonMeshes[slot].index.length;
   for(int i=0;i<ids.length;i++){press(Events.outfitKey);if(here())break;}
-  assert here()&&index==ids.length-1:"Appended last";
+  assert here()&&index<ids.length:"In the catalog";
   if(ids.length>1)assert ids[index-1].equals("empress")&&index==6:"Catalog order";
   assert Menu.person(index)==0&&Menu.title(index).startsWith("The Rose Couturi"):"Listed under Rudbeckia";
   assert state()==START&&!Events.wearingFan()&&!current.couture&&current.rope==null&&!current.capelet&&!current.fur&&!current.replaces(0);

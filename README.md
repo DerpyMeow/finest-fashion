@@ -2,7 +2,7 @@
 
 **A client-side wardrobe mod for Minecraft Java 1.20.1 on Forge 47.**
 
-Finest Fashion turns your player into an elegantly dressed manhwa lady. It adds nine detailed outfits for three characters, with flowing gowns, long hair, expressive faces and folding fans. It is purely cosmetic and never changes gameplay or combat.
+Finest Fashion turns your player into an elegantly dressed manhwa lady. It adds twelve detailed outfits for five characters, with flowing gowns, long hair, expressive faces and folding fans. It is purely cosmetic and never changes gameplay or combat.
 
 The models follow your normal player movement, so they walk, turn, crouch, swim and ride with you. They look best in third person (**F5**), and your first-person hand wears the matching sleeve or glove.
 
@@ -19,6 +19,9 @@ The models follow your normal player movement, so they walk, turn, crouch, swim 
 | **The Accused Duchess** | Penelope | Black pleated dress with a pinstripe waistcoat, ruffled jabot and long loose waves |
 | **The Crimson Empress** | Seraphina | Strapless crimson gown whose layered folds darken to near-black, with a sculptural headpiece, dark jewelry, opera gloves and an optional black fur stole |
 | **The Rose Couturière** | Rudbeckia | Blush couture gown with a jeweled corset, puffed taffeta sleeves, silver-embroidered drapery on one side, organza tiers on the other and a flowered straw hat |
+| **Porcelain Duchess** | Rudbeckia | Ivory brocade corset and long plain skirt, powder blue hip drapes, white flower bouquets, short black gloves and a black flower clip |
+| **Sapphire Aristocrat** | Isolde | Open navy court gown over an embroidered ivory front, elbow lace, gold trim, spiral curls and a plumed, flowered hat |
+| **Rosé Empress** | Rosalie | Ivory and blush ball gown with a heart emblem, large hip bows, pink-lined panels, a long train and a side ponytail with a bow |
 
 ## Features
 
@@ -58,6 +61,17 @@ A few keys do something different on The Crimson Empress and The Rose Couturièr
 | **H** | Earrings | Nothing |
 | **I** | Necklace | Necklace |
 | **U** | Opera gloves | Sheer lace gloves |
+
+On the three newest gowns every key works, and hair and headwear are independent:
+
+| Key | Sapphire Aristocrat | Porcelain Duchess | Rosé Empress |
+|---|---|---|---|
+| **G** | Grand or practical skirt | Grand or practical skirt | Long train or practical skirt |
+| **H** | Court curls or long curls | Long waves or updo | Side ponytail or long waves |
+| **Y** | Plumed hat | Black flower clip | Ivory bow |
+| **U** | Navy gloves | Black gloves | Ivory gloves (off at first) |
+| **I** | Choker and earrings | Choker and earrings | Necklace and earrings |
+| **N** | Ivory lace wrap (off at first) | Pale blue lace wrap (off at first) | Blush lace wrap (off at first) |
 
 Some options do nothing on outfits that don't have that item. The menu grays them out.
 

@@ -34,7 +34,7 @@ final class Wardrobe {
     static Wardrobe current;
     int flags,pose;
     final int replace;
-    final boolean fur,winter,slim,couture,empress,paired;
+    final boolean fur,winter,slim,couture,empress,paired,gala,waves;
     /** Optional couture poses, remembered with the outfit. */
     boolean walk,hold;
     final Part rope;
@@ -82,6 +82,7 @@ final class Wardrobe {
     }
     Wardrobe(String id){
         winter="winter".equals(id);slim="accused".equals(id);empress="empress".equals(id);paired="couturiere".equals(id);
+        waves="porcelain".equals(id);gala=waves||"sapphire".equals(id)||"rosempress".equals(id);
         if(!id.matches("[a-z][a-z0-9_]{0,39}"))throw new IllegalArgumentException(id);
         try(var in=new DataInputStream(read(id+".bin"))){
             if(in.readInt()!=0x52573031)throw new IOException("Invalid data for "+id);
@@ -198,6 +199,8 @@ final class Wardrobe {
         boolean inherited=!replaces(slot)||alternate;
         // The hat comes with its own updo. Without it she wears the long waves of the crimson look, unchanged.
         if(paired&&hair)inherited=(state&HAT)==0;
+        // The Porcelain Duchess keeps the approved waves as her first style and adds an updo as the second.
+        if(waves&&hair)inherited=(state&HAIR)!=0;
         if(slot!=9&&inherited){
             var old=(hair?Dress.silk:Dress.crimsonFabric);
             d.draw(slot,pose,root,buffers.m_6299_(old),light,false);

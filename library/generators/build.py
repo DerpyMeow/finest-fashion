@@ -2,6 +2,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from dataclasses import dataclass
 import re,json,struct,math
+from importlib import import_module
 import numpy as np
 from .core import obj,join,Mesh
 from .patterns import patterns
@@ -115,6 +116,9 @@ def make(file):
             if kind in ('anok','obsidian'):
                 if kind=='anok':from .anok import parts
                 else:from .obsidian import parts
+                chunks=parts[args.pop("part")](**args);args={}
+            elif kind in ('sapphire','porcelain','rosempress'):
+                parts=import_module('.'+kind,__package__).parts
                 chunks=parts[args.pop("part")](**args);args={}
             elif kind=='couturiere':
                 from .couturiere import parts

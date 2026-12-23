@@ -7,6 +7,7 @@ from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 from generators.build import ROOT,BASE,make,export
 import foundation
 SHA='7b87a6ebb50a1e9671de2ce42e1f1cacb8f47703d5866cfb162bfc9044dff0f9'
+GALA=('sapphire','porcelain','rosempress')
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def check_base():
     if digest(BASE)!=SHA:raise ValueError('Restore the untouched VV1.4 JAR in baseline')
@@ -125,7 +126,7 @@ def main():
             print('All offline checks passed.')
         else:
             foundation.check()
-            content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json",ROOT/"outfits/sv1/empress.json",ROOT/"outfits/rc1/couturiere.json"]);cl=compile_sources(work)
+            content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json",ROOT/"outfits/sv1/empress.json",ROOT/"outfits/rc1/couturiere.json",*(ROOT/f"outfits/to1/{n}.json" for n in GALA)]);cl=compile_sources(work)
             jar=package(content,cl,work/'candidate.jar')
             jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'menu','MenuCheck'),(launch,jar,cl,work/'arm','ArmCheck')]
             if 'winter' in content:jobs.append((launch,jar,cl,work/'winter','WinterWardrobeTest'))
@@ -135,6 +136,7 @@ def main():
             if 'accused' in content:jobs.append((launch,jar,cl,work/'accused','AccusedCheck'))
             if 'empress' in content:jobs.append((launch,jar,cl,work/'empress','EmpressCheck'))
             if 'couturiere' in content:jobs.append((launch,jar,cl,work/'couturiere','CouturiereCheck'))
+            if any(n in content for n in GALA):jobs.append((launch,jar,cl,work/'gala','GalaCheck'))
             # Obsidian Couture is archived. Build its recipe by path to restore and check it.
             if 'obsidian' in content:jobs.append((launch,jar,cl,work/'obsidian','ObsidianCheck'))
             together(jobs)

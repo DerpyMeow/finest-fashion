@@ -9,7 +9,7 @@ import dev.finestfashion.FinestFashion.Events;
 
 /** Deliberately plain character and outfit picker. The visual design comes later. */
 final class Menu extends Screen {
-    static final String[] PEOPLE={"Rudbeckia","Penelope","Seraphina","Anok"};
+    static final String[] PEOPLE={"Rudbeckia","Penelope","Seraphina","Anok","Isolde","Rosalie"};
     static final int[] BITS={Wardrobe.GRAND,Wardrobe.HAIR,Wardrobe.GLOVES,Wardrobe.OUTER,Wardrobe.HAT,Wardrobe.VEIL,Wardrobe.FAN};
     static final String[] ITEMS={"Skirt","Hair","Gloves","Outerwear","Headwear","Veil / pendant","Fan"};
     private final List<Runnable> updates=new ArrayList<>();
@@ -17,6 +17,8 @@ final class Menu extends Screen {
 
     static int person(int outfit){
         if(outfit>=0&&Wardrobe.ids[outfit].equals("empress"))return 2;
+        if(outfit>=0&&Wardrobe.ids[outfit].equals("sapphire"))return 4;
+        if(outfit>=0&&Wardrobe.ids[outfit].equals("rosempress"))return 5;
         // Archived look. Its button appears only if the recipe is built into the catalog again.
         if(outfit>=0&&Wardrobe.ids[outfit].equals("obsidian"))return 3;
         return outfit>=0&&(Wardrobe.ids[outfit].equals("emerald")||Wardrobe.ids[outfit].equals("celestial")||Wardrobe.ids[outfit].equals("accused"))?1:0;
@@ -28,6 +30,7 @@ final class Menu extends Screen {
             case "winter"->"Winter Duchess";case "rose"->"Rose Princess";
             case "emerald"->"Emerald Heiress";case "celestial"->"Celestial Duchess";case "accused"->"The Accused Duchess";
             case "empress"->"The Crimson Empress";case "couturiere"->"The Rose Couturière";
+            case "sapphire"->"Sapphire Aristocrat";case "porcelain"->"Porcelain Duchess";case "rosempress"->"Rosé Empress";
             case "obsidian"->"Obsidian Couture";
             default->Wardrobe.ids[outfit];
         };
@@ -53,13 +56,14 @@ final class Menu extends Screen {
         int x=6,y=6;
         Button none=button("No outfit",x,y,59,()->Events.worn=false);
         updates.add(()->none.f_93623_=Events.worn);
-        for(int i=0,shown=0;i<PEOPLE.length;i++){
+        int shown=1;
+        for(int i=0;i<PEOPLE.length;i++){
             int person=i;var list=outfits(person);
             if(list.isEmpty())continue;
-            Button b=button(PEOPLE[i],x+61+62*shown++,y,59,()->wear(list.get(0)));
+            Button b=button(PEOPLE[i],x+62*(shown%4)-(shown<4?1:0),y+22*(shown++/4),59,()->wear(list.get(0)));
             updates.add(()->b.f_93623_=!(Events.worn&&person(Wardrobe.worn())==person));
         }
-        y+=26;
+        y+=26+22*((shown-1)/4);
         // All characters share the same rows. Only the chosen one is shown.
         int rows=0;
         for(int i=0;i<PEOPLE.length;i++){
@@ -126,12 +130,27 @@ final class Menu extends Screen {
             default->null;
         };
     }
+    /** The three gala gowns. Each hairstyle works with and without the headpiece. */
+    static String gala(String id,int bit,boolean on){
+        boolean blue=id.equals("sapphire"),white=id.equals("porcelain");String s=on?"ON":"OFF";
+        return switch(bit){
+            case Wardrobe.GRAND->"Skirt: "+(on?"Grand":"Practical");
+            case Wardrobe.HAIR->"Hair: "+(blue?on?"Court curls":"Long curls":white?on?"Long waves":"Updo":on?"Side tail":"Long waves");
+            case Wardrobe.HAT->(blue?"Hat: ":white?"Hair clip: ":"Bow: ")+s;
+            case Wardrobe.OUTER->"Lace wrap: "+s;
+            case Wardrobe.VEIL->(white||blue?"Choker: ":"Jewelry: ")+s;
+            default->null;
+        };
+    }
     static String label(int item){
         if(Couture.active())return couture(item);
         if(item==BITS.length)return "Fan pose: "+(Events.wearingPose()+1);
         boolean on=Wardrobe.on(BITS[item]);
         if(Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.empress&&empress(BITS[item],on)!=null)return empress(BITS[item],on);
         if(Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.paired&&couturiere(BITS[item],on)!=null)return couturiere(BITS[item],on);
+        if(Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.gala){
+            String text=gala(Wardrobe.ids[Wardrobe.index],BITS[item],on);if(text!=null)return text;
+        }
         boolean rope=Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.rope!=null;
         if(BITS[item]==Wardrobe.OUTER&&rope)return "Wrist rope: "+(on?"ON":"OFF");
         if(BITS[item]==Wardrobe.FAN&&Wardrobe.bound())return "Fan: "+(on?"ON (rope)":"OFF");

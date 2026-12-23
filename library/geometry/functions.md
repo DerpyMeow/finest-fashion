@@ -72,15 +72,58 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L340 to 368 — `fingerwaves()`
 * L369 to 394 — `babyhairs()`
 
+## atelier.py
+
+* L17 to 18 — `ramp(v, stops)`
+* L19 to 20 — `grainy(res, seed)`
+* L21 to 27 — `cutout(work, thread, petal, light, edge=0.34)`
+* L29 to 135 — `textile(kind, color='#ffffff', res=504, deep='#404040', lit='#ffffff', shadow=None, to=None, accent='#ffffff', petal='#ffffff', style=None, seed=0, cells=None)`
+* L137 to 149 — `shared(parts, table)`
+* L242 to 248 — `strip(p, mat, width, reverse=False, v=(0, 1))`
+* L249 to 250 — `stitched(p, mat, rows, cols, gap, v, closed=False, width=13.0)`
+* L253 to 255 — `frame(out, up=(0, -1, 0))`
+* L256 to 262 — `twosided(p, mat, level=None, gap=0.035, back=None)`
+* L263 to 276 — `loop(c, axes, w, h, deep, mat, lift=0, curl=0, seed=0, n=21, rows=9, inside=None, tip=0)`
+* L277 to 283 — `ribbon(q, side, w, mat, back=None, cut=0.5, wave=0.1, rows=5, n=22, fold=0.06)`
+* L284 to 288 — `knot(c, axes, w, h, d, mat)`
+* L289 to 296 — `bow(c, axes, w, h, mat, deep=0.35, tails=(), lift=0.15, seed=0, inside=None, tip=0, n=21, rows=7, uneven=0.08)`
+* L298 to 309 — `flower(c, out, size, rings, mat, core='metal', turn=0, seed=0, seeds=4, rows=4, cols=None)`
+* L315 to 318 — `leaf(c, d, out, size, mat, wide=0.3)`
+* L319 to 323 — `curl(c, axes, start, angle, length, turnby, r, mat, n=20, sides=5, rise=0.1, flat=0.7)`
+* L324 to 325 — `beads(q, n, r, mat='metal', sides=5, closed=False)`
+* L326 to 329 — `jewel(c, out, r, rim, stone, shape=(1, 1))`
+* L330 to 336 — `band(mat, y0, y1, off=0.05, n=57, wave=0, rows=4)`
+* L337 to 340 — `on_cloth(p, deg, y)`
+* L341 to 341 — `drop(c, r, mat)`
+* L342 to 349 — `plume(q, side, width, mat='feather', n=26, droop=0.25, quill='quill')`
+* L352 to 361 — `ringlet(q, width, turns, mat, n=46, sides=15, strands=2, deep=0.36, phase=0)`
+* L362 to 364 — `onhead(p, off=0)`
+* L365 to 367 — `drawn(a, b, width, mat, off=0.18, bend=(0, 0, 0), n=22, flat=0.3, sides=8)`
+* L368 to 375 — `scalped(mat='wine')`
+* L376 to 378 — `flip(parts)`
+* L379 to 388 — `combed()`
+* L389 to 399 — `fringe(part, tips, under, rise=0, mat=('berry', 'wine'))`
+* L400 to 402 — `temples(mats=('honey', 'flax'))`
+* L403 to 411 — `sweeps(mat='berry', down=False)`
+* L414 to 420 — `puff(side, y0, y1, size, mat, count=11, seed=0, n=67, inner=0.55)`
+* L421 to 428 — `cloth_cuff(side, y0, layers, mat, lining, seed=0, n=49, lean=0.2)`
+* L429 to 433 — `fitted(side, rows, off, mat, n=28, v=None)`
+* L434 to 440 — `glove(side, start, mat='glove', edge=True)`
+* L441 to 454 — `cuff(side, y0, layers, mat, lining, seed=0, n=55, lean=0.35, accent=None)`
+* L455 to 472 — `wrap(mat, edge, room=0, drop=0, lining=None, bows=None)`
+* L474 to 480 — `fan(leafmat='fan', rib='metal', guard=None)`
+* L481 to 483 — `handle(body='metal', stone='gem', tassel='cloth')`
+* L484 to 485 — `shoes(main, trim, stone)`
+
 ## build.py
 
-* L16 to 17 — `states(couture)`
-* L18 to 19 — `read(p)`
-* L20 to 22 — `valid(name)`
-* L23 to 24 — `mask(keys, flags=FLAGS)`
-* L25 to 36 — `templates()`
-* L53 to 186 — `make(file)`
-* L188 to 203 — `export(file, directory)`
+* L17 to 18 — `states(couture)`
+* L19 to 20 — `read(p)`
+* L21 to 23 — `valid(name)`
+* L24 to 25 — `mask(keys, flags=FLAGS)`
+* L26 to 37 — `templates()`
+* L54 to 190 — `make(file)`
+* L192 to 207 — `export(file, directory)`
 
 ## celestial.py
 
@@ -259,11 +302,20 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L572 to 585 — `fan()`
 * L586 to 590 — `handle()`
 
+## faces.py
+
+* L20 to 73 — `portrait(n, color, closed, S)`
+
+## gala.py
+
+* L10 to 49 — `paint(kind, color, res, deep, lit, accent, petal)`
+* L50 to 50 — `cutmask(t, petal)`
+
 ## materials.py
 
 * L5 to 7 — `rgb(color)`
 * L9 to 46 — `tile(kind, color, res, seed=7, accent='#e2c995', embroidery=0.0, opacity=None, grain=1.0)`
-* L48 to 91 — `atlas(materials, res)`
+* L48 to 94 — `atlas(materials, res)`
 
 ## noir.py
 
@@ -325,6 +377,28 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L173 to 217 — `wave()`
 * L219 to 231 — `front(short=False)`
 
+## porcelain.py
+
+* L10 to 11 — `neckline(turn)`
+* L12 to 24 — `bodice()`
+* L25 to 28 — `choker()`
+* L29 to 30 — `earrings()`
+* L33 to 40 — `sleeve(side=1)`
+* L41 to 42 — `hands(side=1)`
+* L45 to 45 — `under(grand=0)`
+* L46 to 50 — `skirt(grand=0)`
+* L51 to 58 — `drapes(grand=0)`
+* L59 to 71 — `tails(grand=0)`
+* L72 to 77 — `flowers(grand=0)`
+* L78 to 78 — `footwear()`
+* L81 to 82 — `updo()`
+* L83 to 83 — `curls()`
+* L84 to 84 — `wisps()`
+* L85 to 91 — `clip(raised=0)`
+* L93 to 93 — `stole()`
+* L94 to 94 — `leafs()`
+* L95 to 95 — `grip()`
+
 ## rose.py
 
 * L11 to 31 — `garland(res)`
@@ -355,6 +429,74 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L57 to 61 — `dense(p, k=8)`
 * L62 to 65 — `layers()`
 * L67 to 68 — `cut(name)`
+
+## rosempress.py
+
+* L8 to 8 — `raise_(p)`
+* L11 to 12 — `neckline(turn)`
+* L13 to 17 — `scrolls(c, axes, plan, r, mat='enamel', scale=1)`
+* L18 to 20 — `bent(parts, c, depth)`
+* L21 to 34 — `bodice()`
+* L35 to 46 — `heart_emblem()`
+* L47 to 49 — `necklace()`
+* L50 to 52 — `earrings()`
+* L55 to 62 — `sleeve(side=1)`
+* L63 to 63 — `hands(side=1)`
+* L66 to 66 — `opening(y)`
+* L67 to 67 — `under(grand=0)`
+* L68 to 70 — `front(grand=0)`
+* L71 to 79 — `overskirt(grand=0)`
+* L80 to 86 — `swags(grand=0)`
+* L88 to 102 — `bows(grand=0)`
+* L103 to 104 — `trim(p, side)`
+* L105 to 109 — `emblem(grand=0)`
+* L110 to 117 — `cluster(grand=0)`
+* L118 to 120 — `waistknot()`
+* L121 to 121 — `footwear()`
+* L125 to 128 — `front_hair()`
+* L129 to 133 — `framing()`
+* L134 to 137 — `heart()`
+* L138 to 140 — `crown()`
+* L141 to 147 — `gathered()`
+* L148 to 153 — `tail()`
+* L154 to 158 — `waves()`
+* L160 to 167 — `ribbonbow(loose=0)`
+* L169 to 169 — `stole()`
+* L170 to 170 — `leafs()`
+* L171 to 171 — `grip()`
+
+## sapphire.py
+
+* L8 to 8 — `on(turn, y, off)`
+* L11 to 13 — `neckline(turn)`
+* L14 to 30 — `bodice()`
+* L31 to 37 — `collar()`
+* L38 to 41 — `choker()`
+* L42 to 44 — `earrings()`
+* L47 to 55 — `sleeve(side=1)`
+* L56 to 56 — `hands(side=1)`
+* L59 to 61 — `opening(y)`
+* L62 to 62 — `under(grand=0)`
+* L63 to 78 — `front(grand=0)`
+* L79 to 80 — `frame_at(f, x, y, off=1.05)`
+* L81 to 83 — `twist(q, r, mat)`
+* L84 to 99 — `overskirt(grand=0)`
+* L100 to 102 — `basque(grand=0)`
+* L103 to 104 — `sash(grand=0)`
+* L105 to 105 — `footwear()`
+* L108 to 112 — `scalp()`
+* L113 to 116 — `front_hair()`
+* L117 to 122 — `coils()`
+* L123 to 128 — `side_curls()`
+* L129 to 131 — `back_curls()`
+* L132 to 134 — `crown()`
+* L135 to 142 — `long_curls()`
+* L146 to 147 — `onhat(a, r, h)`
+* L148 to 150 — `brim(a)`
+* L151 to 165 — `hat()`
+* L168 to 168 — `stole()`
+* L169 to 169 — `leafs()`
+* L170 to 170 — `grip()`
 
 ## winter.py
 

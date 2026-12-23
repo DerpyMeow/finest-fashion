@@ -11,6 +11,7 @@ Read [current state](history/current-state.md) first. Choose a task below. Paths
 | First two looks | [Legacy assets](technical/legacy-outfits.md), [history vault](../other/legacy/README.md) |
 | Gown | [Cut](design/gown-silhouettes.md), [layering](design/fabric-layering.md), [bodice and sleeves](design/bodice-and-sleeves.md) |
 | Layered flounces | [Banked flounces](design/gown-silhouettes.md#banked-flounces) |
+| Shared toolkit of the three newest gowns | [Gala gowns](design/gala-gowns.md) |
 | Archived: hood, train, finger waves, runway poses | [Couture construction](design/couture-construction.md) |
 | Hair | [Lock geometry](design/hair-fundamentals.md), [fringe](design/seamless-bangs.md), [updos](design/hair-updos.md) |
 | Accessories | [Folding fan](design/fans.md), [fur and stoles](design/fur-and-stoles.md), [headwear, jewelry and ribbons](design/headwear-jewelry-and-ribbons.md), [lace](design/lace-and-transparency.md) |
