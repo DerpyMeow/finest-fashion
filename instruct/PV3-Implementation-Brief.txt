@@ -1,0 +1,535 @@
+FINEST FASHION
+PV3 — THE ACCUSED DUCHESS
+Approved design and implementation handoff for Claude Code
+Scope: one new outfit for the established Penelope profile
+Target: Minecraft Java 1.20.1 / Forge 47 / client-side cosmetic mod
+
+================================================================
+1. TASK AND DESIGN INTENT
+================================================================
+
+The owner has approved this outfit's planning. Implement it as the seventh
+cumulative wardrobe entry (PV3). The references depict a dark aristocratic
+court outfit worn in a tense accusation/restraint scene. Use the supplied
+panels to inform an original, high-quality adaptation to our hybrid Minecraft
+rig. The distinctive visual language is tailored black formalwear, vertical
+pinstripes, layered neck ruffles, dusty rose ribbon, dark sweeping skirt and
+long raspberry waves. Keep the identity and face of the existing Penelope
+avatar in the mod. This outfit should evoke a severe, elegant noblewoman,
+with restrained Gothic details and real-looking clothing construction.
+
+The goal is a finished-quality first build, using the procedural generator
+and prior six outfits' proven techniques. Prioritize natural fabric movement,
+fine detail, graceful proportions, seamless hair and smooth third-person FPS.
+The dress must look deliberately designed in ordinary Minecraft lighting;
+shaders are an enhancement, not a prerequisite.
+
+This is an outfit addition only. Preserve the six approved outfits, their
+geometry, colors, character portraits, behavior, accessory choices, catalog
+order and key bindings. Do not redesign the base body across the wardrobe,
+introduce a wardrobe GUI, make a new character, or add mechanics/combat.
+The later menu and accessory mix-and-match system are separate projects.
+
+Implementation should use the latest local project checkout (the exported kit
+was Finest Fashion 6.1.1 / PV2.1). The user's local build setup may have evolved
+since this brief was written. Read its current files before editing. The
+instructions below describe the exported baseline, and may need mechanical
+adjustment to the current build system.
+
+================================================================
+2. REFERENCE IMAGES AND HOW TO READ THEM
+================================================================
+
+The owner should place the supplied images in reference/latest/ and this
+brief in instruct/ (or point Claude directly to the brief). Use the actual
+images before making geometry. No extra image searches are required.
+
+Initial visual references:
+  image(20261223-030854).webp
+  image(20261223-030915).webp
+  image(20261223-031712).webp
+
+Main set of panels:
+  image(20261223-032128).webp
+  image(20261223-032135).webp
+  image(20261223-032145).webp
+  image(20261223-032154).webp
+  image(20261223-032202).webp
+  image(20261223-032209).webp
+  image(20261223-032222).webp
+  image(20261223-032232).webp
+  image(20261223-032245).webp
+  image(20261223-032259).webp
+  image(20261223-032311).webp
+  image(20261223-032321).webp
+  image(20261223-032342).webp
+  image(20261223-032355).webp
+  image(20261223-032405).webp
+
+Final panel:
+  image(20261223-032515).webp
+
+Study the full set for the neckline, waistcoat edges, cuffs, hair layering,
+hand positions, skirt shape and restraint appearance. Check especially
+032202, 032222, 032321 and 032405 for alternate views, and the final 032515
+panel for the outfit without the restraint. The earlier reference search
+described the accessory as handcuffs, but the panel-based direction is
+braided rope. Use the actual visible material as inspiration for the
+cosmetic prop; do not substitute oversized metal shackles.
+
+A precise chapter number is not necessary for construction and is not
+verified in this brief. The user-provided panel set is the visual authority.
+Treat inconsistent lighting and proportions between panels as illustration
+variation. The full hem and hidden garment seams are not securely
+established by the discussion. The restrained tonal hem design and hidden
+construction described below are our artistic extensions. Do not invent
+extra canon details or claim the adaptation reproduces every garment seam.
+
+================================================================
+3. THE APPROVED OUTFIT DESIGN
+================================================================
+
+3.1 Visual hierarchy and palette
+
+First read: dark, narrow, aristocratic silhouette with controlled flare.
+Second read: intricate collar/jabot and a structured, striped waistcoat.
+Third read: soft magenta waves, delicate cuffs and discreet hardware.
+Close inspection should reveal real seams, pleating, fine embroidery and
+layered cloth, without adding visual clutter.
+
+Suggested color targets (adapt reasonably to the existing renderer):
+  deep black silk       #17171D
+  charcoal tailoring    #34343D
+  pale cool gray        #A6A4AD
+  dusty rose ribbon     #A78589
+  muted ivory           #E4DFDB
+  restrained gold       #C6AA70
+  raspberry hair       #B82D71 (keep existing Penelope hair family)
+  wrist accents         muted wine-purple
+
+Use several closely related blacks so waistcoat, jabot, skirt and sleeves
+separate clearly even without shaders. Highlight raised cloth ridges with
+charcoal rather than bright white. Restrained metallic trim needs a small
+warm highlight and darker edge. Leave enough dark negative space for the
+silhouette to read. No magical effects, glitter gradient, glowing hem or
+heavy jewel clusters.
+
+3.2 Neckline, collar and chest
+
+A high, upright, fitted collar frames the neck. Construct the collar as
+small connected panels following the body surface with a little physical
+thickness, leaving safe clearance for head movement. Include an opaque
+neck/upper-torso foundation behind the decorative layers.
+
+The distinctive front is a dark layered jabot and softer pale gray ruffles.
+It should read as several cloth folds pinned at the throat, narrowing toward
+the chest, with a partially overlapping dark top layer. Build individual
+curved ribbon/ruffle strips with fine texture and small highlights. Keep
+their raised geometry shallow relative to the torso. Use shading to suggest
+additional small folds. Add a muted dusty pink ribbon with compact loops,
+folded tails and a small center knot. It should be tailored, not a giant bow.
+Do not make the jabot a cape or stole wrapping around the shoulders.
+The collar and jabot should enhance the face and bodice without covering up
+the waistcoat or projecting outward like armor.
+
+3.3 Waistcoat and sleeves
+
+This is one of the main visual differences from earlier Penelope dresses.
+Create a fitted charcoal pinstriped waistcoat that has actual thickness and
+separate overlapping pointed lower hems. Use vertical subtle gray
+pinstripes that follow the tailoring, with texture-space seams at side/back,
+fine raised seam piping if needed, and a restrained sequence of four
+small warm gold buttons. The button count is the planned implementation
+detail; choose exact placement based on the front panels. The waistcoat
+should taper visually toward the waist, widen slightly across the torso,
+and fit the existing body rig without narrowing the actual player model.
+Use small edge bevels, overlapping lapels and directional shading. Avoid
+a flat decal or chunky extruded breastplate. The rear should be continuous
+and clean even where the hair lifts away.
+
+Long fitted dark sleeves should taper toward the wrist. Shoulder joins
+follow the player arm and torso accurately and must not balloon during
+movement. Work from the best recent fitted sleeve construction; adjust
+width and material without introducing armor-like protrusions or shoulder
+pegs. Add folded/flared muted-white cuffs, a modest scallop or pleat at
+their edges, and the fine muted purple wrist bands seen in the references.
+Cuffs and bands remain part of the garment when the rope is disabled.
+Hands should look complete and naturally connect to sleeves. Default to
+bare hands rather than inventing new gloves for this look.
+
+3.4 Skirt, petticoat and boots
+
+Create a long, vertically pleated black skirt. It starts close to the fitted
+waist and gradually widens toward the ankle/floor into a controlled,
+narrow A-line. Do not repeat the broad princess silhouette of Rose or the
+dramatic celestial falls of PV2. This skirt is comparatively quiet. The
+quality comes from numerous long continuous folds, overlapping ridges,
+material definition and a well-shaped hem, with subtle asymmetry only
+where fabric naturally hangs.
+
+Use lofted/lathed cross-sections with radii varying by height and pleat
+angle. Blend upper pleats into a more expressive lower hem. Keep the
+fold lengths and apparent cloth mass consistent while moving; avoid visible
+stretching, segmented accordion rings and the rigid cup appearance. Small
+actual relief near the hem can combine with a dark woven embroidery
+texture. Embroidery is low contrast, narrow, delicate and secondary to the
+vertical folds. No prominent stars, contrast-colored diamonds or flashy
+overskirt. Give the interior an opaque deep-charcoal lining/petticoat.
+Use discreet black boots with full foot coverage, checking underneath the
+raised skirt. A little heel and toe definition is enough.
+
+Preserve G as a two-state skirt switch: ordinary practical full-length
+skirt and slightly longer/grander version. Both should look like the same
+garment, with a subtle back/hem extension in the grand variant rather than
+a totally different dress. The waist, buttons and upper silhouette should
+not jump when G changes. Use complementary masks to avoid double shells.
+The grand version should remain restrained and aristocratic.
+
+Build a PV3-specific opaque foundation under these meshes. At all
+camera angles, including above the head, there should be no visible void
+through the neckline, back or shoulders, nor disconnected limbs. Test
+when hair moves, arms lift and crouch changes the pose. The existing PV2.1
+neck/shoulder gap is a known independent issue; do not modify existing
+outfits to repair it during this task.
+
+3.5 Hair — important, new outfit-specific variation
+
+Keep the established Penelope portrait (elegant neutral expression,
+teal eyes, skin tone and existing face/blink system). The new hair is a
+distinct long sculpted S-wave style, with a full flowing back and smooth
+face-framing curls. Aim for long hair ending a little below the hips,
+consistent with the panel shapes and practical Minecraft movement. The
+character should be unmistakably the same avatar across outfits.
+
+Construct a close-fitting curved scalp with tapered locks rooted beneath
+it. Blend hairline/bangs into the scalp by overlapping broad coherent
+ribbon locks, sharing the visual origin, taper and strand direction.
+The root geometry should cover the head without exposed rectangular gaps
+or a separate helmet shell. Avoid intersecting ribbons that create hard
+lines across the forehead. Use a restrained asymmetric or softly parted
+front according to the panels; a gentle swept curl sits along either cheek,
+with fine secondary strands and plenty of open face. Do not flood the
+front with long dense ropes or oversized curls.
+
+For the back, arrange multiple broad flowing S-shaped locks in overlapping
+depth layers. Use smoothly varying width, curvature, twist and rounded
+cross-sections. Conceal the scalp/back hair join and taper the ends
+individually. The outer silhouette should be coherent rather than a
+series of uniform tubes, spikes, flat sheets or a rectangular curtain.
+The visible underside should have enough shading to distinguish the
+layers. Use the established wine/berry material family and fine directional
+strand texture, with restrained highlights following each lock. Keep
+hair above the dress's most active hem and outside the moving shoulders.
+Avoid touching the collar or obscuring the jabot at rest.
+
+Study the approved PE1.1 hair blending, PV2.1 court hairstyle construction
+and earlier Rose hair correction as examples of root overlap and clearance.
+Write an outfit-specific hairstyle recipe, retaining the shared Penelope
+portrait and its blink tile. Work on head, fringe and hair slots together.
+For H, use a subtle tucked face-lock variant if practical with the same
+back hairstyle, consistent with the established switch. Do not return to an
+unrelated hairstyle or change existing outfits when H is pressed.
+
+3.6 Optional costume rope accessory (signature feature)
+
+The references suggest a braided rope around the wrists. Implement a purely
+visual removable costume accessory, evoking the panels with restrained
+proportions and softly shaded twisted fibers. It must have no actual
+restraint mechanic. Use small matching wrist wraps and a short curved
+connector between the hands, with a tiny gathered detail if the panels
+support it. The accessory is an aesthetic prop only. It does not affect
+movement, interaction, item usage, inventory or gameplay.
+
+Use N as the recommended PV3-specific accessory toggle if the existing
+outerwear flag is available for this outfit (confirm by reading the local
+runtime). PV3 has no planned stole, so this is a natural use of N. Keep
+the usual meaning of N on prior outfits. If local changes conflict with
+this choice, add a sensible configurable PV3 toggle instead, document it,
+and test its independence. Recommended initial state is OFF, so the dress
+is visible in its ordinary state on first selection. The cuff geometry
+and purple bands stay visible independently of the rope toggle.
+
+When the accessory is active and the player is idle or walking normally,
+pose the visible cosmetic arms in an elegant relaxed hands-together
+position in front of the waist. Avoid exaggerated bends, broad shoulders
+and unnatural arm twisting. The hands, wrist wraps and short connector
+need to remain aligned during movement. The hands should never appear to
+float disconnected or cut into the waistcoat.
+
+The fan must not simultaneously occupy the hands in that visual pose.
+Temporarily suppress the displayed fan while the rope pose is active,
+and restore the previously selected fan visibility/pose when it is
+disabled. Keep the state per outfit. Do not mutate another outfit's fan
+preference. Ordinary sprinting, jumping, crouching, riding, swimming,
+item-use and combat must still work. Implement safe visual fallback poses
+for unsupported states: yield to the proven normal arm/item animation
+and temporarily hide the rope/connector or incompatible elements. Resume
+the ordinary accessory pose when the player returns to supported states.
+Do not try to force arms together over incompatible actions. Smooth
+transition into and out of the accessory pose. No restraint gameplay.
+In the accessory pose use natural skirt motion without dress-grabbing.
+With the accessory off, retain normal running skirt lift and fan+lift.
+
+3.7 Fan and other accessories
+
+Keep the established fan functionality and four B pose states, toggled
+by V. Design a small refined folding black lace fan with fine dark ribs,
+muted gray lace, subtle gold hinge and a neatly shaped handle. The PV2
+and Rose fans are the quality benchmarks, especially the fine transparent
+lace on PV2. Reuse their procedural lace and attachment techniques where
+possible, but use a distinct tonal pattern appropriate for this outfit.
+Think delicate woven motifs with actual open areas and soft dark edges.
+The fan should remain readable in ordinary lighting and shader lighting.
+Use opaque ribs/hinge plus suitable transparent textile treatment rather
+than solid chunky triangles. Keep the fan attached firmly to the posed
+wrist and its handle aligned across all poses.
+
+No new headpiece, veil, stole, elaborate necklace or gloves are requested.
+Do not add them merely to fill available slots. Jewelry should stay
+small and consistent with the collar, ribbon and buttons. Maintain the
+established key bindings even when a particular feature is unavailable
+in PV3. These accessories can be designed separately in a later pass.
+
+================================================================
+4. IMPLEMENTATION STRATEGY IN THE EXISTING GENERATOR
+================================================================
+
+4.1 Read first
+
+  AGENTS.md / CLAUDE.md
+  README.md
+  instruct/INDEX.md
+  instruct/history/current-state.md
+  instruct/workflow/new-outfit.md
+  instruct/technical/AUTHORING.md
+  library/README.md
+  most recent relevant build logs
+
+Use actual current source, not source/extracted, old archived patches or
+library/baseline, which are historical/frozen. Use git status before edits.
+Preserve user changes and the existing license. Reserve the next agent log
+via library/new_log.py (use the Claude slug accepted by the script) and
+record the baseline and scope. Do not push, commit or publish unless the
+owner requests that separately.
+
+4.2 Choose the closest implementation
+
+The generator is a local deterministic Python/NumPy mesh and atlas system.
+It is not an AI image-to-mesh tool. The recipe chooses geometry generators,
+materials, bones, visibility flags, and motion profiles. Python bakes
+arrays and a PNG atlas into RW01 format. Java loads and animates the panels
+on the existing hybrid Minecraft player rig. No Python is needed in-game.
+
+Relevant files from the exported kit:
+  library/generators/core.py        mesh math and primitives
+  library/generators/patterns.py    generic JSON shapes
+  library/generators/build.py       recipe expansion, panel data and masks
+  library/generators/materials.py   procedural material atlas dispatch
+  library/generators/penelope.py    scalp, lock, bangs, wave, front, portrait
+  library/generators/court.py       hairstyle root/lock construction
+  library/generators/emerald.py     skirt shape, ruffles, lace, layered cloth
+  library/generators/celestial.py   tailored bodice, skirt, fan and embroidery
+  library/generators/rose.py        textiles, sleeve and fan techniques
+  library/generators/winter.py      lathe, cord, ring, fabric/fan techniques
+  library/characters/penelope.json shared portrait, skin and reusable hair
+  library/characters/court.json    existing outfit-specific hairstyle example
+  library/outfits/pe1/emerald.json
+  library/outfits/pv2/celestial.json
+  library/presets/anchors.json
+  library/presets/motion.json
+  library/geometry/                 existing function index and ledgers
+
+Check actual helper signatures before reuse; use the existing mesh builders
+(grid, path, tube, orb, lathe where appropriate) rather than assuming
+or inventing an incompatible API.
+
+Suggested new files:
+  library/outfits/pv3/accused.json
+  library/characters/accused_hair.json
+  library/generators/accused.py
+
+Use a unique lowercase outfit ID "accused"; displayed name "The Accused
+Duchess". Follow build.py's current accepted recipe schema. Register a novel
+piece kind in the dispatch only if needed. A custom generator should return
+(material_name, Mesh) pairs like the existing modules. Use a distinct
+module for the hair and costume details or group them logically into the
+new outfit module. Share existing helpers without changing their behavior
+for established outfits. Extend materials.atlas dispatch only if existing
+texture functions cannot supply the required striped cloth, dark tonal
+embroidery or rope. Create new material styles under outfit-specific IDs.
+
+4.3 Rig, masks and texture atlas
+
+The exported generator uses model units in pixels, +Y downward, -Z forward,
++X wearer-left. Confirm anchors in presets/anchors.json. Shoulders near y=0,
+waist around y=9, feet/floor around y=24, sleeve anchors at x=+/-5.95,
+wrist anchors near y=9.45. Hair roots are above the shoulders. Respect the
+rig's actual render transforms. Avoid global scaling of the figure.
+
+RW01 slots in the export:
+  face 0, head 1, body 2, left 3, right 4, skirt 5, fringe 6, hair 7,
+  overskirt 8, capelet 9, boots 12, fan 16, handle 17
+Visibility bits:
+  grand 1, hair 2, gloves 4, outer 8, hat 16, veil 32
+  FAN 64 is a separate runtime state bit. Packed slot effect bits are
+  a different namespace. Do not mix those with visibility bits.
+
+Use replace flags carefully. Explicitly replace all required clothing
+slots so old garments do not leak through. Keep profile replacement for
+face/head/fringe/hair. Penelope's hairstyle override path preserves the
+face, wine and berry materials, skin and blink. Use complementary require/
+exclude masks for H and G. Avoid simultaneous conflicting sections or
+missing sections when switching combinations. The capelet/outer bit can
+gate a PV3 prop if locally appropriate. Avoid overloading the old fur grip
+system for the hand-to-hand prop.
+
+Maintain the Penelope 4x4 atlas convention. Portrait tile 0, skin tile 1,
+wine tile 2, berry tile 3, blink tile 15, and eleven garment material
+slots. Use the 512-per-tile size adopted by PV2 unless a justified budget
+change is needed. Confirm material merging order and facial UVs in build.py.
+A custom hairstyle file should override only wine/berry if necessary and
+supply non-face pieces; the profile supplies the portrait. Reuse texture
+tiles for related cloth components to fit the 11 slots. Keep the small
+details crisp at normal render size. Pinstripes must align along the
+vertical fabric; do not rotate them accidentally with UV packing.
+
+4.4 Movement and attachment
+
+Runtime in the export:
+  source/src/main/java/dev/rubydress/Rudbeckia.java
+  source/src/main/java/dev/rubydress/Wardrobe.java
+  source/src/main/resources/ (fixed legacy resources)
+  library/wardrobe.py (catalog generation)
+
+Inspect Motion, Dress, prepareArm(), armVertex(), crouchDrop(),
+drawFan(), the render loop and Wardrobe.Part before changing them.
+Use the established damped motion profiles for hair and cloth. The five
+motion values are mass, stiffness, drag, flex and flutter. The mesh's
+motion span determines which vertices move; roots should remain fixed
+while progressively looser tips or skirt hem respond. For heavy silk,
+a slightly damped, weightier variant of silk/wool can be useful. Make
+the skirt react to walking, running, stopping and twisting without
+stretching or losing volume. Hair movement is subtler, with a stable
+scalp and articulated ends. Head angles and crouch need to respect
+existing hair rendering conventions.
+
+The rope connector must follow both wrists, independently of shoulder
+offsets and head rotation. Use the existing arm-pose calculations to
+derive both wrist positions in a common render coordinate system. Model
+the wraps in their respective arm spaces. For the connector, a simple
+short gently slack decorative curve between those posed points is the
+recommended solution. Use a small number of segments and braid shading
+to suggest the twist; avoid complex simulated physics. Cache any needed
+data; minimize per-frame allocations and avoid creating thousands of
+vertices or rebuilding full meshes per frame. If using direct dynamic
+rendering, reuse the existing appropriate buffers and render state, and
+confine it to PV3. Retain RW01 compatibility if possible. Extend the
+format only if necessary and with explicit compatibility tests for
+existing assets. A connector attached to only one arm will fail this
+design.
+
+Use a PV3-specific presentation state/accessory branch. Keep the
+user's remembered fan selection apart from whether the fan is currently
+rendered. Respect the actual game pose and held item. Reset transitional
+motion when changing outfits, re-equipping or leaving the world. Check
+the arm poses after applying crouch and vanilla movement so all pieces
+stay connected. Previous wardrobe issues included raised fan shoulder on
+crouch, disappearing boots/legs under lifted skirts, separated hair and
+floating stoles. Avoid introducing those regressions.
+
+4.5 Performance
+
+Target the same practical performance as existing approved outfits.
+Original baseline performance was excellent according to the owner.
+The existing generator uses a default 65,000 generated-quads active-state
+budget, excluding inherited meshes. PV2.1's most complex state was close
+to this limit. Treat 65,000 as a ceiling; prefer a comfortably smaller
+count for this more tailored look. Retain unsigned-short mesh indices
+and the existing <=65,535 vertices per panel limit. Validate all 64
+geometry masks and separately test fan/rope interactions. Use texture
+detail for small cloth grains, lace, fine embroidery and braid shading
+rather than unnecessarily dense meshes. Avoid per-frame procedural mesh
+generation except the tiny wrist connector if needed. Transparent
+materials should be used sparingly and intentionally. Do not raise all
+mesh subdivisions simply to suggest higher quality.
+
+================================================================
+5. INTEGRATION, VALIDATION AND HANDOFF
+================================================================
+
+Append "accused" after the six existing looks. The exported sequence is
+Violet Aristocrat > Crimson Noblewoman > Winter Duchess > Rose Princess
+> Emerald Heiress > Celestial Duchess > The Accused Duchess > Violet.
+J cycles, K equips/unequips; preserve all previous key behavior. In the
+export the first two are legacy and the latter four generated. Update the
+default recipe list in wardrobe.py, relevant inspection lists, tests,
+catalog assertions and documentation. Explicit build inputs replace the
+default list, so always include every approved recipe when building a
+release. The mod display name stays Finest Fashion. Keep the existing
+mod ID unless an intentional migration has been requested (it has not).
+
+Use the locally configured Python interpreter. Example commands run
+from the repository root, for the exported build workflow:
+
+  python library/wardrobe.py validate library/outfits/pv3/accused.json
+  python library/wardrobe.py export library/outfits/pv3/accused.json -o library/build/inspect
+  python library/wardrobe.py test
+  python source/build.py
+
+On Windows replace "python" with the interpreter in library/.venv/Scripts
+if the environment isn't activated. The original exported kit uses NumPy
+and a full JDK, targeting Java 17; a Gradle bridge may now be superseded
+by the user's own build setup. Follow the actual current working Gradle
+or Python build route. Do not convert the build system solely because
+of this outfit. Ensure the cumulative JAR appears in source/build/libs
+and latest-jar, which holds the newest stable installable JAR. Leave
+previous approved JAR backed up until the new candidate passes checks.
+
+Acceptance checklist:
+[ ] Prior six outfits retain their assets and catalog order. Compare
+    generated data and atlas digests against the existing baseline;
+    investigate any changed prior asset. Old pose/slot regression tests
+    pass for shared runtime changes.
+[ ] PV3 uses the existing Penelope face and blink system, with cohesive
+    new S-wave hair. No detached hairline or choppy bangs.
+[ ] High collar, layered jabot, ribbon, waistcoat pinstripes, fine buttons,
+    sleeves, cuffs and bands read in ordinary lighting close up and far away.
+[ ] Dark skirt has subtle long folds and a meaningful but restrained G
+    extension. Feet and underskirt stay covered; no see-through body gaps.
+[ ] H is coherent in both variants if implemented.
+[ ] Fan attaches to the wrist in all four B poses, switches with V,
+    and coexists with normal running/skirt lift when rope is off.
+[ ] N or documented PV3 binding toggles the costume prop. Idle and walking
+    pose wrists and rope together. Turning it off restores the previous
+    fan setting. Unsupported poses safely fall back. Gameplay unaffected.
+[ ] No obvious intersections at shoulder, collar, hairline, wrists or hem.
+    Exercise head yaw/pitch, crouch, rapid turns, backward/side movement,
+    sprint, jump, stopping, held items, equip/unequip, and outfit switch.
+[ ] All geometry visibility masks tested. No invalid indices, nonfinite
+    vertices, inverted/missing surfaces or unintended alpha artifacts.
+    Performance budget reviewed.
+[ ] Build and package validation passes. Existing assets are not silently
+    overwritten with replacements; only new PV3 entry and required runtime/
+    catalog changes are included.
+[ ] Log a distinct new Claude build-log entry. Record new model/texture
+    recipes, accessory implementation, state rules, files changed, tests,
+    exclusions and remaining in-game checks. Update current-state and
+    relevant instructions/geometry ledgers for the next AI session.
+
+If the local environment supports Minecraft testing, use actual in-game
+third-person front/side/back/overhead views with and without shaders.
+Record actual FPS only if measured in-game. Offline geometry, build and
+pose fixtures cannot prove live clipping or performance. Keep the owner's
+first in-game test focused on outfit quality, rope/fan transitions,
+crouch, and hair/shoulder attachment. Do not create videos or polished
+preview images unless they are explicitly requested. OBJ/export inspection
+and focused technical tests are sufficient for offline work.
+
+Use a safe checkpoint if implementation takes longer than expected. Give
+the owner the built cumulative JAR only when it passes validation. If the
+rope interaction cannot be finished cleanly, keep that optional feature
+isolated and report it, rather than risking the six existing outfits.
+Do not describe any unfinished feature as working. No additional outfit
+planning is required before completing this brief.
+
+END OF APPROVED IMPLEMENTATION BRIEF

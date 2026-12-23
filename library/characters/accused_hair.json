@@ -1,0 +1,77 @@
+{
+ "materials": {
+  "berry": {
+   "kind": "ac_hair",
+   "color": "#b82d71"
+  },
+  "wine": {
+   "kind": "ac_hair",
+   "color": "#82204f"
+  }
+ },
+ "pieces": [
+  {
+   "id": "crown",
+   "kind": "accused",
+   "part": "crown",
+   "bone": "head"
+  },
+  {
+   "id": "fringe_soft",
+   "kind": "accused",
+   "part": "fringe",
+   "bone": "head"
+  },
+  {
+   "id": "longwaves",
+   "kind": "accused",
+   "part": "waves",
+   "bone": "hair",
+   "motion": "loose",
+   "span": [
+    -2.6,
+    7.4
+   ]
+  },
+  {
+   "id": "temple_waves",
+   "kind": "accused",
+   "part": "temples",
+   "bone": "hair",
+   "motion": "loose",
+   "span": [
+    -2.6,
+    7.4
+   ]
+  },
+  {
+   "id": "facelocks",
+   "kind": "accused",
+   "part": "cheeks",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [
+    -2.6,
+    3.6
+   ],
+   "require": [
+    "hair"
+   ]
+  },
+  {
+   "id": "facelocks_tucked",
+   "kind": "accused",
+   "part": "cheeks",
+   "bone": "fringe",
+   "tucked": true,
+   "motion": "sidecurl",
+   "span": [
+    -2.6,
+    3.6
+   ],
+   "exclude": [
+    "hair"
+   ]
+  }
+ ]
+}

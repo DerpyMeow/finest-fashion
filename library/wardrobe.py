@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Finest Fashion development commands. No network access required."""
 import argparse, hashlib, json, os, subprocess, tempfile, sys
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 from generators.build import ROOT,BASE,make,export
@@ -32,13 +33,17 @@ def compile_sources(work,legacy=False):
         for file in (target/'dev/rubydress').glob('Rudbeckia*.class'):file.unlink()
     return target
 
+def baked(file):
+    name,data,png,parts,budget=make(file)
+    return name,data,png,len(parts),budget
 def collect(files):
     content={}
-    for file in files:
-        name,data,png,parts,budget=make(file)
+    # Recipes are independent and seeded, so they bake side by side in a fixed order.
+    with ProcessPoolExecutor(min(4,len(files))) as pool:results=list(pool.map(baked,files))
+    for name,data,png,parts,budget in results:
         if name in content:raise ValueError('Duplicate outfit '+name)
         content[name]=data,png
-        print(f'{name}   {len(parts)} panels   up to {budget:,} generated quads before inherited meshes',flush=True)
+        print(f'{name}   {parts} panels   up to {budget:,} generated quads before inherited meshes',flush=True)
     return content
 
 def package(content,classes,dest,frozen=False):
@@ -80,14 +85,16 @@ def package(content,classes,dest,frozen=False):
 def launch(jar,cl,folder,cls,*options):
     folder.mkdir(exist_ok=True)
     java('-Xverify:all','-ea',*options,'-cp',os.pathsep.join(map(str,[jar,cl])),('dev.rubydress.' if cl.name=='legacy' else 'dev.finestfashion.')+cls,cwd=folder)
+def together(jobs):
+    """Independent checks, each in its own folder. The first failure still stops the release."""
+    with ThreadPoolExecutor(4) as pool:
+        return [f.result() for f in [pool.submit(*job) for job in jobs]]
 def compare(work,classes,empty):
     def snapshots(jar,classes,folder):
-        samples={}
-        for case,args in [('Check',[]),('Check',['-Dgrand=true']),('VVCheck',[]),('Compare',[]),('FlowCheck',[])]:
-            launch(jar,classes,folder,case,'-Dinspect=1',*args)
-            for f in folder.glob('*.bin'):
-                samples[(case,tuple(args),f.name)]=digest(f);f.unlink()
-        return samples
+        cases=[('Check',[]),('Check',['-Dgrand=true']),('VVCheck',[]),('Compare',[]),('FlowCheck',[])]
+        folder.mkdir(exist_ok=True)
+        together([(launch,jar,classes,folder/str(i),case,'-Dinspect=1',*args) for i,(case,args) in enumerate(cases)])
+        return {(case,tuple(args),f.name):digest(f) for i,(case,args) in enumerate(cases) for f in (folder/str(i)).glob('*.bin')}
     a=snapshots(BASE,compile_sources(work,True),work/'original');b=snapshots(empty,classes,work/'modern')
     if len(a)<30 or a!=b:raise ValueError('Changed pose streams '+str(set(a.items())^set(b.items())))
     print('Identical reference streams:',len(a))
@@ -118,14 +125,15 @@ def main():
             print('All offline checks passed.')
         else:
             foundation.check()
-            content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json"]);cl=compile_sources(work)
+            content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json"]);cl=compile_sources(work)
             jar=package(content,cl,work/'candidate.jar')
-            launch(jar,cl,work/'probe','WardrobeCheck','-Dprobe=true')
-            launch(jar,cl,work/'menu','MenuCheck')
-            if 'winter' in content:launch(jar,cl,work/'winter','WinterWardrobeTest')
-            if 'rose' in content:launch(jar,cl,work/'rose','RoseCheck')
-            if 'emerald' in content:launch(jar,cl,work/'emerald','PenelopeCheck')
-            if 'celestial' in content:launch(jar,cl,work/'celestial','CelestialCheck')
+            jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'menu','MenuCheck')]
+            if 'winter' in content:jobs.append((launch,jar,cl,work/'winter','WinterWardrobeTest'))
+            if 'rose' in content:jobs.append((launch,jar,cl,work/'rose','RoseCheck'))
+            if 'emerald' in content:jobs.append((launch,jar,cl,work/'emerald','PenelopeCheck'))
+            if 'celestial' in content:jobs.append((launch,jar,cl,work/'celestial','CelestialCheck'))
+            if 'accused' in content:jobs.append((launch,jar,cl,work/'accused','AccusedCheck'))
+            together(jobs)
             package(content,cl,args.output)
     check_base()
 if __name__=='__main__':main()

@@ -51,6 +51,8 @@ public final class FinestFashion {
   static boolean worn,fan,stole,grand,crimson;
   static boolean wearingGrand(){return grand&&!crimson;}
   static boolean wearingFan(){return crimson?crimsonFan:fan;}
+  /** The chosen fan stays remembered while the rope keeps it out of the hands. */
+  static boolean wearingFanNow(){return wearingFan()&&!Wardrobe.bound();}
   static boolean wearingStole(){return crimson?crimsonStole:stole;}
   static int pose,crimsonPose;
   static boolean crimsonFan,crimsonStole;
@@ -124,6 +126,7 @@ public final class FinestFashion {
   float carry,oldCarry,open,oldOpen,veil,oldVeil,wave,oldWave;
   int hand,delay;
   float run,oldRun;
+  float tie,oldTie;int airborne;
   final float[] grip=new float[2],was=new float[2];
   // Each side has a quicker upper response and a trailing lower response.
   final Spring[] fur=new Spring[12];
@@ -151,6 +154,7 @@ public final class FinestFashion {
   void reset(AbstractClientPlayer p){
    if(Wardrobe.current!=null)for(var part:Wardrobe.current.parts)part.reset();
    resetFur();
+   tie=oldTie=airborne=0;
    run=oldRun=grip[0]=grip[1]=was[0]=was[1]=0;
    back.reset();side.reset();spin.reset();lift.reset();silk.reset();turn.reset();
    skirtTurn.reset();drapeTurn.reset();trainTurn.reset();train.reset();sweep.reset();sway.reset();
@@ -196,15 +200,22 @@ public final class FinestFashion {
     boolean free=(i==1)==primaryRight?p.m_21205_().m_41619_():p.m_21206_().m_41619_();
     int sign=i==0?1:-1;
     was[i]=grip[i];
-    boolean can=free&&!block&&!(Events.wearingFan()&&sign==hand);
+    boolean can=free&&!block&&!(Events.wearingFanNow()&&sign==hand);
     grip[i]=clamp(grip[i]+(can&&sprint?.119f:-.105f),0,1);
     if(!free||block)grip[i]=was[i]=0;
    }
    tickFur(trail,lateral,spinStep,lift.value);
    if(Wardrobe.current!=null)for(var part:Wardrobe.current.parts)part.move(this);
    oldCarry=carry;oldOpen=open;oldVeil=veil;oldWave=wave;
-   carry=clamp(carry+(Events.wearingFan()&&delay==0&&h!=0?.14f:-.19f),0,1);
-   open=clamp(open+(Events.wearingFan()&&Events.wearingPose()!=0?.16f:-.16f),0,1);
+   // Rope and fan take turns: one leaves the hands before the other arrives.
+   airborne=p.m_20096_()?0:min(airborne+1,9);
+   boolean empty=p.m_21205_().m_41619_()&&p.m_21206_().m_41619_();
+   boolean still=!sprint&&airborne<3&&!p.m_20159_()&&!p.m_6047_()&&!p.m_6067_()&&!p.m_21255_();
+   oldTie=tie;
+   if(Wardrobe.bound()&&empty&&!block&&still){if(carry==0)tie=min(1,tie+.125f);}
+   else tie=max(0,tie-(empty&&!block?.2f:.34f));
+   carry=clamp(carry+(Events.wearingFanNow()&&tie==0&&oldTie==0&&delay==0&&h!=0?.14f:-.19f),0,1);
+   open=clamp(open+(Events.wearingFanNow()&&Events.wearingPose()!=0?.16f:-.16f),0,1);
    veil=clamp(veil+(Events.wearingPose()==2?.14f:-.14f),0,1);
    wave=clamp(wave+(Events.wearingPose()==3?.12f:-.12f),0,1);
   }
@@ -331,7 +342,7 @@ public final class FinestFashion {
   }
   final boolean[] relax=new boolean[2];
   float trail,lateral,twist,swish,overturn,air;
-  float carry,open,veil,wave,fanTime,soft;
+  float carry,open,veil,wave,fanTime,soft,tie;
   int arm;
   final float[] upper=new float[12],lower=new float[12];
   final Vector3f armPoint=new Vector3f(),armNormal=new Vector3f();
@@ -345,6 +356,7 @@ public final class FinestFashion {
    open=ease(mix(m.oldOpen,m.open,f));veil=ease(mix(m.oldVeil,m.veil,f));wave=ease(mix(m.oldWave,m.wave,f));
    arm=m.hand;fanTime=time;
    boolean action=busy(player);
+   tie=ease(mix(m.oldTie,m.tie,f));
    carry=(arm==0||action||arm!=freeHand(player))?0:ease(mix(m.oldCarry,m.carry,f));
    soft=(action||player.m_20159_()||player.m_6047_()||player.m_6067_()||player.m_21255_())?0:1;
    if(player.m_6067_()||player.m_21255_())carry=0;
@@ -389,13 +401,16 @@ public final class FinestFashion {
    float support=wrap&&relax[i]&&!busy(Minecraft.m_91087_().f_91074_)?
       max(0,1-take-fan):0;
    furGrip[i]=support;
-   amount=clamp(take+fan+support,0,1);
+   take*=1-tie;
+   amount=clamp(take+fan+support+tie,0,1);
    if(amount<=0)return;
    float restX=side*(5.57f+.68f*walk*side);
    float restY=10.02f+1.3f*side*walk;
    float restZ=-2.38f;
    // Crimson's layered silk is gathered slightly higher, with the hand outside the folds.
    if(Events.crimson){restY-=.025f;restZ-=.105f;restX+=side*.135f;}
+   // The narrow pleated skirt gathers closer to the body, so the hands meet its folds there.
+   if(Wardrobe.current!=null&&Wardrobe.current.slim){restX-=side*1.12f;restY+=.42f;restZ+=.16f;}
    float osc=wave*(float)sin(fanTime*.39f);
    float fanX=side*(3.42f-1.15f*open-.85f*veil+.16f*osc);
    float fanY=8.33f-2.52f*open-3.10f*veil+.16f*osc+.055f*(float)sin(fanTime*.13f);
@@ -419,6 +434,13 @@ public final class FinestFashion {
     hy+=h*(palmY[i]-restY);
     hz+=h*(palmZ[i]-restZ);
    }
+   if(tie>0){
+    // Hands rest together below the waistcoat. Both share one sway, so they stay together.
+    float t=tie/amount,breath=(float)sin(fanTime*.071f);
+    hx=mix(hx,side*1.34f+3.1f*walk+.05f*breath,t);
+    hy=mix(hy,9.12f+.07f*breath-3.4f*step,t);
+    hz=mix(hz,-4.12f-.17f*side-.05f*breath,t);
+   }
    float r=side;
    float sx=5.62f*r,sy=1.05f;
    float dx=hx-sx,dy=hy-sy,dz=hz;
@@ -426,13 +448,76 @@ public final class FinestFashion {
    dx/=l;dy/=l;dz/=l;
    float along=(l*l+4.67f*4.67f-5.38f*5.38f)/(2*l);
    float out=(float)sqrt(max(0,4.67f*4.67f-along*along));
-   float pole=mix(.047f,.28f,f)+.176f*support;
+   float pole=mix(.047f,.28f,f)+.176f*support+.21f*tie;
    float dot=pole*r*dx+dy;
    float ux=pole*r-dx*dot,uy=1-dy*dot,uz=-dz*dot;
    out/=sqrt(ux*ux+uy*uy+uz*uz);
    float ex=sx+along*dx+out*ux,ey=sy+along*dy+out*uy,ez=along*dz+out*uz;
    bone(upper,sx,sy,0,ex-sx,ey-sy,ez,sy);
    bone(lower,ex,ey,ez,hx-ex,hy-ey,hz-ez,5.72f);
+  }
+  // Rope ends, posed exactly like the sleeve vertices of the bound knot.
+  final Vector3f[] knots={new Vector3f(),new Vector3f()};
+  final Vector3f down=new Vector3f(),ahead=new Vector3f(),across=new Vector3f(),along=new Vector3f(),center=new Vector3f(),beside=new Vector3f(),raised=new Vector3f();
+  static final float KNOT_X=1.44f,KNOT_Y=9.37f,KNOT_Z=-.40f;
+  /** Wraps settle into the cuff while the pose fades. */
+  float bind(){return mix(.70f,1,ease(tie*1.6f));}
+  void knot(int i,PoseStack.Pose pose,PoseStack.Pose root){
+   float side=i==0?1:-1,s=bind();
+   float x=(side*(5.95f-KNOT_X*s))/16,y=KNOT_Y/16,z=KNOT_Z*s/16;
+   float inset=side*.33f/16*(1-ease((KNOT_Y-6.05f)/4.21f));
+   Vector3f q=knots[i];
+   pose.m_252922_().transformPosition(x-inset,y,z,q);
+   if(soft>0&&amount<1&&relax[i]){
+    float h=y-.1f;
+    root.m_252922_().transformPosition(x-inset+side*h*.041f,y-h*.034f,z-h*(.13f+.015f*(float)sin(fanTime*.09f)),other);
+    q.x=mix(q.x,other.x,.48f);q.y=mix(q.y,other.y,.48f);q.z=mix(q.z,other.z,.48f);
+   }
+   armVertex(x*16-side*5.95f,KNOT_Y,z*16,0,0,-1,1,root);
+   q.x=mix(q.x,armPoint.x,amount);q.y=mix(q.y,armPoint.y,amount);q.z=mix(q.z,armPoint.z,amount);
+  }
+  static void unit(Vector3f a){float s=1/max(.000001f,(float)sqrt(a.x*a.x+a.y*a.y+a.z*a.z));a.x*=s;a.y*=s;a.z*=s;}
+  /** One slack loop from knot to knot. The fixed mesh supplies the plies and texture. */
+  void rope(Mesh mesh,PoseStack.Pose root,VertexConsumer out,int light){
+   float thick=ease((tie-.35f)/.55f);
+   if(thick<=0)return;
+   var normal=root.m_252943_();
+   Matrix4f mat=root.m_252922_();
+   mat.transformPosition(0,0,0,center);
+   mat.transformPosition(0,1f/16,0,down);
+   float size=(float)sqrt((down.x-center.x)*(down.x-center.x)+(down.y-center.y)*(down.y-center.y)+(down.z-center.z)*(down.z-center.z));
+   float sway=clamp(lateral*5.2f+.22f*(float)sin(fanTime*.083f),-1.1f,1.1f);
+   float swing=clamp(trail*3.4f,-.5f,.75f)-1.15f;
+   normal.transform(0,1,0,down);unit(down);
+   normal.transform(0,0,1,ahead);unit(ahead);
+   normal.transform(1,0,0,across);unit(across);
+   Vector3f a=knots[0],b=knots[1];
+   float[] v=mesh.v;float last=-1;
+   for(int j=0,t=0;j<v.length;j+=8,t+=6){
+    float u=v[j+1]*16;
+    if(u!=last){
+     last=u;
+     // Slightly squared parabola: ends drop from the wrists before turning.
+     float c=2*u-1,c2=c*c,sag=1-.55f*c2-.45f*c2*c2,fall=-(2.2f*c+3.6f*c*c2);
+     float dy=size*4.7f*sag,dx=size*sway*sag,dz=size*swing*sag;
+     center.x=mix(a.x,b.x,u)+down.x*dy+across.x*dx+ahead.x*dz;
+     center.y=mix(a.y,b.y,u)+down.y*dy+across.y*dx+ahead.y*dz;
+     center.z=mix(a.z,b.z,u)+down.z*dy+across.z*dx+ahead.z*dz;
+     float gy=size*4.7f*fall,gx=size*sway*fall,gz=size*swing*fall;
+     along.x=b.x-a.x+down.x*gy+across.x*gx+ahead.x*gz;
+     along.y=b.y-a.y+down.y*gy+across.y*gx+ahead.y*gz;
+     along.z=b.z-a.z+down.z*gy+across.z*gx+ahead.z*gz;
+     unit(along);
+     float d=along.x*ahead.x+along.y*ahead.y+along.z*ahead.z;
+     raised.x=ahead.x-d*along.x;raised.y=ahead.y-d*along.y;raised.z=ahead.z-d*along.z;unit(raised);
+     beside.x=along.y*raised.z-along.z*raised.y;beside.y=along.z*raised.x-along.x*raised.z;beside.z=along.x*raised.y-along.y*raised.x;
+    }
+    float x=v[j]*16*size*thick,z=v[j+2]*16*size*thick,nx=v[j+5],ny=v[j+6],nz=v[j+7];
+    temp[t]=center.x+beside.x*x+raised.x*z;temp[t+1]=center.y+beside.y*x+raised.y*z;temp[t+2]=center.z+beside.z*x+raised.z*z;
+    n.x=beside.x*nx+along.x*ny+raised.x*nz;n.y=beside.y*nx+along.y*ny+raised.y*nz;n.z=beside.z*nx+along.z*ny+raised.z*nz;unit(n);
+    temp[t+3]=n.x;temp[t+4]=n.y;temp[t+5]=n.z;
+   }
+   emit(mesh,out,light,0);
   }
   float rot(float[] a,int i,float x,float y,float z){return a[i]*x+a[i+1]*y+a[i+2]*z;}
   void armVertex(float x,float y,float z,float nx,float ny,float nz,float w,PoseStack.Pose base){
@@ -813,6 +898,7 @@ public final class FinestFashion {
      parts[k].m_104299_(stack);
      stack.m_252880_((k==3?-5:5)/16f,-2/16f,0);
      prepareArm(k-3);
+     if(kit!=null&&kit.rope!=null&&tie>0)knot(k-3,stack.m_85850_(),root);
      if(Events.wearingStole()||shoulderLace)anchor(k-3,stack.m_85850_(),root);
      buf=buffers.m_6299_(Events.crimson?crimsonFabric:silk);
      if(kit!=null){
@@ -823,6 +909,7 @@ public final class FinestFashion {
      if(carry>.02f&&(k==3?1:-1)==arm)drawFan(root,stack.m_85850_(),buf,light,buffers);
     }finally{stack.m_85849_();}
    }
+   if(kit!=null&&kit.rope!=null&&tie>0&&kit.rope.visible(Wardrobe.state()))rope(kit.rope.mesh,root,buffers.m_6299_(kit.solid),light);
    if(shoulderDrop==0)legs(root,buffers.m_6299_(kit!=null&&kit.replaces(12)?kit.solid:Events.crimson?crimsonFabric:silk),light,stride,move,who);
    if(Events.wearingGrand()){
     stack.m_85836_();
@@ -862,6 +949,10 @@ public final class FinestFashion {
     if(custom!=null&&custom.streamer){
      // Evaluate each hanging strip at its wrist, then let gravity act in body space.
      ribbonLength=max(0,y-9.78f/16);y-=ribbonLength;
+    }
+    if(custom!=null&&custom.wrap){
+     float s=bind(),c=slot==3?5.95f/16:-5.95f/16;
+     x=c+(x-c)*s;z*=s;
     }
     if(fittedCap){
      float tuck=ease((z*16+3.7f)/1.95f)*ease((-16*y-1.8f)/2.7f);
@@ -1005,6 +1096,8 @@ public final class FinestFashion {
       dx=custom.shift*.47f+flutter*(.64f+.32f*y)-z*custom.yaw;
       dy=shoulderDrop/16-.52f*air-.24f*step-.05f*abs(custom.depth);
       dz=custom.depth*.55f+lean*.39f+x*custom.yaw+.27f*flutter;
+      // Hip-length waves clear the raised back of the gown in a crouch.
+      if(slot==7&&Wardrobe.current.slim&&lean>0)dz+=lean*1.5f*ease((y-.15f)/.62f);
       if(slot==6){dz=-.015f+.23f*flutter-lean*.43f;dx+=copySign(.018f,x);}
      }else if(slot==6){
       dx=wind*(.31f+y*.39f);dy=raise*.54f;dz=-.014f+wind*x-lean*.36f;

@@ -13,6 +13,8 @@ import static java.lang.Math.max;
 /** Optional catalog. All resources are compiled into the mod by wardrobe.py. */
 final class Wardrobe {
     static final String DIR="/assets/finest_fashion/wardrobe/";
+    /** Costume rope of the seventh look. Drawn between both posed wrists, never from one arm. */
+    static final int ROPE=18;
     static final int GRAND=1, HAIR=2, GLOVES=4, OUTER=8, HAT=16, VEIL=32, FAN=64;
     static final KeyMapping hat=new KeyMapping("key.finest_fashion.hat",89,"key.categories.finest_fashion");
     static final KeyMapping veil=new KeyMapping("key.finest_fashion.veil",73,"key.categories.finest_fashion");
@@ -32,7 +34,8 @@ final class Wardrobe {
     static Wardrobe current;
     int flags,pose;
     final int replace;
-    final boolean fur,winter;
+    final boolean fur,winter,slim;
+    final Part rope;
     boolean capelet;
     final Part[] parts;
     final RenderType solid,transparent;
@@ -41,6 +44,7 @@ final class Wardrobe {
         final int slot,on,off;
         final boolean alpha,twinkle,streamer;
         final Mesh mesh;
+        boolean wrap;
         final float stiffness,drag,flex,flutter;
         final Spring arc=new Spring(),swing=new Spring(),turn=new Spring();
         float depth,shift,yaw;
@@ -51,7 +55,7 @@ final class Wardrobe {
             float weight=s.readFloat();
             stiffness=s.readFloat()/weight;drag=s.readFloat();flex=s.readFloat();flutter=s.readFloat();
             float start=s.readFloat(),end=s.readFloat();
-            mesh=new Mesh(s,slot==16||slot==17||slot==12?0:slot);
+            mesh=new Mesh(s,slot>=16||slot==12?0:slot);
             if(slot!=3&&slot!=4){
                 for(int i=0;i<mesh.weight.length;i++){
                     float t=ease((16*mesh.v[8*i+1]-start)/(end-start));
@@ -74,7 +78,7 @@ final class Wardrobe {
         }
     }
     Wardrobe(String id){
-        winter="winter".equals(id);
+        winter="winter".equals(id);slim="accused".equals(id);
         if(!id.matches("[a-z][a-z0-9_]{0,39}"))throw new IllegalArgumentException(id);
         try(var in=new DataInputStream(read(id+".bin"))){
             if(in.readInt()!=0x52573031)throw new IOException("Invalid data for "+id);
@@ -87,6 +91,10 @@ final class Wardrobe {
                 n=max(n,parts[i].mesh.weight.length);
             }
             largest=n;
+            Part cord=null;
+            for(Part p:parts)if(p.slot==ROPE)cord=p;
+            rope=cord;
+            if(rope!=null)for(Part p:parts)p.wrap=(p.slot==3||p.slot==4)&&(p.on&OUTER)!=0;
             if(in.read()!=-1)throw new IOException("Trailing data for "+id);
         }catch(IOException e){throw new UncheckedIOException(e);}
         var tex=new ResourceLocation("finest_fashion","wardrobe/"+id+".png");
@@ -148,6 +156,8 @@ final class Wardrobe {
             default->{if(current!=null)current.flags^=bit;}
         }
     }
+    /** The rope is selected. The pose itself also depends on what the player is doing. */
+    static boolean bound(){return Events.crimson&&current!=null&&current.rope!=null&&current.rope.visible(state());}
     static void nextPose(){
         if(!Events.wearingFan())return;
         if(Events.crimson)Events.crimsonPose=(Events.crimsonPose+1)%4;else Events.pose=(Events.pose+1)%4;
@@ -174,7 +184,7 @@ final class Wardrobe {
             d.draw(slot,pose,root,buffers.m_6299_(old),light,false);
         }
 
-        for(Part p:parts)if(p.slot==slot&&p.visible(state)){
+        for(Part p:parts)if(p.slot==slot&&p.visible(state)&&!(p.wrap&&d.tie<=0)){
             d.panel(slot,p.mesh,pose,root,buffers.m_6299_(p.alpha?transparent:solid),light,false,p);
         }
     }

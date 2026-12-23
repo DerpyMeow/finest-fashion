@@ -5,14 +5,43 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 ## __init__.py
 
 
+## accused.py
+
+* L9 to 10 — `put(v, axis=0)`
+* L15 to 108 — `textile(kind, res, color)`
+* L115 to 121 — `spread(n)`
+* L122 to 123 — `form(y)`
+* L124 to 128 — `torso(turn, y, off=0)`
+* L129 to 132 — `chest(x, y, off=0)`
+* L133 to 140 — `frill(p, out, lift, width, waves, amp, rows=5, reverse=False)`
+* L143 to 172 — `blouse()`
+* L174 to 193 — `jabot()`
+* L195 to 216 — `bow()`
+* L218 to 249 — `waistcoat()`
+* L252 to 272 — `sleeve(side=1)`
+* L274 to 283 — `wraps(side=1)`
+* L285 to 290 — `connector()`
+* L293 to 302 — `flare(turn, y, depth, grand)`
+* L304 to 325 — `skirt(grand=0)`
+* L327 to 330 — `petticoat(grand=0)`
+* L332 to 333 — `shoes()`
+* L335 to 336 — `fan()`
+* L337 to 338 — `handle()`
+* L341 to 348 — `crown()`
+* L350 to 368 — `fringe()`
+* L369 to 375 — `temples()`
+* L377 to 395 — `strand(d, layer, end, phase, width, bend=1.0, length=7.2)`
+* L397 to 415 — `waves()`
+* L417 to 432 — `cheeks(tucked=False)`
+
 ## build.py
 
 * L13 to 14 — `read(p)`
 * L15 to 17 — `valid(name)`
 * L18 to 19 — `mask(keys)`
 * L20 to 31 — `templates()`
-* L48 to 161 — `make(file)`
-* L163 to 178 — `export(file, directory)`
+* L48 to 164 — `make(file)`
+* L166 to 181 — `export(file, directory)`
 
 ## celestial.py
 
@@ -29,16 +58,16 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L177 to 186 — `pearls()`
 * L188 to 196 — `pendant()`
 * L198 to 204 — `torso(a, t)`
-* L206 to 271 — `corset()`
-* L273 to 276 — `buststars()`
-* L278 to 309 — `arm(side=1, glove=False)`
-* L311 to 319 — `tails()`
-* L321 to 322 — `shoes()`
-* L323 to 333 — `fan()`
-* L334 to 335 — `handle()`
-* L337 to 345 — `silhouette(a, h, depth, train)`
-* L347 to 389 — `skirt(tier=0, train=0, stars=False)`
-* L391 to 409 — `falls(train)`
+* L206 to 274 — `corset()`
+* L276 to 279 — `buststars()`
+* L281 to 314 — `arm(side=1, glove=False)`
+* L316 to 324 — `tails()`
+* L326 to 327 — `shoes()`
+* L328 to 338 — `fan()`
+* L339 to 340 — `handle()`
+* L342 to 350 — `silhouette(a, h, depth, train)`
+* L352 to 394 — `skirt(tier=0, train=0, stars=False)`
+* L396 to 414 — `falls(train)`
 
 ## core.py
 
@@ -48,7 +77,8 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L43 to 53 — `grid(p, closed=False, reverse=False)`
 * L55 to 69 — `tube(points, radius=0.12, sides=10, flat=1.0, twist=0.0, closed=False)`
 * L71 to 79 — `orb(center, size, segments=12, rings=8, faceted=False)`
-* L81 to 102 — `obj(file)`
+* L81 to 91 — `seal(mesh, columns, height, rings=6)`
+* L93 to 114 — `obj(file)`
 
 ## court.py
 
@@ -74,26 +104,26 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L52 to 59 — `earrings()`
 * L61 to 65 — `ribbon(q, w, mat='ink', edge='night')`
 * L66 to 72 — `ruching(q, width, cycles, s, mat='lace')`
-* L73 to 104 — `blouse()`
-* L105 to 110 — `ribbons()`
-* L111 to 123 — `waist()`
-* L124 to 126 — `streamers()`
-* L128 to 149 — `arm(side=1, gloves=False)`
-* L151 to 159 — `shape(a, y, extra, train=0)`
-* L161 to 173 — `under()`
-* L174 to 196 — `over(train=0)`
-* L197 to 221 — `cascade(train=0)`
-* L223 to 254 — `lace_tile(res, c)`
-* L256 to 282 — `capelet()`
-* L284 to 286 — `shoes()`
-* L287 to 289 — `fan()`
-* L290 to 292 — `handle()`
+* L73 to 106 — `blouse()`
+* L107 to 112 — `ribbons()`
+* L113 to 125 — `waist()`
+* L126 to 128 — `streamers()`
+* L130 to 151 — `arm(side=1, gloves=False)`
+* L153 to 161 — `shape(a, y, extra, train=0)`
+* L163 to 175 — `under()`
+* L176 to 198 — `over(train=0)`
+* L199 to 223 — `cascade(train=0)`
+* L225 to 256 — `lace_tile(res, c)`
+* L258 to 284 — `capelet()`
+* L286 to 288 — `shoes()`
+* L289 to 291 — `fan()`
+* L292 to 294 — `handle()`
 
 ## materials.py
 
 * L5 to 7 — `rgb(color)`
 * L9 to 46 — `tile(kind, color, res, seed=7, accent='#e2c995', embroidery=0.0, opacity=None, grain=1.0)`
-* L48 to 76 — `atlas(materials, res)`
+* L48 to 79 — `atlas(materials, res)`
 
 ## patterns.py
 
@@ -130,19 +160,19 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L73 to 86 — `bloom(center, radius, normal=(0, 0, -1), pale=False, detail=False, phase=0)`
 * L88 to 103 — `gown(a, t, train, outer)`
 * L104 to 119 — `skirt(train=0)`
-* L121 to 158 — `bodice()`
-* L160 to 181 — `sash()`
-* L183 to 187 — `knot()`
-* L189 to 201 — `tails()`
-* L203 to 227 — `sleeve(side=1, glove=False)`
-* L228 to 231 — `boots()`
-* L233 to 261 — `bangs()`
-* L262 to 272 — `curls()`
-* L273 to 287 — `waves()`
-* L288 to 297 — `flowers()`
-* L298 to 311 — `veil()`
-* L312 to 314 — `fan()`
-* L315 to 317 — `handle()`
+* L121 to 160 — `bodice()`
+* L162 to 183 — `sash()`
+* L185 to 189 — `knot()`
+* L191 to 203 — `tails()`
+* L205 to 231 — `sleeve(side=1, glove=False)`
+* L232 to 235 — `boots()`
+* L237 to 265 — `bangs()`
+* L266 to 276 — `curls()`
+* L277 to 291 — `waves()`
+* L292 to 301 — `flowers()`
+* L302 to 315 — `veil()`
+* L316 to 318 — `fan()`
+* L319 to 321 — `handle()`
 
 ## winter.py
 
@@ -156,15 +186,15 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L107 to 116 — `bow(x, y, z, w, h, mat='navy', back=False)`
 * L117 to 122 — `ribbon(points, width, mat='navy')`
 * L123 to 156 — `skirt(train=0)`
-* L158 to 180 — `bodice()`
-* L182 to 192 — `arm(side=1, glove=True)`
-* L193 to 199 — `boot()`
-* L201 to 229 — `cape()`
-* L230 to 234 — `collar()`
-* L235 to 237 — `ties()`
-* L238 to 261 — `bonnet()`
-* L262 to 270 — `bangs()`
-* L271 to 273 — `wisps()`
-* L274 to 294 — `waves(outer=True)`
-* L295 to 312 — `fan()`
-* L313 to 315 — `handle()`
+* L158 to 183 — `bodice()`
+* L185 to 197 — `arm(side=1, glove=True)`
+* L198 to 204 — `boot()`
+* L206 to 234 — `cape()`
+* L235 to 239 — `collar()`
+* L240 to 242 — `ties()`
+* L243 to 266 — `bonnet()`
+* L267 to 275 — `bangs()`
+* L276 to 278 — `wisps()`
+* L279 to 299 — `waves(outer=True)`
+* L300 to 317 — `fan()`
+* L318 to 320 — `handle()`

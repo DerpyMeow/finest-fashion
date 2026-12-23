@@ -25,7 +25,7 @@ public class MenuCheck extends WardrobeCheck.Scenario {
    for(int outfit:Menu.outfits(person)){
     find(Menu.title(outfit)).click();assert Wardrobe.worn()==outfit&&!find(Menu.title(outfit)).f_93623_;frame();
     for(int i=0;i<BIT.length;i++){
-     Button b=find(Menu.ITEMS[i]);int before=items();
+     Button b=find(Menu.label(i).split(":")[0]+":");int before=items();
      assert b.f_93623_==Wardrobe.has(BIT[i]);b.click();
      assert items()==(b.f_93623_?before^BIT[i]:before);frame();
      int after=items();b.click();assert items()==before;

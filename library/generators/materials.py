@@ -54,6 +54,9 @@ def atlas(materials,res):
         if spec["kind"].startswith("pe_"):
             from .penelope import textile
             piece=textile(res=res-8,**spec)
+        elif spec["kind"].startswith("ac_"):
+            from .accused import textile
+            piece=textile(res=res-8,**spec)
         elif spec["kind"].startswith("sky_"):
             from .celestial import textile
             piece=textile(res=res-8,**spec)

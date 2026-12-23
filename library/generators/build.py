@@ -8,7 +8,7 @@ from .patterns import patterns
 from .materials import atlas
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'baseline/Rudbeckia-VV1.4-Forge-1.20.1.jar'
-BONES=dict(face=0,head=1,body=2,left=3,right=4,skirt=5,fringe=6,hair=7,overskirt=8,capelet=9,boots=12,fan=16,handle=17)
+BONES=dict(face=0,head=1,body=2,left=3,right=4,skirt=5,fringe=6,hair=7,overskirt=8,capelet=9,boots=12,fan=16,handle=17,rope=18)
 FLAGS=dict(grand=1,hair=2,gloves=4,outer=8,hat=16,veil=32)
 def read(p):
     return json.loads(Path(p).read_text(encoding='utf8'))
@@ -100,7 +100,10 @@ def make(file):
             effect={"none":0,"twinkle":128,"streamer":64}[args.pop("effect","none")]
             if effect==64 and slot not in (3,4):raise ValueError("Streamer needs an arm")
             if effect==128 and slot not in (2,5,8):raise ValueError("Stars need torso or skirt")
-            if kind=='celestial':
+            if kind=='accused':
+                from .accused import parts
+                chunks=parts[args.pop("part")](**args);args={}
+            elif kind=='celestial':
                 from .celestial import parts
                 chunks=parts[args.pop("part")](**args);args={}
             elif kind=='obj':
@@ -144,7 +147,7 @@ def make(file):
         except Exception as e:raise ValueError(f'{name}/{ident} ({piece.get("kind")}): {e}') from e
     if not 0<len(panels)<=512:raise ValueError('Panel count out of bounds')
     replace=sum(1<<BONES[k] for k in replaced)
-    if any(p.bone>=12 and not (replace>>p.bone&1) for p in panels):raise ValueError('Fan, handle and boot meshes require replacement')
+    if any(12<=p.bone<18 and not (replace>>p.bone&1) for p in panels):raise ValueError('Fan, handle and boot meshes require replacement')
     worst=0
     for state in range(64):
         visible=[p for p in panels if state&p.on==p.on and not state&p.off]

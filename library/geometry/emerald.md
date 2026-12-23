@@ -1,6 +1,6 @@
 # Emerald • component ledger
 
-`outfits/pe1/emerald.json` · 63,230 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
+`outfits/pe1/emerald.json` · 63,482 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
 
 Defaults — hair
 
@@ -15,7 +15,7 @@ Defaults — hair
 |6|capelet|capelet|8 / 0|alpha|3200|2880|[0.85, 0.21, 0.6, 0.85, 0.7, 0.5, 4.7]|
 |7|capelet|capelet|8 / 0|solid|2285|1826|[0.85, 0.21, 0.6, 0.85, 0.7, 0.5, 4.7]|
 |8|earrings|head|0 / 0|solid|872|554|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|9|blouse|body|0 / 0|solid|9873|8200|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|9|blouse|body|0 / 0|solid|10174|8452|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |10|ribbons|body|0 / 0|solid|1778|1420|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |11|waist|body|0 / 0|solid|2251|1846|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |12|streamers|overskirt|0 / 0|solid|760|612|[0.78, 0.15, 0.66, 1.28, 1.47, 10.1, 18.1]|

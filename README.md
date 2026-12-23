@@ -1,5 +1,5 @@
 # Finest Fashion
-**Six outfits · two characters · Forge 47 · Minecraft Java 1.20.1 · client-side 6.1.1**
+**Seven outfits · two characters · Forge 47 · Minecraft Java 1.20.1 · client-side 6.1.1**
 
 This private development kit continues Manhwa Wardrobe PV2.1 under the name Finest Fashion. The model is optional, uses the Minecraft player rig and adds clothing, portraits, accessories and fabric movement. Gameplay and combat are outside this project's scope.
 
@@ -34,7 +34,7 @@ Start with AGENTS.md and instruct/history/current-state.md. The first useful loc
 
 ## Controls and roster
 
-Press **O** for the basic wardrobe menu, or use the keys. Press **K** to equip. Each **J** advances one step. From a new session the order is Violet Aristocrat → Crimson Noblewoman → Winter Duchess → Rose Princess → Emerald Heiress → Celestial Duchess → Violet. The first four are Rudbeckia, the last two Penelope. K returns to the normal model. G changes skirt styling, H hair, U gloves, N outerwear, V fan visibility, B fan pose, Y headwear, I veil or pendant. Availability depends on the outfit. Changes are session-local. See library/outfits and instruct/history for design context.
+Press **O** for the basic wardrobe menu, or use the keys. Press **K** to equip. Each **J** advances one step. From a new session the order is Violet Aristocrat → Crimson Noblewoman → Winter Duchess → Rose Princess → Emerald Heiress → Celestial Duchess → The Accused Duchess → Violet. The first four are Rudbeckia, the last three Penelope. K returns to the normal model. G changes skirt styling, H hair, U gloves, N outerwear (on The Accused Duchess, the decorative wrist rope), V fan visibility, B fan pose, Y headwear, I veil or pendant. Availability depends on the outfit. Changes are session-local. See library/outfits and instruct/history for design context.
 
 ## Preservation and limits
 

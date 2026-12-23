@@ -7,7 +7,7 @@ This is the live generator. From here use `.venv\Scripts\python.exe` in place of
 | Check Python, JDK compiler and baseline | `python check_environment.py` |
 | Validate one look and all its masks | `python wardrobe.py validate outfits/pv2/celestial.json` |
 | Inspect editable OBJ groups with material atlas | `python wardrobe.py export outfits/pv2/celestial.json -o build/inspect` |
-| Extract raw frozen geometry of all six | `python inspect_mesh.py --obj` |
+| Extract raw frozen geometry of the first six | `python inspect_mesh.py --obj` |
 | Refresh current component guides | `python component_index.py` |
 | Check current four recipes against the handoff | `python component_index.py --golden` |
 | Run component and baseline pose regression | `python wardrobe.py test` |
@@ -19,8 +19,8 @@ The golden check rewrites the component guides. Use a clean worktree or a tempor
 ## Ownership
 
 * generators/core.py constructs Mesh arrays. patterns.py offers generic JSON primitives. The outfit modules combine them with custom mathematical cuts. materials.py routes material families to texture functions and packs a PNG with standard library code. build.py instantiates recipes and emits panels. wardrobe.py provides commands and Java packaging.
-* geometry/ contains the exact function index and four generated ledgers. The separate bind-pose inventory lists raw slots for all six outfits. The implementation stays in generators to avoid two copies drifting. See instruct/technical/AUTHORING.md for detailed arguments.
-* characters/penelope.json supplies a portrait and reusable hair. characters/court.json replaces hair for the updo. Rudbeckia is inherited by the other looks. presets/ defines shared anchors and spring profiles. examples/ contains working geometry, attachment and OBJ fixtures.
+* geometry/ contains the exact function index and five generated ledgers. The separate bind-pose inventory lists raw slots for the six outfits in the original handoff. The implementation stays in generators to avoid two copies drifting. See instruct/technical/AUTHORING.md for detailed arguments.
+* characters/penelope.json supplies a portrait and reusable hair. characters/court.json replaces hair for the updo and characters/accused_hair.json for the long parted waves. Rudbeckia is inherited by the other looks. presets/ defines shared anchors and spring profiles. examples/ contains working geometry, attachment and OBJ fixtures.
 * outfits/existing.json describes the two original binary designs. Their historical construction files are under other/legacy/work. Never send these two through the RW01 reader. Keep baseline/ intact. Tests use the frozen JAR for comparison. Baseline Java is historical.
 * Tests and stubs provide offline checks. They are not production dependencies. The active mod JAR, unlike this directory, needs the target Minecraft Forge environment.
 

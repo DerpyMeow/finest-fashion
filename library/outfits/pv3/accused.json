@@ -1,0 +1,210 @@
+{
+ "id": "accused",
+ "character": "penelope",
+ "hairstyle": "accused_hair",
+ "tile": 512,
+ "defaults": [
+  "hair"
+ ],
+ "replace": [
+  "body",
+  "left",
+  "right",
+  "skirt",
+  "overskirt",
+  "boots",
+  "fan",
+  "handle"
+ ],
+ "profiles": {
+  "pleats": [
+   1.12,
+   0.205,
+   0.6,
+   0.94,
+   0.5
+  ],
+  "foundation": [
+   1.2,
+   0.215,
+   0.595,
+   0.88,
+   0.43
+  ]
+ },
+ "materials": {
+  "silk": {
+   "kind": "ac_skirt",
+   "color": "#17171d"
+  },
+  "stripe": {
+   "kind": "ac_stripe",
+   "color": "#34343d"
+  },
+  "blouse": {
+   "kind": "ac_blouse",
+   "color": "#24242c"
+  },
+  "crepe": {
+   "kind": "ac_crepe",
+   "color": "#1c1c23"
+  },
+  "ruffle": {
+   "kind": "ac_ruffle",
+   "color": "#a6a4ad"
+  },
+  "ivory": {
+   "kind": "ac_ivory",
+   "color": "#e4dfdb"
+  },
+  "ribbon": {
+   "kind": "ac_ribbon",
+   "color": "#a78589"
+  },
+  "band": {
+   "kind": "ac_band",
+   "color": "#4b2c4c"
+  },
+  "rope": {
+   "kind": "ac_rope",
+   "color": "#6d4a52"
+  },
+  "gold": {
+   "kind": "gold",
+   "color": "#c6aa70"
+  },
+  "lace": {
+   "kind": "ac_fan",
+   "color": "#17171d"
+  }
+ },
+ "pieces": [
+  {
+   "id": "blouse",
+   "kind": "accused",
+   "part": "blouse",
+   "bone": "body"
+  },
+  {
+   "id": "jabot",
+   "kind": "accused",
+   "part": "jabot",
+   "bone": "body"
+  },
+  {
+   "id": "bow",
+   "kind": "accused",
+   "part": "bow",
+   "bone": "body"
+  },
+  {
+   "id": "waistcoat",
+   "kind": "accused",
+   "part": "waistcoat",
+   "bone": "body"
+  },
+  {
+   "id": "left_sleeve",
+   "kind": "accused",
+   "part": "sleeve",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "right_sleeve",
+   "kind": "accused",
+   "part": "sleeve",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "left_wrap",
+   "kind": "accused",
+   "part": "wraps",
+   "bone": "left",
+   "side": 1,
+   "require": [
+    "outer"
+   ]
+  },
+  {
+   "id": "right_wrap",
+   "kind": "accused",
+   "part": "wraps",
+   "bone": "right",
+   "side": -1,
+   "require": [
+    "outer"
+   ]
+  },
+  {
+   "id": "rope",
+   "kind": "accused",
+   "part": "connector",
+   "bone": "rope",
+   "require": [
+    "outer"
+   ]
+  },
+  {
+   "id": "petticoat_day",
+   "kind": "accused",
+   "part": "petticoat",
+   "bone": "skirt",
+   "motion": "foundation",
+   "exclude": [
+    "grand"
+   ]
+  },
+  {
+   "id": "skirt_day",
+   "kind": "accused",
+   "part": "skirt",
+   "bone": "skirt",
+   "motion": "pleats",
+   "exclude": [
+    "grand"
+   ]
+  },
+  {
+   "id": "petticoat_long",
+   "kind": "accused",
+   "part": "petticoat",
+   "bone": "skirt",
+   "grand": 1,
+   "motion": "foundation",
+   "require": [
+    "grand"
+   ]
+  },
+  {
+   "id": "skirt_long",
+   "kind": "accused",
+   "part": "skirt",
+   "bone": "skirt",
+   "grand": 1,
+   "motion": "pleats",
+   "require": [
+    "grand"
+   ]
+  },
+  {
+   "id": "shoes",
+   "kind": "accused",
+   "part": "shoes",
+   "bone": "boots"
+  },
+  {
+   "id": "fan",
+   "kind": "accused",
+   "part": "fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "accused",
+   "part": "handle",
+   "bone": "handle"
+  }
+ ]
+}

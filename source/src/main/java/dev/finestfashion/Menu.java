@@ -16,14 +16,14 @@ final class Menu extends Screen {
     Menu(){super(Component.m_237113_("Finest Fashion"));}
 
     static int person(int outfit){
-        return outfit>=0&&(Wardrobe.ids[outfit].equals("emerald")||Wardrobe.ids[outfit].equals("celestial"))?1:0;
+        return outfit>=0&&(Wardrobe.ids[outfit].equals("emerald")||Wardrobe.ids[outfit].equals("celestial")||Wardrobe.ids[outfit].equals("accused"))?1:0;
     }
     static String title(int outfit){
         if(outfit==Wardrobe.VIOLET)return "Violet Aristocrat";
         if(outfit==Wardrobe.CRIMSON)return "Crimson Noblewoman";
         return switch(Wardrobe.ids[outfit]){
             case "winter"->"Winter Duchess";case "rose"->"Rose Princess";
-            case "emerald"->"Emerald Heiress";case "celestial"->"Celestial Duchess";
+            case "emerald"->"Emerald Heiress";case "celestial"->"Celestial Duchess";case "accused"->"The Accused Duchess";
             default->Wardrobe.ids[outfit];
         };
     }
@@ -86,6 +86,9 @@ final class Menu extends Screen {
     static String label(int item){
         if(item==BITS.length)return "Fan pose: "+(Events.wearingPose()+1);
         boolean on=Wardrobe.on(BITS[item]);
+        boolean rope=Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.rope!=null;
+        if(BITS[item]==Wardrobe.OUTER&&rope)return "Wrist rope: "+(on?"ON":"OFF");
+        if(BITS[item]==Wardrobe.FAN&&Wardrobe.bound())return "Fan: "+(on?"ON (rope)":"OFF");
         return ITEMS[item]+": "+switch(BITS[item]){
             case Wardrobe.GRAND->on?"Grand":"Classic";
             case Wardrobe.HAIR->on?"Style 2":"Style 1";

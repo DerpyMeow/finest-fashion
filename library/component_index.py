@@ -15,7 +15,8 @@ with (out/'functions.md').open('w',encoding='utf8') as f:
 for recipe in sorted((ROOT/'outfits').glob('*/*.json')):
     spec=read(recipe)
     name,data,atlas,panels,worst=make(recipe)
-    if '--golden' in sys.argv:
+    # Looks added after the handoff have no golden copy.
+    if '--golden' in sys.argv and (ROOT.parent/'source/extracted/assets/rudbeckia/wardrobe'/(name+'.bin')).exists():
         for suffix,blob in [('bin',data),('png',atlas)]:
             target=ROOT.parent/'source/extracted/assets/rudbeckia/wardrobe'/(name+'.'+suffix)
             if target.read_bytes()!=blob:raise ValueError(str(target))

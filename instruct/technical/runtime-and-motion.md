@@ -9,3 +9,14 @@
 7. Slots 16 and 17 take the separate fan path. Slot 12 supplies a boot. Twinkle geometry must be grouped in four-quad stars. Brightness is animated in emitStars. Avoid particles, duplicate transparent surfaces or global glow alterations for the celestial effect.
 
 When one adjustment affects several looks, check the inheritance path. Some original hair variants use Crimson slots 19–21, while new panels can replace only selected slots. Trace Dress.outfitMesh and Wardrobe.replaces before assuming a piece belongs to the recipe currently displayed.
+
+## Wrist rope (The Accused Duchess)
+
+Slot 18 holds a rope that belongs to neither arm. Only a recipe with bone `rope` has `Wardrobe.rope`, so other outfits never enter this path.
+
+* Selection and pose are separate. `Wardrobe.bound()` means N is on. `Motion.tie` runs 0 to 1 and rises only with two empty hands, no action, on the ground (three ticks of grace for steps), and not sprinting, crouching, riding, swimming or gliding. Otherwise it falls quickly and the normal arm logic takes over.
+* The fan and rope take turns. `tie` waits for `carry` to reach zero, and `carry` waits for `tie`. `wearingFanNow()` hides the fan while the rope is selected. The chosen fan and pose are never changed.
+* `prepareArm` blends both hands to one shared target in front of the waist. Breathing and stride offsets are common to both, so the hands stay together.
+* Wraps are normal arm panels on slots 3 and 4 that require `outer`. `Part.wrap` marks them. They shrink into the cuff as the pose fades.
+* `Dress.knot` poses one point per wrist with the same steps as sleeve vertices. `Dress.rope` bends the baked unit tube between those points after both arms are done. KNOT_X, KNOT_Y and KNOT_Z must match the knot centre in `accused.wraps`. AccusedCheck fails if they drift.
+* `Wardrobe.slim` is also limited to this outfit. It moves the sprint hands to the narrow skirt and pushes hip-length hair clear of the gown in a crouch.

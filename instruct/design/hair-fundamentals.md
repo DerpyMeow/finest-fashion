@@ -12,3 +12,7 @@ Read penelope.lock in library/generators. The first input is a sequence of 3D co
 * Use the head for fixed roots and fringe or hair for moving ends. Give the independent pieces a generous overlapping root near the zero-weight end of their span. The portrait is a separate surface. Moving it to hide a hair defect changes every expression.
 
 For color, use deeper roots and narrow directional highlights aligned with the strand UVs. hair materials in Penelope's court profile override only wine and berry. A new tint in the shared profile would also affect Emerald. Inspect both sides with hard daylight and then with shaders. A bright line that follows the camera often indicates inconsistent normals or two coincident surfaces.
+
+## Long parallel waves
+
+`accused.waves` lays three depths of locks over one back curve. Neighbours share almost the same wave phase and drift slowly across the width. Equal short waves look like rows of scales, and widely different phases look woven. Start the wave at mid-head, widen it toward the hip, and turn only the last stretch into a curl. Long pieces that begin at the temples belong on the hair bone. On the head bone their ends swing out rigidly when the player looks down.

@@ -1,18 +1,18 @@
 # Winter • component ledger
 
-`outfits/vv2/winter.json` · 53,326 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
+`outfits/vv2/winter.json` · 53,654 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
 
 Defaults — outer, gloves, hat, hair
 
 | # | Part | Bone | On / off masks | Pass | Vertices | Quads | Motion (mass, k, drag, flex, flutter, start, end) |
 |---|---|---|---|---|---|---|---|
-|0|court|body|0 / 0|solid|4668|3370|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|0|court|body|0 / 0|solid|4927|3586|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |1|bell|skirt|0 / 1|solid|9937|8816|[1.34, 0.185, 0.6, 0.9, 0.41, 9.6, 23.4]|
 |2|train|skirt|1 / 0|solid|9937|8816|[1.34, 0.185, 0.6, 0.9, 0.41, 9.6, 23.4]|
-|3|sleeve_left|left|4 / 0|solid|2755|2076|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|4|sleeve_right|right|4 / 0|solid|2755|2076|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|5|bare_left|left|0 / 4|solid|2356|1808|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|6|bare_right|right|0 / 4|solid|2356|1808|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|3|sleeve_left|left|4 / 0|solid|2842|2132|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|4|sleeve_right|right|4 / 0|solid|2842|2132|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|5|bare_left|left|0 / 4|solid|2443|1864|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|6|bare_right|right|0 / 4|solid|2443|1864|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |7|boots|boots|0 / 0|solid|895|658|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |8|cloak|body|8 / 0|solid|14583|10894|[1.44, 0.19, 0.61, 0.53, 0.39, 1.55, 11]|
 |9|collar|body|8 / 0|solid|5830|4034|[1, 0.3, 0.32, 0, 0, 0, 8]|

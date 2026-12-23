@@ -12,7 +12,7 @@ def build():
     with zipfile.ZipFile(output) as jar:
         if jar.testzip() or b'Finest Fashion' not in jar.read('META-INF/mods.toml'):raise ValueError('Broken mod or name')
         ids=jar.read('assets/finest_fashion/wardrobe/index.txt').splitlines()
-        if ids[:4]!=[b'winter',b'rose',b'emerald',b'celestial']:raise ValueError('Catalog missing or reordered')
+        if ids[:5]!=[b'winter',b'rose',b'emerald',b'celestial',b'accused']:raise ValueError('Catalog missing or reordered')
     with tempfile.TemporaryDirectory(dir=latest) as d:
         stage=Path(d)/'candidate'
         shutil.copyfile(output,stage)

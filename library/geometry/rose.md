@@ -1,20 +1,20 @@
 # Rose • component ledger
 
-`outfits/vv3/rose.json` · 60,670 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
+`outfits/vv3/rose.json` · 61,054 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
 
 Defaults — hair, veil
 
 | # | Part | Bone | On / off masks | Pass | Vertices | Quads | Motion (mass, k, drag, flex, flutter, start, end) |
 |---|---|---|---|---|---|---|---|
-|0|bodice|body|0 / 0|solid|9165|7199|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|0|bodice|body|0 / 0|solid|9508|7487|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |1|sash|body|0 / 0|solid|5061|4280|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |2|classic|skirt|0 / 1|solid|11088|9248|[1.12, 0.19, 0.63, 0.97, 0.61, 9.6, 23.4]|
 |3|grand|skirt|1 / 0|solid|11088|9248|[1.12, 0.19, 0.63, 0.97, 0.61, 9.6, 23.4]|
 |4|tails|overskirt|0 / 0|solid|1460|1200|[0.83, 0.235, 0.55, 0.89, 0.69, 9.8, 20.5]|
-|5|left|left|0 / 4|solid|6271|5196|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|6|right|right|0 / 4|solid|6271|5196|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|7|left_gloved|left|4 / 0|solid|6603|5468|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|8|right_gloved|right|4 / 0|solid|6603|5468|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|5|left|left|0 / 4|solid|6346|5244|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|6|right|right|0 / 4|solid|6346|5244|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|7|left_gloved|left|4 / 0|solid|6678|5516|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|8|right_gloved|right|4 / 0|solid|6678|5516|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |9|slippers|boots|0 / 0|solid|1189|848|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |10|fringe|head|2 / 0|solid|7212|6194|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |11|curl|fringe|2 / 0|solid|2088|1796|[0.95, 0.204, 0.58, 0.88, 0.68, -3.2, 2.8]|

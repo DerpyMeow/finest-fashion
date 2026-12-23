@@ -1,6 +1,6 @@
 # Celestial • component ledger
 
-`outfits/pv2/celestial.json` · 63,803 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
+`outfits/pv2/celestial.json` · 64,199 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
 
 Defaults — gloves, hair, hat, veil
 
@@ -15,14 +15,14 @@ Defaults — gloves, hair, hat, veil
 |6|nape|hair|0 / 0|solid|1246|1064|[0.95, 0.155, 0.64, 1.04, 0.82, -2.36, 2.74]|
 |7|comb|head|16 / 0|solid|1919|984|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |8|drops|head|0 / 0|solid|848|484|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|9|corset|body|0 / 0|solid|17716|11040|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|9|corset|body|0 / 0|solid|18045|11316|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |10|pearls|body|0 / 0|solid|4517|1918|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |11|pendant|body|32 / 0|solid|616|396|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |12|fire|body|0 / 0|pulse|126|56|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|13|left_skin|left|0 / 4|solid|3644|2796|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|14|left_opera|left|4 / 0|solid|4608|3596|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|15|right_skin|right|0 / 4|solid|3283|2522|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|16|right_opera|right|4 / 0|solid|4247|3322|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|13|left_skin|left|0 / 4|solid|3737|2856|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|14|left_opera|left|4 / 0|solid|4701|3656|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|15|right_skin|right|0 / 4|solid|3376|2582|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|16|right_opera|right|4 / 0|solid|4340|3382|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |17|streamers|left|0 / 0|streamer|450|336|[0.78, 0.15, 0.66, 1.28, 1.47, 0, 8]|
 |18|base|skirt|0 / 1|solid|4176|3696|[1.2, 0.215, 0.595, 0.88, 0.43, 9.6, 23.4]|
 |19|base_stars|skirt|0 / 1|pulse|360|160|[1.2, 0.215, 0.595, 0.88, 0.43, 9.6, 23.4]|
