@@ -8,15 +8,20 @@ from .patterns import patterns
 from .materials import atlas
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'baseline/Rudbeckia-VV1.4-Forge-1.20.1.jar'
-BONES=dict(face=0,head=1,body=2,left=3,right=4,skirt=5,fringe=6,hair=7,overskirt=8,capelet=9,boots=12,fan=16,handle=17,rope=18)
+BONES=dict(face=0,head=1,body=2,left=3,right=4,skirt=5,fringe=6,hair=7,overskirt=8,capelet=9,boots=12,fan=16,handle=17,rope=18,hood=19)
 FLAGS=dict(grand=1,hair=2,gloves=4,outer=8,hat=16,veil=32)
+# Couture entries read the same mask byte as two three-way selectors and four accessories.
+# Plain train and raised hood are the zero values. A selector never holds both of its bits.
+COUTURE=dict(extended=1,runway=2,lowered=4,removed=8,gloves=16,tears=32,necklace=64,earrings=128)
+def states(couture):
+    return [s for s in range(256) if s&3!=3 and s&12!=12] if couture else range(64)
 def read(p):
     return json.loads(Path(p).read_text(encoding='utf8'))
 def valid(name):
     if not re.fullmatch('[a-z][a-z0-9_]{0,39}',name):raise ValueError('Bad id '+str(name))
     return name
-def mask(keys):
-    return sum(FLAGS[k] for k in set(keys))
+def mask(keys,flags=FLAGS):
+    return sum(flags[k] for k in set(keys))
 def templates():
     with ZipFile(BASE) as jar:data=jar.read('assets/rudbeckia/crimson.bin')
     result={};pos=0
@@ -54,10 +59,12 @@ def make(file):
         # Character owns the face and both hairstyles. The end tiles are a blink pair.
         if "hairstyle" in spec:
             hair=read(ROOT/"characters"/(valid(spec.pop("hairstyle"))+".json"))
+            # A profile that names its hair materials keeps its whole foundation. Hair is only added.
+            allowed=profile.get("hair",("berry","wine"))
             for key, material in hair.get("materials",{}).items():
-                if key not in ("berry","wine") or key not in profile["materials"]:raise ValueError("Invalid hair material "+key)
+                if key not in allowed or key not in profile["materials"]:raise ValueError("Invalid hair material "+key)
                 profile["materials"][key]=material
-            profile["pieces"]=[p for p in profile["pieces"] if p["bone"]=="face"]+hair["pieces"]
+            profile["pieces"]=[p for p in profile["pieces"] if "hair" in profile or p["bone"]=="face"]+hair["pieces"]
         mats=profile["materials"].copy()
         blink=mats.pop("blink")
         if set(mats).intersection(spec["materials"]) or "blink" in spec["materials"]: raise ValueError("Character material collision")
@@ -66,12 +73,16 @@ def make(file):
         spec["replace"]=list(dict.fromkeys(profile["replace"]+spec["replace"]))
         spec["profiles"]=profile["profiles"]|spec.get("profiles",{})
         if len(spec["materials"])!=16 or next(iter(mats))!="portrait":raise ValueError("Face profile requires a 4x4 atlas")
+    controls=spec.pop('controls',None)
+    if controls not in (None,'couture'):raise ValueError('Unknown controls '+str(controls))
+    couture=controls=='couture';flags=COUTURE if couture else FLAGS
     unknown=spec.keys()-{'id','materials','tile','replace','defaults','profiles','anchors','pieces','fur_grip','budget','notes'}
     if unknown:raise ValueError('Unknown outfit keys '+str(unknown))
     png,uv=atlas(spec['materials'],spec.get('tile',256))
     profiles=read(ROOT/'presets/motion.json')|spec.get('profiles',{})
     anchors=read(ROOT/'presets/anchors.json')|spec.get('anchors',{})
-    replaced=set(spec.get('replace',[]));default=mask(spec.get('defaults',[]))
+    replaced=set(spec.get('replace',[]));default=mask(spec.get('defaults',[]),flags)
+    if default not in states(couture):raise ValueError('Conflicting defaults')
     if 'handle' in replaced and 'fan' not in replaced:raise ValueError('A handle requires a fan')
     ids=set();panels=[];source=None
     for piece in spec['pieces']:
@@ -90,7 +101,7 @@ def make(file):
             yaw=math.radians(args.pop('yaw',0.))
             c,s=math.cos(yaw),math.sin(yaw)
             rot=np.array([[c,0,s],[0,1,0],[-s,0,c]])
-            on=mask(args.pop('require',[]));off=mask(args.pop('exclude',[]))
+            on=mask(args.pop('require',[]),flags);off=mask(args.pop('exclude',[]),flags)
             if on&off:raise ValueError('Conflicting requirements')
             profile=args.pop('motion','silk' if slot in (5,8) else 'hair' if slot in (6,7) else 'fixed')
             mass,k,drag,flex,flutter=profiles[profile]
@@ -100,7 +111,12 @@ def make(file):
             effect={"none":0,"twinkle":128,"streamer":64}[args.pop("effect","none")]
             if effect==64 and slot not in (3,4):raise ValueError("Streamer needs an arm")
             if effect==128 and slot not in (2,5,8):raise ValueError("Stars need torso or skirt")
-            if kind=='accused':
+            if slot==19 and not couture:raise ValueError('Hood panels need couture controls')
+            if kind in ('anok','obsidian'):
+                if kind=='anok':from .anok import parts
+                else:from .obsidian import parts
+                chunks=parts[args.pop("part")](**args);args={}
+            elif kind=='accused':
                 from .accused import parts
                 chunks=parts[args.pop("part")](**args);args={}
             elif kind=='celestial':
@@ -149,17 +165,17 @@ def make(file):
     replace=sum(1<<BONES[k] for k in replaced)
     if any(12<=p.bone<18 and not (replace>>p.bone&1) for p in panels):raise ValueError('Fan, handle and boot meshes require replacement')
     worst=0
-    for state in range(64):
+    for state in states(couture):
         visible=[p for p in panels if state&p.on==p.on and not state&p.off]
         for key in replaced:
             active=[p for p in visible if p.bone==BONES[key]]
-            if not active and key not in ('hair','fringe','overskirt'):raise ValueError(f'Missing replacement for {key}, mask {state}')
+            if not active and key not in ('hair','fringe','overskirt','hood'):raise ValueError(f'Missing replacement for {key}, mask {state}')
             if key in ('boots','fan','handle') and (len(active)!=1 or (key!='fan' and active[0].transparent)):raise ValueError('Use one panel (opaque except for fan) for '+key)
         worst=max(worst,sum(len(p.mesh.faces) for p in visible))
     if worst>min(250000,spec.get('budget',65000)):raise ValueError(f'{worst} quads exceed budget')
     total=sum(len(p.mesh.vertices) for p in panels)
     if total>520000:raise ValueError('Split the asset or reduce tessellation (520,000 vertices per entry)')
-    result=struct.pack('>4sIBBH',b'RW01',replace,default,int(bool(spec.get('fur_grip',False))),len(panels))
+    result=struct.pack('>4sIBBH',b'RW01',replace,default,2 if couture else int(bool(spec.get('fur_grip',False))),len(panels))
     result+=b''.join(p.encode() for p in panels)
     return name,result,png,panels,worst
 

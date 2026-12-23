@@ -34,7 +34,9 @@ final class Wardrobe {
     static Wardrobe current;
     int flags,pose;
     final int replace;
-    final boolean fur,winter,slim;
+    final boolean fur,winter,slim,couture;
+    /** Optional couture poses, remembered with the outfit. */
+    boolean walk,hold;
     final Part rope;
     boolean capelet;
     final Part[] parts;
@@ -44,6 +46,7 @@ final class Wardrobe {
         final int slot,on,off;
         final boolean alpha,twinkle,streamer;
         final Mesh mesh;
+        float[] fit;
         boolean wrap;
         final float stiffness,drag,flex,flutter;
         final Spring arc=new Spring(),swing=new Spring(),turn=new Spring();
@@ -82,12 +85,15 @@ final class Wardrobe {
         if(!id.matches("[a-z][a-z0-9_]{0,39}"))throw new IllegalArgumentException(id);
         try(var in=new DataInputStream(read(id+".bin"))){
             if(in.readInt()!=0x52573031)throw new IOException("Invalid data for "+id);
-            replace=in.readInt();flags=in.readUnsignedByte();fur=in.readBoolean();
+            replace=in.readInt();flags=in.readUnsignedByte();
+            int style=in.readUnsignedByte();fur=style==1;couture=style==2;
+            if(style>2||couture&&flags!=Couture.valid(flags))throw new IOException("Unknown controls for "+id);
             parts=new Part[in.readUnsignedShort()];
             int n=0;
             for(int i=0;i<parts.length;i++){
                 parts[i]=new Part(in);
                 if(parts[i].slot==9)capelet=true;
+                if(couture)parts[i].fit=Couture.weights(parts[i]);
                 n=max(n,parts[i].mesh.weight.length);
             }
             largest=n;
@@ -101,10 +107,13 @@ final class Wardrobe {
         solid=RenderType.m_110458_(tex);transparent=RenderType.m_110473_(tex);
     }
     static int state(){
+        if(current!=null&&current.couture)return current.flags;
         return (Events.crimsonGrand?GRAND:0)|(Events.crimsonCurls?HAIR:0)|(Events.gloves?GLOVES:0)
             |(Events.crimsonFan?FAN:0)|(current==null?(Events.crimsonStole?OUTER:0):(current.flags&(OUTER|HAT|VEIL)));
     }
     static void apply(int bits,int pose){
+        // Couture settings stay in their own mask. The shared switches rest at neutral values.
+        if(current!=null&&current.couture){bits=HAIR|GLOVES;pose=0;}
         Events.crimsonGrand=(bits&GRAND)!=0; Events.crimsonCurls=(bits&HAIR)!=0;
         Events.gloves=(bits&GLOVES)!=0;Events.crimsonFan=(bits&FAN)!=0;
         Events.crimsonStole=(bits&OUTER)!=0&&(current==null||current.fur);
@@ -133,15 +142,18 @@ final class Wardrobe {
     static boolean has(int bit){
         if(!Events.crimson)return bit!=GLOVES&&bit!=HAT&&bit!=VEIL;
         if(current==null)return bit!=HAT&&bit!=VEIL;
+        if(current.couture)return true;
         if(bit==HAIR||bit==FAN||bit==OUTER&&current.fur)return true;
         for(Part p:current.parts)if(((p.on|p.off)&bit)!=0)return true;
         return false;
     }
     static boolean on(int bit){
+        if(Events.crimson&&current!=null&&current.couture)return Couture.on(current,bit);
         if(Events.crimson)return (state()&bit)!=0;
         return switch(bit){case GRAND->Events.grand;case HAIR->Events.firstCurls;case OUTER->Events.stole;case FAN->Events.fan;default->false;};
     }
     static void flip(int bit){
+        if(Events.crimson&&current!=null&&current.couture){Couture.flip(current,bit);return;}
         boolean first=!Events.crimson;
         switch(bit){
             case GRAND->{if(first)Events.grand=!Events.grand;else Events.crimsonGrand=!Events.crimsonGrand;}
@@ -159,6 +171,7 @@ final class Wardrobe {
     /** The rope is selected. The pose itself also depends on what the player is doing. */
     static boolean bound(){return Events.crimson&&current!=null&&current.rope!=null&&current.rope.visible(state());}
     static void nextPose(){
+        if(Couture.active()){current.hold=!current.hold;return;}
         if(!Events.wearingFan())return;
         if(Events.crimson)Events.crimsonPose=(Events.crimsonPose+1)%4;else Events.pose=(Events.pose+1)%4;
     }

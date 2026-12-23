@@ -59,7 +59,7 @@ def package(content,classes,dest,frozen=False):
     if any(k.endswith('.class') or k.startswith('assets/finest_fashion/wardrobe/') for k in entries):
         raise ValueError('Generated wardrobe and compiled classes must stay outside resources')
     for f in (classes/'dev/finestfashion').glob('*.class'):
-        if f.stem.split('$')[0] in ('FinestFashion','Wardrobe','Menu'):
+        if f.stem.split('$')[0] in ('FinestFashion','Wardrobe','Menu','Couture'):
             assert f.read_bytes()[:8]==bytes.fromhex('cafebabe0000003d')
             entries[f.relative_to(classes).as_posix()]=f.read_bytes()
     directory='assets/finest_fashion/wardrobe/'
@@ -76,7 +76,7 @@ def package(content,classes,dest,frozen=False):
                 z.writestr(info,value,compress_type=ZIP_DEFLATED,compresslevel=6)
         with ZipFile(jar) as z:
             if z.testzip() or any(z.read(k)!=v for k,v in entries.items()):raise ValueError('Corrupt output')
-            required=['FinestFashion.class','Wardrobe.class','Wardrobe$Part.class','Menu.class']
+            required=['FinestFashion.class','Wardrobe.class','Wardrobe$Part.class','Menu.class','Couture.class']
             for f in required:z.getinfo('dev/finestfashion/'+f)
         os.replace(jar,dest)
     print('Built',dest,flush=True)
@@ -125,7 +125,7 @@ def main():
             print('All offline checks passed.')
         else:
             foundation.check()
-            content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json"]);cl=compile_sources(work)
+            content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json",ROOT/"outfits/av1/obsidian.json"]);cl=compile_sources(work)
             jar=package(content,cl,work/'candidate.jar')
             jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'menu','MenuCheck'),(launch,jar,cl,work/'arm','ArmCheck')]
             if 'winter' in content:jobs.append((launch,jar,cl,work/'winter','WinterWardrobeTest'))
@@ -133,6 +133,7 @@ def main():
             if 'emerald' in content:jobs.append((launch,jar,cl,work/'emerald','PenelopeCheck'))
             if 'celestial' in content:jobs.append((launch,jar,cl,work/'celestial','CelestialCheck'))
             if 'accused' in content:jobs.append((launch,jar,cl,work/'accused','AccusedCheck'))
+            if 'obsidian' in content:jobs.append((launch,jar,cl,work/'obsidian','ObsidianCheck'))
             together(jobs)
             package(content,cl,args.output)
     check_base()

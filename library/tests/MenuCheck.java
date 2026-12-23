@@ -20,10 +20,26 @@ public class MenuCheck extends WardrobeCheck.Scenario {
   assert !find("Gloves").f_93623_&&!find("No outfit").f_93623_;
   var keys=new net.minecraft.client.KeyMapping[]{Events.styleKey,Events.hairKey,Events.gloveKey,Events.stoleKey,Wardrobe.hat,Wardrobe.veil,Events.fanKey};
   int clicks=0;
-  for(int person=0;person<2;person++){
+  for(int person=0;person<3;person++){
    find(Menu.PEOPLE[person]).click();assert Events.worn&&Menu.person(Wardrobe.worn())==person;
    for(int outfit:Menu.outfits(person)){
     find(Menu.title(outfit)).click();assert Wardrobe.worn()==outfit&&!find(Menu.title(outfit)).f_93623_;frame();
+    if(Couture.active()){
+     Wardrobe w=Wardrobe.current;
+     for(int i=0;i<=BIT.length;i++){
+      String name=Menu.label(i).split(":")[0]+":";int flags=w.flags;boolean walk=w.walk,hold=w.hold;
+      int turns=i<BIT.length&&(BIT[i]==Wardrobe.GRAND||BIT[i]==Wardrobe.HAT)?3:2;
+      var seen=new java.util.HashSet<String>();
+      for(int k=0;k<turns;k++){
+       assert seen.add(Menu.label(i)):"Repeated "+Menu.label(i);
+       find(name).click();int after=w.flags;boolean a=w.walk,b=w.hold;frame();clicks++;
+       for(int r=1;r<turns;r++)find(name).click();
+       press(i==BIT.length?Events.poseKey:keys[i]);assert w.flags==after&&w.walk==a&&w.hold==b:"Key and button differ";
+      }
+      assert w.flags==flags&&w.walk==walk&&w.hold==hold;
+     }
+     continue;
+    }
     for(int i=0;i<BIT.length;i++){
      Button b=find(Menu.label(i).split(":")[0]+":");int before=items();
      assert b.f_93623_==Wardrobe.has(BIT[i]);b.click();
@@ -38,7 +54,7 @@ public class MenuCheck extends WardrobeCheck.Scenario {
   }
   // Settings belong to each outfit and survive any jump.
   for(int a=Wardrobe.VIOLET;a<Wardrobe.ids.length;a++)for(int b=Wardrobe.VIOLET;b<Wardrobe.ids.length;b++){
-   if(a==b)continue;
+   if(a==b||Menu.person(a)==2||Menu.person(b)==2)continue;
    Menu.wear(a);Wardrobe.flip(Wardrobe.GRAND);int mine=items();
    Menu.wear(b);int other=items();Wardrobe.flip(Wardrobe.HAIR);
    Menu.wear(a);assert items()==mine;Menu.wear(b);assert items()==(other^Wardrobe.HAIR);Wardrobe.flip(Wardrobe.HAIR);

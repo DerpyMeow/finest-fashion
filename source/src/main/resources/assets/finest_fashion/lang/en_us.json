@@ -1,14 +1,14 @@
 {
   "key.finest_fashion.menu": "Open wardrobe menu",
-  "key.finest_fashion.stole": "Toggle outerwear or stole",
+  "key.finest_fashion.stole": "Toggle outerwear, stole or earrings",
   "key.finest_fashion.switch": "Toggle Finest Fashion",
-  "key.finest_fashion.fan": "Equip or hide folding fan",
-  "key.finest_fashion.pose": "Cycle fan pose",
+  "key.finest_fashion.fan": "Toggle folding fan or runway walk",
+  "key.finest_fashion.pose": "Cycle fan pose or hold hood",
   "key.categories.finest_fashion": "Finest Fashion",
-  "key.finest_fashion.style": "Switch gown style (Classic / Grand)",
+  "key.finest_fashion.style": "Switch gown style or train length",
   "key.finest_fashion.outfit": "Cycle wardrobe",
   "key.finest_fashion.glove": "Toggle gloves",
-  "key.finest_fashion.hair": "Switch hairstyle",
-  "key.finest_fashion.hat": "Toggle headwear",
-  "key.finest_fashion.veil": "Toggle veil or pendant"
+  "key.finest_fashion.hair": "Switch hairstyle or gold tears",
+  "key.finest_fashion.hat": "Toggle headwear or cycle hood",
+  "key.finest_fashion.veil": "Toggle veil, pendant or necklace"
 }

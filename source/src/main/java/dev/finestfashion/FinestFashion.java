@@ -130,6 +130,7 @@ public final class FinestFashion {
    a.prev=old;
   }
   double x,y,z;float yaw;
+  final Couture flow=new Couture();
   float carry,oldCarry,open,oldOpen,veil,oldVeil,wave,oldWave;
   int hand,delay;
   float run,oldRun;
@@ -160,7 +161,7 @@ public final class FinestFashion {
   }
   void reset(AbstractClientPlayer p){
    if(Wardrobe.current!=null)for(var part:Wardrobe.current.parts)part.reset();
-   resetFur();
+   resetFur();flow.reset();
    tie=oldTie=airborne=0;
    run=oldRun=grip[0]=grip[1]=was[0]=was[1]=0;
    back.reset();side.reset();spin.reset();lift.reset();silk.reset();turn.reset();
@@ -225,6 +226,7 @@ public final class FinestFashion {
    open=clamp(open+(Events.wearingFanNow()&&Events.wearingPose()!=0?.16f:-.16f),0,1);
    veil=clamp(veil+(Events.wearingPose()==2?.14f:-.14f),0,1);
    wave=clamp(wave+(Events.wearingPose()==3?.12f:-.12f),0,1);
+   if(Couture.active())flow.tick(this,p,forward,across,spinStep,sprint,block);
   }
  }
  static final class Mesh {
@@ -401,6 +403,7 @@ public final class FinestFashion {
   final float[] furGrip=new float[2], palmX=new float[2], palmY=new float[2], palmZ=new float[2];
   boolean furOn(){return Events.crimson&&Events.crimsonStole;}
   void prepareArm(int i){
+   if(Couture.active()){Events.motion.flow.arm(this,i);return;}
    float side=i==0?1:-1;
    float fan=side==arm?carry:0;
    float take=furOn()?0:grips[i];
@@ -448,14 +451,16 @@ public final class FinestFashion {
     hy=mix(hy,9.12f+.07f*breath-3.4f*step,t);
     hz=mix(hz,-4.12f-.17f*side-.05f*breath,t);
    }
-   float r=side;
+   solve(side,mix(.047f,.28f,f)+.176f*support+.21f*tie);
+  }
+  /** Two-bone arm from the shoulder to the palm at hx, hy, hz. The pole moves the elbow outwards. */
+  void solve(float r,float pole){
    float sx=5.62f*r,sy=1.05f;
    float dx=hx-sx,dy=hy-sy,dz=hz;
    float l=(float)sqrt(dx*dx+dy*dy+dz*dz);
    dx/=l;dy/=l;dz/=l;
    float along=(l*l+4.67f*4.67f-5.38f*5.38f)/(2*l);
    float out=(float)sqrt(max(0,4.67f*4.67f-along*along));
-   float pole=mix(.047f,.28f,f)+.176f*support+.21f*tie;
    float dot=pole*r*dx+dy;
    float ux=pole*r-dx*dot,uy=1-dy*dot,uz=-dz*dot;
    out/=sqrt(ux*ux+uy*uy+uz*uz);
@@ -738,6 +743,8 @@ public final class FinestFashion {
    float phase=stride*.6662f;
    float sweep=(float)cos(phase)*stepStrength;
    float rise=(float)sin(phase)*stepStrength;
+   // On the runway each step lands nearer the centre line. The feet still pass at full width.
+   float cross=Couture.active()?Events.motion.flow.walk*.52f*abs(sweep):0;
    for(int s=-1;s<=1;s+=2){
     float heelLift=max(0,-s*rise);
     float strideZ=-s*sweep;
@@ -752,7 +759,7 @@ public final class FinestFashion {
      float ankle=clamp((y-21)/.75f,0,1);
      float turn=(co-1)*z+si*(y-22.4f);
      float height=(co-1)*(y-22.4f)-si*z;
-     x+=s*(1.38f+.24f*stepStrength+.42f*thigh*(sit?1:0));
+     x+=s*(1.38f+.24f*stepStrength-cross+.42f*thigh*(sit?1:0));
      z+=dz*(.49f*knee+calf)-knee*heelLift*(.94f+.32f*run)+turn*ankle;
      y+=height*ankle-lift*(.48f*knee+calf);
      if(sit){z-=thigh*4.2f;y-=thigh*3.9f;}
@@ -830,6 +837,8 @@ public final class FinestFashion {
    }
    try{
    PoseStack.Pose root=stack.m_85850_();
+   Couture flow=Couture.active()?Events.motion.flow:null;
+   if(flow!=null)flow.sample(clamp(partial,0,1),time,stride,speed);
    float move=min(1,abs(speed));
    wind=.026f*(float)sin(time*.083f)+move*.062f*(float)sin(stride*.6662f);
    walk=move*.051f*(float)cos(stride*.6662f);
@@ -854,7 +863,9 @@ public final class FinestFashion {
    stack.m_85836_();
    try{
     parts[2].m_104299_(stack);
+    if(flow!=null)flow.sway(this,stack);
     PoseStack.Pose body=stack.m_85850_();
+    if(flow!=null)flow.locate(root,body,flow.torso);
     shoulderDrop=riding?0:crouchDrop(root,body);
     if(shoulderDrop==0&&!riding&&who.m_6047_())shoulderDrop=3.2f;
     VertexConsumer garment=buffers.m_6299_(Events.crimson?crimsonFabric:silk);
@@ -871,6 +882,7 @@ public final class FinestFashion {
    try{
     parts[0].m_104299_(stack);
     PoseStack.Pose head=stack.m_85850_();
+    if(flow!=null){flow.locate(root,head,flow.head);flow.prepareHood();}
     if(Events.wearingCurls()&&kit==null){
      Mesh drops=crimsonMeshes[Events.crimson?15:22];
      var earringBuffer=buffers.m_6299_(crimsonFabric);
@@ -906,7 +918,7 @@ public final class FinestFashion {
      stack.m_252880_((k==3?-5:5)/16f,-2/16f,0);
      prepareArm(k-3);
      if(kit!=null&&kit.rope!=null&&tie>0)knot(k-3,stack.m_85850_(),root);
-     if(Events.wearingStole()||shoulderLace)anchor(k-3,stack.m_85850_(),root);
+     if(Events.wearingStole()||shoulderLace||flow!=null)anchor(k-3,stack.m_85850_(),root);
      buf=buffers.m_6299_(Events.crimson?crimsonFabric:silk);
      if(kit!=null){
       kit.render(this,k,stack.m_85850_(),root,buffers,light);
@@ -917,6 +929,7 @@ public final class FinestFashion {
     }finally{stack.m_85849_();}
    }
    if(kit!=null&&kit.rope!=null&&tie>0&&kit.rope.visible(Wardrobe.state()))rope(kit.rope.mesh,root,buffers.m_6299_(kit.solid),light);
+   if(flow!=null)for(var part:kit.parts)if(part.slot==Couture.HOOD&&part.visible(Wardrobe.state()))flow.hood(this,part,root,buffers.m_6299_(kit.solid),light);
    if(shoulderDrop==0)legs(root,buffers.m_6299_(kit!=null&&kit.replaces(12)?kit.solid:Events.crimson?crimsonFabric:silk),light,stride,move,who);
    if(Events.wearingGrand()){
     stack.m_85836_();
@@ -965,6 +978,7 @@ public final class FinestFashion {
    panel(slot,outfitMesh(slot),pose,base,out,light,closed,null);
   }
   void panel(int slot,Mesh mesh,PoseStack.Pose pose,PoseStack.Pose base,VertexConsumer out,int light,boolean closed,Wardrobe.Part custom){
+   if(custom!=null&&slot==5&&Wardrobe.current.couture){Events.motion.flow.gown(this,custom,pose,base,out,light);return;}
    float[] v=mesh.v;
    float trail=this.trail,trainLag=this.trainLag,midTurn=this.midTurn,hemTurn=this.hemTurn,topTurn=this.topTurn,lateral=this.lateral,sideLag=this.sideLag;
    if(custom!=null){

@@ -48,7 +48,7 @@ public class AccusedCheck extends WardrobeCheck.Scenario {
   d=Events.active.get(EntityRenderersEvent.AddLayers.current);
   step();press(Events.toggle);frame();press(Events.outfitKey);
   for(int i=0;i<ids.length;i++){press(Events.outfitKey);if(ids[i].equals("accused"))break;}
-  assert ids[index].equals("accused")&&index==ids.length-1&&state()==HAIR&&!Events.wearingFan();
+  assert ids[index].equals("accused")&&index==4&&state()==HAIR&&!Events.wearingFan();
   int plain=frame();
   assert current.rope!=null&&has(OUTER)&&!has(GLOVES)&&!has(HAT)&&!has(VEIL);
   for(int i=0;i<index;i++)assert new Wardrobe(ids[i]).rope==null:"Rope leaked into "+ids[i];

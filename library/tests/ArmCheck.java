@@ -33,6 +33,7 @@ public class ArmCheck extends WardrobeCheck.Scenario {
   for(int outfit=Wardrobe.VIOLET;outfit<Wardrobe.ids.length;outfit++){
    assert Wardrobe.worn()==outfit;
    for(int bits=0;bits<16;bits++){
+    int kept=Couture.active()?Wardrobe.current.flags:-1;
     for(int j=0;j<4;j++)if((bits>>j&1)!=0)Wardrobe.flip(new int[]{Wardrobe.GLOVES,Wardrobe.OUTER,Wardrobe.GRAND,Wardrobe.FAN}[j]);
     for(int k=0;k<14;k++)step();
     frame();double body=sum;int size=count;
@@ -42,6 +43,8 @@ public class ArmCheck extends WardrobeCheck.Scenario {
     }
     // Drawing the first-person arm leaves the third-person model untouched.
     frame();assert count==size&&sum==body;
+    // A three-way setting does not return after a second press.
+    if(kept>=0){Wardrobe.current.flags=kept;Wardrobe.current.walk=false;continue;}
     for(int j=0;j<4;j++)if((bits>>j&1)!=0)Wardrobe.flip(new int[]{Wardrobe.GLOVES,Wardrobe.OUTER,Wardrobe.GRAND,Wardrobe.FAN}[j]);
    }
    press(Events.outfitKey);

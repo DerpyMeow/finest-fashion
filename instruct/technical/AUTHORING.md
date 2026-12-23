@@ -95,7 +95,7 @@ The rose pattern family lives in generators/rose.py. The garment uses a single s
 
 The raised hair sections use the existing head base. The spray stays enabled for either hair choice. Its veil has an opaque edge and translucent cloth, both driven by the tulle profile. Avoid stacking several transparent panels together. The fan uses a separate transparent material and the established opening mechanism.
 
-When adding a new entry, keep all five existing JSON inputs in cycle order and update the default list in wardrobe.py. Run tests/WinterWardrobeTest.java, tests/RoseCheck.java, tests/PenelopeCheck.java, tests/CelestialCheck.java and tests/AccusedCheck.java through the production build. The original baseline remains unchanged.
+When adding a new entry, keep all six existing JSON inputs in cycle order and update the default list in wardrobe.py. Run tests/WinterWardrobeTest.java, tests/RoseCheck.java, tests/PenelopeCheck.java, tests/CelestialCheck.java, tests/AccusedCheck.java and tests/ObsidianCheck.java through the production build. The original baseline remains unchanged.
 
 ## VV3.1 fabric details
 

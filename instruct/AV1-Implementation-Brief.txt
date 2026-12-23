@@ -1,0 +1,853 @@
+FINEST FASHION
+AV1 — OBSIDIAN COUTURE
+Approved implementation brief for Claude Code
+Collection: AV / Couture
+Character: Anok Yai (stylized likeness based on the owner's references)
+Target: Minecraft Java 1.20.1, Forge 47, client-side cosmetics
+Deliverable: one new cumulative wardrobe entry and reusable character profile
+
+================================================================
+1. APPROVED DIRECTION AND SCOPE
+================================================================
+
+This is the owner's first real-world haute couture outfit in Finest Fashion.
+The references show a dramatic black hooded red-carpet gown with a fitted
+ruched torso, dropped-waist mermaid silhouette, sculptural shoulder draping,
+opera gloves, diamond jewelry, and a long sweeping train. The model is Anok
+Yai, as established in the planning conversation. The owner specifically
+wants a recognizable stylized likeness of her face and the actual event
+hairstyle, rather than a generic new female avatar.
+
+The standard is the same visual world as the completed Rudbeckia and
+Penelope designs. Use the owner's images to guide original modeled geometry,
+procedural artwork and material interpretation in that established style.
+Do not paste photographs onto a block head or use photorealistic textures.
+Do not claim exact anatomical replication. The particular event's fashion
+and facial styling are the references for AV1; the character foundation
+should remain reusable in later outfits.
+
+The owner has approved:
+* The three hood states: raised, lowered, removed.
+* Three train lengths: practical, extended, full runway.
+* Toggleable opera gloves.
+* Independently toggleable necklace, earrings and golden tear makeup.
+* A new reusable Anok character foundation and sculpted finger-wave hair.
+* An optional cosmetic runway walk and optional hood-holding pose.
+* A running pose that lifts the skirt, with natural train follow-through.
+* A high-quality first build without modifying the seven approved looks.
+
+Conservative proportions are a HARD constraint. The initial suggestion of
+a 5–10% height change was revised after the owner expressed concern about
+her looking out of place. The final recommendation is standard height or
+a very subtle visual increase, at most around 3–5%, and only if it still
+reads as a Finest Fashion character. Zero increase is entirely acceptable.
+Keep the established stylized head/body relationship, hands, rig, camera
+and hitbox. Do not make a realistic human with an unusually small head,
+exaggerated waist, excessively narrow limbs or custom gameplay scale.
+The runway impression comes largely from the gown's long fitted shape,
+the way the cloth hangs, the posture and face styling.
+
+Do not introduce unrelated outfit content, a fan, powers, a wardrobe menu,
+new combat behavior, a server requirement, or a global character redesign.
+No video, promotional render or preview image is requested. Focus on the
+mod and practical validation. The resulting release must retain the seven
+existing looks and append AV1 as the eighth.
+
+================================================================
+2. REFERENCE IMAGES
+================================================================
+
+The owner will place the supplied images in reference/latest/. Read them
+directly. These filenames identify the image sets from our discussion.
+
+Primary AV1 event outfit references:
+  image(20261223-041949).webp
+  image(20261223-041957).webp
+  image(20261223-042005).webp
+  image(20261223-042014).webp
+  image(20261223-042219).webp
+
+Additional face, body, hair and styling references:
+  image(20261223-042429).webp
+  image(20261223-042435).webp
+  image(20261223-042445).webp
+  image(20261223-042545).webp
+  image(20261223-042553).webp
+  image(20261223-042601).webp
+  image(20261223-042616).webp
+  image(20261223-042621).webp
+  image(20261223-042640).webp
+  image(20261223-042646).webp
+
+The initial set contains front/full-length train views and close views of
+the hood, neckline, gloves and face. Review the complete set before
+drawing. In the additional set, the seventh/eighth images were identified
+in planning as especially useful hairstyle references; check the actual
+pictures before tracing their construction. The owner explicitly supplied
+the real hairstyle because prior suggested inspiration images were too
+different. Follow the event hair, not a generic bob, loose short curls,
+long flowing hair or an unrelated updo. Other portraits can inform stable
+facial features without substituting their unrelated fashion or hairstyles.
+
+The event photos are primary. If an image is a retouch, AI-modified close-up,
+illustration, unusual colored lighting or unrelated editorial, use it only
+as supplementary inspiration. Do not infer natural skin or eye color
+solely from a strongly lit or altered photo. Use visible evidence for
+part placement. The lowered-hood state, train variants and poses are planned
+functional adaptations. The exact construction of unseen garment surfaces
+is uncertain; make physically plausible cohesive choices, and record them.
+Do not waste time tracking down additional photos or exact designer
+attribution. The user considers ideation complete.
+
+================================================================
+3. ANOK CHARACTER FOUNDATION — HIGHEST PRIORITY
+================================================================
+
+3.1 A shared visual language
+
+Compare reference screenshots of the approved Rudbeckia and Penelope in
+F5. Use their head scale, level of facial abstraction, hand shape, body
+rig and material style as the guardrails. Anok must be recognizable as a
+third person in this set, with her own silhouette and visual identity.
+Do not simply recolor the Penelope face. Use a new portrait generator,
+new facial geometry and complete neutral foundation, while sharing the
+existing mesh math, UV conventions and animation system.
+
+The body should fit the gown without gaps. The original wardrobe often
+concealed the body behind garments or hair. AV1 exposes the neck, upper
+chest, shoulders, ears and upper arms and makes coverage more important.
+Build an opaque continuous foundation, including the head underside, neck
+and upper torso, rounded shoulder caps and upper arm transitions, hands,
+lower-body coverage and shoe attachment. Keep the base foundations
+separate from removable clothing in the recipe. Every toggle combination
+must remain visually complete. Provide a discreet opaque underdress/
+lining underneath the gown. The gown stays on when accessories are removed.
+
+Keep the same logical Minecraft player rig, skeleton anchors, coordinate
+system and animation lengths. Shape surfaces around it. Do not apply an
+independent scale to the head, arms, torso or legs without adjusting their
+joints coherently. If trying a small full-model cosmetic scale change,
+use one AV-specific root transform, anchor at the feet, test all views
+and held items, and revert to the standard scale if the visual comparison
+is worse. Do not alter collision, eye height, reach, camera, movement speed
+or gameplay data. Baseline standard height is the recommended initial
+implementation. The elongated fitted gown can achieve the intended runway
+proportions on its own.
+
+3.2 Face modeling and identity
+
+Use the same stylized head approach as the current portrait system:
+a softly contoured front surface and matching sides, rear, chin, ears and
+neck. The facial texture needs new procedural art drawn from the reference
+forms and proportions, rather than copied photographs.
+
+Reference-guided facial characteristics:
+* Defined high cheekbones and a softly sculpted, somewhat elongated face.
+* A graceful jaw taper and defined chin, with natural transitions to ears.
+* Almond-shaped eyes with a composed, slightly lifted editorial gaze.
+  Use more restrained eye height and iris scale than the wide anime eyes
+  of Penelope while keeping the Finest Fashion level of stylization.
+* Refined dark brows with the subtle arch seen in the references.
+* Natural nose bridge and nostril shading, with shallow geometric modeling
+  only if compatible with the existing portrait style.
+* Full, clearly shaped lips with a subdued dark glossy lip finish.
+* Deep brown complexion with warm bronze undertones, softly modeled
+  cheekbone highlights and careful shadow blending under the jaw.
+* Elegant, neutral and confident expression. Avoid an exaggerated pout
+  or a harsh permanent scowl.
+
+Use a modest amount of actual facial relief in the cheek/jaw/side planes.
+The texture carries fine facial detail, not large separate eye or lip
+meshes protruding from a block. Create a coordinated side and back skin
+material with the same undertone. Neck, chest, arms and hands should match
+the face in shadow and ordinary daylight. Do not lighten the complexion
+into copper or bake in harsh runway flash lighting as her base skin.
+Avoid stark gray or ashy shading. Inspect the face in shader-free
+Minecraft lighting, under the dark hood, and with the hood off.
+
+Develop paired open-eye and closed-eye portrait tiles. Preserve brow,
+lip, facial shading, eye shape and makeup consistency across the blink.
+The prior generator uses a fixed face panel with a paired atlas tile for
+blink. Reuse the convention where possible. Inspect the actual blink UV
+offset in the live runtime. Face and skin should not use emissive shading
+to force brightness. Reference colors are starting samples for a stylized
+render, not absolute complexion measurements.
+
+3.3 Base makeup and gold tears
+
+Permanent AV1 base makeup: defined smoky eyes, softly metallic bronze
+eyelids and cheekbone accents, dark lip finish and a polished editorial
+look. Work with high-quality neutral facial textures so the look holds up
+at close distance as well as F5.
+
+Optional gold tear treatment: thin, uneven delicate gold traces beneath
+the eyes, following the actual reference placements. A restrained metallic
+appearance is enough. Avoid bright yellow stripes, excessive length,
+sparkling particles or an emissive face. The owner's desired golden tears
+are a toggle independent of the base face and blink. Default on for AV1.
+
+Implement the gold tears as a small dedicated decal/overlay conforming
+exactly to the facial curvature, or a safe AV1-specific portrait variant.
+For a decal, use close-fitting geometry with sufficient offset to prevent
+z-fighting and careful alpha ordering. Place it below the eyes so blinking
+does not move or hide the tears. If using separate portrait variants,
+both variants need matching blink tiles and a correct UV switch; do not
+break the existing fixed face atlas convention. Keep other face features
+unchanged when the tears are toggled. Future Anok outfits can reuse the
+base portrait/skin and specify their own makeup.
+
+3.4 Complete finger-wave hairstyle
+
+This is a stand-alone hairstyle asset and must look finished with all hood
+states, especially removed. The preferred look is a close-fitting sculpted
+finger-wave style with waves sweeping along the scalp and neatly arranged
+at the rear. It is not loose wavy hair falling to the shoulders, and the
+hairline must not have a visible gap or helmet-like seam.
+
+Construction method:
+1. Build a correct scalp surface following the rounded head dimensions,
+   stopping at the real hairline, temple and ear boundaries.
+2. Define the hair's part and direction by examining the actual event
+   references. Lay out coherent curved guide paths along that scalp.
+   At the forehead and temples use small S-curved sculpted waves and
+   subtle curl termination. Sweep the larger waves back along the skull.
+3. Project guide samples onto the scalp surface and use the scalp normals
+   to create shallow raised ribbons. Ribbon widths and relief should vary
+   naturally along each path, tapering into the next wave. Use smoothly
+   varying cross-sections and normals. Allow contiguous overlaps rather
+   than straight edges or deep gaps between the ribbons. Offset just
+   enough to prevent z-fighting with the scalp underlayer.
+4. Add shallow valleys between the wave crests, with finer directional
+   strand textures running along each shape. Reserve geometric detail for
+   wave curvature and the silhouette. Avoid expensive hundreds of thin
+   tubes or thick cylindrical braids unless the actual references call
+   for them. The scalp must stay close-fitting, with visible volume
+   coming from the wave relief rather than a giant shell.
+5. Make the small curls near the forehead match the reference arrangement
+   and blend smoothly into the main hair mass. The temples, sideburns and
+   ears need a continuous connection. Finish the rear in the compact
+   swept-back arrangement visible in the photos, with the same directional
+   styling, no floating knot or unrelated large bun.
+
+Hair colors: dark espresso/near-black, soft brown and restrained warm
+bronze highlights visible on the wave crests. Follow the reference's
+event hair finish; the highlights should track the curved strand
+direction. Do not make the entire hairstyle metallic gold. Use opaque
+hair geometry and directional procedural texture maps. A little natural
+asymmetry is welcome. Keep hair essentially head-rigid with modest
+secondary motion only where a real loose end warrants it. This hairstyle
+does not need the long-hair spring behavior of previous outfits.
+
+Separate the reusable Anok portrait/skin profile from the AV1 event
+hairstyle recipe, in the same spirit as the Penelope court hair profile.
+The hair, ears and head back must all exist beneath the hood, even if
+most are hidden when it is raised.
+
+================================================================
+4. GARMENT CONSTRUCTION
+================================================================
+
+4.1 Overall silhouette and color hierarchy
+
+Use the primary photos as the authoritative front and side silhouette:
+a sweeping dark hood framing an open neckline, inflated sculptural
+shoulder drapery, fitted horizontally ruched torso through the hip, and
+a dramatic skirt flare that starts lower than the ordinary waistline.
+The skirt continues into a long sweeping rear train. The visual interest
+is generated by shape, volume, fold placement and contrasting textile
+finishes. Do not add embroidery, lace, gemstones to the gown itself,
+armor plates, glitter, extra bows or other unrelated ornaments. Preserve
+the clean high-fashion look.
+
+Suggested dark textile palette (adapt to the game's actual lighting):
+  Hood shell       #242629, structured black taffeta
+  Hood lining      #111114, darker black fabric
+  Ruched bodice    #171719, deep soft satin
+  Skirt/train      #28282B, heavy semi-matte black silk
+  Skirt lining     #151519, dark opaque textile
+  Gloves/shoes     #101013, dark leather or satin finish
+  Diamond setting  #DCDDE2, cool silver
+  Hair             near-black/espresso with bronze crest highlights
+  Makeup           warm bronze accents, with dark eyes and lips
+
+The real outfit is predominantly black. These adjacent dark values help
+differentiate materials without converting the dress to a striped or
+two-tone charcoal costume. Sculpt subtle nonuniform highlight gradients
+over folds. Design both shape and texture for ordinary Minecraft lighting;
+shaders may enhance the fabric but cannot be required for it to look good.
+Avoid emissive glitter and exaggerated hard-coded reflections. If normal
+or roughness maps are supported in the user's local renderer, they may be
+optional enhancements. Do not introduce a mandatory shader dependency.
+
+4.2 Oversized sculptural hood — signature component
+
+An expressive hood is more important than jewelry or skirt decoration.
+It is a deep open fabric structure arching high around the hair and
+descending into generous drapes over either shoulder, creating a dramatic
+face-framing silhouette. It should read as RUCHED AND FOLDED FABRIC,
+with a broad opening and dark interior, not a hard helmet, rigid cone,
+cape or enormous cubic shoulder pads.
+
+Build a layered surface from shaped curved rings or a parameterized
+cloth patch. A useful method is to define the open rim as an asymmetric
+series of points around the head opening, plus rear/top cross-sections
+that define the tented volume. Connect with smooth lofted surfaces whose
+width eases out toward the shoulders. Vary large-scale fold amplitude
+and direction along the patch instead of imposing repetitive ribbing.
+Give the outer upper hood a few deliberate broad facets/folds like
+structured silk. At the opening, the rim should curve around and above
+the forehead without covering the eyes or intersecting the hairstyle.
+
+Construct BOTH outer surface and inner lining, with a modest real
+thickness at the rolled/folded rim. Use connected edge strips to seal
+exposed edges and return the lining into the lower folds. Prevent backface
+culling holes when viewed from low or high camera angles. The interior
+must have proper depth and a darker fabric finish, but should not make
+the face unreadably dark. Avoid a flat black face backdrop or opaque
+geometry covering the hairline.
+
+Shoulder drapery is important. Use substantial curved swathes of cloth
+descending from the hood toward the top of the gown. One or two large
+sweeping rolls per side with smaller supporting folds will convey
+volume more convincingly than uniform spheres or puffy armored shoulders.
+Anchor the lower folds naturally at the shoulder/bodice connection.
+Leave exposed upper arm and neckline where the actual outfit does.
+In close view there should be visible folds and a sense of structured
+fabric thickness; from F5 the silhouette should be dramatic and coherent.
+
+Moving head vs shoulders: the upper hood needs to follow the head, while
+the lower drape is anchored to the torso so it does not swing rigidly
+through the arms and chest. Use an inexpensive continuous blend between
+the head and body transforms, with vertices near the head following it
+and vertices at lower shoulder anchors following the torso. Use a stable
+common root render space and compute weights from the bind geometry;
+blend normals consistently. A practical alternative is a head-anchored
+upper shell overlapping a body-anchored lower shell within a broad folded
+transition, provided the seam stays concealed through permitted motion.
+Clamp the deforming transition sensibly for extreme look angles rather
+than limit actual player camera/head movement. Smoothly return to the
+normal position.
+
+Three states:
+  RAISED (default): sculptural hood plus voluminous shoulder draping.
+  LOWERED: a believable collapsed hood resting behind the neck and
+           around the shoulders, with heavier bunched fabric at the back.
+           The face and entire hairstyle must be clearly visible.
+           Model a separate lowered mesh instead of rotating the raised
+           shell backwards into the body.
+  REMOVED: no hood or hood shoulder fabric. Finish the gown's neckline
+           as a complete stand-alone garment, with no attachment holes.
+
+Use mutually exclusive state meshes. No abrupt missing body surfaces or
+double hood render. The open neckline, jewelry, hair and glove edges should
+look intentional in all three states. If lower draping interferes with
+arm animation, alter its local geometry rather than widen the character.
+
+4.3 Open neckline and fitted ruched bodice
+
+The bodice needs to feel like a fitted strapless couture garment. Follow
+the actual neckline from the event photos, with an elegant dark folded
+upper edge across the chest and bare shoulders above. Model the edge with
+real fabric thickness and a slight inward return into the lining. Do
+not put a collar, shoulder armor or arbitrary sleeves across this opening.
+
+Construct the fitted torso using shaped angular/rounded cross-sections
+from the upper bodice through the waist and over the hips. Favor subtle
+contouring over realistic anatomical exaggeration. Keep the fabric
+sitting close to the foundation, with coherent seams at the sides and
+rear. It should stay fitted under the arm poses and crouch. A full
+interior lining covers the body under it.
+
+Ruching is the distinguishing detail. Create layered overlapping narrow
+horizontal and slightly diagonal fabric folds wrapping around the torso.
+Use a parameterized loft where radial displacement is controlled by
+several broad nonuniform ridges and small subsidiary folds. Some gathers
+can wrap around the sides or taper into an asymmetric fold. Irregular
+spacing, height and pitch should create the impression of gathered silk,
+not a ribbed sweater, corset bars, stacked rings or mummy bandages.
+Model the larger visible folds as shallow relief and use texture shading
+for fine wrinkles. Let them follow the underlying curves. Avoid repeated
+creases that cut straight across joints or float away at the side seam.
+Use padding only as needed to prevent clipping with the skin foundation.
+
+The bodice visually extends down through the hips. In the original rig
+the waist is near y=9 in model-pixel units, and the floor near y=24.
+The dropped join may land around y=12–14 as an initial trial, adjusted
+to the existing proportions. This is a garment construction choice,
+not a change to anatomy. Maintain the torso/hip silhouette through
+this region. Since the lower bodice extends past the nominal waist,
+it may need to follow the pelvis/upper-skirt deformation instead of
+being a totally rigid torso mesh. Use stable anchors and gradual
+blending as it meets the skirt. Do not let the lower ruching stretch
+like elastic during kneeling, sprinting or crouching.
+
+4.4 Mermaid skirt and train
+
+Design the skirt as a low-starting mermaid/trumpet silhouette and soft
+voluminous lower structure. It should expand gradually from the fitted
+hip join into an expressive bell-like lower hem. This is a different
+cut from existing skirts that expand directly at the waist. The front
+hem reaches floor level; the side and back create substantial volume.
+The long train flows rearward and pools gently behind at rest.
+
+Build a continuous loft from the dropped-waist ring to the floor, using
+height-varying radii and an asymmetric extra rear length. Define broad,
+irregular vertical folds that emerge organically from the gathered hip
+seam. Avoid an even repeated sinusoidal tube. Design a handful of large
+interleaved fold ridges and valleys with varying amplitudes and directional
+flow. Add narrower texture wrinkles where broad cloth gathers underneath.
+Keep enough geometric relief that the cloth catches light at different
+camera angles. Prevent angular jagged hem tips, paper-thin edges, obvious
+separate segments or a rigid fluted cup.
+
+The rear should have a directional swept train with several broad
+parallel folds that fan outward as the fabric trails on the ground.
+Use a continuous base cloth surface and a lined or returned hem. If
+building a separate rear extension for efficient switching, hide its
+join under a genuine overlap/fold at the rear, using matching texture and
+normals. Avoid layering multiple full skirts on top of one another.
+The skirt should retain volume in motion without expanding into wings.
+
+Three train lengths:
+  PRACTICAL (suggested default for ordinary play): floor-length gown,
+    short rear extension, clear front footstep range.
+  EXTENDED: visibly longer trailing cloth, suited to standing/walking.
+  FULL RUNWAY: reference-inspired dramatic rear train, broad pooling folds
+    and maximum visual grandeur. The extra reach should be substantial
+    but reasonable for Minecraft camera clearance; there is no need to
+    reproduce real-world measurements. Use reference silhouette.
+
+All three versions share the identical fitted bodice, hip seam, front
+flare and textile. G cycles through them. Retain the lower dress shape
+when G changes; swap the rear length or relevant skirt variant only.
+Use the existing train/silk damped springs as a basis and tailor them
+for a heavier fabric. Roots near the drop-waist connection remain stable,
+mid-length folds move modestly, and ends of the train have more delayed
+response to turning and direction changes. Consider a few progressively
+delayed zones along its rear length, preserving fold lengths as much as
+possible. A long train should visibly sweep after a twist, settle with
+damping, and follow the direction of travel without snapping rigidly.
+Avoid a long ribbon stretching straight backward when sprinting.
+
+Ground handling: keep the hem visually close to ground on level blocks,
+with conservative downward displacement bounds. Ensure stairs, uneven
+ground, jumping and crouching remain visually acceptable. Perfect
+arbitrary terrain cloth collision is not required and would be expensive;
+use a simple safe approximation or conservative lift in difficult states.
+Train movement must be entirely cosmetic. Do not add real cloth physics
+or hundreds of per-vertex world collision checks.
+
+4.5 Gloves, hands and shoes
+
+The reference black opera gloves are sleek, long and fitted, ending
+around/below the upper arm as shown in the photos. Construct the arm
+shell over the existing cosmetic hand/arm rig; upper arm remains visible
+above the glove cuff. Fit the wrist, palm and upper edge cleanly.
+Subtle creases concentrate at the elbow and wrist with smooth highlights
+and soft darker folds. Use a dark leather-like sheen distinct from the
+matte hood and dress. No bulky armored segments. Avoid excessive realism
+of fingers; the current Finest Fashion hand style is the standard.
+Toggle U for gloves. When off, render the complete matching bare arms
+and hands, including correct elbow and shoulder transitions. Keep the
+pose and item grip functioning whether gloves are on or off.
+
+Add restrained black evening heels that read clearly if the gown lifts.
+Choose a small recognizable heel and clean toe shape, keeping the feet
+anchored to the existing leg rig. They must not make the character appear
+to float. Add an opaque modest lining/underskirt and skin/leg coverage
+as needed to avoid voids when walking, jumping or crouching. Never hide
+both shoes during skirt lift. Check the overhead view and view up the
+hem as well as normal gameplay framing. Do not adopt a custom collider.
+
+4.6 Jewelry
+
+Faithful small diamond necklace with the teardrop pendant and diamond
+drop earrings, following the reference arrangement. For the necklace
+use a short softly draped series of fine silver settings with small
+stones that follow the neck/clavicle surface. A fine pendant sits
+naturally on the chest inside the open neckline. Earrings: delicate,
+small articulated drops with correct ear attachment. No enormous solid
+diamond cubes, thick hardware, or sparkling particles.
+
+Use low-poly faceted stones with directional light response and subtle
+silver setting detail. Render in the established asset style. Separate
+necklace and earrings into independent toggles, with both on by default.
+Keep the necklace attached to the torso/neck and the earrings to the
+head; neither should detach or clip with the hood or raised hand.
+Hair, makeup and face stay unchanged when jewelry is toggled.
+
+================================================================
+5. ANIMATIONS AND COSMETIC CONTROL
+================================================================
+
+The owner explicitly approved BOTH an optional runway walk and an
+optional hood-holding idle pose. Include both in the first complete
+AV1 implementation. Isolate these presentation states to this outfit.
+
+5.1 Runway walk
+
+A controlled, upright editorial gait, with restrained arm swing, elegant
+posture and gentle torso/hip rhythm. Integrate it with actual movement
+stride and speed so feet do not slide or cross through each other.
+Avoid excessive posing, exaggerated hip swing or reducing natural
+movement speed. Use a cosmetic blend on existing animation transforms,
+not a replacement of Minecraft networking/player physics. Feet and
+gown motion should remain coordinated; the train trailing behind gives
+the impression of movement. Use polish in transitions from idle to walk
+and walk to stop. Only apply to supported grounded forward walking
+states. Yield to normal animation for sprint, crouch, jumping, swimming,
+riding, climbing, backwards/side movement if unsuitable, item use or
+combat. Resume on eligible movement if the user left the toggle on.
+
+5.2 Hood-holding pose
+
+With raised hood, an optional poised idle pose places one gloved/bare
+hand gently at the near edge of the hood, as in the photographs. A
+small elbow bend and wrist angle bring the hand to the actual fabric
+rim. Match the wrist endpoint and hood location in a common local
+coordinate system. Head movement should not make the hand slide
+through the face or appear disconnected. A restrained soft target at
+the rim or bounded arm-pose solve is preferable to an extreme arm-angle
+offset. Use the other arm naturally resting by the dress. Render the
+same pose correctly with gloves off.
+
+Use it only for supported idle states with an empty relevant hand and
+raised hood. Smoothly disengage when walking out of idle, sprinting,
+crouching, using items, attacking, swimming, riding or when hood is
+lowered/removed. Do not override gameplay arm poses or block controls.
+If a head angle puts the rim beyond a reasonable reach, safely blend
+out of the hold pose rather than distort the arm. Preserve the user's
+toggle preference when temporarily ineligible; resume when safe.
+Runway walk and hood hold preferences may both be enabled, but the
+actual applied poses are mutually exclusive by eligibility.
+
+5.3 Running, crouch and transitions
+
+Reuse the existing proven skirt-lift approach, adapting it to the unusual
+dropped-waist cut. The hands lifting the gown during a relaxed run
+should meet the lower skirt fabric, not pinch the fitted bodice.
+Use a modest actual rise in nearby folds, while preserving the upper
+gown silhouette and exposing shoes naturally. The full train should
+continue to flow behind; do not stretch the entire dress like rubber.
+If an item occupies the hand, defer to the normal supported pose.
+Crouch should shift the whole foundation, hood drape and hair coherently
+with the rig. Do not leave shoulders, sleeves or shoes in the standing
+position. The fitted hip join and floor-length skirt require particular
+attention to crouch deformation. On stop, release the skirt/secondary
+pose and settle cloth with springs.
+
+Animation precedence (recommended):
+  Game pose or item interaction / unsupported movement
+    > crouch and standard movement
+    > running skirt lift when eligible
+    > optional runway walk when eligible
+    > hood hold when eligible
+    > ordinary idle.
+Use actual movement state, hand occupancy and activation conditions; no
+changes to speed, hitbox, interaction, reach, inventory or server state.
+Blend transitions without snapping. Reset transient springs/pose weights
+on outfit switch, disable, world change or respawn, while respecting the
+local project's approved preference persistence conventions.
+
+================================================================
+6. IMPLEMENTATION IN THE CURRENT GENERATOR
+================================================================
+
+6.1 Start from the current local checkout
+
+The owner is now implementing with Claude Code. The earlier ChatGPT
+export was Finest Fashion 6.1.1 with six outfits; Claude has since
+successfully implemented PV3 (The Accused Duchess) locally. The owner's
+latest local source is authoritative. Read the actual current files, not
+the archived export or old JAR decompilation. In particular inspect PV3's
+new accessory interactions and any changes it made to outfit-local state.
+
+Read AGENTS.md, CLAUDE.md, README.md, instruct/INDEX.md,
+instruct/history/current-state.md, instruct/workflow/new-outfit.md,
+instruct/technical/AUTHORING.md, library/README.md and the recent build
+log entries. Inspect git status. Preserve local user changes and license.
+Reserve a new Claude log using the existing library/new_log.py workflow.
+Do not commit, push or publish unless separately requested.
+
+The exported generator uses Python/NumPy to procedurally build vertex
+coordinates, normals, quads, UVs and texture atlases. Java animates the
+baked panels on the existing rig. Reuse the working local generator
+rather than rebuilding the system or baking a giant imported mesh.
+No new external dependency or image-to-mesh service is required.
+
+Relevant exported locations (verify against current checkout):
+  library/generators/core.py         mesh math, grids, paths, tubes
+  library/generators/patterns.py     generic recipe shapes
+  library/generators/build.py        recipe assembly, RW01 panel encoding
+  library/generators/materials.py    material dispatch, padded PNG atlas
+  library/generators/penelope.py     portrait/blink, face/head, lock shapes
+  library/generators/court.py        outfit-specific scalp and hair parts
+  library/generators/emerald.py      cloth shaping, ruching and layered trim
+  library/generators/celestial.py    bodice, cloth folds and tailoring
+  library/generators/rose.py         cloth and fine materials
+  library/generators/winter.py       lofts, curves, lathe and fabric
+  library/characters/penelope.json   reusable character example
+  library/characters/court.json     hairstyle override example
+  library/presets/anchors.json       model-pixel attachment positions
+  library/presets/motion.json        damped spring parameters
+  library/geometry/                  ledgers and component index
+  source/src/main/java/dev/rubydress/Rudbeckia.java
+  source/src/main/java/dev/rubydress/Wardrobe.java
+  library/wardrobe.py                validation, export, catalog/package
+
+Suggested new files (adjust names to local conventions):
+  library/characters/anok.json
+  library/characters/anok_fingerwaves.json
+  library/outfits/av1/obsidian.json
+  library/generators/anok.py         portrait/skin/head/hair
+  library/generators/obsidian.py     gown, hood and accessories
+  library/tests/ObsidianCheck.java  dedicated AV1 regressions
+
+Use unique outfit ID "obsidian", display name "Obsidian Couture",
+collection AV1. New custom geometry functions should yield
+(material_name, Mesh) pairs as other modules do. Check helper signatures.
+Use an outfit-specific material namespace where extra procedural texture
+functions are needed. Keep old geometry functions' behavior unchanged.
+Extend character-profile composition carefully: the original hair override
+logic had Penelope-specific assumptions (wine/berry names and face-only
+piece preservation). A reusable Anok profile needs a clean separation of
+all foundation pieces from replaceable hair, so a hair override must not
+strip neck/head/skin coverage or alter Penelope's output.
+
+6.2 Model coordinates and rendering
+
+Exported convention: +X wearer-left, +Y downward, -Z forward, units in
+model pixels until encoded at 1/16 scale. Shoulders near y=0, head above
+that, waist near y=9, floor near y=24, arm anchors x=+/-5.95 and wrists
+near y=9.45. Read actual presets and renderer transforms before using
+coordinates. Keep existing joints exact unless a coherent AV-local
+presentation transform has been tested.
+
+Exported RW01 slots:
+  face=0, head=1, body=2, left=3, right=4, skirt=5, fringe=6,
+  hair=7, overskirt=8, capelet=9, boots=12, fan=16, handle=17.
+
+Use the face slot for the opaque face/blink mesh. Use fixed head-attached
+panels for skull, hair and earrings as appropriate, body-attached panels
+for foundation and jewelry, arm panels for bare/gloved geometry, and
+skirt panels for separate train state meshes. Make the hood head/body
+transition an explicit AV-local rendering case if needed. The original
+capelet renderer is conditional on OUTER; verify how AV state invokes
+lower hood coverage independently. Do not force the hood into old
+fur-grip/stole behavior.
+
+Important: inherited meshes and legacy extra rendering can leak into
+a new outfit if replace flags or runtime conditions are incomplete.
+Inspect the render loop, including legacy fan, old grand-skirt layers,
+stole/earring draws and limb rendering. AV1 has NO fan, handle or old
+stole. Explicitly disable those paths for AV1 and ensure no hidden
+default mesh reappears through a toggled-off part. Do not insert dummy
+geometry just to satisfy an old mandatory replacement rule. Instead,
+permit intentionally empty accessory slots only under the appropriate
+AV-specific validated policy. Preserve both legacy and generated
+non-AV behavior.
+
+The old renderer uses a paired portrait/blink UV convention in a
+4x4 atlas (portrait at tile 0, blink at tile 15). Preserve that for
+Anok unless the local runtime has a tested generalized scheme. Verify
+the actual atlas origin, padding and blink offset. Plan a 16-tile
+layout (512 pixel tiles as a starting point) for face, skin, hair dark,
+hair crest, hood outer, hood lining, bodice, skirt, garment lining,
+glove/shoe, metal, diamond, gold tear decoration and any other required
+fills. Budget material slots before adding detail. Share related tiles
+and reserve the blink tile. Gold tear decal belongs to a dedicated
+fixed head overlay, rather than being drawn as a face part with a
+blink UV offset. Keep opaque vs transparent handling correct, and
+avoid unnecessary transparency.
+
+6.3 AV1 flags and controls — do not reuse old flags blindly
+
+The exported runtime has six geometry mask bits:
+  GRAND=1, HAIR=2, GLOVES=4, OUTER=8, HAT=16, VEIL=32.
+It also uses FAN=64 in runtime state; the RW01 slot byte has unrelated
+effect bits. Claude's current PV3 changes may add further state.
+
+AV1 needs two independent three-state selectors and four independent
+accessory flags, plus two animation preferences. The old 64-mask
+validation will not cover this. Plan an AV-local state structure and
+keep existing global meanings intact. For example, use local hood
+and train enums, separate gloves, tears, necklace, earrings booleans,
+plus separate runway/hoodPose booleans. Persist state per outfit in
+the existing selection system.
+
+One possible baked-panel approach is an outfit-specific 8-bit geometry
+mask with two bits each for train and hood and one for each accessory
+toggle. The 2-bit fields encode three valid states; reject/canonicalize
+the reserved fourth combination. There are 3*3*2^4=144 valid geometry
+combinations (256 possible raw masks). The original binary on/off fields
+are unsigned bytes, so this CAN fit locally if all runtime and generator
+paths correctly isolate AV from FAN and legacy flags. Explicitly extend
+mask definition/validation scoped to AV1. Do not silently repurpose bit
+64 or overwrite legacy bits in the old shared state system. If the
+local code uses more suitable independent variant selectors, use them
+instead. No need for a binary format migration if these local selectors
+suffice. Add tests for every valid AV combination and reserved states,
+plus animation preference interactions. Prior outfits must still validate
+with their original flag semantics.
+
+Recommended key map, subject to current local conflict check:
+  K  equip / unequip (unchanged)
+  J  next outfit (unchanged)
+  G  cycle practical > extended > full runway train
+  Y  cycle raised > lowered > removed hood
+  U  toggle gloves
+  H  toggle gold tears (event hair has one finished hairstyle)
+  I  toggle necklace
+  N  toggle earrings
+  V  toggle runway walk (AV1 has no fan)
+  B  toggle idle hood-holding pose
+
+These are proposed AV-local actions on the same keys, not new meanings
+for the seven existing outfits. Check user key remapping and the
+current local bindings. If a generic key is now permanently assigned
+to a new function, select a configurable alternative and document it.
+Use appropriate HUD/chat status or the project's existing feedback
+without spamming messages. Initial AV state recommended: raised hood,
+practical train, gloves/necklace/earrings/gold tears on, runway and
+hood-holding off until enabled by the owner. Make it easy to select
+the full reference train for screenshots. Record final default and
+keys in the release notes. No new wardrobe menu in this phase.
+
+6.4 Motion and performance
+
+Read Motion, Dress, prepareArm(), armVertex(), crouchDrop(), the
+current panel() transform path and Wardrobe.Part before changing
+them. Apply AV-specific branches behind an explicit outfit predicate.
+Preserve existing PV3 rope and fan pose transitions and all other
+costume motion. For hood blend, transform positions/normals with
+the same head/body matrices used by the visible geometry. Compute
+blend weights once at generation/load time; cache required buffers.
+Do not solve a new high-resolution mesh every frame. For the runway
+walk, use existing pose phase and weighted rotations restricted to
+eligible presentation states. For the train, begin with existing
+spring settings (mass, stiffness, drag, flex, flutter), increasing
+weight/damping or using existing delayed train zones as appropriate.
+Only the intended cloth areas should flex. Keep stable root
+attachment and smoothly increasing deformation away from it.
+
+Performance is a non-negotiable owner priority. The old generator
+limits generated quads per active state to 65,000 by default; stay
+comfortably within that ceiling where practical. Respect encoded
+unsigned-short vertex indices (<=65,535 vertices per panel), existing
+panel limits and total per-entry vertex budget. Inactive variant meshes
+do not need to render; check both active cost and total loaded memory.
+Aim for efficient vertices on hidden scalp/hood layers, large skirt
+folds and small accessories. Use textures to carry fine wrinkles,
+skin details and hair strand work. Use actual geometry for the broad
+shapes that affect silhouette. Minimize transparent passes, object
+allocation per frame and repeated mesh rebuilding. No expensive
+external simulation, real-time physics engine or shader requirement.
+
+================================================================
+7. BUILD SEQUENCE AND QUALITY GATES
+================================================================
+
+Recommended order of implementation (internal checkpoints, one final jar):
+1. Baseline inspection and preserving all approved outfits.
+2. Anok's neutral opaque foundation, new face/blink and body continuity.
+   Compare face and scale against Rudbeckia and Penelope at the same
+   camera distance. Make the standard height version first.
+3. Sculpted finger-wave hair, verify the face and scalp with hood off.
+4. Fitted bodice, dropped waist, skirt variants, lining and shoes.
+5. Raised and lowered hood with head/body attachment, all three states.
+6. Gloves, jewelry, optional gold tears and independent controls.
+7. Runway/hood-holding animations, skirt lift, turn/run/crouch checks.
+8. Validate cumulative assets, complete all tests, build final release.
+
+Do not spend the entire effort on a basic gown and leave the hood/face
+unfinished. These are the signature features. If necessary, use safe
+intermediate source checkpoints locally, but don't label incomplete
+features as working. Report any real blocker rather than destabilize
+previous outfits or falsely claim a successful live test.
+
+Catalog expectation (verify local current naming and order):
+  Violet Aristocrat -> Crimson Noblewoman -> Winter Duchess ->
+  Rose Princess -> Emerald Heiress -> Celestial Duchess ->
+  The Accused Duchess (PV3) -> Obsidian Couture (AV1) -> Violet.
+
+Keep the mod display name Finest Fashion and existing mod ID. Append
+AV1 to the default recipe list, inspection/validation lists and any build
+catalog assertions. Do not delete PV3 or accidentally build only AV1.
+The exported first two outfits are legacy fixed assets; the others use
+the generator. The default list in the old exported wardrobe.py contained
+only four generated entries, so use the NEW local checkout containing
+PV3. Verify all seven prior entries before adding AV1.
+
+Suggested commands from repo root (use current working local build route):
+  python library/wardrobe.py validate library/outfits/av1/obsidian.json
+  python library/wardrobe.py export library/outfits/av1/obsidian.json -o library/build/inspect
+  python library/wardrobe.py test
+  python source/build.py
+
+The local user may have set up Gradle/ForgeGradle or an alternate build;
+follow it rather than rewriting the system. Python with NumPy and the
+existing JDK target (Java 17 in the exported kit) should be sufficient
+for the procedural assets. Preserve normal build output plus the single
+new successful JAR in latest-jar. Keep the last approved JAR backed up.
+Check that tests/classes used as fixtures are not accidentally shipped
+as production dependencies. Do not touch a live Minecraft mods folder
+without the owner's instruction.
+
+Acceptance checklist:
+[ ] New face is recognizably reference-guided and stylized, with own
+    features, matching skin, closed-eye blink and full head/neck coverage.
+[ ] Anok belongs beside Ruby and Penelope, with no distracting head/body
+    size difference. Any optional scale change is conservative and tested.
+[ ] Finger waves match the event hairstyle, with seamless hairline,
+    directional highlights and finished compact rear; no loose unrelated
+    long hair, visible scalp holes or helmet-like seams.
+[ ] Raised hood has deep lined volume and natural sculptural folds.
+    Side/back/front/overhead views all read correctly.
+[ ] Raised/lowered/removed hood states are distinct and complete. The
+    body/head transitions remain connected through head pitch/yaw and
+    crouch; face remains clearly visible.
+[ ] Bodice has real shallow irregular ruching, a fitted dropped-waist
+    connection and continuous coherent seams, not blocky armor.
+[ ] Three train states retain the same front silhouette. Full train
+    drapes behind; turning, stopping and running do not produce hard
+    stretching or rigid snapping. Shoes and liner remain intact.
+[ ] Gloves, earrings, necklace and tears toggle independently; no
+    missing skin, detached jewelry, z-fighting or accidental blink
+    changes. No legacy fan or accessories appear.
+[ ] Runway walk and hood-holding pose are separately toggleable.
+    They engage only in appropriate conditions and yield cleanly to
+    crouch, sprint, item use and other normal gameplay.
+[ ] Gown-lift run animation is visually connected and does not distort
+    the fitted bodice. Arms and wrists stay aligned with garments.
+[ ] K and J preserve normal equip and eight-outfit cycling. Prior seven
+    outfits retain their approved visuals, state and motion.
+[ ] All valid AV geometry states and reserved/invalid-state handling
+    tested, as well as animation preference and state transitions.
+    Mesh indices, opacity, normals and budget checked.
+[ ] Prior asset checksums compared, regression tests pass; any changes
+    to shared runtime are isolated and justified.
+[ ] Build succeeds and releases the cumulative JAR to the expected
+    normal output and latest-jar.
+[ ] New Claude build-log entry records sources, construction techniques,
+    chosen keys/defaults, performance budget, test results and remaining
+    issues. Update relevant generator ledgers and current-state docs.
+
+In-game validation if locally available: compare three characters in
+regular third person with and without shaders, test head movement,
+crouching, walking, running, jumping, rapid turns, raising/lowering
+hood, all train states, worn/removed jewelry and gloves, item use,
+both animation preferences and switching to previous looks. Check
+foot placement and neck/shoulder coverage from above. Only report FPS
+or clipping tests as verified when they were actually observed in-game.
+Offline generator/pose tests are valuable but cannot guarantee live
+visual quality or FPS. Give the owner a concise first-playtest checklist
+if an in-game test was not possible.
+
+Preserve the standalone Anok foundation and event hairstyle as reusable
+assets for future AV designs. Document exactly how the shaped scalp
+waves, dual-anchor hood, ruched bodice and three-stage train were
+constructed, so a later agent can reuse these methods without guessing.
+The owner has approved the visual and animation direction. Engineering
+choices should serve it rather than introduce unrelated features.
+
+END OF APPROVED IMPLEMENTATION BRIEF

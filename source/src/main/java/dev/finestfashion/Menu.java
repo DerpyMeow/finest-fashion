@@ -9,13 +9,14 @@ import dev.finestfashion.FinestFashion.Events;
 
 /** Deliberately plain character and outfit picker. The visual design comes later. */
 final class Menu extends Screen {
-    static final String[] PEOPLE={"Rudbeckia","Penelope"};
+    static final String[] PEOPLE={"Rudbeckia","Penelope","Anok"};
     static final int[] BITS={Wardrobe.GRAND,Wardrobe.HAIR,Wardrobe.GLOVES,Wardrobe.OUTER,Wardrobe.HAT,Wardrobe.VEIL,Wardrobe.FAN};
     static final String[] ITEMS={"Skirt","Hair","Gloves","Outerwear","Headwear","Veil / pendant","Fan"};
     private final List<Runnable> updates=new ArrayList<>();
     Menu(){super(Component.m_237113_("Finest Fashion"));}
 
     static int person(int outfit){
+        if(outfit>=0&&Wardrobe.ids[outfit].equals("obsidian"))return 2;
         return outfit>=0&&(Wardrobe.ids[outfit].equals("emerald")||Wardrobe.ids[outfit].equals("celestial")||Wardrobe.ids[outfit].equals("accused"))?1:0;
     }
     static String title(int outfit){
@@ -24,6 +25,7 @@ final class Menu extends Screen {
         return switch(Wardrobe.ids[outfit]){
             case "winter"->"Winter Duchess";case "rose"->"Rose Princess";
             case "emerald"->"Emerald Heiress";case "celestial"->"Celestial Duchess";case "accused"->"The Accused Duchess";
+            case "obsidian"->"Obsidian Couture";
             default->Wardrobe.ids[outfit];
         };
     }
@@ -46,15 +48,15 @@ final class Menu extends Screen {
     @Override protected void m_7856_(){
         updates.clear();
         int x=6,y=6;
-        Button none=button("No outfit",x,y,80,()->Events.worn=false);
+        Button none=button("No outfit",x,y,59,()->Events.worn=false);
         updates.add(()->none.f_93623_=Events.worn);
         for(int i=0;i<PEOPLE.length;i++){
             int person=i;var list=outfits(person);
-            Button b=button(PEOPLE[i],x+82*(i+1),y,80,()->wear(list.get(0)));
+            Button b=button(PEOPLE[i],x+61+62*i,y,59,()->wear(list.get(0)));
             updates.add(()->b.f_93623_=!list.isEmpty()&&!(Events.worn&&person(Wardrobe.worn())==person));
         }
         y+=26;
-        // Both characters share the same rows. Only the chosen one is shown.
+        // All characters share the same rows. Only the chosen one is shown.
         int rows=0;
         for(int i=0;i<PEOPLE.length;i++){
             int person=i;var list=outfits(person);rows=Math.max(rows,(list.size()+1)/2);
@@ -75,7 +77,7 @@ final class Menu extends Screen {
                 if(item==BITS.length)Wardrobe.nextPose();else Wardrobe.flip(BITS[item]);
             });
             updates.add(()->{
-                b.f_93623_=Events.worn&&(item==BITS.length?Events.wearingFan():Wardrobe.has(BITS[item]));
+                b.f_93623_=Events.worn&&(item==BITS.length?Events.wearingFan()||Couture.active():Wardrobe.has(BITS[item]));
                 b.m_93666_(Component.m_237113_(label(item)));
             });
         }
@@ -83,7 +85,23 @@ final class Menu extends Screen {
         button("Done",x,y,244,this::m_7379_);
         refresh();
     }
+    static final String[] TRAINS={"Practical","Extended","Runway"},HOODS={"Raised","Lowered","Removed"};
+    static String couture(int item){
+        Wardrobe w=Wardrobe.current;
+        if(item==BITS.length)return "Hood pose: "+(w.hold?"ON":"OFF");
+        String on=Wardrobe.on(BITS[item])?"ON":"OFF";
+        return switch(BITS[item]){
+            case Wardrobe.GRAND->"Train: "+TRAINS[Couture.train(w.flags)];
+            case Wardrobe.HAT->"Hood: "+HOODS[Couture.hood(w.flags)];
+            case Wardrobe.HAIR->"Gold tears: "+on;
+            case Wardrobe.OUTER->"Earrings: "+on;
+            case Wardrobe.VEIL->"Necklace: "+on;
+            case Wardrobe.FAN->"Runway walk: "+on;
+            default->"Gloves: "+on;
+        };
+    }
     static String label(int item){
+        if(Couture.active())return couture(item);
         if(item==BITS.length)return "Fan pose: "+(Events.wearingPose()+1);
         boolean on=Wardrobe.on(BITS[item]);
         boolean rope=Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.rope!=null;

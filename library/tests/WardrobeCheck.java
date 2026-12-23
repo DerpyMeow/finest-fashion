@@ -48,6 +48,8 @@ public class WardrobeCheck {
    for(int i=0;i<Wardrobe.ids.length;i++){
     press(Events.outfitKey);assert Wardrobe.index==i;
     int start=frame();
+    // Couture has no fan. ObsidianCheck covers its settings and poses.
+    if(Couture.active()){System.out.println("Exercised "+Wardrobe.ids[i]+" with "+start/4+" default quads");continue;}
     if(!probe&&i==0){
      assert alpha==0;
      press(Wardrobe.veil);assert frame()>start&&alpha>0;
