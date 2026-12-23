@@ -79,8 +79,8 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L20 to 22 — `valid(name)`
 * L23 to 24 — `mask(keys, flags=FLAGS)`
 * L25 to 36 — `templates()`
-* L53 to 180 — `make(file)`
-* L182 to 197 — `export(file, directory)`
+* L53 to 183 — `make(file)`
+* L185 to 200 — `export(file, directory)`
 
 ## celestial.py
 
@@ -158,11 +158,49 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L289 to 291 — `fan()`
 * L292 to 294 — `handle()`
 
+## empress.py
+
+* L11 to 11 — `bell(t, w)`
+* L12 to 13 — `ease(t)`
+* L16 to 78 — `portrait(n, color, closed)`
+* L86 to 156 — `textile(kind, color, res, step=0)`
+* L159 to 176 — `bands(surface, lips, bulge, depth, shade, n)`
+* L179 to 182 — `neckline(turn)`
+* L184 to 187 — `raised(p, y)`
+* L189 to 193 — `skin()`
+* L195 to 211 — `bodice()`
+* L218 to 232 — `envelope(turn, y, off=0, grand=0)`
+* L234 to 246 — `shell(grand)`
+* L253 to 261 — `diagonal(turn, y)`
+* L263 to 287 — `gown(grand=0)`
+* L289 to 293 — `lining(grand=0)`
+* L295 to 296 — `shoes()`
+* L300 to 302 — `limb(rows, cx, off=0, n=28)`
+* L303 to 304 — `thumb(s, cx, w=0)`
+* L305 to 310 — `shoulder(side=1)`
+* L311 to 314 — `bare(side=1)`
+* L315 to 328 — `glove(side=1)`
+* L331 to 346 — `fringe()`
+* L348 to 349 — `temple(q, w, s, n=30, flat=0.42, twist=0.3, sides=8, mat='berry')`
+* L351 to 386 — `updo()`
+* L388 to 395 — `tendrils()`
+* L397 to 403 — `crown()`
+* L405 to 417 — `sides()`
+* L419 to 435 — `fall()`
+* L438 to 451 — `plate(spine, across, width, n=41, rows=9, camber=0.32, thick=0.1, mat='comb')`
+* L453 to 472 — `headpiece()`
+* L475 to 478 — `beadline(q, n, r, sides=5)`
+* L479 to 482 — `drop(c, size)`
+* L484 to 505 — `necklace()`
+* L507 to 516 — `earrings()`
+* L519 to 532 — `fan()`
+* L533 to 537 — `handle()`
+
 ## materials.py
 
 * L5 to 7 — `rgb(color)`
 * L9 to 46 — `tile(kind, color, res, seed=7, accent='#e2c995', embroidery=0.0, opacity=None, grain=1.0)`
-* L48 to 85 — `atlas(materials, res)`
+* L48 to 88 — `atlas(materials, res)`
 
 ## obsidian.py
 

@@ -116,6 +116,9 @@ def make(file):
                 if kind=='anok':from .anok import parts
                 else:from .obsidian import parts
                 chunks=parts[args.pop("part")](**args);args={}
+            elif kind=='empress':
+                from .empress import parts
+                chunks=parts[args.pop("part")](**args);args={}
             elif kind=='accused':
                 from .accused import parts
                 chunks=parts[args.pop("part")](**args);args={}

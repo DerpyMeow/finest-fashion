@@ -1140,7 +1140,7 @@ public final class FinestFashion {
       dy=shoulderDrop/16-.52f*air-.24f*step-.05f*abs(custom.depth);
       dz=custom.depth*.55f+lean*.39f+x*custom.yaw+.27f*flutter;
       // Hip-length waves clear the raised back of the gown in a crouch.
-      if(slot==7&&Wardrobe.current.slim&&lean>0)dz+=lean*1.5f*ease((y-.15f)/.62f);
+      if(slot==7&&(Wardrobe.current.slim||Wardrobe.current.empress)&&lean>0)dz+=lean*(Wardrobe.current.slim?1.5f:2.6f)*ease((y-.15f)/.62f);
       if(slot==6){dz=-.015f+.23f*flutter-lean*.43f;dx+=copySign(.018f,x);}
      }else if(slot==6){
       dx=wind*(.31f+y*.39f);dy=raise*.54f;dz=-.014f+wind*x-lean*.36f;

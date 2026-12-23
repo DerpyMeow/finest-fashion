@@ -9,3 +9,6 @@ For a new gathered look, decide where the back strands end before drawing the fr
 
 ## Rose and winter
 Reference panels disagreed on how much hair was pinned. Rose uses a half-up reading. The flower spray is attached to the head, while the lengths can move. Winter uses a shorter wave option around outerwear. Inspect the top line with the bonnet removed as well as fitted. Editing the bonnet to hide a scalp hole simply moves the problem to Y off.
+
+## Empress
+The knot sits higher and further forward than Court's, so a separate seat closes the middle of the scalp under it. The jaw plane and rear skull are tucked in at the back, because their corners show from above on a bare neck. Headpiece, bun and loose curls share one switch with the long hair. The fringe is common to both, so the face never changes.

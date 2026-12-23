@@ -25,6 +25,6 @@ Slot 18 holds a rope that belongs to neither arm. Only a recipe with bone `rope`
 
 `Events.arm` cancels Forge's RenderArmEvent for the wearer. `Dress.firstPerson` repeats vanilla's straight arm pose and draws the current outfit's slot 3 or 4 panels, so new outfits need no extra work. The third-person fan, sprint and rope poses do not apply. Rope wraps still show while the rope pose is active. Ribbons use a fixed screen-down pose.
 
-## Couture
+## Couture (archived)
 
 Obsidian Couture runs through Couture.java. `Couture.active()` guards every call, so other outfits never enter it. It replaces the slot 5 skirt motion and the sprint hands, draws the slot 19 hood and adds the runway and hood poses. `Dress.solve(side, pole)` is the shared two-bone arm. See design/couture-construction.md.

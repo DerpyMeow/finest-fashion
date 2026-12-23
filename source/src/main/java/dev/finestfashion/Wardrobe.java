@@ -34,7 +34,7 @@ final class Wardrobe {
     static Wardrobe current;
     int flags,pose;
     final int replace;
-    final boolean fur,winter,slim,couture;
+    final boolean fur,winter,slim,couture,empress;
     /** Optional couture poses, remembered with the outfit. */
     boolean walk,hold;
     final Part rope;
@@ -81,7 +81,7 @@ final class Wardrobe {
         }
     }
     Wardrobe(String id){
-        winter="winter".equals(id);slim="accused".equals(id);
+        winter="winter".equals(id);slim="accused".equals(id);empress="empress".equals(id);
         if(!id.matches("[a-z][a-z0-9_]{0,39}"))throw new IllegalArgumentException(id);
         try(var in=new DataInputStream(read(id+".bin"))){
             if(in.readInt()!=0x52573031)throw new IOException("Invalid data for "+id);
@@ -143,7 +143,7 @@ final class Wardrobe {
         if(!Events.crimson)return bit!=GLOVES&&bit!=HAT&&bit!=VEIL;
         if(current==null)return bit!=HAT&&bit!=VEIL;
         if(current.couture)return true;
-        if(bit==HAIR||bit==FAN||bit==OUTER&&current.fur)return true;
+        if(bit==HAIR&&!current.replaces(0)||bit==FAN||bit==OUTER&&current.fur)return true;
         for(Part p:current.parts)if(((p.on|p.off)&bit)!=0)return true;
         return false;
     }

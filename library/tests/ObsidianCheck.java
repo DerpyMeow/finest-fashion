@@ -42,7 +42,7 @@ public class ObsidianCheck extends WardrobeCheck.Scenario {
   int[] before=new int[ids.length+2];
   while(!(current!=null&&ids[index].equals("obsidian"))){before[worn()+2]=state();press(Events.outfitKey);}
   final int start=Couture.GLOVES|Couture.TEARS|Couture.NECKLACE|Couture.EARRINGS;
-  assert index==5&&index==ids.length-1&&state()==start&&!current.walk&&!current.hold;
+  assert index==ids.length-1&&state()==start&&!current.walk&&!current.hold;
   for(int i=0;i<index;i++)assert !new Wardrobe(ids[i]).couture:"Couture controls leaked into "+ids[i];
   // Reserved selector values fall back, and valid ones are left alone.
   int legal=0;

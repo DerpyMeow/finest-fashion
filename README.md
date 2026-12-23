@@ -17,7 +17,7 @@ The models follow your normal player movement, so they walk, turn, crouch, swim 
 | **Emerald Heiress** | Penelope | Cream blouse and green cascading skirt with a dark waist ribbon and optional capelet |
 | **Celestial Duchess** | Penelope | Tiered night-sky gown with twinkling stars, a jeweled comb and pinned-up hair |
 | **The Accused Duchess** | Penelope | Black pleated dress with a pinstripe waistcoat, ruffled jabot and long loose waves |
-| **Obsidian Couture** | Anok | Black ruched mermaid gown with a sculptural hood, a sweeping train, opera gloves, finger waves and gold tears |
+| **The Crimson Empress** | Seraphina | Strapless crimson gown whose layered folds darken to near-black, with a sculptural headpiece, dark jewelry and opera gloves |
 
 ## Features
 
@@ -27,7 +27,7 @@ The models follow your normal player movement, so they walk, turn, crouch, swim 
 - **Folding fans.** The aristocratic outfits have a fan with four poses: closed, open, covering the face and waving.
 - **Mix of options.** Change the skirt length on every outfit and the hairstyle on most. Gloves, outerwear, headwear, veils and pendants are available where they suit the look.
 - **Wrist rope.** The Accused Duchess has an optional decorative rope with its own pose. It is only visual.
-- **Couture poses.** Obsidian Couture has three train lengths, a hood you can lower or remove, an optional runway walk and an idle pose that holds the hood.
+- **Paired hairstyles.** The Crimson Empress wears a pinned-up bun with her headpiece and long loose hair without it.
 
 ## Controls
 
@@ -47,18 +47,14 @@ Press **O** for the wardrobe menu, or use the keys directly. You can rebind them
 | **Y** | Headwear |
 | **I** | Veil or pendant |
 
-Obsidian Couture uses the same keys for its own pieces:
+A few keys do something different on The Crimson Empress:
 
-| Key | Action on Obsidian Couture |
+| Key | Action on The Crimson Empress |
 |---|---|
-| **G** | Train: practical, extended or runway |
-| **Y** | Hood: raised, lowered or removed |
-| **U** | Gloves |
-| **H** | Gold tears |
-| **I** | Necklace |
+| **G** | Skirt: grand train or practical length |
+| **Y** | Headpiece and bun, or long loose hair |
 | **N** | Earrings |
-| **V** | Runway walk |
-| **B** | Hold the hood while standing still |
+| **I** | Necklace |
 
 Some options do nothing on outfits that don't have that item. The menu grays them out.
 

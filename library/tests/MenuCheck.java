@@ -20,7 +20,8 @@ public class MenuCheck extends WardrobeCheck.Scenario {
   assert !find("Gloves").f_93623_&&!find("No outfit").f_93623_;
   var keys=new net.minecraft.client.KeyMapping[]{Events.styleKey,Events.hairKey,Events.gloveKey,Events.stoleKey,Wardrobe.hat,Wardrobe.veil,Events.fanKey};
   int clicks=0;
-  for(int person=0;person<3;person++){
+  for(int person=0;person<Menu.PEOPLE.length;person++){
+   if(Menu.outfits(person).isEmpty())continue;
    find(Menu.PEOPLE[person]).click();assert Events.worn&&Menu.person(Wardrobe.worn())==person;
    for(int outfit:Menu.outfits(person)){
     find(Menu.title(outfit)).click();assert Wardrobe.worn()==outfit&&!find(Menu.title(outfit)).f_93623_;frame();
@@ -54,7 +55,7 @@ public class MenuCheck extends WardrobeCheck.Scenario {
   }
   // Settings belong to each outfit and survive any jump.
   for(int a=Wardrobe.VIOLET;a<Wardrobe.ids.length;a++)for(int b=Wardrobe.VIOLET;b<Wardrobe.ids.length;b++){
-   if(a==b||Menu.person(a)==2||Menu.person(b)==2)continue;
+   if(a==b||Menu.person(a)==3||Menu.person(b)==3)continue;
    Menu.wear(a);Wardrobe.flip(Wardrobe.GRAND);int mine=items();
    Menu.wear(b);int other=items();Wardrobe.flip(Wardrobe.HAIR);
    Menu.wear(a);assert items()==mine;Menu.wear(b);assert items()==(other^Wardrobe.HAIR);Wardrobe.flip(Wardrobe.HAIR);

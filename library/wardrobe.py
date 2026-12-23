@@ -125,7 +125,7 @@ def main():
             print('All offline checks passed.')
         else:
             foundation.check()
-            content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json",ROOT/"outfits/av1/obsidian.json"]);cl=compile_sources(work)
+            content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json",ROOT/"outfits/sv1/empress.json"]);cl=compile_sources(work)
             jar=package(content,cl,work/'candidate.jar')
             jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'menu','MenuCheck'),(launch,jar,cl,work/'arm','ArmCheck')]
             if 'winter' in content:jobs.append((launch,jar,cl,work/'winter','WinterWardrobeTest'))
@@ -133,6 +133,8 @@ def main():
             if 'emerald' in content:jobs.append((launch,jar,cl,work/'emerald','PenelopeCheck'))
             if 'celestial' in content:jobs.append((launch,jar,cl,work/'celestial','CelestialCheck'))
             if 'accused' in content:jobs.append((launch,jar,cl,work/'accused','AccusedCheck'))
+            if 'empress' in content:jobs.append((launch,jar,cl,work/'empress','EmpressCheck'))
+            # Obsidian Couture is archived. Build its recipe by path to restore and check it.
             if 'obsidian' in content:jobs.append((launch,jar,cl,work/'obsidian','ObsidianCheck'))
             together(jobs)
             package(content,cl,args.output)

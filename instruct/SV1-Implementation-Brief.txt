@@ -1,0 +1,846 @@
+FINEST FASHION
+SV1 — THE CRIMSON EMPRESS
+Approved design and implementation brief for Claude Code
+Original manhwa-inspired character: Seraphina (working name)
+Target: existing Minecraft Java 1.20.1 / Forge 47 client cosmetic mod
+Scope: one new outfit, based on the existing successful wardrobe pipeline
+
+======================================================================
+1. INTENT — READ THIS BEFORE TOUCHING THE PROJECT
+======================================================================
+
+Make this look as if a formidable, elegant villainess from a historical
+fantasy manhwa were wearing an extraordinary crimson-and-black couture
+gown. The character and clothing model should belong to the same visual
+universe as our successful Rudbeckia and Penelope outfits. The dress is a
+much more sculptural, advanced confection, but the avatar should not look
+like a different game, a realistic miniature person, or a Roblox avatar.
+
+The owner's strongest recent success was PV3 (The Accused Duchess):
+the result worked on the first pass, required no subsequent corrections,
+and retained the established hair, face, cloth animation and accessories.
+Use that implementation and the completed original Ruby gown as the
+technical QUALITY STANDARD. The owner does not want another speculative
+architecture or an experimental character model. The owner wants an
+ambitious dress using the techniques we know work.
+
+We are abandoning the Anok/AV realistic avatar experiments. Their facial
+modeling and altered body proportions were the wrong direction. Do not
+try to rescue them, use their realistic face under this outfit, or use
+their body geometry as a starting point. If those entries remain in the
+active outfit cycle, retire them from that cycle while preserving the
+source/assets in a reversible archive or Git history. Do not delete the
+user's work irreversibly. Do not alter shared render behavior to
+accommodate experimental AV models. Reuse only isolated, demonstrably
+compatible general garment helpers if they really improve SV1. Prefer
+proven Ruby/Penelope equivalents.
+
+The result is an original character and couture-inspired adaptation, not
+the runway model's face or an exact copy of another fictional character.
+Adapt the photographs' broad garment language to our stylized game
+framework. Distinguish the new face and dress from both Ruby and Penelope
+with original design decisions, rather than importing anyone's portrait
+or tracing a reference face as a texture.
+
+Core priorities (in this order):
+  1. A convincing aristocratic anime avatar within the existing proportions.
+  2. An instantly recognizable sculptural crimson-to-black gown.
+  3. Seamless hair and dramatic removable headpiece.
+  4. Luxurious fine accessories and stable cosmetic poses.
+  5. Motion and layering that remain coherent in ordinary Minecraft.
+  6. The same smooth third-person performance as our previous outfits.
+
+The result must not rely on shaders to look good. A plain-lighting front,
+rear and side view must already demonstrate the craftsmanship. Shaders
+are a bonus. More geometry alone is not more quality.
+
+======================================================================
+2. REFERENCES — USE THESE EXACT PICTURES
+======================================================================
+
+The user should put the pictures in reference/latest/ alongside any
+relevant prior successful screenshots. Read them before implementation.
+If the local files were renamed, identify them visually rather than
+assuming the names below are literally present.
+
+Primary couture images:
+ image(20261223-055748).webp — seated/front view with open wine-red fan;
+    the skirt's nested curls and dark pooled hem are particularly clear.
+ image(20261223-055813).webp — distant standing silhouette, overall
+    width, long train, asymmetrical head decoration and color descent.
+ image(20261223-055822).webp — three-quarter view: fitted wrapped
+    bodice, exposed shoulders, very deep stacked waves, folds running
+    diagonally rather than level hoops, lower dark bunched fabric.
+ image(20261223-060140).webp — rear/three-quarter photo: shoulder
+    blades and open back above fitted bodice, small tight upper folds
+    expanding into broad lower flounces, trailing hem, headpiece side.
+ image(20261223-060146).webp — close front/three-quarter: multi-strand
+    hanging dark metallic necklaces, long dangling earrings, twisted
+    red bodice layers, long black gloves, comb-like red accents and
+    very thin long black hair ornaments.
+
+Art-style references:
+ image(20261223-060031).webp — existing Ruby face. This is the intended
+    Minecraft square-head anime presentation, not a target face identity.
+ image(20261223-060230).webp — illustrated black-haired, red-eyed
+    aristocratic woman. Use the sharp, composed gaze, black fringe and
+    dark hair language as inspiration for an original face. Do not
+    paste this panel or attempt exact character reproduction.
+ image(20261223-060323).webp — existing blonde Ruby hair from behind,
+    with flowing sculpted locks. This is evidence of the successful
+    house style for the long-hair alternative, not a blonde palette.
+
+Negative examples:
+ image(20261223-055604).webp
+ image(20261223-055613).webp
+ These two screenshots are the rejected AV model. They are NOT positive
+ face, hair, proportions, neckline or material references. The other
+ prior AV screenshots in reference/latest/ may likewise depict the
+ obsolete experiment. Do not confuse them with the goal.
+
+Read the primary dress photos as a construction study: most of the
+visual complexity comes from many real-looking narrow curled edges,
+overlapping fabric, differing fold orientations and the uninterrupted
+wine-to-black color progression. Keep the couture influence, while
+making original choices about precise fold contours, ornaments, texture
+and facial design. Do not simply put a colored texture over an old
+bell-shaped skirt. Equally, do not create a perfectly symmetric stack
+of enormous scalloped discs. Both miss what makes this dress special.
+
+======================================================================
+3. PROJECT INTEGRATION AND PRESERVATION
+======================================================================
+
+Read the CURRENT local checkout, AGENTS.md, CLAUDE.md, instruct/, library/
+and build-log/ first. The user's local Claude implementation is more
+recent than the original exported Finest Fashion Developer Kit. It may
+include PV3, AV1, AV2 or new utilities not present in that export.
+Treat the local source tree and most recent accepted PV3 JAR as current
+authorities. If uncertain about a filename, find it; do not invent a
+second generator or an incompatible runtime.
+
+Expected original repo layout:
+ finest-fashion/
+   source/          mod Java/resources, build tooling
+   library/         reusable mesh/material generation + outfit specs
+   instruct/        design decisions and implementation briefs
+   build-log/       one new log file for each AI implementation
+   latest-jar/      current installable build, automatically replaced
+   reference/latest/
+   other/
+   README.md
+   .gitignore
+
+Relevant entry points in the original kit (verify locally):
+ library/wardrobe.py
+ library/generators/core.py
+ library/generators/patterns.py
+ library/generators/build.py
+ library/generators/materials.py
+ library/generators/couture.py
+ library/generators/penelope.py
+ library/generators/court.py
+ library/characters/
+ library/outfits/ or the local equivalent
+ source/src/main/java/dev/rubydress/Rudbeckia.java
+ source/src/main/java/dev/rubydress/Wardrobe.java
+ source/build.py and/or the current Gradle build
+ library/new_log.py if still present
+
+Do not copy the outdated export over the owner's local project. Inspect
+the accepted PV3 asset builder and how it registers its parts, masks,
+material tables and runtime poses. Read the original Ruby layered-skirt
+and hair systems. New geometry should be a dedicated SV1 outfit module
+and data spec using shared proven mesh helpers, plus a new character
+portrait/hair profile as needed. Keep full reproducible generation
+source, textures, material references and final assets. No manual edits
+to the generated JAR as the only source of truth.
+
+Seven approved outfits should remain intact:
+ Ruby original violet aristocrat (V4 finished version);
+ VV1 dark maroon noblewoman;
+ VV2 blue/ivory winter duchess;
+ VV3 rose/ivory princess;
+ first Penelope blue/ivory outfit (PE1);
+ second Penelope celestial gown (PV2);
+ PV3 The Accused Duchess.
+ Use their ACTUAL registry IDs and display names. Append SV1 after the
+ approved lineup, not in the middle. Do not casually remap numeric IDs
+ if the current settings persist by index; migrate safely if retiring an
+ AV entry changes those indices. Verify all approved outfits still
+ select correctly.
+
+User-facing mod name remains "Finest Fashion". Retain mod ID, versioning
+conventions, dependency set and local build commands. One new version is
+enough for this update. No new wardrobe menu, physics engine, renderer,
+networking, combat, magical powers, elaborate equipping cutscene,
+new gameplay item, or new global body system. This is purely cosmetic.
+
+Before implementing, record existing outfit-specific resource hashes,
+selection order and key bindings. Review git status; preserve unrelated
+user changes. After generation, confirm that accepted assets did not
+unexpectedly change. Where shared registration must change, restrict the
+diff to adding SV1 and retiring AV selection as described above.
+
+======================================================================
+4. CHARACTER PROPORTIONS AND FACE — NONNEGOTIABLE ART DIRECTION
+======================================================================
+
+Use the EXACT established Minecraft/manhwa hybrid proportions as a
+starting point: square/softened cube head, accepted face width and height,
+neck joint, shoulder width, upper/lower body scale and limb hierarchy.
+The successful faces are stylized illustration textures, not 3D scans.
+Do not shrink the head, elongate the torso, slim down the avatar through
+a different rig scale, subdivide the human face into a realistic mesh,
+lengthen the legs or turn it into a proportionally accurate runway model.
+Changes in perceived elegance should come from clothing silhouette,
+anatomically neutral posing, and facial drawing, NOT body replacement.
+
+The head will be fully compatible with other wardrobe geometry. Reuse
+the accepted head UV layout and portrait resolution (including blinking
+if supported). Original character profile: Seraphina / Crimson Empress.
+Porcelain-warm pale complexion, composed expression, dark hair, red eyes.
+Not a Ruby recolor; draw a genuinely new portrait within that same style.
+
+Face direction:
+ - Ruby-sized eyes or slightly narrower, with a subtly slanted top lid.
+ - Upper lid softly rises toward outer corner; tapered dark outer
+   lash, narrow crisp ink stroke. No gigantic circular doll eyes.
+ - Red/burgundy irises: dark wine outer ring, rich muted crimson midtone,
+   restrained warm inner detail, tiny neutral catchlights. No glow.
+ - Lower lid fine, light and clean. Do not encircle whole eye with
+   heavy black eyeliner. No neon iris, exaggerated lashes or eyebags.
+ - Brows slim, dark, gently angled, not angry V-shaped blocks. One
+   restrained inner-brow angle gives authority without a fixed scowl.
+ - Nose subtly drawn as restrained warm/cool shading and tiny contour,
+   not a protruding realistic modeled nose nor a pixelated black dot.
+ - Mouth small and defined with muted dark rose/red lips, neutral or
+   faintly cool expression, not a smile, huge lips or pout.
+ - Minimal shading beneath lower lip and around cheeks; no excessive
+   contrast, heavy contour makeup, photoreal pores or face sculpting.
+ - Keep a readable mature anime expression: sharp, enigmatic, elegant.
+   She should seem like an antagonist at court, not angry or cartoonish.
+ - Eyebrow/eye and fringe placement must work together. Leave enough
+   forehead and cheek space for facial features and avoid hair shadows
+   swallowing the eyes.
+
+Use the standard approved skin/body underlayer, textured neck, exposed
+upper chest/back, upper arms, and a concealed leg/shoe solution. One
+known Penelope issue was the absence of basic covered body geometry when
+the hair moved. Do not repeat the hole/empty-cavity issue. Use appropriate
+opaque underlying geometry within the existing rig; don't bolt a giant
+solid cuboid over a fitted garment. Skin should not poke out at the
+bodice edges or enter the gown. Exposed upper arms remain deliberate,
+with the top of the opera gloves following those arm forms. Keep the
+accepted soft shoulder transition (no pegs or bulky shoulder balls).
+
+======================================================================
+5. TWO HAIRSTYLES AND DRAMATIC HEADPIECE
+======================================================================
+
+This is an important part of the new identity, not a minor add-on.
+
+A. Ceremony / headpiece ON:
+ - Black hair with the original villainess's fine face-framing fringe.
+ - Sculpted swept-up black hair at crown/back, a compact structured bun
+   or coiled updo. Construct with overlapping tapered sculpted locks,
+   not a sphere with a rectangular cap perched on it.
+ - Smooth dark strands swept into the bun, refined parting, clear
+   silhouette. Side hair wraps the scalp without abrupt gaps between
+   fringe and hairline. Close-up top and side views must be convincing.
+ - Red comb/fascinator-like curved ornaments inspired by the close-up
+   pictures: a broad flattened dark-crimson ribbed arc set diagonally,
+   a smaller sculptural wine/red rolled accent, thin dark backing,
+   several slender lacquer-like black hair rods extending at different
+   angles. Aim for an elegant asymmetrical silhouette rather than a
+   radial crown, spikes emerging from skin, or huge anime horns.
+ - Keep roughly 2–3 main elongated rods and 1–2 finer accents. Taper
+   the actual geometry and ends. Vary length and orientation, with
+   stems clearly anchored in the updo. Longest rod may extend roughly
+   0.6–0.9 head heights above the scalp, others shorter; adjust against
+   the full-body reference composition and F5 camera. At least one
+   rod should sweep diagonally to the side. Never put rods through
+   face/eyes, and do not make the base decoration a bulky solid hat.
+ - Fine comb grooves and curved edges can be baked in the texture, or
+   inexpensive shallow relief. No glitter, particle trails, floating
+   jewels or fully gold crown.
+
+B. Headpiece OFF:
+ - Hide EVERY component of the ceremonial ornament. Switch to a new
+   long flowing hairstyle in the Ruby house style, recolored and
+   restyled to belong to Seraphina. Keep the same face and recognizable
+   fringe rather than swapping to a different character.
+ - Long black hair falls to lower back / upper hips (recommended
+   practical length); generous suave locks down the back, some soft
+   S curves, finely tapered ends, a few controlled face-framing pieces.
+   Should resemble carefully groomed aristocratic hair, not a sheet
+   hanging off the back of the square head or a collection of noodles.
+ - Reference 060323 is the benchmark for strand organization, sculpted
+   volume and overlaps. Can derive the new locks from the proven Ruby
+   hair mesh construction, but adjust parting, strand grouping and
+   wavy profile for the original black-haired character.
+ - Dominant hair color deep espresso-black, slightly cool plum sheen;
+   e.g. roots #101017, body #201C28, fine highlight #342D3D. Avoid
+   flat pitch-black, overly purple or metallic gray. Highlights follow
+   strands, not horizontal painted bands.
+ - Reuse the proven head shell / scalp coverage plus sculpted strand
+   path mesh technique: each visible lock begins INSIDE the cap surface,
+   aligns with local tangent, then peels away in a continuous curve;
+   thickness starts broad, narrows toward tip; overlap neighboring
+   locks by modest amounts. Use tapered ends and subtle per-strand
+   highlights. Blend fringe roots with crown geometry rather than
+   leaving dark slots, visible bald strips or clipping seams.
+ - Bangs: a refined original straight dark fringe, softly overlapping
+   thin sections with a little irregular taper and length variation,
+   framing red eyes. No giant central helmet slab, huge curled curtain
+   obstructing face, separated brow-level chunks or bald line above
+   eyebrows. Do not reuse the failed Anok hairstyle or simply apply a
+   black texture to a bald head.
+
+Runtime: the existing headpiece toggle, generally Y, selects the paired
+appearance. On = updo plus headpiece; Off = long black hair. Implement
+these as separable assets internally for the future wardrobe menu but
+do not add that menu now. Use the existing hair animation conventions.
+The updo/headpiece follow the head; long lower locks follow body/crouch
+motion and a small amount of inherited inertial sway, while the roots
+and bangs remain attached to the head. Test looking up/down, yawing
+while stationary and in motion, sprinting and crouching. Do not alter
+the hair rigs of approved older outfits. Keep the back hair outside
+skin, jewelry and the topmost rear skirt attachment, without creating
+an unnatural air gap.
+
+======================================================================
+6. DRESS — SIGNATURE CONSTRUCTION
+======================================================================
+
+This outfit should be the grandest gown in the wardrobe so far. It is
+NOT a traditional simple round aristocratic skirt with a foreign headpiece
+added. It is a dramatic, dark, sculptural evening gown constructed from
+closely layered fabric flounces, with a fitted upper body transitioning
+into a massive wine-red and near-black cascading skirt and a sweeping
+rear train. The headpiece and fan complement the silhouette; the gown
+itself must remain extraordinary when every accessory is switched off.
+
+6A. BODICE
+
+Use a strapless fitted bodice. Keep shoulders and upper chest elegantly
+exposed, with a slightly asymmetric curved top edge, moderate closed
+coverage and structured upper garment. Use actual upper-body proportions
+of the established rig. Back of bodice sits below shoulder blades,
+not a high collared cape or deep exposed cavity. No stole for SV1:
+it would hide the intentional exposed neckline, gloves and necklaces.
+
+The main bodice is rich crimson/wine matte satin/taffeta-like fabric.
+Model shallow overlapping draped bands that travel across the torso at
+varied slight diagonals, narrowing and tightening toward the waist.
+Approximately 7–10 readable overlapping strips from neckline to waist,
+with localized compressed folds, not thick armor ribs. The red direction
+begins here and gradually darkens toward the hem. Use a base fitted
+garment shell underneath all bands, correct normals and believable
+fabric edge thickness. The bands' relief should be much shallower than
+the skirt's deep flounces. Texture includes fine longitudinal weave,
+shadows in seams and broad highlights along cloth planes.
+
+No enormous waist bow, belt buckle, giant gems, decorative floral
+embroidery, modern zipper, gold piping or sparkle particle system.
+Jewelry already provides metallic detail. The gown is meant to feel
+couture through its construction, not by piling on accessories.
+
+6B. SKIRT SILHOUETTE
+
+At waist, a fitted waistline and smooth continuation from bodice. Begin
+expansion fairly early at upper hip. Create a dramatic asymmetric
+outward sweep at the upper section, a series of overlapping sculptural
+wave banks below it, a considerably wider floor-length base and rear
+extension. Front hem fairly close to floor, sides broad, back cascades
+out and down into a train. The grand shape reads clearly from far away,
+but the front isn't just an enormous cone. The reference includes
+stance-specific cloth bunching; reinterpret that as coherent designed
+folds on a standing/moving avatar rather than freezing the model's
+leaning or seated posture into garment geometry.
+
+Use three broad silhouette regions with many subordinate narrow fold
+edges, not three giant smooth skirt rings:
+  Upper bank: luminous crimson / maroon, compact near waist, distorted
+    outward waves follow hip and flare into the next bank.
+  Middle bank: oxblood, wine and burgundy, sweeping longer folds that
+    descend in diagonal and subtly S-shaped cascades. Some overlap/
+    tuck beneath next cascade, creating dark layered cavities.
+  Lower bank: deep aubergine-black/brown-black, broader material
+    volumes with compressed nested curls around the near-floor edge.
+  Train: broad asymmetric rear fabric extension that continues the
+    low dark folds instead of being a flat cape pasted behind a cone.
+
+The main visible fabric strips are roughly consistent in thickness
+within each local region while differences in width, lobe shape,
+overlap and curve direction establish rhythm. The photos show many
+thin lips following grouped sculptural curves. Interpret those as
+multiple coordinated flounces, NOT arbitrary individual petals,
+ruffled balls, perfectly even zigzags, armor plates or giant spirals.
+Some mid/lower folds can cross diagonally over a wider underlying
+flounce and curl near its outer edge. From a distance, these create
+large cohesive volumes; at close range, individual edges and their
+undersides demonstrate detail.
+
+6C. IMPLEMENTATION STRATEGY FOR THE MESH
+
+Use existing mesh primitives and rig/UV conventions, adapting the
+accepted V4 draped-skirt logic plus the PV3 integrated generator
+workflow. The following coordinates are a design starting point in
+legacy model-pixel units, not an instruction to replace the current
+reference body's anchors. Verify the actual local generator. In the
+original conventions, +Y is downward, -Z is front, +X is wearer's left,
+torso shoulder plane is around y=0, waist y=9, floor y=24. If the
+current code uses different units, scale proportionally.
+
+  Height region    Typical lateral radius      Typical front/back
+  waist y~9        3.0–3.6                    ~1.8–2.4
+  hip y~11–13      4.5–6.5                    ~3.4–5.0
+  mid y~15–18      7.0–9.0                    ~5.8–8.0
+  low y~20–23      9.5–12.0                   ~7.5–11.0
+  floor y~24       10.5–12.5                  ~8.5–11.5
+  rear train extension: add ~4–7 px in grand mode to rear portions of
+    the lower envelope only; tune against collision, existing gown
+    max extent and the camera. Practical mode reduces this extension.
+
+These are indicative starting envelopes, not absolute dimensions; the
+owner cares much more about harmony with the existing character than
+about hitting these numbers. Upper ruffle banks should be narrower
+than the floor silhouette, face should remain dominant in F5, and the
+train should not be so broad that it hides the rest of the character.
+
+1. Closed inner structure. Start from a fitted-to-flared opaque
+   undergown shell, anchored at the waist and continuing to the hem.
+   Give it enough clearance for leg motion. Avoid empty holes beneath
+   the surface, and use the accepted boots/leg underlayer for lifts
+   and crouch. Material is dark maroon into black; no transparent
+   void beneath the ruffles.
+
+2. Make groups of fabric cascades, not just rings. Define a set of
+   coherent lobes with an irregular angular distribution. Choose a
+   stable seed for small differences. For each bank, design several
+   broad folds / swept sectors with controlled increasing radial
+   profiles. Continuous attachment seam follows undergown, but
+   outward fold edge reaches distinct radii and heights across its
+   arc. Adjacent sectors blend or overlap at ends; they should appear
+   to be pieces of the same cloth.
+
+3. Within each group, construct a family of 3–6 overlapping flounces.
+   Each one is a ribbon surface with:
+       theta = angular path of the fold group
+       u = [0,1] from buried attachment seam to free edge
+       y_seam(theta), r_seam(theta) = seam path
+       y(theta,u) = seam height + controlled droop + edge curl
+       r(theta,u) = seam radius + outward flare + smooth roll
+   Use curvature and wave phase shared within a family so the thin
+   edge lines trace the same underlying folds but offset in height
+   and reach. Shift phase gradually between families; introduce
+   subtle directional skew rather than independent random noise.
+   Sections that curl back inward at their rim create a visible
+   lip and shaded underside. Avoid a simple regular sine wave
+   applied identically to every loop.
+
+4. For the most prominent sculptural shapes, make local folded
+   channels with variable azimuth width and sweep: a broad ribbon
+   bends outward, descends, and rolls inward at its edge in one
+   continuous smooth curve; several thinner nested strips follow
+   it. A small number of strategically shaped deep folds is more
+   convincing than countless noisy flounces. The curls must be real
+   relief, not solely a dark line drawn on the texture.
+
+5. Start with around 12–20 visible edge levels across the entire
+   skirt, grouped irregularly (some levels occupy only portions of
+   the circumference). Tune visually; do not mechanically create
+   twenty full concentric rings. Upper layers may show 6–8 thin
+   edges, mid and lower layers grouped in different orientations.
+   Need a careful balance of visible individual edges with cohesive
+   flowing material. At medium distance, front and rear both have
+   unmistakable broad cascading folds.
+
+6. Thickness and normals: use slight thickness only at visible
+   ribbon lips and fold interiors. Small cloth edge returns around
+   0.04–0.12 model pixels can be sufficient. Use shared smooth normals
+   or deliberate shading on curved surfaces, and correct winding,
+   normal orientation, UV seams and culling. If two-sided surfaces
+   are necessary use the established material path; don't simply
+   duplicate all faces. Avoid coplanar dark surfaces, flickering
+   strips and gaps. Inner faces/occluded surfaces should be kept
+   economical. A ribbon must not look like a thick rubber slab.
+
+7. Near the floor, add low rounded sweeping fold clusters following
+   the wider train envelope. Do not let them resemble detached
+   black wheels. Use coherent continuation from middle folds, low
+   shadows, fine inner lip definition, and a subtly uneven hem
+   above the floor. Dark opaque underlayer never disappears when
+   an outer bank sways. Do not permanently float the entire model.
+
+Model from three-dimensional paths, not view-dependent flat billboards.
+The photos' exact folds are not all equally visible, and garment
+seams can be inferred. Invent original coherent fold paths where
+hidden by pose, rather than claiming one literal recreation. The rear
+must show the same level of construction as the front: full bank
+continuity, no abrupt naked cone or flat rectangle covering the train.
+
+6D. MATERIALS AND COLOR
+
+Suggested starting sRGB swatches for original cloth materials (adjust
+after comparing with the user's photos in neutral game lighting):
+  upper lit red             #962A32
+  upper main wine            #781D27
+  upper deep fold            #4B101A
+  middle burgundy            #531722
+  middle dark                #39101A
+  lower deep plum-black      #231219
+  lower hem near-black       #161216
+  rich shadow                #100B11
+  edge/lip highlight         hue shifted 10–20% lighter locally
+  fold underside             hue matched, roughly 20–35% darker
+
+Do not use a single bright comic red or a sharply segmented horizontal
+red/black color transition. Keep a coherent gradient of richness and
+darkness over the length, tint individual flounces according to their
+area, and use controlled variations so the entire silhouette remains
+readable. The red region can occupy the bodice and upper half;
+the middle dark burgundy spreads downward into near-black folds.
+Use charcoal/plum value separation at base; if everything is pure black,
+the geometry is visually wasted. Do not turn it into a cherry-red,
+chrome-red or pink dress. In plain lighting, the cloth reads as red wine
+and near-black, in shader lighting as deep expensive fabric.
+
+Use UVs aligned to fold direction, subtle directional fabric texture,
+broad satin/taffeta highlights, dark undersides, gently lighter lips.
+Material complexity is mostly texture and geometry, not real-time
+effects. Avoid glitter, diamonds, sequins, glowing outlines and heavy
+ornamental patterns on THIS gown; unlike some prior looks its distinctive
+luxury is sculptural cloth. Render opacity is full, not lace or tulle.
+No alpha blending on the dress itself. A narrow textured seam or shadow
+at a lap edge is useful, but no ornamental gold/pattern border.
+
+======================================================================
+7. ACCESSORIES — DELICATE, REMOVABLE AND ORIGINAL
+======================================================================
+
+7A. FAN
+
+A stately large folding fan in dark crimson/burgundy, matching the
+dress's fabric. Reference 055748 is important for size and color,
+060140 for its side silhouette. It should have the same build quality
+and animation integration as the last successful PV3 fan, but be
+distinct: mostly opaque wine-red folded cloth leaf, sharp fine pleats,
+a subtle dark metallic/rich silver-toned hinge and elegant ribs, thin
+outer guard sticks. Noticeable three-dimensional pleating and real
+angular ribs; no flat red semicircle, giant black plate or excessive
+gold/lace overlay. The fan's full width can be ~0.85–1.15 normal head
+widths, adjusted against the existing F5 poses, large enough to feel
+dramatic but not obscure the entire character. Small dark metal
+ornament at hinge/handle and very fine glints only.
+
+Use the proven four fan pose states/toggles and grip anchor. Build both
+open and folded/collapsed meshes if the current fan system supports
+those. Preserve the established V toggle / B pose cycle or the actual
+local equivalent. Both bare hands and glove hands must support every
+pose, kneeling/crouch and running. Use established hold-and-run variant
+with fan in one hand, other hand responding to raised gown. Don't
+position fan independently of its animated hand.
+
+7B. OPERA GLOVES
+
+Long black fitted gloves reaching above elbow, with a clean upper edge
+and small natural gathered creases around wrists/elbows. Use fine
+satin/leather-like restrained variation (#19171C body, #353039 highlight),
+not plastic shine or chunky surface spikes. No first-outfit lace gloves
+or thick gauntlet cuffs. Upper arms above gloves remain exposed; gloves
+follow approved arm sizes and movement, particularly fan and lift poses.
+The owner wants on/off: off reveals correctly textured normal arms and
+hands without clipping or missing fingers. Keep gloves separate from
+base skin/face and gown. Reuse U toggle or current equivalent.
+
+7C. JEWELRY
+
+Use the close-up photos' general fine dark multi-strand necklace
+language: a slim dark metallic collar strand high around neckline
+plus ~3–5 draped graduated chain strands framing the upper chest.
+Original arrangement, no need to match a real-world jewelry piece
+link-for-link. Follow actual skin/bodice curvature and Drape endpoints;
+leave negative space between strands. Bottom chain can gently overlap
+the top of the bodice, not hang in mid-air or swing through the breasts.
+Use tiny alternating fine link hints in texture or lightweight tube
+shapes, small asymmetric/dark metallic focal details only if needed.
+Scale jewelry to the detail of existing accepted necklaces rather
+than chunky obsidian rock / Roblox-like jewelry.
+
+Long earrings: delicate clusters of dark gunmetal or antique silver
+links and small elongated drops. Reference photos show rich narrow
+dangling forms; recreate the effect with original ornament design.
+Avoid huge cubes and bright gold; use restrained silver highlights.
+Anchor at ear height, not through scalp or cheek. Updo shows them fully;
+long hair may partly hide them naturally, without major clipping.
+Use established jewelry accessory flags/controls if implemented.
+Separate necklace and earrings internally, with independent toggle
+if supported without redesigning runtime. No need to add a whole UI
+for these. If combined jewelry toggle is the existing convention,
+preserve that with distinct assets for future mixing.
+
+No stole, umbrella, gloves made from lace, hand restraint, wings,
+capelet, millinery veil or magical effect. The existing successful
+PV3 restraint is NOT inherited. Keep all decorations appropriate to
+this dress rather than adding unrelated prior outfit signature pieces.
+
+======================================================================
+8. MODES, BODY ANIMATION AND CLOTH MOVEMENT
+======================================================================
+
+Use the same validated cosmetic activation pipeline as PV3. The mod
+should not forcibly equip itself upon entering a world. Preserve
+skin enable/disable, outfit cycling, persistence and existing controls.
+The player remains an ordinary Minecraft player.
+
+SV1 outfits modes:
+ G or existing gown key: practical and grand.
+ - Practical is not a new unrelated simplified dress, nor a knee-length
+   skirt. It retains the dramatic tiered design, narrower rear extension
+   and slightly more compact lower silhouette; easy to run and navigate.
+ - Grand is the complete editorial silhouette with extra cascading
+   rear width and extended dark train. Full layered geometry.
+ - Both versions fit the same torso/waist and use the same face,
+   headwear, jewelry, gloves and fan options. Ensure each mode's
+   appropriate geometric contraction is designed, not a wholesale
+   bad scale of the same textured vertices, which stretches folds.
+
+ Y or current headpiece key: ceremony/headpiece updo vs long hair.
+ U or glove key: gloves on/off.
+ V or fan key: fan on/off, B or pose key cycles as established.
+ Jewelry control: existing compatible key(s), no conflicts with
+ existing accessories. Use existing wardrobe settings mechanism.
+
+Suggested defaults for a newly selected SV1: grand silhouette, headpiece
+ON, gloves ON, jewelry ON, fan OFF until toggled. Preserve any established
+global equip preferences rather than overriding user choices. These
+defaults and the upper-hip long hair are recommendations for first
+implementation, not hardcoded requirements if the user's local
+wardrobe architecture already has a clear policy.
+
+Do not assume the exact internal flag values from old documentation.
+The original kit often used bits 1=grand, 2=hair, 4=gloves, 8=outer,
+16=hat, 32=veil with fan state separate. Inspect CURRENT masks and
+slot contracts; map SV1 accessories within its own entry, never break
+older outfit semantics. If appropriate, SV1 can repurpose its own
+unused outer/veil flags for jewelry and use headpiece flag to select
+paired hair. Leave irrelevant bits harmless or disabled. If current
+local code uses a different schema, follow it. Geometry/resources
+must exist for all valid requested combinations. Reuse existing mesh,
+atlas, panel-slot and motion-weight formats as much as possible.
+
+Movement rules:
+ - Idle: beautiful, calm silhouette, very small cloth/hair secondary
+   movement aligned with proven existing smoothing.
+ - Walk: subtle aft drape, small lower skirt breathing, no constant
+   excessive bouncing. Waist and bodice remain fitted.
+ - Sprint: reuse dress-lifting animation, with hand engaging the
+   upper side of the skirt/material rather than hovering. Fan held in
+   one hand + other hand gathers skirt when both features active.
+   Use the accepted arm pose transforms and lift envelope.
+ - Crouch: underlying body, legs/boots and head/shoulders maintain
+   correct relation; do not expose air through the dress. Fan arm
+   must lower correctly with the body. Both hairstyles follow their
+   established floor/crouch attachment logic. No footless ghost.
+ - Turning in place: established yaw response/inertial spring part,
+   not just stretch during forward motion. Lower fabric trails a
+   little then settles. Do not attach whole skirt to camera yaw.
+ - Looking around: head moves normally; bangs and ornament move with
+   head; long hair transitions from head roots to body-trailing locks.
+ - Jump/land and different move directions: prevent the train from
+   stretching into a massive flat horizontal fabric sheet.
+
+For layered cloth, the most important motion principle is preserving
+local thickness and nesting. The folds should bend and flow as a
+garment, not independently separate and collide. Share an underlying
+waist-to-hem deformation field for layers close to one another: weight
+zero at waist and gradually increase toward hem and rear train, using
+smooth normalized arc length or current rig's weighting system; use
+slightly varied motion only for outer rims. Different broad lobes
+may roll with subtle independent phase, but all strips within a fold
+family must stay coherent. Prefer rotation/bending and broad smooth
+translation to scaling the entire gown during running. Clamp theta,
+hem lift and trailing deflection to avoid stretching pixels or exposing
+the skirt's underside excessively. Practical vs grand motion can use
+different modest amplitudes without new physics.
+
+Avoid real-time cloth simulations or per-vertex allocation. Follow
+validated PV3 and Ruby V4 inertial movement patterns; the new folds
+inherit established pose and deformation categories. Verify the glove
+hands, fan, skirt lift and neck ornaments all remain anchored correctly.
+
+======================================================================
+9. REUSABLE GENERATOR AND PERFORMANCE DETAILS
+======================================================================
+
+The original exported generator uses mesh/grid/path/tube/lathe-style
+primitives, per-material ordered panel groups, texture atlases and
+runtime transform categories. Inspect the current implementation and
+extend a dedicated module for SV1. Make garment strips, layered drape,
+paired hairstyles, fan and fine adornments reusable components with
+parameters instead of scattering hardcoded unrelated offsets in Java.
+Keep source, textures and configuration clear for the eventual wardrobe
+mix-and-match menu. However, don't solve cross-outfit compatibility or
+introduce new mandatory dependencies during this update.
+
+Existing legacy rig slot examples: face 0, head 1, torso 2, arm slots
+3/4, skirt 5, fringe 6, back hair 7, outer skirt 8, capelet 9, boots 12,
+fan 16/handle 17. Corresponding original material atlas had portrait,
+skin, hair and garment tiles including blink. Verify actual local slot
+and atlas definitions. Do not reuse a conflicting slot merely because
+the number appears here. Register each SV1 material with correct UV
+mapping, alpha mode, normals, texture availability and render layer.
+If character profile merge overwrites hairstyle materials, preserve the
+new outfit's intended hair data. Use stable asset IDs and validated
+material indexes. Fit new geometry into existing skin renderer.
+
+Geometry efficiency:
+ - Goal is no noticeable F5 FPS regression vs PV3. The result must
+   LOOK intricate without using thousands of bulky accessory cubes.
+ - Start around 32–64 longitudinal/azimuth samples per full garment
+   circumference or equivalent sector densities, 4–12 subdivisions
+   across the curved fabric strip as shape requires. Increase locally
+   at tight visible curls, not everywhere indiscriminately.
+ - Use curvature-adaptive tessellation, stable seed, shared seam
+   sampling, simple underlayer and inexpensive texture detail.
+ - Minimize duplicated vertices and faces, particularly hidden inner
+   full rings. Combine opaque geometry by material/transform where
+   the existing renderer permits. Keep very fine jewelry chains and
+   ribs economical.
+ - Do not add high-resolution textures/atlases beyond the current
+   wardrobe budget gratuitously. Reuse existing atlas size and improve
+   original texture painting / UV alignment first.
+ - Respect current generator and loader limits. Original exporter
+   had per-panel 16-bit index constraints (65,535 vertices), total
+   panel/mesh caps. Verify local limits; never write buffers with
+   overflow or change limits without a concrete reason.
+ - As a planning ceiling only, aim below ~65k generated active
+   cloth/accessory quads before inherited base components, and much
+   lower if PV3's established geometry budget demonstrates that is
+   sufficient. Report actual counts, both active and total variant
+   geometry, not an arbitrary promise about FPS. The important
+   comparison is current approved outfits, not an invented number.
+ - Generate assets offline. No per-frame shape generation, image
+   processing, allocations, expensive transparency or animated
+   procedural textures. Do not import a new cloth engine.
+ - Ensure oversized head ornament and train bounds are handled by
+   existing culling logic without causing per-frame work or popping
+   out of view; preserve previous accepted outfits' bounds.
+
+======================================================================
+10. IMPLEMENTATION ORDER — ONE COHERENT FIRST BUILD
+======================================================================
+
+Recommended internal order, even if working in a single generation:
+  1. Baseline snapshot, examine accepted PV3/Ruby and local build.
+  2. New face and two complete hair silhouettes on approved body rig.
+     Verify front/back/side including top of scalp and fringe.
+  3. Fitted red opaque bodice and undergown shell, functional boots.
+  4. Sculpted multibank skirt and grand/practical modes. Inspect
+     material values in ordinary lighting before texture enrichment.
+  5. Add thin nested edge returns, coherent wave direction and rear
+     layered train. Refine the total silhouette rather than blindly
+     multiplying subdivisions.
+  6. Gloves and delicate jewelry, ceremonial hair ornaments, new fan.
+  7. Integrate existing keybinds and exact pose combinations.
+  8. Generate all variant assets, audit geometry/masks and build.
+  9. If local preview tools are available, inspect actual generated
+     meshes from front, side, rear and close views; fix glaring visual
+     lapses before calling it finished. No unrelated concept renders.
+ 10. Run available build/tests and write a concise engineering log.
+     Return the single newest installable JAR in latest-jar/ and
+     leave all original source and generation instructions reproducible.
+
+Do not stop at a scrap/placeholder design if the user asked for an
+outfit ready to use. The successful PV3 process is the bar for a
+complete initial result, not an excuse to skip visual integration.
+
+======================================================================
+11. ACCEPTANCE CHECKLIST
+======================================================================
+
+A. Appearance
+ [ ] The character looks like our established hybrids, not the AV body.
+ [ ] New original square anime face, sharp red-eyed expression.
+ [ ] Updo/headpiece feels balanced and dramatic, fine slender rods.
+ [ ] Headpiece OFF reveals long flowing black hair, fully blended bangs.
+ [ ] Both hair states cover scalp and transition smoothly to skin.
+ [ ] Every angle is free from big gaps, hair helmet effect, blocky
+     shoulder geometry, protruding neck pieces or unexplained chunks.
+ [ ] Strapless wrapped bodice, exposed shoulders, fine black gloves.
+ [ ] Gown front AND rear have sculptural, genuine thin overlapping
+     cloth waves, full rich gradient and cohesive train.
+ [ ] Dark hem remains readable without shaders.
+ [ ] No stacked discs/armor/plastic, neon red, random glitter or
+     unrelated embroidery distracting from silhouette.
+ [ ] Fan and jewelry are fine, matched and attached to intended anchors.
+
+B. Functional pose/variant matrix
+ [ ] Grand and practical silhouettes.
+ [ ] Each headpiece/hair state.
+ [ ] Gloves on/off, jewelry state(s), all established fan poses.
+ [ ] Fan off while running with gown lift.
+ [ ] Fan on while running with alternate gown lift.
+ [ ] Crouch with fan on/off, both headpiece states and gown modes.
+ [ ] Look up/down, rotate in place, walk, sprint, jump/land, turn.
+ [ ] No ghost feet, missing base skin, floating fan or raised fan shoulder.
+ [ ] No unacceptable skirt stretch, folded layers separating, headpiece
+     detachment, obvious hair/shoulder/neckline collision, or z-fighting.
+ [ ] Test all legal variant masks/resources computationally; make sure
+     selection is reversible and no out-of-range geometry access occurs.
+ [ ] Confirm normal skin returns when mod cosmetic is disabled.
+ [ ] All seven approved outfits load and behave unchanged, including
+     PV3's distinct accessory behavior. AV entries no longer active.
+
+C. Source/build
+ [ ] New generator recipe and original portrait/material/hair assets
+     committed or ready to commit alongside current source tree.
+ [ ] All required resource keys, model paths, transforms and masks valid.
+ [ ] Latest working project build retained; no conflicting dependency
+     or mod ID change.
+ [ ] Run project's actual Gradle/build workflow, not an improvised
+     repack-only process. Save newest resulting installable JAR to
+     latest-jar/ as configured (normal build output stays available).
+ [ ] New build-log entry using project's per-AI counter convention
+     (e.g. Claude-<next appropriate counter>.md); include changed
+     files, design decisions, validation, actual geometry budgets
+     and any visually unverified areas.
+ [ ] Update documentation/catalog only where this addition requires it.
+ [ ] Preserve Git history, do not commit unrelated files or downloaded
+     raw reference artwork as runtime assets.
+
+D. Verification honesty
+Only state Minecraft FPS and visual in-game correctness as confirmed
+if actually tested in Minecraft. Otherwise report build success,
+offline preview/static validation performed, and what needs the owner
+to check in F5. Do not claim the photos were literally replicated.
+The task is to produce an original refined adaptation in the already
+successful house style. The goal is first-pass quality comparable to
+PV3, not a guarantee that all visual revisions will be unnecessary.
+
+======================================================================
+12. FINAL DESIGN SUMMARY FOR CLAUDE
+======================================================================
+
+Original new villainess, Seraphina, wearing a sculptural red-to-black
+couture-inspired gown. Preserve the same stylized square anime body and
+face presentation as Ruby/Penelope, with a new cold elegant red-eyed
+portrait and black hair. A dramatic removable asymmetrical comb and
+thin rod headpiece pairs with a carefully sculpted updo; taking it off
+reveals flowing long black hair. The fitted strapless wine-red wrapped
+bodice feeds into the most elaborate original flounced skirt in Finest
+Fashion yet: layered curling fabric, deep dark gradient, strong rear
+drape, grand and practical modes. Thin dark metal chain jewelry,
+fitted removable black opera gloves, and a fully animated red folding
+fan. No stole, restraint, photorealistic face, custom realistic body,
+added UI or gameplay. Use PV3 and finished Ruby as the implementation
+benchmarks. Keep everything compatible with the proven animation
+system, preserve smooth FPS and leave the seven previous accepted
+outfits alone.
+
+This brief approves the design choices, not the need for a new
+architecture. Learn from what worked. Make the gown the star.
+
+END OF BRIEF

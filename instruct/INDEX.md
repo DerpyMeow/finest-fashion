@@ -10,7 +10,8 @@ Read [current state](history/current-state.md) first. Choose a task below. Paths
 | Locate code or a mesh | [Workbench](../library/README.md), [piece inventory](../library/geometry/README.md), [functions](../library/geometry/functions.md) |
 | First two looks | [Legacy assets](technical/legacy-outfits.md), [history vault](../other/legacy/README.md) |
 | Gown | [Cut](design/gown-silhouettes.md), [layering](design/fabric-layering.md), [bodice and sleeves](design/bodice-and-sleeves.md) |
-| Hood, train, finger waves, runway poses | [Couture construction](design/couture-construction.md) |
+| Layered flounces | [Banked flounces](design/gown-silhouettes.md#banked-flounces) |
+| Archived: hood, train, finger waves, runway poses | [Couture construction](design/couture-construction.md) |
 | Hair | [Lock geometry](design/hair-fundamentals.md), [fringe](design/seamless-bangs.md), [updos](design/hair-updos.md) |
 | Accessories | [Folding fan](design/fans.md), [fur and stoles](design/fur-and-stoles.md), [headwear, jewelry and ribbons](design/headwear-jewelry-and-ribbons.md), [lace](design/lace-and-transparency.md) |
 | Generator | [Full schema](technical/AUTHORING.md), [binary format](technical/geometry-and-format.md), [atlas and budget](technical/materials-and-performance.md) |

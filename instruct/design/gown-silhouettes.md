@@ -14,3 +14,15 @@ A train should bias the rear. Start with a smooth rear mask based on max(0,−co
 * Rose.gown and skirt use the full-body reading as the outer contour and reserve dense details for the neckline and close views.
 * Emerald.shape is the common surface for the underskirt, top layer and cascade. A cascade is a turned panel. Thin the returns or recess valley piping before shrinking the whole skirt.
 * Celestial.silhouette, skirt and falls share one field for the three tiers and four back godets. The blue-to-violet progression, pale flipped edges and pulse inlays form an approved unit. Keep both lengths unchanged unless requested.
+
+## Banked flounces
+
+Empress.gown is one closed run of 21 overlapping strips over a plain envelope, in three banks: crimson, burgundy and near-black. `bands` builds them and also cuts the wrapped bodice.
+
+* Every strip starts on the last row of the strip above it, swells outwards, turns a thin lip and rolls back in. Neighbours share exact edge points and one motion profile, so no pose can open a gap. Keep that when changing row counts.
+* One wave field drives a whole bank. Its phase slips slightly at each level and its lobes vary in width and depth. Separate random waves per strip read as noise, and a regular wave reads as stacked discs.
+* `diagonal` tilts all the strips together and lets them plunge in two places. This turns rings into a cascade. It is zero at the waist and hem.
+* Lips leave the envelope at right angles, so they also stand up on the train.
+* The flounce tiles hold 16 color steps, four to a tile. Texture x is the depth of the fold and y crosses the cloth. The shading therefore follows the geometry without any shader.
+* The lining sits inside every strip and stays opaque. Grand and practical are separate cuts of the same function.
+* The gown costs about 22,000 quads. With updo, headpiece and fan the outfit reaches 63,540 of 65,000, so add detail by moving columns, not by adding them.

@@ -9,14 +9,16 @@ import dev.finestfashion.FinestFashion.Events;
 
 /** Deliberately plain character and outfit picker. The visual design comes later. */
 final class Menu extends Screen {
-    static final String[] PEOPLE={"Rudbeckia","Penelope","Anok"};
+    static final String[] PEOPLE={"Rudbeckia","Penelope","Seraphina","Anok"};
     static final int[] BITS={Wardrobe.GRAND,Wardrobe.HAIR,Wardrobe.GLOVES,Wardrobe.OUTER,Wardrobe.HAT,Wardrobe.VEIL,Wardrobe.FAN};
     static final String[] ITEMS={"Skirt","Hair","Gloves","Outerwear","Headwear","Veil / pendant","Fan"};
     private final List<Runnable> updates=new ArrayList<>();
     Menu(){super(Component.m_237113_("Finest Fashion"));}
 
     static int person(int outfit){
-        if(outfit>=0&&Wardrobe.ids[outfit].equals("obsidian"))return 2;
+        if(outfit>=0&&Wardrobe.ids[outfit].equals("empress"))return 2;
+        // Archived look. Its button appears only if the recipe is built into the catalog again.
+        if(outfit>=0&&Wardrobe.ids[outfit].equals("obsidian"))return 3;
         return outfit>=0&&(Wardrobe.ids[outfit].equals("emerald")||Wardrobe.ids[outfit].equals("celestial")||Wardrobe.ids[outfit].equals("accused"))?1:0;
     }
     static String title(int outfit){
@@ -25,6 +27,7 @@ final class Menu extends Screen {
         return switch(Wardrobe.ids[outfit]){
             case "winter"->"Winter Duchess";case "rose"->"Rose Princess";
             case "emerald"->"Emerald Heiress";case "celestial"->"Celestial Duchess";case "accused"->"The Accused Duchess";
+            case "empress"->"The Crimson Empress";
             case "obsidian"->"Obsidian Couture";
             default->Wardrobe.ids[outfit];
         };
@@ -50,10 +53,11 @@ final class Menu extends Screen {
         int x=6,y=6;
         Button none=button("No outfit",x,y,59,()->Events.worn=false);
         updates.add(()->none.f_93623_=Events.worn);
-        for(int i=0;i<PEOPLE.length;i++){
+        for(int i=0,shown=0;i<PEOPLE.length;i++){
             int person=i;var list=outfits(person);
-            Button b=button(PEOPLE[i],x+61+62*i,y,59,()->wear(list.get(0)));
-            updates.add(()->b.f_93623_=!list.isEmpty()&&!(Events.worn&&person(Wardrobe.worn())==person));
+            if(list.isEmpty())continue;
+            Button b=button(PEOPLE[i],x+61+62*shown++,y,59,()->wear(list.get(0)));
+            updates.add(()->b.f_93623_=!(Events.worn&&person(Wardrobe.worn())==person));
         }
         y+=26;
         // All characters share the same rows. Only the chosen one is shown.
@@ -100,10 +104,22 @@ final class Menu extends Screen {
             default->"Gloves: "+on;
         };
     }
+    /** The Crimson Empress pairs each hairstyle with the headpiece and keeps her jewelry on two separate keys. */
+    static String empress(int bit,boolean on){
+        return switch(bit){
+            case Wardrobe.GRAND->"Skirt: "+(on?"Grand":"Practical");
+            case Wardrobe.HAT->"Headpiece: "+(on?"ON":"OFF");
+            case Wardrobe.OUTER->"Earrings: "+(on?"ON":"OFF");
+            case Wardrobe.VEIL->"Necklace: "+(on?"ON":"OFF");
+            case Wardrobe.HAIR->"Hair: -";
+            default->null;
+        };
+    }
     static String label(int item){
         if(Couture.active())return couture(item);
         if(item==BITS.length)return "Fan pose: "+(Events.wearingPose()+1);
         boolean on=Wardrobe.on(BITS[item]);
+        if(Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.empress&&empress(BITS[item],on)!=null)return empress(BITS[item],on);
         boolean rope=Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.rope!=null;
         if(BITS[item]==Wardrobe.OUTER&&rope)return "Wrist rope: "+(on?"ON":"OFF");
         if(BITS[item]==Wardrobe.FAN&&Wardrobe.bound())return "Fan: "+(on?"ON (rope)":"OFF");
