@@ -54,7 +54,7 @@ def package(content,classes,dest,frozen=False):
     if any(k.endswith('.class') or k.startswith('assets/finest_fashion/wardrobe/') for k in entries):
         raise ValueError('Generated wardrobe and compiled classes must stay outside resources')
     for f in (classes/'dev/finestfashion').glob('*.class'):
-        if f.stem.split('$')[0] in ('FinestFashion','Wardrobe'):
+        if f.stem.split('$')[0] in ('FinestFashion','Wardrobe','Menu'):
             assert f.read_bytes()[:8]==bytes.fromhex('cafebabe0000003d')
             entries[f.relative_to(classes).as_posix()]=f.read_bytes()
     directory='assets/finest_fashion/wardrobe/'
@@ -71,7 +71,7 @@ def package(content,classes,dest,frozen=False):
                 z.writestr(info,value,compress_type=ZIP_DEFLATED,compresslevel=6)
         with ZipFile(jar) as z:
             if z.testzip() or any(z.read(k)!=v for k,v in entries.items()):raise ValueError('Corrupt output')
-            required=['FinestFashion.class','Wardrobe.class','Wardrobe$Part.class']
+            required=['FinestFashion.class','Wardrobe.class','Wardrobe$Part.class','Menu.class']
             for f in required:z.getinfo('dev/finestfashion/'+f)
         os.replace(jar,dest)
     print('Built',dest,flush=True)
@@ -121,6 +121,7 @@ def main():
             content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json"]);cl=compile_sources(work)
             jar=package(content,cl,work/'candidate.jar')
             launch(jar,cl,work/'probe','WardrobeCheck','-Dprobe=true')
+            launch(jar,cl,work/'menu','MenuCheck')
             if 'winter' in content:launch(jar,cl,work/'winter','WinterWardrobeTest')
             if 'rose' in content:launch(jar,cl,work/'rose','RoseCheck')
             if 'emerald' in content:launch(jar,cl,work/'emerald','PenelopeCheck')

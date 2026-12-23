@@ -2,6 +2,7 @@
 
 Finest Fashion developer kit 1.0. Production mod 6.1.1. The last fashion revision was PV2.1, Celestial Duchess. The owner approved the other visual features and reported one remaining issue near the bare shoulder and neck from above. It is now fixed in all six outfits, pending a live game check. See troubleshooting/body-foundation.md.
 
+* Menu.java is a deliberately plain wardrobe menu on O. It picks a character and outfit and toggles items through Wardrobe.wear, has, on and flip, which the keys share. Its design, live preview and mixing between outfits are future work.
 * Keep the six entries, controls, matching portraits and performant hybrid meshes. Preserve the original .git and LICENSE at the destination. The mod ID and asset namespace are finest_fashion. The main class is dev.finestfashion.FinestFashion. The frozen baseline and source/extracted keep the old rudbeckia ID and dev.rubydress.Rudbeckia class, so wardrobe.py compiles a separate test copy for the baseline.
 * Java source for the current mod was recovered. The new publisher rebuilds from that Java, editable resources, four recipes and the preserved baseline. No decompilation is required. A real ForgeGradle development workspace with mappings and wrapper is still optional local work.
 * Work on outfits first unless redirected. No approved seventh outfit. Penelope can be expanded. Elise is a candidate for a different country-house aesthetic. Do not silently create a third character.

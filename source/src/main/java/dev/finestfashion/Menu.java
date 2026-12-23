@@ -1,0 +1,97 @@
+package dev.finestfashion;
+
+import java.util.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import dev.finestfashion.FinestFashion.Events;
+
+/** Deliberately plain character and outfit picker. The visual design comes later. */
+final class Menu extends Screen {
+    static final String[] PEOPLE={"Rudbeckia","Penelope"};
+    static final int[] BITS={Wardrobe.GRAND,Wardrobe.HAIR,Wardrobe.GLOVES,Wardrobe.OUTER,Wardrobe.HAT,Wardrobe.VEIL,Wardrobe.FAN};
+    static final String[] ITEMS={"Skirt","Hair","Gloves","Outerwear","Headwear","Veil / pendant","Fan"};
+    private final List<Runnable> updates=new ArrayList<>();
+    Menu(){super(Component.m_237113_("Finest Fashion"));}
+
+    static int person(int outfit){
+        return outfit>=0&&(Wardrobe.ids[outfit].equals("emerald")||Wardrobe.ids[outfit].equals("celestial"))?1:0;
+    }
+    static String title(int outfit){
+        if(outfit==Wardrobe.VIOLET)return "Violet Aristocrat";
+        if(outfit==Wardrobe.CRIMSON)return "Crimson Noblewoman";
+        return switch(Wardrobe.ids[outfit]){
+            case "winter"->"Winter Duchess";case "rose"->"Rose Princess";
+            case "emerald"->"Emerald Heiress";case "celestial"->"Celestial Duchess";
+            default->Wardrobe.ids[outfit];
+        };
+    }
+    static List<Integer> outfits(int person){
+        var list=new ArrayList<Integer>();
+        for(int i=Wardrobe.VIOLET;i<Wardrobe.ids.length;i++)if(person(i)==person)list.add(i);
+        return list;
+    }
+    static void wear(int outfit){
+        var p=Minecraft.m_91087_().f_91074_;
+        if(p==null)return;
+        Wardrobe.wear(outfit);Events.worn=true;Events.motion.reset(p);
+    }
+
+    private Button button(String text,int x,int y,int width,Runnable action){
+        return m_142416_(Button.m_253074_(Component.m_237113_(text),b->{action.run();refresh();}).m_252987_(x,y,width,20).m_253136_());
+    }
+    private void refresh(){updates.forEach(Runnable::run);}
+
+    @Override protected void m_7856_(){
+        updates.clear();
+        int x=6,y=6;
+        Button none=button("No outfit",x,y,80,()->Events.worn=false);
+        updates.add(()->none.f_93623_=Events.worn);
+        for(int i=0;i<PEOPLE.length;i++){
+            int person=i;var list=outfits(person);
+            Button b=button(PEOPLE[i],x+82*(i+1),y,80,()->wear(list.get(0)));
+            updates.add(()->b.f_93623_=!list.isEmpty()&&!(Events.worn&&person(Wardrobe.worn())==person));
+        }
+        y+=26;
+        // Both characters share the same rows. Only the chosen one is shown.
+        int rows=0;
+        for(int i=0;i<PEOPLE.length;i++){
+            int person=i;var list=outfits(person);rows=Math.max(rows,(list.size()+1)/2);
+            for(int k=0;k<list.size();k++){
+                int outfit=list.get(k);
+                Button b=button(title(outfit),x+123*(k%2),y+22*(k/2),121,()->wear(outfit));
+                updates.add(()->{
+                    b.f_93624_=Events.worn&&person(Wardrobe.worn())==person;
+                    b.f_93623_=Wardrobe.worn()!=outfit;
+                });
+            }
+        }
+        y+=22*rows+4;
+        for(int i=0;i<=BITS.length;i++){
+            int item=i;
+            Button b=button("",x+123*(i%2),y+22*(i/2),121,()->{
+                if(!Events.worn)return;
+                if(item==BITS.length)Wardrobe.nextPose();else Wardrobe.flip(BITS[item]);
+            });
+            updates.add(()->{
+                b.f_93623_=Events.worn&&(item==BITS.length?Events.wearingFan():Wardrobe.has(BITS[item]));
+                b.m_93666_(Component.m_237113_(label(item)));
+            });
+        }
+        y+=22*((BITS.length+2)/2)+4;
+        button("Done",x,y,244,this::m_7379_);
+        refresh();
+    }
+    static String label(int item){
+        if(item==BITS.length)return "Fan pose: "+(Events.wearingPose()+1);
+        boolean on=Wardrobe.on(BITS[item]);
+        return ITEMS[item]+": "+switch(BITS[item]){
+            case Wardrobe.GRAND->on?"Grand":"Classic";
+            case Wardrobe.HAIR->on?"Style 2":"Style 1";
+            default->!Wardrobe.has(BITS[item])?"-":on?"ON":"OFF";
+        };
+    }
+    /** Keep the world moving so changes are visible in third person. */
+    @Override public boolean m_7043_(){return false;}
+}

@@ -34,10 +34,10 @@ Start with AGENTS.md and instruct/history/current-state.md. The first useful loc
 
 ## Controls and roster
 
-Press **K** to equip. Each **J** advances one step. From a new session the order is Violet Aristocrat → Crimson Noblewoman → Winter Duchess → Rose Princess → Emerald Heiress → Celestial Duchess → Violet. The first four are Rudbeckia, the last two Penelope. K returns to the normal model. G changes skirt styling, H hair, U gloves, N outerwear, V fan visibility, B fan pose, Y headwear, I veil or pendant. Availability depends on the outfit. Changes are session-local. See library/outfits and instruct/history for design context.
+Press **O** for the basic wardrobe menu, or use the keys. Press **K** to equip. Each **J** advances one step. From a new session the order is Violet Aristocrat → Crimson Noblewoman → Winter Duchess → Rose Princess → Emerald Heiress → Celestial Duchess → Violet. The first four are Rudbeckia, the last two Penelope. K returns to the normal model. G changes skirt styling, H hair, U gloves, N outerwear, V fan visibility, B fan pose, Y headwear, I veil or pendant. Availability depends on the outfit. Changes are session-local. See library/outfits and instruct/history for design context.
 
 ## Preservation and limits
 
-The supplied JAR was built and tested against local API fixtures. Its classes, models, textures and catalog match PV2.1. Only mods.toml and the English controls labels changed. Live Minecraft, shaders, FPS, Windows and Gradle need local verification. An overhead neck/shoulder gap remains open. No cosmetic fixes were mixed into the export.
+The supplied JAR was built and tested against local API fixtures. Its classes, models, textures and catalog match PV2.1. Only mods.toml and the English controls labels changed. Live Minecraft, shaders, FPS, Windows and Gradle need local verification. The overhead neck/shoulder gap was fixed later. No cosmetic fixes were mixed into the export.
 
 Original PV2.1, previous kits and predecessor builds are recoverable with other/legacy/releases/recover.py. The history is a curated record with selected direct excerpts. It does not claim to reproduce every chat turn. See other/conversation-archive. The repo does not contain a Git license supplied by the owner. Keep the existing one. The embedded mod metadata retains its original license field. The archive contains third-party art and legacy files for private reference. Review rights before sharing or publishing. Do not upload the repository as part of setup.

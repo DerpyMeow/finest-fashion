@@ -23,7 +23,7 @@ public final class FinestFashion {
  public FinestFashion(){}
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
  public static final class Setup {
-  @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){ e.register(Events.toggle);e.register(Events.fanKey);e.register(Events.poseKey);e.register(Events.stoleKey);e.register(Events.styleKey);e.register(Events.outfitKey);e.register(Events.hairKey);e.register(Events.gloveKey); if(Wardrobe.ids.length>0){e.register(Wardrobe.hat);if(Wardrobe.ids.length!=1||!"winter".equals(Wardrobe.ids[0]))e.register(Wardrobe.veil);} }
+  @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){ e.register(Events.toggle);e.register(Events.fanKey);e.register(Events.poseKey);e.register(Events.stoleKey);e.register(Events.styleKey);e.register(Events.outfitKey);e.register(Events.hairKey);e.register(Events.gloveKey);e.register(Events.menuKey); if(Wardrobe.ids.length>0){e.register(Wardrobe.hat);if(Wardrobe.ids.length!=1||!"winter".equals(Wardrobe.ids[0]))e.register(Wardrobe.veil);} }
   @SubscribeEvent public static void layers(EntityRenderersEvent.AddLayers e){
    Events.active.clear();
    for(String name:e.getSkins()){
@@ -45,6 +45,7 @@ public final class FinestFashion {
   static final KeyMapping outfitKey=new KeyMapping("key.finest_fashion.outfit",74,"key.categories.finest_fashion");
   static final KeyMapping hairKey=new KeyMapping("key.finest_fashion.hair",72,"key.categories.finest_fashion");
   static final KeyMapping gloveKey=new KeyMapping("key.finest_fashion.glove",85,"key.categories.finest_fashion");
+  static final KeyMapping menuKey=new KeyMapping("key.finest_fashion.menu",79,"key.categories.finest_fashion");
   static boolean gloves=true,crimsonGrand,firstCurls,crimsonCurls=true;
   static boolean wearingCurls(){return crimson?crimsonCurls:firstCurls;}
   static boolean worn,fan,stole,grand,crimson;
@@ -66,13 +67,14 @@ public final class FinestFashion {
    }
    while(toggle.m_90859_())if(p!=null){worn=!worn;grand=false;motion.reset(p);}
    while(outfitKey.m_90859_())if(worn){Wardrobe.next();motion.reset(p);}
-   while(styleKey.m_90859_())if(worn){if(crimson)crimsonGrand=!crimsonGrand;else grand=!grand;}
-   while(hairKey.m_90859_())if(worn){if(crimson)crimsonCurls=!crimsonCurls;else firstCurls=!firstCurls;}
-   while(gloveKey.m_90859_())if(worn&&crimson)gloves=!gloves;
-   while(fanKey.m_90859_())if(worn){if(crimson)crimsonFan=!crimsonFan;else fan=!fan;}
-   while(stoleKey.m_90859_())if(worn)Wardrobe.outer();
+   while(styleKey.m_90859_())if(worn)Wardrobe.flip(Wardrobe.GRAND);
+   while(hairKey.m_90859_())if(worn)Wardrobe.flip(Wardrobe.HAIR);
+   while(gloveKey.m_90859_())if(worn)Wardrobe.flip(Wardrobe.GLOVES);
+   while(fanKey.m_90859_())if(worn)Wardrobe.flip(Wardrobe.FAN);
+   while(stoleKey.m_90859_())if(worn)Wardrobe.flip(Wardrobe.OUTER);
    Wardrobe.keys();
-   while(poseKey.m_90859_())if(worn&&wearingFan()){if(crimson)crimsonPose=(crimsonPose+1)%4;else pose=(pose+1)%4;}
+   while(poseKey.m_90859_())if(worn)Wardrobe.nextPose();
+   while(menuKey.m_90859_())if(p!=null&&client.f_91080_==null)client.m_91152_(new Menu());
    if(p!=null&&worn)motion.tick(p);
   }
   @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST)

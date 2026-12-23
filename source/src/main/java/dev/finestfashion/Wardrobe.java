@@ -105,24 +105,56 @@ final class Wardrobe {
     static void clear(){
         current=null;index=-1;Arrays.fill(entries,null);
     }
-    static void next(){
-        if(!Events.crimson){Events.crimson=true;return;}
+    /** Catalog numbers for the two outfits that predate it. */
+    static final int VIOLET=-2,CRIMSON=-1;
+    static int worn(){return !Events.crimson?VIOLET:current==null?CRIMSON:index;}
+    static void wear(int target){
+        // Violet keeps its own settings. The rest share fields, saved on every change.
         if(current==null){crimsonFlags=state();crimsonPose=Events.crimsonPose;}
         else {current.flags=state();current.pose=Events.crimsonPose;}
-        if(++index==ids.length){
-            index=-1;current=null;apply(crimsonFlags,crimsonPose);Events.crimson=false;
+        if(target<0){
+            index=-1;current=null;apply(crimsonFlags,crimsonPose);Events.crimson=target==CRIMSON;
         }else{
+            index=target;
             if(entries[index]==null) entries[index]=new Wardrobe(ids[index]);
-            current=entries[index];apply(current.flags,current.pose);
+            current=entries[index];apply(current.flags,current.pose);Events.crimson=true;
         }
     }
-    static void outer(){
-        if(current==null){if(Events.crimson)Events.crimsonStole=!Events.crimsonStole;else Events.stole=!Events.stole;}
-        else {current.flags^=OUTER;Events.crimsonStole=current.fur&&(current.flags&OUTER)!=0;}
+    static void next(){wear(worn()+1==ids.length?VIOLET:worn()+1);}
+    /** Whether an item exists on the current outfit. */
+    static boolean has(int bit){
+        if(!Events.crimson)return bit!=GLOVES&&bit!=HAT&&bit!=VEIL;
+        if(current==null)return bit!=HAT&&bit!=VEIL;
+        if(bit==HAIR||bit==FAN||bit==OUTER&&current.fur)return true;
+        for(Part p:current.parts)if(((p.on|p.off)&bit)!=0)return true;
+        return false;
+    }
+    static boolean on(int bit){
+        if(Events.crimson)return (state()&bit)!=0;
+        return switch(bit){case GRAND->Events.grand;case HAIR->Events.firstCurls;case OUTER->Events.stole;case FAN->Events.fan;default->false;};
+    }
+    static void flip(int bit){
+        boolean first=!Events.crimson;
+        switch(bit){
+            case GRAND->{if(first)Events.grand=!Events.grand;else Events.crimsonGrand=!Events.crimsonGrand;}
+            case HAIR->{if(first)Events.firstCurls=!Events.firstCurls;else Events.crimsonCurls=!Events.crimsonCurls;}
+            case GLOVES->{if(!first)Events.gloves=!Events.gloves;}
+            case FAN->{if(first)Events.fan=!Events.fan;else Events.crimsonFan=!Events.crimsonFan;}
+            case OUTER->{
+                if(first)Events.stole=!Events.stole;
+                else if(current==null)Events.crimsonStole=!Events.crimsonStole;
+                else {current.flags^=OUTER;Events.crimsonStole=current.fur&&(current.flags&OUTER)!=0;}
+            }
+            default->{if(current!=null)current.flags^=bit;}
+        }
+    }
+    static void nextPose(){
+        if(!Events.wearingFan())return;
+        if(Events.crimson)Events.crimsonPose=(Events.crimsonPose+1)%4;else Events.pose=(Events.pose+1)%4;
     }
     static void keys(){
-        while(hat.m_90859_())if(current!=null&&Events.worn)current.flags^=HAT;
-        while(veil.m_90859_())if(current!=null&&Events.worn)current.flags^=VEIL;
+        while(hat.m_90859_())if(Events.worn)flip(HAT);
+        while(veil.m_90859_())if(Events.worn)flip(VEIL);
     }
     boolean replaces(int slot){return (replace&(1<<slot))!=0;}
     RenderType surface(int slot){
