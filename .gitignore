@@ -26,3 +26,4 @@ Thumbs.db
 *.key
 *.pem
 # The frozen snapshot .class files, baseline JAR and recipe OBJ are intentional.
+other/ChatGPT-History.pdf
