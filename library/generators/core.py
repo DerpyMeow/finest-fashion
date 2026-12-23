@@ -78,6 +78,18 @@ def orb(center,size,segments=12,rings=8,faceted=False):
         m=Mesh(v.reshape(-1,8),np.arange(v.size//8).reshape(-1,4))
     return m
 
+def seal(mesh,columns,height,rings=6):
+    """Rounded closure for the open first ring of a lathed grid with the given columns."""
+    rim=mesh.vertices[:columns+1]
+    center=(rim[:-1,:3].min(0)+rim[:-1,:3].max(0))/2
+    t=np.linspace(.002,pi/2,rings+1)[:,None,None]
+    p=center+(rim[None,:,:3]-center)*np.sin(t)
+    p[:,:,1]-=height*np.cos(t[:,:,0])
+    cap=grid(p,True)
+    # Share the edge normals so the join has no visible shading seam.
+    cap.vertices[-columns-1:,5:]=rim[:,5:]
+    return cap
+
 def obj(file):
     """Single-material OBJ with UVs. Triangles use a repeated final corner."""
     pos=[];tex=[];v=[];faces=[]

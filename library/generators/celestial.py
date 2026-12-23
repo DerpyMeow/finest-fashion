@@ -1,7 +1,7 @@
 """PV2. Folded satin, a crystal neckline and layered star-field skirts."""
 import numpy as np
 from numpy import sin,cos,exp,pi
-from .core import TAU,grid,path,unit,tube,orb
+from .core import TAU,grid,path,unit,tube,orb,seal
 from .winter import lathe,cord,ring,boot,fan as ribs,handle as pivot
 from .penelope import lock
 from .court import scalp,bun,bangs,curls,wisps,brush
@@ -204,7 +204,10 @@ def torso(a,t):
     return np.stack([x*np.sign(s)*abs(s)**.79,y,-z*np.sign(f)*abs(f)**.73],-1)
 
 def corset():
-    yield 'skin',lathe([[-.71,1.93,1.73],[.27,2.25,2.01],[.74,3.91,2.09],[1.16,4.93,2.21],[2.49,4.67,2.39],[3.76,4.12,2.45]],46,.72)
+    chest=lathe([[-.71,1.93,1.73],[.27,2.25,2.01],[.74,3.91,2.09],[1.16,4.93,2.21],[2.49,4.67,2.39],[3.76,4.12,2.45]],46,.72)
+    yield 'skin',chest
+    # The updo exposes the top of the neck when the head tilts.
+    yield 'skin',seal(chest,46,.95)
     for s in [-1,1]:
         a,t=np.meshgrid(np.linspace(-.5*pi,.5*pi,45)+(0 if s==1 else pi),np.linspace(0,1,23))
         p=torso(a,t)
@@ -277,7 +280,9 @@ def buststars():
 
 def arm(side=1,glove=False):
     s=side;cx=5.95*s
-    yield 'skin',lathe([[.66,.108,.17],[.84,.87,1.0],[1.18,1.33,1.34],[1.91,1.45,1.43],[3.43,1.26,1.3],[4.89,1.078,1.14]],30,.77,0,cx)
+    upper=lathe([[.66,.108,.17],[.84,.87,1.0],[1.18,1.33,1.34],[1.91,1.45,1.43],[3.43,1.26,1.3],[4.89,1.078,1.14]],30,.77,0,cx)
+    yield 'skin',upper
+    yield 'skin',seal(upper,30,.02,2)
     # A soft shoulder inset covers the hinge while the arm swings.
     yield 'skin',orb([cx-s*.94,1.58,0],[1.02,.73,1.17],16,7)
     # Folded cuff with a straight top edge and scalloped lower chain.

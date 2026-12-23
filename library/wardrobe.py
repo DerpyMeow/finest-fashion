@@ -4,6 +4,7 @@ import argparse, hashlib, json, os, subprocess, tempfile, sys
 from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 from generators.build import ROOT,BASE,make,export
+import foundation
 SHA='7b87a6ebb50a1e9671de2ce42e1f1cacb8f47703d5866cfb162bfc9044dff0f9'
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def check_base():
@@ -40,13 +41,16 @@ def collect(files):
         print(f'{name}   {len(parts)} panels   up to {budget:,} generated quads before inherited meshes',flush=True)
     return content
 
-def package(content,classes,dest):
+def package(content,classes,dest,frozen=False):
     dest=Path(dest).resolve()
     if dest.parent == (ROOT.parent/'latest-jar').resolve():raise ValueError('Use source/build.py to publish')
     if dest.suffix.lower()!='.jar' or dest.is_relative_to(ROOT/'baseline'):raise ValueError('Choose a new JAR path outside baseline')
     if dest.exists() and digest(dest)==SHA:raise ValueError('Refusing to overwrite VV1.4')
     resources=ROOT.parent/'source/src/main/resources'
     entries={p.relative_to(resources).as_posix():p.read_bytes() for p in resources.rglob('*') if p.is_file() and not p.name.startswith('.')}
+    if frozen:
+        # Motion is compared on the untouched meshes. foundation.check covers the additions.
+        for name in foundation.LAYOUT:entries[f'assets/finest_fashion/{name}.bin']=foundation.original(name)
     if any(k.endswith('.class') or k.startswith('assets/finest_fashion/wardrobe/') for k in entries):
         raise ValueError('Generated wardrobe and compiled classes must stay outside resources')
     for f in (classes/'dev/finestfashion').glob('*.class'):
@@ -106,12 +110,14 @@ def main():
         if args.action=='test':
             from tests.pattern_test import test
             test(work)
+            foundation.check()
             cl=compile_sources(work)
             demo=package(collect([ROOT/'examples/fit.json',ROOT/'examples/pin.json']),cl,work/'sample.jar')
             launch(demo,cl,work/'sample','WardrobeCheck')
-            compare(work,cl,package({},cl,work/'empty.jar'))
+            compare(work,cl,package({},cl,work/'empty.jar',frozen=True))
             print('All offline checks passed.')
         else:
+            foundation.check()
             content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json"]);cl=compile_sources(work)
             jar=package(content,cl,work/'candidate.jar')
             launch(jar,cl,work/'probe','WardrobeCheck','-Dprobe=true')

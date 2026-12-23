@@ -2,6 +2,8 @@ import json
 import numpy as np
 from generators.build import make,export,ROOT,read
 from generators.patterns import patterns
+from generators.core import seal
+from generators.winter import lathe
 from generators.materials import tile,KINDS
 
 def test(work):
@@ -20,6 +22,10 @@ def test(work):
         t=tile(name,'#805030',128)
         assert t.shape==(128,128,4) and (t==tile(name,'#805030',128)).all()
         assert (t[:,:,3]<255).any()==(name in ('lace','organza'))
+    # A closure meets its rim exactly, faces outward and leaves no visible opening.
+    neck=lathe([[-.7,1.9,1.7],[1,4,2]],46,.72,0,3);cap=seal(neck,46,.95).check()
+    assert np.allclose(cap.vertices[-47:,:3],neck.vertices[:47,:3]) and (cap.vertices[-47:,5:]==neck.vertices[:47,5:]).all()
+    assert np.ptp(cap.vertices[:47,:3],axis=0).max()<.01 and cap.vertices[:47,6].max()<-.9
     sample=ROOT/'examples/fit.json'
     a=make(sample);b=make(sample);assert a[1:3]==b[1:3]
     folder=export(sample,work)

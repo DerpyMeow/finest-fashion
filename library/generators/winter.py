@@ -1,5 +1,5 @@
 """VV2. Custom cutting patterns on the Wardrobe 1.0 geometry primitives."""
-from .core import grid,join,orb,path,unit,tube,TAU
+from .core import grid,join,orb,path,unit,tube,TAU,seal
 from .materials import rgb
 from .couture import ermine as fluff
 import numpy as np
@@ -158,7 +158,10 @@ def skirt(train=0):
 def bodice():
     prof=[[-.58,1.96,1.88],[-.04,2.74,2.13],[.66,4.25,2.38],[1.88,4.37,2.58],[3.64,4.1,2.62],[5.9,3.62,2.34],[8.25,3.35,2.23],[9.44,3.69,2.48]]
     yield 'brocade',lathe(prof,48,.75)
-    yield 'ivory',lathe([[-.65,2.19,2.12],[-.22,2.38,2.36],[.12,2.77,2.47]],36,.75,.027)
+    collar=lathe([[-.65,2.19,2.12],[-.22,2.38,2.36],[.12,2.77,2.47]],36,.75,.027)
+    yield 'ivory',collar
+    # Bare neck rising from the collar.
+    yield 'skin',seal(collar,36,.95)
     # Inset silk bib, V seams, pearls and frost pendant
     u,t=np.meshgrid(np.linspace(-1,1,19),np.linspace(0,1,16))
     p=np.stack([u*(1.86-.86*t),.07+6.99*t+.78*(1-abs(u))*t**4,-2.59-.226*sin(t*pi)+.11*t+.146*u*u],2)
@@ -181,7 +184,9 @@ def bodice():
 
 def arm(side=1,glove=True):
     cx=side*5.95
-    yield 'brocade',lathe([[-.08,.22,.24],[.28,1.21,1.33],[1.12,1.42,1.53],[2.19,1.36,1.46],[3.33,1.2,1.27],[5.6,1.12,1.17],[6.6,1.14,1.16],[8.76,1.31,1.29],[9.35,1.46,1.36]],28,.74,.037,cx)
+    sleeve=lathe([[-.08,.22,.24],[.28,1.21,1.33],[1.12,1.42,1.53],[2.19,1.36,1.46],[3.33,1.2,1.27],[5.6,1.12,1.17],[6.6,1.14,1.16],[8.76,1.31,1.29],[9.35,1.46,1.36]],28,.74,.037,cx)
+    yield 'brocade',sleeve
+    yield 'brocade',seal(sleeve,28,.04,2)
     yield 'navy',lathe([[8.18,1.38,1.38],[8.64,1.44,1.4],[8.99,1.45,1.41]],24,.75,0,cx)
     yield 'silver',ring(1.44,8.48,1.42,.057,cx)
     a=np.linspace(0,TAU,37)

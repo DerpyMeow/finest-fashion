@@ -1,7 +1,7 @@
 """Chapter 173 court ensemble, cut on Penelope's shoulder and high-waist lines."""
 import numpy as np
 from numpy import cos,sin,pi,exp
-from .core import TAU,grid,tube,path,orb
+from .core import TAU,grid,tube,path,orb,seal
 from .winter import cord,lathe,ring,damask,fan as folding,handle as pivot,boot
 from .materials import rgb
 from .rose import garland
@@ -71,7 +71,9 @@ def ruching(q,width,cycles,s,mat='lace'):
     yield mat,grid(p,reverse=s<0)
     for j in [0,-1]:yield 'pearl',tube(p[:,j],.043,5)
 def blouse():
-    yield 'skin',lathe([[-.75,1.92,1.81],[.17,2.25,2.01],[.61,3.63,2.08],[1.25,4.17,2.23],[2.45,4.19,2.34],[3.01,4.08,2.4]],42,.71)
+    chest=lathe([[-.75,1.92,1.81],[.17,2.25,2.01],[.61,3.63,2.08],[1.25,4.17,2.23],[2.45,4.19,2.34],[3.01,4.08,2.4]],42,.71)
+    yield 'skin',chest
+    yield 'skin',seal(chest,42,.95)
     yield 'milk',lathe([[1.96,4.26,2.52],[3.4,4.27,2.63],[4.51,4.08,2.6],[6.52,3.48,2.26],[8.41,3.12,2.1],[9.82,3.49,2.27],[10.4,3.69,2.44]],46,.76,.024)
     # Raised scalloped linen collar and suspended circular locket.
     a,u=np.meshgrid(np.linspace(0,TAU,89),np.linspace(0,1,5))

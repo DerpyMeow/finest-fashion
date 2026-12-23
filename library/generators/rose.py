@@ -2,7 +2,7 @@
 from functools import lru_cache
 import numpy as np
 from numpy import sin,cos,pi,exp
-from .core import path,grid,orb,tube,TAU,unit
+from .core import path,grid,orb,tube,TAU,unit,seal
 from .materials import rgb
 from .couture import silk_fold, gathered_puff, satin_loop
 from .winter import cord,lathe,ring,fan as folding,handle as grip,boot as shoe
@@ -119,7 +119,9 @@ def skirt(train=0):
                 yield 'silk',grid(rim[None]+q*(n[None]*(.084+.136*cos(56*a[0]))[:,None]+[0,.24,0]))
 
 def bodice():
-    yield 'skin',lathe([[-1,1.98,1.64],[-.28,2.15,1.73],[.38,3.32,2.08],[1.17,4.5,2.27],[2.61,4.32,2.32],[3.24,4.17,2.5]],48,.76)
+    chest=lathe([[-1,1.98,1.64],[-.28,2.15,1.73],[.38,3.32,2.08],[1.17,4.5,2.27],[2.61,4.32,2.32],[3.24,4.17,2.5]],48,.76)
+    yield 'skin',chest
+    yield 'skin',seal(chest,48,.75)
     yield 'corset',lathe([[2.28,4.27,2.43],[3.14,4.34,2.65],[4.41,4.16,2.66],[6.7,3.64,2.37],[8.43,3.52,2.28],[9.65,4.09,2.7],[10.1,4.37,2.84]],48,.76)
     for s in [-1,1]:
         # Two overlapping folds cross beneath the boutonniere.
@@ -202,7 +204,9 @@ def tails():
 
 def sleeve(side=1,glove=False):
     cx=side*5.95
-    yield 'skin',lathe([[.58,.16,.21],[.85,1.1,1.12],[1.74,1.34,1.41],[3.26,1.09,1.25],[5.63,.93,.91],[7.08,.97,1.05],[9.67,.79,.77]],24,.8,cx=cx)
+    arm=lathe([[.58,.16,.21],[.85,1.1,1.12],[1.74,1.34,1.41],[3.26,1.09,1.25],[5.63,.93,.91],[7.08,.97,1.05],[9.67,.79,.77]],24,.8,cx=cx)
+    yield 'skin',arm
+    yield 'skin',seal(arm,24,.02,2)
     # Gathered balloon and turned over silk collar.
     yield 'blush',gathered_puff([[1.5,1.32,1.42],[2.01,1.55,1.69],[3.21,1.84,1.92],[4.15,1.93,1.92],[4.98,1.71,1.82],[5.38,1.26,1.31]],cx,.089,14)
     yield 'silk',gathered_puff([[.91,1.02,1.19],[1.24,1.52,1.54],[1.77,1.65,1.69],[2.28,1.54,1.51],[2.84,1.91,1.84]],cx,.041,9)

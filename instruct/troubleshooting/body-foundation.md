@@ -1,7 +1,9 @@
-# Open issue • visible gap near shoulder and neck
+# Resolved • visible gap near shoulder and neck
 
-See reference/penelope/celestial/foundation/image(20261222-212759).webp. The user noticed a gap from above when hair no longer covered the area. This is an observation. A missing universal underbody is a hypothesis. Existing designs do contain skin surfaces. No fix was included in this handoff.
+See reference/penelope/celestial/foundation/image(20261222-212759).webp. Celestial's updo exposed an opening in the neck from above. It was reproduced offline by tilting the head. The chest and shoulders do meet, and no back faces or moving parts were involved. The chest skin was a lathe whose first ring at the neck was never closed, so the camera saw down through the bodice. Each upper arm ended in a pinhole for the same reason.
 
-When asked to investigate, reproduce with hair tucked and the fan away. Compare neutral, look down, crouch and sprint. Trace penelope.head, celestial.scalp support, celestial.corset skin lathe, the sleeve hinge in celestial.arm and the transforms in Dress.panel. Isolate back-face winding versus an open boundary versus moving parts pulling apart. Compare Emerald and the native outfits before deciding on global scope.
+core.seal(mesh, columns, height, rings) closes the open first ring of a lathe with a low dome that shares the rim's positions and normals. Celestial uses it on the neck and both shoulders. The neck dome sits inside the head when it is level.
 
-Prototype a narrow bridge following the upper chest and neck contour, tapered into the shoulder root. Use the same material and skin shading. Overlap beneath the head and sleeve rather than adding a square plate. A hidden full body increases cost and risks clipping at open necklines, so test the small patch first. Keep the original silhouette, exposed neck, bare shoulders and jewelry. If the issue is shared, expose a reusable helper and adopt it individually, reviewing every pose. Do not change production outfits in a documentation-only task.
+All six outfits now have closed necks. The shoulder pinholes on Celestial, Rose, Winter and Crimson are closed too. Violet and Emerald shoulders were already covered. Call seal on the neck and any open shoulder in new outfits.
+
+Violet and Crimson are fixed meshes. library/foundation.py appends their closures to the frozen VV1.4 meshes and writes vespers.bin and crimson.bin into source/src/main/resources. Do not edit those two files by hand. Rerun the script after changing seal. wardrobe.py checks that every frozen vertex and face is still in place, and compares motion using the frozen meshes themselves.
