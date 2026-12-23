@@ -1,35 +1,36 @@
 # Obsidian • component ledger
 
-`outfits/av1/obsidian.json` · 55,318 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
+`outfits/av1/obsidian.json` · 63,042 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
 
 Defaults — gloves, tears, necklace, earrings
 
 | # | Part | Bone | On / off masks | Pass | Vertices | Quads | Motion (mass, k, drag, flex, flutter, start, end) |
 |---|---|---|---|---|---|---|---|
-|0|face|face|0 / 0|solid|2295|2200|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|1|head|head|0 / 0|solid|3773|3326|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|2|neck|body|0 / 0|solid|2409|2304|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|3|left_shoulder|left|0 / 0|solid|459|416|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|4|right_shoulder|right|0 / 0|solid|459|416|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|5|left_bare|left|0 / 16|solid|616|550|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|6|right_bare|right|0 / 16|solid|616|550|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|7|fingerwaves|head|0 / 0|solid|9373|7998|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|8|babyhairs|head|0 / 0|solid|2128|1764|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|9|slip|body|0 / 0|solid|833|768|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|10|bodice|body|0 / 0|solid|6075|5680|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|11|hips|skirt|0 / 0|solid|2430|2320|[1.6, 0.21, 0.66, 0.92, 0.4, 9.6, 23.4]|
-|12|foundation|skirt|0 / 0|solid|975|896|[1.6, 0.21, 0.66, 0.92, 0.4, 9.6, 23.4]|
-|13|practical|skirt|0 / 3|solid|6796|6240|[1.6, 0.21, 0.66, 0.92, 0.4, 9.6, 23.4]|
-|14|extended|skirt|1 / 0|solid|8578|8000|[1.6, 0.21, 0.66, 0.92, 0.4, 9.6, 23.4]|
-|15|runway|skirt|2 / 0|solid|11008|10400|[1.6, 0.21, 0.66, 0.92, 0.4, 9.6, 23.4]|
-|16|hood_raised|hood|0 / 12|solid|7837|7272|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|17|hood_lowered|hood|4 / 0|solid|7837|7272|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|18|left_glove|left|16 / 0|solid|1866|1728|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|19|right_glove|right|16 / 0|solid|1866|1728|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|20|heels|boots|0 / 0|solid|917|780|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|21|necklace|body|64 / 0|solid|10330|3716|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|22|earrings|head|128 / 0|solid|3294|916|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|23|tears|head|32 / 0|solid|840|690|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|0|face|face|0 / 0|solid|5092|4950|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|1|head|head|0 / 0|solid|5587|4932|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|2|neck|body|0 / 0|solid|1679|1584|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|3|throat|hood|0 / 0|solid|876|792|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|4|left_shoulder|left|0 / 0|solid|459|416|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|5|right_shoulder|right|0 / 0|solid|459|416|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|6|left_bare|left|0 / 16|solid|616|550|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|7|right_bare|right|0 / 16|solid|616|550|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|8|fingerwaves|head|0 / 0|solid|11209|9342|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|9|babyhairs|head|0 / 0|solid|2520|2160|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|10|slip|body|0 / 0|solid|833|768|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|11|bodice|body|0 / 0|solid|5775|5548|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|12|hips|skirt|0 / 0|solid|2002|1900|[1.6, 0.21, 0.66, 0.92, 0.4, 9.6, 23.4]|
+|13|foundation|skirt|0 / 0|solid|910|832|[1.6, 0.21, 0.66, 0.92, 0.4, 9.6, 23.4]|
+|14|practical|skirt|0 / 3|solid|7048|6464|[1.6, 0.21, 0.66, 0.92, 0.4, 9.6, 23.4]|
+|15|extended|skirt|1 / 0|solid|8828|8224|[1.6, 0.21, 0.66, 0.92, 0.4, 9.6, 23.4]|
+|16|runway|skirt|2 / 0|solid|11320|10688|[1.6, 0.21, 0.66, 0.92, 0.4, 9.6, 23.4]|
+|17|hood_raised|hood|0 / 12|solid|10627|9936|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|18|hood_lowered|hood|4 / 0|solid|10627|9936|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|19|left_glove|left|16 / 0|solid|1662|1528|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|20|right_glove|right|16 / 0|solid|1662|1528|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|21|heels|boots|0 / 0|solid|917|780|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|22|necklace|body|64 / 0|solid|9810|3276|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|23|earrings|head|128 / 0|solid|3294|916|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|24|tears|head|32 / 0|solid|910|750|[1, 0.3, 0.32, 0, 0, 0, 8]|
 
 ## Construction calls
 
@@ -53,11 +54,11 @@ The character and hairstyle profiles prepend their own panels. The list below fo
 
 ## Outfit material definitions
 
-* taffeta — `{'kind': 'ob_taffeta', 'color': '#34363b'}`
-* lining — `{'kind': 'ob_lining', 'color': '#131317'}`
-* ruche — `{'kind': 'ob_ruche', 'color': '#29292d'}`
-* silk — `{'kind': 'ob_silk', 'color': '#34343a'}`
-* train — `{'kind': 'ob_train', 'color': '#34343a'}`
+* taffeta — `{'kind': 'ob_taffeta', 'color': '#2b2c31'}`
+* lining — `{'kind': 'ob_lining', 'color': '#101013'}`
+* ruche — `{'kind': 'ob_ruche', 'color': '#2a2a2e'}`
+* silk — `{'kind': 'ob_silk', 'color': '#2b2b30'}`
+* train — `{'kind': 'ob_train', 'color': '#2b2b30'}`
 * underdress — `{'kind': 'ob_slip', 'color': '#151519'}`
 * leather — `{'kind': 'ob_leather', 'color': '#19191d'}`
 * silver — `{'kind': 'silver', 'color': '#b9bcc4'}`

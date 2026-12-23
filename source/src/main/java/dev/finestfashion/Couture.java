@@ -59,10 +59,12 @@ final class Couture {
     static float[] weights(Wardrobe.Part part){
         float[] v=part.mesh.v;int n=v.length/8;
         if(part.slot==HOOD){
-            boolean raised=(part.off&(LOWERED|REMOVED))!=0;
+            boolean raised=(part.off&(LOWERED|REMOVED))!=0,throat=part.on==0&&part.off==0;
             float[] a=new float[n*2];
             for(int i=0;i<n;i++){
                 float x=abs(v[8*i]*16),y=v[8*i+1]*16;
+                // The throat bends between chest and jaw and never follows the arms.
+                if(throat){a[2*i]=ease((.30f-y)/2.7f);continue;}
                 a[2*i]=raised?ease((1.2f-y)/4.6f):0;
                 a[2*i+1]=.38f*ease((x-5)/3.4f)*ease((y+.4f)/3.2f);
             }
@@ -73,13 +75,13 @@ final class Couture {
         for(int i=0;i<n;i++){
             float x=v[8*i]*16,y=v[8*i+1]*16,z=v[8*i+2]*16;
             float turn=(float)atan2(abs(x)*.80f,-z),off=turn-1.12f;
-            a[6*i]=ease((y-9.4f)/11.2f);
+            a[6*i]=ease((y-10.6f)/10.4f);
             // Hands gather the cloth beside each hip, just below the dropped seam.
-            a[6*i+1]=(float)exp(-off*off*4.6f)*ease((y-12.1f)/2.1f);
-            a[6*i+2]=ease((1.95f-turn)/1.5f)*ease((y-13.6f)/8.4f);
-            a[6*i+3]=max(0,z-8.6f)*ease((y-19.5f)/2.6f);
+            a[6*i+1]=(float)exp(-off*off*4.6f)*ease((y-13.05f)/1.7f);
+            a[6*i+2]=ease((1.95f-turn)/1.5f)*ease((y-14.2f)/7.8f);
+            a[6*i+3]=max(0,z-8.8f)*ease((y-19.8f)/2.6f);
             a[6*i+4]=ease(.5f+x*.13f);
-            a[6*i+5]=ease((-z-1)/4)*ease((y-13.5f)/8);
+            a[6*i+5]=ease((-z-1)/4)*ease((y-14.5f)/7.4f);
         }
         return a;
     }
@@ -252,11 +254,12 @@ final class Couture {
     void hood(Dress d,Wardrobe.Part part,PoseStack.Pose root,VertexConsumer out,int light){
         Mesh mesh=part.mesh;float[] v=mesh.v,a=part.fit,temp=d.temp;Vector3f p=d.p,n=d.n;
         var rm=root.m_252922_();var rn=root.m_252943_();
+        boolean still=part.on==0&&part.off==0;
         float breath=.035f*(float)sin(d.fanTime*.083f),lag=clamp(d.trail*1.5f,-.25f,.5f),side=clamp(d.lateral*1.6f,-.25f,.25f);
         for(int i=0,j=0,t=0;j<v.length;i++,j+=8,t+=6){
             float x=v[j]*16,y=v[j+1]*16,z=v[j+2]*16,h=a[2*i],arm=a[2*i+1];
             // Loose folds behind the shoulders answer movement slightly. The bust line stays pinned.
-            float loose=(1-h)*ease((z+2)/6);
+            float loose=still?0:(1-h)*ease((z+2)/6);
             x+=loose*side;z+=loose*(lag+breath);
             float at=h*LEVELS;int k=min((int)at,LEVELS-1);at-=k;
             rm.transformPosition(follow(0,at,k,x,y,z,1)/16,follow(1,at,k,x,y,z,1)/16,follow(2,at,k,x,y,z,1)/16,p);
@@ -277,7 +280,7 @@ final class Couture {
 
     // ------------------------------------------------------------ arms
     /** A point on the raised rim near the cheek, and the palm that supports it from outside. */
-    static final float RIM_X=4.75f,RIM_Y=.05f,RIM_Z=-4.70f,PALM_X=.05f,PALM_Y=.55f,PALM_Z=-1.55f;
+    static final float RIM_X=4.60f,RIM_Y=-.45f,RIM_Z=-3.72f,PALM_X=.70f,PALM_Y=-.55f,PALM_Z=-2.45f;
     float reach;
     void arm(Dress d,int i){
         float s=i==0?1:-1;

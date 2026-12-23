@@ -69,12 +69,27 @@ public class ObsidianCheck extends WardrobeCheck.Scenario {
    for(var part:current.parts)if(part.visible(raw)){seen[part.slot]++;quads+=part.mesh.index.length/4*(part.slot==12?2:1);}
    int hood=Couture.hood(raw)==2?0:1;
    int[] want=new int[20];want[0]=1;want[1]=3+((raw&Couture.EARRINGS)!=0?1:0)+((raw&Couture.TEARS)!=0?1:0);
-   want[2]=3+((raw&Couture.NECKLACE)!=0?1:0);want[3]=want[4]=2;want[5]=3;want[12]=1;want[19]=hood;
+   want[2]=3+((raw&Couture.NECKLACE)!=0?1:0);want[3]=want[4]=2;want[5]=3;want[12]=1;want[19]=hood+1;
    for(int s=0;s<20;s++)assert seen[s]==want[s]:"State "+raw+" slot "+s+" has "+seen[s];
    step();assert frame()/4==quads:"Drawn "+count/4+" expected "+quads;peak=Math.max(peak,quads);
    p.crouch=true;step();frame();p.crouch=false;step();
   }
   assert peak<=65000;
+  // Anchors match the shapes: fixed sheath, bending throat, and a rim where the holding hand expects it.
+  float rim=99;int still=0;
+  for(var part:current.parts){
+   float[] v=part.mesh.v,a=part.fit;if(a==null)continue;
+   int n=v.length/8;float top=99,high=0,seam=0;
+   for(int i=0;i<n;i++)top=Math.min(top,v[8*i+1]*16);
+   for(int i=0;i<n;i++){
+    float x=v[8*i]*16,y=v[8*i+1]*16,z=v[8*i+2]*16;
+    if(part.slot==5){if(y<10.7f){still++;assert a[6*i]<.001f&&a[6*i+1]==0:"The sheath moves at "+y;}}
+    else if(part.on==0&&part.off==0){high=Math.max(high,a[2*i]);if(y>.3f){seam++;assert a[2*i]==0:"Throat leaves the chest";}}
+    else if(part.off!=0)rim=Math.min(rim,(float)Math.sqrt(Math.pow(x-Couture.RIM_X,2)+Math.pow(y-Couture.RIM_Y,2)+Math.pow(z-Couture.RIM_Z,2)));
+   }
+   if(part.slot==Couture.HOOD&&part.on==0&&part.off==0)assert high==1&&seam>20:"Throat";
+  }
+  assert rim<.45f:"Rim is "+rim+" from the hand target";assert still>50;
   // Trains share one front. Each is clearly longer than the last, and none sinks below the floor.
   float[] reach=new float[3];
   for(int t=0;t<3;t++){set(start&~3|t);Events.motion.reset(p);rest(3);train();reach[t]=back;assert low<=24:"Below the floor "+low;}

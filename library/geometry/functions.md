@@ -36,34 +36,41 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 
 ## anok.py
 
-* L9 to 9 — `put(v, axis=-1)`
-* L10 to 10 — `bell(t, w)`
-* L11 to 12 — `ease(t)`
-* L13 to 13 — `power(t, e)`
-* L14 to 18 — `patch(mesh, columns, rows=slice(None), cols=slice(None))`
-* L19 to 24 — `facing(mesh, center)`
-* L29 to 123 — `portrait(n, color, closed)`
-* L125 to 143 — `textile(kind, color, res)`
-* L149 to 154 — `curve(table, y)`
-* L155 to 160 — `relief(x, y)`
-* L161 to 166 — `skull(a, y, off=0)`
-* L167 to 172 — `brow_point(x, y, off=0)`
-* L174 to 183 — `_head()`
-* L184 to 188 — `face()`
-* L189 to 204 — `head()`
-* L211 to 218 — `trunk(a, y, off=0)`
-* L219 to 222 — `chest(x, y, off=0)`
-* L223 to 227 — `evenly(n)`
-* L228 to 231 — `neck()`
-* L232 to 235 — `lining()`
-* L239 to 244 — `limb(rows, cx, off=0, n=26)`
-* L245 to 246 — `thumb(s, cx, off=0)`
-* L247 to 249 — `shoulder(side=1)`
-* L250 to 254 — `forearm(side=1)`
-* L258 to 265 — `cap(d, off=0)`
-* L266 to 283 — `comb(u, v)`
-* L284 to 303 — `fingerwaves()`
-* L304 to 319 — `babyhairs()`
+* L11 to 11 — `put(v, axis=-1)`
+* L12 to 12 — `bell(t, w)`
+* L13 to 14 — `ease(t)`
+* L15 to 15 — `power(t, e)`
+* L16 to 20 — `patch(mesh, columns, rows=slice(None), cols=slice(None))`
+* L21 to 26 — `facing(mesh, center)`
+* L32 to 32 — `at(t)`
+* L33 to 38 — `curve(table, y)`
+* L39 to 41 — `trace(points, x)`
+* L52 to 69 — `relief(x, y)`
+* L70 to 75 — `skull(a, y, off=0)`
+* L76 to 81 — `brow_point(x, y, off=0)`
+* L83 to 91 — `scalp(d, off=0)`
+* L95 to 99 — `soft(img, s)`
+* L100 to 193 — `portrait(n, color, closed)`
+* L194 to 220 — `textile(kind, color, res)`
+* L224 to 234 — `_head()`
+* L235 to 239 — `face()`
+* L240 to 251 — `ear(s)`
+* L252 to 259 — `head()`
+* L266 to 273 — `trunk(a, y, off=0)`
+* L274 to 277 — `chest(x, y, off=0)`
+* L278 to 282 — `evenly(n)`
+* L283 to 287 — `neck(section='chest')`
+* L288 to 291 — `lining()`
+* L295 to 300 — `limb(rows, cx, off=0, n=26)`
+* L301 to 302 — `thumb(s, cx, off=0)`
+* L303 to 305 — `shoulder(side=1)`
+* L306 to 310 — `forearm(side=1)`
+* L314 to 328 — `comb(u, v)`
+* L329 to 332 — `_locks()`
+* L333 to 335 — `rhythm(u, q)`
+* L336 to 339 — `body_height(u, q)`
+* L340 to 368 — `fingerwaves()`
+* L369 to 394 — `babyhairs()`
 
 ## build.py
 
@@ -161,27 +168,27 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 
 * L12 to 12 — `wrap(t)`
 * L13 to 15 — `crest(d, w)`
-* L21 to 28 — `cloth(turn, t)`
-* L29 to 32 — `gathers(turn)`
-* L34 to 43 — `ruche(turn, h)`
-* L49 to 56 — `ply(c, v)`
-* L59 to 118 — `textile(kind, color, res)`
-* L122 to 125 — `neckline(turn)`
-* L126 to 146 — `bodice(section='upper')`
-* L152 to 154 — `spread_tail(turn)`
-* L155 to 180 — `gown(turn, p, length, off=0)`
-* L181 to 200 — `skirt(train='practical')`
-* L201 to 207 — `foundation()`
-* L227 to 235 — `net(control, per=12, rows=34)`
-* L236 to 244 — `drape(control, folds, volume)`
-* L245 to 275 — `hood(state='raised')`
-* L278 to 292 — `glove(side=1)`
-* L293 to 303 — `heels()`
-* L306 to 307 — `stone(c, size, deep=1.0)`
-* L308 to 313 — `drop(c, w, h, d)`
-* L314 to 334 — `necklace()`
-* L335 to 344 — `earrings()`
-* L345 to 354 — `tears()`
+* L17 to 21 — `between(q, lines)`
+* L27 to 39 — `ruche(turn, h)`
+* L44 to 58 — `cloth(turn, t)`
+* L59 to 62 — `gathers(turn)`
+* L70 to 80 — `pleat(c, v)`
+* L83 to 144 — `textile(kind, color, res)`
+* L148 to 151 — `neckline(turn)`
+* L152 to 170 — `bodice(section='upper')`
+* L176 to 178 — `spread_tail(turn)`
+* L179 to 207 — `gown(turn, p, length, off=0)`
+* L208 to 227 — `skirt(train='practical')`
+* L228 to 234 — `foundation()`
+* L260 to 273 — `net(control, per=12, rows=39)`
+* L274 to 305 — `hood(state='raised')`
+* L308 to 322 — `glove(side=1)`
+* L323 to 333 — `heels()`
+* L336 to 337 — `stone(c, size, deep=1.0)`
+* L338 to 343 — `drop(c, w, h, d)`
+* L344 to 364 — `necklace()`
+* L365 to 374 — `earrings()`
+* L375 to 384 — `tears()`
 
 ## patterns.py
 
