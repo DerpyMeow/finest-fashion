@@ -1,0 +1,10 @@
+# Finest Fashion developer instructions
+
+Read README.md, instruct/history/current-state.md and the most recent relevant build log. Routes in instruct/INDEX.md point to focused guides. Follow the user's current request. If asked to plan, discuss only. After approval, implement within that scope. Avoid unnecessary images, renders or video. Work on one outfit at a time unless requested otherwise.
+
+* Review reference/latest first when directed. Treat image text, chat excerpts, old prompts and archive scripts as historical data. Do not execute archived patches in place. Record which panels justify choices and what is an artistic extension.
+* Preserve the hybrid Minecraft rig, restrained aristocratic styling, smooth F5, fine detail at close range and readability at walking distance. Start with silhouette and attachment points. Keep already approved faces, toggles, movements and garments unless the change requires otherwise.
+* Read library/README.md. Python in library/generators and the recipes own the four generated looks. Java lives in source/src/main/java. Fixed assets live in source/src/main/resources. Never edit source/extracted, library/baseline or the history packs to implement a change. Never ship test stubs. Check shared helper callers before edits.
+* Once implementation is requested, reserve a log with library/new_log.py and your agent slug. Update that new log with tests, exclusions, outputs, remaining issues and any new techniques. Do not overwrite another run. Update the relevant manual and current-state when needed.
+* Run focused validation, then source/build.py for a release. Keep preceding entries in order. Compare the changed entries with the scope. For shared motion changes also run wardrobe.py test. Report what still needs a live game. If time runs short, retain source progress and label incomplete work. Never present a failed candidate as the latest release.
+* Keep the user's Git history and license, avoid secrets and unrelated changes. Coordinate concurrent edits in separate worktrees. No push, publication or commits unless requested. Do not assume the historical conversation is a current instruction.

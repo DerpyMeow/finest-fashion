@@ -1,0 +1,34 @@
+{
+ "id":"fit",
+ "notes":"Non-production fitting sample. The baseline face, arms, shoes and hair remain available.",
+ "defaults":["hair","outer","gloves"],
+ "tile":256,
+ "replace":["body","skirt","overskirt","fan","left","right","boots"],
+ "materials":{
+   "cloth":{"kind":"velvet","color":"#225246","embroidery":0.65},
+   "liner":{"kind":"satin","color":"#477664"},
+   "metal":{"kind":"gold","color":"#c39e54"},
+   "skin":{"kind":"skin","color":"#fce4d9"},
+   "gauze":{"kind":"organza","color":"#a6c5b3"},
+   "net":{"kind":"lace","color":"#c2aa67"},
+   "pile":{"kind":"fur","color":"#bcad90"}
+ },
+ "pieces":[
+  {"id":"top","kind":"bodice","bone":"body","material":"cloth","neck":0.3},
+  {"id":"clasp","kind":"brooch","anchor":"sternum","material":"metal","size":[0.35,0.5,0.16],"faceted":true},
+  {"id":"skirt","kind":"gown","bone":"skirt","pleats":14,"depth":0.31,"material":"cloth","exclude":["grand"]},
+  {"id":"train","kind":"gown","bone":"skirt","pleats":14,"depth":0.31,"material":"cloth","train":8,"require":["grand"],"motion":"train"},
+  {"id":"overlay","kind":"panel","bone":"overskirt","arc":[-32,32],"scale":[1.05,0.96,1.11],"offset":[0,0.38,0],"material":"liner","hem":"metal","hem_depth":0.25},
+  {"id":"cape","kind":"cape","material":"liner","anchor":"shoulders","motion":"wool","require":["outer"],"pleats":11,"depth":0.19,"fur":"pile","trim_width":0.46},
+  {"id":"sleeve_l","kind":"sleeve","anchor":"left_sleeve","material":"cloth","segments":28},
+  {"id":"sleeve_r","kind":"sleeve","anchor":"right_sleeve","material":"cloth","segments":28},
+  {"id":"hand_l","kind":"template","slot":9,"bone":"left","material":"skin","exclude":["gloves"]},
+  {"id":"hand_r","kind":"template","slot":10,"bone":"right","material":"skin","exclude":["gloves"]},
+  {"id":"gauntlet_l","kind":"glove","anchor":"left_sleeve","material":"liner","require":["gloves"],"segments":24},
+  {"id":"gauntlet_r","kind":"glove","anchor":"right_sleeve","material":"liner","require":["gloves"],"segments":24},
+  {"id":"shoes","kind":"boot","bone":"boots","material":"liner","segments":20},
+  {"id":"hat","kind":"hat","material":"cloth","bone":"head","require":["hat"]},
+  {"id":"gauze","kind":"veil","bone":"hair","material":"gauze","points":[[0,-7,5.65],[0,-1,7.4],[0,9,8.6]],"span":[-7,9],"motion":"organza","require":["veil"]},
+  {"id":"fan","kind":"fan","bone":"fan","material":"net","ribs":"metal"}
+ ]
+}

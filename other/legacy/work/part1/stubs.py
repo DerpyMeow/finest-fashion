@@ -1,0 +1,46 @@
+from pathlib import Path
+def put(n,s,path='stub'):
+ p=Path(path,n.replace('.','/')+'.java');p.parent.mkdir(parents=True,exist_ok=True)
+ p.write_text("package "+n.rsplit('.',1)[0]+"; public "+s)
+def mc(n,s):put('net.minecraft.'+n,s)
+mc('resources.ResourceLocation','record ResourceLocation(String id) {}')
+mc('resources.ResourceKey','class ResourceKey<T> {}')
+mc('world.damagesource.DamageType','class DamageType {}')
+mc('world.damagesource.DamageSource','class DamageSource {}')
+mc('world.phys.Vec3','class Vec3 {public double f_82479_,f_82480_,f_82481_;public Vec3(double x,double y,double z){f_82479_=x;f_82480_=y;f_82481_=z;}}')
+mc('world.phys.HitResult','class HitResult {public Vec3 v;public HitResult(Vec3 x){v=x;}public Vec3 m_82450_(){return v;}}')
+mc('world.phys.AABB','class AABB {public double f_82288_,f_82289_,f_82290_,f_82291_,f_82292_,f_82293_;public AABB(double x,double z){f_82288_=x-.3;f_82289_=0;f_82290_=z-.3;f_82291_=x+.3;f_82292_=2;f_82293_=z+.3;}public AABB m_82400_(double d){return this;}}')
+mc('world.level.Level','class Level {}')
+mc('server.MinecraftServer','class MinecraftServer {}')
+mc('server.level.ServerLevel','class ServerLevel extends net.minecraft.world.level.Level {public java.util.List<net.minecraft.world.entity.LivingEntity> mobs=new java.util.ArrayList<>(); public <T> java.util.List<T> m_6443_(Class<T> t,net.minecraft.world.phys.AABB b,java.util.function.Predicate<? super T> f){return mobs.stream().filter(t::isInstance).map(t::cast).filter(f).toList();}}')
+mc('network.chat.Component','interface Component {static MutableComponent m_237113_(String s){return new MutableComponent(s);} String getString();}')
+mc('network.chat.MutableComponent','record MutableComponent(String getString) implements Component {}')
+mc('world.entity.Entity','''class Entity {
+ public boolean removed,alive=true,immune,allied,spec;public double x,z;public net.minecraft.server.level.ServerLevel level;
+ public java.util.UUID uuid=java.util.UUID.randomUUID();
+ public boolean m_6084_(){return alive;}public boolean m_213877_(){return removed;}public boolean m_5833_(){return spec;}
+ public java.util.UUID m_20148_(){return uuid;}public net.minecraft.world.level.Level m_9236_(){return level;}
+ public boolean m_20147_(){return immune;} public boolean m_7307_(Entity e){return allied;}
+ public float m_20270_(Entity e){return (float)Math.hypot(x-e.x,z-e.z);}
+ public net.minecraft.world.phys.Vec3 m_20182_(){return new net.minecraft.world.phys.Vec3(x,0,z);}
+ public net.minecraft.world.phys.AABB m_20191_(){return new net.minecraft.world.phys.AABB(x,z);}
+ public net.minecraft.world.phys.Vec3 m_146892_(){return new net.minecraft.world.phys.Vec3(x,1.6,z);}
+ public net.minecraft.world.phys.Vec3 m_20154_(){return new net.minecraft.world.phys.Vec3(0,0,1);}
+ public net.minecraft.world.phys.HitResult m_19907_(double d,float f,boolean b){return new net.minecraft.world.phys.HitResult(new net.minecraft.world.phys.Vec3(x,1.6,Math.min(d,block)));}
+ public double block=99;
+ public float m_20206_(){return 2;}public net.minecraft.network.chat.Component m_5446_(){return net.minecraft.network.chat.Component.m_237113_("Target");}
+}''')
+mc('world.entity.LivingEntity','class LivingEntity extends Entity {public boolean sight=true;public boolean m_142582_(Entity m){return sight;}}')
+mc('world.entity.Mob','class Mob extends LivingEntity {}')
+mc('world.entity.OwnableEntity','interface OwnableEntity {}')
+mc('world.entity.monster.Enemy','interface Enemy {}')
+mc('world.entity.player.Player','class Player extends net.minecraft.world.entity.LivingEntity {}')
+mc('server.level.ServerPlayer','class ServerPlayer extends net.minecraft.world.entity.player.Player {public boolean authorized=true;public String text;public ServerLevel m_284548_(){return level;} public void m_240418_(net.minecraft.network.chat.Component m,boolean b){text=m.getString();}}')
+mc('client.player.LocalPlayer','class LocalPlayer extends net.minecraft.world.entity.player.Player {}')
+mc('client.gui.screens.Screen','class Screen {}')
+mc('client.Minecraft','class Minecraft {public net.minecraft.client.player.LocalPlayer f_91074_;public net.minecraft.client.gui.screens.Screen f_91080_;}')
+put('com.mojang.blaze3d.platform.InputConstants','class InputConstants {public enum Type {KEYSYM}}')
+mc('client.KeyMapping','class KeyMapping {public KeyMapping(String name,com.mojang.blaze3d.platform.InputConstants.Type t,int i,String cat){}public int clicks;public boolean down;public boolean m_90859_(){if(clicks>0){clicks--;return true;}return false;}public boolean m_90857_(){return down;}}')
+put('org.joml.Vector3f','class Vector3f {public Vector3f(float x,float y,float z){}}')
+mc('core.particles.ParticleOptions','interface ParticleOptions {}')
+mc('core.particles.DustParticleOptions','class DustParticleOptions implements ParticleOptions {public DustParticleOptions(org.joml.Vector3f v,float f){}}')

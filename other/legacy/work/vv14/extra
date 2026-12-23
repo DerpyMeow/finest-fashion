@@ -1,0 +1,18 @@
+exec(open('contact').read().split('for f in')[0])
+# remove quads outside the contact area
+def hits(a,b):
+ def crop(q,l):
+  return q[((q.max(1)>=l.min((0,1)))&(q.min(1)<=l.max((0,1)))).all(1)]
+ b=crop(b,a)
+ if not len(b):return 0
+ a=crop(a,b)
+ if not len(a):return 0
+ return len(count(a,b))
+for f in ['glove14','low14']:
+ a,b,c=readout(f)
+ w=c[-7884:]
+ print(f,'skirt',hits(a[8955:-438],w[w[:,:,1].max(1)>9]),'hair',hits(b[-3888:],w[w[:,:,2].max(1)>0]),end=' ')
+ if f in ['opening14','swap14','glove14','low14']:
+  start={'opening14':3570,'swap14':1725,'glove14':2892,'low14':2892}[f]
+  print('fan',hits(c[start:start+1129],w))
+ else:print()

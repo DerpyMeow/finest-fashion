@@ -1,0 +1,178 @@
+from pathlib import Path
+from zipfile import ZipFile
+from dataclasses import dataclass
+import re,json,struct,math
+import numpy as np
+from .core import obj,join,Mesh
+from .patterns import patterns
+from .materials import atlas
+ROOT=Path(__file__).resolve().parents[1]
+BASE=ROOT/'baseline/Rudbeckia-VV1.4-Forge-1.20.1.jar'
+BONES=dict(face=0,head=1,body=2,left=3,right=4,skirt=5,fringe=6,hair=7,overskirt=8,capelet=9,boots=12,fan=16,handle=17)
+FLAGS=dict(grand=1,hair=2,gloves=4,outer=8,hat=16,veil=32)
+def read(p):
+    return json.loads(Path(p).read_text(encoding='utf8'))
+def valid(name):
+    if not re.fullmatch('[a-z][a-z0-9_]{0,39}',name):raise ValueError('Bad id '+str(name))
+    return name
+def mask(keys):
+    return sum(FLAGS[k] for k in set(keys))
+def templates():
+    with ZipFile(BASE) as jar:data=jar.read('assets/rudbeckia/crimson.bin')
+    result={};pos=0
+    for slot in (2,3,4,5,8,12,1,6,7,9,10,13,14,15,16,17,18,19,20,21,22):
+        n,q=struct.unpack_from('>ii',data,pos);pos+=8
+        v=np.frombuffer(data,'>f4',n*8,pos).reshape(-1,8).astype(float);pos+=n*32
+        f=np.frombuffer(data,'>u2',q*4,pos).reshape(-1,4).astype(int);pos+=q*8
+        if slot==18:pos+=12*n
+        v[:,:3]*=16;v[:,3:5]=(v[:,3:5]*4)%1
+        result[slot]=Mesh(v,f)
+    if pos!=len(data):raise ValueError('Unknown VV1.4 asset layout')
+    return result
+
+@dataclass
+class Panel:
+    id:str
+    bone:int
+    mesh:Mesh
+    on:int
+    off:int
+    transparent:bool
+    motion:list
+    effect:int=0
+    def encode(self):
+        v=self.mesh.vertices.copy();v[:,:3]/=16
+        return (struct.pack('>BBBB7fii',self.bone|self.effect,self.on,self.off,int(self.transparent),
+                *self.motion,len(v),len(self.mesh.faces))+v.astype('>f4').tobytes()+self.mesh.faces.astype('>u2').tobytes())
+
+def make(file):
+    file=Path(file).resolve()
+    spec=read(file);name=valid(spec['id'])
+    if "character" in spec:
+        who=valid(spec.pop("character"))
+        profile=read(ROOT/"characters"/(who+".json"))
+        # Character owns the face and both hairstyles. The end tiles are a blink pair.
+        if "hairstyle" in spec:
+            hair=read(ROOT/"characters"/(valid(spec.pop("hairstyle"))+".json"))
+            for key, material in hair.get("materials",{}).items():
+                if key not in ("berry","wine") or key not in profile["materials"]:raise ValueError("Invalid hair material "+key)
+                profile["materials"][key]=material
+            profile["pieces"]=[p for p in profile["pieces"] if p["bone"]=="face"]+hair["pieces"]
+        mats=profile["materials"].copy()
+        blink=mats.pop("blink")
+        if set(mats).intersection(spec["materials"]) or "blink" in spec["materials"]: raise ValueError("Character material collision")
+        spec["materials"]={**mats,**spec["materials"],"blink":blink}
+        spec["pieces"]=profile["pieces"]+spec["pieces"]
+        spec["replace"]=list(dict.fromkeys(profile["replace"]+spec["replace"]))
+        spec["profiles"]=profile["profiles"]|spec.get("profiles",{})
+        if len(spec["materials"])!=16 or next(iter(mats))!="portrait":raise ValueError("Face profile requires a 4x4 atlas")
+    unknown=spec.keys()-{'id','materials','tile','replace','defaults','profiles','anchors','pieces','fur_grip','budget','notes'}
+    if unknown:raise ValueError('Unknown outfit keys '+str(unknown))
+    png,uv=atlas(spec['materials'],spec.get('tile',256))
+    profiles=read(ROOT/'presets/motion.json')|spec.get('profiles',{})
+    anchors=read(ROOT/'presets/anchors.json')|spec.get('anchors',{})
+    replaced=set(spec.get('replace',[]));default=mask(spec.get('defaults',[]))
+    if 'handle' in replaced and 'fan' not in replaced:raise ValueError('A handle requires a fan')
+    ids=set();panels=[];source=None
+    for piece in spec['pieces']:
+        args=piece.copy()
+        ident=valid(args.pop('id'))
+        if ident in ids:raise ValueError('Repeated id '+ident)
+        ids.add(ident)
+        try:
+            kind=args.pop('kind')
+            anchor=args.pop('anchor',None)
+            bone,x,y,z=anchors[anchor] if anchor else (None,0,0,0)
+            slot=BONES[args.pop('bone',bone)]
+            offset=np.array([x,y,z])+np.array(args.pop('offset',[0,0,0]))
+            scale=np.broadcast_to(np.asarray(args.pop('resize',1.),float),3)
+            if not np.all(scale>0):raise ValueError('Positive scale required')
+            yaw=math.radians(args.pop('yaw',0.))
+            c,s=math.cos(yaw),math.sin(yaw)
+            rot=np.array([[c,0,s],[0,1,0],[-s,0,c]])
+            on=mask(args.pop('require',[]));off=mask(args.pop('exclude',[]))
+            if on&off:raise ValueError('Conflicting requirements')
+            profile=args.pop('motion','silk' if slot in (5,8) else 'hair' if slot in (6,7) else 'fixed')
+            mass,k,drag,flex,flutter=profiles[profile]
+            start,end=args.pop('span',[-3,10] if slot in (6,7) else [9.6,23.4] if slot in (5,8) else [0,8])
+            motion=[mass,k,drag,flex,flutter,start,end]
+            if not all(math.isfinite(v) for v in motion) or not (.25<=mass<=5 and 0<k/mass<=.75 and 0<=drag<=.88 and 0<=flex<=2 and 0<=flutter<=3 and end>start):raise ValueError('Unsafe motion range')
+            effect={"none":0,"twinkle":128,"streamer":64}[args.pop("effect","none")]
+            if effect==64 and slot not in (3,4):raise ValueError("Streamer needs an arm")
+            if effect==128 and slot not in (2,5,8):raise ValueError("Stars need torso or skirt")
+            if kind=='celestial':
+                from .celestial import parts
+                chunks=parts[args.pop("part")](**args);args={}
+            elif kind=='obj':
+                path=(file.parent/args.pop('file')).resolve()
+                if not path.is_relative_to(file.parent):raise ValueError('OBJ must be local')
+                chunks=[(args.pop('material'),obj(path))]
+            elif kind in ("penelope","emerald"):
+                if kind=="penelope":from .penelope import parts
+                else:from .emerald import parts
+                chunks=parts[args.pop("part")](**args);args={}
+            elif kind=="rose":
+                from .rose import parts
+                chunks=parts[args.pop("part")](**args);args={}
+            elif kind=="winter":
+                from .winter import parts
+                chunks=parts[args.pop("part")](**args);args={}
+            elif kind=='template':
+                if source is None:source=templates()
+                m=source[args.pop('slot')]
+                chunks=[(args.pop('material'),Mesh(m.vertices.copy(),m.faces.copy()))]
+            else:
+                chunks=patterns[kind](kind,**args);args={}
+            if args:raise ValueError('Unknown options '+str(list(args)))
+            groups={}
+            for material,m in chunks:
+                origin,size,alpha=uv[material]
+                v=m.check().vertices
+                v[:,:3]=(v[:,:3]*scale)@rot.T+offset
+                norm=(v[:,5:]/scale)@rot.T
+                v[:,5:]=norm/np.linalg.norm(norm,axis=1,keepdims=True)
+                v[:,3:5]=origin+size*v[:,3:5]
+                groups.setdefault(alpha,[]).append(m)
+            if slot==0 and (True in groups or flex!=0):raise ValueError("Faces use fixed, opaque panels")
+            if slot==16 and True in groups and False in groups:
+                groups[True].extend(groups.pop(False))
+            if not groups:raise ValueError('No geometry')
+            if effect==128 and any(len(m.faces)!=4 for group in groups.values() for m in group):
+                raise ValueError("Twinkle inlays must have four quads each")
+            for alpha,parts in groups.items():
+                panels.append(Panel(ident,slot,join(parts).check(),on,off,alpha,motion,effect))
+        except Exception as e:raise ValueError(f'{name}/{ident} ({piece.get("kind")}): {e}') from e
+    if not 0<len(panels)<=512:raise ValueError('Panel count out of bounds')
+    replace=sum(1<<BONES[k] for k in replaced)
+    if any(p.bone>=12 and not (replace>>p.bone&1) for p in panels):raise ValueError('Fan, handle and boot meshes require replacement')
+    worst=0
+    for state in range(64):
+        visible=[p for p in panels if state&p.on==p.on and not state&p.off]
+        for key in replaced:
+            active=[p for p in visible if p.bone==BONES[key]]
+            if not active and key not in ('hair','fringe','overskirt'):raise ValueError(f'Missing replacement for {key}, mask {state}')
+            if key in ('boots','fan','handle') and (len(active)!=1 or (key!='fan' and active[0].transparent)):raise ValueError('Use one panel (opaque except for fan) for '+key)
+        worst=max(worst,sum(len(p.mesh.faces) for p in visible))
+    if worst>min(250000,spec.get('budget',65000)):raise ValueError(f'{worst} quads exceed budget')
+    total=sum(len(p.mesh.vertices) for p in panels)
+    if total>520000:raise ValueError('Split the asset or reduce tessellation (520,000 vertices per entry)')
+    result=struct.pack('>4sIBBH',b'RW01',replace,default,int(bool(spec.get('fur_grip',False))),len(panels))
+    result+=b''.join(p.encode() for p in panels)
+    return name,result,png,panels,worst
+
+def export(file,directory):
+    name,data,png,panels,worst=make(file)
+    directory=Path(directory)/name;directory.mkdir(exist_ok=True,parents=True)
+    (directory/'panels.bin').write_bytes(data);(directory/'atlas.png').write_bytes(png)
+    (directory/'cloth.mtl').write_text('newmtl fabric\nKd 1 1 1\nmap_Kd atlas.png\n')
+    with (directory/'parts.obj').open('w') as f:
+        f.write('mtllib cloth.mtl\nusemtl fabric\n')
+        offset=1
+        for i,p in enumerate(panels):
+            f.write(f'o {p.id}_{i}\n')
+            for x,y,z,u,w,a,b,c in p.mesh.vertices:
+                f.write(f'v {x:.6f} {-y:.6f} {-z:.6f}\nvt {u:.6f} {1-w:.6f}\nvn {a:.6f} {-b:.6f} {-c:.6f}\n')
+            for q in p.mesh.faces+offset:
+                f.write('f '+' '.join(f'{v}/{v}/{v}' for v in q)+'\n')
+            offset+=len(p.mesh.vertices)
+    return directory

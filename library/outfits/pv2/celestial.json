@@ -1,0 +1,407 @@
+{
+  "id": "celestial",
+  "character": "penelope",
+  "hairstyle": "court",
+  "tile": 512,
+  "defaults": [
+    "gloves",
+    "hair",
+    "hat",
+    "veil"
+  ],
+  "replace": [
+    "body",
+    "left",
+    "right",
+    "skirt",
+    "overskirt",
+    "boots",
+    "fan",
+    "handle"
+  ],
+  "profiles": {
+    "foundation": [
+      1.2,
+      0.215,
+      0.595,
+      0.88,
+      0.43
+    ],
+    "flounce": [
+      0.98,
+      0.188,
+      0.61,
+      0.98,
+      0.63
+    ],
+    "silkfall": [
+      0.97,
+      0.163,
+      0.64,
+      1.05,
+      0.86
+    ],
+    "curl": [
+      0.93,
+      0.144,
+      0.65,
+      1.08,
+      0.95
+    ]
+  },
+  "materials": {
+    "cosmos": {
+      "kind": "sky_cosmos",
+      "color": "#121426"
+    },
+    "mist": {
+      "kind": "sky_mist",
+      "color": "#151125"
+    },
+    "midnight": {
+      "kind": "sky_midnight",
+      "color": "#10101f"
+    },
+    "lining": {
+      "kind": "sky_lining",
+      "color": "#b6b4dd"
+    },
+    "velvet": {
+      "kind": "sky_velvet",
+      "color": "#16152c"
+    },
+    "glove": {
+      "kind": "sky_glove",
+      "color": "#282545"
+    },
+    "rose": {
+      "kind": "sky_gem",
+      "color": "#f09ccc"
+    },
+    "silver": {
+      "kind": "silver",
+      "color": "#c8d3ee"
+    },
+    "pearl": {
+      "kind": "pearl",
+      "color": "#fcf7ff"
+    },
+    "ribbon": {
+      "kind": "satin",
+      "color": "#ede7f2"
+    },
+    "fan": {
+      "kind": "sky_fan",
+      "color": "#242749"
+    }
+  },
+  "pieces": [
+    {
+      "id": "comb",
+      "kind": "celestial",
+      "part": "comb",
+      "bone": "head",
+      "require": [
+        "hat"
+      ]
+    },
+    {
+      "id": "drops",
+      "kind": "celestial",
+      "part": "drops",
+      "bone": "head"
+    },
+    {
+      "id": "corset",
+      "kind": "celestial",
+      "part": "corset",
+      "bone": "body"
+    },
+    {
+      "id": "pearls",
+      "kind": "celestial",
+      "part": "pearls",
+      "bone": "body"
+    },
+    {
+      "id": "pendant",
+      "kind": "celestial",
+      "part": "pendant",
+      "bone": "body",
+      "require": [
+        "veil"
+      ]
+    },
+    {
+      "id": "fire",
+      "kind": "celestial",
+      "part": "buststars",
+      "bone": "body",
+      "effect": "twinkle"
+    },
+    {
+      "id": "left_skin",
+      "kind": "celestial",
+      "part": "arm",
+      "bone": "left",
+      "side": 1,
+      "exclude": [
+        "gloves"
+      ]
+    },
+    {
+      "id": "left_opera",
+      "kind": "celestial",
+      "part": "arm",
+      "bone": "left",
+      "side": 1,
+      "glove": true,
+      "require": [
+        "gloves"
+      ]
+    },
+    {
+      "id": "right_skin",
+      "kind": "celestial",
+      "part": "arm",
+      "bone": "right",
+      "side": -1,
+      "exclude": [
+        "gloves"
+      ]
+    },
+    {
+      "id": "right_opera",
+      "kind": "celestial",
+      "part": "arm",
+      "bone": "right",
+      "side": -1,
+      "glove": true,
+      "require": [
+        "gloves"
+      ]
+    },
+    {
+      "id": "streamers",
+      "kind": "celestial",
+      "part": "tails",
+      "bone": "left",
+      "effect": "streamer",
+      "motion": "ribbon"
+    },
+    {
+      "id": "base",
+      "kind": "celestial",
+      "part": "skirt",
+      "bone": "skirt",
+      "tier": 0,
+      "train": 0,
+      "effect": "none",
+      "stars": false,
+      "motion": "foundation",
+      "exclude": [
+        "grand"
+      ]
+    },
+    {
+      "id": "base_stars",
+      "kind": "celestial",
+      "part": "skirt",
+      "bone": "skirt",
+      "tier": 0,
+      "train": 0,
+      "effect": "twinkle",
+      "stars": true,
+      "motion": "foundation",
+      "exclude": [
+        "grand"
+      ]
+    },
+    {
+      "id": "middle",
+      "kind": "celestial",
+      "part": "skirt",
+      "bone": "overskirt",
+      "tier": 1,
+      "train": 0,
+      "effect": "none",
+      "stars": false,
+      "motion": "flounce",
+      "exclude": [
+        "grand"
+      ]
+    },
+    {
+      "id": "middle_stars",
+      "kind": "celestial",
+      "part": "skirt",
+      "bone": "overskirt",
+      "tier": 1,
+      "train": 0,
+      "effect": "twinkle",
+      "stars": true,
+      "motion": "flounce",
+      "exclude": [
+        "grand"
+      ]
+    },
+    {
+      "id": "mantle",
+      "kind": "celestial",
+      "part": "skirt",
+      "bone": "overskirt",
+      "tier": 2,
+      "train": 0,
+      "effect": "none",
+      "stars": false,
+      "motion": "silkfall",
+      "exclude": [
+        "grand"
+      ]
+    },
+    {
+      "id": "mantle_stars",
+      "kind": "celestial",
+      "part": "skirt",
+      "bone": "overskirt",
+      "tier": 2,
+      "train": 0,
+      "effect": "twinkle",
+      "stars": true,
+      "motion": "silkfall",
+      "exclude": [
+        "grand"
+      ]
+    },
+    {
+      "id": "falls",
+      "kind": "celestial",
+      "part": "skirt",
+      "bone": "overskirt",
+      "tier": 3,
+      "train": 0,
+      "effect": "none",
+      "stars": false,
+      "motion": "curl",
+      "exclude": [
+        "grand"
+      ]
+    },
+    {
+      "id": "base_grand",
+      "kind": "celestial",
+      "part": "skirt",
+      "bone": "skirt",
+      "tier": 0,
+      "train": 9,
+      "effect": "none",
+      "stars": false,
+      "motion": "foundation",
+      "require": [
+        "grand"
+      ]
+    },
+    {
+      "id": "base_grand_stars",
+      "kind": "celestial",
+      "part": "skirt",
+      "bone": "skirt",
+      "tier": 0,
+      "train": 9,
+      "effect": "twinkle",
+      "stars": true,
+      "motion": "foundation",
+      "require": [
+        "grand"
+      ]
+    },
+    {
+      "id": "middle_grand",
+      "kind": "celestial",
+      "part": "skirt",
+      "bone": "overskirt",
+      "tier": 1,
+      "train": 9,
+      "effect": "none",
+      "stars": false,
+      "motion": "flounce",
+      "require": [
+        "grand"
+      ]
+    },
+    {
+      "id": "middle_grand_stars",
+      "kind": "celestial",
+      "part": "skirt",
+      "bone": "overskirt",
+      "tier": 1,
+      "train": 9,
+      "effect": "twinkle",
+      "stars": true,
+      "motion": "flounce",
+      "require": [
+        "grand"
+      ]
+    },
+    {
+      "id": "mantle_grand",
+      "kind": "celestial",
+      "part": "skirt",
+      "bone": "overskirt",
+      "tier": 2,
+      "train": 9,
+      "effect": "none",
+      "stars": false,
+      "motion": "silkfall",
+      "require": [
+        "grand"
+      ]
+    },
+    {
+      "id": "mantle_grand_stars",
+      "kind": "celestial",
+      "part": "skirt",
+      "bone": "overskirt",
+      "tier": 2,
+      "train": 9,
+      "effect": "twinkle",
+      "stars": true,
+      "motion": "silkfall",
+      "require": [
+        "grand"
+      ]
+    },
+    {
+      "id": "falls_grand",
+      "kind": "celestial",
+      "part": "skirt",
+      "bone": "overskirt",
+      "tier": 3,
+      "train": 9,
+      "effect": "none",
+      "stars": false,
+      "motion": "curl",
+      "require": [
+        "grand"
+      ]
+    },
+    {
+      "id": "shoes",
+      "kind": "celestial",
+      "part": "shoes",
+      "bone": "boots"
+    },
+    {
+      "id": "fan",
+      "kind": "celestial",
+      "part": "fan",
+      "bone": "fan"
+    },
+    {
+      "id": "handle",
+      "kind": "celestial",
+      "part": "handle",
+      "bone": "handle"
+    }
+  ]
+}

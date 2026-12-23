@@ -1,0 +1,1 @@
+package dev.mian.ronova.client.look; public class RonovaLook {public static boolean isRonova(dev.mian.ronova.port.AvatarRenderState a){return true;}}

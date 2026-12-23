@@ -1,0 +1,1 @@
+package dev.mian.ronova.ability; public class AbilityUtil {static boolean isMortal(net.minecraft.world.entity.Entity e){return e.alive&&!e.spec;}}

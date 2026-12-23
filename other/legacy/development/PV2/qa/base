@@ -1,0 +1,86 @@
+from pathlib import Path as P
+def sub(f,a,b):
+ p=P(f);s=p.read_text();assert a in s,a;p.write_text(s.replace(a,b))
+sub('generators/build.py','    motion:list','    motion:list\n    effect:int=0')
+sub('generators/build.py',"7fii',self.bone,", "7fii',self.bone|self.effect,")
+sub('generators/build.py','        mats=profile["materials"].copy()', '''        if "hairstyle" in spec:
+            hair=read(ROOT/"characters"/(valid(spec.pop("hairstyle"))+".json"))
+            profile["pieces"]=[p for p in profile["pieces"] if p["bone"]=="face"]+hair["pieces"]
+        mats=profile["materials"].copy()''')
+sub('generators/build.py','            if kind==\'obj\':', '''            effect={"none":0,"twinkle":128,"streamer":64}[args.pop("effect","none")]
+            if effect==64 and slot not in (3,4):raise ValueError("Streamer needs an arm")
+            if effect==128 and slot not in (2,5,8):raise ValueError("Stars need torso or skirt")
+            if kind=='celestial':
+                from .celestial import parts
+                chunks=parts[args.pop("part")](**args);args={}
+            elif kind=='obj':''')
+sub('generators/build.py','on,off,alpha,motion))','on,off,alpha,motion,effect))')
+sub('generators/materials.py','        elif spec["kind"].startswith("em_"):', '''        elif spec["kind"].startswith("sky_"):
+            from .celestial import textile
+            piece=textile(res=res-8,**spec)
+        elif spec["kind"].startswith("em_"):''')
+sub('src/Wardrobe.java','final boolean alpha;', 'final boolean alpha,twinkle,streamer;')
+sub('src/Wardrobe.java','slot=s.readUnsignedByte();on=', '''int packed=s.readUnsignedByte();
+            slot=packed&63;twinkle=(packed&128)!=0;streamer=(packed&64)!=0;
+            on=''')
+sub('src/Rudbeckia.java','    if(fittedCap){','''    float ribbonLength=0;
+    if(custom!=null&&custom.streamer){
+     // Evaluate each hanging strip at its wrist, then let gravity act in body space.
+     ribbonLength=max(0,y-9.78f/16);y-=ribbonLength;
+    }
+    if(fittedCap){''')
+sub('src/Rudbeckia.java','    }else if(slot==9&&custom!=null){','''     if(ribbonLength>0){
+      float k=ribbonLength*2.45f;
+      float flutter=.09f*(float)sin(fanTime*.146f+k*3.1f)+.06f*walk;
+      float out=side*(.36f+.115f*k+flutter)+custom.shift*.38f;
+      float lag=custom.depth*.81f-.12f-.18f*blend-.14f*k;
+      float dy=ribbonLength/(float)sqrt(1+out*out+lag*lag);
+      base.m_252943_().transform(out*dy,dy,lag*dy,other);
+      p.x+=other.x;p.y+=other.y;p.z+=other.z;
+     }
+    }else if(slot==9&&custom!=null){''')
+sub('src/Rudbeckia.java','   emit(mesh,out,light,closed?.75f:0);','''   if(custom!=null&&custom.twinkle)emitStars(mesh,out,light);
+   else emit(mesh,out,light,closed?.75f:0);
+  }
+  // Each star is a four-quad inlay. Pulse its tint and light floor together,
+  // leaving the underlying fabric, normal lighting and shadow passes intact.
+  void emitStars(Mesh mesh,VertexConsumer out,int light){
+   float[] v=mesh.v;
+   for(int start=0;start<mesh.index.length;start+=16){
+    int j0=mesh.index[start]*8;
+    float pulse=.5f+.5f*(float)sin(fanTime*(.067f+.009f*((start/16)%5))+v[j0]*73+v[j0+1]*43+v[j0+2]*21);
+    float gleam=pulse*pulse;
+    float value=.55f+.45f*gleam;
+    int floor=16*(int)(5+10*gleam);
+    int lit=max(light&65535,floor)|(max(light>>>16,floor)<<16);
+    for(int l=start;l<start+16;l++){
+     int i=mesh.index[l],t=i*6,j=i*8;
+     out.m_5954_(temp[t],temp[t+1],temp[t+2],value,value,.79f+.21f*gleam,1,v[j+3],v[j+4],655360,lit,temp[t+3],temp[t+4],temp[t+5]);
+    }
+   }''')
+sub('generators/build.py','            for alpha,parts in groups.items():','''            if effect==128 and any(len(m.faces)!=4 for group in groups.values() for m in group):
+                raise ValueError("Twinkle inlays must have four quads each")
+            for alpha,parts in groups.items():''')
+sub('wardrobe.py','PE1.1-Forge','PV2-Forge')
+sub('wardrobe.py','6.0.1','6.1.0')
+sub('wardrobe.py','ROOT/"outfits/pe1/emerald.json"]','ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json"]')
+sub('wardrobe.py','Toggle veil','Toggle veil or pendant')
+sub('wardrobe.py','Y and I control outerwear, headwear and veils','Y and I control outerwear, headwear and veils or pendants')
+sub('tests/WardrobeCheck.java','  int tick,count','  int sparks;double brilliance;\n  int tick,count')
+sub('tests/WardrobeCheck.java','foreign=openFace=','brilliance=0;sparks=foreign=openFace=')
+sub('tests/WardrobeCheck.java','    assert overlay==655360&&light==137;','''    assert overlay==655360;
+    if(light!=137){
+     assert Wardrobe.current!=null&&Wardrobe.ids[Wardrobe.index].equals("celestial");
+     assert (light&65535)>=137&&(light&65535)<=240&&(light>>>16)<=240&&a==1;
+     assert r>=.54f&&r<=1&&b>=r&&b<=1;
+     sparks++;brilliance+=r;
+    }''')
+sub('qa/fast','PE1-Forge','PE1.1-Forge')
+sub('qa/fast',"'winter','rose'","'winter','rose','emerald'")
+sub('qa/fast','outfits/pe1/emerald','outfits/pv2/celestial')
+sub('qa/Render.java','"emerald"','"celestial"')
+sub('qa/Render.java','11.7','11.12')
+sub('qa/WinterCheck.java','clicks+=4','clicks+=5')
+sub('qa/WinterCheck.java','Events.stoleKey.clicks++;step();render("indoor");','Wardrobe.veil.clicks++;step();render("indoor");Wardrobe.veil.clicks++;')
+sub('qa/pack','PE1.1','PV2')
+sub('qa/pack','checkpe11','checkpv2')

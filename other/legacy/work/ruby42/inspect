@@ -1,0 +1,3 @@
+set -e
+java -ea -Dgrand=true -Dinspect=1 -cp out:test dev.rubydress.Check
+java -Djava.awt.headless=true Render.java

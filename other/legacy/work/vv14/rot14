@@ -1,0 +1,37 @@
+    float nx=m.v[j+5],ny=m.v[j+6],nz=m.v[j+7];
+    // Swing about the inside fold. Delay the tip and keep the palm fixed.
+    if(fall>.05f&&y>.48f){
+     int k=ix*6;
+     float low=ease((y-.66f)/.49f),flex=ease((y-.48f)/.32f);
+     float pitch=flex*clamp(mix(furPose[k],furPose[k+1],low)+side*.54f*walk+.008f*breath,-.18f,.405f);
+     float roll=flex*clamp(mix(furPose[k+2],furPose[k+3],low)+.88f*walk+.021f*breath,-.335f,.335f);
+     float turn=flex*clamp(mix(furPose[k+4],furPose[k+5],low),-.43f,.43f);
+     float sr=roll*(1-roll*roll/6),cr=1-roll*roll*(.5f-roll*roll/24);
+     float sp=pitch*(1-pitch*pitch/6),cp=1-pitch*pitch*(.5f-pitch*pitch/24);
+     float st=turn*(1-turn*turn/6),ct=1-turn*turn*(.5f-turn*turn/24);
+     float px=x-side*.28125f,py=y-.51f,pz=z+.34f;
+     float rx=cr*px+sr*py,ry=cr*py-sr*px;
+     float rz=cp*pz+sp*ry;
+     ry=cp*ry-sp*pz;
+     float xx=rx+side*.28125f,zz=rz-.34f;
+     dx+=ct*xx-st*zz-x;
+     dy+=ry-py;
+     dz+=ct*zz+st*xx-z;
+     rx=cr*nx+sr*ny;ry=cr*ny-sr*nx;rz=cp*nz+sp*ry;
+     ny=cp*ry-sp*nz;nx=ct*rx-st*rz;nz=ct*rz+st*rx;
+     // Follow the moving gown along the local radial direction. The inner fur compresses first.
+     float sx=abs(x+dx),sy=y+dy,sz=z+dz;
+     if(sy>.60f&&sz<.085f){
+      float band=clamp(sy*32-15.5f,0,30.99f);
+      int h=(int)band,base=ix*160+h*5;
+      float push=1;
+      for(int j2=0;j2<5;j2++){
+       float d=mix(outline[base+j2],outline[base+j2+5],band-h)+.012f;
+       float dot=sx*ax[j2]-sz*ax[4-j2];
+       if(dot>=d){push=0;break;}
+       if(dot>.01f)push=min(push,(d-dot)/dot);
+      }
+      float pad=clamp(push,0,.5f)*ease((sy-.60f)/.128f);
+      dx+=side*sx*pad;dz+=sz*pad;
+     }
+    }

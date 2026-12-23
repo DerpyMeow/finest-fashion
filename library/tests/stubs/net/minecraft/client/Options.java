@@ -1,0 +1,1 @@
+package net.minecraft.client; public class Options {public KeyMapping f_92096_=new KeyMapping("",0,""),f_92095_=new KeyMapping("",0,"");}

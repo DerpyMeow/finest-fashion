@@ -1,0 +1,28 @@
+# Fanned bands of guard hair. Each overlaps the short undercoat and takes
+# weights from the surface beneath it, keeping the contact line continuous.
+def sample(m,j,k):
+ r=int(j); c=int(k)%32; f=j-r; g=k-int(np.floor(k))
+ return ((1-g)*m[r,c]+g*m[r,c+1])*(1-f)+((1-g)*m[r+1,c]+g*m[r+1,c+1])*f
+for sign in [-1,1]:
+ for start,stop,nlayers,phase in [(16,29,7,.3),(24,37,8,1.7),(31,40,6,.5),(40,52,7,1.1),(46,59,8,2.6),(53,66,9,1.1),(60,72,7,2.1)]:
+  for i in range(nlayers):
+   center=phase+32*i/nlayers
+   st=start+rng.uniform(-1.6,1.6);end=stop+rng.uniform(-1.8,1.6)
+   if sample(normals,75+sign*(st+end)*.5,center)[2]>.38:continue
+   slope=rng.uniform(-1,1.4);height=rng.uniform(.26,.47)
+   band=[];uv=[];ns=[];masses=[]
+   for f,width,growth in [(0,.82,-.15),(.23,1,.47),(.49,.91,.86),(.76,.66,1),(.92,.40,.93),(1,.045,.70)]:
+    r=75+sign*(st+(end-st)*f);seg=[]
+    for a in [-1,-.52,0,.52,1]:
+     k=center+width*a*2.6+slope*f+1.14*sin(f*pi)
+     normal=unit(sample(normals,r,k))
+     point=sample(surface,r,k)+normal*(height*growth*(1-.88*a*a)-.087*a*a)
+     point[1]+=.36*f*f
+     seg.append(point)
+     uv.append([.005+.237*(.5+.095*a+.13*sin(center)),.003+.243*r/150])
+     masses.append(sample(weights,r,k));ns.append(normal)
+    band.append(seg)
+   grid(92,band,0,sgn=-sign)
+   vtx,idx=P[92].pop()
+   vtx[:,3:5]=uv;vtx[:,5:]=unit(np.array(ns)*.67+.33*vtx[:,5:])
+   data.append(vtx);faces.append(idx+offset);offset+=len(vtx);ws.append(np.array(masses))

@@ -1,0 +1,17 @@
+from pathlib import Path
+s=Path('../work/vv14/Render.java').read_text().replace('static BufferedImage atlas,skin,fabric;','static BufferedImage atlas,skin,fabric,ice;').replace('mesh.material==1?atlas:fabric','mesh.material==1?atlas:mesh.material==4?ice:fabric').replace('    var im=new','    ice=ImageIO.read(new File("out/assets/rudbeckia/wardrobe/winter.png"));\n    var im=new')
+s=s.replace('"stoleonly","redrun","bothrun13","redturn","redrun","velvet2","bothrun13","redcrouch"','"start","start","start","start","indoor","run","fan","grand"').replace('0,52,90,0,0,0,132,0','0,53,90,176,0,0,0,130').replace('scale=12.4','scale=11.6').replace('scale,0,7.3,center','scale,0,6.4,i==7?5:1')
+Path('qa/Render.java').write_text(s)
+s=Path('tests/VVCheck.java').read_text().replace('public class VVCheck','public class WinterCheck').replace('2000000','4000000').replace('250000','500000').replace('type==Dress.crimsonFabric?3:', 'type==Wardrobe.current.solid?4:type==Dress.crimsonFabric?3:')
+s=s[:s.index('  if(Events.crimson){')]+s[s.index('  assert stack.depth'):s.index('  step();Events.toggle')]
+Path('qa/WinterCheck.java').write_text(s+'''
+  step();Events.toggle.clicks++;step(); Events.outfitKey.clicks+=2;step();render("start");
+  Events.stoleKey.clicks++;Wardrobe.hat.clicks++;step();render("indoor");
+  Events.stoleKey.clicks++;Wardrobe.hat.clicks++;step();
+  p.run=true;for(int i=0;i<20;i++){p.z+=.27;step();}render("run");
+  p.run=false;Events.fanKey.clicks++;Events.poseKey.clicks++;for(int i=0;i<35;i++)step();render("fan");
+  Events.styleKey.clicks++;step();render("grand");
+  p.crouch=true;step();render("low");p.crouch=false;Events.hairKey.clicks++;step();render("alt");
+ }
+}
+''')

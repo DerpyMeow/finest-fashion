@@ -1,0 +1,15 @@
+from pathlib import Path
+p=Path('Rudbeckia.java');s=p.read_text().replace('.46f,.77f,1.04f,1.19f,1.25f','.52f,.82f,1.13f,1.30f,1.36f').replace('-.94f,-1.08f,-1.08f,-1.02f,-.98f','-.93f,-1.02f,-.97f,-.79f,-.57f').replace('int j=side>0?i:', 'int j=side<0?i:')
+p.write_text(s)
+p=Path('VVCheck.java')
+s=p.read_text().replace('   for(float hand:d.furGrip)', '''   for(int h=0;h<2;h++){
+    if(!Events.wearingStole()||!d.relax[h]||busy(p))assert d.furGrip[h]==0;
+    if(d.carry==1&&d.arm==(h==0?1:-1))assert d.furGrip[h]==0;
+   }
+   for(float hand:d.furGrip)''').replace('  Events.toggle.clicks++;step();Events.before', '''  Events.gloveKey.clicks++;step();render("palm");
+  assert d.furGrip[0]==1&&d.furGrip[1]==1;
+  p.main.empty=false;step();render(null);assert d.furGrip[0]+d.furGrip[1]==1;
+  p.main.empty=true;Events.stoleKey.clicks++;step();render(null);assert d.furGrip[0]+d.furGrip[1]==0;
+  Events.toggle.clicks++;step();Events.before''')
+p.write_text(s)
+p=Path('Render.java');s=p.read_text().replace('"stoleonly","stoleonly","stoleonly","stoleonly","redrun","velvet2","redgrand","velvet1"','"palm","palm","stoleonly","bothcrouch13","redrun","velvet2","bothrun13","velvet1"').replace('0,52,90,176,0,0,132,0','0,42,0,0,0,0,0,0').replace('scale=12.4','scale=23').replace('scale,0,7.3','scale,0,8.5');p.write_text(s)

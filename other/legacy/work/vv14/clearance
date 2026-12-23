@@ -1,0 +1,13 @@
+exec(open("vertices.py").read().split("with open('out/assets")[0])
+import sys
+for name in sys.argv[1:]:
+ a,b,c=readout(name)
+ w=c[-7884:]
+ skirt=a[8955:-438]
+ print(name,end=' ')
+ for label,q in [('skirt',skirt),('hair',b[-3888:]),('fan',c[3510:4639] if name not in ['bothrun13','bothcrouch13','stoleonly'] else [])]:
+  if len(q)==0:continue
+  hit=count(q,w)
+  print(label,len(hit),end=' ')
+  if len(hit):print(np.round(np.median(hit,axis=0),1),end=' ')
+ print()

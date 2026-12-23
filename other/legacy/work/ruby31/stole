@@ -1,0 +1,62 @@
+# continuous stole folded across the back, with turned edges
+W='stole'
+def cloth(rows,repeat=1):
+ rows=np.array(rows)
+ n=rows.shape[1]-1
+ for j in range(repeat):
+  a=n*j//repeat;b=n*(j+1)//repeat
+  grid(W,rows[:,a:b+1],wine)
+ for edge_i,inner in [(0,1),(-1,-2)]:
+  sel=rows[edge_i]
+  dir=unit(rows[inner]-sel)
+  grid(W,[sel-.018*dir,sel+.059*dir],gold)
+  ornate=sel+.095*dir
+  bulge=unit(np.cross(dir,np.gradient(sel,axis=0)))
+  if edge_i==-1:bulge*=-1
+  for j in range(repeat*2):
+   a=n*j//(repeat*2);b=n*(j+1)//(repeat*2)
+   grid(W,[(ornate+.026*bulge)[a:b+1],(ornate+.166*dir+.026*bulge)[a:b+1]],hem)
+  # Second raised thread just inside the brocade.
+  grid(W,[sel+.27*dir+.027*bulge,sel+.305*dir+.027*bulge],gold)
+rows=[]
+for v in np.linspace(0,1,13):
+ row=[]
+ for t in np.linspace(-1,1,49):
+  a=t*pi/2
+  drop=cos(a)**1.52
+  ripple=sin(v*pi*5+.52*cos(t*pi*2))*(.07+.14*drop)+.055*sin(9*pi*v)
+  x=(7.89+.22*v+ripple)*sin(a)
+  y=4.93+2.42*v+(4.71+.96*v)*drop+.18*sin(3*a)*cos(a)
+  z=.12+(5.86+.66*v+ripple)*cos(a)+ripple
+  row.append([x,y,z])
+ rows.append(row)
+back=rows;cloth(rows,4)
+for side in [-1,1]:
+ rows=[]
+ for v in np.linspace(0,1,13):
+  row=[]
+  for t in np.linspace(0,1,17):
+   a=t*2.48
+   ridge=.075*sin(v*pi*5+.52*cos(t*2*pi))+.052*sin(9*pi*v)
+   x=5.95+(1.98+.18*v+ridge)*cos(a)
+   y=4.93+2.42*v+.46*sin(a)+.27*sin(t*3*pi)*sin(a)
+   z=.105-(1.93+.08*v+ridge)*sin(a)
+   row.append([x*side,y,z])
+  rows.append(row)
+ # use exact first column on shared edge
+ for i,row in enumerate(rows):row[0]=back[i][-1 if side>0 else 0]
+ cloth(rows,2)
+ # hanging ends sweep out over the skirt
+ ends=[]
+ for v in np.linspace(0,1,11):
+  row=[]
+  for t in np.linspace(0,1,21):
+   w=2*v-1
+   fold=.17*sin(4*pi*v+.9*t)+.09*cos(2*pi*v)
+   x=7.06+1.35*sin(t*2.53)+1.02*t**3+fold+.35*w
+   y=6.41+9.68*t+.62*w*t-.37*w*w*t+.39*cos(t*4.71)
+   z=-1.13+4.3*t+1.44*t*t+w*(.96+.39*t)+.32*sin(6*t)+.19*fold
+   row.append([x*side,y,z])
+  ends.append(row)
+ cloth(ends,2)
+ grid(W,np.array(ends)[:,-2:],hem)

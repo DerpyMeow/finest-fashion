@@ -1,0 +1,1 @@
+package dev.mian.ronova.net; public class RonovaNetworking {public static int phase=-1;public static void sendFxAround(net.minecraft.world.entity.Entity e,net.minecraft.server.level.ServerPlayer p,AbilityFxPayload v){if(v.fx().equals(dev.mian.ronova.ability.Verdict.GESTURE))phase=(int)v.aux().f_82479_;}}

@@ -1,0 +1,55 @@
+from pathlib import Path as P
+def sub(file,a,b):
+ p=P(file);s=p.read_text();assert a in s,a;p.write_text(s.replace(a,b))
+sub("characters/penelope.json",'   "silkrose":{"kind":"pe_hair","color":"#e4518a"},\n','')
+sub("generators/build.py","overskirt=8,boots","overskirt=8,capelet=9,boots")
+sub("src/Wardrobe.java","final boolean fur,winter;","final boolean fur,winter;\n    boolean capelet;")
+sub("src/Wardrobe.java","parts[i]=new Part(in);","parts[i]=new Part(in);\n                if(parts[i].slot==9)capelet=true;\n                ")
+sub("src/Wardrobe.java","if(!replaces(slot)||alternate)","if(slot!=9&&(!replaces(slot)||alternate))")
+sub("src/Rudbeckia.java","   for(int k=3;k<5;k++){\n    stack","   boolean shoulderLace=kit!=null&&kit.capelet&&(Wardrobe.state()&Wardrobe.OUTER)!=0;\n   for(int k=3;k<5;k++){\n    stack")
+sub("src/Rudbeckia.java","if(Events.wearingStole())anchor","if(Events.wearingStole()||shoulderLace)anchor")
+sub("src/Rudbeckia.java","   if(Events.wearingStole())stole(root", """   if(shoulderLace){
+    stack.m_85836_();
+    try{
+     parts[2].m_104299_(stack);
+     kit.render(this,9,stack.m_85850_(),root,buffers,light);
+    }finally{stack.m_85849_();}
+   }
+   if(Events.wearingStole())stole(root""")
+sub("src/Rudbeckia.java","    }else if(w>0){\n     float dx,dy,dz;", """    }else if(slot==9){
+     // Pin the neckline to the torso. Ease the drape onto the active upper arm
+     // using the four sleeve samples collected after the fan and sprint poses.
+     float bind=ease((abs(x)*16-3.2f)/2.58f);
+     float side=x<0?-1:1;
+     Vector3f[] a=anchors[x<0?1:0];
+     float ax=x*16-side*5.95f,ay=y*16-4.95f,az=z*16;
+     base.m_252922_().transformPosition(x,y,z,other);
+     p.x=mix(p.x,other.x+a[0].x+ax*a[1].x+ay*a[2].x+az*a[3].x,bind);
+     p.y=mix(p.y,other.y+a[0].y+ax*a[1].y+ay*a[2].y+az*a[3].y,bind);
+     p.z=mix(p.z,other.z+a[0].z+ax*a[1].z+ay*a[2].z+az*a[3].z,bind);
+     float nx=v[j+5],ny=v[j+6],nz=v[j+7];
+     base.m_252943_().transform(nx,ny,nz,other);
+     n.x=mix(n.x,other.x+16*(nx*a[1].x+ny*a[2].x+nz*a[3].x),bind);
+     n.y=mix(n.y,other.y+16*(nx*a[1].y+ny*a[2].y+nz*a[3].y),bind);
+     n.z=mix(n.z,other.z+16*(nx*a[1].z+ny*a[2].z+nz*a[3].z),bind);
+     float swing=w*(1-.63f*bind);
+     base.m_252943_().transform(swing*(custom.shift*.12f+wind*.085f),
+        -swing*(abs(custom.depth)*.04f+step*.09f),swing*(.093f*custom.depth+.052f*walk),other);
+     p.x+=other.x;p.y+=other.y;p.z+=other.z;
+    }else if(w>0){
+     float dx,dy,dz;""")
+sub("wardrobe.py","Manhwa-Wardrobe-PE1-","Manhwa-Wardrobe-PE1.1-")
+sub("wardrobe.py","6.0.0","6.0.1")
+sub("outfits/pe1/emerald.json",'"materials":{','"materials":{\n  "shawl":{"kind":"em_shawl","color":"#f9eddb"},')
+sub("outfits/pe1/emerald.json",'"profiles":{','"profiles":{"guipure":[0.85,0.21,0.6,0.85,0.7],')
+sub("outfits/pe1/emerald.json",'"pieces":[','"pieces":[\n  {"id":"capelet","kind":"emerald","part":"capelet","bone":"capelet","motion":"guipure","span":[0.5,4.7],"require":["outer"]},')
+sub("generators/penelope.py","s*2.81,-8.41,1.86","s*2.81,-8.41,1.37")
+sub("generators/penelope.py","yield 'wine' if i==1 else 'berry',lock(q,","yield 'berry',lock(q,")
+sub("generators/penelope.py","(-2.21,-3.86)","(-2.33,-4.19)")
+sub("generators/penelope.py","(.19,-4.43)","(-.06,-4.51)")
+sub("generators/penelope.py","[.22,.48,.62,.555,.53,.43,.276,.009]","[.22,.48,.62,.555,.53,.41,.223+.049*k,.007]")
+sub("generators/penelope.py","        if short:", """        yield 'berry',lock([[s*3.54,-7.13,-3.49],[s*4.27,-5.4,-2.61],[s*4.37,-4.13,-1.74],[s*4.14,-2.96,-1.38],[s*4.07,-1.61,-1.47],[s*4.21,-.73,-.13],[s*4.35,-.21,1.23]],[.14,.26,.38,.34,.25,.14,.009],32,[0,0,1],.56,s*.43,7)
+        if short:""")
+sub("generators/emerald.py","    if kind=='em_jade':","    if kind=='em_shawl':return lace_tile(res,c)\n    if kind=='em_jade':")
+sub("generators/emerald.py","s*4.06,-4.34+.16*j,-2.88],[s*4.48,-4.73+.31*j,-2.02],[s*4.58,-5.12+.45*j,-1.08","s*4.21,-4.34+.16*j,-2.88],[s*4.74,-4.73+.31*j,-2.02],[s*4.82,-5.12+.45*j,-1.08")
+sub("generators/emerald.py","s*4.48,-4.46,-2.11","s*4.74,-4.46,-2.11")

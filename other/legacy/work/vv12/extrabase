@@ -1,0 +1,97 @@
+# Hand fan. Angular position is stored in x, radius in -y.
+K=16
+for i in range(16):
+ a=np.linspace(-1+i/8,-1+(i+1)/8,7)
+ ridge=np.array([-.073,-.031,.033,.075,.033,-.031,-.073])
+ def strip(r0,r1,m,z=0,sc=0,whole=False):
+  rows=[]
+  for r in np.linspace(r0,r1,4 if whole else 2):
+   rows.append(np.stack([a,-r+sc*np.linspace(-1,1,7)**2,ridge+z],axis=1))
+  grid(K,rows,m,x=(a+1)*.5 if whole else None,sgn=-1)
+ strip(1.86,5.01,6,whole=True)
+ strip(4.88,5.31,dark,-.023,.147)
+ strip(5.18,5.24,gold,-.046,.147)
+ strip(4.80,4.85,gold,-.018)
+ strip(1.84,2.18,dark,-.02)
+ strip(2.15,2.21,gold,-.031)
+ # gilded inlay at scalloped black silk edge
+ for rr,ww,mat in [(5.04,.011,gold),(5.045,.005,pearl)]:
+  grid(K,[[[a[3]-w,-r,-.09],[a[3]+w,-r,-.09]] for w,r in [(.001,rr-.11),(ww,rr),(.001,rr+.11)]],mat,sgn=-1)
+for i in range(17):
+ t=-1+i/8
+ for w,z,mat in [(.010,-.091,dark),(.005,-.101,gold)]:
+  grid(K,[[[t-w,-r,z],[t+w,-r,z]] for r in [.03,1.89,5.14]],mat,sgn=-1)
+ for s in (-1,1):
+  grid(K,[[[t+s*h-w,-r,-.095],[t+s*h+w,-r,-.095]] for h,w,r in [(0,.024,.14),(.021,.009,1.04),(.014,.006,1.50),(.032,.006,1.91)]],gold,sgn=-1)
+for s in (-1,1):
+ for w,z,mat in [(.023,-.131,gold),(.016,-.143,deep)]:
+  grid(K,[[[s-w,-r,z],[s+w,-r,z]] for r in [.42,3.54,5.20]],mat,sgn=-1)
+jewel(17,0,0,-.16,.246,ruby)
+lock(17,[(0,.01,0,.13),(0,.55,.32,.14),(0,1.28,.88,.12),(0,1.72,1.26,.09)],gold,n=6,th=.9)
+# Thick gathered velvet. Custom weights for elbow, ends and back.
+weights=[]
+def velvet(rows,weight,side,wrap=False):
+ grid(18,rows,0,sgn=side,wrap=wrap)
+ weights.extend(np.asarray(weight).reshape(-1,3))
+def elbow(s,v,a):
+ # front of wrap is open on the inner arm
+ b=sin(pi*v)
+ r=1.58+.79*b**.68+.135*sin(4*pi*v+.57*cos(a*3))*b+.10*b*cos(3*a+v)
+ return np.array([s*(5.95+r*cos(a)),3.69+3.02*v+.19*cos(2*a+.41)-.20*sin(a),-r*sin(a)])
+# soft cowl descends below the long curls and sweeps behind the waist
+rows=[];w=[]
+for v in np.linspace(0,1,19):
+ row=[];wt=[]
+ for t in np.linspace(-1,1,65):
+  f=abs(t);s=1 if t>=0 else -1
+  d=max(0,cos(pi*t/2))
+  p=elbow(s,v,0)
+  x=p[0]*sin(pi*f/2)*(1+.061*sin(pi*f)**2)
+  y=p[1]+(5.54+1.15*v)*d**1.90+.18*sin(3*pi*f)**2*d
+  z=(8.78+1.79*v+.24*sin(4*pi*v+.7*t)+.1*sin(7*pi*v))*d**.56
+  row.append([x,y,z]);wt.append([smooth((f-.46)/.54),0,d])
+ rows.append(row);w.append(wt)
+velvet(rows,w,-1)
+for s in (-1,1):
+ rows=[];w=[]
+ for v in np.linspace(0,1,19):
+  row=[];wt=[]
+  for a in np.linspace(0,2.40,25):
+   row.append(elbow(s,v,a));wt.append([1,0,0])
+  rows.append(row);w.append(wt)
+ velvet(rows,w,-s)
+ # rolled upper and lower edges
+ for v in [0,1]:
+  ring=np.asarray(rows[0 if v==0 else -1])
+  center=np.array([5.95*s,0,0]);rr=[]
+  for k in np.linspace(0,1,4):
+   line=ring.copy();line[:,[0,2]]=(ring-center)[:,[0,2]]*(1-.17*k)+center[[0,2]]
+   line[:,1]+=(2*v-1)*(.089*sin(pi*k)-.18*k)
+   rr.append(line)
+  velvet(rr,np.tile([1,0,0],(4,25,1)),s if v==0 else -s)
+ # gathered, rounded free ends with soft flutes and tucked hem
+ rows=[];w=[]
+ for t in np.linspace(0,1,29):
+  row=[];wt=[]
+  for a in np.linspace(0,2*pi,33):
+   u=cos(a);f=sin(a)
+   width=(1.48+.24*sin(pi*t)+.11*cos(3*pi*t))*(.45+.55*min(1,(1-t)*11)**.55)
+   ripple=1+.103*cos(5*a+.95*t)+.049*sin(8*a-2.1*t)
+   cx=7.39+.91*smooth(t*2.3)+.43*t+.27*sin(t*4.3)
+   x=s*(cx+width*ripple*u)
+   y=4.57+9.15*t+.45*sin(a+.56)*t+.38*u-.36*cos(a*2)*(1-t)
+   z=-1.05+.89*t+1.96*t*t+width*(1.16+.42*t)*ripple*f+.51*u*sin(3*t)
+   row.append([x,y,z]);wt.append([1-smooth(t*1.39),t**1.35,0])
+  rows.append(row);w.append(wt)
+ for n in (0,-1):
+  end=np.array(rows[n]);c=end.mean(0)
+  end=c+.065*(end-c);end[:,1]+=(-.27 if n==0 else .10)
+  if n==0: rows.insert(0,end);w.insert(0,w[0])
+  else:rows.append(end);w.append(w[-1])
+ velvet(rows,w,s,True)
+# Keep the previous optional braided hair on Outfit I unchanged.
+with open('../vv11/out/assets/rudbeckia/crimson.bin','rb') as previous:
+ for part in [2,3,4,5,8,12,1,6,7,9,10,13,14,15]:
+  n,q=struct.unpack('>ii',previous.read(8));vv=np.fromfile(previous,'>f4',count=n*8).reshape(-1,8).astype(float);ii=np.fromfile(previous,'>u2',count=q*4).reshape(-1,4)
+  if part in [1,6,7,15]:
+   vv[:,:3]*=16;P[{1:19,6:20,7:21,15:22}[part]]=[(vv,ii)]

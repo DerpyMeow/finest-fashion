@@ -1,0 +1,13 @@
+exec(open('vertices.py').read().split("with open('out/assets")[0])
+s=open('collision12.py').read()
+exec(s[s.index('counts={'):s.index('for f in',s.index('counts={'))])
+import sys
+for f in sys.argv[1:] or ['stoleonly','velvet1','velvet2','redrun','redcrouch']:
+ a,b,c=readout(f)
+ w=c[-counts[18]:]
+ arms=c[:counts[3]+counts[4]];o=a[counts[2]+counts[5]:-counts[15]]
+ print(f)
+ for name,l,r in [('elbow',arms,w),('hair',b[-counts[7]:],w),('bodice',a[:counts[2]],w),('dress',o,w)]:
+  hits=count(l,r)
+  if len(hits):
+   hits[:,0]=abs(hits[:,0]);print(name,len(hits),np.percentile(hits,[0,50,100],axis=0).round(2).tolist())

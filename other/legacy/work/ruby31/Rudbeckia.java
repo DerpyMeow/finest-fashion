@@ -1,0 +1,572 @@
+package dev.rubydress;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.client.event.*;
+import net.minecraftforge.event.TickEvent;
+import net.minecraft.client.*;
+import net.minecraft.client.model.*;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.resources.ResourceLocation;
+import com.mojang.blaze3d.vertex.*;
+import org.joml.Vector3f;import org.joml.Matrix3f;import org.joml.Matrix4f;
+import java.io.*;
+import java.util.IdentityHashMap;
+import static java.lang.Math.*;
+
+@Mod("rudbeckia")
+public final class Rudbeckia {
+ public Rudbeckia(){}
+ @Mod.EventBusSubscriber(modid="rudbeckia",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
+ public static final class Setup {
+  @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){ e.register(Events.toggle);e.register(Events.fanKey);e.register(Events.poseKey);e.register(Events.stoleKey); }
+  @SubscribeEvent public static void layers(EntityRenderersEvent.AddLayers e){
+   Events.active.clear();
+   for(String name:e.getSkins()){
+    if(e.getSkin(name) instanceof PlayerRenderer renderer && !Events.active.containsKey(renderer)){
+     Dress layer=new Dress(renderer);
+     if(renderer.m_115326_(layer))Events.active.put(renderer,layer);
+    }
+   }
+  }
+ }
+ @Mod.EventBusSubscriber(modid="rudbeckia",value=Dist.CLIENT)
+ public static final class Events {
+  static final KeyMapping toggle=new KeyMapping("key.rudbeckia.switch",75,"key.categories.rudbeckia");
+  static final IdentityHashMap<Object,Dress> active=new IdentityHashMap<>();
+  static final KeyMapping fanKey=new KeyMapping("key.rudbeckia.fan",86,"key.categories.rudbeckia");
+  static final KeyMapping poseKey=new KeyMapping("key.rudbeckia.pose",66,"key.categories.rudbeckia");
+  static final KeyMapping stoleKey=new KeyMapping("key.rudbeckia.stole",78,"key.categories.rudbeckia");
+  static boolean worn,fan,stole;
+  static int pose;
+  static AbstractClientPlayer last;
+  static final Motion motion=new Motion();
+  @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
+   if(e.phase!=TickEvent.Phase.END)return;
+   Minecraft client=Minecraft.m_91087_();
+   AbstractClientPlayer p=client.f_91074_;
+   if(p!=last){
+    if(p==null||last==null){worn=false;fan=false;stole=false;pose=0;}
+    last=p; motion.reset(p);
+   }
+   while(toggle.m_90859_())if(p!=null){worn=!worn;motion.reset(p);}
+   while(fanKey.m_90859_())if(worn)fan=!fan;
+   while(stoleKey.m_90859_())if(worn)stole=!stole;
+   while(poseKey.m_90859_())if(worn&&fan)pose=(pose+1)%4;
+   if(p!=null&&worn)motion.tick(p);
+  }
+  @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+  public static void before(RenderLivingEvent.Pre<?,?> e){
+   Dress d=active.get(e.getRenderer());
+   if(d==null)return;
+   d.restore();
+   if(worn && e.getEntity()==Minecraft.m_91087_().f_91074_ && !e.getEntity().m_20145_() && !e.getEntity().m_5833_())d.hide();
+  }
+  @SubscribeEvent public static void after(RenderLivingEvent.Post<?,?> e){
+   Dress d=active.get(e.getRenderer());
+   if(d!=null)d.restore();
+  }
+ }
+ static float clamp(float x,float lo,float hi){return min(hi,max(lo,x));}
+ static float mix(float a,float b,float f){return a+(b-a)*f;}
+ static float ease(float a){a=clamp(a,0,1);return a*a*(3-2*a);}
+ static boolean busy(AbstractClientPlayer p){
+  var o=Minecraft.m_91087_().f_91066_;
+  return p.f_20911_||p.m_6117_()||o.f_92096_.m_90857_()||o.f_92095_.m_90857_();
+ }
+ static int freeHand(AbstractClientPlayer p){
+  int primary=p.m_5737_()==net.minecraft.world.entity.HumanoidArm.RIGHT?-1:1;
+  if(p.m_21205_().m_41619_())return primary;
+  return p.m_21206_().m_41619_()?-primary:0;
+ }
+ static final class Spring{
+  float prev,value,rate;
+  void reset(){prev=value=rate=0;}
+  void advance(float target,float k,float drag){
+   prev=value;rate=drag*rate+k*(target-value);value+=rate;
+  }
+  float at(float a){return mix(prev,value,a);}
+ }
+ static final class Motion{
+  final Spring back=new Spring(),side=new Spring(),spin=new Spring(),lift=new Spring(),silk=new Spring(),turn=new Spring();
+  double x,y,z;float yaw;
+  float carry,oldCarry,open,oldOpen,veil,oldVeil,wave,oldWave;
+  int hand,delay;
+  float run,oldRun;
+  final float[] grip=new float[2],was=new float[2];
+  void reset(AbstractClientPlayer p){
+   run=oldRun=grip[0]=grip[1]=was[0]=was[1]=0;
+   back.reset();side.reset();spin.reset();lift.reset();silk.reset();turn.reset();
+   hand=delay=0;carry=oldCarry=open=oldOpen=veil=oldVeil=wave=oldWave=0;
+   if(p!=null){x=p.m_20185_();y=p.m_20186_();z=p.m_20189_();yaw=p.f_20883_;}
+  }
+  void tick(AbstractClientPlayer p){
+   double dx=p.m_20185_()-x,dy=p.m_20186_()-y,dz=p.m_20189_()-z;
+   x=p.m_20185_();y=p.m_20186_();z=p.m_20189_();
+   float delta=(p.f_20883_-yaw)%360;if(delta>180)delta-=360;if(delta<-180)delta+=360;
+   yaw=p.f_20883_;
+   if(dx*dx+dz*dz>2.25||abs(dy)>2.6){dx=dy=dz=0;delta=0;}
+   double a=toRadians(yaw);
+   float forward=(float)(dz*cos(a)-dx*sin(a));
+   float across=(float)(dx*cos(a)+dz*sin(a));
+   float trail=clamp(forward*(p.m_20142_()?19:16),-2.65f,5.65f);
+   float lateral=clamp(-across*11,-2.85f,2.85f);
+   float twist=clamp(delta*.013f,-.37f,.37f);
+   if(p.m_20159_()){trail=lateral=twist=0;}
+   back.advance(trail,.165f,.565f);
+   silk.advance(trail*1.14f,.116f,.62f);
+   side.advance(lateral,.19f,.54f);
+   spin.advance(twist,.16f,.53f);
+   turn.advance(twist*1.25f,.105f,.59f);
+   lift.advance(clamp((float)(max(0,dy)*3.9+max(0,-dy)*1.45),0,1.85f),.23f,.46f);
+   int h=freeHand(p);
+   if(busy(p)||h==0||(h!=hand&&hand!=0))delay=4;
+   if(delay>0){delay--;carry=oldCarry=0;hand=h;}
+   if(h!=0)hand=h;
+   boolean sprint=p.m_20142_()&&dx*dx+dz*dz>.0036&&!p.m_20159_()&&!p.m_6047_()&&!p.m_6067_()&&!p.m_21255_();
+   oldRun=run;
+   run=clamp(run+(sprint?.118f:-.094f),0,1);
+   boolean primaryRight=p.m_5737_()==net.minecraft.world.entity.HumanoidArm.RIGHT;
+   boolean block=busy(p);
+   for(int i=0;i<2;i++){
+    boolean free=(i==1)==primaryRight?p.m_21205_().m_41619_():p.m_21206_().m_41619_();
+    int sign=i==0?1:-1;
+    was[i]=grip[i];
+    boolean can=free&&!block&&!(Events.fan&&sign==hand);
+    grip[i]=clamp(grip[i]+(can&&sprint?.119f:-.105f),0,1);
+    if(!free||block)grip[i]=was[i]=0;
+   }
+   oldCarry=carry;oldOpen=open;oldVeil=veil;oldWave=wave;
+   carry=clamp(carry+(Events.fan&&delay==0&&h!=0?.14f:-.19f),0,1);
+   open=clamp(open+(Events.fan&&Events.pose!=0?.16f:-.16f),0,1);
+   veil=clamp(veil+(Events.pose==2?.14f:-.14f),0,1);
+   wave=clamp(wave+(Events.pose==3?.12f:-.12f),0,1);
+  }
+ }
+ static final class Mesh {
+  final float[] v;
+  final int[] index;
+  final float[] weight,flow,edge,gather;
+  Mesh(DataInputStream f,int slot)throws IOException{
+   int n=f.readInt(),faces=f.readInt();
+   gather=(slot==5||slot==8)?new float[n*6]:null;
+   v=new float[n*8];index=new int[faces*4];weight=new float[n];flow=new float[n];edge=new float[n];
+   for(int i=0;i<v.length;i++)v[i]=f.readFloat();
+   for(int i=0;i<index.length;i++)index[i]=f.readUnsignedShort();
+   for(int i=0;i<n;i++){
+    float y=v[i*8+1]*16;
+    if(slot==5||slot==8){
+     float x=v[i*8],z=v[i*8+2];
+     float rip=(float)cos(7*atan2(x,-z));
+     edge[i]=rip;flow[i]=.89f+.59f*z+.067f*rip;
+    }
+    if(slot==5||slot==8){
+     float x=v[i*8]*16,z=v[i*8+2]*16;
+     float a=(float)atan2(abs(x)*.78f,-z+.09f*(y-9));
+     float dist=a-1.072f;
+     float central=(float)exp(-dist*dist*6.1);
+     float ridge=(float)cos(dist*18+.14f*(y-13));
+     float front=ease((1.84f-a)/1.56f);
+     float bottom=ease((y-12.4f)/9.5f);
+     float pinch=(float)exp(-.098f*(y-13)*(y-13))*ease((y-10.1f)/2.36f);
+     float fold=.72f+.28f*ridge;
+     float pull=central*pinch;
+     int j=6*i;
+     gather[j]=pull*(.21f+.25f*ridge)+central*bottom*(.45f*ridge-.37f);
+     gather[j+1]=central*ease((y-10.18f)/3.75f)*(2.36f+.48f*ridge)+bottom*front*(1.27f+.31f*ridge);
+     gather[j+2]=pull*(1.08f+.37f*ridge)+bottom*front*(.4f+.48f*ridge);
+     gather[j+3]=ease(.5f+x*.145f);
+     gather[j+4]=central*(bottom+.47f*pinch);
+     gather[j+5]=central*fold*ease((y-10.3f)/2.3f);
+    }
+    if(slot==11){
+     weight[i]=f.readFloat();edge[i]=f.readFloat();flow[i]=f.readFloat();
+     continue;
+    }
+    float u=switch(slot){
+     case 3,4 -> (y-4.83f)/1.92f;
+     case 5,8 -> (y-9.6f)/13.8f;
+     case 6 -> (y+2.3f)/6.6f;
+     case 7 -> (y+3.1f)/9.4f;
+     default -> 0;
+    };
+    u=max(0,min(1,u)); weight[i]=u*u*(3-2*u);
+   }
+  }
+  static Mesh[] load(){
+   try(var f=new DataInputStream(new BufferedInputStream(Rudbeckia.class.getResourceAsStream("/assets/rudbeckia/vespers.bin")))){
+    Mesh[] list=new Mesh[13];for(int i=0;i<list.length;i++)list[i]=new Mesh(f,i);
+    return list;
+   }catch(IOException ex){throw new UncheckedIOException(ex);}
+  }
+ }
+ static final class Dress extends RenderLayer<AbstractClientPlayer,PlayerModel<AbstractClientPlayer>> {
+  static final Mesh[] meshes=Mesh.load();
+  static final RenderType silk=RenderType.m_110458_(new ResourceLocation("rudbeckia","textures/vespers.png"));
+  static final RenderType veilLayer=RenderType.m_110473_(new ResourceLocation("rudbeckia","textures/aubergine.png"));
+  final ModelPart[] parts;
+  final boolean[] saved=new boolean[12];
+  boolean masked;
+  final Vector3f p=new Vector3f(),n=new Vector3f(),other=new Vector3f();
+  final float[] temp=new float[6*java.util.Arrays.stream(meshes).mapToInt(m->m.weight.length).max().orElseThrow()];
+  Dress(PlayerRenderer renderer){
+   super(renderer);
+   PlayerModel<?> m=m_117386_();
+   parts=new ModelPart[]{m.f_102808_,m.f_102809_,m.f_102810_,m.f_102812_,m.f_102811_,m.f_102813_,m.f_102814_,m.f_103374_,m.f_103375_,m.f_103376_,m.f_103377_,m.f_103378_};
+  }
+  void hide(){
+   for(int i=0;i<parts.length;i++){saved[i]=parts[i].f_233556_;parts[i].f_233556_=true;}
+   masked=true;
+  }
+  void restore(){
+   if(!masked)return;
+   for(int i=0;i<parts.length;i++)parts[i].f_233556_=saved[i];
+   masked=false;
+  }
+  final boolean[] relax=new boolean[2];
+  float trail,lateral,twist,swish,overturn,air;
+  float carry,open,veil,wave,fanTime,soft;
+  int arm;
+  final float[] upper=new float[12],lower=new float[12];
+  final Vector3f armPoint=new Vector3f(),armNormal=new Vector3f();
+  float hx,hy,hz;
+  void animate(AbstractClientPlayer player,float f,float time,float speed){
+   var m=Events.motion;
+   f=clamp(f,0,1);
+   trail=clamp(m.back.at(f),-3,6)/16;
+   swish=clamp(m.silk.at(f),-3,6.7f)/16;
+   lateral=m.side.at(f)/16;twist=m.spin.at(f);overturn=m.turn.at(f);air=m.lift.at(f)/16;
+   open=ease(mix(m.oldOpen,m.open,f));veil=ease(mix(m.oldVeil,m.veil,f));wave=ease(mix(m.oldWave,m.wave,f));
+   arm=m.hand;fanTime=time;
+   boolean action=busy(player);
+   carry=(arm==0||action||arm!=freeHand(player))?0:ease(mix(m.oldCarry,m.carry,f));
+   soft=(action||player.m_20159_()||player.m_6047_()||player.m_6067_()||player.m_21255_())?0:1;
+   if(player.m_6067_()||player.m_21255_())carry=0;
+   run=ease(mix(m.oldRun,m.run,f))*soft;
+   open*=1-run;veil*=1-run;wave*=1-run;
+   for(int i=0;i<2;i++){
+    float available=relax[i]?soft:0;
+    grips[i]=ease(mix(m.was[i],m.grip[i],f))*available;
+    if((i==0?1:-1)==arm)grips[i]=min(grips[i],1-carry);
+   }
+  }
+  // Rotation taking the downward sleeve axis onto a unit bone.
+  void bone(float[] a,float x,float y,float z,float dx,float dy,float dz,float baseY){
+   float length=(float)sqrt(dx*dx+dy*dy+dz*dz);
+   dx/=length;dy/=length;dz/=length;
+   float q=1/(1+dy);
+   a[0]=1-dx*dx*q;a[1]=dx;a[2]=-dx*dz*q;
+   a[3]=-dx;a[4]=dy;a[5]=-dz;
+   a[6]=a[2];a[7]=dz;a[8]=1-dz*dz*q;
+   a[9]=x-dx*baseY;a[10]=y-dy*baseY;a[11]=z-dz*baseY;
+  }
+  final org.joml.Quaternionf incline=new org.joml.Quaternionf();
+  final float[] grips=new float[2];
+
+  float run,amount;
+  void prepareArm(int i){
+   float side=i==0?1:-1;
+   float fan=side==arm?carry:0;
+   float take=grips[i];
+   amount=clamp(take+fan,0,1);
+   if(amount<=0)return;
+   float restX=side*(5.57f+.68f*walk*side);
+   float restY=10.02f+1.3f*side*walk;
+   float restZ=-2.38f;
+   float osc=wave*(float)sin(fanTime*.39f);
+   float fanX=side*(3.42f-1.15f*open-.85f*veil+.16f*osc);
+   float fanY=8.33f-2.52f*open-3.10f*veil+.16f*osc+.055f*(float)sin(fanTime*.13f);
+   float fanZ=-4.42f-1.48f*open-.38f*veil+.26f*osc;
+   float f=fan/(take+fan);
+   hx=mix(restX,fanX,f);hy=mix(restY,fanY,f);hz=mix(restZ,fanZ,f);
+   float r=side;
+   float sx=5.62f*r,sy=1.05f;
+   float dx=hx-sx,dy=hy-sy,dz=hz;
+   float l=(float)sqrt(dx*dx+dy*dy+dz*dz);
+   dx/=l;dy/=l;dz/=l;
+   float along=(l*l+4.67f*4.67f-5.38f*5.38f)/(2*l);
+   float out=(float)sqrt(max(0,4.67f*4.67f-along*along));
+   float pole=mix(.047f,.28f,f);
+   float dot=pole*r*dx+dy;
+   float ux=pole*r-dx*dot,uy=1-dy*dot,uz=-dz*dot;
+   out/=sqrt(ux*ux+uy*uy+uz*uz);
+   float ex=sx+along*dx+out*ux,ey=sy+along*dy+out*uy,ez=along*dz+out*uz;
+   bone(upper,sx,sy,0,ex-sx,ey-sy,ez,sy);
+   bone(lower,ex,ey,ez,hx-ex,hy-ey,hz-ez,5.72f);
+  }
+  float rot(float[] a,int i,float x,float y,float z){return a[i]*x+a[i+1]*y+a[i+2]*z;}
+  void armVertex(float x,float y,float z,float nx,float ny,float nz,float w,PoseStack.Pose base){
+   float vx=mix(rot(upper,0,x,y,z)+upper[9],rot(lower,0,x,y,z)+lower[9],w);
+   float vy=mix(rot(upper,3,x,y,z)+upper[10],rot(lower,3,x,y,z)+lower[10],w);
+   float vz=mix(rot(upper,6,x,y,z)+upper[11],rot(lower,6,x,y,z)+lower[11],w);
+   base.m_252922_().transformPosition(vx/16,vy/16,vz/16,armPoint);
+   base.m_252943_().transform(mix(rot(upper,0,nx,ny,nz),rot(lower,0,nx,ny,nz),w),
+     mix(rot(upper,3,nx,ny,nz),rot(lower,3,nx,ny,nz),w),mix(rot(upper,6,nx,ny,nz),rot(lower,6,nx,ny,nz),w),armNormal);
+  }
+  // Store the affine displacement from rest pose to upper sleeve at four points.
+  // The free fabric inherits only part of this transform and hangs down under gravity.
+  final Vector3f[][] anchors={{new Vector3f(),new Vector3f(),new Vector3f(),new Vector3f()},
+                              {new Vector3f(),new Vector3f(),new Vector3f(),new Vector3f()}};
+  void anchor(int i,PoseStack.Pose pose,PoseStack.Pose root){
+   float side=i==0?1:-1;
+   for(int k=0;k<4;k++){
+    float x=side*5.95f+(k==1?1:0),y=4.95f+(k==2?1:0),z=k==3?1:0;
+    Vector3f delta=anchors[i][k];
+    pose.m_252922_().transformPosition((x-side*.33f)/16,y/16,z/16,delta);
+    if(soft>0&&amount<1&&relax[i]){
+     float h=y/16-.1f;
+     root.m_252922_().transformPosition((x-side*.33f)/16+side*h*.041f,y/16-h*.034f,z/16-h*(.13f+.015f*(float)sin(fanTime*.09f)),other);
+     delta.x=mix(delta.x,other.x,.48f);delta.y=mix(delta.y,other.y,.48f);delta.z=mix(delta.z,other.z,.48f);
+    }
+    if(amount>0){
+     armVertex(x-side*5.95f,y,z,0,0,-1,0,root);
+     delta.x=mix(delta.x,armPoint.x,amount);delta.y=mix(delta.y,armPoint.y,amount);delta.z=mix(delta.z,armPoint.z,amount);
+    }
+    root.m_252922_().transformPosition(x/16,y/16,z/16,other);
+    delta.x-=other.x;delta.y-=other.y;delta.z-=other.z;
+    if(k>0){
+     var center=anchors[i][0];
+     delta.x-=center.x;delta.y-=center.y;delta.z-=center.z;
+    }
+   }
+  }
+  void stole(PoseStack.Pose root,VertexConsumer out,int light){
+   Mesh m=meshes[11];
+   var mat=root.m_252922_();var normal=root.m_252943_();
+   float flutter=.012f*(float)sin(fanTime*.115f);
+   for(int i=0,j=0,t=0;i<m.weight.length;i++,j+=8,t+=6){
+    float x=m.v[j],y=m.v[j+1],z=m.v[j+2],follow=m.weight[i],fall=m.edge[i],back=m.flow[i];
+    float s=x>0?1:-1;
+    if(follow==1 && s==arm && carry>0 && z<0){
+     float ux=s*x*16-5.95f;
+     float phi=(float)atan2(-16*z,ux);
+     if(phi>1.03f){
+      float r=(float)sqrt(ux*ux+256*z*z);
+      phi-=(phi-1.03f)*carry*(.34f+.33f*open+.11f*veil);
+      x=s*(5.95f+r*(float)cos(phi))/16;z=-r*(float)sin(phi)/16;
+     }
+    }
+    float dx=fall*(wind*.38f+walk*.29f+lateral*.57f)+twist*z*fall;
+    float dy=fall*(-.42f*air-.14f*abs(trail)-raise*.5f+s*walk*.27f)+back*flutter;
+    float dz=fall*(.4f*swish+.25f*trail+.05f*s*wind+lean*.38f)+back*(.79f*drift+.12f*trail+flutter);
+    mat.transformPosition(x+dx,y+dy,z+dz,p);
+    var a=anchors[x>0?0:1];
+    float u=clamp(x*16-s*5.95f,-2.1f,2.1f),v=clamp(y*16-4.95f,-1.2f,1.2f),q=clamp(z*16,-2,1.75f);
+    float rotate=follow*follow;
+    p.x+=follow*a[0].x+rotate*(a[1].x*u+a[2].x*v+a[3].x*q);
+    p.y+=follow*a[0].y+rotate*(a[1].y*u+a[2].y*v+a[3].y*q);
+    p.z+=follow*a[0].z+rotate*(a[1].z*u+a[2].z*v+a[3].z*q);
+    normal.transform(m.v[j+5],m.v[j+6],m.v[j+7],n).normalize();
+    temp[t]=p.x;temp[t+1]=p.y;temp[t+2]=p.z;temp[t+3]=n.x;temp[t+4]=n.y;temp[t+5]=n.z;
+   }
+   emit(m,out,light,0);
+  }
+  void legs(PoseStack.Pose root,VertexConsumer out,int light,float stride,float speed,AbstractClientPlayer who){
+   Mesh m=meshes[12];
+   var mat=root.m_252922_();var nm=root.m_252943_();
+   boolean sit=who.m_20159_(),swim=who.m_6067_()||who.m_21255_();
+   float stepStrength=(sit||swim)?0:clamp(speed*1.6f,0,1);
+   float phase=stride*.6662f;
+   float sweep=(float)cos(phase)*stepStrength;
+   float rise=(float)sin(phase)*stepStrength;
+   for(int s=-1;s<=1;s+=2){
+    float heelLift=max(0,-s*rise);
+    float strideZ=-s*sweep;
+    float dz=strideZ*(strideZ>0?1.76f+.72f*run:1.23f+.31f*run);
+    float lift=heelLift*heelLift*(1.06f+.94f*run);
+    float tilt=heelLift*(.14f+.16f*run)*(.46f+.8f*strideZ);
+    float co=(float)cos(tilt),si=(float)sin(tilt);
+    for(int i=0,j=0,t=0;i<m.weight.length;i++,j+=8,t+=6){
+     float x=m.v[j]*16,y=m.v[j+1]*16,z=m.v[j+2]*16;
+     float thigh=clamp((y-12)/5.6f,0,1),calf=clamp((y-17.6f)/4.15f,0,1);
+     float knee=thigh*(1-calf);
+     float ankle=clamp((y-21)/.75f,0,1);
+     float turn=(co-1)*z+si*(y-22.4f);
+     float height=(co-1)*(y-22.4f)-si*z;
+     x+=s*(1.38f+.24f*stepStrength+.42f*thigh*(sit?1:0));
+     z+=dz*(.49f*knee+calf)-knee*heelLift*(.94f+.32f*run)+turn*ankle;
+     y+=height*ankle-lift*(.48f*knee+calf);
+     if(sit){z-=thigh*4.2f;y-=thigh*3.9f;}
+     else if(who.m_6047_()){z+=thigh*2.35f-knee*1.8f;y+=.37f*knee;}
+     else if(swim){z+=s*.8f*calf*(float)sin(fanTime*.3f);}
+     else if(run>0&&relax[0]&&relax[1]){y+=.047f*run*z*calf;}
+     mat.transformPosition(x/16,y/16,z/16,p);
+     nm.transform(m.v[j+5],co*m.v[j+6]-si*m.v[j+7],si*m.v[j+6]+co*m.v[j+7],n).normalize();
+     temp[t]=p.x;temp[t+1]=p.y;temp[t+2]=p.z;temp[t+3]=n.x;temp[t+4]=n.y;temp[t+5]=n.z;
+    }
+    emit(m,out,light,0);
+   }
+  }
+  void drawFan(PoseStack.Pose root,PoseStack.Pose wrist,VertexConsumer out,int light){
+   float r=arm;
+   float angle=-r*(1.03f-.66f*open-.16f*veil);
+   float tilt=wave*.34f*(float)sin(fanTime*.39f)+.055f;
+   float ct=(float)cos(tilt),st=(float)sin(tilt);
+   float spread=.09f+1.117f*open;
+   wrist.m_252922_().transformPosition(r*5.95f/16,11.1f/16,0,other);
+   for(int k=9;k<11;k++){
+    Mesh mesh=meshes[k];float[] v=mesh.v;
+    for(int j=0,t=0;j<v.length;j+=8,t+=6){
+     float x=v[j],y=v[j+1],z=v[j+2];
+     float a=angle;
+     if(k==9){a+=x*16*spread;x=0;if(z<-.0078f)x=copySign((abs(v[j]*16)-1)*.22f*(1-open),v[j])*signum(abs(v[j]*16)-1);}
+     float co=(float)cos(a),si=(float)sin(a);
+     float u=x*co-y*si,b=y*co+x*si;
+     float vy=b*ct-z*st,vz=b*st+z*ct;
+     float ox=-r*.52f,oy=-.2f,oz=-1.04f;
+     root.m_252922_().transformPosition((hx+ox)/16+u,(hy+oy)/16+vy,(hz+oz)/16+vz,p);
+     if(carry<1){
+      root.m_252922_().transformPosition(hx/16f,hy/16f,hz/16f,armPoint);
+      p.x+=(other.x-armPoint.x)*(1-carry);p.y+=(other.y-armPoint.y)*(1-carry);p.z+=(other.z-armPoint.z)*(1-carry);
+     }
+     float nx=v[j+5],ny=v[j+6],nz=v[j+7];
+     if(k==9){nx*=.24f;ny=0;nz=-1;}
+     float dy=ny*co+nx*si;
+     root.m_252943_().transform(nx*co-ny*si,dy*ct-nz*st,dy*st+nz*ct,n).normalize();
+     temp[t]=p.x;temp[t+1]=p.y;temp[t+2]=p.z;temp[t+3]=n.x;temp[t+4]=n.y;temp[t+5]=n.z;
+    }
+    emit(mesh,out,light,0);
+   }
+  }
+  float wind,walk,raise,lean,step,drift;
+  @Override public void m_6494_(PoseStack stack,MultiBufferSource buffers,int light,AbstractClientPlayer who,float stride,float speed,float partial,float time,float yaw,float pitch){
+   if(!masked||who!=Minecraft.m_91087_().f_91074_)return;
+   VertexConsumer buf=buffers.m_6299_(silk);
+
+
+   boolean right=who.m_5737_()==net.minecraft.world.entity.HumanoidArm.RIGHT;
+   relax[right?1:0]=who.m_21205_().m_41619_();relax[right?0:1]=who.m_21206_().m_41619_();
+   animate(who,partial,time,speed);
+   boolean bend=run>0&&relax[0]&&relax[1];
+   if(bend){
+    stack.m_85836_();
+    stack.m_252880_(0,.62f,0);
+    stack.m_252781_(incline.rotationX(run*.047f));
+    stack.m_252880_(0,-.62f,0);
+   }
+   try{
+   PoseStack.Pose root=stack.m_85850_();
+   float move=min(1,abs(speed));
+   wind=.026f*(float)sin(time*.083f)+move*.062f*(float)sin(stride*.6662f);
+   walk=move*.051f*(float)cos(stride*.6662f);
+   drift=.017f*(float)sin(time*.091f)+.098f*move;
+   step=move*.042f*abs((float)sin(stride*.6662f));
+   boolean riding=who.m_20159_();
+   raise=riding?.22f:who.m_6047_()?.055f:0;
+   lean=riding?-.39f:who.m_6047_()?.19f:0;
+   stack.m_85836_();
+   try{
+    parts[2].m_104299_(stack);
+    PoseStack.Pose body=stack.m_85850_();
+    draw(2,body,null,buf,light,false);
+    draw(5,body,root,buf,light,false);draw(8,body,root,buf,light,false);
+   }finally{stack.m_85849_();}
+   stack.m_85836_();
+   try{
+    parts[0].m_104299_(stack);
+    PoseStack.Pose head=stack.m_85850_();
+    float tick=time%191f;
+    draw(0,head,null,buf,light,(tick>72&&tick<74.5f)||(tick>178&&tick<180.5f));
+    draw(1,head,null,buf,light,false);
+    draw(6,head,root,buf,light,false);
+    draw(7,head,root,buf,light,false);
+   }finally{stack.m_85849_();}
+   for(int k=3;k<5;k++){
+    stack.m_85836_();
+    try{
+     parts[k].m_104299_(stack);
+     stack.m_252880_((k==3?-5:5)/16f,-2/16f,0);
+     prepareArm(k-3);
+     if(Events.stole)anchor(k-3,stack.m_85850_(),root);
+     draw(k,stack.m_85850_(),root,buf,light,false);
+     if(carry>.02f&&(k==3?1:-1)==arm)drawFan(root,stack.m_85850_(),buf,light);
+    }finally{stack.m_85849_();}
+   }
+   legs(root,buf,light,stride,move,who);
+   if(Events.stole)stole(root,buffers.m_6299_(veilLayer),light);
+   }finally{if(bend)stack.m_85849_();}
+  }
+  void draw(int slot,PoseStack.Pose pose,PoseStack.Pose base,VertexConsumer out,int light,boolean closed){
+   Mesh mesh=meshes[slot];float[] v=mesh.v;
+   Matrix4f mat=pose.m_252922_();Matrix3f nm=pose.m_252943_();
+   for(int i=0,j=0,t=0;j<v.length;i++,j+=8,t+=6){
+    float x=v[j],y=v[j+1],z=v[j+2],w=mesh.weight[i];
+    if(mesh.gather!=null&&(grips[0]>0||grips[1]>0)){
+     int a=i*6;float[] g=mesh.gather;
+     float grip=mix(grips[1],grips[0],g[a+3]);
+     float sign=x<0?-1:1;
+     x+=sign*grip*g[a]/16;
+     y-=grip*(g[a+1]+g[a+4]*walk*sign*4)/16;
+     z-=grip*g[a+2]/16;
+    }
+    float inset=(slot==3||slot==4)?(slot==3?1:-1)*.33f/16*(1-ease((y*16-6.05f)/4.21f)):0;
+    mat.transformPosition(x-inset,y,z,p);
+    nm.transform(v[j+5],v[j+6],v[j+7],n);
+    if(slot==3||slot==4){
+     int side=slot==3?1:-1;
+     float blend=amount;
+     float nx=v[j+5],ny=v[j+6],nz=v[j+7];
+     if(soft>0&&blend<1&&relax[slot-3]){
+      float h=max(0,y-.1f);
+      base.m_252922_().transformPosition(x-inset+side*h*.041f,y-h*.034f,z-h*(.13f+.015f*(float)sin(fanTime*.09f)),other);
+      float scale=.48f;
+      p.x+=(other.x-p.x)*scale;p.y+=(other.y-p.y)*scale;p.z+=(other.z-p.z)*scale;
+      base.m_252943_().transform(nx,ny,nz,other);
+      n.x+=(other.x-n.x)*scale;n.y+=(other.y-n.y)*scale;n.z+=(other.z-n.z)*scale;
+     }
+     if(blend>0){
+      armVertex(x*16-side*5.95f,y*16,z*16,nx,ny,nz,w,base);
+      p.x+=(armPoint.x-p.x)*blend;p.y+=(armPoint.y-p.y)*blend;p.z+=(armPoint.z-p.z)*blend;
+      n.x+=(armNormal.x-n.x)*blend;n.y+=(armNormal.y-n.y)*blend;n.z+=(armNormal.z-n.z)*blend;
+     }
+    }else if(w>0){
+     float dx,dy,dz;
+     if(slot==5||slot==8){
+      boolean outer=slot==8;
+      float hold=mesh.gather[i*6+5]*mix(grips[1],grips[0],mesh.gather[i*6+3]);
+      float pull=outer?trail+clamp((swish-trail)*.54f,-.021f,.033f):trail;
+      pull*=1-.32f*hold;
+      // Keep the moving front lining clear of the stride.
+      float front=ease((-z*16-1.5f)/3.4f);
+      pull*=1-front*(.19f+.275f*run);
+      float theta=(outer?twist+clamp(overturn-twist,-.072f,.072f):twist)+walk*.54f;
+      float flow=mesh.flow[i],edge=mesh.edge[i];
+      float turnX=theta*z-.5f*theta*theta*x,turnZ=-theta*x-.5f*theta*theta*z;
+      dx=(lateral+walk*(.28f+edge*.6f))*flow+turnX;
+      dy=-raise-air*(.74f-.44f*z)-step*(.75f-z)-max(0,pull)*(.17f-.21f*z)-abs(walk)*edge*.46f;
+      dz=lean+pull*flow+turnZ+walk*(x*1.65f+edge*.46f);
+      // Keep the leading shoe behind the hem, even on the ungathered side.
+      // Push the lining and outer edge together so lace trim retains its relief.
+      float toe=ease((.38f-abs(x))/.178f)*front;
+      dz-=toe*min(.136f,max(0,trail*.42f))*(1-.54f*hold);
+      if(outer){dz+=.017f*mesh.edge[i]*abs(pull);dy-=abs(pull-trail)*.42f;}
+      
+      base.m_252943_().transform(v[j+5]+theta*v[j+7]*w,v[j+6]-(pull*v[j+7]+lateral*v[j+5])*1.14f*w,v[j+7]-theta*v[j+5]*w,armNormal);
+     }else if(slot==6){
+      dx=wind*(.31f+y*.39f);dy=raise*.54f;dz=-.014f+wind*x-lean*.36f;
+     }else{
+      dx=wind*(.58f+y)*(1+.12f*w)+.033f*lateral*w;dy=raise*.56f;dz=drift*(.51f+y)*(1+.11f*w)+.32f*wind*x+lean*.55f;
+     }
+     base.m_252922_().transformPosition(x+dx,y+dy,z+dz,other);
+     p.x+=(other.x-p.x)*w;p.y+=(other.y-p.y)*w;p.z+=(other.z-p.z)*w;
+     if(slot!=5&&slot!=8)base.m_252943_().transform(v[j+5],v[j+6],v[j+7],armNormal);
+     n.x+=(armNormal.x-n.x)*w;n.y+=(armNormal.y-n.y)*w;n.z+=(armNormal.z-n.z)*w;
+    }
+    n.normalize();
+    temp[t]=p.x;temp[t+1]=p.y;temp[t+2]=p.z;temp[t+3]=n.x;temp[t+4]=n.y;temp[t+5]=n.z;
+   }
+   emit(mesh,out,light,closed?.75f:0);
+  }
+  void emit(Mesh mesh,VertexConsumer out,int light,float offset){
+   float[] v=mesh.v;
+   for(int i:mesh.index){
+    int t=i*6,j=i*8;
+    out.m_5954_(temp[t],temp[t+1],temp[t+2],1,1,1,1,v[j+3]+offset,v[j+4]+offset,655360,light,temp[t+3],temp[t+4],temp[t+5]);
+   }
+  }
+ }
+}

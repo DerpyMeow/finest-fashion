@@ -1,0 +1,7 @@
+winter   18 panels   up to 51,668 generated quads before inherited meshes
+rose   18 panels   up to 53,758 generated quads before inherited meshes
+Built /tmp/tmp84h4jn3b/candidate.jar
+Exercised winter with 57951 default quads
+Exercised rose with 59497 default quads
+Winter passed 32 loadouts upright and crouched, sprint grips, fan and return. Peak upright quads without fan: 57951
+Built /workspace/scratch/b1c8f8df234f/Rose/qa/t.jar

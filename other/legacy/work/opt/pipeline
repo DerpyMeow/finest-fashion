@@ -1,0 +1,5 @@
+set -e
+J=../../ronova-1.14.0-ap-Celestial-2.1.jar
+python3 direct_stubs.py
+java -m jdk.compiler/com.sun.tools.javac.Main -source 17 -target 17 -cp $J -d test $(find stubs -name '*.java') Pipeline.java
+java -ea -Xverify:all -Dronova.celestial.quality=balanced -cp test:$J dev.mian.ronova.client.look.Pipeline

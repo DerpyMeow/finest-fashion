@@ -1,0 +1,85 @@
+  // Store the affine displacement from rest pose to upper sleeve at four points.
+  // The free fabric inherits only part of this transform and hangs down under gravity.
+  final Vector3f[][] anchors={{new Vector3f(),new Vector3f(),new Vector3f(),new Vector3f()},
+                              {new Vector3f(),new Vector3f(),new Vector3f(),new Vector3f()}};
+  void anchor(int i,PoseStack.Pose pose,PoseStack.Pose root){
+   float side=i==0?1:-1;
+   for(int k=0;k<4;k++){
+    float x=side*5.95f+(k==1?1:0),y=4.95f+(k==2?1:0),z=k==3?1:0;
+    Vector3f delta=anchors[i][k];
+    pose.m_252922_().transformPosition((x-side*.33f)/16,y/16,z/16,delta);
+    if(soft>0&&amount<1&&relax[i]){
+     float h=y/16-.1f;
+     root.m_252922_().transformPosition((x-side*.33f)/16+side*h*.041f,y/16-h*.034f,z/16-h*(.13f+.015f*(float)sin(fanTime*.09f)),other);
+     delta.x=mix(delta.x,other.x,.48f);delta.y=mix(delta.y,other.y,.48f);delta.z=mix(delta.z,other.z,.48f);
+    }
+    if(amount>0){
+     armVertex(x-side*5.95f,y,z,0,0,-1,0,root);
+     delta.x=mix(delta.x,armPoint.x,amount);delta.y=mix(delta.y,armPoint.y,amount);delta.z=mix(delta.z,armPoint.z,amount);
+    }
+    root.m_252922_().transformPosition(x/16,y/16,z/16,other);
+    delta.x-=other.x;delta.y-=other.y;delta.z-=other.z;
+    if(k>0){
+     var center=anchors[i][0];
+     delta.x-=center.x;delta.y-=center.y;delta.z-=center.z;
+    }
+   }
+  }
+  void stole(PoseStack.Pose root,VertexConsumer out,int light){
+   Mesh m=meshes[11];
+   var mat=root.m_252922_();var normal=root.m_252943_();
+   float flutter=.012f*(float)sin(fanTime*.115f);
+   for(int i=0,j=0,t=0;i<m.weight.length;i++,j+=8,t+=6){
+    float x=m.v[j],y=m.v[j+1],z=m.v[j+2],follow=m.weight[i],fall=m.edge[i],back=m.flow[i];
+    float s=x>0?1:-1;
+    float dx=fall*(wind*.38f+walk*.29f+lateral*.57f)+twist*z*fall;
+    float dy=fall*(-.42f*air-.14f*abs(trail)-raise*.5f+s*walk*.27f)+back*flutter;
+    float dz=fall*(.4f*swish+.25f*trail+.05f*s*wind+lean*.38f)+back*(.79f*drift+.12f*trail+flutter);
+    mat.transformPosition(x+dx,y+dy,z+dz,p);
+    var a=anchors[x>0?0:1];
+    float u=clamp(x*16-s*5.95f,-2.1f,2.1f),v=clamp(y*16-4.95f,-1.2f,1.2f),q=clamp(z*16,-2,1.75f);
+    float rotate=follow*follow;
+    p.x+=follow*a[0].x+rotate*(a[1].x*u+a[2].x*v+a[3].x*q);
+    p.y+=follow*a[0].y+rotate*(a[1].y*u+a[2].y*v+a[3].y*q);
+    p.z+=follow*a[0].z+rotate*(a[1].z*u+a[2].z*v+a[3].z*q);
+    normal.transform(m.v[j+5],m.v[j+6],m.v[j+7],n).normalize();
+    temp[t]=p.x;temp[t+1]=p.y;temp[t+2]=p.z;temp[t+3]=n.x;temp[t+4]=n.y;temp[t+5]=n.z;
+   }
+   emit(m,out,light,0);
+  }
+  void legs(PoseStack.Pose root,VertexConsumer out,int light,float stride,float speed,AbstractClientPlayer who){
+   Mesh m=meshes[12];
+   var mat=root.m_252922_();var nm=root.m_252943_();
+   boolean sit=who.m_20159_(),swim=who.m_6067_()||who.m_21255_();
+   float stepStrength=(sit||swim)?0:clamp(speed*1.6f,0,1);
+   float phase=stride*.6662f;
+   float sweep=(float)cos(phase)*stepStrength;
+   float rise=(float)sin(phase)*stepStrength;
+   for(int s=-1;s<=1;s+=2){
+    float heelLift=max(0,-s*rise);
+    float strideZ=-s*sweep;
+    float dz=strideZ*(strideZ>0?1.76f+.72f*run:1.23f+.31f*run);
+    float lift=heelLift*heelLift*(1.06f+.94f*run);
+    float tilt=heelLift*(.14f+.16f*run)*(.46f+.8f*strideZ);
+    float co=(float)cos(tilt),si=(float)sin(tilt);
+    for(int i=0,j=0,t=0;i<m.weight.length;i++,j+=8,t+=6){
+     float x=m.v[j]*16,y=m.v[j+1]*16,z=m.v[j+2]*16;
+     float thigh=clamp((y-12)/5.6f,0,1),calf=clamp((y-17.6f)/4.15f,0,1);
+     float knee=thigh*(1-calf);
+     float ankle=clamp((y-21)/.75f,0,1);
+     float turn=(co-1)*z+si*(y-22.4f);
+     float height=(co-1)*(y-22.4f)-si*z;
+     x+=s*(1.38f+.24f*stepStrength+.42f*thigh*(sit?1:0));
+     z+=dz*(.49f*knee+calf)-knee*heelLift*(.94f+.32f*run)+turn*ankle;
+     y+=height*ankle-lift*(.48f*knee+calf);
+     if(sit){z-=thigh*4.2f;y-=thigh*3.9f;}
+     else if(who.m_6047_()){z+=thigh*2.35f-knee*1.8f;y+=.37f*knee;}
+     else if(swim){z+=s*.8f*calf*(float)sin(fanTime*.3f);}
+     else if(run>0&&relax[0]&&relax[1]){y+=.047f*run*z*calf;}
+     mat.transformPosition(x/16,y/16,z/16,p);
+     nm.transform(m.v[j+5],co*m.v[j+6]-si*m.v[j+7],si*m.v[j+6]+co*m.v[j+7],n).normalize();
+     temp[t]=p.x;temp[t+1]=p.y;temp[t+2]=p.z;temp[t+3]=n.x;temp[t+4]=n.y;temp[t+5]=n.z;
+    }
+    emit(m,out,light,0);
+   }
+  }

@@ -1,0 +1,1 @@
+java -m jdk.compiler/com.sun.tools.javac.Main -d qa/test qa/Render.java && (cd qa && java -cp test Render) && convert qa/poses.png -crop 1560x430+0+0 -resize 1200x qa/tilt.jpg

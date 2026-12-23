@@ -1,0 +1,15 @@
+winter   18 panels   up to 53,326 generated quads before inherited meshes
+rose   18 panels   up to 60,670 generated quads before inherited meshes
+emerald   25 panels   up to 63,230 generated quads before inherited meshes
+celestial   35 panels   up to 63,803 generated quads before inherited meshes
+Built TEMP/candidate.jar
+Exercised winter with 59609 default quads
+Exercised rose with 66409 default quads
+Exercised emerald with 57505 default quads
+Exercised celestial with 63225 default quads
+Winter passed 32 loadouts upright and crouched, sprint grips, fan and return. Peak upright quads without fan: 59609
+Rose passed 16 settings upright and crouched, both sprint grips, veil, fan and catalog restoration
+Penelope passed blink, separate textures, all 16 fittings with capelet toggles upright and crouched, sprint grip, four fan poses and restoration
+Celestial passed blink, star pulses, 32 settings standing and crouched, both grips, fan poses and return. Peak without fan 63225 quads
+Built ./source/build/libs/Finest-Fashion-6.1.1-Forge-1.20.1.jar
+Published ./latest-jar/Finest-Fashion.jar

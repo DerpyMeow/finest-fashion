@@ -1,0 +1,11 @@
+from pathlib import Path
+p=Path('gown.py')
+s=p.read_text().replace('(.91,-.12),(.19,-1)','(.91,-.38),(.77,-1.86),(.25,-5.3),(.025,-5.93)')
+s=s.replace('1.0444','1.0444').replace('1.35*sin(t*2.53)+1.02*t**3+fold+.35*w','1.29*sin(t*2.53)+1.38*t**3+fold+w*(.63+.81*t)').replace('4.3*t+1.44*t*t+w*(.96+.39*t)','3.75*t+1.24*t*t+w*(.98+.41*t)').replace('9.68*t+.62*w*t','10.75*t+1.24*w*t')
+s=s.replace('row.append([x*side,y,z])','row.append([x*side,y,z])')
+s=s.replace('(-.51,.015,.015),(-.43,.68,.61),(-.17,1.26,1.19),(.19,1.69,1.54),(.59,1.93,1.83)','(-.42,.015,.015),(-.34,.68,.61),(-.14,1.23,1.19),(.16,1.63,1.54),(.39,1.819,1.76)')
+s=s.replace('1.93+.08*v+ridge','2.04+.16*v+ridge').replace('4.93+2.42*v+.46*sin(a)','4.89+2.12*v+.35*sin(a)').replace('2.48','2.48')
+s=s.replace('  grid(W,[sel-.018*dir,sel+.059*dir],gold)','  grid(W,[sel-.055*dir,sel+.048*dir],gold)').replace('  ornate=sel+.095*dir','  ornate=sel+.088*dir')
+s=s.replace('grid(W,[(ornate+.026*bulge)[a:b+1],(ornate+.166*dir+.026*bulge)[a:b+1]],hem)','grid(W,[(ornate+.026*bulge)[a:b+1],(ornate+.166*dir+.026*bulge)[a:b+1]],diadem)')
+s=s.replace(' grid(W,np.array(ends)[:,-2:],hem)','')
+p.write_text(s)

@@ -1,0 +1,22 @@
+def cascade(train=0):
+    # One continuous panel per side with three folded returns. Each tuck flattens
+    # into the brocade along the upper edge and both ends of the drape.
+    for side in (-1,1):
+        u,t=np.meshgrid(np.linspace(0,1,47),np.linspace(0,1,40))
+        k=3*t
+        a=.94+.52*t+1.93*u-.35*t*u+.12*sin(pi*u)*sin(3.6*t)
+        fullness=sin(pi*u)**.61
+        top=9.67+1.09*u+1.61*sin(pi*u)
+        drop=8.85+1.23*u+1.91*sin(pi*u)
+        phase=TAU*k+.42*sin(3*pi*u+.3*t)-.22*u
+        flow=sin(pi*t)**.48*fullness
+        y=top+drop*t+flow*(.88*sin(phase-.87)+.19*sin(2*phase+.32)+.34*sin(TAU*3*u+.73*t))
+        h=np.clip((y-9.42)/13.28,0,1)
+        base=.234+.91*h+.33*sin(pi*h)*sin(4*a+.8*h)**2
+        edge=np.clip(u*9,0,1)*np.clip((1-u)*8,0,1)
+        d=base-.23+.34*edge+.51*fullness+.24*t
+        d+=flow*(.44*cos(phase-.84)+.16*sin(phase*2)+.16*cos(20*u+4*t))
+        d+=.102*sin(32*u+3*t)*fullness-.36*(1-t)**8
+        p=shape(side*a,y,d,train)
+        yield 'night',grid(p,reverse=side<0)
+        yield 'ink',tube(p[-1],.048,5)

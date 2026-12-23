@@ -1,0 +1,34 @@
+  // Capture the elbow from the same blended pose used for the sleeve.
+  void anchor(int i,PoseStack.Pose pose,PoseStack.Pose base){
+   float x=(i==0?5.95f:-5.95f)/16, y=5.72f/16;
+   Vector3f delta=elbows[i];
+   pose.m_252922_().transformPosition(x,y,0,delta);
+   if(soft>0&&relax[i]&&amount<1){
+    base.m_252922_().transformPosition(x+(i==0?1:-1)*(y-.1f)*.041f,y-(y-.1f)*.034f,-(y-.1f)*.13f,other);
+    delta.x=mix(delta.x,other.x,.48f);delta.y=mix(delta.y,other.y,.48f);delta.z=mix(delta.z,other.z,.48f);
+   }
+   if(amount>0){
+    armVertex(0,5.72f,0,0,0,-1,.45f,base);
+    delta.x=mix(delta.x,armPoint.x,amount);delta.y=mix(delta.y,armPoint.y,amount);delta.z=mix(delta.z,armPoint.z,amount);
+   }
+   base.m_252922_().transformPosition(x,y,0,other);
+   delta.x-=other.x;delta.y-=other.y;delta.z-=other.z;
+  }
+  void stole(PoseStack.Pose root,VertexConsumer out,int light){
+   Mesh m=meshes[11];
+   var mat=root.m_252922_();var normal=root.m_252943_();
+   float flutter=.012f*(float)sin(fanTime*.115f);
+   for(int i=0,j=0,t=0;i<m.weight.length;i++,j+=8,t+=6){
+    float x=m.v[j],y=m.v[j+1],z=m.v[j+2],follow=m.weight[i],fall=m.edge[i],back=m.flow[i];
+    float s=x>0?1:-1;
+    float dx=fall*(wind*.41f+walk*.45f+lateral*.66f)+twist*z*fall;
+    float dy=fall*(-.38f*air-.14f*abs(trail)-raise*.5f+s*walk*.27f)+back*flutter;
+    float dz=fall*(.35f*swish+.24f*trail+.05f*s*wind+lean*.38f)+back*(.086f*trail+flutter);
+    mat.transformPosition(x+dx,y+dy,z+dz,p);
+    Vector3f elbow=elbows[x>0?0:1];
+    normal.transform(m.v[j+5],m.v[j+6],m.v[j+7],n).normalize();
+    temp[t]=p.x+follow*elbow.x;temp[t+1]=p.y+follow*elbow.y;temp[t+2]=p.z+follow*elbow.z;
+    temp[t+3]=n.x;temp[t+4]=n.y;temp[t+5]=n.z;
+   }
+   emit(m,out,light,0);
+  }

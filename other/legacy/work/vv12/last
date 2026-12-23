@@ -1,0 +1,29 @@
+from pathlib import Path
+s=Path('oldends').read_text()
+s=s.replace('r=1.68+.68*b**.68','r=1.74+.91*b**.68').replace('3.63+2.88*v','3.56+2.93*v')
+s=s.replace('  for a in np.linspace(0,2.40,25):','  for a in np.linspace(0,2.23-.75*smooth((v-.43)/.57),25):')
+s=s.replace('line[:,0]','line[:,0]').replace('*(1-.17*k)','*(1-.08*k)')
+s=s.replace('width=(1.27+.35*sin(pi*t)+.09*cos(3*pi*t))*(.66+.34*min(1,(1-t)*11)**.54)','width=(1.53+.76*sin(pi*t)+.09*cos(3*pi*t))*(.93+.07*min(1,(1-t)*11)**.54)')
+s=s.replace('ripple=1+.103*cos(5*a+.95*t)+.049*sin(8*a-2.1*t)','ripple=1+.086*cos(5*a+1.55*t)+.072*sin(8*a-1.9*t)')
+s=s.replace('cx=8.28+.24*smooth(t*2.3)+.35*t+.23*sin(t*4.3)','cx=7.85+.42*smooth(t*2.3)+.25*t+.48*sin(t*4.3)')
+s=s.replace('x=s*(cx+width*ripple*u*(1-.48*max(0,-u))+.14*cos(2*a+.34))','x=s*(cx+width*ripple*u*(1-.23*max(0,-u))+.12*cos(2*a+.34))')
+s=s.replace('y=4.57+9.15*t+.45*sin(a+.56)*t+.38*u-.36*cos(a*2)*(1-t)','y=4.31+8.44*t+.44*sin(a+.56)*t-.89*u*t+.26*u-.23*cos(a*2)*(1-t)+.38*sin(3*a)*t')
+s=s.replace('z=-.87+.91*t+1.75*t*t+width*(1.16+.42*t)*ripple*f+.51*u*sin(3*t)','''z=-1.23+.61*t+.46*t*t+width*(.71-.38*t)*ripple*f+1.58*u+.36*cos(4*a+1.55*t)+.27*sin(6*a-t)
+   # Fold the inner return tightly around the glove, leaving the hand free.
+   if x*s<7.52:
+    z=min(z,-1.47-1.18*(7.52-abs(x)))''')
+s=s.replace('end=c+.065*(end-c);end[:,1]+=(-.27 if n==0 else .10)','end=c+(.21 if n==0 else .87)*(end-c);end[:,1]+=(-.32 if n==0 else -.13)')
+s=s.replace('else:rows.append(end);w.append(w[-1])','''else:
+   rows.append(end);w.append(w[-1])
+   closing=end.copy();closing[:,2]=-1.23+.61+.46+1.58*(s*closing[:,0]-8.0)/1.4
+   closing[:,1]-=.25;rows.append(closing);w.append(w[-1])''')
+Path('extras.py').write_text(s)
+s=Path('test1').read_text().replace('dx+=s*cuff*bend*inside*(.014f+.018f*open);','dx+=s*cuff*bend*inside*(.023f+.019f*open);').replace('dz+=cuff*bend*(.009f+.007f*veil);','dz-=cuff*bend*(.001f+.016f*veil);')
+s=s.replace('    mat.transformPosition(x+dx,y+dy,z+dz,p);','''    if(Events.crimson && fall>0){
+     float inside=ease((7.85f-s*x*16)/1.98f);
+     float sweep=ease((16*y-5.2f)/2.2f);
+     dz-=inside*sweep*(.038f+.088f*run);
+     dx+=s*inside*sweep*(.041f+.047f*run);
+    }
+    mat.transformPosition(x+dx,y+dy,z+dz,p);''')
+Path('Rudbeckia.java').write_text(s)

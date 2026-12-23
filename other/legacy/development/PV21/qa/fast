@@ -1,0 +1,13 @@
+set -e
+python - <<'PY'
+import wardrobe as w
+from pathlib import Path
+from zipfile import ZipFile
+with ZipFile('../Manhwa-Wardrobe-PE1.1-Forge-1.20.1.jar') as z:
+ content={i:tuple(z.read('assets/rudbeckia/wardrobe/'+i+'.'+ext) for ext in ['bin','png']) for i in ('winter','rose','emerald')}
+content.update(w.collect(['outfits/pv2/celestial.json']))
+cl=Path('qa/classes')
+if not cl.exists(): cl=w.compile_sources(Path('qa').resolve())
+w.package(content,cl,'qa/t.jar')
+PY
+bash qa/see

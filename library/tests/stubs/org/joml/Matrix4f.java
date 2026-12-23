@@ -1,0 +1,1 @@
+package org.joml; public class Matrix4f { public Vector3f transformPosition(float x,float y,float z,Vector3f v){v.x=x;v.y=y;v.z=z;return v;} }

@@ -1,0 +1,28 @@
+  assert d.grips[0]==1&&d.grips[1]==1&&d.run==1;
+  Events.stoleKey.clicks++;
+  for(int i=0;i<12;i++){p.z+=.283;step();render(false);}
+  assert Events.stole;shot("both");
+  Events.fanKey.clicks++;
+  for(int i=0;i<14;i++){p.z+=.29;step();render(i>0);}
+  assert d.arm==-1&&d.grips[0]==1&&d.grips[1]==0&&d.open==0;
+  shot("fanrun");
+  p.run=false;
+  for(int i=0;i<18;i++){step();render(true);}
+  assert d.open==1&&d.wave==1&&d.grips[0]==0&&d.grips[1]==0;
+  shot("stolefan");
+  Events.poseKey.clicks=3;
+  for(int i=0;i<14;i++){step();render(true);}
+  assert d.veil==1;
+  shot("stolecover");
+  Events.fanKey.clicks++;
+  for(int i=0;i<14;i++)step();
+  render(false);shot("stole");
+  p.run=true;p.main.empty=false;
+  for(int i=0;i<16;i++){p.z+=.287;step();render(false);}
+  assert d.grips[1]==0&&d.grips[0]==1;
+  shot("item");
+  p.off.empty=false;step();render(false);
+  assert d.grips[0]==0&&d.grips[1]==0;
+  p.main.empty=true;p.off.empty=true;
+  Events.stoleKey.clicks++;for(int i=0;i<16;i++){p.z+=.287;step();render(false);}
+  assert !Events.stole;

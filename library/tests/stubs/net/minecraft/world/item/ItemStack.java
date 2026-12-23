@@ -1,0 +1,1 @@
+package net.minecraft.world.item; public class ItemStack {public boolean empty=true;public boolean m_41619_(){return empty;}}

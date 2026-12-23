@@ -1,0 +1,7 @@
+exec(open('../ruby31/geometrycheck').read().split("for f in ['stole'")[0])
+for f in ['still','run','stole','fanrun','stolecover','stolefan','both','item','turn']:
+ f+='.bin'
+ n,m,st,n1,n2,n3=np.fromfile(f,'>i4',count=6)
+ v=np.fromfile(f,'>f4',offset=24,count=n*8).reshape(-1,4,8)[:,:,:3].astype(float)
+ e=m-st;b=e-n1-n2-n3; grand=v[b:e]
+ print(f,'shoe',count(v[b-698:b],grand),'stole',count(v[e:],grand) if st else 0, 'hair',count(v[2263+2830+48+5384+384:2263+2830+48+5384+384+2656],grand),'arms',count(v[2263+2830+48+5384+384+2656:b-698],grand))

@@ -1,0 +1,1 @@
+package dev.mian.ronova.net; public record AbilityRequestPayload(net.minecraft.resources.ResourceLocation id,boolean release){}

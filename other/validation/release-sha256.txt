@@ -1,0 +1,2 @@
+4caf90a393fb13f5ffdcf1dc391186c02e97be8926174a57bbc774a756a8df61  Finest-Fashion.jar
+764c80e1624ca4ad3c4fd2fd8c8aeef3718a0d1c4ed1d22eceb6c15ad4e49b80  Manhwa-Wardrobe-PV2.1-Forge-1.20.1.jar

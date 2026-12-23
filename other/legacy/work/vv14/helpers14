@@ -1,0 +1,19 @@
+  // Fixed buffers. Support planes cover the front and flanks of the animated skirt.
+  static final float[] ax={0,.38268343f,.70710678f,.9238795f,1};
+  final float[] outline=new float[2*32*5];
+  final float[] furPose=new float[2*6];
+  void skirtPoint(float x,float y,float z){
+   if(z>.15f||y<.54f||y>1.43f)return;
+   int h=(int)clamp(32*y-16,0,29),a=(x<0?160:0)+h*5;
+   x=abs(x);
+   for(int k=0;k<5;k++,a++){
+    float d=ax[k]*x-ax[4-k]*z;
+    outline[a]=max(outline[a],d);
+    outline[a+5]=max(outline[a+5],d);
+    outline[a+10]=max(outline[a+10],d);
+   }
+  }
+  void prepareFur(float f){
+   java.util.Arrays.fill(outline,0);
+   for(int i=0;i<12;i++)furPose[i]=Events.motion.fur[i].at(f);
+  }

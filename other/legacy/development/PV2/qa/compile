@@ -1,0 +1,3 @@
+set -e
+java -m jdk.compiler/com.sun.tools.javac.Main -encoding UTF-8 -source 17 -target 17 -Xlint:-options -d qa/classes $(find tests src -name '*.java')
+java -m jdk.compiler/com.sun.tools.javac.Main -cp qa/classes -d qa/test qa/{Render,WinterCheck}.java

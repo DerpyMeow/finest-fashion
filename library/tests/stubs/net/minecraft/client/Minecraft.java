@@ -1,0 +1,1 @@
+package net.minecraft.client; public class Minecraft{static Minecraft instance=new Minecraft(); public net.minecraft.client.player.LocalPlayer f_91074_=new net.minecraft.client.player.LocalPlayer(); public static Minecraft m_91087_(){return instance;}public Options f_91066_=new Options();}

@@ -1,0 +1,27 @@
+    if(slot==5||slot==8){
+     float x=v[i*8]*16,z=v[i*8+2]*16;
+     float a=(float)atan2(abs(x)*.78f,-z+.09f*(y-9));
+     float dist=a-1.072f;
+     float central=(float)exp(-dist*dist*6.1);
+     float ridge=(float)cos(dist*18+.14f*(y-13));
+     float front=ease((1.84f-a)/1.56f);
+     float bottom=ease((y-12.4f)/9.5f);
+     float pinch=(float)exp(-.098f*(y-13)*(y-13))*ease((y-10.1f)/2.36f);
+     float fold=.72f+.28f*ridge;
+     float pull=central*pinch;
+     int j=6*i;
+     gather[j]=pull*(.53f+.33f*ridge)+central*bottom*(.45f*ridge-.37f);
+     gather[j+1]=central*ease((y-10.18f)/3.75f)*(2.65f+.53f*ridge)+bottom*front*(1.27f+.31f*ridge);
+     gather[j+2]=pull*(1.08f+.37f*ridge)+bottom*front*(.4f+.48f*ridge);
+     gather[j+3]=ease(.5f+x*.145f);
+     gather[j+4]=central*(bottom+.47f*pinch);
+     gather[j+5]=central*fold*ease((y-10.3f)/2.3f);
+    }
+    if(slot==11){
+     float x=abs(v[i*8]*16),z=v[i*8+2]*16;
+     float hanging=ease((y-7f)/9f);
+     weight[i]=ease((x-2.9f)/2.62f)*(1-.68f*hanging);
+     edge[i]=hanging;
+     flow[i]=ease((z-1)/4f)*(1-.74f*weight[i]);
+     continue;
+    }

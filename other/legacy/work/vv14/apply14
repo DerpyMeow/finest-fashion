@@ -1,0 +1,35 @@
+from pathlib import Path
+s=Path('../vv14c/Rudbeckia.java').read_text()
+s=s.replace('  void reset(AbstractClientPlayer p){',Path('motion14').read_text()+'  void reset(AbstractClientPlayer p){\n   resetFur();')
+s=s.replace('if(dx*dx+dz*dz>2.25||abs(dy)>2.6){','if(dx*dx+dz*dz>2.25||abs(dy)>2.6){resetFur();')
+s=s.replace('   oldCarry=carry;', '   tickFur(trail,lateral,spinStep,lift.value);\n   oldCarry=carry;')
+s=s.replace('  void crimsonWrap(',Path('helpers14').read_text()+'  void crimsonWrap(')
+s=s.replace('    trainLag=clamp','    if(furOn())prepareFur(f);\n    trainLag=clamp')
+s=s.replace('      if(!Events.wearingGrand()&&!Events.crimson)base.', '      if(furOn()&&(slot==5||slot==8))skirtPoint(x+w*dx,y+w*dy,z+w*dz);\n      if(!Events.wearingGrand()&&!Events.crimson)base.')
+s=s.replace('   float swing=.018f*(float)sin(fanTime*.097f);','   float breath=(float)sin(fanTime*.097f);')
+a=s.index('    float dx=fall*',s.index('  void crimsonWrap'))
+b=s.index('    dy-=.031f*elbow',a)
+s=s[:a]+'''    float grip=furGrip[ix]*grips[ix];
+    float dx=back*rearSwing*.18f+side*(.035f*fan*front);
+    float dy=fall*(-.39f*air-raise*.30f-.015f*run)
+             +drop*(1-elbow)*(.80f-.49f*fall-.31f*back)-.044f*grip*front*ease((y-.43f)/.23f);
+    float dz=back*(.052f*trail+.049f*drift+.18f*lean);
+    dx+=side*drape*(drop*.32f+.018f*run);
+    dz-=front*(.41f*drop)*drape;
+'''+s[b:]
+a=s.index('    // Ease the inside')
+b=s.index('    mat.transformPosition',a)
+s=s[:a]+Path('rot14').read_text()+s[b:]
+s=s.replace('    normal.transform(m.v[j+5],m.v[j+6],m.v[j+7],n).normalize();','    normal.transform(nx,ny,nz,n).normalize();',1)
+s=s.replace('     if(carry<1){','     if(carry<1&&!furOn()){')
+s=s.replace('   float spread=.09f+1.117f*open;','   float spread=.09f+1.117f*open;\n   float fanScale=furOn()?ease(carry):1;')
+s=s.replace('(hx+ox)/16+u,(handY+oy)/16+vy,(hz+oz)/16+vz','hx/16+fanScale*(ox/16+u),handY/16+fanScale*(oy/16+vy),hz/16+fanScale*(oz/16+vz)')
+s=s.replace('     root.m_252922_().transformPosition(hx/16+fanScale','     if(!furOn())root.m_252922_().transformPosition((hx+ox)/16+u,(handY+oy)/16+vy,(hz+oz)/16+vz,p);\n     else root.m_252922_().transformPosition(hx/16+fanScale')
+s=s.replace('   float f=fan/amount;', '''   if(wrap){
+    fanX-=side*(.54f+.20f*run);
+    fanY-=.31f+.38f*run;
+    fanZ-=.42f+.32f*run;
+   }
+   float f=fan/amount;''')
+s=s.replace('-.62f*close;', '-.92f*close-.14f*step*16*close;').replace('-.22f*close-.47f*walk;', '-.38f*close-.78f*walk;')
+Path('Rudbeckia.java').write_text(s)

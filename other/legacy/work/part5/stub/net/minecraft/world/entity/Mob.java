@@ -1,0 +1,1 @@
+package net.minecraft.world.entity; public class Mob extends LivingEntity {public boolean noAI;public void m_21557_(boolean b){noAI=b;}}

@@ -1,0 +1,75 @@
+from pathlib import Path
+s=Path('../vv14b/Rudbeckia.java').read_text()
+s=s.replace('  void prepareArm(int i){','''  final float[] furGrip=new float[2], palmX=new float[2], palmY=new float[2], palmZ=new float[2];
+  boolean furOn(){return Events.crimson&&Events.crimsonStole;}
+  void prepareArm(int i){''')
+s=s.replace('   float take=grips[i];','   float take=furOn()?0:grips[i];')
+s=s.replace('   amount=clamp(take+fan+support,0,1);','''   furGrip[i]=support;
+   amount=clamp(take+fan+support,0,1);''')
+a=s.index('    float balance=')
+b=s.index('   float r=side;',a)
+s=s[:a]+'''    float close=grips[i];
+    float balance=.078f*(float)sin(fanTime*.098f)+walk*side*1.62f;
+    // The two palm targets are also the pins on the fur's inner edge.
+    palmX[i]=side*(2.24f+.045f*side-.22f*close+.36f*walk);
+    palmY[i]=7.52f+.18f*side+balance-.62f*close;
+    palmZ[i]=-5.72f+.04f*side-.22f*close-.47f*walk;
+    float h=support/amount;
+    hx+=h*(palmX[i]-restX);
+    hy+=h*(palmY[i]-restY);
+    hz+=h*(palmZ[i]-restZ);
+   }
+'''+s[b:]
+s=s.replace('   float l=(float)sqrt(dx*dx+dy*dy+dz*dz);','   float l=(float)sqrt(dx*dx+dy*dy+dz*dz);')
+s=s.replace('    float fan=side==arm?carry:0,hold=grips[ix];','    float fan=side==arm?carry:0,hold=0;')
+s=s.replace('    normal.transform(m.v[j+5]', '''    if(furGrip[ix]>0&&front>0){
+     float u=abs(x)*16-3.20f,v=16*y-7.94f,h=16*z+5.96f;
+     float pin=furGrip[ix]*front*ease(1.42f-(u*u*.116f+v*v*.078f+h*h*.155f));
+     if(pin>0){
+      float squeeze=.72f-.14f*grips[ix];
+      float px=palmX[ix]+side*(.86f+u*.88f);
+      float py=palmY[ix]+shoulderDrop+.10f+v*.94f;
+      float pz=palmZ[ix]-.12f+h*squeeze;
+      mat.transformPosition(px/16,py/16,pz/16,other);
+      p.x+=pin*(other.x-p.x);p.y+=pin*(other.y-p.y);p.z+=pin*(other.z-p.z);
+     }
+    }
+    normal.transform(m.v[j+5]''',1)
+s=s.replace('if(mesh.gather!=null&&(grips','if(!furOn()&&mesh.gather!=null&&(grips').replace('float hold=mesh.gather','float hold=furOn()?0:mesh.gather')
+s=s.replace('     if(carry>.02f&&(k==3?1:-1)==arm)drawFan','''     if(furGrip[k-3]>.001f)thumb(k-3,root,buf,light);
+     if(carry>.02f&&(k==3?1:-1)==arm)drawFan''')
+a=s.index('  void crimsonWrap(')
+s=s[:a]+'''  // Rounded thumb against the nap. Precompute once in palm space.
+  static final float[] curl=makeCurl();
+  static float[] makeCurl(){
+   float[] x={.08f,.24f,.46f,.77f,1.04f,1.19f,1.25f};
+   float[] z={-.38f,-.68f,-.94f,-1.08f,-1.08f,-1.02f,-.98f};
+   float[] w={.04f,.35f,.34f,.31f,.27f,.17f,.008f};
+   float[] a=new float[6*10*4*6];int n=0;
+   for(int j=0;j<6;j++)for(int k=0;k<10;k++)for(int c=0;c<4;c++){
+    int t=j+(c==1||c==2?1:0);
+    double angle=2*PI*(k+(c>1?1:0))/10;
+    int lo=max(0,t-1),hi=min(6,t+1);
+    float dx=x[hi]-x[lo],dz=z[hi]-z[lo],inv=1/(float)sqrt(dx*dx+dz*dz);
+    float nx=-dz*inv*(float)sin(angle),ny=(float)cos(angle),nz=dx*inv*(float)sin(angle);
+    a[n++]=x[t]+w[t]*nx;a[n++]=-.13f-.036f*t+w[t]*ny;a[n++]=z[t]+w[t]*nz;
+    a[n++]=nx;a[n++]=ny;a[n++]=nz;
+   }
+   return a;
+  }
+  void thumb(int ix,PoseStack.Pose root,VertexConsumer buf,int light){
+   float side=ix==0?1:-1,scale=ease(furGrip[ix]);
+   for(int i=0;i<curl.length;i+=6){
+    int j=side>0?i:(i/24)*24+18-i%24;
+    float x=hx+scale*side*curl[j],y=hy+scale*curl[j+1]+shoulderDrop,z=hz+scale*curl[j+2];
+    root.m_252922_().transformPosition(x/16,y/16,z/16,p);
+    root.m_252943_().transform(side*curl[j+3],curl[j+4],curl[j+5],n).normalize();
+    buf.m_5954_(p.x,p.y,p.z,1,1,1,1,.32f+.10f*curl[j],(Events.gloves?.37f:.12f)+.08f*curl[j+1],light*0+655360,light,n.x,n.y,n.z);
+   }
+  }
+'''+s[a:]
+s=s.replace('light*0+655360','655360')
+Path('Rudbeckia.java').write_text(s)
+p=Path('VVCheck.java')
+s=Path('../vv14b/VVCheck.java').read_text().replace('   assert emitted==expected','   for(float hand:d.furGrip)if(hand>.001f)expected+=Dress.curl.length/6;\n   assert emitted==expected')
+p.write_text(s)

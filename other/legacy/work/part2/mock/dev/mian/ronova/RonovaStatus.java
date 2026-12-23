@@ -1,0 +1,1 @@
+package dev.mian.ronova; public class RonovaStatus {public static boolean is(net.minecraft.server.level.ServerPlayer p){return p.authorized;}}

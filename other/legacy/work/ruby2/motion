@@ -1,0 +1,19 @@
+  static final KeyMapping fanKey=new KeyMapping("key.rudbeckia.fan",86,"key.categories.rudbeckia");
+  static final KeyMapping poseKey=new KeyMapping("key.rudbeckia.pose",66,"key.categories.rudbeckia");
+  static boolean worn,fan;
+  static int pose;
+  static AbstractClientPlayer last;
+  static final Motion motion=new Motion();
+  @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
+   if(e.phase!=TickEvent.Phase.END)return;
+   Minecraft client=Minecraft.m_91087_();
+   AbstractClientPlayer p=client.f_91074_;
+   if(p!=last){
+    if(p==null||last==null){worn=false;fan=false;pose=0;}
+    last=p; motion.reset(p);
+   }
+   while(toggle.m_90859_())if(p!=null){worn=!worn;motion.reset(p);}
+   while(fanKey.m_90859_())if(worn)fan=!fan;
+   while(poseKey.m_90859_())if(worn&&fan)pose=(pose+1)%4;
+   if(p!=null&&worn)motion.tick(p);
+  }

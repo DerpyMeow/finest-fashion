@@ -1,0 +1,14 @@
+set -e
+python package.py
+jar=../../Rudbeckia-4.2.1-Forge-1.20.1.jar
+java -ea -Xverify:all -cp "$jar:test" dev.rubydress.Check
+java -ea -Xverify:all -Dinspect=1 -Dgrand=true -cp "$jar:test" dev.rubydress.Check
+python - <<'PY'
+import zipfile,pathlib
+for f in pathlib.Path('.').glob('*.bin'):
+ assert f.read_bytes()==(pathlib.Path('../ruby42')/f).read_bytes(),f
+print('V4.2 pose comparisons passed')
+with zipfile.ZipFile('../../Rudbeckia-4.2.0-Forge-1.20.1.jar') as a,zipfile.ZipFile('../../Rudbeckia-4.2.1-Forge-1.20.1.jar') as b:
+ print([f for f in a.namelist() if a.read(f)!=b.read(f)])
+ assert b'version="4.2.1"' in b.read('META-INF/mods.toml')
+PY

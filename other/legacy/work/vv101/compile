@@ -1,0 +1,6 @@
+set -e
+python fixtures.py
+javac17(){ java -m jdk.compiler/com.sun.tools.javac.Main -source 17 -target 17 -Xlint:-options "$@"; }
+javac17 -d test $(find stubs -name '*.java')
+javac17 -cp test -d out Rudbeckia.java
+javac17 -cp out:test -d test Check.java

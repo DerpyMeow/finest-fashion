@@ -1,0 +1,33 @@
+# Overlapping guard tufts, compressed at elbow, following the nap toward each tip.
+normals=vert[:,5:].reshape(surface.shape)
+rng=np.random.default_rng(145)
+data=[vert];faces=[quads];ws=[weights.reshape(-1,3)]
+offset=len(vert)
+for side in [-1,1]:
+ for i in range(16,74,2):
+  for k in range(9):
+   row=75+side*(i+rng.uniform(-.85,.85))
+   col=(k*32/9+rng.uniform(-.87,.87)+i*.66)%32
+   r=int(row); c=int(col);a=row-r;b=col-c
+   def on(arr):
+    line=arr[r]*(1-a)+arr[r+1]*a
+    return line[c]*(1-b)+line[c+1]*b
+   n=unit(on(normals));root=on(surface)
+   if n[2]>.53 and i<51:continue
+   along=unit(surface[r+1,c]-surface[r-1,c])*side
+   across=unit(np.cross(n,along))
+   flow=unit(along+across*rng.uniform(-.32,.32)+[0,.42,0])
+   size=rng.uniform(.57,1.06)*(.80 if i<34 else 1)
+   width=rng.uniform(.15,.32)*min(1,(78-i)/12)
+   lift=rng.uniform(.13,.32)*(.80 if i<34 else 1)
+   patch=[]
+   for t,d,h in [(0,.92,-.079),(.51,.81,.56*lift),(1,.026,lift)]:
+    patch.append([root+flow*size*t+across*width*d*sg+n*(h-.052*abs(sg)*d) for sg in [-1,0,1]])
+   grid(91,patch,0,x=np.clip((col+np.array([-.8,0,.8]))/32,0,1),y=np.clip((row+side*np.array([0,1.2,2.4]))/150,0,1))
+   vtx,idx=P[91].pop()
+   vtx[:,5:]=unit(.82*n+.18*vtx[:,5:])
+   data.append(vtx);faces.append(idx+offset);offset+=len(vtx)
+   ws.append(np.tile(on(weights),(9,1)))
+vert=np.concatenate(data);quads=np.concatenate(faces);weights=np.concatenate(ws)
+assert len(vert)<65536 and quads.max()<len(vert)
+vert[:,:3]/=16

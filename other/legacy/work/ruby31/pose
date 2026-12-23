@@ -1,0 +1,88 @@
+  float trail,lateral,twist,swish,overturn,air;
+  float carry,open,veil,wave,fanTime,soft;
+  int arm;
+  final float[] upper=new float[12],lower=new float[12];
+  final Vector3f armPoint=new Vector3f(),armNormal=new Vector3f();
+  float hx,hy,hz;
+  void animate(AbstractClientPlayer player,float f,float time,float speed){
+   var m=Events.motion;
+   f=clamp(f,0,1);
+   trail=clamp(m.back.at(f),-3,6)/16;
+   swish=clamp(m.silk.at(f),-3,6.7f)/16;
+   lateral=m.side.at(f)/16;twist=m.spin.at(f);overturn=m.turn.at(f);air=m.lift.at(f)/16;
+   open=ease(mix(m.oldOpen,m.open,f));veil=ease(mix(m.oldVeil,m.veil,f));wave=ease(mix(m.oldWave,m.wave,f));
+   arm=m.hand;fanTime=time;
+   boolean action=busy(player);
+   carry=(arm==0||action||arm!=freeHand(player))?0:ease(mix(m.oldCarry,m.carry,f));
+   soft=(action||player.m_20159_()||player.m_6047_()||player.m_6067_()||player.m_21255_())?0:1;
+   if(player.m_6067_()||player.m_21255_())carry=0;
+   if(carry>0)positionHand();
+  }
+  // Rotation taking the downward sleeve axis onto a unit bone.
+  void bone(float[] a,float x,float y,float z,float dx,float dy,float dz,float baseY){
+   float length=(float)sqrt(dx*dx+dy*dy+dz*dz);
+   dx/=length;dy/=length;dz/=length;
+   float q=1/(1+dy);
+   a[0]=1-dx*dx*q;a[1]=dx;a[2]=-dx*dz*q;
+   a[3]=-dx;a[4]=dy;a[5]=-dz;
+   a[6]=a[2];a[7]=dz;a[8]=1-dz*dz*q;
+   a[9]=x-dx*baseY;a[10]=y-dy*baseY;a[11]=z-dz*baseY;
+  }
+  void positionHand(){
+   float r=arm,osc=wave*(float)sin(fanTime*.39f);
+   hx=r*(3.42f-1.15f*open-.85f*veil+.16f*osc);
+   hy=8.33f-2.52f*open-3.10f*veil+.16f*osc+.055f*(float)sin(fanTime*.13f);
+   hz=-4.42f-1.48f*open-.38f*veil+.26f*osc;
+   float sx=5.95f*r,sy=1.05f;
+   float dx=hx-sx,dy=hy-sy,dz=hz;
+   float l=(float)sqrt(dx*dx+dy*dy+dz*dz);
+   dx/=l;dy/=l;dz/=l;
+   float along=(l*l+4.67f*4.67f-5.38f*5.38f)/(2*l);
+   float out=(float)sqrt(max(0,4.67f*4.67f-along*along));
+   float dot=.47f*r*dx+dy;
+   float ux=.47f*r-dx*dot,uy=1-dy*dot,uz=-dz*dot;
+   out/=sqrt(ux*ux+uy*uy+uz*uz);
+   float ex=sx+along*dx+out*ux,ey=sy+along*dy+out*uy,ez=along*dz+out*uz;
+   bone(upper,sx,sy,0,ex-sx,ey-sy,ez,sy);
+   bone(lower,ex,ey,ez,hx-ex,hy-ey,hz-ez,5.72f);
+  }
+  float rot(float[] a,int i,float x,float y,float z){return a[i]*x+a[i+1]*y+a[i+2]*z;}
+  void armVertex(float x,float y,float z,float nx,float ny,float nz,float w,PoseStack.Pose base){
+   float vx=mix(rot(upper,0,x,y,z)+upper[9],rot(lower,0,x,y,z)+lower[9],w);
+   float vy=mix(rot(upper,3,x,y,z)+upper[10],rot(lower,3,x,y,z)+lower[10],w);
+   float vz=mix(rot(upper,6,x,y,z)+upper[11],rot(lower,6,x,y,z)+lower[11],w);
+   base.m_252922_().transformPosition(vx/16,vy/16,vz/16,armPoint);
+   base.m_252943_().transform(mix(rot(upper,0,nx,ny,nz),rot(lower,0,nx,ny,nz),w),
+     mix(rot(upper,3,nx,ny,nz),rot(lower,3,nx,ny,nz),w),mix(rot(upper,6,nx,ny,nz),rot(lower,6,nx,ny,nz),w),armNormal);
+  }
+  void drawFan(PoseStack.Pose root,PoseStack.Pose wrist,VertexConsumer out,int light){
+   float r=arm;
+   float angle=-r*(1.16f-.79f*open-.16f*veil);
+   float tilt=wave*.34f*(float)sin(fanTime*.39f)+.055f;
+   float ct=(float)cos(tilt),st=(float)sin(tilt);
+   float spread=.063f+1.144f*open;
+   wrist.m_252922_().transformPosition(r*5.95f/16,11.1f/16,0,other);
+   for(int k=9;k<11;k++){
+    Mesh mesh=meshes[k];float[] v=mesh.v;
+    for(int j=0,t=0;j<v.length;j+=8,t+=6){
+     float x=v[j],y=v[j+1],z=v[j+2];
+     float a=angle;
+     if(k==9){a+=x*16*spread;x=0;}
+     float co=(float)cos(a),si=(float)sin(a);
+     float u=x*co-y*si,b=y*co+x*si;
+     float vy=b*ct-z*st,vz=b*st+z*ct;
+     float ox=-r*.52f,oy=-.2f,oz=-1.04f;
+     root.m_252922_().transformPosition((hx+ox)/16+u,(hy+oy)/16+vy,(hz+oz)/16+vz,p);
+     if(carry<1){
+      root.m_252922_().transformPosition(hx/16f,hy/16f,hz/16f,armPoint);
+      p.x+=(other.x-armPoint.x)*(1-carry);p.y+=(other.y-armPoint.y)*(1-carry);p.z+=(other.z-armPoint.z)*(1-carry);
+     }
+     float nx=v[j+5],ny=v[j+6],nz=v[j+7];
+     if(k==9){nx*=.24f;ny=0;nz=-1;}
+     float dy=ny*co+nx*si;
+     root.m_252943_().transform(nx*co-ny*si,dy*ct-nz*st,dy*st+nz*ct,n).normalize();
+     temp[t]=p.x;temp[t+1]=p.y;temp[t+2]=p.z;temp[t+3]=n.x;temp[t+4]=n.y;temp[t+5]=n.z;
+    }
+    emit(mesh,out,light,0);
+   }
+  }

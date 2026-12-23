@@ -1,0 +1,1 @@
+package dev.mian.ronova.client.fx; public class FxTypes {public static boolean shadowPass(){return false;} public static net.minecraft.client.renderer.RenderType glowAdd(net.minecraft.resources.ResourceLocation l){return null;}}

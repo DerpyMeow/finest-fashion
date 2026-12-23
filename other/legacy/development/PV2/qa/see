@@ -1,0 +1,6 @@
+set -e
+cd qa
+unzip -qo t.jar "assets/*" -d out
+java -ea -cp t.jar:test dev.rubydress.WinterCheck
+java -Djava.awt.headless=true -cp test Render
+convert poses.png -resize 1150x small.jpg

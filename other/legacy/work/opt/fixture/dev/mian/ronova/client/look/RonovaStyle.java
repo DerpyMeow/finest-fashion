@@ -1,0 +1,1 @@
+package dev.mian.ronova.client.look; public enum RonovaStyle {CLASSIC,CELESTIAL; public static RonovaStyle selected=CELESTIAL; public boolean celestial(){return this==CELESTIAL;} public static RonovaStyle of(net.minecraft.world.entity.Entity e){return selected;}}

@@ -1,0 +1,1 @@
+java -m jdk.jdeps/com.sun.tools.javap.Main -p $(for x in "$@";do find dev -name "$x.class"|head -1;done)|sed -E 's/[a-zA-Z0-9_$]+\.//g;s/ +/ /g;s/;//g;s/public //g;s/static //g;s/final //g' 

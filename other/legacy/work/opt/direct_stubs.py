@@ -1,0 +1,11 @@
+exec(open('../divine/stubs.py').read())
+stub('com.mojang.blaze3d.vertex.PoseStack','class PoseStack {public static class Pose{public org.joml.Matrix4f m_252922_(){return new org.joml.Matrix4f();} public org.joml.Matrix3f m_252943_(){return new org.joml.Matrix3f();}} public float height; public void m_252880_(float x,float y,float z){height+=y;}}')
+stub('com.mojang.blaze3d.vertex.VertexConsumer','interface VertexConsumer {void m_5954_(float x,float y,float z,float r,float g,float b,float a,float u,float v,int overlay,int light,float nx,float ny,float nz);}')
+stub('com.mojang.blaze3d.vertex.VertexFormat','class VertexFormat {}')
+stub('org.joml.Vector3f','class Vector3f {public float x,y,z; public float x(){return x;} public float y(){return y;}public float z(){return z;}public Vector3f normalize(){float len=(float)Math.sqrt(x*x+y*y+z*z);x/=len;y/=len;z/=len;return this;}}')
+for n,m in [(3,'transform'),(4,'transformPosition')]:
+ stub('org.joml.Matrix%df'%n,'class Matrix%df { public Vector3f %s(float x,float y,float z,Vector3f v){v.x=x;v.y=y;v.z=z;return v;} }'%(n,m))
+stub("com.google.common.collect.UnmodifiableIterator","abstract class UnmodifiableIterator<T> implements java.util.Iterator<T> {}")
+stub("com.google.common.collect.ImmutableList","class ImmutableList<T> {T[] items;public ImmutableList(T[] i){items=i;}public UnmodifiableIterator<T> iterator(){return new UnmodifiableIterator<T>(){int i; public boolean hasNext(){return i<items.length;} public T next(){return items[i++];}};}}")
+stub("com.mojang.blaze3d.vertex.VertexFormatElement","class VertexFormatElement {public enum Usage{POSITION,COLOR,UV,NORMAL}int i;VertexFormatElement(int x){i=x;}public Usage m_86048_(){return Usage.values()[i<2?i:i==5?3:2];}public int m_86049_(){return i-2;}}")
+stub("com.mojang.blaze3d.vertex.VertexFormat","class VertexFormat { public int n=6;public com.google.common.collect.ImmutableList<VertexFormatElement> m_86023_(){VertexFormatElement[] v=new VertexFormatElement[n];for(int i=0;i<n;i++)v[i]=new VertexFormatElement(i);return new com.google.common.collect.ImmutableList<>(v);}}")

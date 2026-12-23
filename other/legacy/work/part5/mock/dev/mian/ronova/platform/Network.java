@@ -1,0 +1,1 @@
+package dev.mian.ronova.platform; public interface Network {void sendToPlayer(net.minecraft.server.level.ServerPlayer p,dev.mian.ronova.port.CustomPacketPayload a);}

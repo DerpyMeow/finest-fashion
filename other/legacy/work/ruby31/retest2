@@ -1,0 +1,6 @@
+set -e
+python tune2.py; python gown.py >/dev/null; bash compile
+java -ea -Dinspect=1 -Dstride=1 -cp out:test dev.rubydress.Check
+python trace
+sed 's/select%84)>=60/select%84)>=84/' collisions.py |python
+java -Djava.awt.headless=true Render.java

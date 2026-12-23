@@ -1,0 +1,42 @@
+from pathlib import Path as P
+import json
+p=P('README.md')
+s="""# Manhwa Wardrobe • PE1 Emerald Heiress
+
+Minecraft Java 1.20.1 · Forge 47 · Client mod 6.0.0
+
+Close Minecraft. Replace the previous Rudbeckia mod in the mods folder with Manhwa-Wardrobe-PE1-Forge-1.20.1.jar. Keep this developer ZIP outside the mods folder. The internal mod ID remains rudbeckia, so installing both JARs together causes a duplicate.
+
+On a fresh login press K to wear the model, then J four times to select Penelope Eckhart. J cycles through Violet Aristocrat, Crimson Noblewoman, Winter Duchess, Rose Princess and Emerald Heiress. The character switches with the dress. Press K again to return to your player skin.
+
+Penelope starts with a loose front curl, wrist ribbons and the regular skirt. H tucks the curl back, U adds dark gloves and G extends the train. V opens the coordinating fan. B cycles its poses. There is no outerwear, bonnet or veil for this outfit.
+
+The production inputs are [winter.json](outfits/vv2/winter.json), [rose.json](outfits/vv3/rose.json) with the VV3.2 fringe correction, and [emerald.json](outfits/pe1/emerald.json). Emerald Heiress uses [Penelope's character profile](characters/penelope.json).
+
+"""
+s+=p.read_text().split('## First run')[1]
+s=s.replace('Unzip the complete folder.', '## Build from source\n\nUnzip the complete folder.').replace('includes Winter Duchess and Rose Princess','includes Winter Duchess, Rose Princess and Emerald Heiress').replace('outfits/vv2/winter.json and outfits/vv3/rose.json','outfits/vv2/winter.json, outfits/vv3/rose.json and outfits/pe1/emerald.json').replace(' and [Rose Princess](outfits/VV3-rose.md)',', [Rose Princess](outfits/VV3-rose.md) and [Emerald Heiress](outfits/PE1-emerald.md)')
+p.write_text(s)
+p=P('PROJECT.md')
+s=p.read_text().replace('VV3.1 uses mod version 5.6.1.', 'Manhwa Wardrobe PE1 uses mod version 6.0.0.').replace('the winter and rose configurations','the winter, rose and emerald configurations').replace('4. Reconsider','4. Keep Penelope Eckhart as the second character. PE1 follows the VV3.2 fringe correction.\n5. Reconsider').replace('Winter Duchess and Rose Princess are implemented.', 'Winter Duchess, Rose Princess and Emerald Heiress are implemented.').replace('| generators/rose.py |','| generators/penelope.py | Portrait, blink, swept fringe and back curls |\n| generators/emerald.py | Chapter 173 gown, accessories and textiles |\n| generators/rose.py |')
+p.write_text(s)
+p=P('outfits/existing.json')
+d=json.loads(p.read_text())
+d['order'].append(dict(id='emerald',character='penelope',title='PE1 Emerald Heiress',config='outfits/pe1/emerald.json',features=['character face and blink','tucked or loose curls','brocade skirt','extended train','fan','gloves']))
+d['policy']='Keep the two baseline outfits, winter, rose and emerald in order.'
+p.write_text(json.dumps(d,indent=2)+'\n')
+p=P('docs/AUTHORING.md')
+s=p.read_text().replace('The base rig supplies the face and blink.', 'The base rig supplies the default face and blink unless a character profile replaces them.').replace('It excludes inherited geometry, the face and runtime deformation.', 'It excludes inherited geometry and runtime deformation. Character profiles export their own portraits.').replace('both existing JSON inputs','all three existing JSON inputs').replace('tests/WinterWardrobeTest.java and tests/RoseCheck.java','tests/WinterWardrobeTest.java, tests/RoseCheck.java and tests/PenelopeCheck.java')
+p.write_text(s+"""
+## Reusing Penelope
+
+Add the top-level field `"character": "penelope"` to use characters/penelope.json. The generator inserts the portrait, scalp, bangs, curls and both versions of the front lock. Leave face, head, hair and fringe replacement to the profile. Attach new pins and earrings to head. H selects between the two sets of front locks. The back waves stay in both.
+
+The character reserves six tiles. Provide ten distinct clothing materials to complete the 4 × 4 atlas. Tile 0 holds the open portrait and tile 15 holds the blink. The renderer advances both UV coordinates by 0.75 for the blink. Keep the face opaque. Reuse the body rig and anchor coordinates in emerald.json. The PenelopeCheck test verifies that rendered vertices stay on the correct atlas through hairstyle changes.
+""")
+p=P('docs/VALIDATION.md')
+p.write_text(p.read_text().replace('## VV3.1 Rose',"""## PE1 release checks
+
+The default build runs PenelopeCheck with the two earlier wardrobe tests and the common movement probe. It checks the portrait and blink atlas coordinates, detects inherited Ruby materials, checks the eight length, hair and glove settings standing and crouched, exercises running with and without the fan and checks restoration after a full cycle. Emerald Heiress has 23 mesh panels and at most 61,070 generated quads. These checks run on Java fixtures. Live shader blending, camera angles, actual pose matrices and frame time still need Minecraft.
+
+## VV3.1 Rose"""))

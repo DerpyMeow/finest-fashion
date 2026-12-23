@@ -1,0 +1,1 @@
+package dev.mian.ronova.platform; public class Services {public static final Network NETWORK=(p,a)->{};}

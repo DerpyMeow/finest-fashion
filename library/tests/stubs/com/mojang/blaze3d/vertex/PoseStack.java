@@ -1,0 +1,2 @@
+package com.mojang.blaze3d.vertex; public class PoseStack{public int depth;final Pose p=new Pose();public static class Pose{org.joml.Matrix4f a=new org.joml.Matrix4f();org.joml.Matrix3f b=new org.joml.Matrix3f();public org.joml.Matrix4f m_252922_(){return a;} public org.joml.Matrix3f m_252943_(){return b;}}
+public Pose m_85850_(){return p;}public void m_85836_(){depth++;}public void m_85849_(){depth--;}public void m_252880_(float x,float y,float z){}public float lastAngle;public void m_252781_(org.joml.Quaternionf q){lastAngle=q.angle;}}

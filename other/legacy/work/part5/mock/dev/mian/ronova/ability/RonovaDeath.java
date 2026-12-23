@@ -1,0 +1,1 @@
+package dev.mian.ronova.ability; public class RonovaDeath {static int calls;public static boolean isAshen(net.minecraft.world.entity.Entity e){return false;} public static void slay(net.minecraft.world.entity.LivingEntity e,net.minecraft.server.level.ServerLevel l,net.minecraft.world.damagesource.DamageSource s,dev.mian.ronova.config.Setting.Int i){e.alive=false;calls++;}}

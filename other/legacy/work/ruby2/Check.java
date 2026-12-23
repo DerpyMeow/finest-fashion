@@ -1,0 +1,85 @@
+package dev.rubydress;
+import static dev.rubydress.Rudbeckia.*;
+import net.minecraftforge.client.event.*;
+import net.minecraftforge.event.TickEvent;
+import net.minecraft.client.Minecraft;
+import com.mojang.blaze3d.vertex.PoseStack;
+import java.io.*;
+public class Check{
+ static int tick,emitted,total,base,blink;
+ static Minecraft mc=Minecraft.m_91087_();
+ static net.minecraft.client.player.LocalPlayer p=mc.f_91074_;
+ static Dress d;
+ static float[] data;
+ static PoseStack stack=new PoseStack();
+ static void step(){tick++;Events.tick(new TickEvent.ClientTickEvent());}
+ static void render(boolean fan){
+  Events.before(new RenderLivingEvent.Pre<>());assert d.masked;
+  emitted=0;
+  d.m_6494_(stack,type->(x,y,z,r,g,b,a,u,v,overlay,light,nx,ny,nz)->{
+   assert Float.isFinite(x+y+z+nx+ny+nz);
+   assert Math.abs(nx*nx+ny*ny+nz*nz-1)<.001;
+   assert u>=0&&u<=1&&v>=0&&v<=1;
+   assert overlay==655360 && light==137;
+   if(emitted==Dress.meshes[2].index.length+Dress.meshes[5].index.length+Dress.meshes[8].index.length&&u>.75)blink++;
+   int i=emitted*8;data[i]=x*16;data[i+1]=y*16;data[i+2]=z*16;data[i+3]=u;data[i+4]=v;data[i+5]=nx;data[i+6]=ny;data[i+7]=nz;
+   emitted++;
+  },137,p,tick,p.run?1:0,.78f,tick,0,0);
+  assert emitted==(fan?total:base):"tick "+tick+" counts "+emitted+" "+fan;
+  assert stack.depth==0;
+  Events.after(new RenderLivingEvent.Post<>());assert !d.masked&&d.parts[2].f_233556_&&!d.parts[0].f_233556_;
+ }
+ static void shot(String id)throws Exception{
+  if(System.getProperty("inspect")==null)return;
+  try(var f=new DataOutputStream(new BufferedOutputStream(new FileOutputStream(id+".bin")))){
+   f.writeInt(emitted);f.writeInt(emitted/4);f.writeInt(1);
+   for(int i=0;i<emitted*8;i++)f.writeFloat(data[i]);
+   for(int i=0;i<emitted;i++)f.writeInt(i);
+  }
+ }
+ static void off(){Events.before(new RenderLivingEvent.Pre<>());assert !d.masked;}
+ public static void main(String[] args)throws Exception{
+  assert Rudbeckia.class.getAnnotation(net.minecraftforge.fml.common.Mod.class)!=null;
+  for(var c:new Class<?>[]{Setup.class,Events.class}){
+   assert c.getAnnotation(net.minecraftforge.fml.common.Mod.EventBusSubscriber.class)!=null;
+   for(var m:c.getDeclaredMethods())assert m.getAnnotation(net.minecraftforge.eventbus.api.SubscribeEvent.class)!=null;
+  }
+  Setup.layers(new EntityRenderersEvent.AddLayers());
+  d=Events.active.get(EntityRenderersEvent.AddLayers.current);d.parts[2].f_233556_=true;
+  for(int k=0;k<11;k++){int n=Dress.meshes[k].index.length;total+=n;if(k<9)base+=n;}
+  data=new float[total*8];System.out.println(base+" base vertices, "+total+" with fan");
+  step();off();assert !Events.worn&&!Events.fan;
+  Events.toggle.clicks=1;step();
+  for(int i=0;i<191;i++){step();render(false);}
+  assert blink==4;
+  Events.fanKey.clicks=1;
+  for(int i=0;i<4;i++){
+   if(i>0)Events.poseKey.clicks=1;
+   for(int j=0;j<12;j++){step();render(true);}
+   assert Events.pose==i;
+   shot("pose"+i);
+  }
+  p.f_20911_=true;step();render(false);p.f_20911_=false;
+  for(int i=0;i<12;i++)step();render(true);
+  mc.f_91066_.f_92096_.down=true;step();render(false);mc.f_91066_.f_92096_.down=false;
+  p.using=true;step();render(false);p.using=false;
+  p.main.empty=false;for(int i=0;i<16;i++)step();render(true);assert d.arm==1;
+  p.off.empty=false;step();render(false);
+  p.main.empty=true;p.off.empty=true;for(int i=0;i<15;i++)step();render(true);
+  Events.fanKey.clicks=1;for(int i=0;i<8;i++)step();render(false);
+  for(int i=0;i<20;i++){p.z+=.216;step();render(false);}
+  assert d.trail>.19&&d.trail<.25;shot("walk");
+  p.run=true;for(int i=0;i<21;i++){p.z+=.287;step();render(false);}
+  assert d.trail>.30;shot("run");
+  p.run=false;float lo=0;
+  for(int i=0;i<30;i++){step();render(false);lo=Math.min(lo,d.trail);}
+  assert lo<0&&Math.abs(d.trail)<.002;
+  p.f_20883_=179;step();p.f_20883_=-176;step();render(false);assert d.twist>0;
+  p.ride=true;step();render(false);p.ride=false;p.crouch=true;step();render(false);p.crouch=false;
+  p.hidden=true;off();p.hidden=false;
+  Events.toggle.clicks=1;step();off();
+  Events.toggle.clicks=1;Events.fanKey.clicks=1;step();assert Events.worn&&Events.fan;
+  mc.f_91074_=null;step();mc.f_91074_=p;step();off();assert !Events.fan&&!Events.worn;
+  System.out.println("PASS: "+tick+" ticks. Default, toggle, poses, hand switching, item use, attack, mining, motion and restoration.");
+ }
+}

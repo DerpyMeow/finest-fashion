@@ -1,0 +1,5 @@
+set -e
+bash inspect
+convert poses.png -resize 1120x -quality 93 qa.jpg
+python metrics
+python checkgeo

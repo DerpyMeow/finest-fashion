@@ -1,0 +1,12 @@
+s=open('../ruby31/geometrycheck').read().split("for f in ['stole'")[0].replace('return (0,0)','return []').replace('total=0','total=[]').replace('total+=np.sum((u>=0)&(w>=0)&(u+w<=1)&(z>0)&(z<1))','total.extend((t+d*z[:,None])[(u>=0)&(w>=0)&(u+w<=1)&(z>0)&(z<1)])').replace('return int(hits),len(a)','return np.array(hits)')
+exec(s)
+for f in ['stole.bin','fanrun.bin','still.bin']:
+ n,m,st,n1,n2,n3=np.fromfile(f,'>i4',count=6)
+ v=np.fromfile(f,'>f4',offset=24,count=n*8).reshape(-1,4,8)[:,:,:3].astype(float)
+ e=m-st;b=e-n1-n2-n3; grand=v[b:e]
+ print(f)
+ for name,part in [('hair',v[2263+2830+48+5384+384:2263+2830+48+5384+384+2656]),('arms',v[2263+2830+48+5384+384+2656:b-698]),('stole',v[e:])]:
+  if not len(part):continue
+  hits=count(part,grand)
+  if len(hits):
+   hits[:,0]=abs(hits[:,0]);print(name,len(hits),np.percentile(hits,[0,50,100],axis=0).round(2))

@@ -1,0 +1,5 @@
+set -e
+python apply14
+java -m jdk.compiler/com.sun.tools.javac.Main -source 17 -target 17 -Xlint:-options -cp test -d out Rudbeckia.java
+java -ea -cp out:test dev.rubydress.VVCheck
+python compare3

@@ -1,0 +1,23 @@
+  // Each side has a quicker upper response and a trailing lower response.
+  final Spring[] fur=new Spring[12];
+  {for(int i=0;i<fur.length;i++)fur[i]=new Spring();}
+  boolean furActive;
+  void resetFur(){for(Spring s:fur)s.reset();furActive=false;}
+  void tickFur(float trail,float lateral,float spin,float jump){
+   if(!Events.crimson||!Events.crimsonStole){if(furActive)resetFur();return;}
+   furActive=true;
+   for(int i=0;i<2;i++){
+    int j=i*6;
+    float side=i==0?1:-1;
+    float unheld=hand==side?carry:0;
+    float drag=.54f+.022f*unheld+.012f*side;
+    float forward=clamp(trail*.054f,-.125f,.305f)+.025f*jump;
+    float roll=lateral*.084f+side*(.018f*max(0,trail)+.051f*run+.024f*unheld);
+    fur[j].advance(forward,.194f,drag);
+    fur[j+1].advance(fur[j].value,.135f,.634f+.022f*unheld);
+    fur[j+2].advance(roll,.216f,drag);
+    fur[j+3].advance(fur[j+2].value,.14f,.617f+.026f*unheld);
+    follow(fur[j+4],spin*.6f,.245f,.43f,.294f);
+    follow(fur[j+5],spin*.84f,.151f,.554f+.022f*unheld,.465f);
+   }
+  }

@@ -1,0 +1,8 @@
+set -e
+python model31.py
+python head.py
+python gown.py
+python java31.py
+bash compile
+java -ea -Dinspect=1 -Dstride=1 -cp out:test dev.rubydress.Check
+java -Djava.awt.headless=true Render.java

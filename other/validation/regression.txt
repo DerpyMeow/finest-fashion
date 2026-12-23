@@ -1,0 +1,29 @@
+Checked 45 pattern names, 14 finishes, repeatability, OBJ and invalid inputs.
+fit   16 panels   up to 15,917 generated quads before inherited meshes
+pin   3 panels   up to 81 generated quads before inherited meshes
+Built TEMP/sample.jar
+Exercised fit with 22850 default quads
+Exercised pin with 41296 default quads
+Built TEMP/empty.jar
+77972 base vertices, 80228 with fan
+Grand false base count=77972
+PASS: 482 ticks. Default, toggle, poses, hand switching, item use, attack, mining, motion and restoration.
+77972 base vertices, 80228 with fan
+Grand true base count=91204
+PASS: 530 ticks. Default, toggle, poses, hand switching, item use, attack, mining, motion and restoration.
+Classic vertices 134596
+VV1 switching, outfit isolation, sprint, item, turn, crouch, ride and return passed
+Forward run trail 2.77. Walk trail 1.27.
+PASS: walk, run, coast, turn, settling, teleport, fan switch, bare grip, crouch, reset
+77972 base vertices, 80228 with fan
+Grand false base count=77972
+PASS: 482 ticks. Default, toggle, poses, hand switching, item use, attack, mining, motion and restoration.
+77972 base vertices, 80228 with fan
+Grand true base count=91204
+PASS: 530 ticks. Default, toggle, poses, hand switching, item use, attack, mining, motion and restoration.
+Classic vertices 134596
+VV1 switching, outfit isolation, sprint, item, turn, crouch, ride and return passed
+Forward run trail 2.77. Walk trail 1.27.
+PASS: walk, run, coast, turn, settling, teleport, fan switch, bare grip, crouch, reset
+Identical reference streams: 55
+All offline checks passed.

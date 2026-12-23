@@ -1,0 +1,1 @@
+package dev.mian.ronova.config; public class RonovaConfig {public static Setting.Int DMG_DEATH_WAVE;public static boolean enabled=true; public static boolean allows(net.minecraft.resources.ResourceLocation id){return enabled;}}

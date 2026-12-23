@@ -1,0 +1,1 @@
+package dev.mian.ronova.platform; public interface Platform {java.nio.file.Path configDir();}

@@ -1,0 +1,18 @@
+from pathlib import Path
+def stub(n,s):
+ p=Path("stubs",n.replace('.','/')+'.java')
+ p.parent.mkdir(exist_ok=True,parents=True)
+ p.write_text("package "+n.rsplit('.',1)[0]+"; public "+s)
+stub('com.mojang.blaze3d.vertex.PoseStack','class PoseStack {public static class Pose{} public float height; public void m_252880_(float x,float y,float z){height+=y;}}')
+stub('com.mojang.blaze3d.vertex.VertexConsumer','interface VertexConsumer {}')
+stub('net.minecraft.client.model.geom.ModelPart','class ModelPart {public float f_104203_,f_104204_,f_104205_;}')
+stub('net.minecraft.client.model.PlayerModel','class PlayerModel<T> { '+''.join(f'public final net.minecraft.client.model.geom.ModelPart f_{i}_=new net.minecraft.client.model.geom.ModelPart();' for i in range(102808,102815))+'}')
+stub('net.minecraft.world.entity.Entity','class Entity {public boolean ground; public int id; public int m_19879_(){return id;} public boolean m_20096_(){return ground;}}')
+stub('net.minecraft.world.entity.LivingEntity','class LivingEntity extends Entity {}')
+stub('net.minecraft.world.entity.player.Player','class Player extends net.minecraft.world.entity.LivingEntity {public Abilities powers=new Abilities();public Abilities m_150110_(){return powers;}}')
+stub('net.minecraft.world.entity.player.Abilities','class Abilities {public boolean f_35935_;}')
+stub('net.minecraft.resources.ResourceLocation','class ResourceLocation {}')
+stub('net.minecraft.client.renderer.RenderType','class RenderType {}')
+stub('net.minecraft.sounds.SoundEvent','class SoundEvent { public static SoundEvent m_262824_(net.minecraft.resources.ResourceLocation r){return new SoundEvent();}}')
+stub('net.minecraft.world.phys.Vec3','class Vec3 { public Vec3(double x,double y,double z){} }')
+for s in ['Vector3f','Matrix4f']:stub('org.joml.'+s,'class '+s+' {}')

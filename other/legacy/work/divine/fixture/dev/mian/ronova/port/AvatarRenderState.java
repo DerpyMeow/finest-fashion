@@ -1,0 +1,1 @@
+package dev.mian.ronova.port; public class AvatarRenderState extends LivingEntityRenderState {public int id;public float ageInTicks,bodyRot,walkAnimationSpeed,deathTime;public double x,y,z,distanceToCameraSq;public boolean isInWater,isPassenger,isVisuallySwimming,isAutoSpinAttack,isBaby,isSpectator,isInvisible,isUpsideDown,isCrouching,isUsingItem,isFallFlying;}

@@ -1,0 +1,3 @@
+package net.minecraft.client.renderer.entity.layers; public abstract class RenderLayer<T extends net.minecraft.world.entity.Entity,M extends net.minecraft.client.model.EntityModel<T>>{
+ final M m; protected RenderLayer(net.minecraft.client.renderer.entity.RenderLayerParent<T,M> p){m=p.m_7200_();}public M m_117386_(){return m;}
+ public abstract void m_6494_(com.mojang.blaze3d.vertex.PoseStack s,net.minecraft.client.renderer.MultiBufferSource b,int l,T t,float a,float c,float d,float e,float f,float g);}

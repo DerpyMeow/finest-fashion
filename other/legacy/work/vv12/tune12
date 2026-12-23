@@ -1,0 +1,18 @@
+from pathlib import Path
+s=Path('hairbase').read_text().replace('s,17,.24,axis=(0,1,0.22),roll=(0,19)','s,17,.27,axis=(.80,-1,0),roll=(0,8)').replace('4.18,-5.71,z+1.08,.93','4.13,-5.71,z+1.08,.91')
+Path('couture.py').write_text(s)
+s=Path('extrabase').read_text().replace('8.78+1.79*v','8.86+1.86*v').replace('d**.56','d**.395').replace('cx=7.39+.91*smooth(t*2.3)+.43*t+.27*sin(t*4.3)','cx=8.28+.24*smooth(t*2.3)+.35*t+.23*sin(t*4.3)').replace('x=s*(cx+width*ripple*u)','x=s*(cx+width*ripple*u*(1-.48*max(0,-u))+.14*cos(2*a+.34))').replace('z=-1.05+.89*t+1.96*t*t','z=-.87+.91*t+1.75*t*t')
+s=s.replace('1.48+.24*sin(pi*t)+.11*cos(3*pi*t)','1.27+.35*sin(pi*t)+.09*cos(3*pi*t)').replace('.45+.55*min(1,(1-t)*11)**.55','.66+.34*min(1,(1-t)*11)**.54')
+s=s.replace('1.58+.79','1.68+.68').replace('3.69+3.02*v','3.63+2.88*v')
+Path('extras.py').write_text(s)
+s=Path('prepolish').read_text().replace('if(!Events.crimson && follow==1 && s==arm','if(follow==1 && s==arm')
+s=s.replace('float phi=(float)atan2(-16*z,ux);','float phi=(float)atan2(-16*z,ux);').replace('phi-=(phi-1.03f)*carry*(.34f+.33f*open+.11f*veil);','phi-=(phi-1.03f)*carry*(Events.crimson?.48f+.23f*open+.15f*veil:.34f+.33f*open+.11f*veil);')
+s=s.replace('(.034f+.102f*run+.07f*abs(overturn))','(.018f+.065f*run+.07f*abs(overturn)+.033f*shoulderDrop)').replace('(.88f-.24f*fall)','(.76f-.33f*fall)').replace('dz+=lean*back*.49f;', 'dz+=lean*back*.64f+back*(.19f*max(0,trail)+.06f*abs(twist));')
+s=s.replace('dx+=s*cuff*bend*inside*(.078f+.043f*open);','dx+=s*cuff*bend*inside*(.014f+.018f*open);').replace('dz+=cuff*bend*(.035f+.035f*veil);','dz+=cuff*bend*(.009f+.007f*veil);')
+s=s.replace('if(Events.crimson&&Events.crimsonGrand)dz+=.064f*ease((y-.55f)/.31f);','''if(Events.crimson&&Events.crimsonGrand)dz+=.064f*ease((y-.55f)/.31f);
+       if(Events.crimson&&Events.crimsonStole){
+        float sweep=ease((y-.09f)/.33f);
+        dx-=.135f*x*sweep;
+        dz-=sweep*(.019f+.075f*max(0,trail));
+       }''')
+Path('Rudbeckia.java').write_text(s)

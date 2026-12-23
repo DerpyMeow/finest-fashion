@@ -1,0 +1,5 @@
+set -e
+python3 stubs.py
+function compile17(){ java -m jdk.compiler/com.sun.tools.javac.Main -Xlint:-options -source 17 -target 17 "$@"; }
+compile17 -d test $(find stub -name '*.java')
+compile17 -cp test:../../ronova-1.14.0-ap-Celestial-2.1.jar -d build Verdict.java VerdictKey.java

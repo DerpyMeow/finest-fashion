@@ -1,0 +1,5 @@
+# Conversation coverage
+
+The complete raw transcript was not present in the workspace. See selection.md and instruct/history/ideation-and-decisions.md for recoverable intent. The original developer handoffs and reference files supplement these records. No missing message has been invented. The export does not include unrelated chats or private agent reasoning.
+
+Optional local recovery if you have a ChatGPT account export containing conversations.json. Extract the account export outside this repository. In this directory use `python import_chat.py "C:\Private\conversations.json"` to list indices and titles locally. Then rerun with the selected numeric index as a second argument. Only the selected conversation's active branch is traversed. The importer takes visible user and assistant text and image pointers, skips hidden messages and tool records, and writes private/transcript.md with exclusive creation. It is compatible with the common array-of-conversations mapping format. It does not retrieve media or recover deleted branches. Keep private/ ignored and review before sharing. Do not put your entire account export in this project.

@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Finest Fashion development commands. No network access required."""
+import argparse, hashlib, json, os, subprocess, tempfile, sys
+from pathlib import Path
+from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
+from generators.build import ROOT,BASE,make,export
+SHA='7b87a6ebb50a1e9671de2ce42e1f1cacb8f47703d5866cfb162bfc9044dff0f9'
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def check_base():
+    if digest(BASE)!=SHA:raise ValueError('Restore the untouched VV1.4 JAR in baseline')
+def java(*args,cwd):
+    subprocess.run([os.getenv('WARDROBE_JAVA','java'),*map(str,args)],cwd=cwd,check=True)
+def compile_sources(work):
+    target=work/'classes'
+    target.mkdir()
+    sources=sorted((ROOT/'tests').rglob('*.java'))+sorted((ROOT.parent/'source/src/main/java').rglob('*.java'))
+    java('-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-source','17','-target','17','-Xlint:-options','-d',target,*sources,cwd=work)
+    return target
+
+def collect(files):
+    content={}
+    for file in files:
+        name,data,png,parts,budget=make(file)
+        if name in content:raise ValueError('Duplicate outfit '+name)
+        content[name]=data,png
+        print(f'{name}   {len(parts)} panels   up to {budget:,} generated quads before inherited meshes',flush=True)
+    return content
+
+def package(content,classes,dest):
+    dest=Path(dest).resolve()
+    if dest.parent == (ROOT.parent/'latest-jar').resolve():raise ValueError('Use source/build.py to publish')
+    if dest.suffix.lower()!='.jar' or dest.is_relative_to(ROOT/'baseline'):raise ValueError('Choose a new JAR path outside baseline')
+    if dest.exists() and digest(dest)==SHA:raise ValueError('Refusing to overwrite VV1.4')
+    resources=ROOT.parent/'source/src/main/resources'
+    entries={p.relative_to(resources).as_posix():p.read_bytes() for p in resources.rglob('*') if p.is_file() and not p.name.startswith('.')}
+    if any(k.endswith('.class') or k.startswith('assets/rudbeckia/wardrobe/') for k in entries):
+        raise ValueError('Generated wardrobe and compiled classes must stay outside resources')
+    for f in (classes/'dev/rubydress').glob('*.class'):
+        if f.stem.split('$')[0] in ('Rudbeckia','Wardrobe'):
+            assert f.read_bytes()[:8]==bytes.fromhex('cafebabe0000003d')
+            entries[f.relative_to(classes).as_posix()]=f.read_bytes()
+    directory='assets/rudbeckia/wardrobe/'
+    entries[directory+'index.txt']=''.join(i+'\n' for i in content).encode()
+    for name,(data,png) in content.items():
+        entries[directory+name+'.bin']=data
+        entries[directory+name+'.png']=png
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        jar=Path(tmp)/'working.jar'
+        with ZipFile(jar,'w',compression=ZIP_DEFLATED) as z:
+            for key,value in sorted(entries.items()):
+                info=ZipInfo(key,(2026,12,22,0,0,0))
+                z.writestr(info,value,compress_type=ZIP_DEFLATED,compresslevel=6)
+        with ZipFile(jar) as z:
+            if z.testzip() or any(z.read(k)!=v for k,v in entries.items()):raise ValueError('Corrupt output')
+            required=['Rudbeckia.class','Wardrobe.class','Wardrobe$Part.class']
+            for f in required:z.getinfo('dev/rubydress/'+f)
+        os.replace(jar,dest)
+    print('Built',dest,flush=True)
+    return dest
+
+def launch(jar,cl,folder,cls,*options):
+    folder.mkdir(exist_ok=True)
+    java('-Xverify:all','-ea',*options,'-cp',os.pathsep.join(map(str,[jar,cl])),'dev.rubydress.'+cls,cwd=folder)
+def compare(work,classes,empty):
+    def snapshots(jar,folder):
+        samples={}
+        for case,args in [('Check',[]),('Check',['-Dgrand=true']),('VVCheck',[]),('Compare',[]),('FlowCheck',[])]:
+            launch(jar,classes,folder,case,'-Dinspect=1',*args)
+            for f in folder.glob('*.bin'):
+                samples[(case,tuple(args),f.name)]=digest(f);f.unlink()
+        return samples
+    a=snapshots(BASE,work/'original');b=snapshots(empty,work/'modern')
+    if len(a)<30 or a!=b:raise ValueError('Changed pose streams '+str(set(a.items())^set(b.items())))
+    print('Identical reference streams:',len(a))
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    commands=parser.add_subparsers(required=True,dest='action')
+    for name in ['build','validate','export']:
+        p=commands.add_parser(name);p.add_argument('files',nargs='*' if name=='build' else '+',type=Path)
+        if name!='validate':p.add_argument('-o','--output',type=Path,default=ROOT/'build'/('candidate.jar' if name=='build' else 'export'))
+    commands.add_parser('test')
+    args=parser.parse_args()
+    check_base()
+    if args.action=='validate':collect(args.files);return
+    if args.action=='export':
+        for f in args.files:print(export(f,args.output))
+        return
+    with tempfile.TemporaryDirectory() as temp:
+        work=Path(temp)
+        if args.action=='test':
+            from tests.pattern_test import test
+            test(work)
+            cl=compile_sources(work)
+            demo=package(collect([ROOT/'examples/fit.json',ROOT/'examples/pin.json']),cl,work/'sample.jar')
+            launch(demo,cl,work/'sample','WardrobeCheck')
+            compare(work,cl,package({},cl,work/'empty.jar'))
+            print('All offline checks passed.')
+        else:
+            content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json"]);cl=compile_sources(work)
+            jar=package(content,cl,work/'candidate.jar')
+            launch(jar,cl,work/'probe','WardrobeCheck','-Dprobe=true')
+            if 'winter' in content:launch(jar,cl,work/'winter','WinterWardrobeTest')
+            if 'rose' in content:launch(jar,cl,work/'rose','RoseCheck')
+            if 'emerald' in content:launch(jar,cl,work/'emerald','PenelopeCheck')
+            if 'celestial' in content:launch(jar,cl,work/'celestial','CelestialCheck')
+            package(content,cl,args.output)
+    check_base()
+if __name__=='__main__':main()

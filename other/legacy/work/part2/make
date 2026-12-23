@@ -1,0 +1,5 @@
+set -e
+bash compile
+java --add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED Patch.java
+java --add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED --add-exports java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED --add-exports java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED ../v4/integrity.java
+python3 pack.py

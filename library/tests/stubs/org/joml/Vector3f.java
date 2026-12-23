@@ -1,0 +1,1 @@
+package org.joml; public class Vector3f {public float x,y,z; public float x(){return x;} public float y(){return y;}public float z(){return z;}public Vector3f normalize(){float len=(float)Math.sqrt(x*x+y*y+z*z);x/=len;y/=len;z/=len;return this;}}

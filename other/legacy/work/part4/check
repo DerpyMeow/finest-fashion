@@ -1,0 +1,5 @@
+set -e
+python3 sim.py
+J=../../ronova-1.14.0-ap-Celestial-3.0-Part-4.jar
+java -m jdk.compiler/com.sun.tools.javac.Main -Xlint:-options -source 17 -target 17 -cp test:$J -d sim $(find mock -name '*.java') Test.java KeyTest.java GestureTest.java GroupTest.java SoulTest.java
+for test in ability.Test ability.GroupTest ability.SoulTest client.KeyTest client.look.GestureTest;do java -ea -Xverify:all -cp sim:test:$J dev.mian.ronova.$test;done

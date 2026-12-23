@@ -1,0 +1,10 @@
+from pathlib import Path
+import numpy as np
+exec(open('contact').read().split('for f in')[0])
+for f in ['redstill','bare','oldhair','fanonly','classicrun','barerun']:
+ assert Path(f+'.bin').read_bytes()==Path('../vv14b/'+f+'.bin').read_bytes(),f
+for f in ['stoleonly','bothcrouch13','bothrun13','redrun','velvet1','velvet2','redgrand','redcrouch']:
+ a,b,c=readout(f)
+ for st in ([1725,3510] if f.startswith(('both','stole')) else [1725]):
+  touch=count(c[st:st+60],c[-7884:])
+  print(f,st,len(touch))

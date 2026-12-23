@@ -1,0 +1,31 @@
+from pathlib import Path as P
+p=P("generators/celestial.py")
+s=p.read_text().replace("yield 'berry',orb([0,-8.78,.13]","yield 'wine',orb([0,-7.46,2.96],[2.76,1.67,1.85],24,9)\n    yield 'berry',orb([0,-8.78,.13]")
+s=s.replace("        # Broad brushed","""        # Smooth the hairline behind each ear all the way down to the nape.
+        for z0 in [1.19,2.24]:
+            q=[[s*1.38,-.11,3.36],[s*2.53,-1.05,2.61],[s*3.41,-1.57,z0],[s*4.04,-3.39,z0-.41],[s*3.72,-4.86,2.09]]
+            yield 'berry',lock(q,[.049,.68,.81,.84,.244],24,[0,0,1],.55)
+        # Broad brushed""")
+s=s.replace('        yield from chain([[side*1.41', '''        # Scatter small cut stones on the facing, tapering into the point.
+        for i in range(12):
+            k=(i+.4)/12
+            yield gem([side*(.25+2.74*k),3.86-1.2*k+.091*sin(14*k),-2.93+.31*k**5],.092+.042*sin(i*2.41),'silver' if i%4 else 'rose',(.81,1.23,.62),True)
+        yield from chain([[side*1.41''')
+s=s.replace('x=s*u*4.93','x=s*u*5.44').replace('z=2.66-.78*u**5','z=2.66-1.08*u**5')
+s=s.replace('yield \'skin\',lathe([[.54,.113,.18],[.69,.85,.94],[1.18,1.31,1.34]',"yield 'skin',lathe([[.66,.108,.17],[.84,.87,1.0],[1.18,1.33,1.34]")
+s=s.replace('    for k in range(3):\n        yield gem([0,3.41+.82*k,2.37-.03*k]',"""    for k in range(3):
+        yield gem([0,3.41+.82*k,2.89-.13*k]""")
+s=s.replace('    # Folded cuff','''    # A soft shoulder inset covers the hinge while the arm swings.
+    yield 'skin',orb([cx-s*.94,1.58,0],[1.02,.73,1.17],16,7)
+    # Folded cuff''')
+s=s.replace('hem=21.86+1.05*sin(a+.51)+.42*cos(3*a)+.15*sin(6*a)','hem=21.35+.97*sin(a+.41)+.33*cos(3*a)+.096*sin(6*a)')
+s=s.replace('    for j in range(4):\n        u,t=np.meshgrid(np.linspace(0,1,33)','    for j in range(4):\n        u,t=np.meshgrid(np.linspace(0,1,33)')
+s=s.replace('a=pi+(u-.5)*(.49+.177*j+.24*t)+s*(.135*cos(pi*t)+.094*sin(pi*u))','a=pi+(u-.5)*(.53+.092*j+.14*t)+s*(.067*cos(pi*t)+.072*sin(pi*u))')
+s=s.replace('loft=.66+.23*j+.64*t+.66*sin(pi*t)*sin(pi*u)+.27*cos(2*u*pi+t)','loft=.61+.12*j+.95*t+(.65+.26*j)*sin(pi*u)**1.34+.24*cos(2*u*pi+t)-.71*(2*u-1)**6')
+s=s.replace('y=np.minimum(22.95,y+.51*sin(pi*u)*t)','y=np.minimum(22.79,y+.32*sin(pi*u)*t)').replace('4.09-.18*j','3.45-.19*j')
+s=s.replace('q*(1.79+.51*cos(u[-1:]*TAU))','q*(1.95+.39*cos(u[-1:]*TAU))')
+s=s.replace('loft[-1:]+.45*sin(pi*q)-.38*q','loft[-1:]+.18*sin(pi*q)-.98*q')
+s=s.replace('a0+.046*s*q','a0+.028*s*q')
+s=s.replace('p=np.asarray(q)+.048*n','p=np.asarray(q)+.066*n')
+s=s.replace('rng.uniform(.082,.267) if k%5 else .32','rng.uniform(.113,.31) if k%5 else .401')
+p.write_text(s)

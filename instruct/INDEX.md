@@ -1,0 +1,19 @@
+# Find the right guide
+
+Read [current state](history/current-state.md) first. Choose a task below. Paths inside guides are relative to the repository root unless otherwise noted.
+
+| Goal | Start here |
+|---|---|
+| First local build | [First session](workflow/first-session.md), [build ownership](../source/README.md) |
+| Understand why a choice was made | [Design history](history/ideation-and-decisions.md), [preferences](history/preferences.md), [excerpts](../other/conversation-archive/selection.md) |
+| Plan a look | [Style](design/aristocratic-style.md), [reference map](../reference/README.md), [new entry](workflow/new-outfit.md) |
+| Locate code or a mesh | [Workbench](../library/README.md), [piece inventory](../library/geometry/README.md), [functions](../library/geometry/functions.md) |
+| First two looks | [Legacy assets](technical/legacy-outfits.md), [history vault](../other/legacy/README.md) |
+| Gown | [Cut](design/gown-silhouettes.md), [layering](design/fabric-layering.md), [bodice and sleeves](design/bodice-and-sleeves.md) |
+| Hair | [Lock geometry](design/hair-fundamentals.md), [fringe](design/seamless-bangs.md), [updos](design/hair-updos.md) |
+| Accessories | [Folding fan](design/fans.md), [fur and stoles](design/fur-and-stoles.md), [headwear, jewelry and ribbons](design/headwear-jewelry-and-ribbons.md), [lace](design/lace-and-transparency.md) |
+| Generator | [Full schema](technical/AUTHORING.md), [binary format](technical/geometry-and-format.md), [atlas and budget](technical/materials-and-performance.md) |
+| Animation | [Runtime](technical/runtime-and-motion.md), [fit diagnostics](troubleshooting/fit-and-motion.md), [neck gap](troubleshooting/body-foundation.md) |
+| Release | [Checks](workflow/qa.md), [validation history](technical/VALIDATION.md), [log policy](../build-log/README.md) |
+
+See [handoff and integrity](workflow/build-and-handoff.md) for clean extraction, Git and verification.

@@ -1,0 +1,11 @@
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+import hashlib
+files=sorted(p for p in Path('.').rglob('*') if p.is_file() and p.parts[0] not in ('qa','build','SHA256SUMS') and '__pycache__' not in p.parts and p.suffix not in ('.class','.pyc'))
+Path('SHA256SUMS').write_text(''.join(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+f.as_posix()+'\n' for f in files))
+name='Manhwa-Wardrobe-Generator-PV2.1'
+with ZipFile('../'+name+'.zip','w',ZIP_DEFLATED,compresslevel=6) as z:
+ for f in files+[Path('SHA256SUMS')]: z.write(f,name+'/'+f.as_posix())
+with ZipFile('../'+name+'.zip') as z:
+ assert z.testzip() is None
+ z.extractall('../checkpv21')

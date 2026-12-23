@@ -1,0 +1,15 @@
+exec(open('metrics').read().split('for folder')[0])
+for f in ('still','run','fanrun','walk','both','stole','stolecover','stolefan','item'):
+ for i,(a,b) in enumerate(zip(load('../ruby41/'+f+'.bin'),load(f+'.bin'))):
+  diff=np.abs(a-b[:len(a)]).max()
+  assert diff<.0001,(f,i,diff)
+print('Matches V4.1 on nine straight and resting samples.')
+for f in ('turn','still'):
+ v=load(f+'.bin')[1][:1440].reshape(-1,3)
+ a=v[v[:,2].argmax()]
+ print(f,a)
+a=load('still.bin')[1][:1440].reshape(-1,3)
+b=load('turn.bin')[1][:1440].reshape(-1,3)
+j=a[:,2].argmax()
+print('tip at rest and in turn',a[j],b[j])
+assert b[j,0]-a[j,0]<-5

@@ -1,0 +1,1 @@
+package net.minecraft.client.renderer; public class RenderType{public static RenderType m_110458_(net.minecraft.resources.ResourceLocation rl){return new RenderType();}public static RenderType m_110473_(net.minecraft.resources.ResourceLocation rl){return new RenderType();}}

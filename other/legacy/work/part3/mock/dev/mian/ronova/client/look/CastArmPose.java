@@ -1,0 +1,1 @@
+package dev.mian.ronova.client.look; public class CastArmPose {public static boolean leftHanded(net.minecraft.world.entity.Entity e){return false;}}

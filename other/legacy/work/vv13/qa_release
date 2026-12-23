@@ -1,0 +1,13 @@
+['META-INF/MANIFEST.MF', 'META-INF/mods.toml', 'assets/rudbeckia/crimson.bin', 'assets/rudbeckia/lang/en_us.json', 'assets/rudbeckia/textures/aubergine.png', 'assets/rudbeckia/textures/crimson.png', 'assets/rudbeckia/textures/grand.png', 'assets/rudbeckia/textures/vespers.png', 'assets/rudbeckia/vespers.bin', 'dev/rubydress/Rudbeckia$Dress.class', 'dev/rubydress/Rudbeckia$Events.class', 'dev/rubydress/Rudbeckia$Mesh.class', 'dev/rubydress/Rudbeckia$Motion.class', 'dev/rubydress/Rudbeckia$Setup.class', 'dev/rubydress/Rudbeckia$Spring.class', 'dev/rubydress/Rudbeckia.class', 'pack.mcmeta']
+../../Rudbeckia-VV1.3-Forge-1.20.1.jar 13121673 8e018a7f97067d142068130cd418ea12a6fbcc67cefa18835bd65d0efe18ab95
+77972 base vertices, 80228 with fan
+Grand false base count=77972
+PASS: 482 ticks. Default, toggle, poses, hand switching, item use, attack, mining, motion and restoration.
+77972 base vertices, 80228 with fan
+Grand true base count=91204
+PASS: 530 ticks. Default, toggle, poses, hand switching, item use, attack, mining, motion and restoration.
+Classic vertices 134596
+VV1 switching, outfit isolation, sprint, item, turn, crouch, ride and return passed
+Original outfit assets unchanged, 8 labeled bindings and category verified
+First outfit all original poses unchanged
+Alternate hairstyle identical on Outfit I

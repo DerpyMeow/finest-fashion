@@ -1,0 +1,7 @@
+# Reading a piece from screen to source
+
+1. Identify the J cycle slot. For the last four, open the corresponding ledger here. Look up the piece name and zero-based panel number. One piece may produce both an opaque and a translucent panel.
+2. Locate that id in the JSON or its prepended character profile. Follow kind and part to the module's parts table. See functions.md for signatures and line ranges. Nested generators often use yield from to reuse a second module. Look up imports before editing a shared helper.
+3. inventory.csv came from the shipping binary. Positions and bounds are model pixels. Slots for the first two entries are internal mesh indices, not the newer bone IDs. The fan X parameter represents angle fraction, so its reported width is not the open fan width. Mutually exclusive variants appear together in raw OBJ exports. OBJ has no Java deformation or outfit flags. Hide incompatible groups before judging fit.
+4. For an untextured legacy inspection run inspect_mesh.py --obj. It writes OBJ groups for all entries and a fresh table to library/build/inspection by default. The exported axes flip Y and Z, and texture V is flipped. View original textures under source/extracted/assets/rudbeckia/textures. Java selects multiple atlases, so assigning one to the entire original outfit is misleading.
+5. For a generated look use wardrobe.py export instead to get parts.obj, cloth.mtl, atlas.png and panels.bin. Pose testing still requires a renderer. Generated recipe exports exclude inherited layers.

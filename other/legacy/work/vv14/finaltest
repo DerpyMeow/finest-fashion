@@ -1,0 +1,28 @@
+['META-INF/MANIFEST.MF', 'META-INF/mods.toml', 'assets/rudbeckia/crimson.bin', 'assets/rudbeckia/lang/en_us.json', 'assets/rudbeckia/textures/aubergine.png', 'assets/rudbeckia/textures/crimson.png', 'assets/rudbeckia/textures/grand.png', 'assets/rudbeckia/textures/vespers.png', 'assets/rudbeckia/vespers.bin', 'dev/rubydress/Rudbeckia$Dress.class', 'dev/rubydress/Rudbeckia$Events.class', 'dev/rubydress/Rudbeckia$Mesh.class', 'dev/rubydress/Rudbeckia$Motion.class', 'dev/rubydress/Rudbeckia$Setup.class', 'dev/rubydress/Rudbeckia$Spring.class', 'dev/rubydress/Rudbeckia.class', 'pack.mcmeta']
+../../Rudbeckia-VV1.4-Forge-1.20.1.jar 14477956 7b87a6ebb50a1e9671de2ce42e1f1cacb8f47703d5866cfb162bfc9044dff0f9
+77972 base vertices, 80228 with fan
+Grand false base count=77972
+PASS: 482 ticks. Default, toggle, poses, hand switching, item use, attack, mining, motion and restoration.
+77972 base vertices, 80228 with fan
+Grand true base count=91204
+PASS: 530 ticks. Default, toggle, poses, hand switching, item use, attack, mining, motion and restoration.
+Classic vertices 134596
+VV1 switching, outfit isolation, sprint, item, turn, crouch, ride and return passed
+Original outfit assets unchanged, 8 labeled bindings and category verified
+First outfit all original poses unchanged
+Alternate hairstyle identical on Outfit I
+Forward run trail 2.77. Walk trail 1.27.
+PASS: walk, run, coast, turn, settling, teleport, fan switch, bare grip, crouch, reset
+stoleonly 1725 50
+stoleonly 3510 46
+bothcrouch13 1725 50
+bothcrouch13 3510 46
+bothrun13 1725 46
+bothrun13 3510 42
+redrun 1725 46
+velvet1 1725 50
+velvet2 1725 50
+redgrand 1725 50
+redcrouch 1725 50
+Assets and controls match part 3.
+Part 3 vs final: all six Crimson poses without fur identical

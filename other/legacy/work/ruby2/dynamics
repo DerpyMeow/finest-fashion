@@ -1,0 +1,60 @@
+ static float clamp(float x,float lo,float hi){return min(hi,max(lo,x));}
+ static float mix(float a,float b,float f){return a+(b-a)*f;}
+ static float ease(float a){a=clamp(a,0,1);return a*a*(3-2*a);}
+ static boolean busy(AbstractClientPlayer p){
+  var o=Minecraft.m_91087_().f_91066_;
+  return p.f_20911_||p.m_6117_()||o.f_92096_.m_90857_()||o.f_92095_.m_90857_();
+ }
+ static int freeHand(AbstractClientPlayer p){
+  int primary=p.m_5737_()==net.minecraft.world.entity.HumanoidArm.RIGHT?-1:1;
+  if(p.m_21205_().m_41619_())return primary;
+  return p.m_21206_().m_41619_()?-primary:0;
+ }
+ static final class Spring{
+  float prev,value,rate;
+  void reset(){prev=value=rate=0;}
+  void advance(float target,float k,float drag){
+   prev=value;rate=drag*rate+k*(target-value);value+=rate;
+  }
+  float at(float a){return mix(prev,value,a);}
+ }
+ static final class Motion{
+  final Spring back=new Spring(),side=new Spring(),spin=new Spring(),lift=new Spring(),silk=new Spring(),turn=new Spring();
+  double x,y,z;float yaw;
+  float carry,oldCarry,open,oldOpen,veil,oldVeil,wave,oldWave;
+  int hand,delay;
+  void reset(AbstractClientPlayer p){
+   back.reset();side.reset();spin.reset();lift.reset();silk.reset();turn.reset();
+   hand=delay=0;carry=oldCarry=open=oldOpen=veil=oldVeil=wave=oldWave=0;
+   if(p!=null){x=p.m_20185_();y=p.m_20186_();z=p.m_20189_();yaw=p.f_20883_;}
+  }
+  void tick(AbstractClientPlayer p){
+   double dx=p.m_20185_()-x,dy=p.m_20186_()-y,dz=p.m_20189_()-z;
+   x=p.m_20185_();y=p.m_20186_();z=p.m_20189_();
+   float delta=(p.f_20883_-yaw)%360;if(delta>180)delta-=360;if(delta<-180)delta+=360;
+   yaw=p.f_20883_;
+   if(dx*dx+dz*dz>2.25||abs(dy)>2.6){dx=dy=dz=0;delta=0;}
+   double a=toRadians(yaw);
+   float forward=(float)(dz*cos(a)-dx*sin(a));
+   float across=(float)(dx*cos(a)+dz*sin(a));
+   float trail=clamp(forward*(p.m_20142_()?19:16),-2.65f,5.65f);
+   float lateral=clamp(-across*11,-2.85f,2.85f);
+   float twist=clamp(delta*.013f,-.37f,.37f);
+   if(p.m_20159_()){trail=lateral=twist=0;}
+   back.advance(trail,.165f,.565f);
+   silk.advance(trail*1.14f,.116f,.62f);
+   side.advance(lateral,.19f,.54f);
+   spin.advance(twist,.16f,.53f);
+   turn.advance(twist*1.25f,.105f,.59f);
+   lift.advance(clamp((float)(max(0,dy)*3.9+max(0,-dy)*1.45),0,1.85f),.23f,.46f);
+   int h=freeHand(p);
+   if(busy(p)||h==0||(h!=hand&&hand!=0))delay=4;
+   if(delay>0){delay--;carry=oldCarry=0;hand=h;}
+   if(h!=0)hand=h;
+   oldCarry=carry;oldOpen=open;oldVeil=veil;oldWave=wave;
+   carry=clamp(carry+(Events.fan&&delay==0&&h!=0?.14f:-.19f),0,1);
+   open=clamp(open+(Events.fan&&Events.pose!=0?.16f:-.16f),0,1);
+   veil=clamp(veil+(Events.pose==2?.14f:-.14f),0,1);
+   wave=clamp(wave+(Events.pose==3?.12f:-.12f),0,1);
+  }
+ }

@@ -1,0 +1,1 @@
+exec(open("checkgeo").read().replace("['still','run','stole','fanrun','stolecover','stolefan','both','item','turn']","['turn']"))

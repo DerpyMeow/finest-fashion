@@ -1,0 +1,11 @@
+{
+ "materials":{"berry":{"kind":"sky_brush","color":"#c72c70"},"wine":{"kind":"sky_brush","color":"#902053"}},
+ "pieces":[
+  {"id":"twist","kind":"celestial","part":"scalp","bone":"head"},
+  {"id":"chignon","kind":"celestial","part":"bun","bone":"head"},
+  {"id":"sweep","kind":"celestial","part":"bangs","bone":"head"},
+  {"id":"temples","kind":"celestial","part":"curls","bone":"fringe","motion":"sidecurl","span":[-2.6,3.3],"require":["hair"]},
+  {"id":"pinned","kind":"celestial","part":"curls","pinned":true,"bone":"fringe","motion":"sidecurl","span":[-2.6,3.3],"exclude":["hair"]},
+  {"id":"nape","kind":"celestial","part":"wisps","bone":"hair","motion":"loose","span":[-2.36,2.74]}
+ ]
+}

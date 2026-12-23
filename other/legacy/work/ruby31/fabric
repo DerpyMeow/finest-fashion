@@ -1,0 +1,41 @@
+    if(slot==3||slot==4){
+     int side=slot==3?1:-1;
+     float blend=side==arm?carry:0;
+     float nx=v[j+5],ny=v[j+6],nz=v[j+7];
+     if(soft>0&&blend<1&&relax[slot-3]){
+      float h=max(0,y-.1f);
+      base.m_252922_().transformPosition(x+side*h*.041f,y-h*.034f,z-h*(.13f+.015f*(float)sin(fanTime*.09f)),other);
+      float scale=.48f;
+      p.x+=(other.x-p.x)*scale;p.y+=(other.y-p.y)*scale;p.z+=(other.z-p.z)*scale;
+      base.m_252943_().transform(nx,ny,nz,other);
+      n.x+=(other.x-n.x)*scale;n.y+=(other.y-n.y)*scale;n.z+=(other.z-n.z)*scale;
+     }
+     if(blend>0){
+      armVertex(x*16-side*5.95f,y*16,z*16,nx,ny,nz,w,base);
+      p.x+=(armPoint.x-p.x)*blend;p.y+=(armPoint.y-p.y)*blend;p.z+=(armPoint.z-p.z)*blend;
+      n.x+=(armNormal.x-n.x)*blend;n.y+=(armNormal.y-n.y)*blend;n.z+=(armNormal.z-n.z)*blend;
+     }
+    }else if(w>0){
+     float dx,dy,dz;
+     if(slot==5||slot==8){
+      boolean outer=slot==8;
+      float pull=outer?swish:trail;
+      float theta=(outer?overturn:twist)+walk*.54f;
+      float flow=mesh.flow[i],edge=mesh.edge[i];
+      float turnX=theta*z-.5f*theta*theta*x,turnZ=-theta*x-.5f*theta*theta*z;
+      dx=(lateral+walk*(.28f+edge*.6f))*flow+turnX;
+      dy=-raise-air*(.74f-.44f*z)-step*(.75f-z)-max(0,pull)*(.17f-.21f*z)-abs(walk)*edge*.46f;
+      dz=lean+pull*flow+turnZ+walk*(x*1.65f+edge*.46f);
+      if(outer){dz+=.017f*mesh.edge[i]*abs(pull);dy-=abs(swish-trail)*.42f;}
+      float nx=n.x;
+      base.m_252943_().transform(v[j+5]+theta*v[j+7]*w,v[j+6]-(pull*v[j+7]+lateral*v[j+5])*1.14f*w,v[j+7]-theta*v[j+5]*w,armNormal);
+     }else if(slot==6){
+      dx=wind*(.31f+y*.39f);dy=raise*.54f;dz=-.014f+wind*x-lean*.36f;
+     }else{
+      dx=wind*(.58f+y)*(1+.12f*w)+.033f*lateral*w;dy=raise*.56f;dz=drift*(.51f+y)*(1+.11f*w)+.32f*wind*x+lean*.55f;
+     }
+     base.m_252922_().transformPosition(x+dx,y+dy,z+dz,other);
+     p.x+=(other.x-p.x)*w;p.y+=(other.y-p.y)*w;p.z+=(other.z-p.z)*w;
+     if(slot!=5&&slot!=8)base.m_252943_().transform(v[j+5],v[j+6],v[j+7],armNormal);
+     n.x+=(armNormal.x-n.x)*w;n.y+=(armNormal.y-n.y)*w;n.z+=(armNormal.z-n.z)*w;
+    }

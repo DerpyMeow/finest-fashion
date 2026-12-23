@@ -1,0 +1,31 @@
+import json
+out=dict(id="celestial",character="penelope",hairstyle="court",tile=512,defaults=['gloves','hair','hat','veil'],
+ replace="body left right skirt overskirt boots fan handle".split(),
+ profiles={"foundation":[1.2,.215,.595,.88,.43],"flounce":[.98,.188,.61,.98,.63],"silkfall":[.97,.163,.64,1.05,.86],"curl":[.93,.144,.65,1.08,.95]})
+out["materials"]={name:dict(kind=k,color='#'+color) for name,k,color in [
+ ('cosmos','sky_cosmos','121426'),('mist','sky_mist','151125'),('midnight','sky_midnight','10101f'),
+ ('lining','sky_lining','b6b4dd'),('velvet','sky_velvet','16152c'),('glove','sky_glove','282545'),
+ ('rose','sky_gem','f09ccc'),('silver','silver','c8d3ee'),('pearl','pearl','fcf7ff'),('ribbon','satin','ede7f2'),('fan','sky_fan','242749')]}
+pieces=out['pieces']=[]
+def add(label,part,bone='body',on='',off='',**kw):
+ p=dict(id=label,kind="celestial",part=part,bone=bone,**kw)
+ if on:p.update(require=on.split())
+ if off:p.update(exclude=off.split())
+ pieces.append(p)
+add('comb','comb','head','hat')
+add('drops','drops','head')
+add('corset','corset')
+add('pearls','pearls')
+add('pendant','pendant','body','veil')
+add('fire','buststars',effect='twinkle')
+for side,b in [(1,'left'),(-1,'right')]:
+ add(b+'_skin','arm',b,off='gloves',side=side)
+ add(b+'_opera','arm',b,on='gloves',side=side,glove=True)
+add('streamers','tails','left',effect='streamer',motion='ribbon')
+for ext,post in [(0,''),(9,'_grand')]:
+ for i,(name,motion) in enumerate([('base','foundation'),('middle','flounce'),('mantle','silkfall'),('falls','curl')]):
+  for effect in (['none','twinkle'] if i!=3 else ['none']):
+   add(name+post+('_stars' if effect=='twinkle' else ''),'skirt','overskirt' if i else 'skirt',
+    on='grand' if ext else '',off='' if ext else 'grand',tier=i,train=ext,effect=effect,stars=effect=='twinkle',motion=motion)
+for name,b in [('shoes','boots'),('fan','fan'),('handle','handle')]:add(name,name,b)
+open('outfits/pv2/celestial.json','w').write(json.dumps(out,indent=2)+'\n')

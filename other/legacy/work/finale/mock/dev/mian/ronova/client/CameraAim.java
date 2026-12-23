@@ -1,0 +1,1 @@
+package dev.mian.ronova.client; public class CameraAim {static int sent;public static void send(net.minecraft.client.Minecraft mc,dev.mian.ronova.net.AbilityRequestPayload packet){sent++;}}

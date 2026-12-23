@@ -1,0 +1,1 @@
+package dev.mian.ronova.client.look; public class LookMode {public static boolean full(net.minecraft.world.entity.Entity e){return true;}}

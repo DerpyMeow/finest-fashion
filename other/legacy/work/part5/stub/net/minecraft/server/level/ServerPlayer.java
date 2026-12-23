@@ -1,0 +1,1 @@
+package net.minecraft.server.level; public class ServerPlayer extends net.minecraft.world.entity.player.Player {public boolean authorized=true;public String text;public ServerLevel m_284548_(){return level;} public void m_240418_(net.minecraft.network.chat.Component m,boolean b){text=m.getString();}}

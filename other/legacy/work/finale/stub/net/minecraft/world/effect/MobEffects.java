@@ -1,0 +1,1 @@
+package net.minecraft.world.effect; public class MobEffects {public static MobEffect f_19597_=new MobEffect();}

@@ -1,0 +1,7 @@
+exec(open('vertices.py').read().split("with open('out/assets")[0])
+from scipy.spatial import cKDTree
+for f in ['stoleonly','bothrun13','bothcrouch13','redrun','redgrand','velvet2','redcrouch']:
+ a,b,c=readout(f)
+ w=c[-7884:].reshape(-1,3)
+ thumb=c[1725:1785].reshape(-1,3)
+ print(f,'thumb-nearest',np.percentile(cKDTree(w).query(thumb)[0],[0,25,50]).round(2),'thumb fur intersections',len(count(c[1725:1785],c[-7884:])))

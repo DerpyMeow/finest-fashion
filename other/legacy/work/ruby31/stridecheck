@@ -1,0 +1,16 @@
+  if(System.getProperty("stride")!=null){
+   for(int config=0;config<3;config++){
+    p.main.empty=config!=1;p.off.empty=config!=2;
+    for(int frame=0;frame<56;frame++){
+     p.z+=.287;step();render(false);
+     if(frame>=16){
+      try(var f=new DataOutputStream(new BufferedOutputStream(new FileOutputStream("stride/"+config+"-"+frame)))){
+       int start=Dress.meshes[2].index.length, skirt=Dress.meshes[5].index.length+Dress.meshes[8].index.length;
+       for(int i=start;i<start+skirt;i++)for(int k=0;k<3;k++)f.writeFloat(data[8*i+k]);
+       for(int i=base-2*Dress.meshes[12].index.length;i<base;i++)for(int k=0;k<3;k++)f.writeFloat(data[8*i+k]);
+      }
+     }
+    }
+   }
+   p.main.empty=p.off.empty=true;
+  }

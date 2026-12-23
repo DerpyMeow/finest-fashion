@@ -1,0 +1,16 @@
+import numpy as np
+def load(f):
+ n,m,st,n1,n2,n3=np.fromfile(f,'>i4',count=6)
+ v=np.fromfile(f,'>f4',offset=24,count=n*8).reshape(-1,4,8)[:,:,:3].astype(float)
+ e=m-st;b=e-n1-n2-n3;return v[2263:5093],v[b:b+n1],v[b+n1:e-n3],v[e-n3:e]
+for folder in ['../ruby4/','']:
+ print(folder)
+ for f in ['run','fanrun','walk','turn']:
+  print(f,end=' ')
+  for i,(a,b) in enumerate(zip(load(folder+'still.bin'),load(folder+f+'.bin'))):
+   def length(x):return np.linalg.norm(x-np.roll(x,1,axis=1),axis=2)
+   mask=(a[:,:,2]>4)&(length(a)>.18)
+   r=length(b)[mask]/length(a)[mask]
+   print(np.round(np.percentile(r,[5,50,95]),3),end=' ')
+   if i==1: print('reach',round(b[:,:,2].max(),1),end=' ')
+  print()

@@ -1,0 +1,69 @@
+from pathlib import Path
+s=Path('../vv101/textile.py').read_text()
+s=s.replace('0x4f1b2d,.25','0x81253e,.37').replace('0x7f2344,.42','0x991534,.51').replace('0xb39873,.38','0xc7a06a,.45')
+s=s.replace('for i,h,k in [', '''# Marquise stones with a dark seat, warm bevel, garnet and ice-white facets.
+def cut(d,x,y,r,ratio=1.32):
+ def shape(x,y,r):
+  return [(x,y-r*ratio),(x+r,y),(x,y+r*ratio),(x-r,y)]
+ d.polygon(shape(x,y+2,r+1),fill=(82,26,43))
+ d.polygon(shape(x,y,r),fill=(195,136,119))
+ d.polygon([(x,y-r*ratio),(x+r,y),(x,y+.4*r),(x-.65*r,y)],fill=(253,227,197))
+ d.polygon([(x,y+.4*r),(x,y-r*ratio),(x-r,y)],fill=(223,174,162))
+ d.line([(x-.35*r,y-.24*r),(x,y-r*ratio),(x+.45*r,y-.32*r)],fill=(255,251,238),width=2)
+def star(d,x,y,r,ratio):
+ for j in range(8):
+  a=j*math.pi/4
+  h=r*(1 if j%2==0 else .64)
+  pts=[]
+  for l,b in [(.18,-.24),(.93,0),(.18,.24)]:
+   pts.append((x+h*(l*math.cos(a)-b*math.sin(a)),y+h*(l*math.sin(a)+b*math.cos(a))*ratio))
+  d.polygon(pts,fill=(217,166,137) if j%2 else (243,205,179))
+ cut(d,x,y,r*.32,ratio)
+def medley(d,x,y,size,ratio,seed):
+ r=random.Random(seed)
+ for j in range(28):
+  a=r.random()*math.tau;q=size*(.56+1.25*r.random())
+  cut(d,x+q*math.cos(a),y+q*math.sin(a)*ratio,r.uniform(.043,.103)*size,ratio)
+ star(d,x,y,size,ratio)
+def rosette(d,x,y,r):
+ for j in range(8):
+  a=j*math.pi/4
+  pts=[]
+  for t in np.linspace(0,math.tau,22):
+   b=.52+.48*math.cos(t)
+   c=.29*math.sin(t)*(.37+b)
+   pts.append((x+r*(b*math.cos(a)-c*math.sin(a)),y+.58*r*(b*math.sin(a)+c*math.cos(a))))
+  d.polygon(pts,fill=(69,18,38),outline=(128,48,67),width=2)
+ d.ellipse((x-r*.21,y-r*.12,x+r*.21,y+r*.12),fill=(120,45,62),outline=(73,21,42),width=3)
+for i,h,k in [''')
+s=s.replace('  crystals(d,34,20,233,201);crystals(d,16,335,496,208)','''  medley(d,267,137,56,.55,27)
+  medley(d,110,102,29,.54,31)
+  medley(d,417,108,24,.55,77)
+  for j in range(8):cut(d,252+42*math.sin(j*.68),193+j*18,7-j*.45,.63)
+  crystals(d,16,335,496,208)''')
+s=s[:s.index('  for ix,x in enumerate([48')]+'''  for x in [0,171,342,512]:
+   for sign in [-1,1]:
+    wave=[(x+sign*86*t,454-68*math.sin(t*math.pi)) for t in np.linspace(0,1,42)]
+    line(d,wave,(65,20,36),6)
+    for n in [6,14,25,32]:
+     xx,yy=wave[n]
+     d.polygon([(xx,yy),(xx+sign*15,yy-14),(xx+sign*38,yy-18),(xx+sign*27,yy-5)],fill=(73,20,40))
+   rosette(d,x,451,59)
+   rosette(d,x+85,379,45)
+   vine(d,x+85,366,85,1,(70,24,42),(95,33,54),3)
+  stitch(d,494,503,(71,20,38))
+''' + s[s.index(' if i==11:'):]
+s=s.replace('  crystals(d,37,275,500,56)','''  medley(d,246,441,54,.66,159)
+  star(d,347,414,25,.66)
+  star(d,146,423,22,.63)
+  crystals(d,29,317,491,56)''')
+s=s.replace(' if i==13:', ''' if i==12:
+  stitch(d,492,502,(124,41,63))
+ if i==13:''')
+s=s.replace('  crystals(d,15,411,505,33)','''  for x in range(0,513,8):
+   y=490-24*(math.cos(math.tau*x/512)+1)*.5
+   if x%16==0:cut(d,x,y,4,.33)
+  medley(d,256,480,39,.33,122)
+  star(d,50,461,22,.34);star(d,462,461,22,.34)
+  crystals(d,14,430,497,33)''')
+Path('textile.py').write_text(s)

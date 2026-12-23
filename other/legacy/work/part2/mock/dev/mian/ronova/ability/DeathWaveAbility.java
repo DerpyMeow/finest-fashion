@@ -1,0 +1,1 @@
+package dev.mian.ronova.ability; public class DeathWaveAbility {public static net.minecraft.resources.ResourceLocation ID;}

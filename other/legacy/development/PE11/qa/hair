@@ -1,0 +1,14 @@
+from pathlib import Path
+p=Path("generators/penelope.py")
+s=p.read_text()
+s=s[:s.index('    a=TAU*u')] + '''    # Vary the sheen along a lock. Broad highlights carry the shape at F5 distance.
+    a=TAU*u+.073*sin(6*v+u*3)+.036*cos(15*v-2*TAU*u)
+    fine=.018*cos(28*a+v*3)+.022*cos(17*a-.48*sin(10*v))+.013*cos(49*a+v)
+    gloss=.94+.046*cos(5*a+.7*sin(v*8))+.033*cos(10*a)+fine
+    light=.46+.54*cos(2*a+.34*sin(11*v))
+    shine=exp(-((v-.232-.036*sin(3*a))/.065)**2)+.74*exp(-((v-.689-.06*cos(2*a))/.082)**2)
+    silk=.29*light**11+.66*light*shine+.15*np.maximum(cos(7*a-.25),0)**12
+    c=rgb(color)*gloss[...,None]+np.array([43,40,34])*silk[...,None]
+''' + s[s.index('    return np.dstack([c,v*0+255]'):]
+s=s[:s.index('    # Cap has')]
+p.write_text(s)

@@ -1,0 +1,12 @@
+// Offline packaging bridge. Production sources already use SRG member names.
+plugins { id 'base' }
+version = '6.1.1'
+def win = System.getProperty('os.name').toLowerCase().startsWith('windows')
+def venv = file(win ? '../library/.venv/Scripts/python.exe' : '../library/.venv/bin/python')
+def pythonExe = providers.gradleProperty('ffPython').getOrElse(venv.exists() ? venv.absolutePath : (win ? 'python' : 'python3'))
+tasks.register('jar', Exec) {
+    group = 'build'
+    description = 'Compile, test the full wardrobe, and publish both JAR copies'
+    commandLine pythonExe, file('build.py').absolutePath
+}
+tasks.named('assemble') { dependsOn 'jar' }

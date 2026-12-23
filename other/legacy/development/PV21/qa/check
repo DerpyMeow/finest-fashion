@@ -1,0 +1,9 @@
+set -e
+python - <<'PY'
+import wardrobe as w,tempfile
+from pathlib import Path
+with tempfile.TemporaryDirectory() as tmp:
+ t=Path(tmp)
+ c=w.compile_sources(t)
+ w.launch(Path('qa/t.jar').resolve(),c,t/'test','CelestialCheck')
+PY

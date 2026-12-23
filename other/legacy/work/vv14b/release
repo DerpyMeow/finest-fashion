@@ -1,0 +1,29 @@
+set -e
+python package.py
+jar=../../Rudbeckia-VV1.4-Part2-Forge-1.20.1.jar
+java -Xverify:all -ea -Dinspect=1 -cp "$jar:test" dev.rubydress.Check
+java -Xverify:all -ea -Dinspect=1 -Dgrand=true -cp "$jar:test" dev.rubydress.Check
+java -Xverify:all -ea -cp "$jar:test" dev.rubydress.VVCheck
+python - <<'PY'
+from pathlib import Path
+from zipfile import ZipFile
+import json
+with ZipFile('../../Rudbeckia-VV1.3-Forge-1.20.1.jar') as old,ZipFile('../../Rudbeckia-VV1.4-Part2-Forge-1.20.1.jar') as new:
+ for f in old.namelist():
+  if f.endswith(('.png','.bin')) and 'crimson' not in f:
+   assert old.read(f)==new.read(f),f
+ for f in new.namelist():
+  assert new.read(f)==Path('out',f).read_bytes()
+ assert len(json.loads(new.read('assets/rudbeckia/lang/en_us.json')))==9
+ print('Original outfit assets unchanged, 8 labeled bindings and category verified')
+for f in Path('../vv13').glob('*.bin'):
+ if f.stem in ['both','fanrun','item','run','still','stole','stolefan','stolecover','turn','walk'] or f.name.startswith('pose'):
+  assert Path(f.name).read_bytes()==f.read_bytes(),f.name
+print('First outfit all original poses unchanged')
+PY
+# Replay identical Outfit I poses with both JARs, including the alternate hairstyle
+for v in VV1.3 VV1.4-Part2;do
+ java -Xverify:all -ea -cp ../../Rudbeckia-$v-Forge-1.20.1.jar:test dev.rubydress.Compare
+ mv alt.bin "$v.alt"
+done
+cmp VV1.3.alt VV1.4-Part2.alt && echo 'Alternate hairstyle identical on Outfit I'

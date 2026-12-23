@@ -1,0 +1,13 @@
+   boolean sprint=p.m_20142_()&&dx*dx+dz*dz>.0036&&!p.m_20159_()&&!p.m_6047_()&&!p.m_6067_()&&!p.m_21255_();
+   oldRun=run;
+   run=clamp(run+(sprint?.118f:-.094f),0,1);
+   boolean primaryRight=p.m_5737_()==net.minecraft.world.entity.HumanoidArm.RIGHT;
+   boolean block=busy(p);
+   for(int i=0;i<2;i++){
+    boolean free=(i==1)==primaryRight?p.m_21205_().m_41619_():p.m_21206_().m_41619_();
+    int sign=i==0?1:-1;
+    was[i]=grip[i];
+    boolean can=free&&!block&&!(Events.fan&&sign==hand);
+    grip[i]=clamp(grip[i]+(can&&sprint?.119f:-.105f),0,1);
+    if(!free||block)grip[i]=was[i]=0;
+   }

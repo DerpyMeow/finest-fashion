@@ -1,0 +1,119 @@
+from pathlib import Path
+p=Path("generators/celestial.py")
+s=p.read_text()
+i=s.index('def textile')
+s=s[:i]+'''# Keep the base glove tile for the shoes. Two dedicated cuts share tile eight.
+def embroidery(mesh,gauntlet=False):
+    v=mesh.vertices
+    v[:,3]=(.608+.392*v[:,3]) if gauntlet else .592*v[:,3]
+    if gauntlet:v[:,4]=np.clip((v[:,1]-4.71)/7.23,0,1)
+    return 'velvet',mesh
+
+def brocade(x,y,cloth,rng):
+    from .winter import damask
+    def bell(v,w):return exp(-(v/w)**2)
+    def motif(u,v):
+        stamp=damask(192)
+        return stamp[(192*v).astype(int)%192,(192*u).astype(int)%192]
+    # Silk ribs and relief on the front and back of the bodice.
+    u=np.clip(x/.592,0,1)
+    a=TAU*u
+    w=abs(u-.5)
+    roll=cos(5*a+.45*sin(5*y))
+    shine=(.5+.5*roll)**6
+    base=cloth*(.92+.13*roll+.14*cos(2*a)+.29*shine)[...,None]
+    vine=motif(5*u,3*y+.25*cos(5*a))
+    center=motif(3*u,1.57*y+.05)
+    relief=(.84*vine+.69*center*bell(w,.148))*(1-.73*y*y)
+    ribs=bell(w-.192-.022*cos(6*y),.006)+bell(w-.32-.011*sin(5*y),.006)
+    satin=bell(w-.24-.04*cos(3*y),.023)
+    base+=relief[...,None]*[22,21,36]+satin[...,None]*[8,9,17]+ribs[...,None]*[15,15,29]
+    base-=np.roll(relief,1,axis=0)[...,None]*[6,6,9]
+    # Maintain the taper of existing stardust towards the waist.
+    base=dust(base,rng,4900,np.clip(.064+.89*bell(y-.085,.132)+.54*bell(w,.087)*bell(y-.16,.28),0,1))
+    # Embroidered opera gloves with scrolling leaves, a scalloped edge and
+    # small silver flower centres. A single opaque pass also works with shaders.
+    u=np.clip((x-.608)/.392,0,1)
+    a=u*TAU
+    phase=4*a
+    cuff=.112+.038*cos(phase)
+    vine=motif(4*u+.5,3.3*y+.32*cos(phase))
+    petal=motif(3*u+.5,3.3*y+.13)
+    lower=.64-.039*cos(phase)
+    fade=.19+.77*bell(y-.14,.17)+.4*bell(y-.61,.12)
+    net=(np.maximum(abs(cos(14*a+58*y)),abs(cos(14*a-58*y)))**11)
+    stitch=bell(y-cuff,.006)+.52*bell(y-cuff-.017,.004)+.64*bell(y-lower,.005)
+    petalX=sin(phase)*.225
+    petalY=(y-.202-.029*cos(phase))*2.8
+    rad=np.hypot(petalX,petalY)
+    flower=bell(rad-.091-.038*cos(5*np.arctan2(petalY,petalX)),.017)
+    bead=bell(rad,.035)
+    silk=.89+.087*cos(3*a+.56*sin(5*y))+.16*(.5+.5*cos(3*a+.27))**9
+    arm=rgb('#282545')*silk[...,None]+bell(y-.93,.145)[...,None]*[15,14,23]
+    thread=(.23*net+vine*.78+petal*.33)*fade
+    arm+=thread[...,None]*[43,42,59]+flower[...,None]*[44,42,65]
+    arm+=(.68*stitch+bead)[...,None]*[107,113,138]
+    return np.where(x[...,None]<.60,base,arm)
+
+'''+s[i:]
+s=s[:s.index("        seam=bell")]+'''        img=brocade(x,y,cloth,rng)
+'''+s[s.index("    elif kind=='sky_gem'"):]
+s=s.replace("yield 'velvet',grid(p)","yield embroidery(grid(p))").replace("yield 'velvet',tube(p[-1],.095,6,closed=True)","yield embroidery(tube(p[-1],.072,6,closed=True))")
+s=s.replace("    mat='glove' if glove else 'skin'\n    yield mat,lathe(","    forearm=lathe(")
+s=s.replace("    if glove:\n        yield 'midnight'", """    yield embroidery(forearm,True) if glove else ('skin',forearm)
+    if glove:
+        a=np.linspace(0,TAU,65)
+        h=4.84+.112*(1-cos(8*a))
+        def edge(t):return np.sign(t)*abs(t)**.77
+        yield 'glove',tube(np.stack([cx+1.16*edge(sin(a)),h,-1.208*edge(cos(a))],1),.034,5,closed=True)
+        yield 'midnight'""")
+s=s.replace("        for j in (11,33):\n            yield 'midnight',tube(p[:,j],.044,5)", """        # Curved boning fitted to the shell. The highlights narrow at the waist.
+        for sign in (-1,1):
+            v=np.linspace(.036,.978,24)
+            angle=sign*(.55+.105*cos(v*4.17)-.07*v)+(0 if s==1 else pi)
+            for delta,r,mat in [(0,.061,'midnight'),(.028,.023,'glove')]:
+                k=torso(angle+sign*delta,v)
+                k[:,[0,2]]*=1.009
+                yield mat,tube(k,r,6)""")
+s=s.replace("        z=-2.73+.77*u**5-.126*sin(pi*v)", """        z=-2.73+.77*u**5-.129*sin(pi*v)-.031*sin(3*pi*v)
+        # A rolled satin fold radiates towards the shoulder. The inset leaves
+        # the original crystal swags and animated star positions exposed.
+        b=.55+.43*v-.28*(1-u)**3
+        fold=3.59-1.55*u**.56-.29*sin(pi*u)+(.67+.39*u)*b
+        depth=-2.73+.77*u**5-.129*sin(pi*b)-.031*sin(3*pi*b)
+        depth-=.013+.067*sin(pi*v)*(.32+.68*u)
+        strip=np.stack([side*x,fold,depth],2)
+        yield 'glove',grid(strip,reverse=side<0)
+        yield 'glove',tube(strip[0],.036,6)
+        yield 'midnight',tube(strip[-1],.051,6)""")
+s=s.replace("        yield 'silver',cord([[side*1.33,3.15,-2.73],[side*.61,4.08,-2.84],[0,5.64,-2.54]],.036,15,5)", """        # Fine herringbone appliqué on the pointed insert.
+        q=path([[side*1.33,3.15,-2.89],[side*.61,4.08,-2.87],[0,5.64,-2.56]],23)
+        yield 'silver',tube(q,.029,5)
+        q[:,0]+=side*np.linspace(.22,.03,len(q))
+        q[:,2]+=.034
+        yield 'glove',tube(q,.047,6)
+        for i in range(5):
+            v=i/4
+            x0=.7-.52*v
+            y0=3.87+1.29*v
+            z0=-2.928+.26*v
+            tip=[side*(x0+.33-.125*v),y0-.048,z0+.074]
+            start=[side*x0,y0+.29,z0+.04]
+            yield 'glove',lock([start,[side*(x0+.143),y0+.149,z0],tip],[.005,.108,.004],8,[1,1,0],.36,sides=6)
+            yield gem([side*x0,y0+.14,z0],.051,'silver',(.73,1.31,.61),True)""")
+s=s.replace('from .court import','from .penelope import lock\nfrom .court import')
+p.write_text(s)
+p=Path("generators/court.py")
+s=p.read_text().replace('+.064*cos(2*a+.48)+nap+.055*cos(3*a)','+.045*cos(2*a+.48)+.63*nap+.036*cos(3*a)').replace('[41,29,30]','[36,26,29]')
+s=s.replace('        q=[[.12,.34,3.2]', '''        # A tapered crescent softens the ear-to-nape transition in profile.
+        for j in range(2):
+            q=[[3.91,-3.63,-1.79],[4.09,-2.53,-.89],[3.86,-1.69,.51],[3.32,-1.05,1.98],[2.35,-.55,3.02],[.66,-.02,3.42]]
+            q=np.array(q)*[s,1,1]
+            q[:,1]+=j*.21
+            q[:,2]-=j*.24
+            yield 'berry',lock(q,[.084,.32,.31,.239,.18,.009] if j==0 else [.11,.18,.17,.124,.072,.004],29,[0,1,1],.5,s*.39,7)
+        q=[[.12,.34,3.2]''')
+s=s.replace('        for j in range(4):','''        q=[[tip,-8.86,-.67],[tip+.78,-9.18,-1.99],[2.73,-8.49,-1.8],[3.92,-7.81,-.38],[4.24,-6.54,1.66],[3.32,-6.24,3.49],[1.64,-7.48,4.43]]
+        yield 'berry',lock(np.array(q)*[s,1,1],[.15,.53,.75,.69,.61,.45,.009],32,[0,0,1],.4,-s*.48)
+        for j in range(4):''')
+p.write_text(s)

@@ -1,0 +1,10 @@
+set -e
+cd qa
+unzip -qo t.jar "assets/*" -d out
+for look in rose winter; do
+  flag=""
+  if [ "$look" = winter ]; then flag=w; fi
+  java -ea -cp t.jar:test dev.rubydress.WinterCheck $flag
+  java -Djava.awt.headless=true -cp test Render $flag
+  convert poses.png -resize 1080x "$look.jpg"
+done

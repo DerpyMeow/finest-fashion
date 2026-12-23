@@ -1,0 +1,1 @@
+package net.minecraftforge.client.event; public class RegisterKeyMappingsEvent {public void register(net.minecraft.client.KeyMapping k){}}

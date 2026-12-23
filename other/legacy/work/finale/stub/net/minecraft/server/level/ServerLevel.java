@@ -1,0 +1,3 @@
+package net.minecraft.server.level; public class ServerLevel extends net.minecraft.world.level.Level {public java.util.List<net.minecraft.world.entity.LivingEntity> mobs=new java.util.ArrayList<>(); public <T> java.util.List<T> m_6443_(Class<T> t,net.minecraft.world.phys.AABB b,java.util.function.Predicate<? super T> f){return mobs.stream().filter(t::isInstance).map(t::cast).filter(f).toList();}public boolean reject,blocked,voidFloor;
+public boolean m_45756_(net.minecraft.world.entity.Entity e,net.minecraft.world.phys.AABB b){return !blocked&&(!b.down||voidFloor);}
+public boolean m_7967_(net.minecraft.world.entity.Entity e){if(reject)return false;mobs.add((net.minecraft.world.entity.LivingEntity)e);return true;}}

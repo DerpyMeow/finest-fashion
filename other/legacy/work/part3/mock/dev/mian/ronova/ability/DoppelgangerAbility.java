@@ -1,0 +1,1 @@
+package dev.mian.ronova.ability; public class DoppelgangerAbility {public static boolean disguised(net.minecraft.server.level.ServerPlayer p){return false;}}

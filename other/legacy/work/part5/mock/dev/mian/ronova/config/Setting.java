@@ -1,0 +1,1 @@
+package dev.mian.ronova.config; public class Setting {public static class Int {}}

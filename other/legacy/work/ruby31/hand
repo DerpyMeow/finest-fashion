@@ -1,0 +1,19 @@
+  final float[] grips=new float[2];
+  final Vector3f[] elbows={new Vector3f(),new Vector3f()};
+  float run,amount;
+  void prepareArm(int i){
+   float side=i==0?1:-1;
+   float fan=side==arm?carry:0;
+   float take=grips[i];
+   amount=clamp(take+fan,0,1);
+   if(amount<=0)return;
+   float restX=side*(6.14f+.79f*walk*side);
+   float restY=9.64f+1.4f*side*walk;
+   float restZ=-2.46f;
+   float osc=wave*(float)sin(fanTime*.39f);
+   float fanX=side*(3.42f-1.15f*open-.85f*veil+.16f*osc);
+   float fanY=8.33f-2.52f*open-3.10f*veil+.16f*osc+.055f*(float)sin(fanTime*.13f);
+   float fanZ=-4.42f-1.48f*open-.38f*veil+.26f*osc;
+   float f=fan/(take+fan);
+   hx=mix(restX,fanX,f);hy=mix(restY,fanY,f);hz=mix(restZ,fanZ,f);
+   float r=side;

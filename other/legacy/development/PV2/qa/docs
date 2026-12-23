@@ -1,0 +1,31 @@
+from pathlib import Path as P
+import json
+p=P('README.md')
+s=p.read_text().replace('PE1.1 Emerald Heiress','PV2 Celestial Duchess').replace('PE1.1-Forge','PV2-Forge').replace('6.0.1','6.1.0').replace('previous Rudbeckia mod','previous Manhwa Wardrobe or Rudbeckia mod')
+s=s.replace('J four times to select Penelope Eckhart','J five times to select Penelope Eckhart in Celestial Duchess').replace('Rose Princess and Emerald Heiress','Rose Princess, Emerald Heiress and Celestial Duchess')
+s=s.replace('Penelope starts with','''Celestial Duchess starts with the classic train, a swept updo with loose curls, crystal hairpin, gloves, pearl collar and star pendant. G extends the train, H tucks the curls, U removes the gloves, Y hides the pin and I removes the secondary necklace. V toggles the lace fan and B changes its pose. The wrist ribbon stays tied. N has no visible effect on this look.
+
+Emerald Heiress starts with''')
+s=s.replace('and [emerald.json](outfits/pe1/emerald.json). Emerald Heiress uses','[emerald.json](outfits/pe1/emerald.json) and [celestial.json](outfits/pv2/celestial.json). Both Penelope outfits use').replace('outfits/vv3/rose.json and outfits/pe1/emerald.json','outfits/vv3/rose.json, outfits/pe1/emerald.json and outfits/pv2/celestial.json').replace('Y | Winter bonnet','Y | Winter bonnet or PV2 hairpin').replace('I | Rose Princess veil','I | Rose Princess veil or PV2 star pendant').replace('and [Emerald Heiress](outfits/PE1-emerald.md)','[Emerald Heiress](outfits/PE1-emerald.md) and [Celestial Duchess](outfits/PV2-celestial.md)')
+p.write_text(s)
+p=P('PROJECT.md');s=p.read_text().replace('PE1.1 uses mod version 6.0.1','PV2 uses mod version 6.1.0').replace('winter, rose and emerald configurations','winter, rose, emerald and celestial configurations').replace('5. Reconsider','5. Keep PV2 Celestial Duchess after PE1.1 Emerald Heiress. Both share the same portrait.\n6. Reconsider').replace('| generators/emerald.py','| generators/celestial.py | PV2 cut, galaxy textures, updo, wrist streamers and twinkle inlays |\n| generators/emerald.py')
+p.write_text(s)
+p=P('outfits/existing.json');d=json.loads(p.read_text())
+d['order'].append(dict(id="celestial",title="PV2 Celestial Duchess",config="outfits/pv2/celestial.json",character="penelope",features=["court updo","temple curls","crystal hairpin","star necklace","opera gloves","wrist bow","lace fan","galaxy fabric","cascading train","twinkling inlays"]))
+d['policy']='Keep the original outfits, winter, rose, emerald and celestial in order.'
+p.write_text(json.dumps(d,indent=2)+'\n')
+p=P('docs/AUTHORING.md');s=p.read_text().replace('all three existing JSON inputs','all four existing JSON inputs').replace('tests/RoseCheck.java and tests/PenelopeCheck.java','tests/RoseCheck.java, tests/PenelopeCheck.java and tests/CelestialCheck.java')
+p.write_text(s+"""
+## Court updo and celestial panels
+
+The optional hairstyle field names a JSON file under characters. A hairstyle replaces the profile's hair pieces while preserving its portrait and blink, palette, motion profiles and slot masks. The court variant expects Penelope's materials. Its comb and earrings are separate outfit pieces.
+
+The celestial family uses a seeded 4 × 4 texture atlas. Each dress tier uses the silhouette function to keep the star inlays on the same surface and train path as the cloth. Keep each pair of star and fabric panels on matching bones, spans, motion profiles and visibility masks. The independent back godet uses turned hems in pale satin. The longer cut only extends behind the wearer.
+
+The two high bits of the panel slot encode optional effects. A zero value preserves earlier asset files. The twinkle effect (128) accepts solid four-quad stars on body, skirt and overskirt. It varies the light floor and vertex tint without adding a particle system. The streamer effect (64) uses an arm attachment, beginning at wrist height 9.78 in model coordinates. The strip inherits the hand pose there, then drapes under gravity with spring motion. These effects require the PV2 runtime.
+""")
+p=P('docs/VALIDATION.md');p.write_text(p.read_text().replace('## PE1.1 release checks',"""## PV2 release checks
+
+The candidate JAR runs the full catalog probe followed by checks for Winter, Rose, Emerald and Celestial. CelestialCheck covers 32 combinations of G, H, U, Y and I, upright and crouched. It verifies the blink and outfit atlas, moving star intensity, single and double sprint grips, all four fan poses, accessory restoration and the absence of a stole. The largest visible PV2 combination contains 61,042 quads including the fan. The offline renderer and API fixtures cannot measure live FPS, shader behavior or every game pose.
+
+## PE1.1 release checks"""))

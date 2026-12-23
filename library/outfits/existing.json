@@ -1,0 +1,106 @@
+{
+  "baseline": "Rudbeckia-VV1.4-Forge-1.20.1.jar",
+  "format": "Minecraft Forge 1.20.1, client only, mod id rudbeckia",
+  "order": [
+    {
+      "id": "original",
+      "title": "Violet Aristocrat",
+      "meshes": "vespers.bin",
+      "textures": [
+        "vespers.png",
+        "aubergine.png",
+        "grand.png"
+      ],
+      "features": [
+        "lace stole",
+        "straight hair",
+        "pearl headdress",
+        "fan",
+        "jeweled train",
+        "alternate hair"
+      ]
+    },
+    {
+      "id": "crimson",
+      "title": "VV1 Crimson Noblewoman",
+      "meshes": "crimson.bin",
+      "textures": [
+        "vespers.png",
+        "crimson.png"
+      ],
+      "features": [
+        "fur stole",
+        "opera gloves",
+        "braided waves",
+        "fan",
+        "sprint grip",
+        "alternate hair"
+      ]
+    },
+    {
+      "id": "winter",
+      "title": "VV2 Winter Duchess",
+      "config": "outfits/vv2/winter.json",
+      "features": [
+        "shoulder cape",
+        "fur bonnet",
+        "ivory gloves",
+        "slate and silver fan",
+        "winter waves",
+        "alternate hair",
+        "extended train",
+        "boots"
+      ]
+    },
+    {
+      "id": "rose",
+      "title": "VV3 Rose Princess",
+      "config": "outfits/vv3/rose.json",
+      "features": [
+        "floral spray",
+        "removable veil",
+        "two-tier skirt",
+        "waist bow",
+        "extended train",
+        "gloves",
+        "fan",
+        "golden waves",
+        "alternate hair"
+      ]
+    },
+    {
+      "id": "emerald",
+      "character": "penelope",
+      "title": "PE1.1 Emerald Heiress",
+      "config": "outfits/pe1/emerald.json",
+      "features": [
+        "character face and blink",
+        "optional ivory lace capelet",
+        "tucked or loose curls",
+        "brocade skirt",
+        "extended train",
+        "fan",
+        "gloves"
+      ]
+    },
+    {
+      "id": "celestial",
+      "title": "PV2 Celestial Duchess",
+      "config": "outfits/pv2/celestial.json",
+      "character": "penelope",
+      "features": [
+        "court updo",
+        "temple curls",
+        "crystal hairpin",
+        "star necklace",
+        "opera gloves",
+        "wrist bow",
+        "lace fan",
+        "galaxy fabric",
+        "cascading train",
+        "twinkling inlays"
+      ]
+    }
+  ],
+  "policy": "Keep the original outfits, winter, rose, emerald and celestial in order."
+}

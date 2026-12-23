@@ -1,0 +1,12 @@
+set -e
+python - <<'PY'
+from generators.build import make
+from zipfile import ZipFile
+n,b,p,parts,w=make('outfits/vv3/rose.json')
+print(len(parts),w)
+with ZipFile("qa/t.jar") as z: data={k:z.read(k) for k in z.namelist()}
+for ext,v in [('bin',b),('png',p)]:data['assets/rudbeckia/wardrobe/rose.'+ext]=v
+with ZipFile('qa/t.jar','w') as z:
+ for k,v in data.items():z.writestr(k,v)
+PY
+bash qa/see

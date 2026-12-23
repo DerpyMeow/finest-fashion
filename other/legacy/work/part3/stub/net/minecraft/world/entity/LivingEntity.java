@@ -1,0 +1,1 @@
+package net.minecraft.world.entity; public class LivingEntity extends Entity {public boolean sight=true;public boolean m_142582_(Entity m){return sight;}}

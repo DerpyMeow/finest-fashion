@@ -1,0 +1,21 @@
+from pathlib import Path
+s=Path('basewrap').read_text()
+s=s.replace('7.84,2.93,1.63,.54','7.57,2.93,1.54,.48').replace('7.51,2.77,1.62,.58','7.24,2.81,1.50,.52').replace('6.62,2.34,1.55,.77','6.58,2.47,1.50,.65')
+s=s.replace('6.43,5.86,1.95,1.43,.93','6.50,5.86,2.21,1.43,.81').replace('7.62,5.49,1.05,1.44,1.03','7.81,5.49,1.25,1.46,.91').replace('7.88,5.47,-.55,1.63,1.15','8.12,5.47,-.55,1.70,1.01').replace('7.40,5.51,-2.28,1.84,1.37','7.86,5.51,-2.38,1.93,1.17').replace('6.48,5.90,-3.79,1.96,1.51','6.91,5.90,-3.91,2.09,1.32')
+s=s.replace('5.38,6.81,-4.76,1.77,1.36','5.56,6.81,-4.88,1.95,1.23').replace('4.77,8.18,-5.01,1.48,1.03','4.86,8.18,-4.96,1.59,.93').replace('4.98,9.67,-4.98,1.41,.87','4.89,9.67,-4.69,1.49,.88').replace('5.84,11.51,-4.57,1.55,.87','5.70,11.51,-4.38,1.72,1.01').replace('7.19,13.41,-4.12,1.80,1.03','6.97,13.41,-3.96,1.95,1.22').replace('8.12,15.17,-3.94,1.81,1.06','7.99,15.17,-3.71,1.89,1.15')
+s=s.replace('ph=.43*sin(.55*dist)+.40*free','ph=.63*sin(.55*dist)+.80*free').replace('1+.058*np.cos(5*a+ph)+.034*np.sin(8*a+.72*dist)+.025*np.cos(3*a-.39*dist)','1+.069*np.cos(5*a+ph)+.038*np.sin(8*a+.72*dist)+.034*np.cos(3*a-.39*dist)-.087*np.exp(-((np.cos(a*3+ph*.74)+1)/.15)**2)')
+s=s.replace(' rows.append(row);weights.append', ''' # Lay the soft inner return on the outer elbow rather than through the sleeve
+ fit=np.clip((j-10)/6,0,1)*np.clip((33-j)/7,0,1)
+ row[:,0]+=fit*np.maximum(0,7.55-row[:,0])*.86
+ rows.append(row);weights.append''')
+Path('wrap.py').write_text(s)
+s=Path('basejava').read_text().replace('1.61f+.18f*side','1.97f+.08f*side').replace('8.34f+.38f*side','7.64f+.32f*side').replace('-4.64f+.21f*side','-4.36f+.08f*side').replace('.053f*support','.176f*support')
+s=s.replace('drop*(1-elbow)*(.88f-.49f*fall)','drop*(1-elbow)*(.80f-.49f*fall-.31f*back)').replace('+.49f*lean','+.18f*lean')
+s=s.replace('float r=elbow*(1-.55f*front);','''float r=elbow*(1-.67f*front);''')
+s=s.replace('dy-=.031f*elbow*fan*open;', '''dy-=.031f*elbow*fan*open;
+    float contact=ease((z*16+4.35f)/2.15f);
+    dx+=side*elbow*(.011f+.034f*contact+.02f*hold);
+    dx+=side*fan*front*elbow*(.099f-.039f*veil);
+    dz+=.018f*drape*fall-.031f*front*fan*elbow;
+    dz-=.035f*hold*elbow*contact;''')
+Path('Rudbeckia.java').write_text(s)

@@ -1,0 +1,19 @@
+from pathlib import Path as P
+p=P("generators/emerald.py")
+s=p.read_text().replace('8.85+1.23*u+1.91*sin(pi*u)','8.65+1.07*u+1.32*sin(pi*u)').replace('d=base-.23+.34*edge+.51*fullness+.24*t','d=base-.45+.65*edge+.34*fullness+.19*t').replace('-.36*(1-t)**8','-.43*(1-t)**8-.46*t**12').replace("        yield 'ink',tube(p[-1],.048,5)","""        # Darkened piping in the valley of each folded return.
+        for i in [9,22]:
+            yield 'ink',tube(p[i,3:-3],.028,5)
+        yield 'ink',tube(p[-1],.037,5)""").replace('shadow=np.roll(stitch,4,axis=0)','shadow=np.roll(stitch,4,axis=0)+.49*np.roll(stitch,3,axis=1)').replace('shade=.978+.036*net-.178*shadow+.075*stitch','shade=.924+.048*net-.212*shadow+.172*stitch').replace('color=c*shade[...,None]+stitch[...,None]*[0,6,15]','color=c*shade[...,None]+stitch[...,None]*[0,6,15]+(1-stitch[...,None])*[0,0,9]').replace('+.368*edge','+.368*edge').replace('+=.368*edge','+=.436*edge').replace("        yield 'pearl',tube(p[:,0],.038,5)","""        yield 'pearl',tube(p[:,0],.038,5)
+        yield 'pearl',tube(p[-1],.029,4)""")
+p.write_text(s)
+p=P('generators/penelope.py')
+s=p.read_text().replace("yield 'berry' if i!=2 else 'wine',lock(q,","yield 'berry',lock(q,").replace("            c=1-i*.38\n","").replace("    for i,x in enumerate([-.71,1.23,-2.15,2.69]):","""    for x,drift,y in [(-2.86,-.51,-3.44),(-1.57,.61,-4.08),(-.45,-.49,-3.91),(.84,.41,-3.96),(2.33,-.68,-3.69),(2.81,.55,-3.46)]:
+        t=abs(x)*.32
+        yield 'berry',lock([[x*.76,-7.32,-4.13],[x-.17,-6.34,-4.64+.44*t**3],[x-.16,-5.46,-4.54+.37*t**3],[x+.39*drift,-4.73,-4.25+.34*t**3],[x+drift,y,-4.09+.25*t**3]],[.05,.138,.138,.078,.005],21,sides=6)
+    for i,x in enumerate([-.71,1.23,-2.15,2.69]):""").replace("            if i==0:\n                v=path(q,50)", """            if i==0:
+                v=path(q,50)""")
+s=s.replace("    for i in range(5):\n        d=(i-2)/2","""        fine=[[s*3.38,-5.91,1.74],[s*4.46,-2.83,2.83],[s*4.29,-.03,3.42],[s*7.86,2.56,2.91],[s*8.96,4.53,3.16],[s*7.74,7.14,3.72],[s*8.69,10.73,3.16],[s*7.63,12.34,3.4],[s*7.14,13.65,4.18]]
+        yield 'berry',lock(fine,[.04,.142,.18,.115,.094,.158,.054,.006],43,flat=.58,sides=6)
+    for i in range(5):
+        d=(i-2)/2""")
+p.write_text(s)
