@@ -138,44 +138,59 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 
 ## couturiere.py
 
-* L66 to 72 — `needlework(img, work, shade=1.0)`
-* L74 to 207 — `textile(kind, color, res)`
-* L209 to 213 — `uv(m, u=None, v=None)`
-* L216 to 218 — `neckline(turn)`
-* L219 to 219 — `onbody(turn, y, off)`
-* L220 to 223 — `beads(q, n, r, sides=5, closed=False)`
-* L224 to 226 — `jewel(c, r, shape=(1, 1, 0.62))`
-* L227 to 227 — `tear(c, r)`
-* L229 to 259 — `corset()`
-* L262 to 262 — `around(p)`
-* L263 to 287 — `puff(side, y0, y1, out, front, back, droop, seams, seed, slope=0, lean=0, band=False, n=53, rows=15)`
-* L288 to 308 — `sleeve(side=1)`
+* L68 to 71 — `rose(v)`
+* L72 to 78 — `needlework(img, work, shade=1.0, thread='#a3a2b1')`
+* L80 to 238 — `textile(kind, color, res)`
+* L240 to 244 — `uv(m, u=None, v=None)`
+* L247 to 249 — `neckline(turn)`
+* L250 to 250 — `onbody(turn, y, off)`
+* L251 to 254 — `beads(q, n, r, sides=5, closed=False)`
+* L255 to 257 — `jewel(c, r, shape=(1, 1, 0.62))`
+* L258 to 258 — `tear(c, r)`
+* L260 to 290 — `corset()`
+* L293 to 293 — `around(p)`
+* L294 to 308 — `sleeve(side=1)`
 * L310 to 319 — `glove(side=1)`
 * L326 to 337 — `envelope(turn, y, grand=0)`
 * L338 to 345 — `surface(turn, y, off, grand=0)`
-* L347 to 375 — `swag(spine, half, thick, folds=(3, 5), mat='satin', grand=0, n=34, sides=20, seed=0, depth=0.27, crush=0.42, span=(0, 1))`
-* L376 to 381 — `fringe(m, sides, count, size=0.13, span=(0.14, 0.86))`
-* L383 to 395 — `under(grand=0)`
-* L398 to 413 — `tiers(grand=0)`
-* L415 to 431 — `peplum(grand=0)`
-* L433 to 448 — `drapery(grand=0)`
-* L450 to 457 — `bustle(grand=0)`
-* L459 to 460 — `slippers()`
-* L464 to 470 — `thin(m)`
-* L471 to 476 — `taper(m)`
-* L477 to 479 — `knot()`
-* L480 to 482 — `sweep()`
-* L483 to 491 — `temples()`
-* L492 to 493 — `curls()`
-* L494 to 495 — `wisps()`
-* L500 to 503 — `onhat(a, r, h)`
-* L504 to 515 — `blossom(c, face, size, turn=0, mat='bloom')`
-* L516 to 520 — `leaf(c, d, face, size)`
-* L521 to 552 — `hat()`
-* L555 to 562 — `earrings()`
-* L563 to 570 — `necklace()`
-* L572 to 582 — `fan()`
-* L583 to 587 — `handle()`
+* L348 to 352 — `SATIN()`
+* L353 to 359 — `grow(p, grand)`
+* L360 to 367 — `cloth(p, closed=False, reverse=False, base=0.56, hidden=None)`
+* L368 to 369 — `prune(m, faces)`
+* L370 to 379 — `stitched(p, rows, cols, gap, v, reverse=False, closed=False, width=13.0)`
+* L380 to 384 — `hem(q, count, size=0.12, r=0.066, step=1)`
+* L386 to 390 — `under(grand=0)`
+* L393 to 410 — `tiers(grand=0)`
+* L412 to 416 — `peplum(grand=0)`
+* L418 to 427 — `buried(names)`
+* L429 to 430 — `panel(name, grand, first=0, **k)`
+* L431 to 438 — `folded(name, grand, part, count, v=(0.98, 0.04))`
+* L439 to 445 — `fall(grand=0)`
+* L446 to 450 — `drapery(grand=0)`
+* L451 to 453 — `bustle(grand=0)`
+* L455 to 456 — `slippers()`
+* L460 to 466 — `thin(m)`
+* L467 to 472 — `taper(m)`
+* L473 to 475 — `knot()`
+* L476 to 478 — `sweep()`
+* L479 to 487 — `temples()`
+* L488 to 489 — `curls()`
+* L490 to 491 — `wisps()`
+* L496 to 499 — `onhat(a, r, h)`
+* L500 to 511 — `blossom(c, face, size, turn=0, mat='bloom')`
+* L512 to 516 — `leaf(c, d, face, size)`
+* L517 to 548 — `hat()`
+* L551 to 558 — `earrings()`
+* L559 to 566 — `necklace()`
+* L568 to 578 — `fan()`
+* L579 to 583 — `handle()`
+
+## drape.py
+
+* L27 to 79 — `settle(start, wide, tall, pins, body, lift=0.1, steps=240, passes=9, gravity=0.016, bend=0.05, shear=0.25, closed=False, stiff=(5, 0.1), pull=None, damp=0.95, floor=None, limit=None, seed=0)`
+* L81 to 88 — `blur(a, n, closed)`
+* L89 to 91 — `normals(p, closed)`
+* L92 to 96 — `shade(p, closed=False, base=0.56, fine=1.9, deep=0.36)`
 
 ## emerald.py
 
@@ -242,6 +257,12 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L5 to 7 — `rgb(color)`
 * L9 to 46 — `tile(kind, color, res, seed=7, accent='#e2c995', embroidery=0.0, opacity=None, grain=1.0)`
 * L48 to 91 — `atlas(materials, res)`
+
+## noir.py
+
+* L9 to 33 — `decode(data)`
+* L35 to 38 — `encode(px)`
+* L40 to 45 — `bake()`
 
 ## obsidian.py
 
@@ -317,6 +338,19 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L302 to 315 — `veil()`
 * L316 to 318 — `fan()`
 * L319 to 321 — `handle()`
+
+## rosecloth.py
+
+* L17 to 23 — `gown()`
+* L25 to 30 — `noise(rng, s, t, count=7, low=1.5, high=7)`
+* L32 to 56 — `flap(seed, line, cols, rows, tilt=0, rough=0.16, peak=0, curve=0, fan=(-0.3, 4), deep=0.5, belly=0.25)`
+* L58 to 76 — `cowl(body, seed, left, right, length, wide, cols, rows, out=0.2, spread=1.5, steps=280, swell=0.4)`
+* L78 to 82 — `sag(p, count, lean=0.25)`
+* L84 to 109 — `skirt()`
+* L111 to 126 — `pouf()`
+* L128 to 154 — `sleeve(seed)`
+* L156 to 168 — `layers()`
+* L170 to 171 — `cut(name)`
 
 ## winter.py
 

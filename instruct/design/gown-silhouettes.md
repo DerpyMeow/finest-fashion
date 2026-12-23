@@ -26,9 +26,19 @@ Empress.gown is one closed run of 21 overlapping strips over a plain envelope, i
 * The flounce tiles hold 16 color steps, four to a tile. Texture x is the depth of the fold and y crosses the cloth. The shading therefore follows the geometry without any shader.
 * The lining sits inside every strip and stays opaque. Grand and practical are separate cuts of the same function.
 * The gown costs about 22,000 quads. With updo, headpiece and fan the outfit reaches 63,540 of 65,000, so add detail by moving columns, not by adding them.
-Couturiere is built from one envelope and one tool. `surface(turn, height, lift)` places any point at right angles to the gown, so every drape, tier and drop shares the shape and the motion of the skirt.
 
-* `swag` lays a long folded loop along a path of angle, height and lift. Narrow both ends and end them below a neighbour, or the loop reads as a crescent stuck on the dress. Let the upper and lower edges wander separately. Folds across the loop look like segments, so slant them.
-* `fringe` reads the finished loop and hangs drops on its lowest line. Drops placed by angle alone float in the air.
-* `tiers` run one pleat wave through nine rows between the front fall and the back. The front fall and the bustle hide both ends. The gown below is opaque.
-* The two sides must differ in construction, not only in size: large quiet satin and needlework on the wearer's right, fine rows on the left.
+## Draped cloth
+
+Couturiere RC1 laid padded tubes on the skirt. The owner rejected them as cushions and petals. RC1.1 cuts flat cloth and lets it fold. Work in this order for any draped gown.
+
+* `generators/drape.py` settles a sheet over a `Body` with gravity, stretch limits, bending and pins. It runs only at design time. `generators/rosecloth.py` holds the patterns and writes `outfits/rc1/satin.npz`. The recipe reads that file, so builds stay fast and repeatable. After editing a pattern run `python -m generators.rosecloth [layers pouf left right]` from library. This takes about 15 seconds.
+* Use the solver where cloth is gathered: sleeves, the lower skirt, the waist flounce and sheets hung between two corners (`cowl`). Give the cloth more width than the space and few pins. The `stiff` term keeps creases few and broad. Without it satin wrinkles like paper.
+* Draw pressed folds instead (`flap`). The solver rounds a sharp crease into a pillow. Hold the face straight from fold to fold, let creases fan out from one pinched point, and close the sides against the hip.
+* `sag` adds the curved lines of a hung swag, deepest near the corners. It must be flat where the edge slips below a neighbour, or the ridges cut through it as shreds.
+* Settle on the practical shape. `grow` then carries every point by the difference between the practical and the grand envelope, so all layers keep their order on the train.
+* Layer overlapping loops by lift. Settling one on another prints the lower outline through the upper one.
+* `shade` derives the light level from raised and hollow places. Texture y of `rc_cloth` is that level, so folds read under flat lighting. Embroidery is `stitched`: a thin cutout sheet that follows the same fold and is densest at the hem. A textile whose kind ends in `_vine` is drawn as cutout, not as sorted transparency.
+* `tiers` give each row its own gathers. Texture x follows the phase of the modeled wave, so painted and modeled pleats agree. Upper rows end below the back swag.
+* `buried` drops quads that lie well below another layer.
+* The two sides must differ in construction, not only in size: broad satin on the wearer's right, fine rows on the left, and one gathered fall between them.
+* The outfit reaches 64,117 of 65,000 quads.

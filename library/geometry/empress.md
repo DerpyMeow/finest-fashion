@@ -2,7 +2,7 @@
 
 `outfits/sv1/empress.json` · 63,311 peak generated quads. Includes mutually exclusive panels below. Inherited geometry is separate. Numbers match the zero-based inventory.csv index.
 
-Defaults — grand, gloves, outer, hat, veil
+Defaults — grand, gloves, hair, hat, veil
 
 | # | Part | Bone | On / off masks | Pass | Vertices | Quads | Motion (mass, k, drag, flex, flutter, start, end) |
 |---|---|---|---|---|---|---|---|
@@ -16,7 +16,7 @@ Defaults — grand, gloves, outer, hat, veil
 |7|skin|body|0 / 0|solid|1322|1192|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |8|bodice|body|0 / 0|solid|8009|6820|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |9|necklace|body|32 / 0|solid|4583|2752|[1, 0.3, 0.32, 0, 0, 0, 8]|
-|10|earrings|head|8 / 0|solid|3052|1332|[1, 0.3, 0.32, 0, 0, 0, 8]|
+|10|earrings|head|2 / 0|solid|3052|1332|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |11|left_shoulder|left|0 / 0|solid|606|508|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |12|right_shoulder|right|0 / 0|solid|606|508|[1, 0.3, 0.32, 0, 0, 0, 8]|
 |13|left_bare|left|0 / 4|solid|507|444|[1, 0.3, 0.32, 0, 0, 0, 8]|
@@ -39,7 +39,7 @@ The character and hairstyle profiles prepend their own panels. The list below fo
 * `skin` → `empress.skin` {'bone': 'body'}
 * `bodice` → `empress.bodice` {'bone': 'body'}
 * `necklace` → `empress.necklace` {'bone': 'body', 'require': ['veil']}
-* `earrings` → `empress.earrings` {'bone': 'head', 'require': ['outer']}
+* `earrings` → `empress.earrings` {'bone': 'head', 'require': ['hair']}
 * `left_shoulder` → `empress.shoulder` {'bone': 'left', 'side': 1}
 * `right_shoulder` → `empress.shoulder` {'bone': 'right', 'side': -1}
 * `left_bare` → `empress.bare` {'bone': 'left', 'side': 1, 'exclude': ['gloves']}

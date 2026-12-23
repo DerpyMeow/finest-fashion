@@ -2,10 +2,11 @@
  "id": "empress",
  "character": "seraphina",
  "tile": 512,
+ "fur_grip": true,
  "defaults": [
   "grand",
   "gloves",
-  "outer",
+  "hair",
   "hat",
   "veil"
  ],
@@ -106,7 +107,7 @@
    "part": "earrings",
    "bone": "head",
    "require": [
-    "outer"
+    "hair"
    ]
   },
   {

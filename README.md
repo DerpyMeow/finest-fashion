@@ -17,7 +17,7 @@ The models follow your normal player movement, so they walk, turn, crouch, swim 
 | **Emerald Heiress** | Penelope | Cream blouse and green cascading skirt with a dark waist ribbon and optional capelet |
 | **Celestial Duchess** | Penelope | Tiered night-sky gown with twinkling stars, a jeweled comb and pinned-up hair |
 | **The Accused Duchess** | Penelope | Black pleated dress with a pinstripe waistcoat, ruffled jabot and long loose waves |
-| **The Crimson Empress** | Seraphina | Strapless crimson gown whose layered folds darken to near-black, with a sculptural headpiece, dark jewelry and opera gloves |
+| **The Crimson Empress** | Seraphina | Strapless crimson gown whose layered folds darken to near-black, with a sculptural headpiece, dark jewelry, opera gloves and an optional black fur stole |
 | **The Rose Couturière** | Rudbeckia | Blush couture gown with a jeweled corset, puffed taffeta sleeves, silver-embroidered drapery on one side, organza tiers on the other and a flowered straw hat |
 
 ## Features
@@ -54,7 +54,8 @@ A few keys do something different on The Crimson Empress and The Rose Couturièr
 |---|---|---|
 | **G** | Grand train or practical length | Grand train or practical length |
 | **Y** | Headpiece and bun, or long loose hair | Hat and updo, or long waves |
-| **N** | Earrings | Earrings |
+| **N** | Black fur stole | Earrings |
+| **H** | Earrings | Nothing |
 | **I** | Necklace | Necklace |
 | **U** | Opera gloves | Sheer lace gloves |
 

@@ -279,6 +279,15 @@ public final class FinestFashion {
     u=max(0,min(1,u)); weight[i]=u*u*(3-2*u);
    }
   }
+  /** Copy that shares the shape. Texture places scale from one tile of a sheet to a whole image. */
+  Mesh retile(float scale){
+   float[] a=v.clone();
+   for(int j=3;j<a.length;j+=8){a[j]*=scale;a[j+1]*=scale;}
+   return new Mesh(a,index,weight,flow,edge,gather);
+  }
+  private Mesh(float[] v,int[] index,float[] weight,float[] flow,float[] edge,float[] gather){
+   this.v=v;this.index=index;this.weight=weight;this.flow=flow;this.edge=edge;this.gather=gather;
+  }
   static Mesh[] wardrobe(){
    try(var f=new DataInputStream(new BufferedInputStream(FinestFashion.class.getResourceAsStream("/assets/finest_fashion/crimson.bin")))){
     Mesh[] list=new Mesh[23];
@@ -329,6 +338,9 @@ public final class FinestFashion {
   static final RenderType veilLayer=RenderType.m_110473_(new ResourceLocation("finest_fashion","textures/aubergine.png"));
   static final ResourceLocation grandTexture=new ResourceLocation("finest_fashion","textures/grand.png");
   static final RenderType satin=RenderType.m_110458_(grandTexture);
+  /** The crimson stole again in black: the same mesh and motion with its own fur tile. */
+  static final RenderType noirFur=RenderType.m_110458_(new ResourceLocation("finest_fashion","textures/noir_fur.png"));
+  static final Mesh noirStole=crimsonMeshes[18].retile(4);
   static final RenderType crimsonFabric=RenderType.m_110458_(new ResourceLocation("finest_fashion","textures/crimson.png"));
   final ModelPart[] parts;
   final boolean[] saved=new boolean[12];
@@ -589,12 +601,14 @@ public final class FinestFashion {
   }
   void thumb(int ix,PoseStack.Pose root,VertexConsumer buf,int light){
    float side=ix==0?1:-1,scale=ease(furGrip[ix]);
+   // The shared thumb is wine-colored. Black gloves need it darker and neutral.
+   boolean black=Wardrobe.noir()&&Events.gloves;float red=black?.42f:1,cool=black?.62f:1;
    for(int i=0;i<curl.length;i+=6){
     int j=side<0?i:(i/24)*24+18-i%24;
     float x=hx+scale*side*curl[j],y=hy+scale*curl[j+1]+shoulderDrop,z=hz+scale*curl[j+2];
     root.m_252922_().transformPosition(x/16,y/16,z/16,p);
     root.m_252943_().transform(side*curl[j+3],curl[j+4],curl[j+5],n).normalize();
-    buf.m_5954_(p.x,p.y,p.z,1,1,1,1,.32f+.10f*curl[j],(Events.gloves?.37f:.12f)+.08f*curl[j+1],655360,light,n.x,n.y,n.z);
+    buf.m_5954_(p.x,p.y,p.z,red,cool,cool,1,.32f+.10f*curl[j],(Events.gloves?.37f:.12f)+.08f*curl[j+1],655360,light,n.x,n.y,n.z);
    }
   }
   // Fixed buffers. Support planes cover the front and flanks of the animated skirt.
@@ -616,8 +630,7 @@ public final class FinestFashion {
    java.util.Arrays.fill(outline,0);
    for(int i=0;i<12;i++)furPose[i]=Events.motion.fur[i].at(f);
   }
-  void crimsonWrap(PoseStack.Pose root,VertexConsumer out,int light){
-   Mesh m=crimsonMeshes[18];
+  void crimsonWrap(Mesh m,PoseStack.Pose root,VertexConsumer out,int light){
    var mat=root.m_252922_();var normal=root.m_252943_();
    float breath=(float)sin(fanTime*.097f);
    float drop=shoulderDrop/16, rearSwing=.25f*lateral+.055f*twist;
@@ -700,7 +713,7 @@ public final class FinestFashion {
    emit(m,out,light,0);
   }
   void stole(PoseStack.Pose root,VertexConsumer out,int light){
-   if(Events.crimson){crimsonWrap(root,out,light);return;}
+   if(Events.crimson){crimsonWrap(Wardrobe.noir()?noirStole:crimsonMeshes[18],root,out,light);return;}
    Mesh m=meshes[11];
    var mat=root.m_252922_();var normal=root.m_252943_();
    float flutter=.012f*(float)sin(fanTime*.115f);
@@ -951,10 +964,11 @@ public final class FinestFashion {
      kit.render(this,9,stack.m_85850_(),root,buffers,light);
     }finally{stack.m_85849_();}
    }
-   if(Events.wearingStole())stole(root,buffers.m_6299_(Events.crimson?crimsonFabric:veilLayer),light);
+   if(Events.wearingStole())stole(root,buffers.m_6299_(Wardrobe.noir()?noirFur:Events.crimson?crimsonFabric:veilLayer),light);
    }finally{if(bend)stack.m_85849_();}
   }
   final PoseStack hanging=new PoseStack();
+  private boolean slim;
   {hanging.m_252781_(new org.joml.Quaternionf().rotationX((float)PI));}
   /** One straight arm in the pose vanilla gives its first-person arm. Ribbons hang down the screen. */
   void firstPerson(PoseStack stack,MultiBufferSource buffers,int light,AbstractClientPlayer who,int slot){
@@ -972,9 +986,10 @@ public final class FinestFashion {
     stack.m_252880_(side*5/16f,2/16f,0);
     stack.m_252781_(incline.rotationZ(-side*.1f));
     stack.m_252880_(-side*5/16f,-2/16f,0);
+    slim=kit!=null&&kit.paired;
     if(kit!=null)kit.render(this,slot,stack.m_85850_(),hanging.m_85850_(),buffers,light);
     else draw(slot,stack.m_85850_(),hanging.m_85850_(),buffers.m_6299_(Events.crimson?crimsonFabric:silk),light,false);
-   }finally{stack.m_85849_();}
+   }finally{slim=false;stack.m_85849_();}
   }
   void draw(int slot,PoseStack.Pose pose,PoseStack.Pose base,VertexConsumer out,int light,boolean closed){
    panel(slot,outfitMesh(slot),pose,base,out,light,closed,null);
@@ -990,6 +1005,11 @@ public final class FinestFashion {
    boolean fittedCap=slot==1&&custom==null&&Wardrobe.current!=null&&Wardrobe.current.winter&&(Wardrobe.state()&Wardrobe.HAT)!=0;
    for(int i=0,j=0,t=0;j<v.length;i++,j+=8,t+=6){
     float x=v[j],y=v[j+1],z=v[j+2],w=mesh.weight[i];
+    if(slim){
+     // Seen along the arm, a full sleeve would hide the hand. Only the cloth that stands off the arm is drawn in.
+     float cx=slot==3?5.95f/16:-5.95f/16,far=(float)Math.sqrt((x-cx)*(x-cx)+z*z),near=1.75f/16;
+     if(far>near){float k=(near+(far-near)*.42f)/far;x=cx+(x-cx)*k;z*=k;}
+    }
     float ribbonLength=0;
     if(custom!=null&&custom.streamer){
      // Evaluate each hanging strip at its wrist, then let gravity act in body space.

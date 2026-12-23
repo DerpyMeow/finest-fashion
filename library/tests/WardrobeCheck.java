@@ -30,8 +30,8 @@ public class WardrobeCheck {
     }
     if(Wardrobe.current!=null&&Wardrobe.current.replaces(0)){
      if(type!=Wardrobe.current.transparent&&type!=Wardrobe.current.solid)foreign++;
-     if(u<.25f&&v<.25f)openFace++;
-     if(u>.75f&&v>.75f)closedFace++;
+     else if(u<.25f&&v<.25f)openFace++;
+     else if(u>.75f&&v>.75f)closedFace++;
     }
     count++;sum+=x+y+z;
     if(Wardrobe.current!=null&&type==Wardrobe.current.transparent)alpha++;

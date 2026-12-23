@@ -106,6 +106,8 @@ final class Wardrobe {
         var tex=new ResourceLocation("finest_fashion","wardrobe/"+id+".png");
         solid=RenderType.m_110458_(tex);transparent=RenderType.m_110473_(tex);
     }
+    /** Seraphina wears the fur stole in black. */
+    static boolean noir(){return Events.crimson&&current!=null&&current.empress;}
     static int state(){
         if(current!=null&&current.couture)return current.flags;
         return (Events.crimsonGrand?GRAND:0)|(Events.crimsonCurls?HAIR:0)|(Events.gloves?GLOVES:0)

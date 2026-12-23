@@ -104,14 +104,14 @@ final class Menu extends Screen {
             default->"Gloves: "+on;
         };
     }
-    /** The Crimson Empress pairs each hairstyle with the headpiece and keeps her jewelry on two separate keys. */
+    /** The Crimson Empress pairs each hairstyle with the headpiece and has a fur stole on the outerwear key. Her hairstyle key works the earrings. */
     static String empress(int bit,boolean on){
         return switch(bit){
             case Wardrobe.GRAND->"Skirt: "+(on?"Grand":"Practical");
             case Wardrobe.HAT->"Headpiece: "+(on?"ON":"OFF");
-            case Wardrobe.OUTER->"Earrings: "+(on?"ON":"OFF");
+            case Wardrobe.OUTER->"Fur stole: "+(on?"ON":"OFF");
             case Wardrobe.VEIL->"Necklace: "+(on?"ON":"OFF");
-            case Wardrobe.HAIR->"Hair: -";
+            case Wardrobe.HAIR->"Earrings: "+(on?"ON":"OFF");
             default->null;
         };
     }

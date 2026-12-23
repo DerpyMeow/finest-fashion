@@ -45,20 +45,12 @@
    "kind": "rc_satin",
    "color": "#ddb6c4"
   },
-  "scroll": {
-   "kind": "rc_scroll",
-   "color": "#ddb6c4"
-  },
   "corset": {
    "kind": "rc_corset",
    "color": "#e0bac7"
   },
-  "under": {
-   "kind": "rc_under",
-   "color": "#d9b1c0"
-  },
   "organza": {
-   "kind": "rc_organza",
+   "kind": "rc_tulle",
    "color": "#e2bfcb"
   },
   "skin": {
@@ -96,6 +88,14 @@
   "lace": {
    "kind": "rc_glove",
    "color": "#f7ece6"
+  },
+  "cloth": {
+   "kind": "rc_cloth",
+   "color": "#cf95a7"
+  },
+  "vine": {
+   "kind": "rc_vine",
+   "color": "#a9a7b3"
   }
  },
  "pieces": [

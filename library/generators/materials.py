@@ -83,7 +83,7 @@ def atlas(materials,res):
             piece=textile(res=res-8,**spec)
         else:piece=tile(res=res-8,**spec)
         pixels[y:y+res,x:x+res]=np.pad(piece,((4,4),(4,4),(0,0)),mode='edge')
-        mapping[name]=((np.array([x,y])+4.5)/(side*res),(res-9)/(side*res),bool((piece[:,:,3]<255).any()))
+        mapping[name]=((np.array([x,y])+4.5)/(side*res),(res-9)/(side*res),bool((piece[:,:,3]<255).any()) and not spec['kind'].endswith('_vine'))
     def chunk(tag,b):
         return struct.pack('>I',len(b))+tag+b+struct.pack('>I',zlib.crc32(tag+b))
     png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',*pixels.shape[:2],8,6,0,0,0))
