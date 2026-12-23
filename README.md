@@ -1,43 +1,64 @@
 # Finest Fashion
-**Seven outfits · two characters · Forge 47 · Minecraft Java 1.20.1 · client-side 6.1.1**
 
-This private development kit continues Manhwa Wardrobe PV2.1 under the name Finest Fashion. The model is optional, uses the Minecraft player rig and adds clothing, portraits, accessories and fabric movement. Gameplay and combat are outside this project's scope.
+**A client-side wardrobe mod for Minecraft Java 1.20.1 on Forge 47.**
 
-## Start on Windows
+Finest Fashion turns your player into an elegantly dressed manhwa lady. It adds seven detailed aristocratic outfits for two characters, with flowing gowns, long hair, expressive faces and folding fans. It is purely cosmetic and never changes gameplay or combat.
 
-1. Extract into a short path such as C:\Projects. The ZIP has one top folder, `finest-fashion`. For an existing Git clone, copy **the contents of that folder**, including dotfiles, into the clone. Keep its .git and LICENSE. This export deliberately supplies neither. Merge any pre-existing README or ignore rules if needed. Keep the archive elsewhere as a backup.
-2. **To play now**, close Minecraft, remove any earlier Manhwa Wardrobe or Rudbeckia JAR from that instance's mods directory and put only `latest-jar/Finest-Fashion.jar` there. The mod ID is `finest_fashion`. Builds before this rename used `rudbeckia`. No Python or developer setup is needed to use the JAR.
-3. **To develop**, open the repository root with Claude Code or Codex. Use Python 3.12 and a full JDK 21 on PATH to match the export host. The target is Java 17. Python 3.10+ and a JDK 17 are also intended to work. In PowerShell from this root run the following commands individually. Stop if a step fails.
+The models follow your normal player movement, so they walk, turn, crouch, swim and ride with you. They look best in third person (**F5**).
 
-```powershell
-.\library\setup.bat
-.\library\.venv\Scripts\python.exe .\source\build.py
-.\library\.venv\Scripts\python.exe .\library\wardrobe.py test
-```
+## Outfits
 
-Setup creates a local venv and installs NumPy. Only setup needs the package download. No need to activate the venv. If Java resolves to a runtime without a compiler, set `$env:WARDROBE_JAVA = 'C:\path\to\jdk\bin\java.exe'`. Build checks run before publication. The two JAR copies land in source/build/libs and latest-jar. The latter is reserved for a single JAR. Move unrelated files elsewhere first. A game process may lock an installed file. No command edits the mods directory.
+| Outfit | Character | Look |
+|---|---|---|
+| **Violet Aristocrat** | Rudbeckia | Violet gown with a lace stole, pearl headdress and an optional jeweled train |
+| **Crimson Noblewoman** | Rudbeckia | Crimson gown with a fur stole, opera gloves and braided waves |
+| **Winter Duchess** | Rudbeckia | Slate blue gown with a fur-trimmed shoulder cape, bonnet and boots |
+| **Rose Princess** | Rudbeckia | Blush and ivory gown with a floral hair spray and veil |
+| **Emerald Heiress** | Penelope | Cream blouse and green cascading skirt with a dark waist ribbon and optional capelet |
+| **Celestial Duchess** | Penelope | Tiered night-sky gown with twinkling stars, a jeweled comb and pinned-up hair |
+| **The Accused Duchess** | Penelope | Black pleated dress with a pinstripe waistcoat, ruffled jabot and long loose waves |
 
-## When switching agents
+## Features
 
-Start with AGENTS.md and instruct/history/current-state.md. The first useful local task is in instruct/workflow/first-session.md. A conventional ForgeGradle workspace is optional. The supplied build already compiles Java and assembles the mod. No decompilation is needed. The Gradle bridge is untested and has no wrapper or runClient task. See source/README.md.
+- **Moving fabric and hair.** Skirts, ribbons and long hair sway, trail and settle as you move.
+- **Natural poses.** She lifts her skirt when sprinting and holds her fan up while you walk.
+- **Living faces.** Each character has her own portrait, and she blinks.
+- **Folding fans.** Every outfit has a fan with four poses: closed, open, covering the face and waving.
+- **Mix of options.** Change the skirt length and hairstyle on every outfit. Gloves, outerwear, headwear, veils and pendants are available where they suit the look.
+- **Wrist rope.** The Accused Duchess has an optional decorative rope with its own pose. It is only visual.
 
-| Where | What to edit |
+## Controls
+
+Press **O** for the wardrobe menu, or use the keys directly. You can rebind them in Minecraft's controls screen.
+
+| Key | Action |
 |---|---|
-| source/src/main | Active Java and fixed resources, including two legacy outfits |
-| source/extracted | Frozen, expanded copy of the complete renamed JAR. Never compile from this tree |
-| library | Active Python generator, templates, anchors, recipes, Java fixtures and tests |
-| instruct | Start with INDEX.md. Follow the design, technical, history and workflow guides |
-| build-log | One new Markdown entry per generation, with separate counters per agent |
-| latest-jar | One installable build, replaced on success |
-| reference | Archived art and tests indexed in index.csv. Place active inputs in latest |
-| other | Verified archive recovery, historical scripts, transcript import and validation |
+| **O** | Open the wardrobe menu |
+| **K** | Put the outfit on or return to your normal skin |
+| **J** | Next outfit |
+| **G** | Skirt style |
+| **H** | Hairstyle |
+| **U** | Gloves |
+| **N** | Outerwear, or the wrist rope on The Accused Duchess |
+| **V** | Show or hide the fan |
+| **B** | Next fan pose |
+| **Y** | Headwear |
+| **I** | Veil or pendant |
 
-## Controls and roster
+Some options do nothing on outfits that don't have that item. The menu grays them out.
 
-Press **O** for the basic wardrobe menu, or use the keys. Press **K** to equip. Each **J** advances one step. From a new session the order is Violet Aristocrat → Crimson Noblewoman → Winter Duchess → Rose Princess → Emerald Heiress → Celestial Duchess → The Accused Duchess → Violet. The first four are Rudbeckia, the last three Penelope. K returns to the normal model. G changes skirt styling, H hair, U gloves, N outerwear (on The Accused Duchess, the decorative wrist rope), V fan visibility, B fan pose, Y headwear, I veil or pendant. Availability depends on the outfit. Changes are session-local. See library/outfits and instruct/history for design context.
+## Installation
 
-## Preservation and limits
+1. Install Forge 47 for Minecraft 1.20.1.
+2. Close Minecraft and remove any older version of this mod, including ones named Manhwa Wardrobe or Rudbeckia.
+3. Put [Finest-Fashion.jar](latest-jar/Finest-Fashion.jar) in your `mods` folder.
+4. Start the game, join a world and press **K** or **O**.
 
-The supplied JAR was built and tested against local API fixtures. Its classes, models, textures and catalog match PV2.1. Only mods.toml and the English controls labels changed. Live Minecraft, shaders, FPS, Windows and Gradle need local verification. The overhead neck/shoulder gap was fixed later. No cosmetic fixes were mixed into the export.
+## Good to know
 
-Original PV2.1, previous kits and predecessor builds are recoverable with other/legacy/releases/recover.py. The history is a curated record with selected direct excerpts. It does not claim to reproduce every chat turn. See other/conversation-archive. The repo does not contain a Git license supplied by the owner. Keep the existing one. The embedded mod metadata retains its original license field. The archive contains third-party art and legacy files for private reference. Review rights before sharing or publishing. Do not upload the repository as part of setup.
+- Only you can see your outfit. Other players see your normal skin, and servers don't need the mod.
+- Your choices last until you leave the world.
+- The menu is a simple first version.
+- Pieces can't be mixed between outfits yet.
+
+To build or change the mod, see the [developer guide](source/README.md).

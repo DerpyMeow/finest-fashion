@@ -1,4 +1,33 @@
-# Build ownership
+# Developer guide
+
+## Setup on Windows
+
+Use Python 3.10 or newer and a full JDK, 17 or newer. The mod targets Java 17. From the repository root in PowerShell, run these one at a time and stop if one fails.
+
+```powershell
+.\library\setup.bat
+.\library\.venv\Scripts\python.exe .\source\build.py
+.\library\.venv\Scripts\python.exe .\library\wardrobe.py test
+```
+
+Setup creates a local venv and installs NumPy. Only setup needs a download. If Java resolves to a runtime without a compiler, set `$env:WARDROBE_JAVA = 'C:\path\to\jdk\bin\java.exe'`. The JAR lands in source/build/libs and latest-jar. No command edits the mods folder.
+
+## Where things are
+
+| Folder | Contents |
+|---|---|
+| source/src/main | Active Java and fixed resources, including the first two outfits |
+| source/extracted | Frozen copy of the original release. Never compile from it |
+| library | Python generator, outfit recipes and tests |
+| instruct | Guides. Start with INDEX.md and history/current-state.md |
+| build-log | One entry per build, numbered per agent |
+| latest-jar | The one current build, replaced on success |
+| reference | Reference art. Active images go in latest |
+| other | Archives, older releases and history |
+
+Older releases can be recovered with other/legacy/releases/recover.py. The archives contain third-party art kept for private reference. Review rights before sharing or publishing the repository.
+
+## Build ownership
 
 The source of the ten shipped classes is the three Java files in src/main/java/dev/finestfashion. Java 17 class version 61 is emitted. Names like m_115326_ and f_... are runtime mapping names. Keep these and the mod ID stable for the present workflow. Do not move test doubles under production sources.
 
@@ -9,9 +38,9 @@ python source/build.py
 ```
 
 1. library/wardrobe.py checks the digest of library/baseline/Rudbeckia-VV1.4-Forge-1.20.1.jar. The generator uses that JAR for template meshes and regression streams. Keep it even though the new packager reads fixed assets directly from src/main/resources.
-2. The default list generates winter, rose, emerald and celestial, then compiles both active Java sources with the signatures in library/tests/stubs and the test sources. Compilation runs through jdk.compiler. No network or Minecraft installation is used here.
+2. The default list generates winter, rose, emerald, celestial and accused, then compiles the active Java sources with the signatures in library/tests/stubs and the test sources. Compilation runs through jdk.compiler. No network or Minecraft installation is used here.
 3. The packager writes resources plus catalog index and generated BIN/PNG pairs. It selects the FinestFashion, Wardrobe and Menu class families only. If adding a new top-level Java class, update the allowlist in wardrobe.py and check the class list. Generated wardrobe files do not belong in src/main/resources.
-4. A temporary JAR runs through WardrobeCheck, WinterWardrobeTest, RoseCheck, PenelopeCheck and CelestialCheck. The versioned JAR goes to build/libs. The publisher validates the name and catalog, stages a copy beside latest-jar and atomically replaces Finest-Fashion.jar. Extra JARs there are removed after publication. Do not store backups in that folder.
+4. A temporary JAR runs through WardrobeCheck, WinterWardrobeTest, RoseCheck, PenelopeCheck, CelestialCheck, AccusedCheck and MenuCheck. The versioned JAR goes to build/libs. The publisher validates the name and catalog, stages a copy beside latest-jar and atomically replaces Finest-Fashion.jar. Extra JARs there are removed after publication. Do not store backups in that folder.
 5. Install the resulting JAR manually. The extracted tree is an immutable export-day snapshot. It is intentionally not refreshed after builds.
 
 **Optional Gradle bridge.** With a local Gradle supporting the base plugin and tasks.register, run `gradle -p source build` from the root. It delegates to the same Python publisher via assemble → jar. Use `-PffPython=FULL_PATH_TO_PYTHON` if needed. The Gradle script has not been executed here. A wrapper, ForgeGradle dependencies and live client launch are not included. Clean removes source/build, not latest-jar.

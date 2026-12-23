@@ -10,4 +10,4 @@ Finest Fashion developer kit 1.0. Production mod 6.1.1. The last fashion revisio
 * A future interface should allow mixing gowns, gloves, jewelry, fans and stoles. The present model binds character and accessories to the current look. Keybinds are enough for now. Equip animations, persistent loadouts and cross-outfit compatibility were deferred. The owner may delegate the interface to Claude.
 * Ask whether a task is planning or implementation only if the request is genuinely ambiguous. No renders or videos unless requested. When usage is tight, preserve partial work with a clearly labeled checkpoint. Keep the most recent working JAR intact.
 
-Export validation is recorded in other/validation. History files prefixed PV21 are preserved handoff notes for the old layout. Use today's root README for paths. The original project's name in older documentation is historical.
+Export validation is recorded in other/validation. History files prefixed PV21 are preserved handoff notes for the old layout. Use source/README.md for paths. The root README describes the mod for players. The original project's name in older documentation is historical.
