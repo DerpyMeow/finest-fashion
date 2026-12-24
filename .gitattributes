@@ -1,2 +1,2 @@
-# The build file must keep Windows line endings, also in a ZIP from the website
-Build*.bat -text
+# The download file must keep Windows line endings, also in a ZIP from the website
+Download*.bat -text

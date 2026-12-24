@@ -7,7 +7,7 @@
 /source/run/
 /source/runs/
 /library/build/
-# Finished JARs are made with "Build Finest Fashion.bat" and never committed
+# Finished JARs come from the GitHub releases or source/build.py and are never committed
 /latest-jar/
 /other/previous-jars/
 /other/*-baseline/*.jar

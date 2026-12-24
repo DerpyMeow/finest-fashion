@@ -1,15 +1,15 @@
 # Developer guide
 
-## The easy way
+## Only the finished JAR
 
-Double-click `Build Finest Fashion.bat` in the main folder (Windows 10 or 11, x64). It looks for
+`Download Finest Fashion.bat` in the main folder fetches the newest GitHub release into latest-jar. It builds nothing. It takes the file `Finest-Fashion.jar` of the newest full release, so a release must carry the JAR under that name. Drafts and pre-releases are not offered. The SHA-256 that GitHub reports is compared before anything is replaced.
 
-* Python 3.10 or newer, 64 bit, with NumPy 1.26 or 2. NumPy is the only package. If it is missing, the file offers to put it into library/.venv.
+## Building
+
+You need
+
+* Python 3.10 or newer, 64 bit, with NumPy 1.26 or 2. NumPy is the only package. `library\setup.bat` puts it into library/.venv.
 * a Java development kit 17. A kit of version 21 works as well, because everything is compiled for Java 17.
-
-It asks before every installation and uses winget or pypi.org, nothing else. Then it runs `python source/build.py --quick`: generate, compile, the short checks, compare with an installed Forge if there is one, publish to latest-jar. If anything fails, the JAR in latest-jar stays as it was.
-
-## By hand
 
 From the main folder in PowerShell, one at a time:
 
@@ -25,7 +25,7 @@ From the main folder in PowerShell, one at a time:
 .\library\.venv\Scripts\python.exe .\library\wardrobe.py test
 ```
 
-Without `--quick` the build runs every check, which a release needs. LookCheck also needs an installed Minecraft 1.20.1. If Java resolves to a runtime without a compiler, set `$env:WARDROBE_JAVA = 'C:\path\to\jdk\bin\java.exe'`. The JAR lands in source/build/libs and latest-jar. No command edits the mods folder.
+The build generates, compiles, runs every check, compares with an installed Forge if there is one and publishes to latest-jar. If anything fails, the JAR in latest-jar stays as it was. `--quick` leaves out the long checks, which a release needs. LookCheck also needs an installed Minecraft 1.20.1. If Java resolves to a runtime without a compiler, set `$env:WARDROBE_JAVA = 'C:\path\to\jdk\bin\java.exe'`. The JAR lands in source/build/libs and latest-jar. No command edits the mods folder.
 
 ## Where things are
 
@@ -36,7 +36,7 @@ Without `--quick` the build runs every check, which a release needs. LookCheck a
 | library | Python generator, outfit recipes and tests |
 | instruct | Guides. Start with INDEX.md and history/current-state.md |
 | build-log | One entry per build, numbered per agent |
-| latest-jar | The one current build, replaced on success. Not in Git |
+| latest-jar | The one current JAR, built or downloaded. Not in Git |
 | reference | Reference art. Active images go in latest |
 | other | Archives, older releases and history |
 
@@ -59,7 +59,7 @@ python source/build.py
 5. Before publishing, library/forge_check.py compiles the sources against the Forge 47 libraries of the local Minecraft installation, which it only reads, and requires identical classes. It exists because a JAR once passed every offline check and crashed in the game.
 6. Install the resulting JAR manually. The extracted tree is an immutable export-day snapshot. It is intentionally not refreshed after builds.
 
-**Optional Gradle bridge.** With a local Gradle supporting the base plugin and tasks.register, run `gradle -p source build` from the root. It delegates to the same Python publisher via assemble → jar. Use `-PffPython=FULL_PATH_TO_PYTHON` if needed. If Gradle stands still before the first task, add `--no-watch-fs`: on one computer it hung while it listed the drives. The one-click file does not use Gradle. A wrapper, ForgeGradle dependencies and live client launch are not included. Clean removes source/build, not latest-jar.
+**Optional Gradle bridge.** With a local Gradle supporting the base plugin and tasks.register, run `gradle -p source build` from the root. It delegates to the same Python publisher via assemble → jar. Use `-PffPython=FULL_PATH_TO_PYTHON` if needed. If Gradle stands still before the first task, add `--no-watch-fs`: on one computer it hung while it listed the drives. A wrapper, ForgeGradle dependencies and live client launch are not included. Clean removes source/build, not latest-jar.
 
 **Native development migration.** In a separate branch, confirm the exact Forge 47.x version installed on the target PC. Record it, generate a matching wrapper and map SRG members and render signatures to the chosen development names. Compile against real Forge, Minecraft and JOML. Keep fixture APIs off that classpath. Generate assets into a build directory before processResources and package them once. Publish only the production-mapped artifact after successful checks. Inspect the resulting manifest and event subscribers. Compare resources against the golden release. Test the installed mod and both player skin variants. Keep the offline route until parity is demonstrated. No Forge patch version was guessed here.
 

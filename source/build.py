@@ -1,7 +1,7 @@
 """Make the playable JAR and publish it only after it has been checked.
 
 python source/build.py            every check, for a release
-python source/build.py --quick    the most important checks, for the one-click file in the root folder
+python source/build.py --quick    only the most important checks, to try something out
 """
 from pathlib import Path
 import hashlib, os, subprocess, sys, shutil, zipfile, tempfile
