@@ -94,7 +94,7 @@ public class AccusedCheck extends WardrobeCheck.Scenario {
   for(int i=0;i<24;i++){step();frame();assert d.carry==0||d.tie==0:"Fan and rope share a hand";}
   joined();assert alpha==0&&Events.wearingFan()&&Events.wearingPose()==2;
   int saved=state();
-  for(int i=0;i<ids.length+2;i++){press(Events.outfitKey);frame();if(!here())apart("Another outfit");}
+  for(int i=0;i<ids.length+2;i++){press(Events.outfitKey);frame();if(!here()&&!muff())apart("Another outfit");}
   assert ids[index].equals("accused")&&state()==saved&&Events.wearingPose()==2;
   rest(14);joined();
   press(Events.toggle);press(Events.toggle);frame();assert d.tie<.1f:"Re-equipped";rest(14);joined();

@@ -10,12 +10,37 @@ import dev.finestfashion.FinestFashion.Events;
 /** Deliberately plain character and outfit picker. The visual design comes later. */
 final class Menu extends Screen {
     static final String[] PEOPLE={"Rudbeckia","Penelope","Seraphina","Anok","Isolde","Rosalie"};
-    static final int[] BITS={Wardrobe.GRAND,Wardrobe.HAIR,Wardrobe.GLOVES,Wardrobe.OUTER,Wardrobe.HAT,Wardrobe.VEIL,Wardrobe.FAN};
-    static final String[] ITEMS={"Skirt","Hair","Gloves","Outerwear","Headwear","Veil / pendant","Fan"};
+    static final int[] BITS={Wardrobe.GRAND,Wardrobe.HAIR,Wardrobe.GLOVES,Wardrobe.OUTER,Wardrobe.HAT,Wardrobe.VEIL,Wardrobe.FAN,Wardrobe.EXTRA};
+    static final String[] ITEMS={"Skirt","Hair","Gloves","Outerwear","Headwear","Veil / pendant","Fan","Sash"};
+    /** Name, wearer and labels of one outfit. hair: chosen and not chosen. A null label falls back to the plain one. */
+    record Card(int person,String title,String[] hair,String hat,String outer,String veil,String extra){}
+    private static Card card(int person,String title,String on,String off,String hat,String outer,String veil,String extra){return new Card(person,title,new String[]{on,off},hat,outer,veil,extra);}
+    static final Map<String,Card> CARDS=Map.of(
+        "reverie",card(0,"Porcelain Reverie","Pinned curls","Long waves","Hair flowers","Lace wrap","Jewelry",null),
+        "rosarium",card(1,"Midnight Rosarium","Swept up","Long waves","Rose comb","Lace wrap","Jewelry",null),
+        "nocturne",card(2,"Nocturne Brocade","Dark updo","Long hair","Comb","Lace wrap","Jewelry",null),
+        "verdant",card(0,"Verdant Estate","Soft waves","Long waves","White rose","Lace wrap","Jewelry",null),
+        "mourning",card(4,"Rosewood Mourning","Rolled curls","Long curls","Bonnet","Lace wrap","Jewelry",null),
+        "woodland",card(0,"Woodland Heiress","Low braid","Long waves","Fur cap","Muff","Brooch",null),
+        "burgundy",card(1,"Imperial Burgundy","Swept up","Long waves","Hat","Muff","Brooch",null),
+        "sovereign",card(2,"Winter Sovereign","Dark updo","Long hair","Hat","Muff","Brooch",null),
+        "frost",card(4,"Sapphire Frost","Rolled curls","Long curls","Hat","Muff","Brooch",null),
+        "blossom",card(5,"Winter Blossom","Low twist","Long waves","Bonnet","Muff","Brooch",null));
+    static String card(Card c,int bit,boolean on){
+        String s=on?"ON":"OFF";
+        return switch(bit){
+            case Wardrobe.GRAND->"Skirt: "+(on?"Grand":"Practical");
+            case Wardrobe.HAIR->"Hair: "+c.hair[on?0:1];
+            case Wardrobe.HAT->c.hat+": "+s;case Wardrobe.OUTER->c.outer+": "+s;case Wardrobe.VEIL->c.veil+": "+s;
+            case Wardrobe.EXTRA->c.extra==null?"Sash: -":c.extra+": "+s;
+            default->null;
+        };
+    }
     private final List<Runnable> updates=new ArrayList<>();
     Menu(){super(Component.m_237113_("Finest Fashion"));}
 
     static int person(int outfit){
+        if(outfit>=0&&CARDS.containsKey(Wardrobe.ids[outfit]))return CARDS.get(Wardrobe.ids[outfit]).person;
         if(outfit>=0&&Wardrobe.ids[outfit].equals("empress"))return 2;
         if(outfit>=0&&Wardrobe.ids[outfit].equals("sapphire"))return 4;
         if(outfit>=0&&Wardrobe.ids[outfit].equals("rosempress"))return 5;
@@ -26,6 +51,7 @@ final class Menu extends Screen {
     static String title(int outfit){
         if(outfit==Wardrobe.VIOLET)return "Violet Aristocrat";
         if(outfit==Wardrobe.CRIMSON)return "Crimson Noblewoman";
+        if(CARDS.containsKey(Wardrobe.ids[outfit]))return CARDS.get(Wardrobe.ids[outfit]).title;
         return switch(Wardrobe.ids[outfit]){
             case "winter"->"Winter Duchess";case "rose"->"Rose Princess";
             case "emerald"->"Emerald Heiress";case "celestial"->"Celestial Duchess";case "accused"->"The Accused Duchess";
@@ -47,40 +73,40 @@ final class Menu extends Screen {
     }
 
     private Button button(String text,int x,int y,int width,Runnable action){
-        return m_142416_(Button.m_253074_(Component.m_237113_(text),b->{action.run();refresh();}).m_252987_(x,y,width,20).m_253136_());
+        return m_142416_(Button.m_253074_(Component.m_237113_(text),b->{action.run();refresh();}).m_252987_(x,y,width,16).m_253136_());
     }
     private void refresh(){updates.forEach(Runnable::run);}
 
     @Override protected void m_7856_(){
         updates.clear();
-        int x=6,y=6;
+        int x=6,y=4;
         Button none=button("No outfit",x,y,59,()->Events.worn=false);
         updates.add(()->none.f_93623_=Events.worn);
         int shown=1;
         for(int i=0;i<PEOPLE.length;i++){
             int person=i;var list=outfits(person);
             if(list.isEmpty())continue;
-            Button b=button(PEOPLE[i],x+62*(shown%4)-(shown<4?1:0),y+22*(shown++/4),59,()->wear(list.get(0)));
+            Button b=button(PEOPLE[i],x+62*(shown%4)-(shown<4?1:0),y+17*(shown++/4),59,()->wear(list.get(0)));
             updates.add(()->b.f_93623_=!(Events.worn&&person(Wardrobe.worn())==person));
         }
-        y+=26+22*((shown-1)/4);
+        y+=20+17*((shown-1)/4);
         // All characters share the same rows. Only the chosen one is shown.
         int rows=0;
         for(int i=0;i<PEOPLE.length;i++){
             int person=i;var list=outfits(person);rows=Math.max(rows,(list.size()+1)/2);
             for(int k=0;k<list.size();k++){
                 int outfit=list.get(k);
-                Button b=button(title(outfit),x+123*(k%2),y+22*(k/2),121,()->wear(outfit));
+                Button b=button(title(outfit),x+123*(k%2),y+17*(k/2),121,()->wear(outfit));
                 updates.add(()->{
                     b.f_93624_=Events.worn&&person(Wardrobe.worn())==person;
                     b.f_93623_=Wardrobe.worn()!=outfit;
                 });
             }
         }
-        y+=22*rows+4;
+        y+=17*rows+3;
         for(int i=0;i<=BITS.length;i++){
             int item=i;
-            Button b=button("",x+123*(i%2),y+22*(i/2),121,()->{
+            Button b=button("",x+123*(i%2),y+17*(i/2),121,()->{
                 if(!Events.worn)return;
                 if(item==BITS.length)Wardrobe.nextPose();else Wardrobe.flip(BITS[item]);
             });
@@ -89,7 +115,7 @@ final class Menu extends Screen {
                 b.m_93666_(Component.m_237113_(label(item)));
             });
         }
-        y+=22*((BITS.length+2)/2)+4;
+        y+=17*((BITS.length+2)/2)+3;
         button("Done",x,y,121,this::m_7379_);
         Button look=button("",x+123,y,121,()->Atelier.turn(!Atelier.on));
         updates.add(()->look.m_93666_(Component.m_237113_(Atelier.on?"Look: Atelier":"Look: Classic")));
@@ -151,6 +177,9 @@ final class Menu extends Screen {
         if(Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.empress&&empress(BITS[item],on)!=null)return empress(BITS[item],on);
         if(Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.paired&&couturiere(BITS[item],on)!=null)return couturiere(BITS[item],on);
         if(Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.gala){
+            Card c=CARDS.get(Wardrobe.ids[Wardrobe.index]);
+            if(c!=null&&card(c,BITS[item],on)!=null)return card(c,BITS[item],on);
+            if(c!=null)return ITEMS[item]+": "+(on?"ON":"OFF");
             String text=gala(Wardrobe.ids[Wardrobe.index],BITS[item],on);if(text!=null)return text;
         }
         boolean rope=Events.crimson&&Wardrobe.current!=null&&Wardrobe.current.rope!=null;

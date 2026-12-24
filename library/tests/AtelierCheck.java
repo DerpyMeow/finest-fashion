@@ -73,9 +73,11 @@ public class AtelierCheck extends WardrobeCheck.Scenario {
   t.d=Events.active.get(EntityRenderersEvent.AddLayers.current);
   t.step();t.press(Events.toggle);t.frame();
   for(int i=VIOLET;i<ids.length;i++){
+   // The outfits are shared out between several runs.
+   String[] share=System.getProperty("share","0/1").split("/");if((i-VIOLET)%Integer.parseInt(share[1])!=Integer.parseInt(share[0])&&i!=ids.length-1)continue;
    Menu.wear(i);String id=Menu.title(i);
-   for(int bits:new int[]{state(),0,127}){
-    for(int b=1;b<128;b<<=1)if(has(b)&&((state()^bits)&b)!=0)flip(b);
+   for(int bits:new int[]{state(),0,255}){
+    for(int b=1;b<256;b<<=1)if(has(b)&&((state()^bits)&b)!=0)flip(b);
     t.rest(60);t.same(id+" "+bits+" idle");
     t.p.crouch=true;t.rest(40);t.same(id+" "+bits+" crouch");t.p.crouch=false;
     t.p.run=true;for(int k=0;k<70;k++){t.p.z+=.28;t.step();}t.same(id+" "+bits+" sprint");t.p.run=false;

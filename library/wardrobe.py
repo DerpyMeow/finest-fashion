@@ -5,9 +5,12 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 from generators.build import ROOT,BASE,make,export,fabrics
+from generators import pack
 import foundation
 SHA='7b87a6ebb50a1e9671de2ce42e1f1cacb8f47703d5866cfb162bfc9044dff0f9'
 GALA=('sapphire','porcelain','rosempress')
+COUTURE=('reverie','rosarium','nocturne','verdant','mourning')
+WINTER=('woodland','burgundy','sovereign','frost','blossom')
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def check_base():
     if digest(BASE)!=SHA:raise ValueError('Restore the untouched VV1.4 JAR in baseline')
@@ -47,6 +50,18 @@ def collect(files):
         print(f'{name}   {parts} panels   up to {budget:,} generated quads before inherited meshes',flush=True)
     return content
 
+def smaller(item):
+    name,data=item
+    return name,pack.mesh(data) if name.endswith('.bin') else pack.picture(data)
+_slim={}
+def slim(entries):
+    """Store outfit meshes and all large pictures in less space. The unpacked bytes stay the same, and pack.py checks each mesh."""
+    todo=[(k,v) for k,v in entries.items() if (k.startswith('assets/finest_fashion/wardrobe/') and k.endswith(('.bin','.png')) or k.startswith('assets/finest_fashion/textures/') and k.endswith('.png')) and v not in _slim]
+    if todo:
+        with ProcessPoolExecutor(min(6,len(todo))) as pool:
+            for (k,v),(_,small) in zip(todo,pool.map(smaller,todo)):_slim[v]=small
+    return {k:_slim.get(v,v) for k,v in entries.items()}
+
 def package(content,classes,dest,frozen=False):
     dest=Path(dest).resolve()
     if dest.parent == (ROOT.parent/'latest-jar').resolve():raise ValueError('Use source/build.py to publish')
@@ -60,7 +75,7 @@ def package(content,classes,dest,frozen=False):
     if any(k.endswith('.class') or k.startswith('assets/finest_fashion/wardrobe/') for k in entries):
         raise ValueError('Generated wardrobe and compiled classes must stay outside resources')
     for f in (classes/'dev/finestfashion').glob('*.class'):
-        if f.stem.split('$')[0] in ('FinestFashion','Wardrobe','Menu','Couture','Atelier','Loom','Shade','Weave','Hands'):
+        if f.stem.split('$')[0] in ('FinestFashion','Wardrobe','Menu','Couture','Atelier','Loom','Shade','Weave','Hands','Keep'):
             assert f.read_bytes()[:8]==bytes.fromhex('cafebabe0000003d')
             entries[f.relative_to(classes).as_posix()]=f.read_bytes()
     directory='assets/finest_fashion/wardrobe/'
@@ -69,6 +84,7 @@ def package(content,classes,dest,frozen=False):
     for name,(data,png,_) in content.items():
         entries[directory+name+'.bin']=data
         entries[directory+name+'.png']=png
+    entries=slim(entries)
     dest.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         jar=Path(tmp)/'working.jar'
@@ -78,7 +94,7 @@ def package(content,classes,dest,frozen=False):
                 z.writestr(info,value,compress_type=ZIP_DEFLATED,compresslevel=6)
         with ZipFile(jar) as z:
             if z.testzip() or any(z.read(k)!=v for k,v in entries.items()):raise ValueError('Corrupt output')
-            required=['FinestFashion.class','Wardrobe.class','Wardrobe$Part.class','Menu.class','Couture.class','Atelier.class','Loom.class','Shade.class','Weave.class','Hands.class']
+            required=['FinestFashion.class','Wardrobe.class','Wardrobe$Part.class','Menu.class','Couture.class','Atelier.class','Loom.class','Shade.class','Weave.class','Hands.class','Keep.class']
             for f in required:z.getinfo('dev/finestfashion/'+f)
             for f in ('json','vsh','fsh'):z.getinfo('assets/finest_fashion/shaders/core/fabric.'+f)
         os.replace(jar,dest)
@@ -89,6 +105,9 @@ def launch(jar,cl,folder,cls,*options):
     folder.mkdir(exist_ok=True)
     # The checks describe the classic path. AtelierCheck compares the other one with it.
     java('-Xverify:all','-ea','-Dfinest_fashion.classic=true',*options,'-cp',os.pathsep.join(map(str,[jar,cl])),('dev.rubydress.' if cl.name=='legacy' else 'dev.finestfashion.')+cls,cwd=folder)
+def keeping(jar,cl,folder):
+    """Two starts of the game in one folder."""
+    for n in (1,2):launch(jar,cl,folder,'KeepCheck','-Dgame=.',f'-Dround={n}')
 def together(jobs):
     """Independent checks, each in its own folder. The first failure still stops the release."""
     with ThreadPoolExecutor(4) as pool:
@@ -129,9 +148,11 @@ def main():
             print('All offline checks passed.')
         else:
             foundation.check()
-            content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json",ROOT/"outfits/sv1/empress.json",ROOT/"outfits/rc1/couturiere.json",*(ROOT/f"outfits/to1/{n}.json" for n in GALA)]);cl=compile_sources(work)
+            cl=compile_sources(work)
+            content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json",ROOT/"outfits/sv1/empress.json",ROOT/"outfits/rc1/couturiere.json",*(ROOT/f"outfits/to1/{n}.json" for n in GALA),*(ROOT/f"outfits/cw1/{n}.json" for n in COUTURE+WINTER)])
             jar=package(content,cl,work/'candidate.jar')
-            jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'menu','MenuCheck'),(launch,jar,cl,work/'arm','ArmCheck'),(launch,jar,cl,work/'atelier','AtelierCheck')]
+            jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'menu','MenuCheck'),(launch,jar,cl,work/'arm','ArmCheck'),(keeping,jar,cl,work/'keep')]
+            jobs+=[(launch,jar,cl,work/f'atelier{i}','AtelierCheck',f'-Dshare={i}/4') for i in range(4)]
             if 'winter' in content:jobs.append((launch,jar,cl,work/'winter','WinterWardrobeTest'))
             if 'rose' in content:jobs.append((launch,jar,cl,work/'rose','RoseCheck'))
             if 'emerald' in content:jobs.append((launch,jar,cl,work/'emerald','PenelopeCheck'))
@@ -139,7 +160,7 @@ def main():
             if 'accused' in content:jobs.append((launch,jar,cl,work/'accused','AccusedCheck'))
             if 'empress' in content:jobs.append((launch,jar,cl,work/'empress','EmpressCheck'))
             if 'couturiere' in content:jobs.append((launch,jar,cl,work/'couturiere','CouturiereCheck'))
-            if any(n in content for n in GALA):jobs.append((launch,jar,cl,work/'gala','GalaCheck'))
+            jobs+=[(launch,jar,cl,work/n,'GalaCheck','-Dlook='+n) for n in GALA+COUTURE+WINTER if n in content]
             # Obsidian Couture is archived. Build its recipe by path to restore and check it.
             if 'obsidian' in content:jobs.append((launch,jar,cl,work/'obsidian','ObsidianCheck'))
             together(jobs)

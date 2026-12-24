@@ -7,7 +7,8 @@
   "hair",
   "gloves",
   "hat",
-  "veil"
+  "veil",
+  "extra"
  ],
  "replace": [
   "body",
@@ -33,6 +34,13 @@
    0.6,
    0.86,
    0.34
+  ],
+  "ribbonfall": [
+   1.1,
+   0.19,
+   0.62,
+   0.9,
+   0.4
   ]
  },
  "materials": {
@@ -132,6 +140,13 @@
      "kind": "at_gem",
      "color": "#2c5f95",
      "lit": "#cfe6fa"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#7ba5d3",
+     "deep": "#3a679d",
+     "lit": "#d5e6f7",
+     "shadow": "#274d7b"
     }
    ]
   },
@@ -407,6 +422,40 @@
    ]
   },
   {
+   "id": "rear_sash_day",
+   "kind": "sapphire",
+   "part": "rear_sash",
+   "bone": "overskirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "require": [
+    "extra"
+   ],
+   "motion": "ribbonfall",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "rear_sash_grand",
+   "kind": "sapphire",
+   "part": "rear_sash",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand",
+    "extra"
+   ],
+   "motion": "ribbonfall",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
    "id": "stole",
    "kind": "sapphire",
    "part": "stole",
@@ -438,5 +487,6 @@
    "part": "handle",
    "bone": "handle"
   }
- ]
+ ],
+ "budget": 69000
 }

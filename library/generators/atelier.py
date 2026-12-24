@@ -32,7 +32,8 @@ def textile(kind,color='#ffffff',res=504,deep='#404040',lit='#ffffff',shadow=Non
     if kind.startswith('at_art_'):return gala.paint(kind,color,res,deep,lit,accent,petal)
     if kind=='at_sheet_vine':
         # Four small cloths share one tile. Each has its own padding, see cells().
-        h=res//2;tiles=[np.pad(textile(res=h-8,**k),((4,4),(4,4),(0,0)),mode='edge') for k in cells]
+        from .needle import textile as stitched_
+        h=res//2;tiles=[np.pad((stitched_ if k['kind'].startswith('nd_') else textile)(res=h-8,**k),((4,4),(4,4),(0,0)),mode='edge') for k in cells]
         while len(tiles)<4:tiles.append(tiles[-1])
         return np.concatenate([np.concatenate(tiles[:2],1),np.concatenate(tiles[2:4],1)])
     y,x=np.mgrid[:res,:res]/res;X=x*TAU;Y=y*TAU;c=rgb(color);rng,grain=grainy(res,310+seed+sum(map(ord,kind)))

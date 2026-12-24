@@ -35,9 +35,9 @@ final class Loom implements MultiBufferSource {
                 uv[i]=pair(v[j+3],v[j+4]);
                 cloth[i]=sheet==null?0:sheet.cloth(v[j+3],v[j+4]);
                 if(cloth[i]!=Atelier.FACE)continue;
-                // The front of a face turns toward the viewer and slightly up, so a chin is never a grey wedge.
+                // The front of a face is only calmed, so a chin is no grey wedge and the cheeks still turn away from the light.
                 if(lit==v)lit=v.clone();
-                float k=Math.max(0,Math.min(1,(-v[j+7]-.05f)/.55f));k=k*k*(3-2*k)*.85f;
+                float k=Math.max(0,Math.min(1,(-v[j+7]-.05f)/.55f));k=k*k*(3-2*k)*.55f;
                 float x=v[j+5]*(1-k),y=v[j+6]*(1-k)-.35f*k,z=v[j+7]*(1-k)-.94f*k,l=1/(float)Math.sqrt(x*x+y*y+z*z+1e-9f);
                 lit[j+5]=x*l;lit[j+6]=y*l;lit[j+7]=z*l;
             }

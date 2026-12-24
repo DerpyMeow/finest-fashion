@@ -122,6 +122,15 @@
    ]
   },
   {
+   "id": "hairline",
+   "kind": "sapphire",
+   "part": "hairline",
+   "bone": "head",
+   "exclude": [
+    "hair"
+   ]
+  },
+  {
    "id": "long_curls",
    "kind": "sapphire",
    "part": "long_curls",

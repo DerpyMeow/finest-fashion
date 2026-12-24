@@ -3,7 +3,7 @@ loaderVersion="[47,)"
 license="The Unlicense"
 [[mods]]
 modId="finest_fashion"
-version="6.2.0-atelier.1"
+version="6.3.0-atelier.2"
 displayName="Finest Fashion (Atelier experiment)"
 description="Client-side character wardrobe. K toggles the model. J cycles outfits and automatically selects the matching character. G switches gown length, H switches hair, U toggles gloves and V/B control the fan. N, Y and I control outerwear, headwear and veils or pendants on supported outfits."
 displayTest="IGNORE_ALL_VERSION"

@@ -1,6 +1,6 @@
 {
   "key.finest_fashion.menu": "Open wardrobe menu",
-  "key.finest_fashion.stole": "Toggle outerwear, stole or earrings",
+  "key.finest_fashion.stole": "Toggle outerwear, stole, muff or earrings",
   "key.finest_fashion.switch": "Toggle Finest Fashion",
   "key.finest_fashion.fan": "Toggle folding fan or runway walk",
   "key.finest_fashion.pose": "Cycle fan pose or hold hood",
@@ -10,5 +10,6 @@
   "key.finest_fashion.glove": "Toggle gloves",
   "key.finest_fashion.hair": "Switch hairstyle or gold tears",
   "key.finest_fashion.hat": "Toggle headwear or cycle hood",
-  "key.finest_fashion.veil": "Toggle veil, pendant or necklace"
+  "key.finest_fashion.veil": "Toggle veil, pendant or necklace",
+  "key.finest_fashion.extra": "Toggle sash"
 }

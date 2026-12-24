@@ -22,6 +22,8 @@ The drawing path of the Atelier edition. Outfits, meshes, atlases, faces, poses 
 
 * **A new material kind must be named in surfaces.py**, otherwise the build stops. A recipe can override a material: `"surfaces": {"cloth": "velvet"}`. The names are linen, satin, velvet, silk, hair, metal, pearl, gem, skin, face, fur, sheer, lacquer and night.
 * The order of the letters in `surfaces.py`, `Atelier.CLOTHS` and the constants in `fabric.fsh` must agree.
+* Faces take the same directional light as skin does on every other creature, with their real normals. Version atelier.1 held them near one brightness, which looked pasted on. Do not bring a floor or flat normals back.
+* `Atelier.veil` lists the lace textures of the two oldest outfits that are drawn see-through. The texture filter must not harden them as cut-outs, or color and thread vanish at a distance. That was the loss of the violet stole.
 * The shader starts from the brightness every other creature gets. Highlights are added to it, so nobody looks pasted into the world. No bloom, no fullbright cloth.
 * Never turn normals toward the viewer. Several approved panels are wound inside out on purpose, and the first attempt gave white trims dark patches.
 * Shadows multiply with a bounce term that depends on the color. Without it, white lace turns to ash.
@@ -39,5 +41,5 @@ The drawing path of the Atelier edition. Outfits, meshes, atlases, faces, poses 
 
 ## Checks
 
-* `AtelierCheck` draws 144 scenes in both paths and requires the same corners, order, normals and texture positions. All older checks describe Classic and start with the property above.
+* `AtelierCheck` draws every outfit after the first two in both paths, shared out over four runs, and requires the same corners, order, normals and texture positions. All older checks describe Classic and start with the property above.
 * `library/forge_check.py` compiles against the installed Forge and requires every class of the JAR to be byte-identical. source/build.py runs it before publishing. Stand-ins in tests/stubs must therefore have the exact signatures, `final` flags and constant values of the originals. Without the game's libraries it says so and compares nothing.

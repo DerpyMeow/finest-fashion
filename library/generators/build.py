@@ -11,12 +11,14 @@ from .surfaces import letters
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'baseline/Rudbeckia-VV1.4-Forge-1.20.1.jar'
 BONES=dict(face=0,head=1,body=2,left=3,right=4,skirt=5,fringe=6,hair=7,overskirt=8,capelet=9,boots=12,fan=16,handle=17,rope=18,hood=19)
-FLAGS=dict(grand=1,hair=2,gloves=4,outer=8,hat=16,veil=32)
+# 64 is the fan, which is no part of a recipe's defaults. extra is one more optional piece of an outfit.
+FLAGS=dict(grand=1,hair=2,gloves=4,outer=8,hat=16,veil=32,extra=128)
 # Couture entries read the same mask byte as two three-way selectors and four accessories.
 # Plain train and raised hood are the zero values. A selector never holds both of its bits.
 COUTURE=dict(extended=1,runway=2,lowered=4,removed=8,gloves=16,tears=32,necklace=64,earrings=128)
+TAILORED=('sapphire','porcelain','rosempress','reverie','rosarium','nocturne','verdant','mourning','winterwear')
 def states(couture):
-    return [s for s in range(256) if s&3!=3 and s&12!=12] if couture else range(64)
+    return [s for s in range(256) if s&3!=3 and s&12!=12] if couture else [s for s in range(256) if not s&64]
 def read(p):
     return json.loads(Path(p).read_text(encoding='utf8'))
 def valid(name):
@@ -47,8 +49,11 @@ class Panel:
     transparent:bool
     motion:list
     effect:int=0
-    def encode(self):
+    def encode(self,grid=False):
         v=self.mesh.vertices.copy();v[:,:3]/=16
+        # Even steps instead of noise in the last digits halve the file. The largest shift is 0.0003 model pixels and 1/64 texel.
+        if grid:
+            step=np.array([32768.]*3+[65536.]*2+[1024.]*3);v=np.round(v*step)/step+0.
         return (struct.pack('>BBBB7fii',self.bone|self.effect,self.on,self.off,int(self.transparent),
                 *self.motion,len(v),len(self.mesh.faces))+v.astype('>f4').tobytes()+self.mesh.faces.astype('>u2').tobytes())
 
@@ -87,7 +92,7 @@ def make(file):
     controls=spec.pop('controls',None)
     if controls not in (None,'couture'):raise ValueError('Unknown controls '+str(controls))
     couture=controls=='couture';flags=COUTURE if couture else FLAGS
-    unknown=spec.keys()-{'id','materials','tile','replace','defaults','profiles','anchors','pieces','fur_grip','budget','notes','surfaces'}
+    unknown=spec.keys()-{'id','materials','tile','replace','defaults','profiles','anchors','pieces','fur_grip','budget','grid','notes','surfaces'}
     if unknown:raise ValueError('Unknown outfit keys '+str(unknown))
     png,uv=atlas(spec['materials'],spec.get('tile',256))
     profiles=read(ROOT/'presets/motion.json')|spec.get('profiles',{})
@@ -127,7 +132,7 @@ def make(file):
                 if kind=='anok':from .anok import parts
                 else:from .obsidian import parts
                 chunks=parts[args.pop("part")](**args);args={}
-            elif kind in ('sapphire','porcelain','rosempress'):
+            elif kind in TAILORED:
                 parts=import_module('.'+kind,__package__).parts
                 chunks=parts[args.pop("part")](**args);args={}
             elif kind=='couturiere':
@@ -196,7 +201,7 @@ def make(file):
     total=sum(len(p.mesh.vertices) for p in panels)
     if total>520000:raise ValueError('Split the asset or reduce tessellation (520,000 vertices per entry)')
     result=struct.pack('>4sIBBH',b'RW01',replace,default,2 if couture else int(bool(spec.get('fur_grip',False))),len(panels))
-    result+=b''.join(p.encode() for p in panels)
+    result+=b''.join(p.encode(spec.get('grid',False)) for p in panels)
     return name,result,png,panels,worst
 
 def export(file,directory):

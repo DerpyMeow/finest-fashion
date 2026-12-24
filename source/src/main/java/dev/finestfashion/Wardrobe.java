@@ -15,8 +15,16 @@ final class Wardrobe {
     /** Costume rope of the seventh look. Drawn between both posed wrists, never from one arm. */
     static final int ROPE=18;
     static final int GRAND=1, HAIR=2, GLOVES=4, OUTER=8, HAT=16, VEIL=32, FAN=64;
+    /** One more optional piece, such as the sash of the Sapphire Aristocrat. */
+    static final int EXTRA=128;
+    /** Wide gowns that share their hand poses and the way long hair clears the bustle. */
+    static final Set<String> GOWNS=Set.of("sapphire","porcelain","rosempress","reverie","rosarium","nocturne","verdant","mourning"),
+        COATS=Set.of("woodland","burgundy","sovereign","frost","blossom"),
+        /** Rudbeckia wears a style made for the outfit, and her long waves when the hair switch is off. */
+        STYLED=Set.of("reverie","verdant","woodland");
     static final KeyMapping hat=new KeyMapping("key.finest_fashion.hat",89,"key.categories.finest_fashion");
     static final KeyMapping veil=new KeyMapping("key.finest_fashion.veil",73,"key.categories.finest_fashion");
+    static final KeyMapping extra=new KeyMapping("key.finest_fashion.extra",90,"key.categories.finest_fashion");
     static InputStream read(String path) throws IOException {
         InputStream s=Wardrobe.class.getResourceAsStream(DIR+path);
         if(s==null)throw new IOException("Missing wardrobe resource "+path);
@@ -33,7 +41,7 @@ final class Wardrobe {
     static Wardrobe current;
     int flags,pose;
     final int replace;
-    final boolean fur,winter,slim,couture,empress,paired,gala,waves;
+    final boolean fur,winter,slim,couture,empress,paired,gala,waves,styled,coat;
     /** Optional couture poses, remembered with the outfit. */
     boolean walk,hold;
     final Part rope;
@@ -50,14 +58,14 @@ final class Wardrobe {
         final float stiffness,drag,flex,flutter;
         final Spring arc=new Spring(),swing=new Spring(),turn=new Spring();
         float depth,shift,yaw;
-        Part(DataInputStream s)throws IOException{
+        Part(DataInputStream s,boolean tight)throws IOException{
             int packed=s.readUnsignedByte();
             slot=packed&63;twinkle=(packed&128)!=0;streamer=(packed&64)!=0;
             on=s.readUnsignedByte();off=s.readUnsignedByte();alpha=s.readBoolean();
             float weight=s.readFloat();
             stiffness=s.readFloat()/weight;drag=s.readFloat();flex=s.readFloat();flutter=s.readFloat();
             float start=s.readFloat(),end=s.readFloat();
-            mesh=new Mesh(s,slot>=16||slot==12?0:slot);
+            mesh=new Mesh(s,slot>=16||slot==12?0:slot,tight);
             if(slot!=3&&slot!=4){
                 for(int i=0;i<mesh.weight.length;i++){
                     float t=ease((16*mesh.v[8*i+1]-start)/(end-start));
@@ -81,17 +89,17 @@ final class Wardrobe {
     }
     Wardrobe(String id){
         winter="winter".equals(id);slim="accused".equals(id);empress="empress".equals(id);paired="couturiere".equals(id);
-        waves="porcelain".equals(id);gala=waves||"sapphire".equals(id)||"rosempress".equals(id);
+        waves="porcelain".equals(id);styled=STYLED.contains(id);coat=COATS.contains(id);gala=coat||GOWNS.contains(id);
         if(!id.matches("[a-z][a-z0-9_]{0,39}"))throw new IllegalArgumentException(id);
         try(var in=new DataInputStream(read(id+".bin"))){
-            if(in.readInt()!=0x52573031)throw new IOException("Invalid data for "+id);
+            int format=in.readInt();if(format!=0x52573031&&format!=0x52573032)throw new IOException("Invalid data for "+id);
             replace=in.readInt();flags=in.readUnsignedByte();
             int style=in.readUnsignedByte();fur=style==1;couture=style==2;
             if(style>2||couture&&flags!=Couture.valid(flags))throw new IOException("Unknown controls for "+id);
             parts=new Part[in.readUnsignedShort()];
             int n=0;
             for(int i=0;i<parts.length;i++){
-                parts[i]=new Part(in);
+                parts[i]=new Part(in,format==0x52573032);
                 if(parts[i].slot==9)capelet=true;
                 if(couture)parts[i].fit=Couture.weights(parts[i]);
                 n=max(n,parts[i].mesh.weight.length);
@@ -112,7 +120,7 @@ final class Wardrobe {
     static int state(){
         if(current!=null&&current.couture)return current.flags;
         return (Events.crimsonGrand?GRAND:0)|(Events.crimsonCurls?HAIR:0)|(Events.gloves?GLOVES:0)
-            |(Events.crimsonFan?FAN:0)|(current==null?(Events.crimsonStole?OUTER:0):(current.flags&(OUTER|HAT|VEIL)));
+            |(Events.crimsonFan?FAN:0)|(current==null?(Events.crimsonStole?OUTER:0):(current.flags&(OUTER|HAT|VEIL|EXTRA)));
     }
     static void apply(int bits,int pose){
         // Couture settings stay in their own mask. The shared switches rest at neutral values.
@@ -136,15 +144,15 @@ final class Wardrobe {
             index=-1;current=null;apply(crimsonFlags,crimsonPose);Events.crimson=target==CRIMSON;
         }else{
             index=target;
-            if(entries[index]==null) entries[index]=new Wardrobe(ids[index]);
+            if(entries[index]==null){entries[index]=new Wardrobe(ids[index]);Keep.fill(ids[index],entries[index]);}
             current=entries[index];apply(current.flags,current.pose);Events.crimson=true;
         }
     }
     static void next(){wear(worn()+1==ids.length?VIOLET:worn()+1);}
     /** Whether an item exists on the current outfit. */
     static boolean has(int bit){
-        if(!Events.crimson)return bit!=GLOVES&&bit!=HAT&&bit!=VEIL;
-        if(current==null)return bit!=HAT&&bit!=VEIL;
+        if(!Events.crimson)return bit!=GLOVES&&bit!=HAT&&bit!=VEIL&&bit!=EXTRA;
+        if(current==null)return bit!=HAT&&bit!=VEIL&&bit!=EXTRA;
         if(current.couture)return true;
         if(bit==HAIR&&current.paired)return false;
         if(bit==HAIR&&!current.replaces(0)||bit==FAN||bit==OUTER&&current.fur)return true;
@@ -171,9 +179,16 @@ final class Wardrobe {
             }
             default->{if(current!=null)current.flags^=bit;}
         }
+        // Both hands belong to the muff. Taking up the fan puts it away, and the other way round.
+        if(current!=null&&current.coat&&!first&&on(bit)){
+            if(bit==FAN&&on(OUTER))current.flags&=~OUTER;
+            if(bit==OUTER&&on(FAN))Events.crimsonFan=false;
+        }
     }
     /** The rope is selected. The pose itself also depends on what the player is doing. */
     static boolean bound(){return Events.crimson&&current!=null&&current.rope!=null&&current.rope.visible(state());}
+    /** The hands rest in a fur muff instead of holding a rope. */
+    static boolean muff(){return bound()&&current.coat;}
     static void nextPose(){
         if(Couture.active()){current.hold=!current.hold;return;}
         if(!Events.wearingFan())return;
@@ -182,6 +197,7 @@ final class Wardrobe {
     static void keys(){
         while(hat.m_90859_())if(Events.worn)flip(HAT);
         while(veil.m_90859_())if(Events.worn)flip(VEIL);
+        while(extra.m_90859_())if(Events.worn&&has(EXTRA))flip(EXTRA);
     }
     boolean replaces(int slot){return (replace&(1<<slot))!=0;}
     RenderType surface(int slot){
@@ -201,6 +217,8 @@ final class Wardrobe {
         if(paired&&hair)inherited=(state&HAT)==0;
         // The Porcelain Duchess keeps the approved waves as her first style and adds an updo as the second.
         if(waves&&hair)inherited=(state&HAIR)!=0;
+        // Later outfits of hers start with a style of their own. The switch brings the approved waves back.
+        if(styled&&hair)inherited=(state&HAIR)==0;
         if(slot!=9&&inherited){
             var old=(hair?Dress.silk:Dress.crimsonFabric);
             d.draw(slot,pose,root,buffers.m_6299_(old),light,false);

@@ -18,7 +18,7 @@ public class MenuCheck extends WardrobeCheck.Scenario {
   step();assert screen()==null;press(Events.menuKey);assert screen() instanceof Menu&&!Events.worn&&!screen().m_7043_();
   for(Object o:screen().widgets){Button b=(Button)o;assert b.x+b.w<=320&&b.y+b.h<=240:"Off a small screen";}
   assert !find("Gloves").f_93623_&&!find("No outfit").f_93623_;
-  var keys=new net.minecraft.client.KeyMapping[]{Events.styleKey,Events.hairKey,Events.gloveKey,Events.stoleKey,Wardrobe.hat,Wardrobe.veil,Events.fanKey};
+  var keys=new net.minecraft.client.KeyMapping[]{Events.styleKey,Events.hairKey,Events.gloveKey,Events.stoleKey,Wardrobe.hat,Wardrobe.veil,Events.fanKey,Wardrobe.extra};
   int clicks=0;
   for(int person=0;person<Menu.PEOPLE.length;person++){
    if(Menu.outfits(person).isEmpty())continue;
@@ -43,7 +43,13 @@ public class MenuCheck extends WardrobeCheck.Scenario {
     }
     for(int i=0;i<BIT.length;i++){
      Button b=find(Menu.label(i).split(":")[0]+":");int before=items();
-     assert b.f_93623_==Wardrobe.has(BIT[i]);b.click();
+     assert b.f_93623_==Wardrobe.has(BIT[i]);
+     // A coat has hands for the muff or the fan.
+     int other=BIT[i]==Wardrobe.FAN?Wardrobe.OUTER:BIT[i]==Wardrobe.OUTER?Wardrobe.FAN:0;
+     if(Wardrobe.muff()&&(before&other)!=0){
+      b.click();assert items()==(before^BIT[i]^other):"Muff and fan together";frame();Wardrobe.flip(other);assert items()==before;press(keys[i]);assert items()==(before^BIT[i]^other);Wardrobe.flip(other);assert items()==before;clicks+=2;continue;
+     }
+     b.click();
      assert items()==(b.f_93623_?before^BIT[i]:before);frame();
      int after=items();b.click();assert items()==before;
      if(b.f_93623_){press(keys[i]);assert items()==after:"Key and button differ";press(keys[i]);clicks+=2;}

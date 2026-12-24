@@ -8,6 +8,10 @@ core.path uses cubic Hermite interpolation with tangents from adjacent samples. 
 
 Mesh.vertices stores X Y Z U V Nx Ny Nz. Mesh.faces stores four vertex indices per face. A triangle may repeat its last corner when importing OBJ. There is no automatic rigging on OBJ import. Provide a single material and UVs and attach it to an explicit bone. Local OBJ paths must stay beneath the recipe directory. Use examples/pin.json as a fixture.
 
+## RW02, the packed copy inside the JAR
+
+`generators/pack.py` stores each RW01 file more tightly when the JAR is made. Headers are the same except for the name. The eight vertex channels (as 32 bit patterns) and then the four corners of the faces (16 bit) follow one channel after another, as steps from one entry to the next with wrap-round, all high bytes first. `Mesh.unpack` reverses it. Every mesh is unpacked and compared while packing, so nothing is rounded. Large PNGs are filtered again without changing a pixel. The game reads RW01 and RW02. Exports and all tools stay RW01.
+
 ## RW01 layout
 
 All multibyte numbers are big-endian. library/generators/build.py writes and Wardrobe.java reads this exact layout.

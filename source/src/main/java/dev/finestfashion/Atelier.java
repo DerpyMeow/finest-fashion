@@ -41,6 +41,8 @@ final class Atelier {
             for(int j=3;j<m.v.length;j+=8)sheer|=1<<(cell(m.v[j+1])/2*4+cell(m.v[j])/2);
         }
     }
+    /** A sheet of sheer cloth only. Its lace blends, so the filter must keep every shade of its alpha. */
+    static RenderType veil(String path){Sheet s=sheet(path,"o");s.sheer=0xffff;return s.glass;}
     static final Map<RenderType,Sheet> sheets=new IdentityHashMap<>();
     private static final Map<String,Sheet> images=new HashMap<>();
     static Sheet sheet(String path,String letters){return images.computeIfAbsent(path,p->new Sheet(new ResourceLocation("finest_fashion",p),letters));}

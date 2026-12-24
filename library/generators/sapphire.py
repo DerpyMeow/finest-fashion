@@ -2,6 +2,7 @@
 from .atelier import *
 from . import faces
 from .penelope import face
+from .tailor import Cover,band_to_knot,bigbow,tails,roots,rootlocks
 from .empress import skin as bare_skin,raised
 
 G=Gown([[9.0,3.30,2.28,2.28],[9.7,3.50,2.42,2.50],[10.5,4.05,2.76,3.12],[11.4,5.05,3.40,4.00],[12.4,6.50,4.15,4.90],[13.8,8.35,5.10,5.95],[15.6,9.95,6.25,7.10],[17.8,11.15,7.45,8.45],[20.2,12.25,8.50,9.80],[22.2,12.95,9.15,10.65],[23.8,13.35,9.50,11.15]],tail=(.6,5.2))
@@ -81,7 +82,7 @@ def frame_at(f,x,y,off=1.05):
 def twist(q,r,mat):
     """Ribbon wound on itself. The turns are modeled as a two-sided cord."""
     m=tube(q,r*(1+.14*sin(np.linspace(0,1,len(q))*TAU*len(q)/7)),8,.55,len(q)*.42);yield mat,uv(m,None,(.30,.92))
-def overskirt(grand=0):
+def navy(grand=0):
     """Navy cloth from one edge of the opening round the back to the other. Deep folds leave the waist and settle at the floor."""
     lo=lambda t:opening(9.75+13.8*t);hi=lambda t:360-opening(9.75+13.8*t)
     p,_=G.fall(lo,hi,9.75,23.5,21,.72,.62,185,18,11,grand,(0,0),.42,.55,.10,pool=.16,rise=.40)
@@ -89,7 +90,9 @@ def overskirt(grand=0):
     d=abs((np.degrees(np.arctan2(p[...,0],-p[...,2]))+180)%360-180);lie=np.linspace(0,1,18)[:,None]
     p=shift(p,np.maximum(0,1.12*ease(np.minimum(1,lie/.25))*(1-ease((d-46)/14))-G.land(p,grand)))
     # Each front edge folds back on itself in a narrow facing.
-    k=np.minimum(np.arange(185),np.arange(185)[::-1]);p=shift(p,-(.42*np.exp(-(k/1.1)**2))[None]*np.minimum(1,np.linspace(0,1,18)/.15)[:,None])
+    k=np.minimum(np.arange(185),np.arange(185)[::-1]);return shift(p,-(.42*np.exp(-(k/1.1)**2))[None]*np.minimum(1,np.linspace(0,1,18)/.15)[:,None])
+def overskirt(grand=0):
+    p=navy(grand)
     yield from G.lined(p,'velvet',base=.50,up=((.08,.5),),grand=grand)
     yield from stitched(p,'tonal',(9,18),(4,181),.035,(.98,.04),width=13.)
     for e in (1,-1):
@@ -102,6 +105,13 @@ def basque(grand=0):
     b=np.linspace(0,1,81);b=b[(b>.055)&(b<.945)];yield beads(torso(b,9.14,.34),len(b),.075,'gold')
 def sash(grand=0):
     c=torso(0,9.35,.95)+[0,0,-.12];yield from bow(c,frame([0,-.12,-1]),1.85,.78,'azure',.42,[(-.85,2.35,.34),(.95,2.05,.34)],-.22,2,None,.25);yield from jewel(c+[0,-.03,-.55],[0,0,-1],.22,'gold','gem')
+def rear_sash(grand=0):
+    """Powder blue satin from both hips to a bow at the back, with two tails over the skirt."""
+    cover=Cover(G,grand).add(navy(grand));knot=(180,12.35)
+    for s in (-1,1):yield from band_to_knot(G,cover,(54,9.95),knot,s,'powder',(.55,1.15,1.55,1.50,.80),3.4,.20,.55,41,13,30+s)
+    yield from tails(G,cover,(180,12.6),((183,211,22.7,2.9),(151,178,21.1,2.6)),'powder',None,33,depth=.42,base=.52,edge='silk')
+    c,e,d,o=cover.on(180,12.25,.42);o=unit(unit(o*[1,0,1])+[0,-.20,0]);e=unit(e-o*(e@o));d=np.cross(o,e);d=d*np.sign(d[1])
+    yield from bigbow(c+o*.10,(e,d,o),4.7,1.95,'powder',.85,(-.35,-.75),(1.25,.90),40,None,.09,.45,(.30,.52,.50),((2.5,1.25,.18),))
 def footwear():return shoes('velvet','gold','gem')
 
 # ---------------------------------------------------------------- hair
@@ -132,6 +142,10 @@ def back_curls():
 def crown():
     yield from scalped()
     yield from sweeps(down=True)
+def hairline():
+    """Hair under the swept front of the long style. Without it the forehead showed through beside the temple."""
+    yield roots('wine',-1,[(6,-7.7),(20,-7.0),(36,-5.75),(48,-5.15),(70,-4.9),(100,-4.7)]);yield roots('wine',1,[(6,-7.9),(16,-7.8),(30,-7.2),(44,-6.3),(56,-5.6),(75,-5.1),(100,-4.7)])
+    yield from rootlocks(('berry','wine'),-1,((-3.55,-5.25,-3.6),(-4.05,-4.95,-3.0),(-4.30,-4.75,-2.2)),.60,.24,(.5,-8.95,-2.0));yield from rootlocks(('berry','wine'),1,((3.95,-5.9,-3.1),(4.25,-5.2,-2.4)),.46,.20,(1.5,-8.95,-1.9))
 def long_curls():
     """Half-up style: a smooth crown and long lengths that wind into ringlets below the shoulder."""
     from .empress import fall
@@ -168,6 +182,6 @@ def hat():
 def stole():return wrap('wrap','gold',.15)
 def leafs():return fan('fan','gold','gold')
 def grip():return handle('gold','gem','azure')
-parts=dict(face=face,skin=bare_skin,bodice=bodice,collar=collar,choker=choker,earrings=earrings,shoulder=shoulder,bare=bare,sleeve=sleeve,glove=hands,under=under,front=front,overskirt=overskirt,basque=basque,sash=sash,shoes=footwear,
-           scalp=scalp,bangs=front_hair,coils=coils,side_curls=side_curls,back_curls=back_curls,crown=crown,long_curls=long_curls,hat=hat,stole=stole,fan=leafs,handle=grip)
-parts=shared(parts,dict(navy='velvet',silk=('cloths',0),azure=('cloths',1),glove=('cloths',2),quill=('cloths',3),gold=('trims',0),pearl=('trims',1),gem=('trims',2),feather=('cuts',0),braid=('cuts',1),bloom=('petals',0),bluebloom=('petals',1)))
+parts=dict(face=face,skin=bare_skin,bodice=bodice,collar=collar,choker=choker,earrings=earrings,shoulder=shoulder,bare=bare,sleeve=sleeve,glove=hands,under=under,front=front,overskirt=overskirt,basque=basque,sash=sash,rear_sash=rear_sash,shoes=footwear,
+           scalp=scalp,bangs=front_hair,coils=coils,side_curls=side_curls,back_curls=back_curls,crown=crown,hairline=hairline,long_curls=long_curls,hat=hat,stole=stole,fan=leafs,handle=grip)
+parts=shared(parts,dict(navy='velvet',silk=('cloths',0),azure=('cloths',1),glove=('cloths',2),quill=('cloths',3),gold=('trims',0),pearl=('trims',1),gem=('trims',2),powder=('trims',3),feather=('cuts',0),braid=('cuts',1),bloom=('petals',0),bluebloom=('petals',1)))

@@ -7,14 +7,14 @@ root=here.parent
 NAME="Finest-Fashion-Atelier.jar"
 
 def build():
-    output=here/'build/libs/Finest-Fashion-Atelier-6.2.0-atelier.1-Forge-1.20.1.jar'
+    output=here/'build/libs/Finest-Fashion-Atelier-6.3.0-atelier.2-Forge-1.20.1.jar'
     latest=root/'latest-jar'
     latest.mkdir(exist_ok=True)
     subprocess.run([sys.executable,str(root/'library/wardrobe.py'),'build','-o',str(output)],cwd=root/'library',check=True)
     with zipfile.ZipFile(output) as jar:
         if jar.testzip() or b'Finest Fashion' not in jar.read('META-INF/mods.toml'):raise ValueError('Broken mod or name')
         ids=jar.read('assets/finest_fashion/wardrobe/index.txt').splitlines()
-        if ids!=[b'winter',b'rose',b'emerald',b'celestial',b'accused',b'empress',b'couturiere',b'sapphire',b'porcelain',b'rosempress']:raise ValueError('Catalog missing or reordered')
+        if ids!=[b'winter',b'rose',b'emerald',b'celestial',b'accused',b'empress',b'couturiere',b'sapphire',b'porcelain',b'rosempress',b'reverie',b'rosarium',b'nocturne',b'verdant',b'mourning',b'woodland',b'burgundy',b'sovereign',b'frost',b'blossom']:raise ValueError('Catalog missing or reordered')
     sys.path.insert(0,str(root/'library'))
     import forge_check
     count=forge_check.check(output)

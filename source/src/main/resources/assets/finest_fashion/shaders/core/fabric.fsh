@@ -54,11 +54,10 @@ void main() {
     float light = plain;
     vec3 gloss = vec3(0.0);
 
-    if (cloth == FACE) {
-        light = mix(plain, 0.90, 0.82);
-    } else if (cloth == SKIN) {
-        light = mix(plain, 1.0, 0.42);
-        gloss = vec3(1.0, 0.93, 0.88) * 0.05 * pow(edge, 3.0);
+    if (cloth == FACE || cloth == SKIN) {
+        // Light reaches a little way round skin, so it never breaks off hard. Its level stays that of the cloth beside it.
+        float round = (max(a + 0.30, 0.0) + max(b + 0.30, 0.0)) / 1.30;
+        light = mix(plain, min(1.0, round * 0.50 + 0.40), 0.60);
     } else if (cloth == SATIN || cloth == SILK || cloth == NIGHT) {
         // Silk throws the light back in a soft band along each fold and pales where it turns away.
         float power = cloth == SATIN ? 1.0 : 0.55;
