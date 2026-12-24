@@ -118,13 +118,12 @@ def footwear():return shoes('brown','metal','emerald')
 # ---------------------------------------------------------------- hair
 def crown():
     """Hair is drawn back loosely, with a plait over the crown."""
-    yield from recolor(combed(),GOLDEN);yield from lean(rc.sweep());t=np.linspace(-1,1,11);yield from braid(onhead(np.stack([4.4*sin(t*1.7),-7.35-.9*cos(t*pi/2),.4+4.4*cos(t*1.7)*.95],1),.30),.80,('honey','flax','honey'),7,n=66,sides=6)
+    yield from recolor(combed(),GOLDEN);yield from lean(swept());t=np.linspace(-1,1,11);yield from braid(onhead(np.stack([4.4*sin(t*1.7),-7.35-.9*cos(t*pi/2),.4+4.4*cos(t*1.7)*.95],1),.30),.80,('honey','flax','honey'),7,n=66,sides=6)
 def lengths():
-    """Soft waves, not curls. Two locks come forward over the collarbones."""
-    for i in range(7):
-        x=(i-3)*1.18;q=np.array([[x*.85,-6.0,3.7],[x*.98,-3.2,4.4],[x*1.06,-.8,4.2],[x*1.10,1.4,4.1],[x*1.06,3.6+.7*cos(i*2.1),4.4]]);q[:2]=onhead(q[:2],.10);yield 'flax',lock(q,[.5,.95,1.05,.85,.10],20,[1,0,0],.34,0,7)
-    for i,(x,z,y1,w) in enumerate(((-4.6,1.4,6.2,.74),(-3.7,3.4,8.0,.90),(-2.3,4.5,8.9,.96),(-.7,4.9,8.4,.92),(.9,4.9,9.2,.98),(2.4,4.4,8.3,.92),(3.7,3.3,7.8,.88),(4.6,1.3,6.0,.72),(-1.5,5.3,7.0,.50),(1.7,5.3,7.3,.50),(-3.2,4.6,6.6,.46),(3.1,4.6,6.4,.46))):
-        a=onhead(np.array([[x*.84,-6.6,z],[x*.95,-4.2,z*1.05]]),.22);yield from waved([*a,[x*1.04,-1.2,max(z,2.2)+.25],[x*1.10,(y1-1)/2,z+.45],[x*1.08,y1,z+1.0]],w,'honey' if i%2 else 'flax',.46,1.75+.25*(i%3),i*1.9,38)
+    """Soft waves, not curls: broad locks in two layers over a smooth ground. Two more come forward over the collarbones."""
+    yield from tresses([(x,z,y,1.22,0) for x,z,y in ((-4.3,2.2,5.6),(-3.0,3.9,7.2),(-1.5,4.45,7.9),(0,4.6,8.1),(1.5,4.45,7.7),(3.0,3.9,7.0),(4.3,2.2,5.4))],('honey','flax'),.40,7.6,.3,start=-7.7)
+    yield from tresses([(x,z,y,w,2.3) for x,z,y,w in ((-4.75,1.2,6.3,.92),(-3.75,3.35,8.2,1.12),(-2.25,4.35,9.1,1.20),(-.75,4.7,8.5,1.16),(.8,4.7,9.3,1.22),(2.3,4.35,8.6,1.18),(3.75,3.35,8.0,1.10),(4.75,1.2,6.0,.90))],('flax','honey','flax'),.46,7.6,.3,start=-7.7)
+    yield from tresses([(-1.5,4.75,7.4,.66,3.7),(1.55,4.75,7.0,.62,3.7),(3.2,4.0,6.6,.56,3.5)],('honey','flax'),.46,7.6,.3,n=30,start=-7.5)
 def locks():
     for s in (-1,1):
         for q,w,m,k in (([[3.7,-6.9,-2.6],[4.25,-4.9,-2.7],[4.45,-2.8,-2.5],[4.35,-.8,-2.9],[4.25,1.2,-3.35],[3.9,3.2+.4*s,-3.55]],.60,'honey',.4),([[3.9,-6.4,-1.6],[4.45,-4.4,-1.6],[4.75,-2.2,-1.5],[4.75,-.3,-2.2],[4.70,1.0,-2.75],[4.45,2.1,-3.1]],.52,'flax',2.0)):yield from waved(np.array(q)*[s,1,1],w,m,.30,1.7,k+s,36,.42,8,(0,0,1))

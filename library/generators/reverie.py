@@ -88,18 +88,15 @@ def footwear():return shoes('satin','silver','gem')
 # ---------------------------------------------------------------- hair
 def crown():
     """Hair is rolled off the brow and pinned at the crown in curls. The lengths stay loose below."""
-    yield from recolor(combed(),GOLDEN);yield from lean(rc.sweep())
+    yield from recolor(combed(),GOLDEN);yield from lean(swept())
     # A plait runs from ear to ear over the back. The loose lengths leave from under it.
     t=np.linspace(-1,1,13);yield from braid(onhead(np.stack([4.5*sin(t*1.85),-6.35-.55*cos(t*pi/2*.9)-.35*abs(t)**2,.2-4.6*cos(t*1.85)*-1],1),.42),.92,('honey','flax','honey'),8,n=84)
     for k in (-1,1):yield from braid(onhead(np.array([[k*1.0,-8.9,-1.9],[k*2.7,-8.55,-1.1],[k*3.8,-7.7,.2],[k*3.9,-7.0,1.8],[k*3.2,-6.8,3.2]]),.34),.56,('flax','honey','honey'),5,n=40,sides=6)
 def lengths():
-    """Curls of different weight and length leave the pinned crown. Between them lies a smooth layer, so the back never shows a gap."""
-    for i in range(7):
-        x=(i-3)*1.18;q=np.array([[x*.85,-5.6,3.9],[x*.98,-3.2,4.4],[x*1.05,-.8,4.15],[x*1.06+.2*sin(i*2),1.4,4.05],[x*.98,3.4+.7*cos(i*2.1),4.35]]);q[:2]=onhead(q[:2],.10);yield 'flax',lock(q,[.5,.95,1.0,.85,.10],20,[1,0,0],.34,0,7)
-    for i,(x,z,y0,y1,r,k) in enumerate(((-4.15,2.6,.9,6.4,.76,4.8),(-2.35,4.3,1.6,9.8,.88,5.8),(-.55,4.75,1.0,7.6,.80,4.8),(1.25,4.7,1.7,10.2,.90,6.0),(3.3,3.7,1.2,8.6,.82,5.2),(4.5,1.6,.5,4.8,.62,4.2))):
-        w=.35*sin(i*1.7);a=np.array([[x*.82,-6.2,z],[x*.95,-4.4,z*1.05]]);a=onhead(a,.18);yield from ringlet([*a,[x*1.02+w*.4,-1.4,max(z,2.)+.25],[x*1.03+w,y0,z+.20],[x*1.08-w,(y0+y1)/2,z+.50],[x*1.05+w*.8,y1-1.0,z+.85],[x*1.03,y1,z+.95]],[.30,r*.66,r*.92,r*1.04,r*1.04,r*.72,.07],k*(-1 if i%2 else 1),'honey' if i%3 else 'flax',42,12,1,.40,i)
-    for i,(x,z,y1,w) in enumerate(((-4.6,1.4,4.6,.62),(-3.35,3.75,8.3,.78),(-1.45,4.85,8.9,.72),(.35,5.05,9.2,.74),(2.35,4.65,7.3,.72),(4.05,2.9,7.0,.70),(-2.6,5.0,6.4,.42),(1.9,5.25,6.1,.40))):
-        a=onhead(np.array([[x*.84,-6.3,z],[x*.95,-4.2,z*1.05]]),.22);yield from waved([*a,[x*1.02,-1.2,max(z,2.2)+.2],[x*1.05,(y1-1)/2,z+.35],[x*1.04,y1,z+.95]],w,'honey' if i%2 else 'flax',.34,2.3+.3*(i%3),i*1.9)
+    """Large loose curls leave the pinned crown. They are broad locks in two layers that roll in at the ends, over a smooth ground."""
+    yield from tresses([(x,z,y,1.22,0) for x,z,y in ((-4.2,2.2,5.0),(-3.0,3.8,6.6),(-1.5,4.35,7.4),(0,4.5,7.7),(1.5,4.35,7.2),(3.0,3.8,6.4),(4.2,2.2,4.8))],('honey','flax'),.46,5.9,1.1)
+    yield from tresses([(x,z,y,w,2.3) for x,z,y,w in ((-4.7,1.3,5.6,.90),(-3.7,3.3,7.9,1.10),(-2.2,4.3,9.4,1.18),(-.7,4.65,8.2,1.14),(.85,4.65,9.8,1.20),(2.35,4.3,8.6,1.16),(3.75,3.3,7.6,1.06),(4.7,1.3,5.2,.88))],('flax','honey','flax'),.62,5.9,1.1,1.9,34)
+    yield from tresses([(-1.45,4.75,7.2,.68,3.7),(1.6,4.75,6.8,.64,3.7),(-3.1,4.0,6.4,.56,3.5)],('honey','flax'),.62,5.9,1.1,2.2,32)
 def curls():return rc.parts['curls']()
 def pins(raised=1):
     """Flowers pinned through the crown, from the left temple over the back."""
@@ -108,7 +105,7 @@ def pins(raised=1):
         p=onhead(np.array([[x,y,z]]),.62 if raised else .55)[0];o=unit(p-[0,-4.6,.3]);yield from flower(p,o,s,k,m,'silver',i,60+i,3,cols=3);e=unit(np.cross(o,[0,0,1.]))
         for b in (0,2.4):yield leaf(p-o*.05,e*cos(b+i)+np.cross(o,e)*sin(b+i),o,.62+.4*s,'ivorybloom',.27)
     if raised:
-        for i,(x,y,z,s,m) in enumerate(((-2.2,-3.2,5.0,.46,'ivorybloom'),(1.6,-1.9,5.55,.42,'bluebloom'),(3.4,-.4,4.5,.40,'ivorybloom'),(-3.6,-.2,4.6,.38,'blushbloom'))):yield from flower([x,y,z],[x*.12,-.15,1],s,BUD,m,'silver',i,80+i,1,cols=3)
+        for i,(x,y,z,s,m) in enumerate(((-2.2,-3.2,5.45,.46,'ivorybloom'),(1.6,-1.9,6.0,.42,'bluebloom'),(3.4,-.4,4.95,.40,'ivorybloom'),(-3.6,-.2,5.05,.38,'blushbloom'))):yield from flower([x,y,z],[x*.12,-.15,1],s,BUD,m,'silver',i,80+i,1,cols=3)
 def stole():return wrap('wrap','silver',1.10,.2)
 def leafs():return fan('fan','silver','silver')
 def grip():return handle('silver','gem','satin')

@@ -324,6 +324,27 @@ def braid(q,w,mats,count=6,out=None,n=64,sides=7,flat=.62,ends=(.35,.25)):
 def waved(q,w,mat,amp=.32,waves=2.4,phase=0,n=36,flat=.40,sides=8,axis=(1,0,0)):
     """A soft wavy length between the curls, tapered to a point."""
     c=path(np.asarray(q,float),13);t=np.linspace(0,1,13);k=ease(t/.4);c=c+np.stack([amp*k*sin(TAU*waves*t+phase),0*t,.6*amp*k*cos(TAU*waves*t+phase)],1);yield mat,lock(c,np.array([.06,.55,.92,1.,1.05,.95,1.02,.90,.80,.55,.05])*w,n,axis,flat,.4*sin(phase),sides)
+def tresses(plan,mats=('flax','honey'),amp=.42,length=7.4,phase=0.,curl=0.,n=30,flat=.30,lift=.20,sides=8,start=-6.7,spread=1.05,settle=.95):
+    """Long loose hair as broad locks that share one wave, so neighbours nestle into each other instead of hanging as single strings.
+    plan: (x, z, lowest point, half width, layer) at the back of the head. length: height of one wave. curl: how far the lower half turns round itself.
+    Each lock starts flat under its neighbours at the crown and ends in a long soft point."""
+    for i,(x,z,y1,w,layer) in enumerate(plan):
+        t=np.linspace(0,1,15);y=start+(y1-start)*t;s=ease((y+4.2)/5.5);side=x/4.8;out=unit(np.array([x,0,z*1.05]));along_=unit(np.array([out[2],0,-out[0]]))
+        beat=TAU*(y-start)/length+phase+.34*x;a=amp*ease((y+3.4)/5.)*(1+.25*ease((y-2)/6));q=np.stack([x*(.84+(spread-.84)*s),y,z*(1+.05*s)+.10*s+settle*ease((y-1)/8)*(z>1)],1)
+        q=q+along_*(a*sin(beat))[:,None]+out*(.42*a*cos(beat)+lift*layer)[:,None]
+        # The points of neighbouring locks lean together, two by two.
+        q[:,0]+=(.38 if i%2 else -.38)*ease((t-.62)/.38);head=onhead(q,.12+lift*layer);k=ease((y+4.6)/2.4)[:,None];q=head*(1-k)+q*k
+        yield mats[(i+int(layer))%len(mats)],lock(q,np.array([.50,.92,1.06,1.10,1.10,1.08,1.04,.96,.80,.52,.03])*w,n,along_,flat,curl*(1 if i%2 else -1),sides,.40)
+def swept(mats=('flax','honey')):
+    """The front of the approved updo without its fine crossing strands: broad locks run from the temples back under the plait."""
+    from . import couturiere as rc
+    for m,p in rc.sweep():
+        v=p.vertices;fine=len(p.faces)<1000 and v[:,2].max()>.9 and v[:,0].max()*v[:,0].min()>0
+        if not fine:yield m,p
+    for s in (-1,1):
+        for i,(y0,z0,y1,w) in enumerate(((-3.55,-2.2,-4.3,.62),(-4.6,-3.1,-5.2,.86),(-5.8,-3.5,-6.0,.92),(-7.0,-3.5,-6.8,.90),(-8.1,-3.0,-7.5,.80))):
+            t=np.linspace(0,1,9);z=z0+(4.0-z0)*t;y=y0+(y1-y0)*ease(t)+.55*sin(pi*t)*(1 if i<3 else .5);x=np.interp(z,[-3.6,-2.4,2.4,4.2],[3.4,4.1,4.2,3.0]);q=onhead(np.stack([s*x,y,z],1),(.10+.07*(i%2)+.10*sin(pi*t))[:,None])
+            yield mats[i%2],lock(q,np.array([.10,.70,1.,1.06,1.04,1.,.92,.8])*w,24,(0,1,0),.30,.10*s,8)
 def lean(parts,least=130):
     """Locks with every other ring. For the many overlapping ones that are never seen alone."""
     for m,p in parts:

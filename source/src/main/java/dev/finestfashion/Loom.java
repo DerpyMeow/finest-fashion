@@ -89,8 +89,8 @@ final class Loom implements MultiBufferSource {
         public void m_141991_(){whole();}
     }
 
-    private final ArrayList<Bolt> bolts=new ArrayList<>();
-    private int used;
+    final ArrayList<Bolt> bolts=new ArrayList<>();
+    int used;
     private final Map<RenderType,Strand> strands=new IdentityHashMap<>();
     /** What is shown together. The contact shadows depend on it. */
     final Shade shade=new Shade();

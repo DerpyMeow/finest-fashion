@@ -62,7 +62,7 @@ final class Fit {
     static final class Comb {
         final Field cloth=new Field(80,68,-1,.4f),push=new Field(80,68,-1,.4f);
         /** Between hair and cloth, in pixels. */
-        static final float GAP=.42f;
+        static final float GAP=.55f;
         private boolean any;
         /** Measures cloth. data: six floats a point, blocks. Every third point is enough, the gaps are closed afterwards. */
         void garment(float[] d,int points){
@@ -83,7 +83,7 @@ final class Fit {
                 float y=d[j+1]*16;if(y<.6f||y>25.8f)continue;
                 float x=d[j]*16,z=d[j+2]*16-axis(y),r=(float)Math.sqrt(x*x+z*z),t=push.turn(x,z),need=cloth.at(t,y);
                 // Points far inside the body are roots or the far side of a lock that lies in front.
-                if(need<=0||r>=need+GAP||r<need-5.5f)continue;
+                if(need<=0||r>=need+GAP||r<need-(z>-1?9:5.5f))continue;
                 float k=need+GAP-r;push.most(x,y,z,k*ease((y-.6f)/2.6f));any=true;
             }
         }

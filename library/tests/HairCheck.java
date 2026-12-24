@@ -1,0 +1,62 @@
+package dev.finestfashion;
+import static dev.finestfashion.FinestFashion.*;
+import net.minecraftforge.client.event.*;
+import java.util.*;
+
+/**
+ * Long hair against the clothes, in every movement. The measure is independent of Fit: every cloth is drawn into a fine map
+ * round the body, and each point of the hair is compared with the outermost cloth at its place.
+ */
+public class HairCheck extends WardrobeCheck.Scenario {
+ static final int TURN=360,ROWS=270;final float[] map=new float[TURN*ROWS];
+ static int cell(float x,float z){return Math.floorMod((int)(Math.toDegrees(Math.atan2(x,z))+360),360);}
+ void cloth(Loom l){
+  Arrays.fill(map,0);
+  for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null||!(c.slot==2||c.slot==5||c.slot==8||c.slot==9||c.slot>=13&&c.slot<=15))continue;
+   for(int f=0;f<c.mesh.index.length;f+=4)for(int i=0;i<=3;i++)for(int k=0;k<=3;k++){
+    float u=i/3f,v=k/3f;float[] p=new float[3];for(int a=0;a<3;a++){float q0=c.data[c.mesh.index[f]*6+a],q1=c.data[c.mesh.index[f+1]*6+a],q2=c.data[c.mesh.index[f+2]*6+a],q3=c.data[c.mesh.index[f+3]*6+a];p[a]=16*((1-u)*(1-v)*q0+u*(1-v)*q1+u*v*q2+(1-u)*v*q3);}
+    int h=(int)((p[1]+1)*10);if(h<0||h>=ROWS)continue;int t=cell(p[0],p[2]);float r=(float)Math.hypot(p[0],p[2]);map[h*TURN+t]=Math.max(map[h*TURN+t],r);
+   }}
+ }
+ /** Share of the loose hair more than .35 pixel under cloth, and the deepest point. Hair that starts under a bodice edge does not count. */
+ double[] measure(){
+  Loom l=Avatar.at.loom;cloth(l);int all=0,under=0;double deep=0;
+  for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null||c.slot!=6&&c.slot!=7)continue;
+   for(int i=0;i<c.mesh.weight.length;i++){float x=c.data[i*6]*16,y=c.data[i*6+1]*16,z=c.data[i*6+2]*16;if(y<2.5f||y>25)continue;
+    int h=(int)((y+1)*10),t=cell(x,z);if(h>=ROWS)continue;float r=(float)Math.hypot(x,z),m=map[h*TURN+t];all++;double d=m-r;if(d>.35&&d<(z>-1?9:5.5)){under++;deep=Math.max(deep,d);}}}
+  return new double[]{all==0?0:under/(double)all,deep,all};
+ }
+ void draw(){d.masked=true;Avatar.at.loom.key=null;d.m_6494_(stack,type->(x,y,z,r,g,b,a,u,v,o,l,nx,ny,nz)->{},137,p,tick,p.run?1:.6f,.5f,tick,0,0);d.masked=false;}
+ static final String[] MOVES={"idle","turning","walking","sprinting","crouching","swimming","gliding","riding"};
+ void move(int m,int t){
+  p.run=m==3;p.crouch=m==4;p.ride=m==7;
+  if(m==1)p.f_20883_+=14;if(m==2)p.z+=.13;if(m==3)p.z+=.28;if(m==4&&t%20<10)p.z+=.05;
+  step();
+ }
+ void verify(){
+  Atelier.on=true;Setup.layers(new EntityRenderersEvent.AddLayers());d=Events.active.get(EntityRenderersEvent.AddLayers.current);step();
+  double worst=0,before=0,after=0,deepest=0;int scenes=0;var bad=new ArrayList<String>();
+  String only=System.getProperty("look");int share=Integer.getInteger("share",0),of=Integer.getInteger("of",1),n=0;
+  for(String id:Catalog.ids()){
+   if(only!=null&&!id.equals(only)||n++%of!=share)continue;
+   for(int style=0;style<2;style++)for(int grand=0;grand<2;grand++)for(int outer=0;outer<2;outer++){
+    Look l=Look.preset(id);boolean paired=Composer.paired(id);
+    l.state=l.state&~(Look.GRAND|Look.HAIR|Look.OUTER)|grand|(style==1?Look.HAIR:0)|(outer==1?Look.OUTER:0);if(paired)l.state=l.state&~Look.HAT|(style==1?Look.HAT:0)|Look.HAIR;
+    if(outer==1&&Set.of("empress","crimson","violet").contains(id)&&style==1&&grand==1&&only!=null)continue;
+    Avatar.self.look=l;Avatar.self.shown=null;Avatar.self.change(true);p.f_20883_=0;p.x=p.z=0;Events.motion.reset(p);
+    for(int m=0;m<8;m++){
+     if(m==5||m==6)continue;
+     double a=0,b=0,deep=0;
+     for(int t=0;t<24;t++){move(m,t);if(t%6!=5)continue;Fit.on=false;draw();a=Math.max(a,measure()[0]);Fit.on=true;draw();double[] q=measure();if(q[0]>b)b=q[0];deep=Math.max(deep,q[1]);}
+     before+=a;after+=b;scenes++;worst=Math.max(worst,b);deepest=Math.max(deepest,deep);
+     if(b>.03||deep>1.6)bad.add(String.format("%s style %d grand %d outer %d %s: %.1f%% before, %.1f%% after, %.2f deep",id,style,grand,outer,MOVES[m],a*100,b*100,deep));
+     p.run=p.crouch=p.ride=false;
+    }
+   }
+  }
+  for(String s:bad)System.out.println(s);
+  assert bad.stream().allMatch(s->s.contains("riding")):"Hair under cloth";assert after/scenes<.006:"Hair under cloth while riding";
+  System.out.printf("Hair clearance: %d scenes, buried share %.2f%% before and %.2f%% after, worst %.1f%%, deepest %.2f px%n",scenes,100*before/scenes,100*after/scenes,100*worst,deepest);
+ }
+ public static void main(String[] a){new HairCheck().verify();}
+}

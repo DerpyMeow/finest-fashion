@@ -152,6 +152,7 @@ def main():
             content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json",ROOT/"outfits/sv1/empress.json",ROOT/"outfits/rc1/couturiere.json",*(ROOT/f"outfits/to1/{n}.json" for n in GALA),*(ROOT/f"outfits/cw1/{n}.json" for n in COUTURE+WINTER)])
             jar=package(content,cl,work/'candidate.jar')
             jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'arm','ArmCheck'),(launch,jar,cl,work/'look','LookCheck','-Dgame=.')]
+            jobs+=[(launch,jar,cl,work/f'hair{i}','HairCheck',f'-Dshare={i}',f'-Dof=6') for i in range(6)]
             jobs+=[(launch,jar,cl,work/f'atelier{i}','AtelierCheck',f'-Dshare={i}/4') for i in range(4)]
             if 'winter' in content:jobs.append((launch,jar,cl,work/'winter','WinterWardrobeTest'))
             if 'rose' in content:jobs.append((launch,jar,cl,work/'rose','RoseCheck'))
