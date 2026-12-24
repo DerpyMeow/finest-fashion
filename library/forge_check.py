@@ -66,5 +66,5 @@ def check(jar):
     if wrong:raise ValueError('Compiled differently than against Forge, perhaps a constant: '+', '.join(wrong))
     return sum(map(len,built.values()))
 if __name__=='__main__':
-    jar=Path(sys.argv[1]) if len(sys.argv)>1 else root/'latest-jar/Finest-Fashion-Atelier.jar'
+    jar=Path(sys.argv[1]) if len(sys.argv)>1 else root/'latest-jar/Finest-Fashion.jar'
     n=check(jar);print('Forge libraries not found, nothing compared' if n is None else f'All {n} outside references match Forge')

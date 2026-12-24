@@ -1,6 +1,6 @@
 # claude / 020 — Finest Fashion 2.0, The Grand Atelier Update
 
-2026-12-24. Status — in progress
+2026-12-24. Status — released as 2.0.0
 
 ## Request and approved scope
 
@@ -26,11 +26,22 @@ Branch atelier, d19b152, 6.3.0-atelier.2, latest-jar SHA-256 d44c312ae30388e6845
 
 ## Files and reusable components
 
+Listed with each phase below, and by task in instruct/technical/grand-atelier.md.
+
 ## Validation commands and results
+
+* `gradle --no-watch-fs -p source build`, which runs `python source/build.py`: every check of the release, 6 min 33 s, passed. 1053 outside references and all classes match Forge.
+* `python library/wardrobe.py test`: 55 identical reference streams, all offline checks passed.
+* The finished JAR in Forge 47.4 clients: two players with a mannequin, salon and import, death and the End, armored runs with Complementary Reimagined. No errors from the mod.
+* Without `--no-watch-fs` Gradle 9.9.3 stood still on this computer while it listed the drives, before it reached the project.
 
 ## Output name and SHA-256
 
+latest-jar/Finest-Fashion.jar, 114.5 MB, 4ff0c024e5afbd09f8becd8e4d0937d50c8bf1e1967cf92797d5142ad28a6dea. The previous release is in other/previous-jars.
+
 ## Limitations and next task
+
+See the table under phase 10. Next: the owner's live tests in instruct/workflow/qa.md.
 
 ## Phase 3: hair
 
@@ -128,3 +139,50 @@ The runway run in full armor was looked at in the game on Celestial (diamond), E
 * Run for real: success with Python 3.13 and JDK 17; Python missing; Java missing with and without winget; NumPy missing and "no"; a broken source file. In every failure the exit code is 1, the reason is on the screen and latest-jar is unchanged. Not run: an actual installation by winget or pip.
 * JARs are out of Git: latest-jar, other/*-baseline and other/previous-jars. library/baseline and library/tests/api.jar stay, a build needs them.
 * A release still runs every check: `python source/build.py`.
+
+## Phase 10: release and acceptance
+
+A = automated check, G = seen in a real Forge 47.4 client, P = needs a person.
+
+| Feature | State |
+| --- | --- |
+| All 22 outfits unchanged without changes by the player | A (55 reference streams), G |
+| Mixing and dyeing 23 components, fit between layers | A (88 mixed looks), G for a selection. Small ruffles at the waist can show between a borrowed skirt and the bodice |
+| Long hair clear of clothes | A (1,056 scenes and more poses), G. While riding, some curl ends of Frost and Sapphire lie up to 0.9 px under the collar |
+| Armor on every outfit | A (660 combinations), G for each outfit in at least one material, single pieces and mixed sets on four outfits |
+| Trims, dyed leather, glint | A, G for one trim and dyed leather |
+| Movement, 16 states | A for all outfits, G: the run for all, the rest on two to six outfits each |
+| Salon, all pages and dialogs | G. Clipboard buttons: the text itself A, the copying P. Music by ear P. Tab key and letter size slider P |
+| Saving through death, dimension, restart, reconnect | G |
+| Import and export | A (round trip, hostile texts), G (files) |
+| Other players, two clients | G on one computer. A dedicated server: classes A, running P |
+| Mannequin: placing, dressing, saving, lock, forged messages | A, G |
+| Speed | measured, see phases 7 and 8. One computer only |
+| One-click build | run, except the installation of missing programs |
+
+Armor by outfit. Every row was checked in leather, chain, iron, gold, diamond and netherite, as a full set and piece by piece:
+
+| Outfit | Visor, crest | Chest | Shoulder, cuff | Skirt plates | Toe | Motif |
+| --- | --- | --- | --- | --- | --- | --- |
+| violet | mask, ridge | heart | layered, hourglass | tassets | pointed | leaf |
+| crimson | beak, rays | full | layered, claw | split | pointed | rose |
+| winter | mask, frost | full | round, bell | petals | round | snow |
+| rose | mask, petals | heart | shell, bell | petals | round | rose |
+| emerald | sallet, wings | full | leaf, hourglass | tassets | pointed | leaf |
+| celestial | mask, crescent | corselet | shell, bell | peplum | pointed | star |
+| accused | bars, ridge | plastron | round, hourglass | split | pointed | cross |
+| empress | beak, coronet | full | wing, claw | split | pointed | crown |
+| couturiere | sallet, plume | corselet | leaf, slim | peplum | pointed | rose |
+| sapphire | mask, fan | heart | layered, hourglass | pannier | pointed | gem |
+| porcelain | half, petals | yoke | shell, bell | petals | round | leaf |
+| rosempress | mask, coronet | heart | shell, bell | peplum | round | heart |
+| reverie | half, rays | corselet | leaf, slim | petals | round | rose |
+| rosarium | beak, petals | corselet | leaf, claw | pannier | pointed | rose |
+| nocturne | mask, wings | plastron | wing, claw | split | pointed | moon |
+| verdant | sallet, horns | yoke | leaf, hourglass | tassets | pointed | leaf |
+| mourning | bars, crescent | full | round, claw | split | pointed | cross |
+| woodland | sallet, horns | yoke | leaf, hourglass | tassets | round | leaf |
+| burgundy | bars, plume | full | layered, hourglass | pannier | round | crown |
+| sovereign | mask, rays | full | wing, hourglass | tassets | pointed | sun |
+| frost | beak, frost | yoke | shell, bell | peplum | pointed | snow |
+| blossom | half, fan | heart | shell, bell | petals | round | rose |

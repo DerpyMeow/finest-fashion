@@ -1,12 +1,12 @@
 # Atelier rendering
 
-The drawing path of the Atelier edition. Outfits, meshes, atlases, faces, poses and keys are the same as before. Only the last step, from posed mesh to pixels, is new. A new outfit gets all of it without extra work.
+The drawing path since 6.2, developed under the name Atelier. Outfits, meshes, atlases, faces, poses and keys are the same as before. Only the last step, from posed mesh to pixels, is new. A new outfit gets all of it without extra work.
 
 ## Path of a frame
 
 1. `Dress.m_6494_` compares the moment (pose, options, tick, light) with the last one. A shader pack asks for the same frame again for its shadows. Then only step 4 runs.
 2. `Dress.paint` is the old render method. It writes into `Loom`, a buffer source that stores panels ("bolts") instead of vertices. The pose at this point is an identity, so everything is in the space of the wearer.
-3. Panels whose pose does not depend on another panel are put off with `Strand.later` and bent side by side by `Hands` (at most three helpers, and the render thread works too). `Dress.hand` gives each its own scratch vectors. The skirt under a fur stole and twinkling stars stay on the render thread.
+3. Panels whose pose does not depend on another panel are put off with `Strand.later` and bent side by side by `Hands` (at most three helpers, five from 16 processor threads up, and the render thread works too). `Dress.hand` gives each its own scratch vectors. The skirt under a fur stole and twinkling stars stay on the render thread.
 4. `Loom.draw` applies the real pose and writes whole panels into the game's buffer, one texture at a time, solid cloth before sheer cloth.
 
 `Loom.Buffers` writes the bytes itself. This is faster, and it is the reason why outfits are smooth with Oculus: Oculus replaces the normals of every quad sent the usual way with one flat normal. If the buffer is not a plain `BufferBuilder` in a known layout, or OptiFine is installed, `Loom.plain` sends ordinary vertices. The glowing outline uses that route.
