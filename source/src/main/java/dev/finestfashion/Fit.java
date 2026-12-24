@@ -72,10 +72,19 @@ final class Fit {
                 float x=d[j]*16,z=d[j+2]*16-axis(y);cloth.most(x,y,z,(float)Math.sqrt(x*x+z*z));
             }
         }
-        private float lean;
-        /** The upper body tilts forwards in a crouch and leans in a run. The axis follows it. */
-        private float axis(float y){return y>=12?0:-lean*(12-y)/12;}
-        void begin(float lean){cloth.clear();push.clear();any=false;this.lean=lean;}
+        private final float[] mid=new float[28];
+        /** The upper body leans in a run, and in a crouch the hips swing far back. The axis follows, one value for each pixel from -1 down. */
+        private float axis(float y){float f=Math.max(0,Math.min(25.99f,y+1));int i=(int)f;f-=i;return mid[i]*(1-f)+mid[i+1]*f;}
+        void begin(float lean,float tilt){cloth.clear();push.clear();any=false;reach=9;for(int i=0;i<28;i++){float y=i-1;mid[i]=(y>=12?0:-lean*(12-y)/12)-(y<Gait.HIP?(Gait.HIP-y)*tilt:0);}}
+        /** How deep a point may lie inside and still belong to the hair behind. */
+        private float reach;
+        void crouch(){Arrays.fill(mid,99);reach=14;}
+        /** In a crouch the front of the clothes tells where the body is. */
+        void front(float[] d,int points){for(int j=0;j<points*6;j+=6){float x=d[j]*16;if(x>1.8f||x<-1.8f)continue;int i=Math.round(d[j+1]*16+1);if(i<0||i>27)continue;float z=d[j+2]*16;for(int k=Math.max(0,i-1);k<Math.min(28,i+2);k++)if(z<mid[k])mid[k]=z;}}
+        void found(){
+            float last=0;for(int i=0;i<28;i++){if(mid[i]<90)last=mid[i]+4.5f;mid[i]=last;}
+            for(int n=0;n<2;n++){float before=mid[0];for(int i=1;i<27;i++){float now=mid[i];mid[i]=(before+2*now+mid[i+1])/4;before=now;}}
+        }
         void ready(){cloth.grow(2);cloth.soften(1);}
         /** The hair is measured first, then moved as a whole. */
         void measure(float[] d,int points){
@@ -83,11 +92,12 @@ final class Fit {
                 float y=d[j+1]*16;if(y<.6f||y>25.8f)continue;
                 float x=d[j]*16,z=d[j+2]*16-axis(y),r=(float)Math.sqrt(x*x+z*z),t=push.turn(x,z),need=cloth.at(t,y);
                 // Points far inside the body are roots or the far side of a lock that lies in front.
-                if(need<=0||r>=need+GAP||r<need-(z>-1?9:5.5f))continue;
+                if(need<=0||r>=need+GAP||r<need-(z>-1?reach:5.5f))continue;
                 float k=need+GAP-r;push.most(x,y,z,k*ease((y-.6f)/2.6f));any=true;
             }
         }
         void settle(){if(any){push.grow(1);push.soften(3);}}
+        void again(){push.clear();any=false;}
         void move(float[] d,int points){
             if(!any)return;
             for(int i=0,j=0;i<points;i++,j+=6){

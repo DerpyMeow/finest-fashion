@@ -47,3 +47,16 @@ Branch atelier, d19b152, 6.3.0-atelier.2, latest-jar SHA-256 d44c312ae30388e6845
 * A change of several pieces at once is one job. Looks nobody waits for any more are skipped.
 * `ArmorCheck`: 660 combinations (22 outfits, 6 materials, full set and each piece alone), geometry, page limits, glint only on armor, trims, order of corners, restoration after removal. Skirt plates hidden by cloth stay below 6 % while moving and below 10 % while riding. What remains are mostly bows on the hips.
 * Seen in a real 1.20.1 client: all 22 outfits front and back, six materials, four mixed sets on four outfits, closed visors, dyed leather, a trim, first-person hand, raised shield, walking, sprinting, crouching, and four outfits with a shader pack. Not seen: every material on every outfit, armor from other mods.
+
+## Phase 5: movement
+
+* The reference video (youtu.be/aN3InSFRb1U, 42 s) was accessible and stepped through frame by frame in the built-in browser, 29.6 to 34.5 s densely. What it changed: the skirt is hoisted at both sides nearly to the elbows, elbows point out, the two sides billow in turn with the steps, hair whips from side to side. Nothing of it is copied into the mod.
+* `Gait` mixes ten states (rest, stroll, gathered sprint, runway sprint, air, combat, riding, climbing, curtsy, crouch) into one pose: a frame of the upper body above the hips, two hands, two feet, and what the gown answers. Hem and feet stay with the ground. Speed, reach and hit box are untouched.
+* `motion/styles.json` tunes weight, spread, lift, folds, train, lean, stride, arms, clasp, sway and hair for each of the 22 outfits. `Gait.Shape` measures each skirt so hands rest on it.
+* `Dress.billow` shapes the skirt. The same place moves the same way in every layer, and lifted cloth never climbs faster than it is long. Without that limit linings came through the outer skirt.
+* `Plain` lets held things, wings, capes and heads of the game follow the upper body.
+* Cadence comes from the distance really covered. The runway run is the default sprint, the older one is "gathered" and stays selectable per outfit. Classic idle and walk are selectable too, and then no pose is changed (`GaitCheck` asserts it).
+* Tests: the stand-in matrices of the test suite did nothing. They now calculate when `PoseStack.real` is on, used by HairCheck, ArmorCheck and the new `GaitCheck`. The 55 reference streams still use the old behaviour. `GaitCheck` plays 16 states with and without fan for all outfits: no point moves more than 4.1 px in half a tick, planted feet stay on the ground, no hand enters the face.
+* HairCheck now covers swimming and gliding too. Long hair of Nocturne was under the bustle in a crouch, which the old check could not see. Fixed in `Fit.Comb`. Left: while riding, some curl ends of Frost and Sapphire lie up to 0.9 px under the collar.
+* In a crouch the middle of the hips is only estimated by ArmorCheck, so its limit is 20 % there. Pictures from the game showed clean plates.
+* Seen in a real client: runway run of all 22 outfits from three sides, idle, walk, gathered sprint, fan, sword and shield, guard stance, leap, landing, curtsy, crouch, riding, climbing, swimming, gliding on two to six outfits each. Not seen: other players on a real server.

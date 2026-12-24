@@ -18,7 +18,7 @@ public final class Look {
     /** Switches, the same bits as Wardrobe. */
     static final int GRAND=1,HAIR=2,GLOVES=4,OUTER=8,HAT=16,VEIL=32,FAN=64,EXTRA=128;
     static final String NONE="-";
-    static final String[] IDLES={"composed","classic"},WALKS={"graceful","classic"},SPRINTS={"gathered","runway"},VISORS={"open","closed","combat"};
+    static final String[] IDLES={"composed","classic"},WALKS={"graceful","classic"},SPRINTS={"runway","gathered"},VISORS={"open","closed","combat"};
     static final String[] MOODS={"serene","smile","stern","wistful"};
 
     /** A changed component. */

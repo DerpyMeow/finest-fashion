@@ -1,1 +1,11 @@
-package org.joml; public class Matrix3f implements Matrix3fc { public Matrix3f(){} public Matrix3f(Matrix3fc o){} public Vector3f transform(float x,float y,float z,Vector3f v){v.x=x;v.y=y;v.z=z;return v;} }
+package org.joml;
+public class Matrix3f implements Matrix3fc{
+ public float[] m={1,0,0, 0,1,0, 0,0,1};
+ public Matrix3f(){} public Matrix3f(Matrix3fc o){m=((Matrix3f)o).m.clone();}
+ public Vector3f transform(float x,float y,float z,Vector3f v){v.x=m[0]*x+m[1]*y+m[2]*z;v.y=m[3]*x+m[4]*y+m[5]*z;v.z=m[6]*x+m[7]*y+m[8]*z;return v;}
+ public void turn(Quaternionf q){turn(m,3,q);}
+ static void turn(float[] m,int n,Quaternionf q){
+  Vector3f[] c={new Vector3f().set(1,0,0),new Vector3f().set(0,1,0),new Vector3f().set(0,0,1)};for(var v:c)q.transform(v);
+  for(int r=0;r<3*n;r+=n){float a=m[r],b=m[r+1],d=m[r+2];for(int k=0;k<3;k++)m[r+k]=a*c[k].x+b*c[k].y+d*c[k].z;}
+ }
+}

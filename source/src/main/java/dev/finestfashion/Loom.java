@@ -104,17 +104,22 @@ final class Loom implements MultiBufferSource {
     void sew(){try{Hands.all(jobs);}finally{jobs.clear();}}
     private final Fit.Comb comb=new Fit.Comb();
     /** Eases long hair off the clothes as they lie at this moment. lean: how far the shoulders are in front of the waist, in pixels. */
-    void clear(float lean){
+    void clear(float lean,float tilt,boolean crouch){
         if(!Fit.on)return;
         boolean loose=false;
         for(int i=0;i<used;i++){Bolt b=bolts.get(i);loose|=b.mesh!=null&&(b.slot==6||b.slot==7);}
         if(!loose)return;
-        comb.begin(lean);
+        comb.begin(lean,tilt);
+        if(crouch){comb.crouch();for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==2||b.slot==5))comb.front(b.data,b.mesh.weight.length);}comb.found();}
         for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==2||b.slot==5||b.slot==8||b.slot==9||b.slot>=13&&b.slot<=15||b.slot==11))comb.garment(b.data,b.mesh.weight.length);}
         comb.ready();
-        for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==6||b.slot==7))comb.measure(b.data,b.mesh.weight.length);}
-        comb.settle();
-        for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==6||b.slot==7))comb.move(b.data,b.mesh.weight.length);}
+        // Bent over, hair has a long way to go. What the first round leaves is found by the second.
+        for(int round=crouch?2:1;round>0;round--){
+            for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==6||b.slot==7))comb.measure(b.data,b.mesh.weight.length);}
+            comb.settle();
+            for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==6||b.slot==7))comb.move(b.data,b.mesh.weight.length);}
+            comb.again();
+        }
     }
     private Bolt take(RenderType type,Mesh mesh){
         if(used==bolts.size())bolts.add(new Bolt());

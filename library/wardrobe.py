@@ -155,6 +155,7 @@ def main():
             jar=package(content,cl,work/'candidate.jar')
             jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'arm','ArmCheck'),(launch,jar,cl,work/'look','LookCheck','-Dgame=.')]
             jobs+=[(launch,jar,cl,work/f'hair{i}','HairCheck',f'-Dshare={i}',f'-Dof=6') for i in range(6)]
+            jobs+=[(launch,jar,cl,work/f'gait{i}','GaitCheck',f'-Dshare={i}',f'-Dof=6') for i in range(6)]
             jobs+=[(launch,jar,cl,work/f'armor{i}','ArmorCheck',f'-Dshare={i}',f'-Dof=6') for i in range(6)]
             jobs+=[(launch,jar,cl,work/f'atelier{i}','AtelierCheck',f'-Dshare={i}/4') for i in range(4)]
             if 'winter' in content:jobs.append((launch,jar,cl,work/'winter','WinterWardrobeTest'))

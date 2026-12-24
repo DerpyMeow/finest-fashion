@@ -1,18 +1,322 @@
 package dev.finestfashion;
 
-/** How a figure carries herself. */
+import com.google.gson.*;
+import com.mojang.blaze3d.vertex.PoseStack;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import org.joml.Quaternionf;
+import static java.lang.Math.*;
+
+/**
+ * How a figure carries herself. Every tick it is decided how strongly each way of moving applies, every frame the poses are
+ * mixed: the frame of the upper body above the hips, two hands, two feet, and what the gown answers.
+ * Skirt hem and feet stay with the ground. Speed, reach and hit box of the player are never touched.
+ * With the classic movements chosen all weights are zero and nothing here changes a pose.
+ */
 final class Gait {
+    /** The ways of moving. */
+    static final int REST=0,STROLL=1,GATHER=2,RUNWAY=3,AIR=4,COMBAT=5,LAP=6,CLIMB=7,CURTSY=8,LOW=9,STATES=10;
+    static final int SALUTE=1;
+    /** How long a curtsy takes, in ticks. */
+    static final int LENGTH=62;
+
+    // ------------------------------------------------------------------ authored per outfit
+    /**
+     * weight: how heavily the cloth answers. spread, lift: how wide and high the skirt is carried in the runway run. ruffle: depth of the
+     * travelling folds. train: how far the back sweeps. lean: of the run. stride: length of the steps. arms: distance of the hands from the
+     * skirt. clasp: walks with folded hands rather than swinging arms. sway: of the hips. hair: how far it swings.
+     */
+    record Style(float weight,float spread,float lift,float ruffle,float train,float lean,float stride,float arms,float clasp,float sway,float hair){}
+    private static final Style PLAIN=new Style(.5f,1,1,1,1,1,1,1,0,1,1);
+    private static Map<String,Style> styles;
+    static Style style(String id){
+        if(styles==null){
+            var m=new HashMap<String,Style>();
+            try(var in=new InputStreamReader(Gait.class.getResourceAsStream("/assets/finest_fashion/motion/styles.json"),StandardCharsets.UTF_8)){
+                for(var e:JsonParser.parseReader(in).getAsJsonObject().entrySet()){
+                    var o=e.getValue().getAsJsonObject();float[] f=new float[11];String[] k={"weight","spread","lift","ruffle","train","lean","stride","arms","clasp","sway","hair"};
+                    for(int i=0;i<k.length;i++)f[i]=o.get(k[i]).getAsFloat();
+                    m.put(e.getKey(),new Style(f[0],f[1],f[2],f[3],f[4],f[5],f[6],f[7],f[8],f[9],f[10]));
+                }
+            }catch(Exception e){System.err.println("Finest Fashion: plain movements, "+e);}
+            styles=m;
+        }
+        return styles.getOrDefault(id,PLAIN);
+    }
+
+    // ------------------------------------------------------------------ advanced once per tick
     private float visor,oldVisor;
     /** Ticks since the last blow, given or taken. */
     int calm=999;
+    private final float[] now=new float[STATES],was=new float[STATES];
+    /** Free for the pose, per hand. */
+    private final float[] able=new float[2],wasAble=new float[2];
+    /** Steps taken, in full cycles of two. */
+    private double beat,oldBeat;
+    private float pace,oldPace,rise,oldRise,dip,oldDip,dipRate,turn,oldTurn,height,oldHeight;
+    private double x,y,z;private float yaw;private int airborne,gesture,clock;private boolean known;
+    private float fall;
+    /** A fixed pose for a figure that stands still, or 0. */
+    int pose;
+    void play(int g){if(g==SALUTE){gesture=g;clock=0;}}
+    boolean busy(){return gesture!=0;}
+    private static float go(float a,boolean on,float up,float down){return max(0,min(1,a+(on?up:-down)));}
+    void reset(){known=false;Arrays.fill(now,0);Arrays.fill(was,0);beat=oldBeat=0;pace=oldPace=rise=oldRise=dip=oldDip=dipRate=turn=oldTurn=0;gesture=0;airborne=0;}
     void tick(Avatar a){
         Actor who=a.actor;Look l=a.look;
-        calm=who.fighting?0:Math.min(999,calm+1);
+        if(who.player!=null)who.of(who.player);
+        calm=who.fighting?0:min(999,calm+1);
         oldVisor=visor;
         boolean closed=l!=null&&(l.visor==1||l.visor==2&&calm<100);
-        visor=Math.max(0,Math.min(1,visor+(closed?.13f:-.11f)));
+        visor=max(0,min(1,visor+(closed?.13f:-.11f)));
+        advance(who,l);a.motion.runway=l!=null&&Atelier.on&&l.sprint==0;
     }
+    private float keepX,keepY,keepZ;
+    /** Holds an arm of the model with its small change, for the arm itself and for the thing in its hand. */
+    void carry(net.minecraft.client.model.geom.ModelPart arm,int i){keepX=arm.f_104203_;keepY=arm.f_104204_;keepZ=arm.f_104205_;if(live){arm.f_104203_+=armX[i];arm.f_104204_+=armY[i];arm.f_104205_+=armZ[i];}}
+    void release(net.minecraft.client.model.geom.ModelPart arm,int i){arm.f_104203_=keepX;arm.f_104204_=keepY;arm.f_104205_=keepZ;}
+    private void advance(Actor p,Look l){
+        if(!known){x=p.x;y=p.y;z=p.z;yaw=p.yaw;known=true;}
+        double dx=p.x-x,dy=p.y-y,dz=p.z-z;x=p.x;y=p.y;z=p.z;
+        float spin=(p.yaw-yaw)%360;if(spin>180)spin-=360;if(spin<-180)spin+=360;yaw=p.yaw;
+        if(dx*dx+dz*dz>2.25||abs(dy)>2.6){dx=dy=dz=0;spin=0;}
+        double angle=toRadians(yaw);
+        float forward=(float)(dz*cos(angle)-dx*sin(angle)),speed=(float)sqrt(dx*dx+dz*dz);
+        System.arraycopy(now,0,was,0,STATES);System.arraycopy(able,0,wasAble,0,2);
+        oldBeat=beat;oldPace=pace;oldRise=rise;oldDip=dip;oldTurn=turn;oldHeight=height;
+        boolean fresh=l!=null&&Atelier.on;Style s=style(l==null?"":l.base);
+        boolean special=p.riding||p.swimming||p.gliding;
+        boolean climb=p.climbing&&!p.ground&&!special;
+        if(!p.ground&&!special&&!climb&&!p.wet)airborne++;
+        else{
+            // The knees take up the landing. Longer falls go deeper.
+            if(airborne>2&&p.ground)dipRate+=min(1.5f,.35f+fall*2.1f);
+            airborne=0;fall=0;
+        }
+        if(dy<0)fall=max(fall,(float)-dy);
+        dipRate=dipRate*.62f-dip*.30f;dip+=dipRate;if(abs(dip)+abs(dipRate)<.002f)dip=dipRate=0;
+        boolean air=airborne>2||airborne>0&&dy>.2;
+        boolean move=speed>.02f&&!special&&!climb,run=p.sprinting&&speed>.06f&&!special&&!climb&&!p.crouching&&!p.wet;
+        if(gesture!=0){
+            clock++;
+            if(clock>=LENGTH||speed>.05f||special||air||climb||p.crouching||p.fighting)gesture=0;
+        }
+        boolean runway=run&&fresh&&l.sprint==0,gather=run&&fresh&&l.sprint==1,upright=!special&&!p.crouching&&!climb;
+        boolean stroll=move&&!run&&upright&&!air&&fresh&&l.walk==0,fight=fresh&&Taste.combat&&calm<70&&upright&&!run;
+        now[REST]=go(now[REST],fresh&&l.idle==0&&upright&&!move&&!air&&!fight&&gesture==0,.10f,.17f);
+        now[STROLL]=go(now[STROLL],stroll&&!fight,.13f,.14f);
+        now[GATHER]=go(now[GATHER],gather&&!air,.12f,.12f);
+        now[RUNWAY]=go(now[RUNWAY],runway,.10f,.13f);
+        now[AIR]=go(now[AIR],air&&fresh&&l.walk==0&&!p.wet,.22f,.20f);
+        now[COMBAT]=go(now[COMBAT],fight,.20f,.07f);
+        now[LAP]=go(now[LAP],p.riding&&fresh&&l.idle==0,.11f,.2f);
+        now[CLIMB]=go(now[CLIMB],climb&&fresh&&l.walk==0,.17f,.2f);
+        now[LOW]=go(now[LOW],p.crouching&&!special&&fresh&&l.walk==0,.2f,.2f);
+        now[CURTSY]=gesture!=0?1:go(now[CURTSY],false,0,.16f);
+        for(int i=0;i<2;i++){
+            // The hand that carries a thing, strikes or uses something belongs to the game.
+            boolean free=p.free[i]&&!p.busy;able[i]=go(able[i],free,.14f,.34f);if(!p.free[i])able[i]=wasAble[i]=0;
+        }
+        // Long steps for a gown. The feet land when the body has really come that far.
+        float length=(run?runway?4.15f:3.35f:p.crouching?1.9f:2.95f)*(.6f+.4f*s.stride);
+        beat+=(forward<-.02f?-1:1)*speed/length;if(speed<.02f&&!special)settle();
+        pace+=(min(1,speed*4.6f)-pace)*.32f;if(pace<.002f)pace=0;
+        rise+=((float)max(-.8,min(.6,dy))-rise)*.45f;
+        turn+=(max(-.5f,min(.5f,spin*.0174f))-turn)*.34f;
+        if(climb)height+=(float)dy;
+    }
+    /** Standing still the feet come together at the nearest half step. */
+    private void settle(){double to=round(beat*2-.5)/2.0+.25;double d=to-beat;beat+=d*.18;}
     /** 0 open, 1 closed. */
-    float visor(float f){float v=oldVisor+(visor-oldVisor)*Math.max(0,Math.min(1,f));return v*v*(3-2*v);}
-    void play(int gesture){}
+    float visor(float f){float v=oldVisor+(visor-oldVisor)*max(0,min(1,f));return v*v*(3-2*v);}
+
+    // ------------------------------------------------------------------ the pose of one frame
+    /** Middle of the hips, which everything above turns round. Model pixels. */
+    static final float HIP=10.4f;
+    /** Place and turning of the upper body against the ground frame. */
+    float px,py,pz,pitch,yawing,roll;
+    /** Nodding and turning of the head beyond level. */
+    float nod,glance,tip;
+    /** Goal of each hand in the frame of the upper body, how much it holds, and where the elbow points. */
+    final float[] hx=new float[2],hy=new float[2],hz=new float[2],hold=new float[2],pole=new float[2],poleBack=new float[2];
+    /** Small changes to an arm that carries something. */
+    final float[] armX=new float[2],armY=new float[2],armZ=new float[2];
+    /** Steps: phase in the unit of the game, strength, reach forward and back, lift of the heel. */
+    float stride,move,reach,reachBack,heel;
+    /** The gown in the runway run: carried left and right, front lifted, ruffles, sweep of the back, and the ticks. */
+    final float[] spread=new float[2];
+    /** Half the width of the skirt where a fold is taken. */
+    float brim;
+    /** Where in the ground frame each hand holds the cloth, and how firmly. */
+    final float[] pinch=new float[2],gripX=new float[2],gripY=new float[2],gripZ=new float[2];
+    private final org.joml.Vector3f at=new org.joml.Vector3f();
+    float front,ruffle,train,sweep,time,swing,knee,sink,back,puff;
+    /** Whether anything differs from the classic movements. steps: the feet follow the cycle here. */
+    boolean live,steps;
+    private final Quaternionf q=new Quaternionf(),inverse=new Quaternionf();
+    private static float ease(float a){a=max(0,min(1,a));return a*a*(3-2*a);}
+    private static float mix(float a,float b,float f){return a+(b-a)*f;}
+    private static float slow(double t,double a,double b){return (float)(.62*sin(t*a)+.38*sin(t*b+1.7));}
+    private float left,sumX,sumY,sumZ,sumP,sumB,sumW;
+    private void hand(float w,float x,float y,float z,float out,float behind){sumX+=w*x;sumY+=w*y;sumZ+=w*z;sumP+=w*out;sumB+=w*behind;sumW+=w;}
+
+    void sample(Avatar a,float f,float time){
+        f=max(0,min(1,f));this.time=time;Look l=a.look;Actor who=a.actor;
+        float[] w=new float[STATES];float all=0;for(int i=0;i<STATES;i++){w[i]=ease(mix(was[i],now[i],f));all+=w[i];}
+        float jolt=mix(oldDip,dip,f);
+        if(l==null||!Atelier.on||pose==0&&all<=0){still();return;}
+        Style s=style(l.base);Shape body=Shape.of(a);
+        brim=body.brim;live=true;steps=l.walk==0||w[GATHER]+w[RUNWAY]>0;
+        double turnCycle=mix((float)(oldBeat-floor(oldBeat)),(float)(beat-floor(oldBeat)),f)*2*PI;
+        float c=(float)cos(turnCycle),n=(float)sin(turnCycle),c2=(float)cos(2*turnCycle),pc=ease(mix(oldPace,pace,f));
+        stride=(float)(turnCycle/.6662);move=pc;
+        // Ways that exclude each other share the figure.
+        float rest=w[REST],walk=w[STROLL],run=w[RUNWAY],gather=w[GATHER],air=w[AIR]*(1-.35f*run),fight=w[COMBAT],lap=w[LAP],climb=w[CLIMB],low=w[LOW],bow=curtsy(f)*w[CURTSY];
+        float up=mix(oldRise,rise,f),spin=mix(oldTurn,turn,f),soft=.75f+.5f*(1-s.weight);
+        // Breath, and weight that wanders from one foot to the other.
+        float breath=(float)sin(time*.083),lean=slow(time,.0171,.0293),look=slow(time,.0113,.0237);
+        px=rest*.46f*lean+pc*(walk*.42f*s.sway*n+run*.62f*n+gather*.30f*n);
+        py=-rest*.055f*breath-pc*(walk*.20f*c2*-1+run*(.62f*(-c2)+.15f)+gather*.36f*-c2)*1f+jolt*1.25f+bow*3.3f;
+        pz=-rest*.03f*breath-run*pc*.35f+bow*.7f;
+        pitch=rest*(.006f*breath-.012f)+pc*(walk*(.018f+.008f*c2)+run*s.lean*(.158f+.022f*c2)+gather*(.052f+.012f*c2))+air*(.05f-.10f*max(-.4f,min(.4f,up)))+jolt*.05f+fight*.055f+bow*.20f+climb*.04f;
+        yawing=rest*.022f*look-pc*c*(walk*.060f*s.sway+run*.135f+gather*.070f)-spin*.16f*(rest+walk+run)+fight*.13f*(who.right?-1:1);
+        roll=rest*.018f*lean-pc*n*(walk*.020f*s.sway+run*.030f)-spin*(.05f*walk+.11f*run);
+        nod=rest*(.018f+.010f*(float)sin(time*.083-.6))+run*.035f+bow*.30f+walk*.012f;
+        glance=rest*.045f*slow(time,.0131,.0211)+pc*c*(walk*.012f+run*.018f);tip=rest*.025f*look+bow*.05f;
+        // Hands. What nobody claims keeps the arm of the game.
+        for(int i=0;i<2;i++){
+            float side=i==0?1:-1,swingZ=side*c;boolean main=who.right?i==1:i==0;
+            sumX=sumY=sumZ=sumP=sumB=sumW=0;
+            // Folded before the waist, one over the other, just off the cloth.
+            float lift=(i==0?.35f:-.15f),before=body.front+(i==0?.15f:1.30f);
+            float folded=rest+walk*s.clasp;
+            if(folded>0)hand(folded,(i==0?.72f:-.42f)+.18f*lean*rest+.35f*walk*pc*n,8.55f+lift-.05f*breath+.10f*walk*pc*c2,-min(5.6f,before)+.05f*breath,.42f,.10f);
+            // Long quiet arms that swing beside the skirt, wrist leading. Over a wide skirt they glide along its front.
+            float open=walk*(1-s.clasp);
+            if(open>0){float wide=max(0,min(1,(body.side-5.6f)/2.6f));hand(open,side*(6.25f+.45f*s.arms+.35f*wide),10.0f-.8f*wide-.5f*pc*swingZ*swingZ,-.55f-2.3f*wide-(2.15f-.7f*wide)*pc*swingZ,.16f+.12f*wide,.12f);}
+            // The skirt is carried wide at the hips. The arms stay bent and answer the opposite leg.
+            if(run>0)hand(run,side*(max(7.0f,min(8.3f,body.side+.4f))+1.0f*s.arms+.25f*c2),9.0f-.70f*pc*swingZ+.25f*c2,-1.3f-1.6f*pc*swingZ,.85f,.7f);
+            if(air>0)hand(air*1.2f,side*(max(6.9f,min(8.4f,body.side+.6f))+.9f),8.4f-1.1f*max(-.5f,min(.5f,up)),-1.4f,.55f,.3f);
+            if(fight>0)hand(fight,side*(main?5.2f:6.1f),main?8.3f:7.7f,main?-3.4f:-2.7f,.45f,.35f);
+            if(lap>0)hand(lap,side*(i==0?1.05f:.92f),7.9f+lift,-4.45f-(i==0?0:.5f),.55f,.1f);
+            if(climb>0){float t=(float)sin(mix(oldHeight,height,f)*3.4+(i==0?0:PI));hand(climb,side*4.7f,2.3f-2.2f*t,-6.6f,.6f,.2f);}
+            // Close to the ground the hands lie on the skirt, which stands wider there.
+            if(low>0)hand(low,side*(max(6.4f,min(8.6f,body.side+.3f))+1.1f),8.2f,-2.9f,.55f,.3f);
+            if(bow>0)hand(bow*2,side*(max(6.6f,min(8.2f,body.side+.4f))+.8f),9.0f-3.6f*bow,-1.9f,.40f,.35f);
+            float total=min(1,sumW),k=sumW>0?1/sumW:0;
+            hx[i]=sumX*k;hy[i]=sumY*k;hz[i]=sumZ*k;pole[i]=sumP*k;poleBack[i]=sumB*k;
+            // Off the cloth, as wide as the gown is there.
+            if(folded<.99f&&sumW>0){float need=body.clear(hx[i],hy[i]+3*(bow+low),hz[i]),is=(float)sqrt(hx[i]*hx[i]+hz[i]*hz[i])+.001f,push=min(1.5f,max(0,need/is-1))*(1-min(1,folded+climb+lap));hx[i]*=1+push;hz[i]*=1+push;}
+            // Nobody reaches further than the arm.
+            float ex=hx[i]-side*5.62f,ey=hy[i]-1.05f,ez=hz[i],far=(float)sqrt(ex*ex+ey*ey+ez*ez);
+            if(far>9.75f){float r=9.75f/far;hx[i]=side*5.62f+ex*r;hy[i]=1.05f+ey*r;hz[i]=ez*r;}
+            hold[i]=ease(mix(wasAble[i],able[i],f))*total;
+            // A carried thing swings less than an empty arm, and in a fight it is held ready.
+            boolean calmArm=!who.free[i]&&!who.busy;
+            armX[i]=calmArm?-.16f*(rest+walk)-.20f*run-.34f*fight*(main?1:.55f):0;armY[i]=calmArm?-side*(.05f*(rest+walk)+.16f*fight):0;armZ[i]=calmArm?-side*(.03f+.08f*run):0;
+            // The cloth beside the hips rises a moment after the step.
+            spread[i]=run*pc*(.84f+.26f*side*(.55f*c+.83f*n))+bow*.32f+air*.24f;
+        }
+        reach=mix(1.76f,2.05f*s.stride,walk);reachBack=mix(1.23f,1.5f*s.stride,walk);heel=1.06f;
+        reach=mix(reach,2.48f,gather);reachBack=mix(reachBack,1.6f,gather);heel=mix(heel,2.0f,gather);
+        reach=mix(reach,4.1f*s.stride,run);reachBack=mix(reachBack,3.5f*s.stride,run);heel=mix(heel,3.1f,run);
+        move*=1-.55f*air*(1-run);
+        front=(run*pc*1.0f+air*.35f)*s.lift;ruffle=(run*pc+.35f*air)*s.ruffle;train=run*pc*s.train;swing=run*pc*c*s.hair;sweep=run*pc*n;knee=(run+.38f*walk)*pc*c;
+        sink=bow;back=bow*3.1f;puff=air*soft*max(0,min(1,-up*1.9f));
+        // The strength chosen in the settings. The steps stay, only cloth, hair and sway calm down.
+        float lively=.25f+.75f*Taste.motion;ruffle*=lively;train*=lively;swing*=lively;sweep*=lively;px*=lively;roll*=lively;
+        for(int i=0;i<2;i++)spread[i]*=s.spread;
+        q.rotationYXZ(yawing,pitch,roll);inverse.set(q).conjugate();
+        for(int i=0;i<2;i++){
+            pinch[i]=hold[i]*max(run*pc,.25f*bow);at.set(hx[i],hy[i]-HIP,hz[i]);q.transform(at);
+            gripX[i]=at.x+px;gripY[i]=at.y+HIP+py;gripZ[i]=at.z+pz;
+        }
+        if(pose!=0)figure(body);
+    }
+    void still(){
+        live=steps=false;px=py=pz=pitch=yawing=roll=nod=glance=tip=0;front=ruffle=train=swing=sweep=knee=sink=back=puff=0;
+        for(int i=0;i<2;i++)hold[i]=spread[i]=pinch[i]=armX[i]=armY[i]=armZ[i]=0;
+        q.identity();inverse.identity();
+    }
+    /** Down, a held moment, and slower up again. */
+    private float curtsy(float f){
+        // Broken off, the last depth fades with the weight of the state.
+        if(gesture!=0){float t=min(1,(clock+f)/LENGTH);last=ease(t/.36f)*(1-ease((t-.60f)/.40f));}
+        return last;
+    }
+    private float last;
+
+    // ------------------------------------------------------------------ poses of a wooden figure
+    static final String[] POSES={"live","composed","open","presenting","dancing","greeting","striding","guarding"};
+    private void set(int i,float x,float y,float z,float out,float behind){hx[i]=x;hy[i]=y;hz[i]=z;pole[i]=out;poleBack[i]=behind;hold[i]=1;}
+    /** Stands still for ever. Nothing moves with time, so the finished meshes can be kept. */
+    private void figure(Shape body){
+        still();live=steps=true;stride=0;move=0;reach=1.76f;reachBack=1.23f;heel=1.06f;float w=max(6.4f,body.side+.4f);
+        switch(pose){
+            case 1->{set(0,.92f,8.9f,-min(5.1f,body.front+.15f),.42f,.1f);set(1,-.78f,8.4f,-min(5.1f,body.front+.75f),.42f,.1f);}
+            case 2->{set(0,w+1.2f,9.3f,-1.4f,.4f,.2f);set(1,-w-1.2f,9.3f,-1.4f,.4f,.2f);}
+            case 3->{set(0,w+.3f,9.9f,-.6f,.2f,.1f);set(1,-8.6f,5.4f,-5.2f,.7f,.1f);yawing=-.06f;glance=-.16f;tip=-.04f;}
+            case 4->{set(0,9.2f,-1.0f,-4.2f,.8f,.1f);set(1,-w-1.5f,8.4f,-1.6f,.6f,.3f);roll=.05f;yawing=.10f;glance=.18f;tip=.07f;move=.55f;stride=1.2f;}
+            case 5->{set(0,w+.3f,9.8f,-.8f,.2f,.1f);set(1,-7.6f,-2.6f,-3.8f,.9f,.1f);tip=-.06f;glance=-.08f;}
+            case 6->{set(0,w+.4f,9.7f,1.9f,.2f,.1f);set(1,-w-.4f,9.5f,-2.8f,.2f,.1f);yawing=-.05f;move=.9f;stride=0;reach=2.4f;reachBack=2.0f;pitch=.02f;}
+            case 7->{set(0,5.4f,7.0f,-5.0f,.6f,.3f);set(1,-4.6f,7.6f,-4.4f,.5f,.3f);yawing=.10f;pitch=.04f;glance=-.08f;}
+            default->{}
+        }
+        q.rotationYXZ(yawing,pitch,roll);inverse.set(q).conjugate();
+    }
+
+    // ------------------------------------------------------------------ applying it
+    /** Turns the ground frame into the frame of the upper body. */
+    void body(PoseStack stack){
+        if(!live)return;
+        stack.m_252880_(px/16,(py+HIP)/16,pz/16);stack.m_252781_(q);stack.m_252880_(0,-HIP/16,0);
+    }
+    /** Keeps the gaze level while the shoulders work below it. */
+    void head(PoseStack stack,float x,float y,float z){
+        if(!live)return;
+        stack.m_252880_(x/16,y/16,z/16);
+        q2.identity().slerp(inverse,.86f);stack.m_252781_(q2);
+        q2.rotationYXZ(glance,nod,tip);stack.m_252781_(q2);
+        stack.m_252880_(-x/16,-y/16,-z/16);
+    }
+    private final Quaternionf q2=new Quaternionf();
+    /** Everything the picture depends on. */
+    void note(float[] to,int n){
+        float[] a={px,py,pz,pitch,yawing,roll,nod,glance,tip,stride,move,reach,front,ruffle,train,sweep,swing,knee,sink,puff,hold[0],hold[1],hx[0],hy[0],hz[0],hx[1],hy[1],hz[1],armX[0],armX[1],spread[0],spread[1]};
+        System.arraycopy(a,0,to,n,NOTES);
+    }
+    static final int NOTES=32;
+
+    /** The outline of a gown where hands pass it: front, and its radius all round at two heights. */
+    static final class Shape {
+        private static final Map<Object,Shape> known=new WeakHashMap<>();
+        private static final int BINS=13;
+        static final Shape PLAIN=new Shape();
+        float front=3.3f,side=5.9f,brim=8;
+        private final float[] high=new float[BINS],low=new float[BINS];
+        static Shape of(Avatar a){
+            Wardrobe w=a.outfit();if(w==null)return PLAIN;
+            Shape s=known.get(w.parts);if(s!=null)return s;
+            s=new Shape();s.front=2.6f;s.side=4.6f;s.brim=5;
+            for(var p:w.parts){
+                if(p.slot!=2&&p.slot!=5&&p.slot!=8||p.component.equals("stole")||!p.visible(w.flags))continue;float[] v=p.mesh.v;
+                for(int j=0;j<v.length;j+=8){
+                    float x=abs(v[j]*16),y=v[j+1]*16,z=v[j+2]*16;
+                    if(x<2.6f&&y>7.4f&&y<9.6f)s.front=max(s.front,-z);
+                    if(abs(z)<2.4f&&y>8.6f&&y<11)s.side=max(s.side,x);
+                    if(abs(z)<2.4f&&y>13.6f&&y<15.6f)s.brim=max(s.brim,x);
+                    if(y<7||y>12)continue;
+                    int k=(int)round(atan2(x,-z)/PI*(BINS-1));float r=(float)sqrt(x*x+z*z);
+                    if(y<9.6f)s.high[k]=max(s.high[k],r);if(y>8.8f)s.low[k]=max(s.low[k],r);
+                }
+            }
+            known.put(w.parts,s);return s;
+        }
+        /** How far a hand at this place has to be from the middle. */
+        float clear(float x,float y,float z){
+            double t=atan2(abs(x),-z)/PI*(BINS-1);int k=min(BINS-2,(int)t);float f=(float)(t-k),d=max(0,min(1,(y-8)/2.2f));
+            return mix(mix(high[k],high[k+1],f),mix(low[k],low[k+1],f),d)+.85f;
+        }
+    }
 }
