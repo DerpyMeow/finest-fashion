@@ -1,35 +1,45 @@
-"""Run the cumulative release checks and publish only a verified candidate."""
+"""Make the playable JAR and publish it only after it has been checked.
+
+python source/build.py            every check, for a release
+python source/build.py --quick    the most important checks, for the one-click file in the root folder
+"""
 from pathlib import Path
 import hashlib, os, subprocess, sys, shutil, zipfile, tempfile
 here=Path(__file__).resolve().parent
 root=here.parent
-# The Atelier experiment has its own name. The accepted release stays in other/atelier-baseline.
-NAME="Finest-Fashion-Atelier.jar"
+VERSION='2.0.0'
+NAME='Finest-Fashion.jar'
+IDS=b'winter rose emerald celestial accused empress couturiere sapphire porcelain rosempress reverie rosarium nocturne verdant mourning woodland burgundy sovereign frost blossom'.split()
 
-def build():
-    output=here/'build/libs/Finest-Fashion-Atelier-6.3.0-atelier.2-Forge-1.20.1.jar'
+def aside(latest):
+    """Two copies in a mods folder would stop the game, so latest-jar holds one. Others are moved, never deleted."""
+    for f in latest.glob('*.jar'):
+        if f.name==NAME:continue
+        shelf=root/'other/previous-jars';shelf.mkdir(exist_ok=True)
+        target=shelf/f.name
+        if target.exists():target=shelf/f'{f.stem}-{hashlib.sha256(f.read_bytes()).hexdigest()[:8]}.jar'
+        shutil.move(f,target)
+        print('An older JAR was moved to',target.relative_to(root))
+def build(quick=False):
+    output=here/f'build/libs/Finest-Fashion-{VERSION}-Forge-1.20.1.jar'
     latest=root/'latest-jar'
     latest.mkdir(exist_ok=True)
-    subprocess.run([sys.executable,str(root/'library/wardrobe.py'),'build','-o',str(output)],cwd=root/'library',check=True)
+    subprocess.run([sys.executable,'-u',str(root/'library/wardrobe.py'),'build','-o',str(output),*(['--quick'] if quick else [])],cwd=root/'library',check=True)
     with zipfile.ZipFile(output) as jar:
-        if jar.testzip() or b'Finest Fashion' not in jar.read('META-INF/mods.toml'):raise ValueError('Broken mod or name')
-        ids=jar.read('assets/finest_fashion/wardrobe/index.txt').splitlines()
-        if ids!=[b'winter',b'rose',b'emerald',b'celestial',b'accused',b'empress',b'couturiere',b'sapphire',b'porcelain',b'rosempress',b'reverie',b'rosarium',b'nocturne',b'verdant',b'mourning',b'woodland',b'burgundy',b'sovereign',b'frost',b'blossom']:raise ValueError('Catalog missing or reordered')
+        if jar.testzip() or f'version="{VERSION}"'.encode() not in jar.read('META-INF/mods.toml'):raise ValueError('Broken mod or version')
+        if jar.read('assets/finest_fashion/wardrobe/index.txt').splitlines()!=IDS:raise ValueError('Catalog missing or reordered')
     sys.path.insert(0,str(root/'library'))
     import forge_check
     count=forge_check.check(output)
-    print('NOT COMPARED WITH FORGE. Its libraries were not found. Start the game once before trusting this JAR.' if count is None else f'All {count} outside references and all classes match Forge',flush=True)
+    print('Not compared with Forge, because no Minecraft 1.20.1 with Forge 47 was found on this computer.' if count is None else f'All {count} outside references and all classes match Forge',flush=True)
+    # The last good JAR stays in place until this moment.
     with tempfile.TemporaryDirectory(dir=latest) as d:
         stage=Path(d)/'candidate'
         shutil.copyfile(output,stage)
         os.replace(stage,latest/NAME)
-    # This directory is reserved for the one distributable. Two copies in a mods folder would stop the game.
-    # Another JAR is only removed while the same bytes are kept in other/atelier-baseline.
-    digest=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
-    kept={digest(f) for f in (root/'other/atelier-baseline').glob('*.jar')}
-    for f in latest.glob('*.jar'):
-        if f.name==NAME:continue
-        if digest(f) in kept:f.unlink()
-        else:print('Left in place, no backup found:',f)
-    print('Published',latest/NAME)
-if __name__=='__main__':build()
+    aside(latest)
+    print('Published',latest/NAME,f'({(latest/NAME).stat().st_size/1e6:.1f} MB)')
+    print('SHA-256',hashlib.sha256((latest/NAME).read_bytes()).hexdigest())
+if __name__=='__main__':
+    try:build('--quick' in sys.argv[1:])
+    except subprocess.CalledProcessError as e:sys.exit(f'The build stopped with code {e.returncode}. The cause is printed above.')

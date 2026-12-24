@@ -3,19 +3,25 @@ loaderVersion="[47,)"
 license="The Unlicense"
 [[mods]]
 modId="finest_fashion"
-version="6.3.0-atelier.2"
-displayName="Finest Fashion (Atelier experiment)"
-description="Client-side character wardrobe. K toggles the model. J cycles outfits and automatically selects the matching character. G switches gown length, H switches hair, U toggles gloves and V/B control the fan. N, Y and I control outerwear, headwear and veils or pendants on supported outfits."
-displayTest="IGNORE_ALL_VERSION"
+version="2.0.0"
+displayName="Finest Fashion"
+description='''
+Twenty-two finely made gowns and winter coats for five characters, with moving cloth and hair, fans, muffs and jewelry.
+
+Press O for the dressing salon: combine pieces of all outfits, dye them, choose expressions and movements, and save your own looks. Armor is made to fit every gown. Craft a wooden mannequin to put a look on display.
+
+Purely cosmetic. Players on a server with the mod see each other's looks.
+'''
+displayTest="NONE"
 [[dependencies.finest_fashion]]
 modId="forge"
 mandatory=true
 versionRange="[47,48)"
 ordering="NONE"
-side="CLIENT"
+side="BOTH"
 [[dependencies.finest_fashion]]
 modId="minecraft"
 mandatory=true
 versionRange="[1.20.1]"
 ordering="NONE"
-side="CLIENT"
+side="BOTH"

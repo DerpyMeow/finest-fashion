@@ -88,6 +88,17 @@ final class Avatar {
     }
     void with(Runnable work){Avatar before=at;load();try{work.run();}finally{before.load();}}
     Gear gear(){return look==null||!look.armor&&look.wood==0?Gear.NONE:set!=null?set:gear;}
+    /** Nanoseconds between two poses, and when the last one was made. */
+    private long pause,posed;
+    /** Nobody sees more than so many poses a second on somebody far away. She still moves and turns with every frame. */
+    void pace(AbstractClientPlayer p){
+        pause=0;var c=net.minecraft.client.Minecraft.m_91087_();if(p==c.f_91074_||c.f_91063_==null)return;
+        double d=c.f_91063_.m_109153_().m_90583_().m_82554_(p.m_20182_());int q=Taste.quality;
+        pause=d<(q==0?20:q==1?10:5)?0:1_000_000_000L/(q==0?60:q==1?45:30)*(d<48?1:2);
+    }
+    boolean rests(Loom l){
+        if(pause==0||l.key==null)return false;long now=System.nanoTime();if(now-posed<pause)return true;posed=now;return false;
+    }
     void refresh(AbstractClientPlayer p){if(p.f_19797_!=seen){seen=p.f_19797_;gear=Gear.of(s->p.m_6844_(s));}refresh();}
     /** Once a frame, before she is drawn. */
     void refresh(){

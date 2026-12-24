@@ -7,7 +7,7 @@ import java.nio.file.*;
 /** Settings of this computer: quality, sound and motion. Stored in config/finest_fashion/settings.json. */
 final class Taste {
     private Taste(){}
-    /** 0 maximum, 1 fine, 2 light. Quality only thins out figures that are far away or many. */
+    /** 0 maximum, 1 fine, 2 light: smooth edges in the salon, and from which distance other players get fewer poses a second. */
     static int quality;
     static float music=.35f,sounds=.6f,motion=1,page=1;
     static boolean others=true,ambience=true,combat=true,glint=true;

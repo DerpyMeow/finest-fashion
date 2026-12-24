@@ -32,15 +32,20 @@ final class Fit {
             int h=(int)v,i=(int)t%turns,j=(i+1)%turns;v-=h;t-=(int)t;h*=turns;
             float p=a[h+i]+(a[h+j]-a[h+i])*t,q=a[h+turns+i]+(a[h+turns+j]-a[h+turns+i])*t;return p+(q-p)*v;
         }
+        void join(Field f){float[] b=f.a;for(int i=0;i<a.length;i++)a[i]=Math.max(a[i],b[i]);}
         private float[] spare;
         /** Fills small gaps between the points, so the surface is closed. */
         void grow(int rounds){
             if(spare==null)spare=new float[a.length];
             for(;rounds>0;rounds--){
                 System.arraycopy(a,0,spare,0,a.length);
-                for(int h=0,i=0;h<rows;h++)for(int t=0;t<turns;t++,i++){
-                    float m=spare[i],l=spare[h*turns+(t+1)%turns],r=spare[h*turns+(t+turns-1)%turns],u=h>0?spare[i-turns]:0,d=h<rows-1?spare[i+turns]:0;
-                    float n=Math.max(Math.max(l,r),Math.max(u,d));if(n>m)a[i]=m==0?n:Math.max(m,n-.45f);
+                for(int h=0;h<rows;h++){
+                    int o=h*turns,up=h>0?turns:0,down=h<rows-1?turns:0;
+                    // Without branches, because which neighbour is higher cannot be guessed. No value is below zero.
+                    for(int t=0;t<turns;t++){
+                        int i=o+t;float m=spare[i],l=spare[t+1<turns?i+1:o],r=spare[t>0?i-1:o+turns-1];
+                        a[i]=Math.max(m,Math.max(Math.max(l,r),Math.max(spare[i-up],spare[i+down]))-(m==0?0:.45f));
+                    }
                 }
             }
         }
@@ -49,9 +54,12 @@ final class Fit {
             if(spare==null)spare=new float[a.length];
             for(;rounds>0;rounds--){
                 System.arraycopy(a,0,spare,0,a.length);
-                for(int h=0,i=0;h<rows;h++)for(int t=0;t<turns;t++,i++){
-                    float m=spare[i],l=spare[h*turns+(t+1)%turns],r=spare[h*turns+(t+turns-1)%turns],u=h>0?spare[i-turns]:m,d=h<rows-1?spare[i+turns]:m;
-                    a[i]=Math.max(.86f*m,.4f*m+.15f*(l+r+u+d));
+                for(int h=0;h<rows;h++){
+                    int o=h*turns,up=h>0?turns:0,down=h<rows-1?turns:0;
+                    for(int t=0;t<turns;t++){
+                        int i=o+t;float m=spare[i],l=spare[t+1<turns?i+1:o],r=spare[t>0?i-1:o+turns-1];
+                        a[i]=Math.max(.86f*m,.4f*m+.15f*(l+r+spare[i-up]+spare[i+down]));
+                    }
                 }
             }
         }
@@ -65,8 +73,8 @@ final class Fit {
         static final float GAP=.55f;
         private boolean any;
         /** Measures cloth. data: six floats a point, blocks. Every third point is enough, the gaps are closed afterwards. */
-        void garment(float[] d,int points){
-            for(int i=0;i<points;i+=3){
+        private void garment(Field cloth,float[] d,int from,int points){
+            for(int i=from;i<points;i+=3){
                 int j=i*6;float y=d[j+1]*16;
                 if(y<-1||y>26)continue;
                 float x=d[j]*16,z=d[j+2]*16-axis(y);cloth.most(x,y,z,(float)Math.sqrt(x*x+z*z));
@@ -87,20 +95,42 @@ final class Fit {
         }
         void ready(){cloth.grow(2);cloth.soften(1);}
         /** The hair is measured first, then moved as a whole. */
-        void measure(float[] d,int points){
-            for(int i=0,j=0;i<points;i++,j+=6){
+        private boolean measure(Field push,float[] d,int from,int points){
+            boolean any=false;
+            for(int i=from,j=from*6;i<points;i++,j+=6){
                 float y=d[j+1]*16;if(y<.6f||y>25.8f)continue;
                 float x=d[j]*16,z=d[j+2]*16-axis(y),r=(float)Math.sqrt(x*x+z*z),t=push.turn(x,z),need=cloth.at(t,y);
                 // Points far inside the body are roots or the far side of a lock that lies in front.
                 if(need<=0||r>=need+GAP||r<need-(z>-1?reach:5.5f))continue;
                 float k=need+GAP-r;push.most(x,y,z,k*ease((y-.6f)/2.6f));any=true;
             }
+            return any;
         }
+        // ---- the same work, shared by the helpers of this frame. The highest value counts, so the order does not matter.
+        /** Points in one portion, a multiple of three so that every third point stays the same one. */
+        private static final int PORTION=3072;
+        private static final class Lane {final Field field=new Field(80,68,-1,.4f);boolean used,any;}
+        private final Lane[] lanes=new Lane[Hands.COUNT+1];
+        private final List<float[]> cloths=new ArrayList<>(),hairs=new ArrayList<>();private final List<int[]> clothSpans=new ArrayList<>(),hairSpans=new ArrayList<>();
+        void add(boolean hair,float[] d,int points){for(int i=0;i<points;i+=PORTION){(hair?hairs:cloths).add(d);(hair?hairSpans:clothSpans).add(new int[]{i,Math.min(points,i+PORTION)});}}
+        void finish(){cloths.clear();hairs.clear();clothSpans.clear();hairSpans.clear();}
+        private interface Job {void run(Lane l,float[] d,int from,int to);}
+        private void share(List<float[]> data,List<int[]> spans,Field into,Job job){
+            var next=new java.util.concurrent.atomic.AtomicInteger();var tasks=new ArrayList<Runnable>(lanes.length);
+            for(int n=0;n<Math.min(lanes.length,data.size());n++){
+                if(lanes[n]==null)lanes[n]=new Lane();Lane l=lanes[n];l.used=l.any=false;
+                tasks.add(()->{for(int i;(i=next.getAndIncrement())<data.size();){if(!l.used){l.used=true;if(into!=null)l.field.clear();}int[] s=spans.get(i);job.run(l,data.get(i),s[0],s[1]);}});
+            }
+            Hands.all(tasks);
+            if(into!=null)for(int n=0;n<tasks.size();n++)if(lanes[n].used){into.join(lanes[n].field);any|=lanes[n].any;}
+        }
+        void garments(){share(cloths,clothSpans,cloth,(l,d,from,to)->garment(l.field,d,from,to));}
+        void measure(){share(hairs,hairSpans,push,(l,d,from,to)->l.any|=measure(l.field,d,from,to));}
+        void move(){if(any)share(hairs,hairSpans,null,(l,d,from,to)->move(d,from,to));}
         void settle(){if(any){push.grow(1);push.soften(3);}}
         void again(){push.clear();any=false;}
-        void move(float[] d,int points){
-            if(!any)return;
-            for(int i=0,j=0;i<points;i++,j+=6){
+        private void move(float[] d,int from,int points){
+            for(int i=from,j=from*6;i<points;i++,j+=6){
                 float y=d[j+1]*16;if(y<.2f||y>26.4f)continue;
                 float x=d[j]*16,z=d[j+2]*16-axis(y),k=push.at(push.turn(x,z),y);
                 if(k<=.001f)continue;

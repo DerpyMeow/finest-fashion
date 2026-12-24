@@ -12,6 +12,8 @@ This is the live generator. From here use `.venv\Scripts\python.exe` in place of
 | Check current four recipes against the handoff | `python component_index.py --golden` |
 | Run component and baseline pose regression | `python wardrobe.py test` |
 | Build candidate using default catalog | `python wardrobe.py build` |
+| Build quickly, with the short checks | `python ../source/build.py --quick` |
+| Edit with readable game names | `python names.py readable`, then `python names.py srg` |
 | Compare a JAR with the installed Forge | `python forge_check.py build/candidate.jar` |
 | Publish checked release | `python ../source/build.py` |
 
@@ -23,6 +25,7 @@ The golden check rewrites the component guides. Use a clean worktree or a tempor
 * geometry/ contains the exact function index and a ledger for each generated recipe, including the archived obsidian. The separate bind-pose inventory lists raw slots for the six outfits in the original handoff. The implementation stays in generators to avoid two copies drifting. See instruct/technical/AUTHORING.md for detailed arguments.
 * characters/penelope.json supplies a portrait and reusable hair. characters/court.json replaces hair for the updo and characters/accused_hair.json for the long parted waves. characters/anok.json is Anok's foundation, characters/anok_landmarks.json her facial proportions and characters/anok_fingerwaves.json her event hair. Anok is archived with Obsidian Couture. characters/seraphina.json holds Seraphina's portrait and both paired hairstyles. outfits/rc1/couturiere.json has no character file: it keeps Rudbeckia's face and long waves and brings its own updo with the hat. Its settled cloth is outfits/rc1/satin.npz, written by generators/rosecloth.py. outfits/to1 holds three gowns: sapphire (characters/isolde.json), porcelain (no character file, Rudbeckia's own face and waves) and rosempress (characters/rosalie.json). They share generators/atelier.py, faces.py and gala.py, see instruct/design/gala-gowns.md. Rudbeckia is inherited by the other looks. presets/ defines shared anchors and spring profiles. examples/ contains working geometry, attachment and OBJ fixtures.
 * The CW1 looks use generators/tailor.py (cloth on cloth, ruffles, coats, fur, muffs, hats) and needle.py (textiles). Hatted looks use the `_low` hair profiles, others `_salon`. rosalie_winter.json is Rosalie's hair under a bonnet. pack.py stores files tightly in the JAR. Read instruct/design/couture-and-winter.md.
+* components.py sorts recipe pieces into the slots of the salon. armory.py paints metals and trims, salon.py, salon_paint.py, salon_ui.py and chamber.py make the room, timber.py the wood. Baking the room takes about 15 seconds and is kept in the temporary folder of the computer. Read instruct/technical/grand-atelier.md.
 * outfits/existing.json describes the two original binary designs. Their historical construction files are under other/legacy/work. Never send these two through the RW01 reader. Keep baseline/ intact. Tests use the frozen JAR for comparison. Baseline Java is historical.
 * Tests and stubs provide offline checks. They are not production dependencies. The active mod JAR, unlike this directory, needs the target Minecraft Forge environment.
 

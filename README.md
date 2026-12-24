@@ -1,10 +1,10 @@
 # Finest Fashion
 
-**A client-side wardrobe mod for Minecraft Java 1.20.1 on Forge 47.**
+**A wardrobe of fine gowns for Minecraft Java 1.20.1 on Forge 47.**
 
-Finest Fashion turns your player into an elegantly dressed manhwa lady. It adds twenty-two detailed outfits for five characters, with flowing gowns, winter coats, long hair, expressive faces and folding fans. It is purely cosmetic and never changes gameplay or combat.
+Finest Fashion turns your player into an elegantly dressed manhwa lady. It has twenty-two detailed outfits for five characters, a dressing salon where you combine and dye them, armor that is cut to fit every gown, and wooden mannequins that display your looks. It is purely cosmetic: speed, combat, armor values and reach stay exactly as they are.
 
-The models follow your normal player movement, so they walk, turn, crouch, swim and ride with you. They look best in third person (**F5**), and your first-person hand wears the matching sleeve or glove.
+The look follows your normal movement, so she walks, runs, turns, crouches, swims, glides and rides with you. It is best seen in third person (**F5**). Your first-person hand wears the matching sleeve, glove or gauntlet.
 
 ## Outfits
 
@@ -33,80 +33,71 @@ The models follow your normal player movement, so they walk, turn, crouch, swim 
 | **Sapphire Frost** | Isolde | Midnight blue coat with ivory fur, silver embroidery and buttons, over a pale blue pleated skirt |
 | **Winter Blossom** | Rosalie | Dusty rose coat with a rounded, embroidered hem, cream fur, pearl buttons and a ribboned bonnet |
 
+## The dressing salon
+
+Press **O**. You stand in an old wood-paneled chamber with a tall window, a hearth and candles, and everything you change shows on the figure at once.
+
+- **Browse** all outfits by picture. Search, filter by mood, mark favorites and choose which ones the quick keys go through.
+- **Combine** pieces of any outfit: hair, hats, bodice, sleeves, every skirt layer, drapes, bows, gloves, stoles, fans, jewelry and shoes. Hair, layers and armor are fitted to each other.
+- **Dye** whole families of cloth or each cloth by itself, also hair and highlights, eyes, lips and skin.
+- **Move and resize** accessories.
+- **Choose an expression**: serene, smiling, stern or wistful.
+- **Try armor on** in every material, without needing the items.
+- **Watch every movement** on the stage and pick how she stands, walks and runs.
+- **Save** as many as 96 looks of your own, or share them as text or a file.
+- **Undo and redo** every step. Nothing changes on your player until you press *Wear*. If something hurts you, the salon closes and keeps your draft.
+
+Drag to turn the figure, use the wheel to come closer. Light, music and quality are in the settings of the salon.
+
 ## Features
 
-- **Moving fabric and hair.** Skirts, ribbons and long hair sway, trail and settle as you move.
-- **Natural poses.** She lifts her skirt when sprinting and holds her fan up while you walk.
-- **Living faces.** Each character has her own portrait, and she blinks.
-- **Fabrics with character.** Satin, velvet, fur, hair, metal and pearls each catch the light in their own way, and soft shadows lie between the layers. No shader pack is needed, and outfits stay smooth with one.
-- **Folding fans.** The aristocratic outfits have a fan with four poses: closed, open, covering the face and waving.
-- **Mix of options.** Change the skirt length on every outfit and the hairstyle on most. Gloves, outerwear, headwear, veils and pendants are available where they suit the look.
-- **Winter muffs.** Every winter coat comes with a fur muff. She holds it with both hands, also when she runs, and puts it away when you take out the fan.
-- **Remembered choices.** Your last outfit and the options of every outfit are kept when you close the game.
-- **Wrist rope.** The Accused Duchess has an optional decorative rope with its own pose. It is only visual.
-- **Paired hairstyles.** The Crimson Empress wears a pinned-up bun with her headpiece and long loose hair without it. The Rose Couturière wears her hair up under the hat and in long waves without it.
+- **Armor made for the gown.** Wear real armor and it appears as plates shaped for the outfit you have on, in the material you wear, with trims, dyes and enchantment glint. Every outfit has its own cut. The visor can stay open, closed, or close only in combat.
+- **Expressive movement.** She gathers her skirts to run, holds them on a leap, folds her hands at rest, takes up a guard when she fights and can curtsy to people near her. Each outfit has its own weight and temper.
+- **Moving fabric and hair.** Skirts, trains, ribbons and long hair sway, trail and settle.
+- **Fabrics with character.** Satin, velvet, fur, hair, metal and pearls each catch the light in their own way. No shader pack is needed, and shader packs work.
+- **Folding fans and fur muffs**, carried in their own poses.
+- **Seen by others.** On a server or LAN world with the mod, players see each other's looks, and your wardrobe is kept with the world.
+
+## The wooden mannequin
+
+Craft it from two planks and four sticks:
+
+| | | |
+|---|---|---|
+| | Plank | |
+| Stick | Plank | Stick |
+| Stick | | Stick |
+
+Place it, then right-click to dress it in the salon. It takes every outfit and look you can wear yourself, and has seven poses, armor, things to hold, a stand and a name plate. The clothes and armor on it are for display only. Sneak and right-click turns it. Two quick blows take it down, and the item remembers its look. A mannequin belongs to whoever placed it, and only they or an operator can change or take it, until they unlock it.
 
 ## Controls
 
-Press **O** for the wardrobe menu, or use the keys directly. You can rebind them in Minecraft's controls screen.
-
 | Key | Action |
 |---|---|
-| **O** | Open the wardrobe menu |
-| **K** | Put the outfit on or return to your normal skin |
+| **O** | Open the dressing salon |
 | **J** | Next outfit |
-| **G** | Skirt style |
-| **H** | Hairstyle |
-| **U** | Gloves |
-| **N** | Outerwear, the muff on the winter coats, or the wrist rope on The Accused Duchess |
-| **V** | Show or hide the fan |
-| **B** | Next fan pose |
-| **Y** | Headwear |
-| **I** | Veil, pendant, jewelry or brooch |
-| **Z** | The rear sash of the Sapphire Aristocrat |
+| **K** | Previous outfit |
 
-A few keys do something different on The Crimson Empress and The Rose Couturière:
-
-| Key | The Crimson Empress | The Rose Couturière |
-|---|---|---|
-| **G** | Grand train or practical length | Grand train or practical length |
-| **Y** | Headpiece and bun, or long loose hair | Hat and updo, or long waves |
-| **N** | Black fur stole | Earrings |
-| **H** | Earrings | Nothing |
-| **I** | Necklace | Necklace |
-| **U** | Opera gloves | Sheer lace gloves |
-
-On these three gowns every key works, and hair and headwear are independent:
-
-| Key | Sapphire Aristocrat | Porcelain Duchess | Rosé Empress |
-|---|---|---|---|
-| **G** | Grand or practical skirt | Grand or practical skirt | Long train or practical skirt |
-| **H** | Court curls or long curls | Long waves or updo | Side ponytail or long waves |
-| **Y** | Plumed hat | Black flower clip | Ivory bow |
-| **U** | Navy gloves | Black gloves | Ivory gloves (off at first) |
-| **I** | Choker and earrings | Choker and earrings | Necklace and earrings |
-| **N** | Ivory lace wrap (off at first) | Pale blue lace wrap (off at first) | Blush lace wrap (off at first) |
-
-The five couture gowns and five winter coats follow the same keys. **H** switches between a style made for the outfit and long hair. On the coats, **N** is the muff and **Y** the hat.
-
-Some options do nothing on outfits that don't have that item. The menu grays them out.
+All keys can be changed in Minecraft's controls screen. To wear your normal skin again, choose *Wear no outfit* in the salon.
 
 ## Installation
 
 1. Install Forge 47 for Minecraft 1.20.1.
-2. Close Minecraft and remove any older version of this mod, including ones named Manhwa Wardrobe or Rudbeckia.
-3. Put [Finest-Fashion-Atelier.jar](latest-jar/Finest-Fashion-Atelier.jar) in your `mods` folder. Never keep two versions of the mod there.
-4. Start the game, join a world and press **K** or **O**.
+2. Close Minecraft and remove any older version of this mod, including *Finest-Fashion-Atelier.jar* and ones named Manhwa Wardrobe or Rudbeckia.
+3. Put `Finest-Fashion.jar` in your `mods` folder. Never keep two versions of the mod there.
+4. Start the game, join a world and press **O**.
+
+**Playing with others.** You can join servers without the mod. Then only you see your look, it is kept on your computer, and there are no mannequins. If the server has the mod, everybody who joins needs it too, because of the mannequin.
+
+## Making the JAR yourself
+
+The finished JAR isn't part of this repository. On Windows 10 or 11, double-click **Build Finest Fashion.bat**. It looks for Python and a Java 17 development kit, asks before it installs anything that is missing, and puts the mod into the folder `latest-jar`. The window closes when it is done and stays open if something goes wrong. To change the mod, see the [developer guide](source/README.md).
 
 ## Good to know
 
-- Only you can see your outfit. Other players see your normal skin, and servers don't need the mod.
-- This is the experimental Atelier edition. **Look** in the menu switches between Atelier and Classic, the previous look. The previous release is kept in [other/atelier-baseline](other/atelier-baseline).
-- Your choices are saved in `config/finest_fashion-wardrobe.txt`. Delete that file to start over.
-- The menu is a simple first version.
-- Pieces can't be mixed between outfits yet.
-
-To build or change the mod, see the [developer guide](source/README.md).
+- Your wardrobe is in `config/finest_fashion`. Switches chosen in earlier versions are taken over from `config/finest_fashion-wardrobe.txt`, which is left as it is.
+- Elytra, pumpkins and mob heads look as they do in the normal game.
+- Armor from other mods takes the netherite cut.
 
 ## License
 

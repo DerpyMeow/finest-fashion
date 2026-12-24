@@ -9,7 +9,7 @@ import re
 SLOTS=('face','hair','headwear','veil','earrings','necklace','bodice','collar','waist','ornament','sleeves','gloves','underskirt','skirt','overskirt','drapery','flourish','bow','stole','handpiece','ribbons','fan','shoes')
 RULES=dict(
     face='face',
-    hair='parting forelocks cape_waves indoor_waves fringe curl waves head bangs wave front tucked twist chignon sweep temples pinned nape crown fringe_soft longwaves temple_waves facelocks facelocks_tucked updo tendrils sides fall knot curls wisps scalp coils side_curls back_curls hairline long_curls framing heart gathered tail lengths locks low_cap low_back low_lowroll low_pinktwist lowroll nape_curls temple_curls crown_blonde coil plait hat_waves',
+    hair='parting forelocks cape_waves indoor_waves fringe curl waves head bangs wave tucked twist chignon sweep temples pinned nape crown fringe_soft longwaves temple_waves facelocks facelocks_tucked updo tendrils sides fall knot curls wisps scalp coils side_curls back_curls hairline long_curls framing heart gathered tail lengths locks low_cap low_back low_lowroll low_pinktwist lowroll nape_curls temple_curls crown_blonde coil plait hat_waves',
     headwear='bonnet spray comb headpiece millinery hat clip_waves clip_updo bow_tail bow_loose pins_up pins_down comb_up comb_down flower bonnet_ties',
     veil='veil',earrings='earrings drops',necklace='pendant necklace choker',
     bodice='court bodice blouse corset skin shoulders back',collar='collar jabot',waist='sash waist belt waistcoat lacing',
@@ -25,12 +25,20 @@ for slot,names in RULES.items():
     for n in names.split():TABLE.setdefault(n,slot)
 # The same word means another layer in these recipes.
 OWN={'winter':{'collar':'stole'},'emerald':{'ribbons':'ornament','front':'hair'},'reverie':{'tiers':'overskirt'},'rosarium':{'train':'overskirt'},'nocturne':{'train':'overskirt','bow@overskirt':'bow'},
+     # The ivory front lies under an open gown, which is the skirt.
+     'verdant':{'front':'underskirt'},'sapphire':{'front':'underskirt','overskirt':'skirt'},'rosempress':{'front':'underskirt','overskirt':'skirt'},
      'mourning':{'sash@overskirt':'bow','ribbons@overskirt':'flourish'},'couturiere':{'sweep':'hair'}}
 COATS=('woodland','burgundy','sovereign','frost','blossom')
 OUTFITS=('winter','rose','emerald','celestial','accused','empress','couturiere','sapphire','porcelain','rosempress','reverie','rosarium','nocturne','verdant','mourning',*COATS,'obsidian')
 # Trial recipes may name their pieces freely.
 BONES=dict(face='face',head='hair',fringe='hair',hair='hair',body='bodice',left='sleeves',right='sleeves',skirt='skirt',overskirt='overskirt',cape='stole',rope='handpiece',fan='fan',fan_handle='fan',boots='shoes')
+# A name can fit two places. The bone shows whether the right one was found: hair never hangs from a skirt.
+SEATS={**{k:'head hair fringe' for k in('hair','headwear')},'face':'face','bodice':'body','sleeves':'left right','gloves':'left right','shoes':'boots',**{k:'skirt overskirt' for k in('underskirt','skirt','overskirt','drapery')}}
 def slot(outfit,piece,bone):
+    found=find(outfit,piece,bone)
+    if outfit in OUTFITS and found in SEATS and bone not in SEATS[found].split():raise ValueError(f'{outfit}/{piece}: a {found} on the {bone}. Correct library/components.py')
+    return found
+def find(outfit,piece,bone):
     n=re.sub(r'_(day|grand|long)(?=$|_stars$)','',piece);own=OWN.get(outfit,{})
     if n+'@'+bone in own:return own[n+'@'+bone]
     if n in own:return own[n]

@@ -111,15 +111,13 @@ final class Loom implements MultiBufferSource {
         if(!loose)return;
         comb.begin(lean,tilt);
         if(crouch){comb.crouch();for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==2||b.slot==5))comb.front(b.data,b.mesh.weight.length);}comb.found();}
-        for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==2||b.slot==5||b.slot==8||b.slot==9||b.slot>=13&&b.slot<=15||b.slot==11))comb.garment(b.data,b.mesh.weight.length);}
-        comb.ready();
+        for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==2||b.slot==5||b.slot==8||b.slot==9||b.slot>=13&&b.slot<=15||b.slot==11))comb.add(false,b.data,b.mesh.weight.length);else if(b.mesh!=null&&(b.slot==6||b.slot==7))comb.add(true,b.data,b.mesh.weight.length);}
+        comb.garments();comb.ready();
         // Bent over, hair has a long way to go. What the first round leaves is found by the second.
         for(int round=crouch?2:1;round>0;round--){
-            for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==6||b.slot==7))comb.measure(b.data,b.mesh.weight.length);}
-            comb.settle();
-            for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==6||b.slot==7))comb.move(b.data,b.mesh.weight.length);}
-            comb.again();
+            comb.measure();comb.settle();comb.move();comb.again();
         }
+        comb.finish();
     }
     /** Hair makes way for the arms of a figure that holds a pose. Each arm is a chain of short round pieces. */
     void aside(){

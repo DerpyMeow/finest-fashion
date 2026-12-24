@@ -7,7 +7,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 /** A few helpers for the panels of one frame. The render thread always works too, so it never waits for an idle one. */
 final class Hands {
     private Hands(){}
-    static final int COUNT=Math.max(0,Math.min(3,Runtime.getRuntime().availableProcessors()/2-1));
+    static final int COUNT=Math.max(0,Math.min(Runtime.getRuntime().availableProcessors()<16?3:5,Runtime.getRuntime().availableProcessors()/2-1));
     private static final ExecutorService pool=COUNT==0?null:Executors.newFixedThreadPool(COUNT,r->{
         Thread t=new Thread(r,"Finest Fashion sewing");t.setDaemon(true);return t;});
     private static final class Work implements Runnable {

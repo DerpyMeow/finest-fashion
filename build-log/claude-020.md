@@ -105,3 +105,26 @@ Speed at 1600x1000 on an RTX 3050, every figure in a different outfit, frames pe
 The processor needed 0.37 ms for a whole frame with 20 of them. Dressing a new outfit for the first time still takes a moment on the way in; the figure appears when it is ready.
 
 Regression: 55 identical reference streams, 1046 outside references match Forge, all other checks passed.
+
+## Phase 8: saving, playing together, speed
+
+Tested with two real clients (Forge 47.4) on one computer, one of them opening its world to the other:
+
+* Both see the look of the other and the same mannequin. The guest left and came back with an empty settings folder: the look came back from the world.
+* Fault found and fixed: a player who joined did not see the others. The server sent their looks at the login event, before the new client clears its lists. They are now sent when the client asks for its wardrobe.
+* With the mod on a host without it: joining, dressing and running work, only the own player sees the look. Without the mod on a host with it: Forge refuses and names the missing mod. The server list is told the same (`DisplayTest`).
+* The look stays through death, a visit to the End and back.
+* Importing files in the salon: a good one is staged, a damaged one is refused, one from a "newer version" with unknown parts lists what is missing and uses the rest. A line that names a program does nothing.
+
+Fault found by the import test and fixed: the piece called `front` of Sapphire, Rosé and Verdant was filed under hair, so borrowing that hair brought a piece of skirt. It is now underskirt, and the open gown of Sapphire and Rosé is their skirt, which they did not offer before. `components.slot` refuses a piece whose place on the body does not fit its component.
+
+Speed, one figure standing, 1600x1000, RTX 3050, no shaders. Sum of the median frame times of all 22 outfits, released 6.3.0-atelier.2 against 2.0: 39.1 ms and 42.4 ms, that is 0.15 ms more per outfit (1.24 to 3.08 ms before, 1.14 to 3.19 ms now, three runs against two). The graphics card needs the same time. The first version of this phase was 9.8 ms slower in the sum. `Fit.Comb` now shares its work among the helpers, and five helpers instead of three are used from 16 processor threads up. HairCheck gives the same numbers as before that change. Other players farther away get fewer poses a second (`Avatar.pace`); this has no measurement of its own.
+
+The runway run in full armor was looked at in the game on Celestial (diamond), Empress (gold), Sapphire (netherite) and Frost (iron), with and without Complementary Reimagined. After a change of look the armor follows when it is ready. On the very first look of a game, with three clients starting at once, this took more than three seconds.
+
+## Phase 9: one-click build
+
+* `Build Finest Fashion.bat` looks for Python 3.10+ with NumPy and a JDK 17 (or 21), asks before installing through winget or pip, builds with `source/build.py --quick`, closes after success and stays open after an error. It uses no PowerShell script, so no execution policy has to be changed. `.gitattributes` keeps its line endings.
+* Run for real: success with Python 3.13 and JDK 17; Python missing; Java missing with and without winget; NumPy missing and "no"; a broken source file. In every failure the exit code is 1, the reason is on the screen and latest-jar is unchanged. Not run: an actual installation by winget or pip.
+* JARs are out of Git: latest-jar, other/*-baseline and other/previous-jars. library/baseline and library/tests/api.jar stay, a build needs them.
+* A release still runs every check: `python source/build.py`.

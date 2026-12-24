@@ -21,7 +21,11 @@ import static java.lang.Math.*;
 
 @Mod("finest_fashion")
 public final class FinestFashion {
- public FinestFashion(){Mail.open();Mannequin.register();}
+ public FinestFashion(){
+  Mail.open();Mannequin.register();
+  // The server list warns players without the mod, because a server with mannequins turns them away. With the mod every server is fine.
+  net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,()->new net.minecraftforge.fml.IExtensionPoint.DisplayTest(()->"2.0.0",(remote,server)->true));
+ }
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
  public static final class Setup {
   @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){e.register(Events.open);e.register(Events.before);e.register(Events.next);}
@@ -975,6 +979,7 @@ public final class FinestFashion {
   @Override public void m_6494_(PoseStack stack,MultiBufferSource buffers,int light,AbstractClientPlayer who,float stride,float speed,float partial,float time,float yaw,float pitch){
    if(!masked)return;
    Avatar a=Avatar.of(who);if(a==null)return;
+   a.pace(who);
    Avatar before=Avatar.at;a.load();
    try{show(stack,buffers,light,a.actor.of(who),stride,speed,partial,time);}finally{before.load();}
   }
@@ -986,7 +991,7 @@ public final class FinestFashion {
    Loom loom=Avatar.at.loom;
    // Shadow passes and mirrors show the same moment again. Then the finished outfit is reused.
    Object moment=moment(light,who,stride,speed,partial,time);
-   if(!moment.equals(loom.key)){
+   if(!moment.equals(loom.key)&&!Avatar.at.rests(loom)){
     loom.clear();
     paint(new PoseStack(),loom,light,who,stride,speed,partial,time);
     loom.sew();
