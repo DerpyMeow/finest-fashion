@@ -24,6 +24,7 @@ public final class FinestFashion {
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
  public static final class Setup {
   @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){ e.register(Events.toggle);e.register(Events.fanKey);e.register(Events.poseKey);e.register(Events.stoleKey);e.register(Events.styleKey);e.register(Events.outfitKey);e.register(Events.hairKey);e.register(Events.gloveKey);e.register(Events.menuKey); if(Wardrobe.ids.length>0){e.register(Wardrobe.hat);if(Wardrobe.ids.length!=1||!"winter".equals(Wardrobe.ids[0]))e.register(Wardrobe.veil);} }
+  @SubscribeEvent public static void shaders(RegisterShadersEvent e){Weave.register(e);}
   @SubscribeEvent public static void layers(EntityRenderersEvent.AddLayers e){
    Events.active.clear();
    for(String name:e.getSkins()){
@@ -111,12 +112,19 @@ public final class FinestFashion {
   return p.m_21206_().m_41619_()?-primary:0;
  }
  static final class Spring{
-  float prev,value,rate;
-  void reset(){prev=value=rate=0;}
+  float older,prev,value,rate;
+  /** Belongs to a turning body, which itself moves evenly from tick to tick. */
+  boolean tied;
+  void reset(){older=prev=value=rate=0;}
   void advance(float target,float k,float drag){
-   prev=value;rate=drag*rate+k*(target-value);value+=rate;
+   older=prev;prev=value;rate=drag*rate+k*(target-value);value+=rate;
   }
-  float at(float a){return mix(prev,value,a);}
+  float at(float a){
+   if(!Atelier.on||tied)return mix(prev,value,a);
+   // A rounded path through the last ticks. Its speed never jumps, so cloth does not twitch twenty times a second.
+   float b=1-a;
+   return .5f*b*b*older+(.5f+a*b)*prev+.5f*a*a*value;
+  }
  }
  static final class Motion{
   final Spring back=new Spring(),side=new Spring(),spin=new Spring(),lift=new Spring(),silk=new Spring(),turn=new Spring();
@@ -124,7 +132,7 @@ public final class FinestFashion {
   // Track angular displacement missed by each hem, even on a stationary turn.
   final Spring skirtTurn=new Spring(),drapeTurn=new Spring(),trainTurn=new Spring();
   void follow(Spring a,float change,float stiffness,float drag,float limit){
-   float old=a.value;
+   float old=a.value;a.tied=true;
    a.value=clamp(old+change,-limit,limit);
    a.advance(0,stiffness,drag);
    a.prev=old;
@@ -169,7 +177,10 @@ public final class FinestFashion {
    hand=delay=0;carry=oldCarry=open=oldOpen=veil=oldVeil=wave=oldWave=0;
    if(p!=null){x=p.m_20185_();y=p.m_20186_();z=p.m_20189_();yaw=p.f_20883_;}
   }
+  /** Counts ticks, so a frame can tell whether anything moved. */
+  int beat;
   void tick(AbstractClientPlayer p){
+   beat++;
    double dx=p.m_20185_()-x,dy=p.m_20186_()-y,dz=p.m_20189_()-z;
    x=p.m_20185_();y=p.m_20186_();z=p.m_20189_();
    float delta=(p.f_20883_-yaw)%360;if(delta>180)delta-=360;if(delta<-180)delta+=360;
@@ -233,6 +244,8 @@ public final class FinestFashion {
   final float[] v;
   final int[] index;
   final float[] weight,flow,edge,gather;
+  /** Prepared by the loom on first use. */
+  Loom.Cut cut;
   Mesh(DataInputStream f,int slot)throws IOException{
    int n=f.readInt(),faces=f.readInt();
    gather=(slot==5||slot==8||slot>=13)?new float[n*6]:null;
@@ -324,7 +337,7 @@ public final class FinestFashion {
    }catch(IOException ex){throw new UncheckedIOException(ex);}
   }
  }
- static final class Dress extends RenderLayer<AbstractClientPlayer,PlayerModel<AbstractClientPlayer>> {
+ static final class Dress extends RenderLayer<AbstractClientPlayer,PlayerModel<AbstractClientPlayer>> implements Cloneable {
   static final Mesh[] meshes=Mesh.load();
   static final Mesh[] crimsonMeshes=Mesh.wardrobe();
   static Mesh outfitMesh(int slot){
@@ -334,18 +347,17 @@ public final class FinestFashion {
    if(Events.crimsonGrand&&(slot==5||slot==8))return crimsonMeshes[slot==5?13:14];
    return crimsonMeshes[slot]!=null?crimsonMeshes[slot]:meshes[slot];
   }
-  static final RenderType silk=RenderType.m_110458_(new ResourceLocation("finest_fashion","textures/vespers.png"));
-  static final RenderType veilLayer=RenderType.m_110473_(new ResourceLocation("finest_fashion","textures/aubergine.png"));
-  static final ResourceLocation grandTexture=new ResourceLocation("finest_fashion","textures/grand.png");
-  static final RenderType satin=RenderType.m_110458_(grandTexture);
+  static final RenderType silk=Atelier.sheet("textures/vespers.png","fkhhttttmpgvvttf").solid;
+  static final RenderType veilLayer=Atelier.sheet("textures/aubergine.png","o").glass;
+  static final RenderType satin=Atelier.sheet("textures/grand.png","s").solid;
   /** The crimson stole again in black: the same mesh and motion with its own fur tile. */
-  static final RenderType noirFur=RenderType.m_110458_(new ResourceLocation("finest_fashion","textures/noir_fur.png"));
+  static final RenderType noirFur=Atelier.sheet("textures/noir_fur.png","u").solid;
   static final Mesh noirStole=crimsonMeshes[18].retile(4);
-  static final RenderType crimsonFabric=RenderType.m_110458_(new ResourceLocation("finest_fashion","textures/crimson.png"));
+  static final RenderType crimsonFabric=Atelier.sheet("textures/crimson.png","ukssvvttmpgsssts").solid;
   final ModelPart[] parts;
   final boolean[] saved=new boolean[12];
   boolean masked;
-  final Vector3f p=new Vector3f(),n=new Vector3f(),other=new Vector3f();
+  Vector3f p=new Vector3f(),n=new Vector3f(),other=new Vector3f();
   float[] temp=new float[6*max(java.util.Arrays.stream(meshes).mapToInt(m->m.weight.length).max().orElseThrow(),java.util.Arrays.stream(crimsonMeshes).filter(java.util.Objects::nonNull).mapToInt(m->m.weight.length).max().orElseThrow())];
   Dress(PlayerRenderer renderer){
    super(renderer);
@@ -365,8 +377,19 @@ public final class FinestFashion {
   float trail,lateral,twist,swish,overturn,air;
   float carry,open,veil,wave,fanTime,soft,tie;
   int arm;
-  final float[] upper=new float[12],lower=new float[12];
-  final Vector3f armPoint=new Vector3f(),armNormal=new Vector3f();
+  float[] upper=new float[12],lower=new float[12];
+  Vector3f armPoint=new Vector3f(),armNormal=new Vector3f();
+  /** A copy with the current pose and its own scratch space, for a panel that is worked on elsewhere. */
+  private boolean woven;
+  Dress hand(float[] out,boolean arm){
+   try{
+    Dress d=(Dress)clone();
+    d.p=new Vector3f();d.n=new Vector3f();d.other=new Vector3f();d.armPoint=new Vector3f();d.armNormal=new Vector3f();
+    if(arm){d.upper=upper.clone();d.lower=lower.clone();}
+    d.temp=out;d.woven=true;
+    return d;
+   }catch(CloneNotSupportedException e){throw new AssertionError(e);}
+  }
   float hx,hy,hz;
   void animate(AbstractClientPlayer player,float f,float time,float speed){
    var m=Events.motion;
@@ -546,12 +569,13 @@ public final class FinestFashion {
    emit(mesh,out,light,0);
   }
   float rot(float[] a,int i,float x,float y,float z){return a[i]*x+a[i+1]*y+a[i+2]*z;}
-  void armVertex(float x,float y,float z,float nx,float ny,float nz,float w,PoseStack.Pose base){
+  void armVertex(float x,float y,float z,float nx,float ny,float nz,float w,PoseStack.Pose base){armVertex(x,y,z,nx,ny,nz,w,base.m_252922_(),base.m_252943_());}
+  void armVertex(float x,float y,float z,float nx,float ny,float nz,float w,Matrix4f base,Matrix3f baseNormal){
    float vx=mix(rot(upper,0,x,y,z)+upper[9],rot(lower,0,x,y,z)+lower[9],w);
    float vy=mix(rot(upper,3,x,y,z)+upper[10],rot(lower,3,x,y,z)+lower[10],w);
    float vz=mix(rot(upper,6,x,y,z)+upper[11],rot(lower,6,x,y,z)+lower[11],w);
-   base.m_252922_().transformPosition(vx/16,(vy+shoulderDrop)/16,vz/16,armPoint);
-   base.m_252943_().transform(mix(rot(upper,0,nx,ny,nz),rot(lower,0,nx,ny,nz),w),
+   base.transformPosition(vx/16,(vy+shoulderDrop)/16,vz/16,armPoint);
+   baseNormal.transform(mix(rot(upper,0,nx,ny,nz),rot(lower,0,nx,ny,nz),w),
      mix(rot(upper,3,nx,ny,nz),rot(lower,3,nx,ny,nz),w),mix(rot(upper,6,nx,ny,nz),rot(lower,6,nx,ny,nz),w),armNormal);
   }
   // Store the affine displacement from rest pose to upper sleeve at four points.
@@ -631,6 +655,7 @@ public final class FinestFashion {
    for(int i=0;i<12;i++)furPose[i]=Events.motion.fur[i].at(f);
   }
   void crimsonWrap(Mesh m,PoseStack.Pose root,VertexConsumer out,int light){
+   piece(out,11);
    var mat=root.m_252922_();var normal=root.m_252943_();
    float breath=(float)sin(fanTime*.097f);
    float drop=shoulderDrop/16, rearSwing=.25f*lateral+.055f*twist;
@@ -714,7 +739,7 @@ public final class FinestFashion {
   }
   void stole(PoseStack.Pose root,VertexConsumer out,int light){
    if(Events.crimson){crimsonWrap(Wardrobe.noir()?noirStole:crimsonMeshes[18],root,out,light);return;}
-   Mesh m=meshes[11];
+   Mesh m=meshes[11];piece(out,11);
    var mat=root.m_252922_();var normal=root.m_252943_();
    float flutter=.012f*(float)sin(fanTime*.115f);
    for(int i=0,j=0,t=0;i<m.weight.length;i++,j+=8,t+=6){
@@ -752,6 +777,7 @@ public final class FinestFashion {
   }
   void legs(PoseStack.Pose root,VertexConsumer out,int light,float stride,float speed,AbstractClientPlayer who){
    Mesh m=outfitMesh(12);if(Wardrobe.current!=null)m=Wardrobe.current.single(12,m);
+   piece(out,12);
    var mat=root.m_252922_();var nm=root.m_252943_();
    boolean sit=who.m_20159_(),swim=who.m_6067_()||who.m_21255_();
    float stepStrength=(sit||swim)?0:clamp(speed*1.6f,0,1);
@@ -803,6 +829,7 @@ public final class FinestFashion {
       mesh=Wardrobe.current.single(k+7,mesh);
       out=buffers.m_6299_(Wardrobe.current.replaces(k+7)?Wardrobe.current.surface(k+7):crimsonFabric);
      }
+     piece(out,-1);
      float[] v=mesh.v;
     for(int j=0,t=0;j<v.length;j+=8,t+=6){
      float x=v[j],y=v[j+1],z=v[j+2];
@@ -832,6 +859,26 @@ public final class FinestFashion {
   float wind,walk,raise,lean,step,drift;
   @Override public void m_6494_(PoseStack stack,MultiBufferSource buffers,int light,AbstractClientPlayer who,float stride,float speed,float partial,float time,float yaw,float pitch){
    if(!masked||who!=Minecraft.m_91087_().f_91074_)return;
+   if(!Atelier.on){paint(stack,buffers,light,who,stride,speed,partial,time);return;}
+   // Shadow passes and mirrors show the same moment again. Then the finished outfit is reused.
+   Object moment=moment(light,who,stride,speed,partial,time);
+   if(!moment.equals(loom.key)){
+    loom.clear();
+    paint(new PoseStack(),loom,light,who,stride,speed,partial,time);
+    loom.sew();
+    loom.key=moment;
+   }
+   loom.draw(stack.m_85850_(),buffers);
+  }
+  final Loom loom=new Loom();
+  /** Everything the pose of a frame depends on. */
+  private Object moment(int light,AbstractClientPlayer who,float stride,float speed,float partial,float time){
+   float[] a=new float[7*6+6];int n=0;
+   for(int i=0;i<7;i++){ModelPart q=parts[i];a[n++]=q.f_104200_;a[n++]=q.f_104201_;a[n++]=q.f_104202_;a[n++]=q.f_104203_;a[n++]=q.f_104204_;a[n++]=q.f_104205_;}
+   a[n++]=stride;a[n++]=speed;a[n++]=partial;a[n++]=time;a[n++]=Events.motion.beat;a[n]=light;
+   return java.util.List.of(who,Wardrobe.worn(),Wardrobe.state(),java.nio.FloatBuffer.wrap(a));
+  }
+  private void paint(PoseStack stack,MultiBufferSource buffers,int light,AbstractClientPlayer who,float stride,float speed,float partial,float time){
    VertexConsumer buf=buffers.m_6299_(silk);
 
 
@@ -972,6 +1019,12 @@ public final class FinestFashion {
   {hanging.m_252781_(new org.joml.Quaternionf().rotationX((float)PI));}
   /** One straight arm in the pose vanilla gives its first-person arm. Ribbons hang down the screen. */
   void firstPerson(PoseStack stack,MultiBufferSource buffers,int light,AbstractClientPlayer who,int slot){
+   if(!Atelier.on){hand(stack,buffers,light,who,slot);return;}
+   // The hanging pose is fixed to the screen, so the arm is collected in place and drawn unmoved.
+   sleeve.clear();hand(stack,sleeve,light,who,slot);sleeve.sew();sleeve.draw(new PoseStack().m_85850_(),buffers);
+  }
+  final Loom sleeve=new Loom();
+  private void hand(PoseStack stack,MultiBufferSource buffers,int light,AbstractClientPlayer who,int slot){
    float partial=clamp(Minecraft.m_91087_().m_91296_(),0,1),side=slot==3?1:-1;
    amount=soft=0;
    fanTime=who.f_19797_+partial;
@@ -996,12 +1049,29 @@ public final class FinestFashion {
   }
   void panel(int slot,Mesh mesh,PoseStack.Pose pose,PoseStack.Pose base,VertexConsumer out,int light,boolean closed,Wardrobe.Part custom){
    if(custom!=null&&slot==5&&Wardrobe.current.couture){Events.motion.flow.gown(this,custom,pose,base,out,light);return;}
-   float[] v=mesh.v;
+   if(out instanceof Loom.Strand s){
+    s.slot(slot);
+    // The fur stole measures the skirt while it is posed, and stars are written one by one.
+    if(!(custom!=null&&custom.twinkle)&&!(furOn()&&(slot==5||slot==8))){
+     var bolt=s.reserve(mesh,light,closed?.75f:0);
+     Dress d=hand(bolt.data,slot==3||slot==4);
+     Matrix4f m=new Matrix4f(pose.m_252922_()),bm=base==null?null:new Matrix4f(base.m_252922_());
+     Matrix3f k=new Matrix3f(pose.m_252943_()),bk=base==null?null:new Matrix3f(base.m_252943_());
+     s.later(()->d.pose(slot,mesh,m,k,bm,bk,custom));
+     return;
+    }
+   }
+   pose(slot,mesh,pose.m_252922_(),pose.m_252943_(),base==null?null:base.m_252922_(),base==null?null:base.m_252943_(),custom);
+   if(custom!=null&&custom.twinkle)emitStars(mesh,out,light);
+   else emit(mesh,out,light,closed?.75f:0);
+  }
+  /** Bends one panel into its place. The result is left in temp. */
+  private void pose(int slot,Mesh mesh,Matrix4f mat,Matrix3f nm,Matrix4f baseMat,Matrix3f baseNormal,Wardrobe.Part custom){
+   float[] v=!woven?mesh.v:mesh.cut.v;
    float trail=this.trail,trainLag=this.trainLag,midTurn=this.midTurn,hemTurn=this.hemTurn,topTurn=this.topTurn,lateral=this.lateral,sideLag=this.sideLag;
    if(custom!=null){
     trainLag=trail=custom.depth;topTurn=midTurn=hemTurn=custom.yaw;lateral=sideLag=custom.shift;
    }
-   Matrix4f mat=pose.m_252922_();Matrix3f nm=pose.m_252943_();
    boolean fittedCap=slot==1&&custom==null&&Wardrobe.current!=null&&Wardrobe.current.winter&&(Wardrobe.state()&Wardrobe.HAT)!=0;
    for(int i=0,j=0,t=0;j<v.length;i++,j+=8,t+=6){
     float x=v[j],y=v[j+1],z=v[j+2],w=mesh.weight[i];
@@ -1047,14 +1117,14 @@ public final class FinestFashion {
      float nx=v[j+5],ny=v[j+6],nz=v[j+7];
      if(soft>0&&blend<1&&relax[slot-3]){
       float h=max(0,y-.1f);
-      base.m_252922_().transformPosition(x-inset+side*h*.041f,y-h*.034f,z-h*(.13f+.015f*(float)sin(fanTime*.09f)),other);
+      baseMat.transformPosition(x-inset+side*h*.041f,y-h*.034f,z-h*(.13f+.015f*(float)sin(fanTime*.09f)),other);
       float scale=.48f;
       p.x+=(other.x-p.x)*scale;p.y+=(other.y-p.y)*scale;p.z+=(other.z-p.z)*scale;
-      base.m_252943_().transform(nx,ny,nz,other);
+      baseNormal.transform(nx,ny,nz,other);
       n.x+=(other.x-n.x)*scale;n.y+=(other.y-n.y)*scale;n.z+=(other.z-n.z)*scale;
      }
      if(blend>0){
-      armVertex(x*16-side*5.95f,y*16,z*16,nx,ny,nz,w,base);
+      armVertex(x*16-side*5.95f,y*16,z*16,nx,ny,nz,w,baseMat,baseNormal);
       p.x+=(armPoint.x-p.x)*blend;p.y+=(armPoint.y-p.y)*blend;p.z+=(armPoint.z-p.z)*blend;
       n.x+=(armNormal.x-n.x)*blend;n.y+=(armNormal.y-n.y)*blend;n.z+=(armNormal.z-n.z)*blend;
      }
@@ -1064,7 +1134,7 @@ public final class FinestFashion {
       float outward=side*(.36f+.115f*k+flutter)+custom.shift*.38f;
       float lag=custom.depth*.81f-.12f-.18f*blend-.14f*k;
       float dy=ribbonLength/(float)sqrt(1+outward*outward+lag*lag);
-      base.m_252943_().transform(outward*dy,dy,lag*dy,other);
+      baseNormal.transform(outward*dy,dy,lag*dy,other);
       p.x+=other.x;p.y+=other.y;p.z+=other.z;
      }
     }else if(slot==9&&custom!=null){
@@ -1074,17 +1144,17 @@ public final class FinestFashion {
      float side=x<0?-1:1;
      Vector3f[] a=anchors[x<0?1:0];
      float ax=x*16-side*5.95f,ay=y*16-4.95f,az=z*16;
-     base.m_252922_().transformPosition(x,y,z,other);
+     baseMat.transformPosition(x,y,z,other);
      p.x=mix(p.x,other.x+a[0].x+ax*a[1].x+ay*a[2].x+az*a[3].x,bind);
      p.y=mix(p.y,other.y+a[0].y+ax*a[1].y+ay*a[2].y+az*a[3].y,bind);
      p.z=mix(p.z,other.z+a[0].z+ax*a[1].z+ay*a[2].z+az*a[3].z,bind);
      float nx=v[j+5],ny=v[j+6],nz=v[j+7];
-     base.m_252943_().transform(nx,ny,nz,other);
+     baseNormal.transform(nx,ny,nz,other);
      n.x=mix(n.x,other.x+16*(nx*a[1].x+ny*a[2].x+nz*a[3].x),bind);
      n.y=mix(n.y,other.y+16*(nx*a[1].y+ny*a[2].y+nz*a[3].y),bind);
      n.z=mix(n.z,other.z+16*(nx*a[1].z+ny*a[2].z+nz*a[3].z),bind);
      float swing=w*(1-.63f*bind);
-     base.m_252943_().transform(swing*(custom.shift*.12f+wind*.085f),
+     baseNormal.transform(swing*(custom.shift*.12f+wind*.085f),
         -swing*(abs(custom.depth)*.04f+step*.09f),swing*(.093f*custom.depth+.052f*walk),other);
      p.x+=other.x;p.y+=other.y;p.z+=other.z;
     }else if(w>0){
@@ -1153,8 +1223,8 @@ public final class FinestFashion {
        tilt=pitch*rear;
       }
       if(furOn()&&(slot==5||slot==8))skirtPoint(x+w*dx,y+w*dy,z+w*dz);
-      if(!Events.wearingGrand()&&!Events.crimson)base.m_252943_().transform(v[j+5]+theta*v[j+7]*w,v[j+6]-(pull*v[j+7]+lateral*v[j+5])*1.14f*w,v[j+7]-theta*v[j+5]*w,armNormal);
-      else base.m_252943_().transform(v[j+5]+yawAmount*v[j+7],v[j+6]-((pull*v[j+7]+lateral*v[j+5])*1.14f*w*(1-ease((z+.23f)/.36f))+tilt*v[j+7]),v[j+7]-yawAmount*v[j+5]+tilt*v[j+6],armNormal);
+      if(!Events.wearingGrand()&&!Events.crimson)baseNormal.transform(v[j+5]+theta*v[j+7]*w,v[j+6]-(pull*v[j+7]+lateral*v[j+5])*1.14f*w,v[j+7]-theta*v[j+5]*w,armNormal);
+      else baseNormal.transform(v[j+5]+yawAmount*v[j+7],v[j+6]-((pull*v[j+7]+lateral*v[j+5])*1.14f*w*(1-ease((z+.23f)/.36f))+tilt*v[j+7]),v[j+7]-yawAmount*v[j+5]+tilt*v[j+6],armNormal);
      }else if(custom!=null){
       // Flexible panels blend out of a fixed head or shoulder anchor into body space.
       float flutter=custom.flutter*(wind+.5f*walk);
@@ -1189,16 +1259,14 @@ public final class FinestFashion {
        }
       }
      }
-     base.m_252922_().transformPosition(x+dx,y+dy,z+dz,other);
+     baseMat.transformPosition(x+dx,y+dy,z+dz,other);
      p.x+=(other.x-p.x)*w;p.y+=(other.y-p.y)*w;p.z+=(other.z-p.z)*w;
-     if(slot!=5&&slot!=8&&slot<13)base.m_252943_().transform(v[j+5],v[j+6],v[j+7],armNormal);
+     if(slot!=5&&slot!=8&&slot<13)baseNormal.transform(v[j+5],v[j+6],v[j+7],armNormal);
      n.x+=(armNormal.x-n.x)*w;n.y+=(armNormal.y-n.y)*w;n.z+=(armNormal.z-n.z)*w;
     }
     n.normalize();
     temp[t]=p.x;temp[t+1]=p.y;temp[t+2]=p.z;temp[t+3]=n.x;temp[t+4]=n.y;temp[t+5]=n.z;
    }
-   if(custom!=null&&custom.twinkle)emitStars(mesh,out,light);
-   else emit(mesh,out,light,closed?.75f:0);
   }
   // Each star is a four-quad inlay. Pulse its tint and light floor together,
   // leaving the underlying fabric, normal lighting and shadow passes intact.
@@ -1217,7 +1285,10 @@ public final class FinestFashion {
     }
    }
   }
+  /** The body part being drawn, or -1 for things held in a hand. */
+  private void piece(VertexConsumer out,int slot){if(out instanceof Loom.Strand s)s.slot(slot);}
   void emit(Mesh mesh,VertexConsumer out,int light,float offset){
+   if(out instanceof Loom.Strand s){s.mesh(mesh,temp,light,offset);return;}
    float[] v=mesh.v;
    for(int i:mesh.index){
     int t=i*6,j=i*8;

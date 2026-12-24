@@ -5,7 +5,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.renderer.*;
-import net.minecraft.resources.ResourceLocation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import static dev.finestfashion.FinestFashion.*;
 import static java.lang.Math.max;
@@ -104,8 +103,9 @@ final class Wardrobe {
             if(rope!=null)for(Part p:parts)p.wrap=(p.slot==3||p.slot==4)&&(p.on&OUTER)!=0;
             if(in.read()!=-1)throw new IOException("Trailing data for "+id);
         }catch(IOException e){throw new UncheckedIOException(e);}
-        var tex=new ResourceLocation("finest_fashion","wardrobe/"+id+".png");
-        solid=RenderType.m_110458_(tex);transparent=RenderType.m_110473_(tex);
+        var sheet=Atelier.sheet("wardrobe/"+id+".png",Atelier.letters(id));
+        for(Part p:parts)if(p.alpha)sheet.sheer(p.mesh);
+        solid=sheet.solid;transparent=sheet.glass;
     }
     /** Seraphina wears the fur stole in black. */
     static boolean noir(){return Events.crimson&&current!=null&&current.empress;}

@@ -90,7 +90,9 @@ final class Menu extends Screen {
             });
         }
         y+=22*((BITS.length+2)/2)+4;
-        button("Done",x,y,244,this::m_7379_);
+        button("Done",x,y,121,this::m_7379_);
+        Button look=button("",x+123,y,121,()->Atelier.turn(!Atelier.on));
+        updates.add(()->look.m_93666_(Component.m_237113_(Atelier.on?"Look: Atelier":"Look: Classic")));
         refresh();
     }
     static final String[] TRAINS={"Practical","Extended","Runway"},HOODS={"Raised","Lowered","Removed"};

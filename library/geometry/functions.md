@@ -117,13 +117,15 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 
 ## build.py
 
-* L17 to 18 — `states(couture)`
-* L19 to 20 — `read(p)`
-* L21 to 23 — `valid(name)`
-* L24 to 25 — `mask(keys, flags=FLAGS)`
-* L26 to 37 — `templates()`
-* L54 to 190 — `make(file)`
-* L192 to 207 — `export(file, directory)`
+* L18 to 19 — `states(couture)`
+* L20 to 21 — `read(p)`
+* L22 to 24 — `valid(name)`
+* L25 to 26 — `mask(keys, flags=FLAGS)`
+* L27 to 38 — `templates()`
+* L55 to 78 — `load(file)`
+* L80 to 82 — `fabrics(file)`
+* L84 to 200 — `make(file)`
+* L202 to 217 — `export(file, directory)`
 
 ## celestial.py
 
@@ -497,6 +499,10 @@ Line numbers refer to the accompanying Python sources. Rerun component_index.py 
 * L168 to 168 — `stole()`
 * L169 to 169 — `leafs()`
 * L170 to 170 — `grip()`
+
+## surfaces.py
+
+* L18 to 31 — `letters(materials, named=None)`
 
 ## winter.py
 

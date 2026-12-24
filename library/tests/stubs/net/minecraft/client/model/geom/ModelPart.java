@@ -1,1 +1,1 @@
-package net.minecraft.client.model.geom; public class ModelPart{public boolean f_233556_;public void m_104299_(com.mojang.blaze3d.vertex.PoseStack s){}}
+package net.minecraft.client.model.geom; public class ModelPart{public boolean f_233556_;public float f_104200_,f_104201_,f_104202_,f_104203_,f_104204_,f_104205_;public void m_104299_(com.mojang.blaze3d.vertex.PoseStack s){}}

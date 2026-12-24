@@ -16,6 +16,7 @@ Read [current state](history/current-state.md) first. Choose a task below. Paths
 | Hair | [Lock geometry](design/hair-fundamentals.md), [fringe](design/seamless-bangs.md), [updos](design/hair-updos.md) |
 | Accessories | [Folding fan](design/fans.md), [fur and stoles](design/fur-and-stoles.md), [headwear, jewelry and ribbons](design/headwear-jewelry-and-ribbons.md), [lace](design/lace-and-transparency.md) |
 | Generator | [Full schema](technical/AUTHORING.md), [binary format](technical/geometry-and-format.md), [atlas and budget](technical/materials-and-performance.md) |
+| Drawing, fabric lighting, shadows, speed | [Atelier rendering](technical/atelier-rendering.md) |
 | Animation | [Runtime](technical/runtime-and-motion.md), [fit diagnostics](troubleshooting/fit-and-motion.md), [neck gap](troubleshooting/body-foundation.md) |
 | Release | [Checks](workflow/qa.md), [validation history](technical/VALIDATION.md), [log policy](../build-log/README.md) |
 

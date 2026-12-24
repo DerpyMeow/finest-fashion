@@ -7,6 +7,7 @@ import numpy as np
 from .core import obj,join,Mesh
 from .patterns import patterns
 from .materials import atlas
+from .surfaces import letters
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'baseline/Rudbeckia-VV1.4-Forge-1.20.1.jar'
 BONES=dict(face=0,head=1,body=2,left=3,right=4,skirt=5,fringe=6,hair=7,overskirt=8,capelet=9,boots=12,fan=16,handle=17,rope=18,hood=19)
@@ -51,9 +52,9 @@ class Panel:
         return (struct.pack('>BBBB7fii',self.bone|self.effect,self.on,self.off,int(self.transparent),
                 *self.motion,len(v),len(self.mesh.faces))+v.astype('>f4').tobytes()+self.mesh.faces.astype('>u2').tobytes())
 
-def make(file):
-    file=Path(file).resolve()
-    spec=read(file);name=valid(spec['id'])
+def load(file):
+    """A recipe with its character filled in."""
+    spec=read(file)
     if "character" in spec:
         who=valid(spec.pop("character"))
         profile=read(ROOT/"characters"/(who+".json"))
@@ -74,10 +75,19 @@ def make(file):
         spec["replace"]=list(dict.fromkeys(profile["replace"]+spec["replace"]))
         spec["profiles"]=profile["profiles"]|spec.get("profiles",{})
         if len(spec["materials"])!=16 or next(iter(mats))!="portrait":raise ValueError("Face profile requires a 4x4 atlas")
+    return spec
+
+def fabrics(file):
+    spec=load(file)
+    return letters(spec['materials'],spec.get('surfaces'))
+
+def make(file):
+    file=Path(file).resolve()
+    spec=load(file);name=valid(spec['id'])
     controls=spec.pop('controls',None)
     if controls not in (None,'couture'):raise ValueError('Unknown controls '+str(controls))
     couture=controls=='couture';flags=COUTURE if couture else FLAGS
-    unknown=spec.keys()-{'id','materials','tile','replace','defaults','profiles','anchors','pieces','fur_grip','budget','notes'}
+    unknown=spec.keys()-{'id','materials','tile','replace','defaults','profiles','anchors','pieces','fur_grip','budget','notes','surfaces'}
     if unknown:raise ValueError('Unknown outfit keys '+str(unknown))
     png,uv=atlas(spec['materials'],spec.get('tile',256))
     profiles=read(ROOT/'presets/motion.json')|spec.get('profiles',{})

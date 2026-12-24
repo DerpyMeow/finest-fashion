@@ -1,0 +1,1 @@
+package net.minecraft.server.packs.resources; public interface ResourceProvider{default java.io.InputStream m_215595_(net.minecraft.resources.ResourceLocation l)throws java.io.IOException{return null;}}

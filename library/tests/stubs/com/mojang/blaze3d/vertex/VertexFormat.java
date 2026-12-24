@@ -1,0 +1,1 @@
+package com.mojang.blaze3d.vertex; public class VertexFormat{public enum Mode{QUADS}public int m_86020_(){return 0;}public com.google.common.collect.ImmutableList<String> m_166911_(){return null;}public com.google.common.collect.ImmutableList<VertexFormatElement> m_86023_(){return null;}}

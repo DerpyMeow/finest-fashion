@@ -4,7 +4,7 @@ import argparse, hashlib, json, os, subprocess, tempfile, sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
-from generators.build import ROOT,BASE,make,export
+from generators.build import ROOT,BASE,make,export,fabrics
 import foundation
 SHA='7b87a6ebb50a1e9671de2ce42e1f1cacb8f47703d5866cfb162bfc9044dff0f9'
 GALA=('sapphire','porcelain','rosempress')
@@ -36,14 +36,14 @@ def compile_sources(work,legacy=False):
 
 def baked(file):
     name,data,png,parts,budget=make(file)
-    return name,data,png,len(parts),budget
+    return name,data,png,len(parts),budget,fabrics(file)
 def collect(files):
     content={}
     # Recipes are independent and seeded, so they bake side by side in a fixed order.
     with ProcessPoolExecutor(min(4,len(files))) as pool:results=list(pool.map(baked,files))
-    for name,data,png,parts,budget in results:
+    for name,data,png,parts,budget,cloth in results:
         if name in content:raise ValueError('Duplicate outfit '+name)
-        content[name]=data,png
+        content[name]=data,png,cloth
         print(f'{name}   {parts} panels   up to {budget:,} generated quads before inherited meshes',flush=True)
     return content
 
@@ -60,12 +60,13 @@ def package(content,classes,dest,frozen=False):
     if any(k.endswith('.class') or k.startswith('assets/finest_fashion/wardrobe/') for k in entries):
         raise ValueError('Generated wardrobe and compiled classes must stay outside resources')
     for f in (classes/'dev/finestfashion').glob('*.class'):
-        if f.stem.split('$')[0] in ('FinestFashion','Wardrobe','Menu','Couture'):
+        if f.stem.split('$')[0] in ('FinestFashion','Wardrobe','Menu','Couture','Atelier','Loom','Shade','Weave','Hands'):
             assert f.read_bytes()[:8]==bytes.fromhex('cafebabe0000003d')
             entries[f.relative_to(classes).as_posix()]=f.read_bytes()
     directory='assets/finest_fashion/wardrobe/'
     entries[directory+'index.txt']=''.join(i+'\n' for i in content).encode()
-    for name,(data,png) in content.items():
+    entries[directory+'surfaces.txt']=''.join(f'{cloth} {name}\n' for name,(_,_,cloth) in content.items()).encode()
+    for name,(data,png,_) in content.items():
         entries[directory+name+'.bin']=data
         entries[directory+name+'.png']=png
     dest.parent.mkdir(parents=True,exist_ok=True)
@@ -77,15 +78,17 @@ def package(content,classes,dest,frozen=False):
                 z.writestr(info,value,compress_type=ZIP_DEFLATED,compresslevel=6)
         with ZipFile(jar) as z:
             if z.testzip() or any(z.read(k)!=v for k,v in entries.items()):raise ValueError('Corrupt output')
-            required=['FinestFashion.class','Wardrobe.class','Wardrobe$Part.class','Menu.class','Couture.class']
+            required=['FinestFashion.class','Wardrobe.class','Wardrobe$Part.class','Menu.class','Couture.class','Atelier.class','Loom.class','Shade.class','Weave.class','Hands.class']
             for f in required:z.getinfo('dev/finestfashion/'+f)
+            for f in ('json','vsh','fsh'):z.getinfo('assets/finest_fashion/shaders/core/fabric.'+f)
         os.replace(jar,dest)
     print('Built',dest,flush=True)
     return dest
 
 def launch(jar,cl,folder,cls,*options):
     folder.mkdir(exist_ok=True)
-    java('-Xverify:all','-ea',*options,'-cp',os.pathsep.join(map(str,[jar,cl])),('dev.rubydress.' if cl.name=='legacy' else 'dev.finestfashion.')+cls,cwd=folder)
+    # The checks describe the classic path. AtelierCheck compares the other one with it.
+    java('-Xverify:all','-ea','-Dfinest_fashion.classic=true',*options,'-cp',os.pathsep.join(map(str,[jar,cl])),('dev.rubydress.' if cl.name=='legacy' else 'dev.finestfashion.')+cls,cwd=folder)
 def together(jobs):
     """Independent checks, each in its own folder. The first failure still stops the release."""
     with ThreadPoolExecutor(4) as pool:
@@ -128,7 +131,7 @@ def main():
             foundation.check()
             content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json",ROOT/"outfits/sv1/empress.json",ROOT/"outfits/rc1/couturiere.json",*(ROOT/f"outfits/to1/{n}.json" for n in GALA)]);cl=compile_sources(work)
             jar=package(content,cl,work/'candidate.jar')
-            jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'menu','MenuCheck'),(launch,jar,cl,work/'arm','ArmCheck')]
+            jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'menu','MenuCheck'),(launch,jar,cl,work/'arm','ArmCheck'),(launch,jar,cl,work/'atelier','AtelierCheck')]
             if 'winter' in content:jobs.append((launch,jar,cl,work/'winter','WinterWardrobeTest'))
             if 'rose' in content:jobs.append((launch,jar,cl,work/'rose','RoseCheck'))
             if 'emerald' in content:jobs.append((launch,jar,cl,work/'emerald','PenelopeCheck'))

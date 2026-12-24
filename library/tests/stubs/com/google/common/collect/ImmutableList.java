@@ -1,0 +1,1 @@
+package com.google.common.collect; public abstract class ImmutableList<E> extends java.util.AbstractList<E>{public ImmutableList<E> subList(int a,int b){throw new UnsupportedOperationException();}public boolean equals(Object o){return super.equals(o);}}

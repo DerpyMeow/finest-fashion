@@ -28,6 +28,7 @@ The models follow your normal player movement, so they walk, turn, crouch, swim 
 - **Moving fabric and hair.** Skirts, ribbons and long hair sway, trail and settle as you move.
 - **Natural poses.** She lifts her skirt when sprinting and holds her fan up while you walk.
 - **Living faces.** Each character has her own portrait, and she blinks.
+- **Fabrics with character.** Satin, velvet, fur, hair, metal and pearls each catch the light in their own way, and soft shadows lie between the layers. No shader pack is needed, and outfits stay smooth with one.
 - **Folding fans.** The aristocratic outfits have a fan with four poses: closed, open, covering the face and waving.
 - **Mix of options.** Change the skirt length on every outfit and the hairstyle on most. Gloves, outerwear, headwear, veils and pendants are available where they suit the look.
 - **Wrist rope.** The Accused Duchess has an optional decorative rope with its own pose. It is only visual.
@@ -79,12 +80,13 @@ Some options do nothing on outfits that don't have that item. The menu grays the
 
 1. Install Forge 47 for Minecraft 1.20.1.
 2. Close Minecraft and remove any older version of this mod, including ones named Manhwa Wardrobe or Rudbeckia.
-3. Put [Finest-Fashion.jar](latest-jar/Finest-Fashion.jar) in your `mods` folder.
+3. Put [Finest-Fashion-Atelier.jar](latest-jar/Finest-Fashion-Atelier.jar) in your `mods` folder. Never keep two versions of the mod there.
 4. Start the game, join a world and press **K** or **O**.
 
 ## Good to know
 
 - Only you can see your outfit. Other players see your normal skin, and servers don't need the mod.
+- This is the experimental Atelier edition. **Look** in the menu switches between Atelier and Classic, the previous look. The previous release is kept in [other/atelier-baseline](other/atelier-baseline).
 - Your choices last until you leave the world.
 - The menu is a simple first version.
 - Pieces can't be mixed between outfits yet.

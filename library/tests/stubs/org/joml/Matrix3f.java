@@ -1,1 +1,1 @@
-package org.joml; public class Matrix3f { public Vector3f transform(float x,float y,float z,Vector3f v){v.x=x;v.y=y;v.z=z;return v;} }
+package org.joml; public class Matrix3f implements Matrix3fc { public Matrix3f(){} public Matrix3f(Matrix3fc o){} public Vector3f transform(float x,float y,float z,Vector3f v){v.x=x;v.y=y;v.z=z;return v;} }

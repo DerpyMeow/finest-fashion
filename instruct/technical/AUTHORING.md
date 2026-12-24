@@ -14,6 +14,7 @@ The top-level `id` and every piece ID use lowercase ASCII letters, numbers and u
 | defaults | Active switches on first use |
 | replace | Slots whose inherited geometry is removed |
 | profiles / anchors | Optional additions or overrides for the named presets |
+| surfaces | Optional fabric per material name for the lighting, for example {"cloth": "velvet"}. See atelier-rendering.md |
 | fur_grip | True selects the built-in Crimson fur wrap and its two-hand grip when outer is active |
 | budget | Maximum visible generated quads over switch combinations, default 65,000, upper limit 250,000. Inherited meshes are separate |
 | notes | Optional design comments |

@@ -1,0 +1,1 @@
+package net.minecraftforge.client.event; public class RegisterShadersEvent{public net.minecraft.server.packs.resources.ResourceProvider getResourceProvider(){return null;}public void registerShader(net.minecraft.client.renderer.ShaderInstance s,java.util.function.Consumer<net.minecraft.client.renderer.ShaderInstance> c){}}
