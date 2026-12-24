@@ -59,7 +59,9 @@ final class Mail {
             case START->{
                 // The first visit to this world: the wardrobe the player brings along.
                 if(book.find(id)==null){var t=book.trunk(id);Look l=Look.parse(m.text,true);if(l!=null){if(l.custom())t.save(l);else t.adjust(l);t.worn=Trunk.key(l);}book.m_77762_();}
-                send(p,id,TRUNK,0,book.trunk(id));
+                send(p,id,TRUNK,0,book.trunk(id));announce(p,book.trunk(id));
+                // Now the player's side is ready for the others as well. Anything sent earlier would be lost while the world loads.
+                for(var q:p.f_8924_.m_6846_().m_11314_()){var o=book.find(q.m_20148_());if(q!=p&&o!=null&&!o.worn.isEmpty())line.send(PacketDistributor.PLAYER.with(()->p),new Down(WORN,q.m_20148_(),0,worn(o)));}
             }
             case WEAR->{
                 var t=book.trunk(id);
@@ -93,9 +95,6 @@ final class Mail {
             if(!(e.getEntity() instanceof ServerPlayer p))return;
             var book=Chronicle.of(p.f_8924_);var mine=book.find(p.m_20148_());
             if(mine!=null)announce(p,mine);
-            if(!here(p))return;
-            // The player asks for the own wardrobe as soon as it is ready. The others are shown at once.
-            for(var q:p.f_8924_.m_6846_().m_11314_()){var t=book.find(q.m_20148_());if(q!=p&&t!=null&&!t.worn.isEmpty())line.send(PacketDistributor.PLAYER.with(()->p),new Down(WORN,q.m_20148_(),0,worn(t)));}
         }
         @SubscribeEvent public static void leave(PlayerEvent.PlayerLoggedOutEvent e){
             if(!(e.getEntity() instanceof ServerPlayer p))return;

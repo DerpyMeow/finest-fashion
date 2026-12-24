@@ -21,7 +21,7 @@ import static java.lang.Math.*;
 
 @Mod("finest_fashion")
 public final class FinestFashion {
- public FinestFashion(){Mail.open();}
+ public FinestFashion(){Mail.open();Mannequin.register();}
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
  public static final class Setup {
   @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){e.register(Events.open);e.register(Events.before);e.register(Events.next);}
@@ -592,6 +592,13 @@ public final class FinestFashion {
    float s=bind();
    if(Wardrobe.current.coat)wrist(i,0,11.10f,0,pose,root);else wrist(i,KNOT_X*s,KNOT_Y,KNOT_Z*s,pose,root);
   }
+  /** The frame of a hand: where it is, and what became of the three directions of the resting arm. */
+  private void palm(int i,PoseStack.Pose pose,PoseStack.Pose root){
+   float side=i==0?1:-1;Vector3f q=knots[i],o=new Vector3f(),x=new Vector3f(),y=new Vector3f(),z=new Vector3f();
+   wrist(i,0,11.4f,0,pose,root);o.set(q);wrist(i,-side,11.4f,0,pose,root);q.sub(o,x);wrist(i,0,12.4f,0,pose,root);q.sub(o,y);wrist(i,0,11.4f,1,pose,root);q.sub(o,z);
+   if(Avatar.at.palms[i]==null)Avatar.at.palms[i]=new Matrix4f();
+   Avatar.at.palms[i].set(x.x*16,x.y*16,x.z*16,0,y.x*16,y.y*16,y.z*16,0,z.x*16,z.y*16,z.z*16,0,o.x,o.y,o.z,1);
+  }
   /** Where a point of the sleeve ends up. in: distance from the arm's own axis towards the body. */
   private void wrist(int i,float in,float high,float deep,PoseStack.Pose pose,PoseStack.Pose root){
    float side=i==0?1:-1;
@@ -984,6 +991,7 @@ public final class FinestFashion {
     paint(new PoseStack(),loom,light,who,stride,speed,partial,time);
     loom.sew();
     loom.clear(5.4f*lean,Avatar.at.gait.pitch,who.crouching);
+    if(Avatar.at.gait.pose!=0)loom.aside();
     loom.key=moment;
    }
    loom.draw(stack.m_85850_(),buffers);
@@ -1106,6 +1114,7 @@ public final class FinestFashion {
      try{parts[k].m_104299_(stack);}finally{gait.release(parts[k],k-3);}
      stack.m_252880_((k==3?-5:5)/16f,-2/16f,0);
      prepareArm(k-3);
+     if(Avatar.at.palms!=null)palm(k-3,stack.m_85850_(),chest);
      if(kit!=null&&kit.rope!=null&&tie>0)knot(k-3,stack.m_85850_(),chest);
      if(Events.wearingStole()||shoulderLace||flow!=null)anchor(k-3,stack.m_85850_(),chest);
      buf=buffers.m_6299_(Events.crimson?crimsonFabric:silk);

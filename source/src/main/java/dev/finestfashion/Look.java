@@ -43,6 +43,8 @@ public final class Look {
     int idle,walk,sprint,mood;
     /** Whether real equipment shows, and what the visor does. */
     boolean armor=true;int visor;
+    /** Who wears it: 0 somebody alive, 1 a wooden figure, 2 a wooden figure without any clothes. Never written down. */
+    int wood;
 
     static Look preset(String id){Look l=new Look();l.base=id;Catalog.Card c=Catalog.card(id);l.name=c.title();l.state=c.defaults();return l;}
     boolean custom(){return !id.isEmpty();}
@@ -52,7 +54,7 @@ public final class Look {
     Piece edit(String slot){return pieces.computeIfAbsent(slot,s->new Piece());}
     void tidy(){pieces.values().removeIf(Piece::plain);}
     boolean on(int bit){return (state&bit)!=0;}
-    Look copy(){return parse(text(),true);}
+    Look copy(){Look l=parse(text(),true);l.wood=wood;return l;}
     /** Outfit that supplies a component, or null if it is left off. */
     String source(String slot){Piece p=pieces.get(slot);return p==null||p.from==null?base:p.from.equals(NONE)?null:p.from;}
 
@@ -141,6 +143,6 @@ public final class Look {
         s.codePoints().filter(c->c>=32&&c!=127&&c!=0xa7&&!Character.isISOControl(c)&&Character.getType(c)!=Character.FORMAT).limit(most).forEach(b::appendCodePoint);
         return b.toString().strip();
     }
-    @Override public boolean equals(Object o){return o instanceof Look l&&l.text().equals(text());}
+    @Override public boolean equals(Object o){return o instanceof Look l&&l.wood==wood&&l.text().equals(text());}
     @Override public int hashCode(){return text().hashCode();}
 }

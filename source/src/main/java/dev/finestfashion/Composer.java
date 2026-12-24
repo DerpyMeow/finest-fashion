@@ -29,7 +29,7 @@ final class Composer {
     static volatile int age;
     static void forget(){synchronized(made){made.clear();age++;}}
     /** The parts of a look that decide its cut and color. Names and poses do not. */
-    static String key(Look l){Look k=l.copy();k.id="";k.name="";k.idle=k.walk=k.sprint=k.visor=k.pose=0;k.armor=true;k.state&=~Look.FAN;return k.text();}
+    static String key(Look l){Look k=l.copy();k.id="";k.name="";k.idle=k.walk=k.sprint=k.visor=k.pose=0;k.armor=true;k.state&=~Look.FAN;return l.wood==0?k.text():l.wood==2?"bare":"wood"+k.text();}
 
     /** The finished clothes, or null while they are being made. Presets come from here as well, because reading one takes a moment. */
     static Made get(Look look,boolean wait){return get(look,Gear.NONE,wait);}
@@ -49,6 +49,11 @@ final class Composer {
     }
     static Made make(Look l){return make(l,Gear.NONE);}
     static Made make(Look l,Gear gear){
+        if(l.wood==2){
+            Look k=Look.preset("accused");k.state=0;var all=new ArrayList<>(Timber.bare());var from=new IdentityHashMap<Part,String>();for(Part p:all)from.put(p,"accused");
+            return dressed(k,all,from,new HashSet<>(),gear);
+        }
+        if(l.wood==1)return compose(l,gear);
         if(!l.altered()&&gear.none()){
             if(l.base.equals("violet")||l.base.equals("crimson"))return new Made(null,Set.of());
             return new Made(Wardrobe.source(l.base),Set.of());
@@ -169,12 +174,14 @@ final class Composer {
         float x=v[c]-v[a],y=v[c+1]-v[a+1],z=v[c+2]-v[a+2],p=v[d]-v[b],q=v[d+1]-v[b+1],r=v[d+2]-v[b+2],i=y*r-z*q,j=z*p-x*r,k=x*q-y*p;return (float)Math.sqrt(i*i+j*j+k*k)/2;
     }
     private static Made compose(Look l,Gear gear){
+        var bark=new IdentityHashMap<Part,Boolean>();
         var list=new ArrayList<Part>();var dyes=new HashSet<Dye.Slot>();var origin=new IdentityHashMap<Part,String>();
         Look.Piece face=l.piece("face");String who=portrait(l);
         // One complexion for the whole figure, whoever the bodice was made for.
         int skin=face!=null&&face.dye.containsKey(2003)?face.dye.get(2003):-1;Catalog.Cloth own=null;
         for(var c:Catalog.entry(who).cloths.values())if(c.fabric()=='k')own=c;
         for(String slot:Look.SLOTS){
+            if(l.wood>0&&slot.equals("face")){Part q=Timber.face();list.add(q);origin.put(q,l.base);continue;}
             Look.Piece change=l.piece(slot);var chosen=pick(l,slot);
             if(chosen.isEmpty())continue;
             float[] middle=change!=null&&(change.size!=1||change.x!=0||change.y!=0||change.z!=0)?middle(chosen):null;
@@ -185,6 +192,10 @@ final class Composer {
                 Mesh rest=null;
                 for(var g:groups.entrySet()){
                     var c=g.getKey();Dye.Key key=null;
+                    if(l.wood>0&&c!=null&&c.fabric()=='k'){
+                        // Ears and scalp belong to a living head.
+                        if(p.slot<=1)continue;
+                        Part q=new Part(p,Timber.carved(g.getValue(),p.slot),Timber.WOOD.solid,true);list.add(q);bark.put(q,true);origin.put(q,l.source(slot));continue;}
                     if(c!=null){
                         if(slot.equals("face")){
                             int e=value(face,2001),lip=value(face,2002);
@@ -206,6 +217,7 @@ final class Composer {
                 if(rest!=null){Part q=new Part(p,rest,p.cloth,true);list.add(q);origin.put(q,slot.equals("face")?who:l.source(slot));}
             }
         }
+        if(l.wood>0){var more=Timber.joints(list,bark);more.addAll(Timber.body(l));for(Part q:more)origin.put(q,l.base);list.addAll(more);}
         return dressed(l,list,origin,dyes,gear);
     }
     private static int value(Look.Piece p,int k){return p==null?-1:p.dye.getOrDefault(k,-1);}

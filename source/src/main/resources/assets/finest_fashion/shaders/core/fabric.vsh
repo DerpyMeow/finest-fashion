@@ -27,13 +27,15 @@ flat out vec3 tint;
 
 void main() {
     gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
-    vertexDistance = fog_distance(ModelViewMat, IViewRotMat * Position, FogShape);
+    // Players arrive finished and the matrix does nothing. Wooden figures stay on the graphics card and are placed by it.
+    vec3 at = (ModelViewMat * vec4(Position, 1.0)).xyz;
+    vertexDistance = fog_distance(mat4(1.0), IViewRotMat * at, FogShape);
     shade = Color;
     lamp = texelFetch(Sampler2, UV2 / 16, 0);
     place = UV0;
-    facing = Normal;
+    facing = mat3(ModelViewMat) * Normal;
     // In the inventory everyone is seen straight on. In the world the eye is the origin.
-    sight = ProjMat[3][3] == 1.0 ? vec3(0.0, 0.0, 1.0) : -Position;
+    sight = ProjMat[3][3] == 1.0 ? vec3(0.0, 0.0, 1.0) : -at;
     cloth = UV1.x;
     // Leather, enamel and trims bring their own color beside the number of the cloth. Zero stands for none.
     int dyed = UV1.y & 65535;

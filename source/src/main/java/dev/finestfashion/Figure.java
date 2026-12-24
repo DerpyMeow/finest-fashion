@@ -14,10 +14,16 @@ final class Figure {
     int act;float stride,swing,oldSwing,yaw,oldYaw;private float drop,height,oldHeight;private int rest;
     /** What the head looks at, in degrees. */
     float look,nod;
+    /** A fixed pose of Gait while standing, a turned stand under the feet, and pictures of things in the hands. Only wooden figures use them. */
+    int pose;boolean stand;Mannequin.Setup show;
+    /** From the space of the figure to the place where she was drawn last. */
+    final org.joml.Matrix4f frame=new org.joml.Matrix4f();
+    /** Back to a living lady. */
+    void plain(){pose=0;stand=false;show=null;avatar.palms=null;avatar.gait.pose=0;}
     Figure(){Actor a=avatar.actor;a.player=null;a.ground=true;}
 
     void tick(){
-        Actor a=avatar.actor;a.age++;oldSwing=swing;oldYaw=yaw;oldHeight=height;
+        avatar.gait.pose=act==IDLE?pose:0;Actor a=avatar.actor;a.age++;oldSwing=swing;oldYaw=yaw;oldHeight=height;
         float v=act==WALK?.2158f:act==RUN||act==LEAP?.2806f:0;
         a.sprinting=act==RUN||act==LEAP;a.crouching=act==LOW;a.fighting=act==GUARD;if(act==TURN)yaw+=4.5f;a.yaw=yaw;
         double t=Math.toRadians(yaw);a.x-=Math.sin(t)*v;a.z+=Math.cos(t)*v;
@@ -28,7 +34,7 @@ final class Figure {
         float goal=Math.min(1,v*4);stride+=(goal-stride)*.4f;swing+=stride;
         if(avatar.dressed()){avatar.with(()->Events.motion.tick(a));avatar.gait.tick(avatar);}
     }
-    boolean ready(){return avatar.dressed()&&avatar.shown!=null&&avatar.look!=null&&Composer.key(avatar.shown).equals(Composer.key(avatar.look));}
+    boolean ready(){return avatar.dressed()&&avatar.finished();}
     /** The part of the renderer that draws gowns. All players share it, so its model is put back afterwards. */
     static Dress dress(){return Events.active.isEmpty()?null:Events.active.values().iterator().next();}
     /** Stands on the origin, looks towards +z at yaw 0, one unit is one block. */
@@ -41,9 +47,12 @@ final class Figure {
         s.m_85836_();
         try{
             pose(m,at,Math.min(1,stride),time);
-            s.m_252880_(0,oldHeight+(height-oldHeight)*partial-(avatar.actor.crouching?.125f:0),0);s.m_252781_(Axis.f_252436_.m_252977_(180-(oldYaw+(yaw-oldYaw)*partial)));s.m_85841_(-.9375f,-.9375f,.9375f);s.m_252880_(0,-1.501f,0);
+            s.m_252880_(0,oldHeight+(height-oldHeight)*partial-(avatar.actor.crouching?.125f:0)+(stand?Timber.RISE*.9375f/16:0),0);s.m_252781_(Axis.f_252436_.m_252977_(180-(oldYaw+(yaw-oldYaw)*partial)));s.m_85841_(-.9375f,-.9375f,.9375f);s.m_252880_(0,-1.501f,0);
+            frame.set(s.m_85850_().m_252922_());
+            if(stand)Timber.pedestal(s.m_85850_(),b,light);
             Avatar before=Avatar.at;avatar.load();
             try{d.show(s,b,light,avatar.actor,at,Math.min(1,stride),partial,time);}finally{before.load();}
+            if(show!=null&&avatar.palms!=null)Vitrine.items(show,avatar.palms,avatar.look,s,b,light,0);
         }finally{
             s.m_85849_();
             for(int i=0,j=0;i<m.length;i++){ModelPart q=m[i];q.f_104200_=keep[j++];q.f_104201_=keep[j++];q.f_104202_=keep[j++];q.f_104203_=keep[j++];q.f_104204_=keep[j++];q.f_104205_=keep[j++];}

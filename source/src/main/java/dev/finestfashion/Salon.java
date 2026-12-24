@@ -26,6 +26,8 @@ final class Salon extends Screen {
         default boolean gone(){return false;}
         /** Adds pages that only this guest has. */
         default void page(Salon s){}
+        /** Armor on display instead of real equipment. Returns where it ended. */
+        default float armor(Salon s,float x,float y,float w){return y;}
         default boolean figure(){return false;}
         default Object key(){return "self";}
         default void prepare(Figure f){}
@@ -38,7 +40,7 @@ final class Salon extends Screen {
     /** What stays when the salon closes. */
     static final class Session {
         Guest guest=SELF;Look draft;String clean="";final Deque<String> undo=new ArrayDeque<>(),redo=new ArrayDeque<>();String merge="";
-        int shelf,page;String slot="bodice",search="",mood="",who="";final Map<String,Float> scroll=new HashMap<>();Chamber.View view=new Chamber.View();int act;boolean started;
+        int shelf,page;String slot="bodice",search="",mood="",who="";final Map<String,Float> scroll=new HashMap<>();Chamber.View view=new Chamber.View();int act;boolean started,bare;
     }
     private static Session now=new Session();
     private static final Map<Object,Session> kept=new HashMap<>();
@@ -61,13 +63,19 @@ final class Salon extends Screen {
     @Override public boolean m_7043_(){return false;}
     @Override protected void m_7856_(){
         Chamber.prepare();if(figure==null)figure=new Figure();
-        if(!now.started){now.started=true;Look l=now.guest.look();take(l==null?Look.preset(Catalog.ids().get(0)):l);now.view.jump();}
-        figure.act=now.act;now.guest.prepare(figure);show();
+        if(!now.started){now.started=true;Look l=now.guest.look();take(l==null?Look.preset(Catalog.ids().get(0)):l);now.bare=l==null&&now.guest.figure();if(now.guest.figure())now.page=8;now.view.jump();}
+        figure.act=now.act;figure.plain();now.guest.prepare(figure);show();
     }
-    private void show(){figure.avatar.set=armor<0?null:Gear.suit(armor);figure.avatar.wear(now.draft);if(armor<0)figure.avatar.gear=Gear.NONE;}
+    private void show(){
+        if(now.guest.figure())armor=-1;
+        figure.avatar.set=armor<0?null:Gear.suit(armor);if(armor<0)figure.avatar.gear=Gear.NONE;if(armor<0&&now.guest.figure())now.guest.prepare(figure);
+        if(!now.guest.figure()){figure.avatar.wear(now.draft);return;}
+        // The same wood that stands in the world, never a living person.
+        Look k=now.bare?Vitrine.bare():now.draft.copy();if(!now.bare)k.wood=1;figure.avatar.wear(k);
+    }
     private static int armor=-1;
     @Override public void m_86600_(){
-        if(figure!=null)figure.tick();Minstrel.tick(!leaving);
+        if(figure!=null){if(armor<0&&now.guest.figure())now.guest.prepare(figure);figure.tick();}Minstrel.tick(!leaving);
         var p=f_96541_.f_91074_;if(p==null)return;
         // Danger comes first. The draft waits.
         if(p.f_20916_>0||p.m_21224_()){p.m_5661_(Component.m_237115_("finest_fashion.salon.interrupted"),true);m_7379_();}
@@ -84,16 +92,16 @@ final class Salon extends Screen {
     void change(String merge,Runnable work){
         String before=now.draft.text();work.run();now.draft.tidy();if(before.equals(now.draft.text()))return;
         if(merge.isEmpty()||!merge.equals(now.merge)){now.undo.push(before);while(now.undo.size()>200)now.undo.removeLast();}
-        now.merge=merge;now.redo.clear();show();
+        now.merge=merge;now.redo.clear();now.bare=false;show();
     }
-    private void step(Deque<String> from,Deque<String> to){if(from.isEmpty())return;to.push(now.draft.text());now.draft=Look.parse(from.pop(),true);now.merge="";dyeing="";show();Minstrel.sound(Minstrel.SILK);}
+    private void step(Deque<String> from,Deque<String> to){if(from.isEmpty())return;to.push(now.draft.text());now.draft=Look.parse(from.pop(),true);now.bare=false;now.merge="";dyeing="";show();Minstrel.sound(Minstrel.SILK);}
     /** Asks first if the draft would be lost. */
     private void guard(Runnable next){
         if(!dirty()){next.run();return;}
         ask("Unsaved changes","“"+l().name+"” has changes that are neither worn nor saved.",new String[]{"Save them","Continue without","Stay here"},i->{
             if(i==0)save(next);else if(i==1)next.run();});
     }
-    private void choose(Look l){guard(()->{take(l);show();Minstrel.sound(Minstrel.SILK);});}
+    private void choose(Look l){guard(()->{take(l);now.bare=false;show();Minstrel.sound(Minstrel.SILK);});}
     private void say(String s){toast=s;toasted=System.nanoTime();}
     private void save(Runnable then){
         if(!l().custom()){name("Save as a look of your own",l().name.equals(Catalog.card(l().base).title())?"My "+l().name:l().name,n->{Look c=l().copy();c.id=fresh();c.name=n;keep(c,then);});return;}
@@ -105,8 +113,8 @@ final class Salon extends Screen {
     }
     private static String fresh(){return "l"+Long.toString(System.currentTimeMillis(),36)+Integer.toString(new Random().nextInt(1296),36);}
     private void wear(){
-        now.guest.dress(l().copy());now.clean=l().text();Minstrel.sound(Minstrel.CHIME);
-        if(!now.guest.figure()){f_96541_.f_91074_.m_5661_(Component.m_237110_("finest_fashion.wearing",l().name),true);m_7379_();}else say(now.guest.title()+" is dressed");
+        if(now.bare){now.bare=false;show();}now.guest.dress(l().copy());now.clean=l().text();Minstrel.sound(Minstrel.CHIME);
+        if(!now.guest.figure()){f_96541_.f_91074_.m_5661_(Component.m_237110_("finest_fashion.wearing",l().name),true);m_7379_();}else say("The mannequin is dressed");
     }
 
     // ------------------------------------------------------------------ input
@@ -204,7 +212,7 @@ final class Salon extends Screen {
         if(grab.equals(me)&&held){float n=Math.max(0,Math.min(1,(mx-x-13)/(w-26)));if(Math.abs(n-v)>.0005f)return n;}
         return Float.NaN;
     }
-    private void heading(String s,float x,float y,float w){b.text(s,x,y+20,22,BOLDER,ROSE);float t=b.width(s,22,BOLDER);b.fade(x+t+12,y+13,w-t-12,1.6f,0xffa87f3c,0x20a87f3c,0x20a87f3c,0xffa87f3c);}
+    void heading(String s,float x,float y,float w){b.text(s,x,y+20,22,BOLDER,ROSE);float t=b.width(s,22,BOLDER);b.fade(x+t+12,y+13,w-t-12,1.6f,0xffa87f3c,0x20a87f3c,0x20a87f3c,0xffa87f3c);}
     private static final int PLAIN=Quill.PLAIN,BOLDER=Quill.BOLD,ITALIC=Quill.ITALIC;
     /** A part of a page that scrolls. content draws from a height and returns where it ended. */
     private void scroll(String id,float x,float y,float w,float h,DoubleUnaryOperator content){
@@ -255,7 +263,7 @@ final class Salon extends Screen {
     private float side(){return Math.min(470,b.w*.30f);}
     private void top(){
         float c=b.w/2,w=Math.min(620,b.w-2*side()-150);b.piece("ribbon",c-w/2,14,w,w*.12f,WHITE);b.center("The Dressing Salon",c,14+w*.063f,w*.046f,ITALIC,CREAM);
-        String s=now.guest.figure()?"Dressing the mannequin “"+now.guest.title()+"”":"Dressing "+now.guest.title();float t=b.width(s,18,ITALIC)+40;b.frame("chip",c-t/2,16+w*.108f,t,30,14,0xf0ffffff);b.center(s,c,16+w*.108f+20.5f,18,ITALIC,INK);
+        String s=now.guest.figure()?now.guest.title().equals("wooden mannequin")?"Dressing the wooden mannequin":"Dressing the mannequin “"+now.guest.title()+"”":"Dressing "+now.guest.title();float t=b.width(s,18,ITALIC)+40;b.frame("chip",c-t/2,16+w*.108f,t,30,14,0xf0ffffff);b.center(s,c,16+w*.108f+20.5f,18,ITALIC,INK);
         float x=b.w-side()-20;if(button("gear",null,"gear",x-56,18,46,46,false,true,"Settings of the salon and of the mod"))settings();
         x=side()+20;if(button("close",null,"close",x+10,18,46,46,false,true,"Leave the salon. Your draft waits for you here."))m_7379_();
     }
@@ -276,7 +284,7 @@ final class Salon extends Screen {
         scroll("shelf"+now.shelf,ix-6,from,iw+16,end-from,now.shelf==3?v->rotation(ix,(float)v,iw):v->cards(ix,(float)v,iw));
         t=y+h-(now.shelf==1?122:72);
         if(now.shelf==1){float z=(iw-8)/2;if(button("import","Import","import",ix,t,z,42,false,true,"Add a look from the clipboard or from a file"))imports();if(button("export","Export","export",ix+z+8,t,z,42,false,true,"Share the look on the stage as text or as a file"))exports();t+=50;}
-        if(button("none",now.guest.figure()?"Undress the mannequin":"Wear no outfit","person",ix,t,iw,42,false,now.guest.look()!=null,now.guest.figure()?"Bare wood":"Back to your own skin. Nothing is lost."))guard(()->{now.guest.dress(null);Look keep=l();now.clean=keep.text();say(now.guest.figure()?"The mannequin stands bare":"You are in your own clothes again");});
+        if(button("none",now.guest.figure()?"Undress the mannequin":"Wear no outfit","person",ix,t,iw,42,false,now.guest.look()!=null,now.guest.figure()?"Bare wood":"Back to your own skin. Nothing is lost."))guard(()->{now.guest.dress(null);if(now.guest.figure()){now.bare=true;show();}Look keep=l();now.clean=keep.text();say(now.guest.figure()?"The mannequin stands bare":"You are in your own clothes again");});
     }
     private boolean tab(String id,String s,float x,float y,float w,boolean on){boolean hit=hit(id,x,y,w,38);b.frame(on?"button_on":over(x,y,w,38)?"button_hover":"button",x,y,w,38,12,WHITE);ring(id,x,y,w,38);b.center(b.fit(s,w-8,17,PLAIN),x+w/2,y+25,17,PLAIN,on?CREAM:INK);return hit;}
     private void search(float x,float y,float w){
@@ -342,7 +350,7 @@ final class Salon extends Screen {
         b.center((l.custom()?"your own look, from "+card.title():Catalog.PEOPLE[card.person()])+(dirty()?"  ·  changed":""),x+w/2,y+80,17,ITALIC,dirty()?ROSE:SOFT);
         int n=now.guest.figure()?9:8;if(now.page>=n)now.page=0;float q=(iw-(n-1)*3)/n;for(int i=0;i<n;i++)if(button("page"+i,null,ICONS[i],ix+i*(q+3),y+92,q,46,now.page==i,true,PAGES[i])){now.page=i;dyeing="";Minstrel.sound(Minstrel.PAGE);if(i==1||i==2||i==3)now.view.aim(now.view.yaw,3,2.05f,1.62f);else if(i==4||i==6||i==7||i==0)now.view.aim(now.view.yaw,4,4.25f,1.02f);}
         float t=y+148,end=y+h-132;String id="page"+now.page+(now.page>=3&&now.page<=5?now.slot:"");
-        scroll(id,ix-6,t,iw+16,end-t,v->{float f=(float)v;return switch(now.page){case 1->face(ix,f,iw);case 2->hair(ix,f,iw);case 3,4,5->piece(ix,f,iw,SLOTS[now.page-3]);case 6->armor(ix,f,iw);case 7->movement(ix,f,iw);case 8->{under=f;now.guest.page(this);yield under;}default->overview(ix,f,iw);};});
+        scroll(id,ix-6,t,iw+16,end-t,v->{float f=(float)v;return switch(now.page){case 1->face(ix,f,iw);case 2->hair(ix,f,iw);case 3,4,5->piece(ix,f,iw,SLOTS[now.page-3]);case 6->armor(ix,f,iw);case 7->movement(ix,f,iw);case 8->{under=f;pageX=ix;pageW=iw;now.guest.page(this);yield under;}default->overview(ix,f,iw);};});
         float z=(iw-18)/4;t=y+h-124;
         if(button("undo",null,"undo",ix,t,z,44,false,!now.undo.isEmpty(),"Undo (Ctrl+Z)"))step(now.undo,now.redo);if(button("redo",null,"redo",ix+z+6,t,z,44,false,!now.redo.isEmpty(),"Do it again (Ctrl+Y)"))step(now.redo,now.undo);
         boolean own=l.custom()||!l.equals(Look.preset(l.base));if(button("reset",null,"reset",ix+2*(z+6),t,z,44,false,own,"Back to the original preset. Asks first."))reset();
@@ -445,6 +453,7 @@ final class Salon extends Screen {
     }
     private static final int[] IRIS={0x6f95c4,0x55a39c,0x9c2f38,0x555560,0x6f8fae,0x6fb0c0};
     private double face(float x,float y,float w){
+        if(now.guest.figure()){heading("Face",x,y,w);return words("The face of a mannequin is plain wood, whatever it wears. Hair, hats and jewels are on the next pages.",x,y+30,w);}
         heading("Portrait",x,y,w);y+=34;var list=new ArrayList<String>();for(String o:Catalog.ids())if(Composer.offers(o,"face"))list.add(o);String who=Composer.portrait(l());
         y+=gallery("face",list,Look::preset,o->o.equals(who),o->Catalog.PEOPLE[Catalog.card(o).person()],o->change("",()->l().edit("face").from=o.equals(l().base)?null:o),"face",x,y,w);
         heading("Expression",x,y,w);y+=34;y+=chips("mood_",new String[]{"Serene","Smile","Stern","Wistful"},i->l().mood==i,i->change("",()->l().mood=i),x,y,w);
@@ -545,6 +554,7 @@ final class Salon extends Screen {
         boolean moved=v[0]!=0||v[1]!=0||v[2]!=0||v[3]!=1;if(button("unfit"+slot,"Automatic fit","fit",x,y,w,40,false,moved,"The tailor's own fit"))change("",()->{var q=l().edit(slot);q.x=q.y=q.z=0;q.size=1;});return y+48;
     }
     private double armor(float x,float y,float w){
+        if(now.guest.figure()){y=now.guest.armor(this,x,y,w);heading("Visor",x,y,w);y+=34;return y+10+chips("visor",new String[]{"Open","Closed"},i->l().visor==1?i==1:i==0,i->change("",()->l().visor=i),x,y,w);}
         heading("Your real equipment",x,y,w);y+=32;if(toggle("armor","Show it, tailored to the gown",l().armor,x,y,w,true))change("",()->l().armor=!l().armor);y+=46;
         for(String s:b.wrap("What you really wear in the game appears cut for this outfit. Protection and wear never change.",w,16.5f,ITALIC)){y+=20;b.text(s,x+2,y,16.5f,ITALIC,SOFT);}y+=18;
         heading("Visor",x,y,w);y+=34;y+=chips("visor",new String[]{"Open","Closed","Closed in combat"},i->l().visor==i,i->change("",()->l().visor=i),x,y,w);
@@ -557,9 +567,18 @@ final class Salon extends Screen {
         heading("Walking",x,y,w);y+=34;y+=chips("walk",new String[]{"Graceful","Classic"},i->l().walk==i,i->{change("",()->l().walk=i);act(Figure.WALK);},x,y,w);
         heading("Sprinting",x,y,w);y+=34;y+=chips("sprint",new String[]{"Runway run","Gathered skirts"},i->l().sprint==i,i->{change("",()->l().sprint=i);act(Figure.RUN);},x,y,w);
         for(String s:b.wrap("How fast you move never changes. The buttons below the stage show each movement.",w,16.5f,ITALIC)){y+=20;b.text(s,x+2,y,16.5f,ITALIC,SOFT);}y+=20;
+        if(now.guest.figure())return words("A mannequin keeps the pose from its own page. These movements belong to the look and show when somebody wears it.",x,y-12,w)+10;
         heading("Greeting",x,y,w);y+=34;if(button("curtsy2","Curtsy to the players around you","curtsy",x,y,w,42,false,!now.guest.figure(),"Everyone near you sees it. You must be dressed and stand still."))Closet.gesture(Gait.SALUTE);return y+54;
     }
-    private void act(int a){now.act=figure.act=a;if(a!=Figure.TURN){figure.yaw=figure.oldYaw=0;}}
+    /** Room for the page of a guest. */
+    float pageX,pageW;
+    /** A quiet explanation. Returns where it ended. */
+    float words(String s,float x,float y,float w){for(String t:b.wrap(s,w,16.5f,ITALIC)){y+=20;b.text(t,x+2,y,16.5f,ITALIC,SOFT);}return y+12;}
+    void label(String s,float x,float y){b.text(s,x+2,y+17,18,PLAIN,INK);}
+    void note(String s,float x,float y){b.text(s,x,y+17,16.5f,ITALIC,SOFT);}
+    /** Whether a slider is being pulled. */
+    boolean pulling(){return held&&grab.startsWith("~");}
+    void act(int a){now.act=figure.act=a;if(a!=Figure.TURN){figure.yaw=figure.oldYaw=0;}}
 
     // ------------------------------------------------------------------ below: stage
     private static final String[] ACT={"Stand","Walk","Run","Leap","On guard","Turn"},ACTICON={"front","walk","run","leap","sword","turn"};private static final int[] ACTS={Figure.IDLE,Figure.WALK,Figure.RUN,Figure.LEAP,Figure.GUARD,Figure.TURN};

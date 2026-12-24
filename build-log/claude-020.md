@@ -78,3 +78,30 @@ Seen in the real game (Forge 47.4, isolated test instance): all pages, four ligh
 Regression: 55 identical reference streams, 742 outside references match Forge, all outfit, hair, armor, look and first-person checks passed.
 
 Not checked by a person: how the music sounds, and the salon on Linux or macOS.
+
+## Phase 7: the wooden mannequin
+
+`Mannequin` (entity, item, server rules), `Vitrine` (drawing, cache, salon page), `Timber` (the turned figure, made in code), `timber.py` (wood pictures and the inventory icon). Recipe: planks and sticks, like a small figure. Creative tab: functional blocks.
+
+* The base is the artist's figure of the reference: egg head without a face, turned limbs, ball joints with brass pins, a waist ball, mitten hands, a turned stand. Under hats and hair the head is a little broader, because hats and hair were made for that size. Skin of an outfit becomes wood with one grain along the limb, ears are left out, and bare elbows and wrists get ball joints. `TimberCheck` proves for all 22 outfits, with and without armor, that no living skin or face remains.
+* Right-click opens the salon for the mannequin. Its page has seven poses, direction, stand, name plate, pictures of carried things in both hands, and the owner's lock. The armor page shows six kinds for each of four places. Everything on display is a picture made from checked text; no real item is taken or given.
+* Sneak and right-click turns it by 22.5 degrees. Two quick blows take it down. The item keeps look, pose, armor and name.
+* A new mannequin is locked to whoever placed it. Only the owner or an operator changes, turns or takes it. The server checks distance, ownership, building rights and every value of an edit.
+* A figure that stands still is posed once by the code that dresses players, then kept on the graphics card. Equal figures share one copy. Light is a value per drawing, not part of the mesh. Unused copies go after 40 seconds, 64 are kept at most.
+* `fabric.vsh` now applies the model matrix to the normal, the direction of sight and the fog. For players that matrix does nothing, so their picture is unchanged.
+
+Seen in the real game: all 22 outfits, six kinds of armor on the bare figure, name plate, things in the hands, day, night with a lantern, the fallback without the fabric shader, Complementary Reimagined with shadows, chunk unloading, leaving and reopening the world, picking up and placing again. A blow and a forged message against somebody else's figure were both refused.
+
+Speed at 1600x1000 on an RTX 3050, every figure in a different outfit, frames per second (median milliseconds):
+
+| Mannequins | Without shaders | Complementary Reimagined |
+| --- | --- | --- |
+| 0 | 3589 (0.26) | 254 (3.94) |
+| 1 | 3242 (0.30) | 227 (4.41) |
+| 8 | 923 (1.08) | 130 (7.67) |
+| 12 | 656 (1.52) | 106 (9.46) |
+| 20 | 436 (2.29) | 84 (11.98) |
+
+The processor needed 0.37 ms for a whole frame with 20 of them. Dressing a new outfit for the first time still takes a moment on the way in; the figure appears when it is ready.
+
+Regression: 55 identical reference streams, 1046 outside references match Forge, all other checks passed.

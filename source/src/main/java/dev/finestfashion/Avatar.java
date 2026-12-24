@@ -31,6 +31,8 @@ final class Avatar {
     /** Where animations and real armor are kept. */
     final Gait gait=new Gait();
     Object last;
+    /** Where the palms are and how they are turned, in the space of the figure, for figures that show things in their hands. */
+    org.joml.Matrix4f[] palms;
     private boolean worn,fan,stole,grand,crimson,gloves=true,crimsonGrand,firstCurls,crimsonCurls=true,crimsonFan,crimsonStole;
     private int pose,crimsonPose,index=-1,crimsonFlags,memoryPose;
     private Wardrobe current;private Wardrobe[] entries;
@@ -72,6 +74,9 @@ final class Avatar {
         dyes=m.dyes;shown=look.copy();forged=g;age=now;loom.key=null;
     }
     private Set<Dye.Slot> dyes=Set.of();
+    Set<Dye.Slot> dyes(){return dyes;}
+    /** Whether she already wears everything that was asked for, armor included. */
+    boolean finished(){return shown!=null&&look!=null&&age==Composer.age&&gear().equals(forged)&&Composer.key(shown).equals(Composer.key(look));}
     /** Lays the switches of a look on the table. */
     private void settle(Look l){
         if(!Events.crimson){
@@ -82,7 +87,7 @@ final class Avatar {
         Wardrobe.apply(bits,l.pose);
     }
     void with(Runnable work){Avatar before=at;load();try{work.run();}finally{before.load();}}
-    Gear gear(){return look==null||!look.armor?Gear.NONE:set!=null?set:gear;}
+    Gear gear(){return look==null||!look.armor&&look.wood==0?Gear.NONE:set!=null?set:gear;}
     void refresh(AbstractClientPlayer p){if(p.f_19797_!=seen){seen=p.f_19797_;gear=Gear.of(s->p.m_6844_(s));}refresh();}
     /** Once a frame, before she is drawn. */
     void refresh(){

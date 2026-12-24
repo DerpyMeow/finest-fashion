@@ -80,8 +80,10 @@ def package(content,classes,dest,frozen=False):
     entries[directory+'index.txt']=''.join(i+'\n' for i in content).encode()
     entries[directory+'surfaces.txt']=''.join(f'{cloth} {name}\n' for name,(_,_,cloth,_) in content.items()).encode()
     entries[directory+'components.txt']=(components.classic(ROOT.parent/'source/src/main/resources/assets/finest_fashion/textures')+components.listing({k:v[3] for k,v in content.items()})).encode()
-    from generators import armory,chamber,materials
+    from generators import armory,chamber,materials,timber
     entries.update(chamber.files())
+    entries['assets/finest_fashion/armor/wood.png']=materials.encoded(timber.sheet())
+    entries['assets/finest_fashion/textures/item/mannequin.png']=materials.encoded(timber.icon())
     for name,image in armory.pictures().items():entries['assets/finest_fashion/armor/'+name]=materials.encoded(image)
     for name,(data,png,_,_) in content.items():
         entries[directory+name+'.bin']=data
@@ -154,7 +156,7 @@ def main():
             cl=compile_sources(work)
             content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json",ROOT/"outfits/sv1/empress.json",ROOT/"outfits/rc1/couturiere.json",*(ROOT/f"outfits/to1/{n}.json" for n in GALA),*(ROOT/f"outfits/cw1/{n}.json" for n in COUTURE+WINTER)])
             jar=package(content,cl,work/'candidate.jar')
-            jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'arm','ArmCheck'),(launch,jar,cl,work/'look','LookCheck','-Dgame=.')]
+            jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'arm','ArmCheck'),(launch,jar,cl,work/'look','LookCheck','-Dgame=.'),(launch,jar,cl,work/'timber','TimberCheck'),(launch,jar,cl,work/'server','ServerCheck')]
             jobs+=[(launch,jar,cl,work/f'hair{i}','HairCheck',f'-Dshare={i}',f'-Dof=6') for i in range(6)]
             jobs+=[(launch,jar,cl,work/f'gait{i}','GaitCheck',f'-Dshare={i}',f'-Dof=6') for i in range(6)]
             jobs+=[(launch,jar,cl,work/f'armor{i}','ArmorCheck',f'-Dshare={i}',f'-Dof=6') for i in range(6)]

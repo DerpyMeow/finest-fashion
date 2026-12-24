@@ -8,5 +8,10 @@
   "finest_fashion.salon.gone": "The mannequin is out of reach. Your draft waits in the salon.",
   "finest_fashion.wearing": "You are wearing %s",
   "finest_fashion.own_skin": "Your own appearance",
-  "finest_fashion.rotation.empty": "The outfit rotation is empty. Choose outfits for it in the salon."
+  "finest_fashion.rotation.empty": "The outfit rotation is empty. Choose outfits for it in the salon.",
+  "item.finest_fashion.mannequin": "Wooden Mannequin",
+  "entity.finest_fashion.mannequin": "Wooden Mannequin",
+  "finest_fashion.mannequin.locked": "This mannequin belongs to %s",
+  "finest_fashion.mannequin.far": "This mannequin cannot be changed from here",
+  "finest_fashion.mannequin.wears": "Wears “%s”"
 }

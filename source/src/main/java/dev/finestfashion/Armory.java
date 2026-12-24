@@ -569,6 +569,8 @@ final class Armory {
         var cloth=new ArrayList<Part>();for(Part p:list)if((p.slot==5||p.slot==8)&&List.of("skirt","overskirt","drapery","underskirt").contains(p.component)&&!p.twinkle)cloth.add(p);
         var waist=new ArrayList<Part>(only(list,2,"bodice","waist"));
         var f=measure(cloth,0,26,7);var w=measure(waist,0,6,3);
+        // Without any skirt the plates hang from the hips and stand off a little.
+        if(cloth.isEmpty())for(float y=0;y<25;y+=.2f)for(int i=0;i<160;i++){float a=i*2*PI/160,r=Math.max(at(w,a,Math.min(y,11)),y<9?0:3.55f+(y-9)*.22f)*(1-.16f*Math.abs(cos(a)));f.most(r*sin(a),y,-r*cos(a),r);}
         boolean leather=metal.kind()==Gear.LEATHER,mail=metal.kind()==Gear.MAIL;float gap=mail?.22f:.34f;
         boolean bustle=at(f,PI,12.5f)-at(f,0,12.5f)>2.4f;
         interface Hip{void put(float az,float half,float y0,float y1,float lift,float tip,boolean feature);}

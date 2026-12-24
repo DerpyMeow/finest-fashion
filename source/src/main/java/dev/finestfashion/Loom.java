@@ -121,6 +121,25 @@ final class Loom implements MultiBufferSource {
             comb.again();
         }
     }
+    /** Hair makes way for the arms of a figure that holds a pose. Each arm is a chain of short round pieces. */
+    void aside(){
+        final int N=15;
+        for(int slot=3;slot<=4;slot++){
+            float[] c=new float[N*3],r=new float[N];int[] n=new int[N];
+            for(int turn=0;turn<2;turn++){
+                for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh==null||b.slot!=slot)continue;float[] d=b.data,v=b.mesh.v;
+                    for(int k=0;k<b.mesh.weight.length;k++){int g=Math.round(v[k*8+1]*16)+1;if(g<0||g>=N)continue;float x=d[k*6],y=d[k*6+1],z=d[k*6+2];
+                        if(turn==0){c[g*3]+=x;c[g*3+1]+=y;c[g*3+2]+=z;n[g]++;}else{x-=c[g*3];y-=c[g*3+1];z-=c[g*3+2];r[g]=Math.max(r[g],(float)Math.sqrt(x*x+y*y+z*z));}}}
+                if(turn==0)for(int g=0;g<N;g++)if(n[g]>0){c[g*3]/=n[g];c[g*3+1]/=n[g];c[g*3+2]/=n[g];}
+            }
+            for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh==null||b.slot!=6&&b.slot!=7)continue;float[] d=b.data;
+                for(int k=0,j=0;k<b.mesh.weight.length;k++,j+=6)for(int g=2;g<N;g++){
+                    if(n[g]==0)continue;float x=d[j]-c[g*3],y=d[j+1]-c[g*3+1],z=d[j+2]-c[g*3+2],far=Math.min(r[g],4/16f)+.3f/16,l=x*x+y*y+z*z;if(l>=far*far)continue;
+                    // Rather behind the arm than in front of it.
+                    z+=far*.5f;l=(float)Math.sqrt(x*x+y*y+z*z)+1e-6f;z/=l;x/=l;y/=l;d[j]=c[g*3]+x*far;d[j+1]=c[g*3+1]+y*far;d[j+2]=c[g*3+2]+z*far;
+                }}
+        }
+    }
     private Bolt take(RenderType type,Mesh mesh){
         if(used==bolts.size())bolts.add(new Bolt());
         Bolt b=bolts.get(used++);
@@ -183,6 +202,7 @@ final class Loom implements MultiBufferSource {
             for(int k:b.mesh.index){int j=k*6,l=k*8;out.m_5483_(at[j],at[j+1],at[j+2]).m_7421_((v[l]+.7f*v[l+2])*1.1f,(v[l+1]+.3f*v[l+2])*1.1f).m_5752_();}
         }
     }
+    static boolean filtered(){return Buffers.usable;}
     private static boolean glass(Bolt b){return b.sheet!=null&&b.type==b.sheet.glass;}
 
     private final ArrayList<Bolt> row=new ArrayList<>();
