@@ -23,7 +23,7 @@ public class PenelopeCheck extends WardrobeCheck.Scenario {
   for(int i=0;i<ids.length;i++){press(Events.outfitKey);if(ids[i].equals("emerald"))break;}
   assert ids[index].equals("emerald")&&state()==HAIR;
   tick=73;frame();tick=76;frame();
-  KeyMapping[] keys={Events.styleKey,Events.hairKey,Events.gloveKey,Events.stoleKey};
+  Events.Press[] keys={Events.styleKey,Events.hairKey,Events.gloveKey,Events.stoleKey};
   for(int bits=0;bits<16;bits++){
    for(int j=0;j<4;j++)if(((state()^bits)&(1<<j))!=0)press(keys[j]);
    assert state()==bits&&!d.furOn();

@@ -13,7 +13,7 @@ public class WardrobeCheck {
   int tick,count,alpha,foreign,openFace,closedFace;double sum;
   Dress d;
   void step(){tick++;Events.tick(new TickEvent.ClientTickEvent());}
-  void press(KeyMapping key){key.clicks++;step();}
+  void press(Events.Press key){key.clicks++;step();}
   int frame(){
    brilliance=0;sparks=foreign=openFace=closedFace=count=alpha=0;sum=0;
    Events.before(new RenderLivingEvent.Pre<>());assert d.masked;

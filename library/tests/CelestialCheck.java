@@ -26,7 +26,7 @@ public class CelestialCheck extends WardrobeCheck.Scenario {
   tick=96;frame();assert sparks==inlays&&sparks==16*(14+4*(10+9+16))&&Math.abs(brilliance-first)>0.01;
   int gown=frame();press(Events.stoleKey);assert frame()==gown&&!d.furOn();press(Events.stoleKey);
   int peak=0;
-  KeyMapping[] keys={Events.styleKey,Events.hairKey,Events.gloveKey,hat,veil};
+  Events.Press[] keys={Events.styleKey,Events.hairKey,Events.gloveKey,hat,veil};
   int[] flag={GRAND,HAIR,GLOVES,HAT,VEIL};
   for(int k=0;k<32;k++){
    int bits=(k&7)+2*(k&24);

@@ -50,7 +50,7 @@ def check(jar):
     java=os.getenv('WARDROBE_JAVA','java')
     with tempfile.TemporaryDirectory() as t:
         args=Path(t)/'args';out=Path(t)/'classes'
-        args.write_text('-proc:none -nowarn -encoding UTF-8 -source 17 -target 17 -Xlint:-options -d "%s" -cp "%s"\n'%(out.as_posix(),os.pathsep.join(map(str,libs)).replace('\\','/')),encoding='utf8')
+        args.write_text('-proc:none -nowarn -encoding UTF-8 --release 17 -d "%s" -cp "%s"\n'%(out.as_posix(),os.pathsep.join(map(str,libs)).replace('\\','/')),encoding='utf8')
         sources=sorted((root/'source/src/main/java').rglob('*.java'))
         r=subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','@'+str(args),*map(str,sources)],capture_output=True,text=True)
         if r.returncode:raise ValueError('The sources do not compile against Forge\n'+(r.stdout+r.stderr)[-3000:])

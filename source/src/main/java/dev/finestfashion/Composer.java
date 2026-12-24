@@ -1,0 +1,276 @@
+package dev.finestfashion;
+
+import java.util.*;
+import java.util.concurrent.*;
+import net.minecraft.client.renderer.RenderType;
+import dev.finestfashion.FinestFashion.*;
+import dev.finestfashion.Wardrobe.Part;
+
+/**
+ * Builds a changed look from the panels of any outfits. The work happens beside the game, once per look.
+ * Its result is an ordinary Wardrobe, so everything that can wear a preset can wear it.
+ */
+final class Composer {
+    private Composer(){}
+    static final class Made {
+        final Wardrobe wardrobe;final Set<Dye.Slot> dyes;
+        Made(Wardrobe w,Set<Dye.Slot> d){wardrobe=w;dyes=d;}
+    }
+    private static final ExecutorService bench=Executors.newSingleThreadExecutor(r->{
+        Thread t=new Thread(r,"Finest Fashion tailor");t.setDaemon(true);t.setPriority(Thread.MIN_PRIORITY+1);return t;});
+    private static final int KEEP=24;
+    private static final Map<String,Future<Made>> made=new LinkedHashMap<>(16,.75f,true){
+        @Override protected boolean removeEldestEntry(Map.Entry<String,Future<Made>> e){return size()>KEEP&&e.getValue().isDone();}
+    };
+    /** Grows whenever dyed cloth was lost, for example when resources were reloaded. */
+    static volatile int age;
+    static void forget(){synchronized(made){made.clear();age++;}}
+    /** The parts of a look that decide its cut and color. Names and poses do not. */
+    static String key(Look l){Look k=l.copy();k.id="";k.name="";k.idle=k.walk=k.sprint=k.visor=k.pose=0;k.armor=true;k.state&=~Look.FAN;return k.text();}
+
+    /** The finished clothes, or null while they are being made. Presets come from here as well, because reading one takes a moment. */
+    static Made get(Look look,boolean wait){
+        Future<Made> f;String key=key(look);Look copy=look.copy();
+        synchronized(made){f=made.computeIfAbsent(key,k->bench.submit(()->make(copy)));}
+        if(!wait&&!f.isDone())return null;
+        try{
+            Made m=f.get();Dye.touch(m.dyes);Dye.send(m.dyes);return m;
+        }catch(InterruptedException|ExecutionException e){
+            synchronized(made){made.remove(key);}
+            throw new IllegalStateException("The look "+look.name+" could not be made",e);
+        }
+    }
+    static Made make(Look l){
+        if(!l.altered()){
+            if(l.base.equals("violet")||l.base.equals("crimson"))return new Made(null,Set.of());
+            return new Made(Wardrobe.source(l.base),Set.of());
+        }
+        return compose(l);
+    }
+
+    // ------------------------------------------------------------------ taking outfits apart
+    private static final float[] SILK={1,.19f,.57f,1,.65f},LOOSE={.9f,.2f,.61f,.83f,.75f},FIXED={1,.3f,.32f,0,0};
+    static final Atelier.Sheet VESPERS=Atelier.sheet("textures/vespers.png","fkhhttttmpgvvttf"),CRIMSON=Atelier.sheet("textures/crimson.png","ukssvvttmpgsssts"),SATIN=Atelier.sheet("textures/grand.png","s"),AUBERGINE=Atelier.sheet("textures/aubergine.png","o");
+    private static List<Part> violet,crimson;
+    /** The two outfits that predate the catalog, as panels. Hair: 1 the long curls, 0 the smooth waves. */
+    private static synchronized List<Part> classic(String id){
+        Mesh[] a=Dress.meshes,b=Dress.crimsonMeshes;var v=VESPERS.solid;var c=CRIMSON.solid;int G=Look.GRAND,H=Look.HAIR,L=Look.GLOVES;
+        if(violet==null)violet=List.of(
+            new Part(0,a[0],0,0,false,v,"face",FIXED),new Part(2,a[2],0,0,false,v,"bodice",FIXED),
+            new Part(3,a[3],0,0,false,v,"sleeves",FIXED),new Part(4,a[4],0,0,false,v,"sleeves",FIXED),
+            new Part(5,a[5],0,G,false,v,"skirt",SILK),new Part(5,tucked(a[5]),G,0,false,v,"skirt",SILK),new Part(8,a[8],0,G,false,v,"overskirt",SILK),
+            new Part(8,a[13],G,0,false,SATIN.solid,"overskirt",SILK),new Part(8,a[14],G,0,false,SATIN.solid,"overskirt",SILK),new Part(8,a[15],G,0,false,SATIN.solid,"drapery",SILK),
+            new Part(12,a[12],0,0,false,v,"shoes",FIXED),new Part(16,a[9],0,0,false,v,"fan",FIXED),new Part(17,a[10],0,0,false,v,"fan",FIXED),
+            new Part(1,a[1],0,H,false,v,"hair",FIXED),new Part(6,a[6],0,H,false,v,"hair",LOOSE),new Part(7,a[7],0,H,false,v,"hair",LOOSE),
+            new Part(1,b[19],H,0,false,v,"hair",FIXED),new Part(6,b[20],H,0,false,v,"hair",LOOSE),new Part(7,b[21],H,0,false,v,"hair",LOOSE),new Part(1,b[22],0,0,false,c,"earrings",FIXED));
+        if(crimson==null)crimson=List.of(
+            new Part(2,b[2],0,0,false,c,"bodice",FIXED),new Part(3,b[3],L,0,false,c,"sleeves",FIXED),new Part(4,b[4],L,0,false,c,"sleeves",FIXED),
+            new Part(3,b[9],0,L,false,c,"sleeves",FIXED),new Part(4,b[10],0,L,false,c,"sleeves",FIXED),
+            new Part(5,b[5],0,G,false,c,"skirt",SILK),new Part(8,b[8],0,G,false,c,"overskirt",SILK),new Part(5,b[13],G,0,false,c,"skirt",SILK),new Part(8,b[14],G,0,false,c,"overskirt",SILK),
+            new Part(12,b[12],0,0,false,c,"shoes",FIXED),new Part(16,b[16],0,0,false,c,"fan",FIXED),new Part(17,b[17],0,0,false,c,"fan",FIXED),
+            new Part(1,a[1],0,H,false,v,"hair",FIXED),new Part(6,a[6],0,H,false,v,"hair",LOOSE),new Part(7,a[7],0,H,false,v,"hair",LOOSE),
+            new Part(1,b[1],H,0,false,v,"hair",FIXED),new Part(6,b[6],H,0,false,v,"hair",LOOSE),new Part(7,b[7],H,0,false,v,"hair",LOOSE),new Part(1,b[15],0,0,false,c,"earrings",FIXED));
+        return id.equals("violet")?violet:crimson;
+    }
+    /** The violet lining tucked under the hip pleats, as the grand skirt wears it. */
+    private static Mesh tucked(Mesh m){
+        Mesh t=m.retile(1);
+        for(int j=0;j<t.v.length;j+=8){float y=t.v[j+1],z=t.v[j+2];if(z>0)t.v[j+2]=z*(1-.415f*ease(z/.184f)*ease((y-.565f)/.127f)*ease((1.115f-y)/.158f));}
+        return t;
+    }
+    private static float ease(float a){a=Math.max(0,Math.min(1,a));return a*a*(3-2*a);}
+    static List<Part> parts(String outfit){return outfit.equals("violet")||outfit.equals("crimson")?classic(outfit):Arrays.asList(Wardrobe.source(outfit).parts);}
+    /** Outfits whose two hairstyles belong to the hat switch. */
+    static boolean paired(String outfit){return outfit.equals("empress")||outfit.equals("couturiere");}
+    static int style(Look l){
+        Look.Piece p=l.piece("hair");
+        if(p!=null&&p.style>=0)return p.style;
+        String from=l.source("hair");
+        if(from==null)return 1;
+        if(!from.equals(l.base))return 1;
+        return l.on(paired(from)?Look.HAT:Look.HAIR)?1:0;
+    }
+    /** The hair of an outfit in one of its two styles. */
+    static List<Part> hair(String outfit,int style,boolean hat,boolean cloak,int state){
+        // Outfits of Rudbeckia inherit the approved long styles instead of carrying copies.
+        boolean curls=style==0&&(outfit.equals("couturiere")||Wardrobe.STYLED.contains(outfit))||style==1&&outfit.equals("porcelain");
+        if(curls)return hair("crimson",1,hat,cloak,state);
+        if(style==0&&(outfit.equals("winter")||outfit.equals("rose")))return hair("violet",0,hat,cloak,state);
+        state&=~(Look.HAIR|Look.HAT|Look.OUTER);
+        if(paired(outfit)){if(style==1)state|=Look.HAT;state|=Look.HAIR;}else{if(style==1)state|=Look.HAIR;if(hat)state|=Look.HAT;}
+        if(cloak)state|=Look.OUTER;
+        var list=new ArrayList<Part>();
+        for(Part p:parts(outfit))if(p.component.equals("hair")&&p.visible(state))list.add(p);
+        return list;
+    }
+    /** Whose face a look shows: outfits of Rudbeckia use the portrait of the violet look. */
+    static String portrait(Look l){
+        String from=l.source("face");if(from==null)from=l.base;
+        for(Part p:parts(from))if(p.slot==0)return from;
+        return "violet";
+    }
+    /** Panels of one component as the look wears it. Empty if there is nothing. */
+    static List<Part> pick(Look l,String slot){
+        String from=l.source(slot);
+        if(from==null)return List.of();
+        boolean own=from.equals(l.base),hat=l.source("headwear")!=null&&(l.on(Look.HAT)||l.piece("headwear")!=null&&l.piece("headwear").from!=null);
+        if(slot.equals("face")){var list=new ArrayList<Part>();for(Part p:parts(portrait(l)))if(p.slot==0)list.add(p);return list;}
+        if(slot.equals("hair"))return hair(from,style(l),hat,from.equals("winter")&&"winter".equals(l.source("stole"))&&l.on(Look.OUTER),l.state);
+        int state=l.state;
+        // The hat of a paired outfit is worn over its own updo or not at all.
+        if(!own){state=l.state&(Look.GRAND|Look.GLOVES)|Look.HAIR|Look.OUTER|Look.HAT|Look.VEIL|Look.EXTRA;if(slot.equals("gloves"))state|=Look.GLOVES;}
+        else if(!paired(from)||!slot.equals("earrings"))state=style(l)==1||!from.equals(l.source("hair"))?state|Look.HAIR:state&~Look.HAIR;
+        // Gloves from elsewhere go over bare hands.
+        if(slot.equals("sleeves")&&(l.piece("gloves")!=null&&l.piece("gloves").from!=null))state&=~Look.GLOVES;
+        var list=new ArrayList<Part>();
+        for(Part p:parts(from))if(p.component.equals(slot)&&p.visible(state))list.add(p);
+        return list;
+    }
+    /** Whether an outfit has anything to offer for a component, apart from the switches. */
+    static boolean offers(String outfit,String slot){
+        if(slot.equals("stole")&&(outfit.equals("violet")||outfit.equals("crimson")||outfit.equals("empress")))return true;
+        if(slot.equals("earrings")&&outfit.equals("violet"))return true;
+        if(slot.equals("face"))return !Set.of("crimson","winter","rose","couturiere","porcelain","reverie","verdant","woodland").contains(outfit);
+        if(slot.equals("hair"))return true;
+        for(var p:Catalog.entry(outfit).panels)if(p.slot().equals(slot))return true;
+        return (outfit.equals("violet")||outfit.equals("crimson"))&&classic(outfit).stream().anyMatch(p->p.component.equals(slot));
+    }
+
+    // ------------------------------------------------------------------ cloths and dyes
+    static Atelier.Sheet sheet(Part p){return Atelier.sheets.get(p.cloth);}
+    /** Id of the outfit whose cloths an atlas holds. */
+    static String owner(Atelier.Sheet s){
+        String n=s.image.m_135815_();
+        if(n.startsWith("wardrobe/"))return n.substring(9,n.length()-4);
+        return s==VESPERS?"violet":s==CRIMSON?"crimson":s==SATIN?"grand":s==AUBERGINE?"aubergine":"fur";
+    }
+    static Catalog.Cloth cloth(Atelier.Sheet s,float u,float v){
+        var all=Catalog.entry(owner(s)).cloths;
+        if(all.containsKey(Catalog.WHOLE))return all.get(Catalog.WHOLE);
+        int t=Math.min(3,(int)(v*4))*4+Math.min(3,(int)(u*4)),q=((int)(v*8)&1)*2+((int)(u*8)&1);
+        var c=all.get(t);return c!=null?c:all.get(100+4*t+q);
+    }
+    /** The cloths a set of panels is made of, with the number of quads of each, largest first. */
+    static List<Catalog.Cloth> cloths(List<Part> parts){
+        var n=new HashMap<Catalog.Cloth,Integer>();
+        for(Part p:parts){var s=sheet(p);float[] v=p.mesh.v;
+            for(int f=0;f<p.mesh.index.length;f+=4){int j=p.mesh.index[f]*8,k=p.mesh.index[f+2]*8;var c=cloth(s,(v[j+3]+v[k+3])/2,(v[j+4]+v[k+4])/2);if(c!=null)n.merge(c,1,Integer::sum);}}
+        return n.entrySet().stream().sorted((a,b)->b.getValue()-a.getValue()).map(Map.Entry::getKey).toList();
+    }
+    private static Made compose(Look l){
+        var list=new ArrayList<Part>();var dyes=new HashSet<Dye.Slot>();var origin=new IdentityHashMap<Part,String>();
+        Look.Piece face=l.piece("face");String who=portrait(l);
+        // One complexion for the whole figure, whoever the bodice was made for.
+        int skin=face!=null&&face.dye.containsKey(2003)?face.dye.get(2003):-1;Catalog.Cloth own=null;
+        for(var c:Catalog.entry(who).cloths.values())if(c.fabric()=='k')own=c;
+        for(String slot:Look.SLOTS){
+            Look.Piece change=l.piece(slot);var chosen=pick(l,slot);
+            if(chosen.isEmpty())continue;
+            float[] middle=change!=null&&(change.size!=1||change.x!=0||change.y!=0||change.z!=0)?middle(chosen):null;
+            for(Part p:chosen){
+                var s=sheet(p);Mesh m=p.mesh;
+                if(middle!=null)m=moved(m,p.slot,middle,change);
+                var groups=split(m,s);
+                Mesh rest=null;
+                for(var g:groups.entrySet()){
+                    var c=g.getKey();Dye.Key key=null;
+                    if(c!=null){
+                        if(slot.equals("face")){
+                            int e=value(face,2001),lip=value(face,2002);
+                            if((e>=0||lip>=0||skin>=0||l.mood>0)&&c.fabric()=='f')key=new Dye.Key(s.image.m_135815_(),c.number(),0,-1,e,lip,skin,l.mood);
+                        }else if(c.fabric()=='k'&&!slot.equals("shoes")){
+                            int to=skin>=0?skin:own!=null&&distance(own.color(),c.color())>9?own.color():-1;
+                            if(to>=0)key=new Dye.Key(s.image.m_135815_(),c.number(),to,-1,-1,-1,-1,0);
+                        }
+                        if(change!=null&&change.dye.containsKey(c.number())&&!slot.equals("face"))
+                            key=new Dye.Key(s.image.m_135815_(),c.number(),change.dye.get(c.number()),change.dye.getOrDefault(1000+c.number(),-1),-1,-1,-1,0);
+                    }
+                    Dye.Slot d=key==null?null:Dye.get(key,c,p.alpha);
+                    if(d==null){rest=rest==null?g.getValue():join(rest,g.getValue());continue;}
+                    dyes.add(d);
+                    Part q=new Part(p,placed(g.getValue(),c,d),p.alpha?d.page.sheet.glass:d.page.sheet.solid,true);
+                    list.add(q);origin.put(q,l.source(slot));
+                    if(slot.equals("face"))blink(q,s,c,key,dyes);
+                }
+                if(rest!=null){Part q=new Part(p,rest,p.cloth,true);list.add(q);origin.put(q,slot.equals("face")?who:l.source(slot));}
+            }
+        }
+        return dressed(l,list,origin,dyes);
+    }
+    private static int value(Look.Piece p,int k){return p==null?-1:p.dye.getOrDefault(k,-1);}
+    static int distance(int a,int b){return Math.abs((a>>16&255)-(b>>16&255))+Math.abs((a>>8&255)-(b>>8&255))+Math.abs((a&255)-(b&255));}
+    private static void blink(Part q,Atelier.Sheet s,Catalog.Cloth open,Dye.Key key,Set<Dye.Slot> dyes){
+        var shut=Catalog.entry(owner(s)).cloths.get(15);
+        if(shut==null)return;
+        Dye.Slot d=Dye.get(new Dye.Key(key.image(),15,0,-1,-1,-1,key.skin(),key.mood()),shut,false);
+        if(d==null)return;
+        dyes.add(d);q.shut=placed(q.mesh.retile(1),null,null,d,q.mesh);q.shutCloth=d.page.sheet.solid;
+    }
+    /** Switches and habits of the finished look. */
+    private static Made dressed(Look l,List<Part> list,Map<Part,String> origin,Set<Dye.Slot> dyes){
+        String skirt=l.source("skirt"),stole=l.source("stole"),hand=l.source("handpiece");
+        boolean chosen=l.piece("stole")!=null&&l.piece("stole").from!=null,wrapped=stole!=null&&(chosen||l.on(Look.OUTER));
+        boolean fur=wrapped&&(stole.equals("crimson")||stole.equals("empress")),lace=wrapped&&stole.equals("violet");
+        list=Fit.adapt(l,list,origin);
+        var w=new Wardrobe(list,VESPERS.solid,VESPERS.glass);
+        w.gala=skirt!=null&&(Wardrobe.GOWNS.contains(skirt)||Wardrobe.COATS.contains(skirt));w.slim="accused".equals(skirt);w.empress=false;w.paired="couturiere".equals(skirt);
+        w.coat=w.rope!=null&&hand!=null&&Wardrobe.COATS.contains(hand);w.fur=fur||lace;w.lace=lace;
+        if(fur||lace){
+            boolean black=stole.equals("empress");var s=lace?AUBERGINE:black?Atelier.sheet("textures/noir_fur.png","u"):CRIMSON;
+            Mesh m=lace?Dress.meshes[11]:black?Dress.noirStole:Dress.crimsonMeshes[18];
+            w.stoleCloth=lace?s.glass:s.solid;w.stoleMesh=m;
+        }
+        int f=l.state&(Look.GRAND|Look.GLOVES|Look.FAN);
+        f|=Look.HAIR;if(l.source("headwear")!=null)f|=Look.HAT;
+        if(wrapped)f|=Look.OUTER;
+        w.flags=f;w.pose=l.pose;
+        return new Made(w,Set.copyOf(dyes));
+    }
+
+    // ------------------------------------------------------------------ meshes
+    private static float[] middle(List<Part> parts){
+        float[] lo={9,9,9},hi={-9,-9,-9};
+        for(Part p:parts)for(int j=0;j<p.mesh.v.length;j+=8)for(int k=0;k<3;k++){lo[k]=Math.min(lo[k],p.mesh.v[j+k]);hi[k]=Math.max(hi[k],p.mesh.v[j+k]);}
+        return new float[]{(lo[0]+hi[0])/2,(lo[1]+hi[1])/2,(lo[2]+hi[2])/2};
+    }
+    /** Both sides of a pair move apart together. Skirts only change below the waist seam. */
+    private static Mesh moved(Mesh m,int slot,float[] mid,Look.Piece c){
+        Mesh r=m.retile(1);
+        for(int j=0;j<r.v.length;j+=8){
+            float x=r.v[j],y=r.v[j+1],z=r.v[j+2],k=slot==5||slot==8?ease((y*16-10.5f)/4):1;
+            boolean arm=slot==3||slot==4;float cx=arm?slot==3?5.95f/16:-5.95f/16:mid[0],cy=slot==5||slot==8?10.5f/16:mid[1],cz=arm?0:mid[2],side=arm?Math.signum(cx):1;
+            r.v[j]=x+k*((x-cx)*(c.size-1)+side*c.x/16);r.v[j+1]=y+k*((slot==5||slot==8?0:(y-cy)*(c.size-1))+c.y/16);r.v[j+2]=z+k*((z-cz)*(c.size-1)+c.z/16);
+        }
+        return r;
+    }
+    /** One mesh per cloth. The points of each are packed together, so nothing is bent twice. */
+    static Map<Catalog.Cloth,Mesh> split(Mesh m,Atelier.Sheet s){
+        var faces=new LinkedHashMap<Catalog.Cloth,List<Integer>>();
+        for(int f=0;f<m.index.length;f+=4){
+            int a=m.index[f]*8,b=m.index[f+2]*8;var c=cloth(s,(m.v[a+3]+m.v[b+3])/2,(m.v[a+4]+m.v[b+4])/2);
+            faces.computeIfAbsent(c,k->new ArrayList<>()).add(f);
+        }
+        var out=new LinkedHashMap<Catalog.Cloth,Mesh>();
+        if(faces.size()==1){out.put(faces.keySet().iterator().next(),m);return out;}
+        faces.forEach((c,list)->out.put(c,m.only(list)));
+        return out;
+    }
+    static Mesh join(Mesh a,Mesh b){return a.with(b);}
+    /** Moves the picture places of a cloth onto its dyed copy. */
+    private static Mesh placed(Mesh m,Catalog.Cloth c,Dye.Slot d){return placed(m.retile(1),c,null,d,m);}
+    private static Mesh placed(Mesh r,Catalog.Cloth c,Object unused,Dye.Slot d,Mesh from){
+        int number=c==null?-1:c.number();float s=number==Catalog.WHOLE?1:number>=100?.125f:.25f;
+        float u0,v0;
+        if(c==null||number==Catalog.WHOLE){u0=0;v0=0;}
+        else if(number>=100){int t=(number-100)/4,q=(number-100)%4;u0=t%4*.25f+q%2*.125f;v0=t/4*.25f+q/2*.125f;}else{u0=number%4*.25f;v0=number/4*.25f;}
+        float side=d.n*Dye.CELL/(float)Dye.PAGE,x0=d.x*Dye.CELL/(float)Dye.PAGE,y0=d.y*Dye.CELL/(float)Dye.PAGE;
+        if(c==null){
+            // The points already lie on the page of the open eyes. Only the place changes.
+            float ox=(float)Math.floor(from.v[3]*Dye.SIDE/d.n)*d.n/Dye.SIDE,oy=(float)Math.floor(from.v[4]*Dye.SIDE/d.n)*d.n/Dye.SIDE;
+            for(int j=0;j<r.v.length;j+=8){r.v[j+3]=x0+from.v[j+3]-ox;r.v[j+4]=y0+from.v[j+4]-oy;}
+            return r;
+        }
+        for(int j=0;j<r.v.length;j+=8){r.v[j+3]=x0+(from.v[j+3]-u0)/s*side;r.v[j+4]=y0+(from.v[j+4]-v0)/s*side;}
+        return r;
+    }
+}

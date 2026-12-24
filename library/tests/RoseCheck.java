@@ -16,7 +16,7 @@ public class RoseCheck extends WardrobeCheck.Scenario {
   int initial=frame();assert alpha>0;
   press(veil);int noVeil=frame();assert alpha==0&&initial>noVeil;
   press(veil);assert frame()==initial;
-  KeyMapping[] keys={Events.styleKey,Events.hairKey,Events.gloveKey,veil};
+  Events.Press[] keys={Events.styleKey,Events.hairKey,Events.gloveKey,veil};
   int[] flags={GRAND,HAIR,GLOVES,VEIL};
   for(int k=0;k<16;k++){
    int bits=(k&7)|((k&8)<<2);

@@ -2,7 +2,6 @@ package dev.finestfashion;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.player.AbstractClientPlayer;
 import org.joml.Vector3f;
 import static dev.finestfashion.FinestFashion.*;
 import static dev.finestfashion.FinestFashion.clamp;
@@ -96,7 +95,7 @@ final class Couture {
         for(Spring s:bend)s.reset();
         walking=oldWalking=holding=oldHolding=hanging=oldHanging=0;side=idle=0;
     }
-    void tick(Motion m,AbstractClientPlayer p,float forward,float across,float spin,boolean sprint,boolean busy){
+    void tick(Motion m,Actor p,float forward,float across,float spin,boolean sprint,boolean busy){
         float speed=(float)sqrt(forward*forward+across*across);
         float slide=clamp(-across*1.7f,-.40f,.40f);
         for(int i=0;i<4;i++){
@@ -106,20 +105,20 @@ final class Couture {
             b.advance(slide*(.5f-.07f*i),.040f-.005f*i+min(.17f,speed*.62f)*(1-.17f*i),.60f+.035f*i);
             b.prev=old;
         }
-        boolean special=p.m_20159_()||p.m_6047_()||p.m_6067_()||p.m_21255_()||p.m_20069_()||p.m_6147_();
+        boolean special=p.riding||p.crouching||p.swimming||p.gliding||p.wet||p.climbing;
         oldHanging=hanging;
-        hanging=clamp(hanging+(p.m_20159_()||m.airborne>1?.11f:-.30f),0,1);
+        hanging=clamp(hanging+(p.riding||m.airborne>1?.11f:-.30f),0,1);
         Wardrobe w=Wardrobe.current;
         boolean stroll=w.walk&&!special&&!busy&&!sprint&&m.airborne<3&&forward>.035f&&abs(across)<.5f*forward;
         oldWalking=walking;
         walking=clamp(walking+(stroll?.11f:busy||special?-.34f:-.15f),0,1);
         idle=speed<.004f&&!special&&!busy&&m.airborne==0?min(idle+1,20):0;
-        int free=freeHand(p);
+        int free=p.hand();
         boolean pose=w.hold&&hood(w.flags)==0&&idle>5&&free!=0&&(side==free||holding==0)&&m.grip[0]==0&&m.grip[1]==0;
         if(holding==0&&free!=0)side=free;
         oldHolding=holding;
         holding=clamp(holding+(pose?.09f:busy||special||free==0?-.34f:-.15f),0,1);
-        if(side!=0&&!(side==free||free!=0&&p.m_21205_().m_41619_()&&p.m_21206_().m_41619_()))holding=0;
+        if(side!=0&&!(side==free||free!=0&&p.empty()))holding=0;
     }
 
     // ------------------------------------------------------------ values for one frame

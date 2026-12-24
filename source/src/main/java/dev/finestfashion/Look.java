@@ -1,0 +1,146 @@
+package dev.finestfashion;
+
+import com.google.gson.*;
+import java.util.*;
+
+/**
+ * A complete appearance. Players, the salon, mannequins, saved files and the network all use this one class.
+ * It names a preset and stores only what differs from it, so an untouched preset stays exactly what it was.
+ * Nothing in here may touch client classes: a dedicated server checks looks as well.
+ */
+public final class Look {
+    static final int VERSION=1;
+    /** Longest text of one look anywhere: files, packets and world data. */
+    static final int LIMIT=12000;
+    static final String[] SLOTS={"face","hair","headwear","veil","earrings","necklace","bodice","collar","waist","ornament","sleeves","gloves",
+        "underskirt","skirt","overskirt","drapery","flourish","bow","stole","handpiece","ribbons","fan","shoes"};
+    static final List<String> SLOT=List.of(SLOTS);
+    /** Switches, the same bits as Wardrobe. */
+    static final int GRAND=1,HAIR=2,GLOVES=4,OUTER=8,HAT=16,VEIL=32,FAN=64,EXTRA=128;
+    static final String NONE="-";
+    static final String[] IDLES={"composed","classic"},WALKS={"graceful","classic"},SPRINTS={"gathered","runway"},VISORS={"open","closed","combat"};
+    static final String[] MOODS={"serene","smile","stern","wistful"};
+
+    /** A changed component. */
+    static final class Piece {
+        /** Outfit it comes from. null: the preset's own. NONE: left off. */
+        String from;
+        /** Which of the two hairstyles of an outfit. -1: as the hair switch says. */
+        int style=-1;
+        /** Cloth number to color. Hair highlights are stored at 1000 plus the number, eyes, lips and skin of a face at 2000 and up. */
+        final TreeMap<Integer,Integer> dye=new TreeMap<>();
+        /** Moved in model pixels, and scaled round its own middle. */
+        float x,y,z,size=1;
+        boolean plain(){return from==null&&style<0&&dye.isEmpty()&&x==0&&y==0&&z==0&&size==1;}
+        Piece copy(){Piece p=new Piece();p.from=from;p.style=style;p.dye.putAll(dye);p.x=x;p.y=y;p.z=z;p.size=size;return p;}
+    }
+    /** Empty for a preset. Saved looks have an id of their own that never changes. */
+    String id="";
+    String name="";
+    String base="violet";
+    int state,pose;
+    final TreeMap<String,Piece> pieces=new TreeMap<>();
+    int idle,walk,sprint,mood;
+    /** Whether real equipment shows, and what the visor does. */
+    boolean armor=true;int visor;
+
+    static Look preset(String id){Look l=new Look();l.base=id;Catalog.Card c=Catalog.card(id);l.name=c.title();l.state=c.defaults();return l;}
+    boolean custom(){return !id.isEmpty();}
+    /** Whether any component differs from the preset. Otherwise the original drawing path is used. */
+    boolean altered(){return !pieces.isEmpty()||mood!=0;}
+    Piece piece(String slot){return pieces.get(slot);}
+    Piece edit(String slot){return pieces.computeIfAbsent(slot,s->new Piece());}
+    void tidy(){pieces.values().removeIf(Piece::plain);}
+    boolean on(int bit){return (state&bit)!=0;}
+    Look copy(){return parse(text(),true);}
+    /** Outfit that supplies a component, or null if it is left off. */
+    String source(String slot){Piece p=pieces.get(slot);return p==null||p.from==null?base:p.from.equals(NONE)?null:p.from;}
+
+    // ------------------------------------------------------------------ text form
+    private static float round(float v){return Math.round(v*100)/100f;}
+    JsonObject json(){
+        var o=new JsonObject();o.addProperty("finest_fashion",VERSION);
+        if(!id.isEmpty())o.addProperty("id",id);
+        o.addProperty("name",name);o.addProperty("base",base);o.addProperty("switches",state);
+        if(pose!=0)o.addProperty("fan_pose",pose);
+        if(idle!=0)o.addProperty("idle",IDLES[idle]);if(walk!=0)o.addProperty("walk",WALKS[walk]);if(sprint!=0)o.addProperty("sprint",SPRINTS[sprint]);
+        if(mood!=0)o.addProperty("expression",MOODS[mood]);
+        if(!armor)o.addProperty("armor",false);if(visor!=0)o.addProperty("visor",VISORS[visor]);
+        var all=new JsonObject();
+        pieces.forEach((k,p)->{
+            if(p.plain())return;
+            var q=new JsonObject();
+            if(p.from!=null)q.addProperty("from",p.from);if(p.style>=0)q.addProperty("style",p.style);
+            if(!p.dye.isEmpty()){var d=new JsonObject();p.dye.forEach((c,v)->d.addProperty(c.toString(),String.format("#%06x",v)));q.add("dye",d);}
+            if(p.x!=0||p.y!=0||p.z!=0){var a=new JsonArray();a.add(round(p.x));a.add(round(p.y));a.add(round(p.z));q.add("move",a);}
+            if(p.size!=1)q.addProperty("size",round(p.size));
+            all.add(k,q);
+        });
+        if(all.size()>0)o.add("components",all);
+        return o;
+    }
+    String text(){return json().toString();}
+
+    /** What a reader had to leave out. The salon tells the player. */
+    static final class Notes extends ArrayList<String>{}
+    static Look parse(String text,boolean keepId){return parse(text,keepId,new Notes());}
+    /**
+     * Reads a look from anywhere. Every value is checked and limited. Unknown outfits or components are left out and noted,
+     * so a look from a newer version still opens.
+     * @return null if the text is no look at all.
+     */
+    static Look parse(String text,boolean keepId,Notes notes){
+        if(text==null||text.length()>LIMIT)return null;
+        try{
+            var e=JsonParser.parseString(text);
+            if(!e.isJsonObject())return null;
+            var o=e.getAsJsonObject();
+            int version=number(o,"finest_fashion",0,0,1000);
+            if(version<1)return null;
+            if(version>VERSION)notes.add("Made with a newer version of Finest Fashion");
+            Look l=new Look();
+            l.base=word(o,"base","");
+            if(!Catalog.known(l.base)){if(!l.base.isEmpty())notes.add("Unknown outfit "+l.base);l.base=Catalog.ids().get(0);}
+            if(keepId){String id=word(o,"id","");if(id.matches("[a-z0-9]{4,24}"))l.id=id;}
+            l.name=clean(string(o,"name",Catalog.card(l.base).title()),32);
+            l.state=number(o,"switches",Catalog.card(l.base).defaults(),0,255);l.pose=number(o,"fan_pose",0,0,3);
+            l.idle=choice(o,"idle",IDLES);l.walk=choice(o,"walk",WALKS);l.sprint=choice(o,"sprint",SPRINTS);l.mood=choice(o,"expression",MOODS);
+            l.armor=!o.has("armor")||!o.get("armor").isJsonPrimitive()||o.get("armor").getAsBoolean();l.visor=choice(o,"visor",VISORS);
+            if(o.has("components")&&o.get("components").isJsonObject())for(var c:o.getAsJsonObject("components").entrySet()){
+                if(!SLOT.contains(c.getKey())||!c.getValue().isJsonObject()){notes.add("Unknown component "+clean(c.getKey(),24));continue;}
+                var q=c.getValue().getAsJsonObject();Piece p=new Piece();
+                String from=word(q,"from",null);
+                if(from!=null){
+                    if(from.equals(NONE)||Catalog.known(from))p.from=from.equals(l.base)?null:from;
+                    else notes.add("Unknown outfit "+from+" for "+c.getKey());
+                }
+                p.style=number(q,"style",-1,-1,1);
+                if(q.has("dye")&&q.get("dye").isJsonObject())for(var d:q.getAsJsonObject("dye").entrySet()){
+                    if(p.dye.size()>=24)break;
+                    String v=d.getValue().isJsonPrimitive()?d.getValue().getAsString():"";
+                    if(d.getKey().matches("[0-9]{1,4}")&&v.matches("#[0-9a-fA-F]{6}"))p.dye.put(Integer.parseInt(d.getKey()),Integer.parseInt(v.substring(1),16));
+                }
+                if(q.has("move")&&q.get("move").isJsonArray()&&q.getAsJsonArray("move").size()==3){
+                    var a=q.getAsJsonArray("move");p.x=limit(a.get(0).getAsFloat(),-3,3,0);p.y=limit(a.get(1).getAsFloat(),-3,3,0);p.z=limit(a.get(2).getAsFloat(),-3,3,0);}
+                if(q.has("size")&&q.get("size").isJsonPrimitive())p.size=limit(q.get("size").getAsFloat(),.6f,1.5f,1);
+                if(!p.plain())l.pieces.put(c.getKey(),p);
+            }
+            return l;
+        }catch(RuntimeException|StackOverflowError e){return null;}
+    }
+    private static String string(JsonObject o,String k,String or){return o.has(k)&&o.get(k).isJsonPrimitive()?o.get(k).getAsString():or;}
+    private static String word(JsonObject o,String k,String or){String s=string(o,k,or);return s!=null&&s.matches("-|[a-z0-9_]{1,40}")?s:or;}
+    private static int number(JsonObject o,String k,int or,int lo,int hi){
+        if(!o.has(k)||!o.get(k).isJsonPrimitive()||!o.getAsJsonPrimitive(k).isNumber())return or;
+        double d=o.get(k).getAsDouble();return d>=lo&&d<=hi&&d==Math.rint(d)?(int)d:or;}
+    private static int choice(JsonObject o,String k,String[] of){return Math.max(0,Arrays.asList(of).indexOf(string(o,k,of[0])));}
+    private static float limit(float v,float lo,float hi,float or){return Float.isFinite(v)?round(Math.max(lo,Math.min(hi,v))):or;}
+    /** Names are shown to other players. */
+    static String clean(String s,int most){
+        var b=new StringBuilder();
+        s.codePoints().filter(c->c>=32&&c!=127&&c!=0xa7&&!Character.isISOControl(c)&&Character.getType(c)!=Character.FORMAT).limit(most).forEach(b::appendCodePoint);
+        return b.toString().strip();
+    }
+    @Override public boolean equals(Object o){return o instanceof Look l&&l.text().equals(text());}
+    @Override public int hashCode(){return text().hashCode();}
+}

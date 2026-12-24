@@ -49,7 +49,7 @@ public class CouturiereCheck extends WardrobeCheck.Scenario {
   for(int i=0;i<ids.length;i++){press(Events.outfitKey);if(here())break;}
   assert here()&&index<ids.length:"In the catalog";
   if(ids.length>1)assert ids[index-1].equals("empress")&&index==6:"Catalog order";
-  assert Menu.person(index)==0&&Menu.title(index).startsWith("The Rose Couturi"):"Listed under Rudbeckia";
+  assert Catalog.card(ids[index]).person()==0&&Catalog.card(ids[index]).title().startsWith("The Rose Couturi"):"Listed under Rudbeckia";
   assert state()==START&&!Events.wearingFan()&&!current.couture&&current.rope==null&&!current.capelet&&!current.fur&&!current.replaces(0);
   assert has(GRAND)&&has(GLOVES)&&has(OUTER)&&has(HAT)&&has(VEIL)&&has(FAN)&&!has(HAIR);
   // Same face and blink as the Crimson Noblewoman. The hat swaps her waves for the updo and nothing remains of either.
@@ -58,7 +58,7 @@ public class CouturiereCheck extends WardrobeCheck.Scenario {
   until(73);inherited();assert silk==whole&&Math.abs(prints-shut)<1e-6:"Original blink";
   press(hat);until(30);
   int plain=frame();press(Events.hairKey);assert state()==START&&frame()==plain;
-  int peak=0;KeyMapping[] keys={Events.styleKey,null,Events.gloveKey,Events.stoleKey,hat,veil};
+  int peak=0;Events.Press[] keys={Events.styleKey,null,Events.gloveKey,Events.stoleKey,hat,veil};
   for(int k=0;k<32;k++){
    int bits=HAIR|(k&1)|(k>>1)<<2;
    for(int j=0;j<6;j++)if(((state()^bits)>>j&1)!=0)press(keys[j]);

@@ -52,7 +52,7 @@ public class ObsidianCheck extends WardrobeCheck.Scenario {
   }
   assert legal==144;
   // Each key changes its own item only. Two selectors return after three presses.
-  KeyMapping[] keys={Events.styleKey,Wardrobe.hat,Events.gloveKey,Events.hairKey,Wardrobe.veil,Events.stoleKey};
+  Events.Press[] keys={Events.styleKey,Wardrobe.hat,Events.gloveKey,Events.hairKey,Wardrobe.veil,Events.stoleKey};
   int[] owns={3,12,Couture.GLOVES,Couture.TEARS,Couture.NECKLACE,Couture.EARRINGS};
   for(int raw=0;raw<256;raw++){
    if(Couture.valid(raw)!=raw)continue;

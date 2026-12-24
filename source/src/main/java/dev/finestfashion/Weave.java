@@ -66,7 +66,7 @@ final class Weave {
     private static final Set<Atelier.Sheet> hung=Collections.newSetFromMap(new IdentityHashMap<>());
     /** Replaces the plain textures of these sheets. Must run on the render thread. */
     static void hang(Atelier.Sheet s){
-        if(!hung.add(s))return;
+        if(s.own||!hung.add(s))return;
         Minecraft.m_91087_().m_91097_().m_118495_(s.image,new Cloth(s));
     }
     /** Back to the game's own handling of these images. */
@@ -76,7 +76,7 @@ final class Weave {
     }
     /** Smaller copies stop lace, pearls and embroidery from flickering when they are far away. */
     static final int LEVELS=4;
-    private static final class Cloth extends SimpleTexture {
+    static final class Cloth extends SimpleTexture {
         final Atelier.Sheet sheet;
         Cloth(Atelier.Sheet sheet){super(sheet.image);this.sheet=sheet;}
         @Override public void m_6704_(ResourceManager from)throws IOException{
@@ -97,7 +97,7 @@ final class Weave {
         }
         /** The game asks for hard pixels each time it binds an entity texture. */
         @Override public void m_117960_(boolean blur,boolean mipmap){m_117966_();}
-        private static void filter(int levels){
+        static void filter(int levels){
             GL11.glTexParameteri(GL11.GL_TEXTURE_2D,GL11.GL_TEXTURE_MIN_FILTER,levels>0?GL11.GL_LINEAR_MIPMAP_LINEAR:GL11.GL_LINEAR);
             GL11.glTexParameteri(GL11.GL_TEXTURE_2D,GL11.GL_TEXTURE_MAG_FILTER,GL11.GL_LINEAR);
             if(GL.getCapabilities().GL_EXT_texture_filter_anisotropic)
@@ -109,8 +109,12 @@ final class Weave {
      * Cut-out lace keeps the share of thread it has at full size and does not fill up or vanish.
      */
     static int[][] smaller(NativeImage image,int w,int h,int levels,int sheer){
-        int[][] all=new int[levels+1][];int[] a=all[0]=new int[w*h];
+        int[] a=new int[w*h];
         for(int y=0,i=0;y<h;y++)for(int x=0;x<w;x++)a[i++]=image.m_84985_(x,y);
+        return smaller(a,w,h,levels,sheer,4);
+    }
+    static int[][] smaller(int[] a,int w,int h,int levels,int sheer,int side){
+        int[][] all=new int[levels+1][];all[0]=a;
         for(int l=1;l<=levels;l++){
             int pw=w>>l,ph=h>>l,s=w>>l-1;int[] b=all[l]=new int[pw*ph];a=all[l-1];
             for(int y=0;y<ph;y++)for(int x=0;x<pw;x++){
@@ -121,11 +125,11 @@ final class Weave {
                 b[y*pw+x]=c|(sum+2)/4<<24;
             }
         }
-        for(int tile=0;tile<16;tile++){
+        for(int tile=0;tile<side*side;tile++){
             if((sheer>>tile&1)!=0)continue;
             float share=0;
             for(int l=0;l<=levels;l++){
-                int tw=(w>>l)/4,th=(h>>l)/4,x0=tile%4*tw,y0=tile/4*th;int[] p=all[l],count=new int[256];
+                int tw=(w>>l)/side,th=(h>>l)/side,x0=tile%side*tw,y0=tile/side*th;int[] p=all[l],count=new int[256];
                 for(int y=y0;y<y0+th;y++)for(int x=x0;x<x0+tw;x++)count[p[y*(w>>l)+x]>>>24]++;
                 if(l==0){
                     if(count[255]==tw*th)break;

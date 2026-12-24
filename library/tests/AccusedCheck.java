@@ -52,9 +52,9 @@ public class AccusedCheck extends WardrobeCheck.Scenario {
   int plain=frame();
   assert current.rope!=null&&has(OUTER)&&!has(GLOVES)&&!has(HAT)&&!has(VEIL);
   for(int i=0;i<index;i++)assert new Wardrobe(ids[i]).rope==null:"Rope leaked into "+ids[i];
-  for(KeyMapping k:new KeyMapping[]{Events.gloveKey,hat,veil}){press(k);assert frame()==plain;press(k);}
+  for(Events.Press k:new Events.Press[]{Events.gloveKey,hat,veil}){press(k);assert frame()==plain;press(k);}
   // All 64 geometry masks, standing and crouched.
-  int peak=0;KeyMapping[] keys={Events.styleKey,Events.hairKey,Events.gloveKey,Events.stoleKey,hat,veil};
+  int peak=0;Events.Press[] keys={Events.styleKey,Events.hairKey,Events.gloveKey,Events.stoleKey,hat,veil};
   for(int bits=0;bits<64;bits++){
    for(int j=0;j<6;j++)if(((state()^bits)>>j&1)!=0)press(keys[j]);
    assert state()==bits;

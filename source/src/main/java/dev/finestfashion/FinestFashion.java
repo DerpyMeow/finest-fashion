@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.resources.ResourceLocation;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.*;
 import org.joml.Vector3f;import org.joml.Matrix3f;import org.joml.Matrix4f;
 import java.io.*;
@@ -20,10 +21,10 @@ import static java.lang.Math.*;
 
 @Mod("finest_fashion")
 public final class FinestFashion {
- public FinestFashion(){}
+ public FinestFashion(){Mail.open();}
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
  public static final class Setup {
-  @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){ e.register(Events.toggle);e.register(Events.fanKey);e.register(Events.poseKey);e.register(Events.stoleKey);e.register(Events.styleKey);e.register(Events.outfitKey);e.register(Events.hairKey);e.register(Events.gloveKey);e.register(Events.menuKey); if(Wardrobe.ids.length>0){e.register(Wardrobe.hat);if(Wardrobe.ids.length!=1||!"winter".equals(Wardrobe.ids[0]))e.register(Wardrobe.veil);e.register(Wardrobe.extra);} }
+  @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){e.register(Events.open);e.register(Events.before);e.register(Events.next);}
   @SubscribeEvent public static void shaders(RegisterShadersEvent e){Weave.register(e);}
   @SubscribeEvent public static void layers(EntityRenderersEvent.AddLayers e){
    Events.active.clear();
@@ -37,16 +38,19 @@ public final class FinestFashion {
  }
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT)
  public static final class Events {
-  static final KeyMapping toggle=new KeyMapping("key.finest_fashion.switch",75,"key.categories.finest_fashion");
+  static final KeyMapping open=new KeyMapping("key.finest_fashion.menu",InputConstants.f_166377_,"key.categories.finest_fashion"),before=new KeyMapping("key.finest_fashion.previous",InputConstants.f_166373_,"key.categories.finest_fashion"),next=new KeyMapping("key.finest_fashion.next",InputConstants.f_166372_,"key.categories.finest_fashion");
+  static final Press toggle=new Press();
+  /** The single switches of earlier versions. The salon has taken their place, and the checks still press them. */
+  static final class Press{int clicks;boolean consumeClick(){if(clicks==0)return false;clicks--;return true;}}
   static final IdentityHashMap<Object,Dress> active=new IdentityHashMap<>();
-  static final KeyMapping fanKey=new KeyMapping("key.finest_fashion.fan",86,"key.categories.finest_fashion");
-  static final KeyMapping poseKey=new KeyMapping("key.finest_fashion.pose",66,"key.categories.finest_fashion");
-  static final KeyMapping stoleKey=new KeyMapping("key.finest_fashion.stole",78,"key.categories.finest_fashion");
-  static final KeyMapping styleKey=new KeyMapping("key.finest_fashion.style",71,"key.categories.finest_fashion");
-  static final KeyMapping outfitKey=new KeyMapping("key.finest_fashion.outfit",74,"key.categories.finest_fashion");
-  static final KeyMapping hairKey=new KeyMapping("key.finest_fashion.hair",72,"key.categories.finest_fashion");
-  static final KeyMapping gloveKey=new KeyMapping("key.finest_fashion.glove",85,"key.categories.finest_fashion");
-  static final KeyMapping menuKey=new KeyMapping("key.finest_fashion.menu",79,"key.categories.finest_fashion");
+  static final Press fanKey=new Press();
+  static final Press poseKey=new Press();
+  static final Press stoleKey=new Press();
+  static final Press styleKey=new Press();
+  static final Press outfitKey=new Press();
+  static final Press hairKey=new Press();
+  static final Press gloveKey=new Press();
+  static final Press menuKey=new Press();
   static boolean gloves=true,crimsonGrand,firstCurls,crimsonCurls=true;
   /** The long waves of the crimson look. Looks with a style of their own have only these as the other choice. */
   static boolean wearingCurls(){return crimson?crimsonCurls||Wardrobe.current!=null&&Wardrobe.current.styled:firstCurls;}
@@ -60,39 +64,46 @@ public final class FinestFashion {
   static boolean crimsonFan,crimsonStole;
   static int wearingPose(){return crimson?crimsonPose:pose;}
   static AbstractClientPlayer last;
-  static final Motion motion=new Motion();
+  /** Movement of the avatar at the table. */
+  static Motion motion=new Motion();
   @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
    if(e.phase!=TickEvent.Phase.END)return;
    Minecraft client=Minecraft.m_91087_();
    AbstractClientPlayer p=client.f_91074_;
    if(p!=last){
-    if(p==null||last==null){Wardrobe.clear();worn=false;crimson=false;grand=false;fan=false;stole=crimsonFan=crimsonStole=false;pose=crimsonPose=0;firstCurls=crimsonGrand=false;crimsonCurls=gloves=true;Keep.rejoin();}
+    if(p==null||last==null){Wardrobe.clear();worn=false;crimson=false;grand=false;fan=false;stole=crimsonFan=crimsonStole=false;pose=crimsonPose=0;firstCurls=crimsonGrand=false;crimsonCurls=gloves=true;Closet.rejoin();}
     last=p; motion.reset(p);
    }
-   while(toggle.m_90859_())if(p!=null){Keep.resume();worn=!worn;grand=false;motion.reset(p);}
-   while(outfitKey.m_90859_())if(worn){Wardrobe.next();motion.reset(p);}
-   while(styleKey.m_90859_())if(worn)Wardrobe.flip(Wardrobe.GRAND);
-   while(hairKey.m_90859_())if(worn)Wardrobe.flip(Wardrobe.HAIR);
-   while(gloveKey.m_90859_())if(worn)Wardrobe.flip(Wardrobe.GLOVES);
-   while(fanKey.m_90859_())if(worn)Wardrobe.flip(Wardrobe.FAN);
-   while(stoleKey.m_90859_())if(worn)Wardrobe.flip(Wardrobe.OUTER);
+   while(toggle.consumeClick())if(p!=null){worn=!worn;grand=false;motion.reset(p);}
+   while(outfitKey.consumeClick())if(worn){Wardrobe.next();motion.reset(p);}
+   while(styleKey.consumeClick())if(worn)Wardrobe.flip(Wardrobe.GRAND);
+   while(hairKey.consumeClick())if(worn)Wardrobe.flip(Wardrobe.HAIR);
+   while(gloveKey.consumeClick())if(worn)Wardrobe.flip(Wardrobe.GLOVES);
+   while(fanKey.consumeClick())if(worn)Wardrobe.flip(Wardrobe.FAN);
+   while(stoleKey.consumeClick())if(worn)Wardrobe.flip(Wardrobe.OUTER);
    Wardrobe.keys();
-   while(poseKey.m_90859_())if(worn)Wardrobe.nextPose();
-   while(menuKey.m_90859_())if(p!=null&&client.f_91080_==null){Keep.resume();client.m_91152_(new Menu());}
-   Keep.tick();
-   if(p!=null&&worn)motion.tick(p);
+   while(poseKey.consumeClick())if(worn)Wardrobe.nextPose();
+   while(open.m_90859_())if(p!=null&&client.f_91080_==null)Salon.open(null);
+   while(before.m_90859_())if(p!=null)Closet.cycle(-1);
+   while(next.m_90859_())if(p!=null)Closet.cycle(1);
+   Closet.tick();
+   if(p!=null&&worn){motion.tick(p);Avatar.self.gait.tick(Avatar.self);}
   }
   @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST)
   public static void before(RenderLivingEvent.Pre<?,?> e){
    Dress d=active.get(e.getRenderer());
    if(d==null)return;
    d.restore();
-   if(worn && e.getEntity()==Minecraft.m_91087_().f_91074_ && !e.getEntity().m_20145_() && !e.getEntity().m_5833_())d.hide();
+   if(!(e.getEntity() instanceof AbstractClientPlayer p))return;
+   Avatar a=Avatar.of(p);
+   if(a!=null)a.refresh();
+   if(a!=null && a.dressed() && !e.getEntity().m_20145_() && !e.getEntity().m_5833_())d.hide();
   }
   /** The outfit's own arm replaces the skin arm in first person, map holding included. */
   @SubscribeEvent public static void arm(RenderArmEvent e){
    if(!worn||active.isEmpty()||e.getPlayer()!=Minecraft.m_91087_().f_91074_)return;
-   active.values().iterator().next().firstPerson(e.getPoseStack(),e.getMultiBufferSource(),e.getPackedLight(),e.getPlayer(),
+   Avatar.self.refresh();
+   active.values().iterator().next().firstPerson(e.getPoseStack(),e.getMultiBufferSource(),e.getPackedLight(),Avatar.self.actor.of(e.getPlayer()),
      e.getArm()==net.minecraft.world.entity.HumanoidArm.LEFT?3:4);
    e.setCanceled(true);
   }
@@ -101,18 +112,10 @@ public final class FinestFashion {
    if(d!=null)d.restore();
   }
  }
+ static boolean busy(AbstractClientPlayer p){return Actor.busy(p);}
  static float clamp(float x,float lo,float hi){return min(hi,max(lo,x));}
  static float mix(float a,float b,float f){return a+(b-a)*f;}
  static float ease(float a){a=clamp(a,0,1);return a*a*(3-2*a);}
- static boolean busy(AbstractClientPlayer p){
-  var o=Minecraft.m_91087_().f_91066_;
-  return p.f_20911_||p.m_6117_()||o.f_92096_.m_90857_()||o.f_92095_.m_90857_();
- }
- static int freeHand(AbstractClientPlayer p){
-  int primary=p.m_5737_()==net.minecraft.world.entity.HumanoidArm.RIGHT?-1:1;
-  if(p.m_21205_().m_41619_())return primary;
-  return p.m_21206_().m_41619_()?-primary:0;
- }
  static final class Spring{
   float older,prev,value,rate;
   /** Belongs to a turning body, which itself moves evenly from tick to tick. */
@@ -169,7 +172,10 @@ public final class FinestFashion {
     follow(fur[j+5],spin*.84f,.151f,.554f+.022f*unheld,.465f);
    }
   }
-  void reset(AbstractClientPlayer p){
+  private final Actor body=new Actor();
+  void reset(AbstractClientPlayer p){reset(p==null?null:body.of(p));}
+  void tick(AbstractClientPlayer p){tick(body.of(p));}
+  void reset(Actor p){
    if(Wardrobe.current!=null)for(var part:Wardrobe.current.parts)part.reset();
    resetFur();flow.reset();
    tie=oldTie=airborne=0;
@@ -177,28 +183,28 @@ public final class FinestFashion {
    back.reset();side.reset();spin.reset();lift.reset();silk.reset();turn.reset();
    skirtTurn.reset();drapeTurn.reset();trainTurn.reset();train.reset();sweep.reset();sway.reset();
    hand=delay=0;carry=oldCarry=open=oldOpen=veil=oldVeil=wave=oldWave=0;
-   if(p!=null){x=p.m_20185_();y=p.m_20186_();z=p.m_20189_();yaw=p.f_20883_;}
+   if(p!=null){x=p.x;y=p.y;z=p.z;yaw=p.yaw;}
   }
   /** Counts ticks, so a frame can tell whether anything moved. */
   int beat;
-  void tick(AbstractClientPlayer p){
+  void tick(Actor p){
    beat++;
-   double dx=p.m_20185_()-x,dy=p.m_20186_()-y,dz=p.m_20189_()-z;
-   x=p.m_20185_();y=p.m_20186_();z=p.m_20189_();
-   float delta=(p.f_20883_-yaw)%360;if(delta>180)delta-=360;if(delta<-180)delta+=360;
-   yaw=p.f_20883_;
+   double dx=p.x-x,dy=p.y-y,dz=p.z-z;
+   x=p.x;y=p.y;z=p.z;
+   float delta=(p.yaw-yaw)%360;if(delta>180)delta-=360;if(delta<-180)delta+=360;
+   yaw=p.yaw;
    if(dx*dx+dz*dz>2.25||abs(dy)>2.6){resetFur();dx=dy=dz=0;delta=0;}
    double a=toRadians(yaw);
    float forward=(float)(dz*cos(a)-dx*sin(a));
    float across=(float)(dx*cos(a)+dz*sin(a));
-   float trail=clamp(forward*(p.m_20142_()?19:16),-2.65f,5.65f);
+   float trail=clamp(forward*(p.sprinting?19:16),-2.65f,5.65f);
    float lateral=clamp(-across*11,-2.85f,2.85f);
    float twist=clamp(delta*.013f,-.37f,.37f);
-   if(p.m_20159_()){trail=lateral=twist=0;}
+   if(p.riding){trail=lateral=twist=0;}
    back.advance(trail,.165f,.565f);
    silk.advance(trail*1.14f,.116f,.62f);
    side.advance(lateral,.19f,.54f);
-   float spinStep=p.m_20159_()?0:clamp(delta*.017453293f,-.49f,.49f);
+   float spinStep=p.riding?0:clamp(delta*.017453293f,-.49f,.49f);
    follow(skirtTurn,spinStep,.265f,.38f,.36f);
    follow(drapeTurn,spinStep,.182f,.47f,.48f);
    follow(trainTurn,spinStep,.116f,.566f,.59f);
@@ -208,17 +214,16 @@ public final class FinestFashion {
    train.advance(trail,.078f,.662f);
    sweep.advance(twist,.083f,.607f);
    sway.advance(lateral,.092f,.61f);
-   int h=freeHand(p);
-   if(busy(p)||h==0||(h!=hand&&hand!=0))delay=4;
+   int h=p.hand();
+   if(p.busy||h==0||(h!=hand&&hand!=0))delay=4;
    if(delay>0){delay--;carry=oldCarry=0;hand=h;}
    if(h!=0)hand=h;
-   boolean sprint=p.m_20142_()&&dx*dx+dz*dz>.0036&&!p.m_20159_()&&!p.m_6047_()&&!p.m_6067_()&&!p.m_21255_();
+   boolean sprint=p.sprinting&&dx*dx+dz*dz>.0036&&!p.riding&&!p.crouching&&!p.swimming&&!p.gliding;
    oldRun=run;
    run=clamp(run+(sprint?.118f:-.094f),0,1);
-   boolean primaryRight=p.m_5737_()==net.minecraft.world.entity.HumanoidArm.RIGHT;
-   boolean block=busy(p);
+   boolean block=p.busy;
    for(int i=0;i<2;i++){
-    boolean free=(i==1)==primaryRight?p.m_21205_().m_41619_():p.m_21206_().m_41619_();
+    boolean free=p.free[i];
     int sign=i==0?1:-1;
     was[i]=grip[i];
     boolean can=free&&!block&&!(Events.wearingFanNow()&&sign==hand)&&!(Wardrobe.muff()&&tie>0);
@@ -229,9 +234,9 @@ public final class FinestFashion {
    if(Wardrobe.current!=null)for(var part:Wardrobe.current.parts)part.move(this);
    oldCarry=carry;oldOpen=open;oldVeil=veil;oldWave=wave;
    // Rope and fan take turns: one leaves the hands before the other arrives.
-   airborne=p.m_20096_()?0:min(airborne+1,9);
-   boolean empty=p.m_21205_().m_41619_()&&p.m_21206_().m_41619_();
-   boolean still=(Wardrobe.muff()||!sprint&&airborne<3&&!p.m_6047_())&&!p.m_20159_()&&!p.m_6067_()&&!p.m_21255_();
+   airborne=p.ground?0:min(airborne+1,9);
+   boolean empty=p.empty();
+   boolean still=(Wardrobe.muff()||!sprint&&airborne<3&&!p.crouching)&&!p.riding&&!p.swimming&&!p.gliding;
    oldTie=tie;
    if(Wardrobe.bound()&&empty&&!block&&still){if(carry==0)tie=min(1,tie+.125f);}
    else tie=max(0,tie-(empty&&!block?.2f:.34f));
@@ -315,6 +320,22 @@ public final class FinestFashion {
    float[] a=v.clone();
    for(int j=3;j<a.length;j+=8){a[j]*=scale;a[j+1]*=scale;}
    return new Mesh(a,index,weight,flow,edge,gather);
+  }
+  /** Some of the quads, given by the place of their first corner in the index, with only the points they use. */
+  Mesh only(java.util.List<Integer> quads){
+   int[] place=new int[weight.length],q=new int[quads.size()*4];java.util.Arrays.fill(place,-1);int n=0,l=0;
+   int[] back=new int[weight.length];
+   for(int f:quads)for(int k=0;k<4;k++){int i=index[f+k];if(place[i]<0){place[i]=n;back[n++]=i;}q[l++]=place[i];}
+   float[] a=new float[n*8],w=new float[n],fl=new float[n],e=new float[n],g=gather==null?null:new float[n*6];
+   for(int i=0;i<n;i++){int o=back[i];System.arraycopy(v,o*8,a,i*8,8);w[i]=weight[o];fl[i]=flow[o];e[i]=edge[o];if(g!=null)System.arraycopy(gather,o*6,g,i*6,6);}
+   return new Mesh(a,q,w,fl,e,g);
+  }
+  Mesh with(Mesh b){
+   int n=weight.length;float[] a=java.util.Arrays.copyOf(v,v.length+b.v.length),w=java.util.Arrays.copyOf(weight,n+b.weight.length),fl=java.util.Arrays.copyOf(flow,w.length),e=java.util.Arrays.copyOf(edge,w.length);
+   System.arraycopy(b.v,0,a,v.length,b.v.length);System.arraycopy(b.weight,0,w,n,b.weight.length);System.arraycopy(b.flow,0,fl,n,b.flow.length);System.arraycopy(b.edge,0,e,n,b.edge.length);
+   float[] g=null;if(gather!=null&&b.gather!=null){g=java.util.Arrays.copyOf(gather,w.length*6);System.arraycopy(b.gather,0,g,n*6,b.gather.length);}
+   int[] q=java.util.Arrays.copyOf(index,index.length+b.index.length);for(int i=0;i<b.index.length;i++)q[index.length+i]=b.index[i]+n;
+   return new Mesh(a,q,w,fl,e,g);
   }
   private Mesh(float[] v,int[] index,float[] weight,float[] flow,float[] edge,float[] gather){
    this.v=v;this.index=index;this.weight=weight;this.flow=flow;this.edge=edge;this.gather=gather;
@@ -409,7 +430,7 @@ public final class FinestFashion {
    }catch(CloneNotSupportedException e){throw new AssertionError(e);}
   }
   float hx,hy,hz;
-  void animate(AbstractClientPlayer player,float f,float time,float speed){
+  void animate(Actor player,float f,float time,float speed){
    var m=Events.motion;
    f=clamp(f,0,1);
    trail=clamp(m.back.at(f),-3,6)/16;
@@ -417,11 +438,11 @@ public final class FinestFashion {
    lateral=m.side.at(f)/16;twist=m.spin.at(f);overturn=m.turn.at(f);air=m.lift.at(f)/16;
    open=ease(mix(m.oldOpen,m.open,f));veil=ease(mix(m.oldVeil,m.veil,f));wave=ease(mix(m.oldWave,m.wave,f));
    arm=m.hand;fanTime=time;
-   boolean action=busy(player);
+   boolean action=player.busy;
    tie=ease(mix(m.oldTie,m.tie,f));
-   carry=(arm==0||action||arm!=freeHand(player))?0:ease(mix(m.oldCarry,m.carry,f));
-   soft=(action||player.m_20159_()||player.m_6047_()||player.m_6067_()||player.m_21255_())?0:1;
-   if(player.m_6067_()||player.m_21255_())carry=0;
+   carry=(arm==0||action||arm!=player.hand())?0:ease(mix(m.oldCarry,m.carry,f));
+   soft=(action||player.riding||player.crouching||player.swimming||player.gliding)?0:1;
+   if(player.swimming||player.gliding)carry=0;
    run=ease(mix(m.oldRun,m.run,f))*soft;
    open*=1-run;veil*=1-run;wave*=1-run;
    for(int i=0;i<2;i++){
@@ -454,14 +475,14 @@ public final class FinestFashion {
    return down>1.5f&&down<5.5f?down:0;
   }
   final float[] furGrip=new float[2], palmX=new float[2], palmY=new float[2], palmZ=new float[2];
-  boolean furOn(){return Events.crimson&&Events.crimsonStole;}
+  boolean furOn(){return Events.crimson&&Events.crimsonStole&&!Wardrobe.lace();}
   void prepareArm(int i){
    if(Couture.active()){Events.motion.flow.arm(this,i);return;}
    float side=i==0?1:-1;
    float fan=side==arm?carry:0;
    float take=furOn()?0:grips[i];
-   boolean wrap=Events.crimson&&Events.crimsonStole;
-   float support=wrap&&relax[i]&&!busy(Minecraft.m_91087_().f_91074_)?
+   boolean wrap=furOn();
+   float support=wrap&&relax[i]&&!who.busy?
       max(0,1-take-fan):0;
    furGrip[i]=support;
    take*=1-tie;
@@ -789,8 +810,8 @@ public final class FinestFashion {
    emit(m,out,light,0);
   }
   void stole(PoseStack.Pose root,VertexConsumer out,int light){
-   if(Events.crimson){crimsonWrap(Wardrobe.noir()?noirStole:crimsonMeshes[18],root,out,light);return;}
-   Mesh m=meshes[11];piece(out,11);
+   if(!Wardrobe.lace()){crimsonWrap(Wardrobe.current!=null&&Wardrobe.current.stoleMesh!=null?Wardrobe.current.stoleMesh:Wardrobe.noir()?noirStole:crimsonMeshes[18],root,out,light);return;}
+   Mesh m=Wardrobe.current!=null&&Wardrobe.current.stoleMesh!=null?Wardrobe.current.stoleMesh:meshes[11];piece(out,11);
    var mat=root.m_252922_();var normal=root.m_252943_();
    float flutter=.012f*(float)sin(fanTime*.115f);
    for(int i=0,j=0,t=0;i<m.weight.length;i++,j+=8,t+=6){
@@ -826,11 +847,11 @@ public final class FinestFashion {
    }
    emit(m,out,light,0);
   }
-  void legs(PoseStack.Pose root,VertexConsumer out,int light,float stride,float speed,AbstractClientPlayer who){
+  void legs(PoseStack.Pose root,VertexConsumer out,int light,float stride,float speed,Actor who){
    Mesh m=outfitMesh(12);if(Wardrobe.current!=null)m=Wardrobe.current.single(12,m);
    piece(out,12);
    var mat=root.m_252922_();var nm=root.m_252943_();
-   boolean sit=who.m_20159_(),swim=who.m_6067_()||who.m_21255_();
+   boolean sit=who.riding,swim=who.swimming||who.gliding;
    float stepStrength=(sit||swim)?0:clamp(speed*1.6f,0,1);
    float phase=stride*.6662f;
    float sweep=(float)cos(phase)*stepStrength;
@@ -855,7 +876,7 @@ public final class FinestFashion {
      z+=dz*(.49f*knee+calf)-knee*heelLift*(.94f+.32f*run)+turn*ankle;
      y+=height*ankle-lift*(.48f*knee+calf);
      if(sit){z-=thigh*4.2f;y-=thigh*3.9f;}
-     else if(who.m_6047_()){z+=thigh*2.35f-knee*1.8f;y+=.37f*knee;}
+     else if(who.crouching){z+=thigh*2.35f-knee*1.8f;y+=.37f*knee;}
      else if(swim){z+=s*.8f*calf*(float)sin(fanTime*.3f);}
      else if(run>0&&relax[0]&&relax[1]){y+=.047f*run*z*calf;}
      mat.transformPosition(x/16,y/16,z/16,p);
@@ -909,32 +930,39 @@ public final class FinestFashion {
   float trainLag,sweepLag,sideLag,billow,flutter;
   float wind,walk,raise,lean,step,drift;
   @Override public void m_6494_(PoseStack stack,MultiBufferSource buffers,int light,AbstractClientPlayer who,float stride,float speed,float partial,float time,float yaw,float pitch){
-   if(!masked||who!=Minecraft.m_91087_().f_91074_)return;
+   if(!masked)return;
+   Avatar a=Avatar.of(who);if(a==null)return;
+   Avatar before=Avatar.at;a.load();
+   try{show(stack,buffers,light,a.actor.of(who),stride,speed,partial,time);}finally{before.load();}
+  }
+  Actor who=new Actor();
+  /** Draws the avatar at the table. */
+  void show(PoseStack stack,MultiBufferSource buffers,int light,Actor who,float stride,float speed,float partial,float time){
    if(!Atelier.on){paint(stack,buffers,light,who,stride,speed,partial,time);return;}
+   Loom loom=Avatar.at.loom;
    // Shadow passes and mirrors show the same moment again. Then the finished outfit is reused.
    Object moment=moment(light,who,stride,speed,partial,time);
    if(!moment.equals(loom.key)){
     loom.clear();
     paint(new PoseStack(),loom,light,who,stride,speed,partial,time);
     loom.sew();
+    loom.clear(5.4f*lean);
     loom.key=moment;
    }
    loom.draw(stack.m_85850_(),buffers);
   }
-  final Loom loom=new Loom();
   /** Everything the pose of a frame depends on. */
-  private Object moment(int light,AbstractClientPlayer who,float stride,float speed,float partial,float time){
+  private Object moment(int light,Actor who,float stride,float speed,float partial,float time){
    float[] a=new float[7*6+6];int n=0;
    for(int i=0;i<7;i++){ModelPart q=parts[i];a[n++]=q.f_104200_;a[n++]=q.f_104201_;a[n++]=q.f_104202_;a[n++]=q.f_104203_;a[n++]=q.f_104204_;a[n++]=q.f_104205_;}
    a[n++]=stride;a[n++]=speed;a[n++]=partial;a[n++]=time;a[n++]=Events.motion.beat;a[n]=light;
-   return java.util.List.of(who,Wardrobe.worn(),Wardrobe.state(),java.nio.FloatBuffer.wrap(a));
+   return java.util.List.of(Wardrobe.current==null?Wardrobe.worn():Wardrobe.current,Wardrobe.state(),who.busy,java.nio.FloatBuffer.wrap(a));
   }
-  private void paint(PoseStack stack,MultiBufferSource buffers,int light,AbstractClientPlayer who,float stride,float speed,float partial,float time){
+  private void paint(PoseStack stack,MultiBufferSource buffers,int light,Actor who,float stride,float speed,float partial,float time){
    VertexConsumer buf=buffers.m_6299_(silk);
 
 
-   boolean right=who.m_5737_()==net.minecraft.world.entity.HumanoidArm.RIGHT;
-   relax[right?1:0]=who.m_21205_().m_41619_();relax[right?0:1]=who.m_21206_().m_41619_();
+   this.who=who;relax[0]=who.free[0];relax[1]=who.free[1];
    animate(who,partial,time,speed);
    Wardrobe kit=Wardrobe.current;
    if(kit!=null){
@@ -957,9 +985,9 @@ public final class FinestFashion {
    walk=move*.051f*(float)cos(stride*.6662f);
    drift=.017f*(float)sin(time*.091f)+.098f*move;
    step=move*.042f*abs((float)sin(stride*.6662f));
-   boolean riding=who.m_20159_();
-   raise=riding?.22f:who.m_6047_()?.055f:0;
-   lean=riding?-.39f:who.m_6047_()?.19f:0;
+   boolean riding=who.riding;
+   raise=riding?.22f:who.crouching?.055f:0;
+   lean=riding?-.39f:who.crouching?.19f:0;
    if(Events.wearingGrand()||Events.crimson){
     var movement=Events.motion;
     float f=clamp(partial,0,1);
@@ -980,7 +1008,7 @@ public final class FinestFashion {
     PoseStack.Pose body=stack.m_85850_();
     if(flow!=null)flow.locate(root,body,flow.torso);
     shoulderDrop=riding?0:crouchDrop(root,body);
-    if(shoulderDrop==0&&!riding&&who.m_6047_())shoulderDrop=3.2f;
+    if(shoulderDrop==0&&!riding&&who.crouching)shoulderDrop=3.2f;
     VertexConsumer garment=buffers.m_6299_(Events.crimson?crimsonFabric:silk);
     if(kit!=null){
      kit.render(this,2,body,root,buffers,light);
@@ -1011,7 +1039,8 @@ public final class FinestFashion {
     boolean blink=(tick>72&&tick<74.5f)||(tick>178&&tick<180.5f);
     if(kit!=null&&kit.replaces(0)){
      for(var part:kit.parts)if(part.slot==0&&part.visible(Wardrobe.state()))
-      panel(0,part.mesh,head,root,buffers.m_6299_(kit.solid),light,blink,part);
+      if(blink&&part.shut!=null)panel(0,part.shut,head,root,buffers.m_6299_(part.shutCloth),light,false,part);
+      else panel(0,part.mesh,head,root,buffers.m_6299_(part.cloth),light,blink,part);
     }else draw(0,head,null,buf,light,blink);
     if(kit!=null){
      kit.render(this,1,head,root,buffers,light);
@@ -1041,9 +1070,9 @@ public final class FinestFashion {
      if(carry>.02f&&(k==3?1:-1)==arm)drawFan(root,stack.m_85850_(),buf,light,buffers);
     }finally{stack.m_85849_();}
    }
-   if(kit!=null&&kit.rope!=null&&tie>0&&kit.rope.visible(Wardrobe.state())){if(kit.coat)muff(kit.rope.mesh,root,buffers.m_6299_(kit.solid),light);else rope(kit.rope.mesh,root,buffers.m_6299_(kit.solid),light);}
+   if(kit!=null&&kit.rope!=null&&tie>0&&kit.rope.visible(Wardrobe.state())){if(Wardrobe.muff())muff(kit.rope.mesh,root,buffers.m_6299_(kit.rope.cloth),light);else rope(kit.rope.mesh,root,buffers.m_6299_(kit.rope.cloth),light);}
    if(flow!=null)for(var part:kit.parts)if(part.slot==Couture.HOOD&&part.visible(Wardrobe.state()))flow.hood(this,part,root,buffers.m_6299_(kit.solid),light);
-   if(shoulderDrop==0)legs(root,buffers.m_6299_(kit!=null&&kit.replaces(12)?kit.solid:Events.crimson?crimsonFabric:silk),light,stride,move,who);
+   if(shoulderDrop==0)legs(root,buffers.m_6299_(kit!=null&&kit.replaces(12)?kit.surface(12):Events.crimson?crimsonFabric:silk),light,stride,move,who);
    if(Events.wearingGrand()){
     stack.m_85836_();
     try{
@@ -1062,23 +1091,23 @@ public final class FinestFashion {
      kit.render(this,9,stack.m_85850_(),root,buffers,light);
     }finally{stack.m_85849_();}
    }
-   if(Events.wearingStole())stole(root,buffers.m_6299_(Wardrobe.noir()?noirFur:Events.crimson?crimsonFabric:veilLayer),light);
+   if(Events.wearingStole())stole(root,buffers.m_6299_(Wardrobe.current!=null&&Wardrobe.current.stoleCloth!=null?Wardrobe.current.stoleCloth:Wardrobe.noir()?noirFur:Wardrobe.lace()?veilLayer:crimsonFabric),light);
    }finally{if(bend)stack.m_85849_();}
   }
   final PoseStack hanging=new PoseStack();
   private boolean slim;
   {hanging.m_252781_(new org.joml.Quaternionf().rotationX((float)PI));}
   /** One straight arm in the pose vanilla gives its first-person arm. Ribbons hang down the screen. */
-  void firstPerson(PoseStack stack,MultiBufferSource buffers,int light,AbstractClientPlayer who,int slot){
+  void firstPerson(PoseStack stack,MultiBufferSource buffers,int light,Actor who,int slot){
    if(!Atelier.on){hand(stack,buffers,light,who,slot);return;}
    // The hanging pose is fixed to the screen, so the arm is collected in place and drawn unmoved.
+   Loom sleeve=Avatar.at.sleeve;
    sleeve.clear();hand(stack,sleeve,light,who,slot);sleeve.sew();sleeve.draw(new PoseStack().m_85850_(),buffers);
   }
-  final Loom sleeve=new Loom();
-  private void hand(PoseStack stack,MultiBufferSource buffers,int light,AbstractClientPlayer who,int slot){
+  private void hand(PoseStack stack,MultiBufferSource buffers,int light,Actor who,int slot){
    float partial=clamp(Minecraft.m_91087_().m_91296_(),0,1),side=slot==3?1:-1;
    amount=soft=0;
-   fanTime=who.f_19797_+partial;
+   fanTime=who.age+partial;
    tie=ease(mix(Events.motion.oldTie,Events.motion.tie,partial));
    Wardrobe kit=Wardrobe.current;
    if(kit!=null){

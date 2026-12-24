@@ -64,7 +64,7 @@ public class EmpressCheck extends WardrobeCheck.Scenario {
   Mesh ruby=Dress.crimsonMeshes[18],noir=Dress.noirStole;assert java.util.Arrays.equals(ruby.index,noir.index)&&ruby.v!=noir.v;
   for(int i=0;i<ruby.v.length;i++){int c=i&7;assert c==3||c==4?Math.abs(noir.v[i]-4*ruby.v[i])<1e-5:noir.v[i]==ruby.v[i];}
   // All 64 geometry masks, standing and crouched. Hair always comes as one complete style.
-  int peak=0;KeyMapping[] keys={Events.styleKey,Events.hairKey,Events.gloveKey,Events.stoleKey,hat,veil};
+  int peak=0;Events.Press[] keys={Events.styleKey,Events.hairKey,Events.gloveKey,Events.stoleKey,hat,veil};
   for(int bits=0;bits<64;bits++){
    for(int j=0;j<6;j++)if(((state()^bits)>>j&1)!=0)press(keys[j]);
    assert state()==bits;

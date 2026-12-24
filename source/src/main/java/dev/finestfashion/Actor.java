@@ -1,0 +1,36 @@
+package dev.finestfashion;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.world.entity.HumanoidArm;
+
+/** What the clothes need to know about whoever wears them: a player, a mannequin or the figure in the salon. */
+class Actor {
+    AbstractClientPlayer player;
+    double x,y,z;float yaw;int age;
+    boolean riding,crouching,swimming,gliding,sprinting,ground=true,climbing,right=true,busy,wet;
+    /** Whether the left and the right hand are empty. */
+    final boolean[] free={true,true};
+    /** An item in use, and whether it is a shield, food, a bow. */
+    boolean using;
+    /** The free hand that carries a fan: 1 left, -1 right, 0 none. */
+    int hand(){
+        int primary=right?-1:1;
+        if(free[right?1:0])return primary;
+        return free[right?0:1]?-primary:0;
+    }
+    boolean empty(){return free[0]&&free[1];}
+    Actor of(AbstractClientPlayer p){
+        player=p;x=p.m_20185_();y=p.m_20186_();z=p.m_20189_();yaw=p.f_20883_;age=p.f_19797_;
+        riding=p.m_20159_();crouching=p.m_6047_();swimming=p.m_6067_();gliding=p.m_21255_();sprinting=p.m_20142_();ground=p.m_20096_();climbing=p.m_6147_();wet=p.m_20069_();
+        right=p.m_5737_()==HumanoidArm.RIGHT;boolean main=p.m_21205_().m_41619_(),off=p.m_21206_().m_41619_();
+        free[0]=right?off:main;free[1]=right?main:off;using=p.m_6117_();busy=busy(p);
+        return this;
+    }
+    static boolean busy(AbstractClientPlayer p){
+        if(p.f_20911_||p.m_6117_())return true;
+        if(p!=Minecraft.m_91087_().f_91074_)return false;
+        var o=Minecraft.m_91087_().f_91066_;
+        return o.f_92096_.m_90857_()||o.f_92095_.m_90857_();
+    }
+}

@@ -1,0 +1,65 @@
+package dev.finestfashion;
+
+/** Eyes, lips, complexion and expression of a painted portrait. Every portrait has its features in the same places. */
+final class Face {
+    private Face(){}
+    /** Middle of an eye and of the mouth, in pixels of a face that is eight wide. */
+    static final float EYE_X=1.96f,EYE_Y=4.87f,EYE=.60f,MOUTH_Y=6.52f;
+    private static float bell(float v){return (float)Math.exp(-v*v);}
+    /**
+     * An expression moves small parts of the painting: corners of the mouth, inner and outer brows, upper lids.
+     * All of them are zero for the portrait as it was painted.
+     */
+    private static float lift(int mood,float a,float y){
+        float mouth=bell((y-MOUTH_Y)/.42f),corner=Dye.smooth(.12f,.55f,a)*bell((a-.55f)/.62f),brow=bell((y-3.70f)/.42f),in=bell((a-1.0f)/.62f),out=bell((a-2.9f)/.75f),lid=bell((y-4.35f)/.30f)*bell((a-2f)/1.1f),cheek=bell((y-5.35f)/.36f)*bell((a-2f)/1f);
+        return switch(mood){
+            case 1->.15f*mouth*corner+.05f*brow*out+.055f*cheek;
+            case 2->-.07f*mouth*corner-.105f*brow*in+.045f*brow*out-.035f*lid;
+            case 3->-.075f*mouth*corner+.115f*brow*in-.055f*brow*out-.055f*lid;
+            default->0;
+        };
+    }
+    static int[] paint(int[] p,Dye.Key k,Catalog.Cloth cloth){
+        int n=(int)Math.sqrt(p.length);int[] a=p;
+        if(k.mood()>0){
+            a=new int[p.length];
+            for(int j=0;j<n;j++)for(int i=0;i<n;i++){
+                float x=Math.abs((i+.5f)/n-.5f)*8,y=(j+.5f)/n*8,v=j+lift(k.mood(),x,y)*n/8;
+                v=Math.max(0,Math.min(n-1.001f,v));int q=(int)v;float t=v-q;int c0=p[q*n+i],c1=p[(q+1)*n+i],c=0;
+                for(int b=0;b<32;b+=8)c|=(int)((c0>>>b&255)*(1-t)+(c1>>>b&255)*t+.5f)<<b;
+                a[j*n+i]=c;
+            }
+        }
+        float[] c=new float[3],skin=new float[3],to=new float[3],eye=new float[3],lip=new float[3];
+        // The complexion as painted: a quiet place on the cheek.
+        int s0=a[(int)(.70f*n)*n+(int)(.30f*n)];Dye.lab(Dye.swap(s0)&0xffffff,skin);
+        if(k.skin()>=0)Dye.lab(k.skin(),to);if(k.eyes()>=0)Dye.lab(k.eyes(),eye);if(k.lips()>=0)Dye.lab(k.lips(),lip);
+        for(int j=0;j<n;j++)for(int i=0;i<n;i++){
+            float x=Math.abs((i+.5f)/n-.5f)*8,y=(j+.5f)/n*8;int o=j*n+i;
+            Dye.lab(Dye.swap(a[o])&0xffffff,c);float L=c[0],A=c[1],B=c[2],C=(float)Math.hypot(A,B);
+            float inEye=1-Dye.smooth(.82f,1.02f,(float)Math.hypot((x-EYE_X)/EYE,(y-EYE_Y)/(y>EYE_Y?EYE*.80f:EYE*.98f)));
+            float white=Dye.smooth(.84f,.93f,L)*(1-Dye.smooth(.03f,.07f,C));
+            if(k.eyes()>=0&&inEye>0){
+                // Pupil, lashes and glints stay. Between them the light of the painted iris decides.
+                float iris=inEye*(1-white)*Dye.smooth(.17f,.30f,L)*(1-Dye.smooth(.86f,.95f,L));
+                float skinLike=(1-Dye.smooth(.02f,.05f,(float)Math.hypot(A-skin[1],B-skin[2])))*Dye.smooth(.70f,.80f,L);iris*=1-skinLike;
+                float M=Math.max(.16f,Math.min(.96f,eye[0]+(L-.52f)*.85f)),q=.75f+.35f*Dye.smooth(.25f,.65f,L);
+                L+=(M-L)*iris;A+=(eye[1]*q-A)*iris;B+=(eye[2]*q-B)*iris;
+            }
+            float inMouth=(1-Dye.smooth(.42f,.62f,x))*bell((y-MOUTH_Y)/.17f);
+            float red=Dye.smooth(.012f,.045f,A-skin[1]);
+            if(k.lips()>=0&&inMouth>.02f){
+                float w=Math.min(1,inMouth*1.8f)*red,M=Math.max(.1f,Math.min(.97f,lip[0]+(L-.62f)*.8f));
+                L+=(M-L)*w;A+=(lip[1]-A)*w;B+=(lip[2]-B)*w;
+            }
+            if(k.skin()>=0){
+                // Whatever is close to the painted complexion follows, blush and shadows included. Eyes, brows and lips stay.
+                float w=(1-inEye*Math.max(white,1-Dye.smooth(.70f,.80f,c[0])))*Dye.smooth(.42f,.66f,c[0])*(1-Math.min(1,inMouth*1.5f)*red*.6f);
+                float M=c[0]/skin[0]*to[0];float da=A-skin[1],db=B-skin[2];
+                L+=(M-L)*w;A+=(to[1]+da*.85f-A)*w;B+=(to[2]+db*.85f-B)*w;
+            }
+            a[o]=a[o]&0xff000000|Dye.swap(Dye.rgb(L,A,B))&0xffffff;
+        }
+        return a;
+    }
+}

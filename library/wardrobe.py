@@ -4,50 +4,49 @@ import argparse, hashlib, json, os, subprocess, tempfile, sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
-from generators.build import ROOT,BASE,make,export,fabrics
+from generators.build import ROOT,BASE,BONES,make,export,fabrics,load
 from generators import pack
-import foundation
+import foundation,components
 SHA='7b87a6ebb50a1e9671de2ce42e1f1cacb8f47703d5866cfb162bfc9044dff0f9'
 GALA=('sapphire','porcelain','rosempress')
 COUTURE=('reverie','rosarium','nocturne','verdant','mourning')
 WINTER=('woodland','burgundy','sovereign','frost','blossom')
+API=ROOT/'tests/api.jar'
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def check_base():
     if digest(BASE)!=SHA:raise ValueError('Restore the untouched VV1.4 JAR in baseline')
 def java(*args,cwd):
     subprocess.run([os.getenv('WARDROBE_JAVA','java'),*map(str,args)],cwd=cwd,check=True)
-def compile_sources(work,legacy=False):
-    target=work/('legacy' if legacy else 'classes')
-    target.mkdir()
-    sources=sorted((ROOT/'tests').rglob('*.java'))+sorted((ROOT.parent/'source/src/main/java').rglob('*.java'))
-    if legacy:
-        # VV1.4 predates the FinestFashion class and package. Give its tests the original names.
-        folder=work/'legacy_source'
-        folder.mkdir()
-        renamed=[]
-        for i,file in enumerate(sources):
-            copy=folder/str(i)/file.name.replace('FinestFashion','Rudbeckia')
-            copy.parent.mkdir()
-            copy.write_text(file.read_text(encoding='utf8').replace('FinestFashion','Rudbeckia').replace('dev.finestfashion','dev.rubydress'),encoding='utf8')
-            renamed.append(copy)
-        sources=renamed
-    java('-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-source','17','-target','17','-Xlint:-options','-d',target,*sources,cwd=work)
-    if legacy:
-        # The baseline JAR must supply these, so it can never be compared with current code.
-        for file in (target/'dev/rubydress').glob('Rudbeckia*.class'):file.unlink()
+def javac(target,classpath,sources,work):
+    target.mkdir();args=work/(target.name+'.args')
+    args.write_text('-proc:none -encoding UTF-8 --release 17 -Xlint:-options -d "%s" -cp "%s"\n'%(target.as_posix(),os.pathsep.join(map(str,classpath)).replace('\\','/'))+''.join(f'"{Path(p).as_posix()}"\n' for p in sources),encoding='utf8')
+    java('-m','jdk.compiler/com.sun.tools.javac.Main','@'+str(args),cwd=work)
     return target
+def compile_sources(work,legacy=False):
+    """The mod is compiled against tests/api.jar, which only names the parts of the game it uses. The checks run on working stand-ins."""
+    stubs=sorted((ROOT/'tests/stubs').rglob('*.java'))
+    if not legacy:
+        mod=javac(work/'classes',[API],sorted((ROOT.parent/'source/src/main/java').rglob('*.java')),work)
+        javac(work/'checks',[mod,API],stubs+sorted((ROOT/'tests').glob('*.java')),work)
+        return mod
+    # VV1.4 predates the FinestFashion class and package. Give its tests the original names.
+    folder=work/'legacy_source';folder.mkdir();renamed=[]
+    for name in ('Check','VVCheck','Compare','FlowCheck'):
+        copy=folder/(name+'.java');renamed.append(copy)
+        copy.write_text((ROOT/f'tests/{name}.java').read_text(encoding='utf8').replace('FinestFashion','Rudbeckia').replace('dev.finestfashion','dev.rubydress'),encoding='utf8')
+    return javac(work/'legacy',[BASE,API],stubs+renamed,work)
 
 def baked(file):
-    name,data,png,parts,budget=make(file)
-    return name,data,png,len(parts),budget,fabrics(file)
+    name,data,png,parts,budget=make(file);cloth=fabrics(file);bones={v:k for k,v in BONES.items()}
+    return name,data,png,([(p.id,bones[p.bone]) for p in parts],components.tiles(png,load(file)['materials'],cloth)),budget,cloth
 def collect(files):
     content={}
     # Recipes are independent and seeded, so they bake side by side in a fixed order.
     with ProcessPoolExecutor(min(4,len(files))) as pool:results=list(pool.map(baked,files))
     for name,data,png,parts,budget,cloth in results:
         if name in content:raise ValueError('Duplicate outfit '+name)
-        content[name]=data,png,cloth
-        print(f'{name}   {parts} panels   up to {budget:,} generated quads before inherited meshes',flush=True)
+        content[name]=data,png,cloth,parts
+        print(f'{name}   {len(parts[0])} panels   up to {budget:,} generated quads before inherited meshes',flush=True)
     return content
 
 def smaller(item):
@@ -74,14 +73,14 @@ def package(content,classes,dest,frozen=False):
         for name in foundation.LAYOUT:entries[f'assets/finest_fashion/{name}.bin']=foundation.original(name)
     if any(k.endswith('.class') or k.startswith('assets/finest_fashion/wardrobe/') for k in entries):
         raise ValueError('Generated wardrobe and compiled classes must stay outside resources')
-    for f in (classes/'dev/finestfashion').glob('*.class'):
-        if f.stem.split('$')[0] in ('FinestFashion','Wardrobe','Menu','Couture','Atelier','Loom','Shade','Weave','Hands','Keep'):
-            assert f.read_bytes()[:8]==bytes.fromhex('cafebabe0000003d')
-            entries[f.relative_to(classes).as_posix()]=f.read_bytes()
+    for f in classes.rglob('*.class'):
+        assert f.read_bytes()[:8]==bytes.fromhex('cafebabe0000003d')
+        entries[f.relative_to(classes).as_posix()]=f.read_bytes()
     directory='assets/finest_fashion/wardrobe/'
     entries[directory+'index.txt']=''.join(i+'\n' for i in content).encode()
-    entries[directory+'surfaces.txt']=''.join(f'{cloth} {name}\n' for name,(_,_,cloth) in content.items()).encode()
-    for name,(data,png,_) in content.items():
+    entries[directory+'surfaces.txt']=''.join(f'{cloth} {name}\n' for name,(_,_,cloth,_) in content.items()).encode()
+    entries[directory+'components.txt']=(components.classic(ROOT.parent/'source/src/main/resources/assets/finest_fashion/textures')+components.listing({k:v[3] for k,v in content.items()})).encode()
+    for name,(data,png,_,_) in content.items():
         entries[directory+name+'.bin']=data
         entries[directory+name+'.png']=png
     entries=slim(entries)
@@ -94,20 +93,21 @@ def package(content,classes,dest,frozen=False):
                 z.writestr(info,value,compress_type=ZIP_DEFLATED,compresslevel=6)
         with ZipFile(jar) as z:
             if z.testzip() or any(z.read(k)!=v for k,v in entries.items()):raise ValueError('Corrupt output')
-            required=['FinestFashion.class','Wardrobe.class','Wardrobe$Part.class','Menu.class','Couture.class','Atelier.class','Loom.class','Shade.class','Weave.class','Hands.class','Keep.class']
+            required=[p.stem+'.class' for p in (ROOT.parent/'source/src/main/java/dev/finestfashion').glob('*.java')]+['Wardrobe$Part.class']
             for f in required:z.getinfo('dev/finestfashion/'+f)
             for f in ('json','vsh','fsh'):z.getinfo('assets/finest_fashion/shaders/core/fabric.'+f)
         os.replace(jar,dest)
     print('Built',dest,flush=True)
     return dest
 
+def gson():
+    """Looks are stored with the JSON library of the game. Its checks need an installed Minecraft, like forge_check."""
+    import forge_check
+    return [p for p in forge_check.libraries() if p.name.startswith('gson-')][-1:]
 def launch(jar,cl,folder,cls,*options):
     folder.mkdir(exist_ok=True)
     # The checks describe the classic path. AtelierCheck compares the other one with it.
-    java('-Xverify:all','-ea','-Dfinest_fashion.classic=true',*options,'-cp',os.pathsep.join(map(str,[jar,cl])),('dev.rubydress.' if cl.name=='legacy' else 'dev.finestfashion.')+cls,cwd=folder)
-def keeping(jar,cl,folder):
-    """Two starts of the game in one folder."""
-    for n in (1,2):launch(jar,cl,folder,'KeepCheck','-Dgame=.',f'-Dround={n}')
+    java('-Xverify:all','-ea','-Dfinest_fashion.classic=true',*options,'-cp',os.pathsep.join(map(str,[jar,cl] if cl.name=='legacy' else [jar,cl.parent/'checks',*gson(),API])),('dev.rubydress.' if cl.name=='legacy' else 'dev.finestfashion.')+cls,cwd=folder)
 def together(jobs):
     """Independent checks, each in its own folder. The first failure still stops the release."""
     with ThreadPoolExecutor(4) as pool:
@@ -151,7 +151,7 @@ def main():
             cl=compile_sources(work)
             content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json",ROOT/"outfits/sv1/empress.json",ROOT/"outfits/rc1/couturiere.json",*(ROOT/f"outfits/to1/{n}.json" for n in GALA),*(ROOT/f"outfits/cw1/{n}.json" for n in COUTURE+WINTER)])
             jar=package(content,cl,work/'candidate.jar')
-            jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'menu','MenuCheck'),(launch,jar,cl,work/'arm','ArmCheck'),(keeping,jar,cl,work/'keep')]
+            jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'arm','ArmCheck'),(launch,jar,cl,work/'look','LookCheck','-Dgame=.')]
             jobs+=[(launch,jar,cl,work/f'atelier{i}','AtelierCheck',f'-Dshare={i}/4') for i in range(4)]
             if 'winter' in content:jobs.append((launch,jar,cl,work/'winter','WinterWardrobeTest'))
             if 'rose' in content:jobs.append((launch,jar,cl,work/'rose','RoseCheck'))

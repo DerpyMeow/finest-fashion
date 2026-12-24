@@ -51,7 +51,7 @@ public class GalaCheck extends WardrobeCheck.Scenario {
   int locks=0;for(int slot:new int[]{1,6,7})locks+=Dress.crimsonMeshes[slot].index.length;
   for(int i=0;i<ids.length;i++){press(Events.outfitKey);if(here())break;}
   assert here()&&index==7+n:"Catalog order "+id;
-  assert Menu.person(index)==PERSON[n]&&!Menu.title(index).equals(id):"Menu entry";
+  assert Catalog.card(id).person()==PERSON[n]&&!Catalog.card(id).title().equals(id):"Catalog entry";
   assert state()==START[n]&&!Events.wearingFan()&&!current.couture&&!current.fur&&(current.rope!=null)==current.coat&&current.capelet!=current.coat;
   boolean rud=PERSON[n]==0,coat=n>7;
   assert current.gala&&current.coat==coat&&current.waves==(n==1)&&current.styled==(rud&&n!=1)&&current.replaces(0)!=rud&&has(EXTRA)==(n==0);
@@ -68,7 +68,7 @@ public class GalaCheck extends WardrobeCheck.Scenario {
    until(73);inherited();assert Math.abs(prints-shut)<1e-6:"Original blink";
    press(Events.hairKey);until(30);inherited();assert silk==whole-locks:"Face only below the updo "+silk;press(Events.hairKey);
   }else assert silk==0:"New characters draw nothing of the old face";
-  int plain=frame(),peak=0,none=0;KeyMapping[] keys={Events.styleKey,Events.hairKey,Events.gloveKey,Events.stoleKey,hat,veil};
+  int plain=frame(),peak=0,none=0;Events.Press[] keys={Events.styleKey,Events.hairKey,Events.gloveKey,Events.stoleKey,hat,veil};
   for(int bits=0;bits<64;bits++){
    for(int j=0;j<6;j++)if(((state()^bits)>>j&1)!=0)press(keys[j]);
    int more=START[n]&EXTRA;assert state()==(bits|more);

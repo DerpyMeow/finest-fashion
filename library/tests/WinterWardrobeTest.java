@@ -14,7 +14,7 @@ public class WinterWardrobeTest extends WardrobeCheck.Scenario {
   press(Events.outfitKey);frame();
   for(int i=0;i<ids.length;i++){press(Events.outfitKey);if(current.winter)break;}
   assert current.winter && state()==(HAIR|OUTER|GLOVES|HAT);
-  KeyMapping[] keys={Events.styleKey,Events.hairKey,Events.gloveKey,Events.stoleKey,hat};
+  Events.Press[] keys={Events.styleKey,Events.hairKey,Events.gloveKey,Events.stoleKey,hat};
   int max=0;
   for(int k=0;k<32;k++){
    int bits=k^(k>>1);

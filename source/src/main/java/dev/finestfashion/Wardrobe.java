@@ -3,7 +3,6 @@ package dev.finestfashion;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.client.renderer.*;
 import com.mojang.blaze3d.vertex.PoseStack;
 import static dev.finestfashion.FinestFashion.*;
@@ -22,9 +21,9 @@ final class Wardrobe {
         COATS=Set.of("woodland","burgundy","sovereign","frost","blossom"),
         /** Rudbeckia wears a style made for the outfit, and her long waves when the hair switch is off. */
         STYLED=Set.of("reverie","verdant","woodland");
-    static final KeyMapping hat=new KeyMapping("key.finest_fashion.hat",89,"key.categories.finest_fashion");
-    static final KeyMapping veil=new KeyMapping("key.finest_fashion.veil",73,"key.categories.finest_fashion");
-    static final KeyMapping extra=new KeyMapping("key.finest_fashion.extra",90,"key.categories.finest_fashion");
+    static final Events.Press hat=new Events.Press();
+    static final Events.Press veil=new Events.Press();
+    static final Events.Press extra=new Events.Press();
     static InputStream read(String path) throws IOException {
         InputStream s=Wardrobe.class.getResourceAsStream(DIR+path);
         if(s==null)throw new IOException("Missing wardrobe resource "+path);
@@ -40,19 +39,32 @@ final class Wardrobe {
     static int index=-1,crimsonFlags,crimsonPose;
     static Wardrobe current;
     int flags,pose;
-    final int replace;
-    final boolean fur,winter,slim,couture,empress,paired,gala,waves,styled,coat;
+    int replace;
+    boolean fur,winter,slim,couture,empress,paired,gala,waves,styled,coat;
+    /** Put together from parts of several outfits, or recoloured. Its parts are all worn, whatever the switches say. */
+    boolean composed;
+    /** The violet lace stole hangs from both elbows. Only a composed look can wear it with another gown. */
+    boolean lace;
+    /** Cloth of a stole that has a motion of its own, when it is dyed. */
+    RenderType stoleCloth;Mesh stoleMesh;
+    final String id;
     /** Optional couture poses, remembered with the outfit. */
     boolean walk,hold;
-    final Part rope;
+    Part rope;
     boolean capelet;
-    final Part[] parts;
+    Part[] parts;
     final RenderType solid,transparent;
-    final int largest;
+    int largest;
     static class Part {
         final int slot,on,off;
         final boolean alpha,twinkle,streamer;
         final Mesh mesh;
+        /** The texture it is cut from. */
+        RenderType cloth;
+        /** Component name, set when an outfit is taken apart. */
+        String component="";
+        /** A dyed face keeps its closed eyes on another place of the page. */
+        Mesh shut;RenderType shutCloth;
         float[] fit;
         boolean wrap;
         final float stiffness,drag,flex,flutter;
@@ -73,6 +85,16 @@ final class Wardrobe {
                 }
             }
         }
+        /** The same piece on another figure, or with another mesh or cloth. Only the motion is new. */
+        Part(Part p,Mesh mesh,RenderType cloth,boolean always){
+            slot=p.slot>=13&&p.slot<=15&&always?8:p.slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;
+            stiffness=p.stiffness;drag=p.drag;flex=p.flex;flutter=p.flutter;this.cloth=cloth;component=p.component;
+        }
+        /** A panel of the two outfits that predate the catalog. motion: mass, stiffness, drag, flex, flutter. */
+        Part(int slot,Mesh mesh,int on,int off,boolean alpha,RenderType cloth,String component,float... motion){
+            this.slot=slot;this.mesh=mesh;this.on=on;this.off=off;this.alpha=alpha;this.cloth=cloth;this.component=component;twinkle=streamer=false;
+            stiffness=motion[1]/motion[0];drag=motion[2];flex=motion[3];flutter=motion[4];
+        }
         boolean visible(int state){return (state&on)==on&&(state&off)==0;}
         void reset(){arc.reset();swing.reset();turn.reset();}
         void move(Motion m){
@@ -88,6 +110,7 @@ final class Wardrobe {
         }
     }
     Wardrobe(String id){
+        this.id=id;
         winter="winter".equals(id);slim="accused".equals(id);empress="empress".equals(id);paired="couturiere".equals(id);
         waves="porcelain".equals(id);styled=STYLED.contains(id);coat=COATS.contains(id);gala=coat||GOWNS.contains(id);
         if(!id.matches("[a-z][a-z0-9_]{0,39}"))throw new IllegalArgumentException(id);
@@ -114,11 +137,40 @@ final class Wardrobe {
         var sheet=Atelier.sheet("wardrobe/"+id+".png",Atelier.letters(id));
         for(Part p:parts)if(p.alpha)sheet.sheer(p.mesh);
         solid=sheet.solid;transparent=sheet.glass;
+        var panels=Catalog.entry(id).panels;
+        for(int i=0;i<parts.length;i++){parts[i].cloth=parts[i].alpha?transparent:solid;if(i<panels.size())parts[i].component=panels.get(i).slot();}
     }
+    /** The same outfit for another figure. Meshes and pictures are shared, motion and switches are not. */
+    private Wardrobe(Wardrobe w){
+        id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;
+        composed=w.composed;lace=w.lace;stoleCloth=w.stoleCloth;stoleMesh=w.stoleMesh;capelet=w.capelet;solid=w.solid;transparent=w.transparent;largest=w.largest;
+        parts=new Part[w.parts.length];Part cord=null;
+        for(int i=0;i<parts.length;i++){parts[i]=new Part(w.parts[i],w.parts[i].mesh,w.parts[i].cloth,false);if(w.parts[i]==w.rope)cord=parts[i];}
+        rope=cord;
+    }
+    Wardrobe own(){return new Wardrobe(this);}
+    /** An empty stand for a composed look. */
+    Wardrobe(List<Part> list,RenderType solid,RenderType transparent){
+        id="";composed=true;gala=true;this.solid=solid;this.transparent=transparent;parts=list.toArray(new Part[0]);
+        int n=0;for(Part p:parts){n=max(n,p.mesh.weight.length);if(p.slot==9)capelet=true;if(p.slot==ROPE)rope=p;}
+        largest=n;replace=-1;
+    }
+    /** Outfits read from the JAR. They stay as long as memory allows, and every figure shares them. */
+    private static final Map<String,java.lang.ref.SoftReference<Wardrobe>> shelf=new HashMap<>();
+    static Wardrobe source(String id){
+        synchronized(shelf){var r=shelf.get(id);Wardrobe w=r==null?null:r.get();if(w!=null)return w;}
+        Wardrobe w=new Wardrobe(id);
+        synchronized(shelf){shelf.put(id,new java.lang.ref.SoftReference<>(w));}
+        return w;
+    }
+    static boolean ready(String id){synchronized(shelf){var r=shelf.get(id);return r!=null&&r.get()!=null;}}
     /** Seraphina wears the fur stole in black. */
     static boolean noir(){return Events.crimson&&current!=null&&current.empress;}
+    /** She wears the violet lace stole. */
+    static boolean lace(){return !Events.crimson||current!=null&&current.lace;}
     static int state(){
         if(current!=null&&current.couture)return current.flags;
+        if(current!=null&&current.composed)return current.flags;
         return (Events.crimsonGrand?GRAND:0)|(Events.crimsonCurls?HAIR:0)|(Events.gloves?GLOVES:0)
             |(Events.crimsonFan?FAN:0)|(current==null?(Events.crimsonStole?OUTER:0):(current.flags&(OUTER|HAT|VEIL|EXTRA)));
     }
@@ -144,7 +196,7 @@ final class Wardrobe {
             index=-1;current=null;apply(crimsonFlags,crimsonPose);Events.crimson=target==CRIMSON;
         }else{
             index=target;
-            if(entries[index]==null){entries[index]=new Wardrobe(ids[index]);Keep.fill(ids[index],entries[index]);}
+            if(entries[index]==null){entries[index]=source(ids[index]).own();}
             current=entries[index];apply(current.flags,current.pose);Events.crimson=true;
         }
     }
@@ -195,13 +247,13 @@ final class Wardrobe {
         if(Events.crimson)Events.crimsonPose=(Events.crimsonPose+1)%4;else Events.pose=(Events.pose+1)%4;
     }
     static void keys(){
-        while(hat.m_90859_())if(Events.worn)flip(HAT);
-        while(veil.m_90859_())if(Events.worn)flip(VEIL);
-        while(extra.m_90859_())if(Events.worn&&has(EXTRA))flip(EXTRA);
+        while(hat.consumeClick())if(Events.worn)flip(HAT);
+        while(veil.consumeClick())if(Events.worn)flip(VEIL);
+        while(extra.consumeClick())if(Events.worn&&has(EXTRA))flip(EXTRA);
     }
     boolean replaces(int slot){return (replace&(1<<slot))!=0;}
     RenderType surface(int slot){
-        for(Part p:parts)if(p.slot==slot&&p.visible(state()))return p.alpha?transparent:solid;
+        for(Part p:parts)if(p.slot==slot&&p.visible(state()))return p.cloth;
         return solid;
     }
     Mesh single(int slot,Mesh fallback){
@@ -212,7 +264,7 @@ final class Wardrobe {
         int state=state();
         boolean hair=slot==1||slot==6||slot==7;
         boolean alternate=hair&&!Events.crimsonCurls&&!replaces(0);
-        boolean inherited=!replaces(slot)||alternate;
+        boolean inherited=!composed&&(!replaces(slot)||alternate);
         // The hat comes with its own updo. Without it she wears the long waves of the crimson look, unchanged.
         if(paired&&hair)inherited=(state&HAT)==0;
         // The Porcelain Duchess keeps the approved waves as her first style and adds an updo as the second.
@@ -225,7 +277,7 @@ final class Wardrobe {
         }
 
         for(Part p:parts)if(p.slot==slot&&p.visible(state)&&!(p.wrap&&d.tie<=0)){
-            d.panel(slot,p.mesh,pose,root,buffers.m_6299_(p.alpha?transparent:solid),light,false,p);
+            d.panel(slot,p.mesh,pose,root,buffers.m_6299_(p.cloth),light,false,p);
         }
     }
 }

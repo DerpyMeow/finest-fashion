@@ -27,6 +27,8 @@ final class Atelier {
         int sheer;
         final RenderType solid,glass;
         RenderType wovenSolid,wovenGlass;
+        /** The picture is painted while the game runs, there is no file behind it. */
+        boolean own;
         Sheet(ResourceLocation image,String letters){
             this.image=image;
             int side=letters.length()==64?8:letters.length()==16?4:1;

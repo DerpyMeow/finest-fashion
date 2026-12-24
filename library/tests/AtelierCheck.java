@@ -69,13 +69,13 @@ public class AtelierCheck extends WardrobeCheck.Scenario {
   try{Hands.all(jobs);}catch(IllegalStateException e){told=true;}assert told:"A failed panel must be reported";
  }
  public static void main(String[] args)throws Exception{
-  var t=new AtelierCheck();Atelier.on=false;Setup.layers(new EntityRenderersEvent.AddLayers());
+  var t=new AtelierCheck();Fit.on=false;Atelier.on=false;Setup.layers(new EntityRenderersEvent.AddLayers());
   t.d=Events.active.get(EntityRenderersEvent.AddLayers.current);
   t.step();t.press(Events.toggle);t.frame();
   for(int i=VIOLET;i<ids.length;i++){
    // The outfits are shared out between several runs.
    String[] share=System.getProperty("share","0/1").split("/");if((i-VIOLET)%Integer.parseInt(share[1])!=Integer.parseInt(share[0])&&i!=ids.length-1)continue;
-   Menu.wear(i);String id=Menu.title(i);
+   Wardrobe.wear(i);Events.worn=true;Events.motion.reset(net.minecraft.client.Minecraft.m_91087_().f_91074_);String id=i==Wardrobe.VIOLET?"violet":i==Wardrobe.CRIMSON?"crimson":Wardrobe.ids[i];
    for(int bits:new int[]{state(),0,255}){
     for(int b=1;b<256;b<<=1)if(has(b)&&((state()^bits)&b)!=0)flip(b);
     t.rest(60);t.same(id+" "+bits+" idle");

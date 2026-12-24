@@ -19,7 +19,7 @@ final class Loom implements MultiBufferSource {
         RenderType type;Mesh mesh;Atelier.Sheet sheet;
         /** Six floats per mesh vertex, or fourteen per single vertex. */
         float[] data=new float[0];
-        int count,light;float offset;
+        int count,light,slot;float offset;
         // Scratch space of the drawing step: position and normal, packed normals and colors.
         float[] at=new float[0];int[] normal=new int[0],tint=new int[0];
     }
@@ -102,10 +102,24 @@ final class Loom implements MultiBufferSource {
     void clear(){used=0;key=null;jobs.clear();shade.begin();}
     /** Poses every panel that was put off. */
     void sew(){try{Hands.all(jobs);}finally{jobs.clear();}}
+    private final Fit.Comb comb=new Fit.Comb();
+    /** Eases long hair off the clothes as they lie at this moment. lean: how far the shoulders are in front of the waist, in pixels. */
+    void clear(float lean){
+        if(!Fit.on)return;
+        boolean loose=false;
+        for(int i=0;i<used;i++){Bolt b=bolts.get(i);loose|=b.mesh!=null&&(b.slot==6||b.slot==7);}
+        if(!loose)return;
+        comb.begin(lean);
+        for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==2||b.slot==5||b.slot==8||b.slot==9||b.slot>=13&&b.slot<=15||b.slot==11))comb.garment(b.data,b.mesh.weight.length);}
+        comb.ready();
+        for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==6||b.slot==7))comb.measure(b.data,b.mesh.weight.length);}
+        comb.settle();
+        for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==6||b.slot==7))comb.move(b.data,b.mesh.weight.length);}
+    }
     private Bolt take(RenderType type,Mesh mesh){
         if(used==bolts.size())bolts.add(new Bolt());
         Bolt b=bolts.get(used++);
-        b.type=type;b.mesh=mesh;b.sheet=Atelier.sheets.get(type);b.count=0;b.offset=0;
+        b.type=type;b.mesh=mesh;b.slot=slot;b.sheet=Atelier.sheets.get(type);b.count=0;b.offset=0;
         if(mesh!=null){
             if(mesh.cut==null)mesh.cut=new Cut(mesh,b.sheet);
             shade.wear(mesh,slot,b.sheet!=null&&type==b.sheet.glass);
