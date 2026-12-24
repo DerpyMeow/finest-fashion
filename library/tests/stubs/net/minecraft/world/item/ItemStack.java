@@ -1,1 +1,1 @@
-package net.minecraft.world.item; public class ItemStack {public boolean empty=true;public boolean m_41619_(){return empty;}}
+package net.minecraft.world.item; public class ItemStack {public boolean empty=true;public Item item;public boolean m_41619_(){return empty;}public Item m_41720_(){return item;}public boolean m_41790_(){return false;}public net.minecraft.nbt.CompoundTag m_41783_(){return null;}}

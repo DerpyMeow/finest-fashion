@@ -31,3 +31,19 @@ Branch atelier, d19b152, 6.3.0-atelier.2, latest-jar SHA-256 d44c312ae30388e6845
 ## Output name and SHA-256
 
 ## Limitations and next task
+
+## Phase 3: hair
+
+* `tailor.tresses()` and `tailor.swept()` replace the thin crossing strands of `reverie` and `verdant` with broad smooth locks. Other approved hairstyles keep their meshes.
+* `Fit.Comb` lifts long hair off the cloth as it lies in the frame that is drawn.
+* `HairCheck`: 1,056 scenes (idle, turning, walking, sprinting, crouching, riding). Hair under cloth fell from about 6 % to about 0.1 %. The worst scene is a riding one (32.5 %). Swimming and gliding are not measured by this check.
+
+## Phase 4: armor
+
+* `Gear` reads the real equipment, never changes it. `Armory` builds plates round the gown that is worn. `armor/styles.json` holds the authored cut for each of the 22 outfits. `library/generators/armory.py` draws the metals, leather, mail, crystal and the 16 trims.
+* Unknown materials take the netherite cut. Turtle shell is green leather. Elytra, pumpkins and heads stay with the game.
+* Every skirt layer under the plates takes the motion of the layer that carries them, otherwise flounces rode over the metal in a crouch.
+* Corners of every quad now run round the outside. Shader packs derive their light from that order, and iron looked blue in shade before.
+* A change of several pieces at once is one job. Looks nobody waits for any more are skipped.
+* `ArmorCheck`: 660 combinations (22 outfits, 6 materials, full set and each piece alone), geometry, page limits, glint only on armor, trims, order of corners, restoration after removal. Skirt plates hidden by cloth stay below 6 % while moving and below 10 % while riding. What remains are mostly bows on the hips.
+* Seen in a real 1.20.1 client: all 22 outfits front and back, six materials, four mixed sets on four outfits, closed visors, dyed leather, a trim, first-person hand, raised shield, walking, sprinting, crouching, and four outfits with a shader pack. Not seen: every material on every outfit, armor from other mods.

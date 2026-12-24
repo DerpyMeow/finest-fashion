@@ -32,6 +32,7 @@ public final class FinestFashion {
     if(e.getSkin(name) instanceof PlayerRenderer renderer && !Events.active.containsKey(renderer)){
      Dress layer=new Dress(renderer);
      if(renderer.m_115326_(layer))Events.active.put(renderer,layer);
+     Plain.guard(renderer);
     }
    }
   }
@@ -96,13 +97,13 @@ public final class FinestFashion {
    d.restore();
    if(!(e.getEntity() instanceof AbstractClientPlayer p))return;
    Avatar a=Avatar.of(p);
-   if(a!=null)a.refresh();
+   if(a!=null)a.refresh(p);
    if(a!=null && a.dressed() && !e.getEntity().m_20145_() && !e.getEntity().m_5833_())d.hide();
   }
   /** The outfit's own arm replaces the skin arm in first person, map holding included. */
   @SubscribeEvent public static void arm(RenderArmEvent e){
    if(!worn||active.isEmpty()||e.getPlayer()!=Minecraft.m_91087_().f_91074_)return;
-   Avatar.self.refresh();
+   Avatar.self.refresh((AbstractClientPlayer)e.getPlayer());
    active.values().iterator().next().firstPerson(e.getPoseStack(),e.getMultiBufferSource(),e.getPackedLight(),Avatar.self.actor.of(e.getPlayer()),
      e.getArm()==net.minecraft.world.entity.HumanoidArm.LEFT?3:4);
    e.setCanceled(true);
@@ -253,6 +254,14 @@ public final class FinestFashion {
   final float[] weight,flow,edge,gather;
   /** Prepared by the loom on first use. */
   Loom.Cut cut;
+  /** Color it is multiplied with, and whether the enchantment glint runs over it. Only armor uses these. */
+  int tint=-1;boolean glint;
+  /** A mesh made while the game runs. Its motion values are filled in by the maker. */
+  static Mesh made(float[] v,int[] index,int slot){
+   int n=v.length/8;boolean skirt=slot==5||slot==8;Mesh m=new Mesh(v,index,new float[n],new float[n],new float[n],skirt?new float[n*6]:null);
+   if(slot==3||slot==4)for(int i=0;i<n;i++)m.weight[i]=FinestFashion.ease((v[i*8+1]*16-4.83f)/1.92f);
+   return m;
+  }
   Mesh(DataInputStream f,int slot)throws IOException{this(f,slot,false);}
   /** Numbers as the packager stores them: each channel by itself, as steps from one entry to the next, high bytes first. */
   static int[] unpack(DataInputStream f,int count,int channels,int bytes)throws IOException{
@@ -321,6 +330,8 @@ public final class FinestFashion {
    for(int j=3;j<a.length;j+=8){a[j]*=scale;a[j+1]*=scale;}
    return new Mesh(a,index,weight,flow,edge,gather);
   }
+  /** A mesh whose points and motion can be changed freely. */
+  Mesh copy(){return new Mesh(v.clone(),index,weight.clone(),flow.clone(),edge.clone(),gather==null?null:gather.clone());}
   /** Some of the quads, given by the place of their first corner in the index, with only the points they use. */
   Mesh only(java.util.List<Integer> quads){
    int[] place=new int[weight.length],q=new int[quads.size()*4];java.util.Arrays.fill(place,-1);int n=0,l=0;
@@ -412,6 +423,8 @@ public final class FinestFashion {
    for(int i=0;i<parts.length;i++)parts[i].f_233556_=saved[i];
    masked=false;
   }
+  /** 0 an open visor, 1 a closed one. */
+  float visor;
   final boolean[] relax=new boolean[2];
   float trail,lateral,twist,swish,overturn,air;
   float carry,open,veil,wave,fanTime,soft,tie;
@@ -848,7 +861,9 @@ public final class FinestFashion {
    emit(m,out,light,0);
   }
   void legs(PoseStack.Pose root,VertexConsumer out,int light,float stride,float speed,Actor who){
-   Mesh m=outfitMesh(12);if(Wardrobe.current!=null)m=Wardrobe.current.single(12,m);
+   legs(root,out,light,stride,speed,who,Wardrobe.current!=null?Wardrobe.current.single(12,outfitMesh(12)):outfitMesh(12));
+  }
+  void legs(PoseStack.Pose root,VertexConsumer out,int light,float stride,float speed,Actor who,Mesh m){
    piece(out,12);
    var mat=root.m_252922_();var nm=root.m_252943_();
    boolean sit=who.riding,swim=who.swimming||who.gliding;
@@ -953,7 +968,7 @@ public final class FinestFashion {
   }
   /** Everything the pose of a frame depends on. */
   private Object moment(int light,Actor who,float stride,float speed,float partial,float time){
-   float[] a=new float[7*6+6];int n=0;
+   float[] a=new float[7*6+7];a[7*6+6]=visor=Avatar.at.gait.visor(partial);int n=0;
    for(int i=0;i<7;i++){ModelPart q=parts[i];a[n++]=q.f_104200_;a[n++]=q.f_104201_;a[n++]=q.f_104202_;a[n++]=q.f_104203_;a[n++]=q.f_104204_;a[n++]=q.f_104205_;}
    a[n++]=stride;a[n++]=speed;a[n++]=partial;a[n++]=time;a[n++]=Events.motion.beat;a[n]=light;
    return java.util.List.of(Wardrobe.current==null?Wardrobe.worn():Wardrobe.current,Wardrobe.state(),who.busy,java.nio.FloatBuffer.wrap(a));
@@ -1072,7 +1087,10 @@ public final class FinestFashion {
    }
    if(kit!=null&&kit.rope!=null&&tie>0&&kit.rope.visible(Wardrobe.state())){if(Wardrobe.muff())muff(kit.rope.mesh,root,buffers.m_6299_(kit.rope.cloth),light);else rope(kit.rope.mesh,root,buffers.m_6299_(kit.rope.cloth),light);}
    if(flow!=null)for(var part:kit.parts)if(part.slot==Couture.HOOD&&part.visible(Wardrobe.state()))flow.hood(this,part,root,buffers.m_6299_(kit.solid),light);
-   if(shoulderDrop==0)legs(root,buffers.m_6299_(kit!=null&&kit.replaces(12)?kit.surface(12):Events.crimson?crimsonFabric:silk),light,stride,move,who);
+   if(shoulderDrop==0){
+    if(kit==null||!kit.composed)legs(root,buffers.m_6299_(kit!=null&&kit.replaces(12)?kit.surface(12):Events.crimson?crimsonFabric:silk),light,stride,move,who);
+    else for(var part:kit.parts)if(part.slot==12&&part.visible(Wardrobe.state()))legs(root,buffers.m_6299_(part.cloth),light,stride,move,who,part.mesh);
+   }
    if(Events.wearingGrand()){
     stack.m_85836_();
     try{
@@ -1152,6 +1170,7 @@ public final class FinestFashion {
    if(custom!=null){
     trainLag=trail=custom.depth;topTurn=midTurn=hemTurn=custom.yaw;lateral=sideLag=custom.shift;
    }
+   float hingeUp=custom!=null&&custom.hinge?1-visor:0,hinge=(float)sin(1.42f*hingeUp),hingeC=(float)cos(1.42f*hingeUp);
    boolean fittedCap=slot==1&&custom==null&&Wardrobe.current!=null&&Wardrobe.current.winter&&(Wardrobe.state()&Wardrobe.HAT)!=0;
    for(int i=0,j=0,t=0;j<v.length;i++,j+=8,t+=6){
     float x=v[j],y=v[j+1],z=v[j+2],w=mesh.weight[i];
@@ -1160,7 +1179,12 @@ public final class FinestFashion {
      float cx=slot==3?5.95f/16:-5.95f/16,far=(float)Math.sqrt((x-cx)*(x-cx)+z*z),near=1.75f/16;
      if(far>near){float k=(near+(far-near)*.42f)/far;x=cx+(x-cx)*k;z*=k;}
     }
-    float ribbonLength=0;
+    float ribbonLength=0,nX=v[j+5],nY=v[j+6],nZ=v[j+7];
+    if(hinge!=0){
+     // A visor swings up round the temples and lifts a little, so it clears the skull.
+     float a=y+4.6f/16,b=z-.2f/16,k=1+.045f*hingeUp;y=k*(a*hingeC+b*hinge)-4.6f/16;z=k*(b*hingeC-a*hinge)+.2f/16;x*=1+.03f*hingeUp;
+     float c=nY*hingeC+nZ*hinge;nZ=nZ*hingeC-nY*hinge;nY=c;
+    }
     if(custom!=null&&custom.streamer){
      // Evaluate each hanging strip at its wrist, then let gravity act in body space.
      ribbonLength=max(0,y-9.78f/16);y-=ribbonLength;
@@ -1190,7 +1214,7 @@ public final class FinestFashion {
     }
     float inset=(slot==3||slot==4)?(slot==3?1:-1)*.33f/16*(1-ease((y*16-6.05f)/4.21f)):0;
     mat.transformPosition(x-inset,y,z,p);
-    nm.transform(v[j+5],v[j+6],v[j+7],n);
+    nm.transform(nX,nY,nZ,n);
     if(slot==3||slot==4){
      int side=slot==3?1:-1;
      float blend=amount;

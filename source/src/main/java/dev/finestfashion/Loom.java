@@ -164,6 +164,19 @@ final class Loom implements MultiBufferSource {
             send(out,cloth);
             row.clear();
         }
+        glint(buffers);
+    }
+    /** The shimmer of enchanted armor. It is drawn at exactly the depth of the armor, so it can never touch cloth. */
+    private void glint(MultiBufferSource buffers){
+        if(!Taste.glint)return;
+        VertexConsumer out=null;
+        for(int i=0;i<used;i++){
+            Bolt b=bolts.get(i);if(b.mesh==null||!b.mesh.glint)continue;
+            if(out==null)out=buffers.m_6299_(RenderType.m_110499_());
+            float[] at=b.at,v=b.mesh.v;
+            // One pattern over the whole figure. Stretched per plate it would show every seam.
+            for(int k:b.mesh.index){int j=k*6,l=k*8;out.m_5483_(at[j],at[j+1],at[j+2]).m_7421_((v[l]+.7f*v[l+2])*1.1f,(v[l+1]+.3f*v[l+2])*1.1f).m_5752_();}
+        }
     }
     private static boolean glass(Bolt b){return b.sheet!=null&&b.type==b.sheet.glass;}
 
@@ -176,7 +189,7 @@ final class Loom implements MultiBufferSource {
         for(Bolt b:row){
             byte[] soft=b.mesh==null?null:shade.of(b.mesh);long p=start;
             if(!fits)jobs.add(()->place(b));
-            else jobs.add(()->{place(b);finish(b,soft);if(b.mesh==null)Buffers.loose(b,p,woven);else Buffers.mesh(b,p,woven);});
+            else jobs.add(()->{place(b);finish(b,soft,woven);if(b.mesh==null)Buffers.loose(b,p,woven);else Buffers.mesh(b,p,woven);});
             start+=(long)b.count*Buffers.stride;
         }
         sew();
@@ -194,18 +207,24 @@ final class Loom implements MultiBufferSource {
             at[k+3]=nxx*a+nyx*q+nzx*c;at[k+4]=nxy*a+nyy*q+nzy*c;at[k+5]=nxz*a+nyz*q+nzz*c;
         }
     }
-    private static void finish(Bolt b,byte[] soft){
+    private static void finish(Bolt b,byte[] soft,boolean woven){
         int n=points(b);float[] at=b.at;int[] normal=b.normal,tint=b.tint;
         for(int i=0,k=3;i<n;i++,k+=6){
             normal[i]=pack(at[k],at[k+1],at[k+2]);
             if(b.mesh==null)continue;
-            tint[i]=soft==null?-1:color(soft[i]&255);
+            tint[i]=times(soft==null?-1:color(soft[i]&255),woven?-1:b.mesh.tint);
         }
     }
     /** Shadows between layers of cloth are a little warm, never plain gray. */
     static int color(int s){
         int dark=255-s;
         return 255-dark*248/256|(255-dark)<<8|(255-dark*250/256)<<16|0xff000000;
+    }
+    /** The color of a tinted mesh for the fabric shader: five, six and five bits beside the number of the cloth. */
+    private static int dye(int t){return t==-1?0:((t&255)>>3<<11|(t>>8&255)>>2<<5|(t>>16&255)>>3|1)<<16;}
+    private static int times(int c,int t){
+        if(t==-1)return c;
+        return (c&255)*(t&255)/255|(c>>8&255)*(t>>8&255)/255<<8|(c>>16&255)*(t>>16&255)/255<<16|c&0xff000000;
     }
     static int pack(float x,float y,float z){return (int)(x*127)&255|((int)(y*127)&255)<<8|((int)(z*127)&255)<<16;}
 
@@ -221,9 +240,9 @@ final class Loom implements MultiBufferSource {
         }
         float[] v=b.mesh.v;
         for(int i:b.mesh.index){
-            int k=i*6,j=i*8,c=soft==null?-1:color(soft[i]&255);
+            int k=i*6,j=i*8,c=times(soft==null?-1:color(soft[i]&255),woven?-1:b.mesh.tint);
             out.m_5954_(at[k],at[k+1],at[k+2],(c&255)/255f,(c>>8&255)/255f,(c>>16&255)/255f,1,v[j+3]+b.offset,v[j+4]+b.offset,
-                woven?b.mesh.cut.cloth[i]:655360,b.light,at[k+3],at[k+4],at[k+5]);
+                woven?b.mesh.cut.cloth[i]|dye(b.mesh.tint):655360,b.light,at[k+3],at[k+4],at[k+5]);
         }
     }
 
@@ -294,7 +313,7 @@ final class Loom implements MultiBufferSource {
         static void mesh(Bolt b,long p,boolean woven){
                 int[] index=b.mesh.index,normal=b.normal,tint=b.tint;Cut cut=b.mesh.cut;float[] at=b.at;
                 long lamp=(long)b.light<<32;
-                boolean moved=b.offset!=0;
+                boolean moved=b.offset!=0;int dye=dye(b.mesh.tint);
                 for(int q=0,l=0;l<index.length;q++,l+=4){
                     for(int k=l;k<l+4;k++,p+=stride){
                         int i=index[k],j=i*6;
@@ -303,7 +322,7 @@ final class Loom implements MultiBufferSource {
                         long uv=cut.uv[i];
                         if(moved)uv=pair(Float.intBitsToFloat((int)uv)+b.offset,Float.intBitsToFloat((int)(uv>>>32))+b.offset);
                         MemoryUtil.memPutLong(p+16,uv);
-                        MemoryUtil.memPutLong(p+24,lamp|(woven?cut.cloth[i]:655360));
+                        MemoryUtil.memPutLong(p+24,lamp|(woven?cut.cloth[i]|dye:655360)&0xffffffffL);
                         int m=normal[i];
                         MemoryUtil.memPutInt(p+32,m);
                         if(wide)rest(p,cut.middle[q],m);

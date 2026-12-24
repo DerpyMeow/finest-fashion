@@ -19,6 +19,7 @@ in vec2 place;
 in vec3 facing;
 in vec3 sight;
 flat in int cloth;
+flat in vec3 tint;
 
 out vec4 fragColor;
 
@@ -49,7 +50,7 @@ void main() {
     float open = shade.g;
     float sky = 0.5 + 0.5 * dot(n, up);
 
-    vec3 dye = color.rgb;
+    vec3 dye = color.rgb * tint;
     float grey = dot(dye, vec3(0.299, 0.587, 0.114));
     float light = plain;
     vec3 gloss = vec3(0.0);

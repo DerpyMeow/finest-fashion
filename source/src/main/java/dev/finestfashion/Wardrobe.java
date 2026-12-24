@@ -67,6 +67,8 @@ final class Wardrobe {
         Mesh shut;RenderType shutCloth;
         float[] fit;
         boolean wrap;
+        /** Part of a visor. It turns round the temples. */
+        boolean hinge;
         final float stiffness,drag,flex,flutter;
         final Spring arc=new Spring(),swing=new Spring(),turn=new Spring();
         float depth,shift,yaw;
@@ -86,8 +88,9 @@ final class Wardrobe {
             }
         }
         /** The same piece on another figure, or with another mesh or cloth. Only the motion is new. */
-        Part(Part p,Mesh mesh,RenderType cloth,boolean always){
-            slot=p.slot>=13&&p.slot<=15&&always?8:p.slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;
+        Part(Part p,Mesh mesh,RenderType cloth,boolean always){this(p,mesh,cloth,always,p.slot>=13&&p.slot<=15&&always?8:p.slot);}
+        Part(Part p,Mesh mesh,RenderType cloth,boolean always,int slot){
+            this.slot=slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;hinge=p.hinge;
             stiffness=p.stiffness;drag=p.drag;flex=p.flex;flutter=p.flutter;this.cloth=cloth;component=p.component;
         }
         /** A panel of the two outfits that predate the catalog. motion: mass, stiffness, drag, flex, flutter. */

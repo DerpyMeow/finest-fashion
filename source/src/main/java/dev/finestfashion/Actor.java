@@ -8,7 +8,7 @@ import net.minecraft.world.entity.HumanoidArm;
 class Actor {
     AbstractClientPlayer player;
     double x,y,z;float yaw;int age;
-    boolean riding,crouching,swimming,gliding,sprinting,ground=true,climbing,right=true,busy,wet;
+    boolean riding,crouching,swimming,gliding,sprinting,ground=true,climbing,right=true,busy,wet,fighting;
     /** Whether the left and the right hand are empty. */
     final boolean[] free={true,true};
     /** An item in use, and whether it is a shield, food, a bow. */
@@ -25,8 +25,10 @@ class Actor {
         riding=p.m_20159_();crouching=p.m_6047_();swimming=p.m_6067_();gliding=p.m_21255_();sprinting=p.m_20142_();ground=p.m_20096_();climbing=p.m_6147_();wet=p.m_20069_();
         right=p.m_5737_()==HumanoidArm.RIGHT;boolean main=p.m_21205_().m_41619_(),off=p.m_21206_().m_41619_();
         free[0]=right?off:main;free[1]=right?main:off;using=p.m_6117_();busy=busy(p);
+        fighting=p.f_20916_>0||p.f_20911_&&armed(p.m_21205_())||p.m_21254_();
         return this;
     }
+    private static boolean armed(net.minecraft.world.item.ItemStack s){return s.m_41720_() instanceof net.minecraft.world.item.SwordItem||s.m_41720_() instanceof net.minecraft.world.item.AxeItem||s.m_41720_() instanceof net.minecraft.world.item.TridentItem;}
     static boolean busy(AbstractClientPlayer p){
         if(p.f_20911_||p.m_6117_())return true;
         if(p!=Minecraft.m_91087_().f_91074_)return false;

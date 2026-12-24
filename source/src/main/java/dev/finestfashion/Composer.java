@@ -18,10 +18,13 @@ final class Composer {
     }
     private static final ExecutorService bench=Executors.newSingleThreadExecutor(r->{
         Thread t=new Thread(r,"Finest Fashion tailor");t.setDaemon(true);t.setPriority(Thread.MIN_PRIORITY+1);return t;});
-    private static final int KEEP=24;
+    private static final int KEEP=48;
     private static final Map<String,Future<Made>> made=new LinkedHashMap<>(16,.75f,true){
         @Override protected boolean removeEldestEntry(Map.Entry<String,Future<Made>> e){return size()>KEEP&&e.getValue().isDone();}
     };
+    /** When a look was last asked for. Work that nobody waits for any more is skipped, so putting on four pieces of armor is one job, not four. */
+    private static final Map<String,Long> asked=new ConcurrentHashMap<>();
+    private static final long PATIENCE=700_000_000L;
     /** Grows whenever dyed cloth was lost, for example when resources were reloaded. */
     static volatile int age;
     static void forget(){synchronized(made){made.clear();age++;}}
@@ -29,23 +32,28 @@ final class Composer {
     static String key(Look l){Look k=l.copy();k.id="";k.name="";k.idle=k.walk=k.sprint=k.visor=k.pose=0;k.armor=true;k.state&=~Look.FAN;return k.text();}
 
     /** The finished clothes, or null while they are being made. Presets come from here as well, because reading one takes a moment. */
-    static Made get(Look look,boolean wait){
-        Future<Made> f;String key=key(look);Look copy=look.copy();
-        synchronized(made){f=made.computeIfAbsent(key,k->bench.submit(()->make(copy)));}
+    static Made get(Look look,boolean wait){return get(look,Gear.NONE,wait);}
+    static Made get(Look look,Gear gear,boolean wait){
+        Future<Made> f;String key=gear.none()?key(look):key(look)+gear;Look copy=look.copy();
+        asked.put(key,wait?Long.MAX_VALUE:System.nanoTime());
+        synchronized(made){f=made.computeIfAbsent(key,k->bench.submit(()->{
+            Long last=asked.remove(k);if(last!=null&&last!=Long.MAX_VALUE&&System.nanoTime()-last>PATIENCE){synchronized(made){made.remove(k);}return null;}
+            return make(copy,gear);}));}
         if(!wait&&!f.isDone())return null;
         try{
-            Made m=f.get();Dye.touch(m.dyes);Dye.send(m.dyes);return m;
+            Made m=f.get();if(!wait)asked.remove(key);if(m==null)return wait?get(look,gear,true):null;Dye.touch(m.dyes);Dye.send(m.dyes);return m;
         }catch(InterruptedException|ExecutionException e){
             synchronized(made){made.remove(key);}
             throw new IllegalStateException("The look "+look.name+" could not be made",e);
         }
     }
-    static Made make(Look l){
-        if(!l.altered()){
+    static Made make(Look l){return make(l,Gear.NONE);}
+    static Made make(Look l,Gear gear){
+        if(!l.altered()&&gear.none()){
             if(l.base.equals("violet")||l.base.equals("crimson"))return new Made(null,Set.of());
             return new Made(Wardrobe.source(l.base),Set.of());
         }
-        return compose(l);
+        return compose(l,gear);
     }
 
     // ------------------------------------------------------------------ taking outfits apart
@@ -157,7 +165,7 @@ final class Composer {
             for(int f=0;f<p.mesh.index.length;f+=4){int j=p.mesh.index[f]*8,k=p.mesh.index[f+2]*8;var c=cloth(s,(v[j+3]+v[k+3])/2,(v[j+4]+v[k+4])/2);if(c!=null)n.merge(c,1,Integer::sum);}}
         return n.entrySet().stream().sorted((a,b)->b.getValue()-a.getValue()).map(Map.Entry::getKey).toList();
     }
-    private static Made compose(Look l){
+    private static Made compose(Look l,Gear gear){
         var list=new ArrayList<Part>();var dyes=new HashSet<Dye.Slot>();var origin=new IdentityHashMap<Part,String>();
         Look.Piece face=l.piece("face");String who=portrait(l);
         // One complexion for the whole figure, whoever the bodice was made for.
@@ -195,7 +203,7 @@ final class Composer {
                 if(rest!=null){Part q=new Part(p,rest,p.cloth,true);list.add(q);origin.put(q,slot.equals("face")?who:l.source(slot));}
             }
         }
-        return dressed(l,list,origin,dyes);
+        return dressed(l,list,origin,dyes,gear);
     }
     private static int value(Look.Piece p,int k){return p==null?-1:p.dye.getOrDefault(k,-1);}
     static int distance(int a,int b){return Math.abs((a>>16&255)-(b>>16&255))+Math.abs((a>>8&255)-(b>>8&255))+Math.abs((a&255)-(b&255));}
@@ -207,11 +215,11 @@ final class Composer {
         dyes.add(d);q.shut=placed(q.mesh.retile(1),null,null,d,q.mesh);q.shutCloth=d.page.sheet.solid;
     }
     /** Switches and habits of the finished look. */
-    private static Made dressed(Look l,List<Part> list,Map<Part,String> origin,Set<Dye.Slot> dyes){
+    private static Made dressed(Look l,List<Part> list,Map<Part,String> origin,Set<Dye.Slot> dyes,Gear gear){
         String skirt=l.source("skirt"),stole=l.source("stole"),hand=l.source("handpiece");
         boolean chosen=l.piece("stole")!=null&&l.piece("stole").from!=null,wrapped=stole!=null&&(chosen||l.on(Look.OUTER));
         boolean fur=wrapped&&(stole.equals("crimson")||stole.equals("empress")),lace=wrapped&&stole.equals("violet");
-        list=Fit.adapt(l,list,origin);
+        list=Armory.dress(l,Fit.adapt(l,list,origin),gear);
         var w=new Wardrobe(list,VESPERS.solid,VESPERS.glass);
         w.gala=skirt!=null&&(Wardrobe.GOWNS.contains(skirt)||Wardrobe.COATS.contains(skirt));w.slim="accused".equals(skirt);w.empress=false;w.paired="couturiere".equals(skirt);
         w.coat=w.rope!=null&&hand!=null&&Wardrobe.COATS.contains(hand);w.fur=fur||lace;w.lace=lace;

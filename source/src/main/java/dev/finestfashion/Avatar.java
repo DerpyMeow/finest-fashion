@@ -26,6 +26,8 @@ final class Avatar {
     final Actor actor=new Actor();
     /** What she is meant to wear, and what she already wears. They differ for the moment a new look is being made. */
     Look look,shown;private int age;
+    /** The real armor over it. set: chosen for a figure that has no equipment of its own. */
+    Gear gear=Gear.NONE,set;private Gear forged=Gear.NONE;private int seen=-1;
     /** Where animations and real armor are kept. */
     final Gait gait=new Gait();
     Object last;
@@ -54,20 +56,20 @@ final class Avatar {
     void wear(Look l){look=l==null?null:l.copy();change(false);}
     void change(boolean wait){
         if(look==null){if(dressed()){with(()->Events.worn=false);loom.key=null;}shown=null;return;}
-        if(shown!=null&&age==Composer.age&&look.equals(shown))return;
+        if(shown!=null&&age==Composer.age&&gear().equals(forged)&&look.equals(shown))return;
         // Only the way she moves is different.
-        if(shown!=null&&age==Composer.age&&Composer.key(look).equals(Composer.key(shown))){with(()->settle(look));shown=look.copy();return;}
-        int now=Composer.age;var m=Composer.get(look,wait);
+        if(shown!=null&&age==Composer.age&&gear().equals(forged)&&Composer.key(look).equals(Composer.key(shown))){with(()->settle(look));shown=look.copy();return;}
+        int now=Composer.age;Gear g=gear();var m=Composer.get(look,g,wait);
         if(m==null)return;
         with(()->{
             boolean fresh=!Events.worn;
             Wardrobe.current=m.wardrobe==null?null:m.wardrobe.own();
-            Events.crimson=!look.base.equals("violet")||look.altered();
-            Wardrobe.index=look.altered()?-3:look.base.equals("violet")||look.base.equals("crimson")?-1:Arrays.asList(Wardrobe.ids).indexOf(look.base);
+            boolean made=m.wardrobe!=null&&m.wardrobe.composed;Events.crimson=!look.base.equals("violet")||made;
+            Wardrobe.index=made?-3:look.base.equals("violet")||look.base.equals("crimson")?-1:Arrays.asList(Wardrobe.ids).indexOf(look.base);
             settle(look);Events.worn=true;
             if(fresh)motion.reset((Actor)null);
         });
-        dyes=m.dyes;shown=look.copy();age=now;loom.key=null;
+        dyes=m.dyes;shown=look.copy();forged=g;age=now;loom.key=null;
     }
     private Set<Dye.Slot> dyes=Set.of();
     /** Lays the switches of a look on the table. */
@@ -80,9 +82,11 @@ final class Avatar {
         Wardrobe.apply(bits,l.pose);
     }
     void with(Runnable work){Avatar before=at;load();try{work.run();}finally{before.load();}}
+    Gear gear(){return look==null||!look.armor?Gear.NONE:set!=null?set:gear;}
+    void refresh(AbstractClientPlayer p){if(p.f_19797_!=seen){seen=p.f_19797_;gear=Gear.of(s->p.m_6844_(s));}refresh();}
     /** Once a frame, before she is drawn. */
     void refresh(){
-        if(look!=null&&(shown==null||age!=Composer.age||!look.equals(shown)))change(false);
+        if(look!=null&&(shown==null||age!=Composer.age||!gear().equals(forged)||!look.equals(shown)))change(false);
         if(!dyes.isEmpty())Dye.touch(dyes);
     }
 }

@@ -2,6 +2,13 @@
 import numpy as np
 import zlib,struct
 KINDS='silk satin velvet brocade fur lace organza gold silver gem pearl skin hair linen'.split()
+def encoded(pixels):
+    """A PNG file of an RGBA picture."""
+    def chunk(tag,b):
+        return struct.pack('>I',len(b))+tag+b+struct.pack('>I',zlib.crc32(tag+b))
+    return (b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',pixels.shape[1],pixels.shape[0],8,6,0,0,0))
+        +chunk(b'IDAT',zlib.compress(b''.join(b'\0'+p.tobytes() for p in pixels),6))+chunk(b'IEND',b''))
+
 def rgb(color):
     if not isinstance(color,str) or len(color)!=7 or color[0]!='#': raise ValueError('Expected #rrggbb')
     return np.array(list(bytes.fromhex(color[1:])),float)
@@ -90,8 +97,4 @@ def atlas(materials,res):
         else:piece=tile(res=res-8,**spec)
         pixels[y:y+res,x:x+res]=np.pad(piece,((4,4),(4,4),(0,0)),mode='edge')
         mapping[name]=((np.array([x,y])+4.5)/(side*res),(res-9)/(side*res),bool((piece[:,:,3]<255).any()) and not spec['kind'].endswith('_vine'))
-    def chunk(tag,b):
-        return struct.pack('>I',len(b))+tag+b+struct.pack('>I',zlib.crc32(tag+b))
-    png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',*pixels.shape[:2],8,6,0,0,0))
-    png+=chunk(b'IDAT',zlib.compress(b''.join(b'\0'+p.tobytes() for p in pixels),6))+chunk(b'IEND',b'')
-    return png,mapping
+    return encoded(pixels),mapping

@@ -80,6 +80,8 @@ def package(content,classes,dest,frozen=False):
     entries[directory+'index.txt']=''.join(i+'\n' for i in content).encode()
     entries[directory+'surfaces.txt']=''.join(f'{cloth} {name}\n' for name,(_,_,cloth,_) in content.items()).encode()
     entries[directory+'components.txt']=(components.classic(ROOT.parent/'source/src/main/resources/assets/finest_fashion/textures')+components.listing({k:v[3] for k,v in content.items()})).encode()
+    from generators import armory,materials
+    for name,image in armory.pictures().items():entries['assets/finest_fashion/armor/'+name]=materials.encoded(image)
     for name,(data,png,_,_) in content.items():
         entries[directory+name+'.bin']=data
         entries[directory+name+'.png']=png
@@ -153,6 +155,7 @@ def main():
             jar=package(content,cl,work/'candidate.jar')
             jobs=[(launch,jar,cl,work/'probe','WardrobeCheck','-Dprobe=true'),(launch,jar,cl,work/'arm','ArmCheck'),(launch,jar,cl,work/'look','LookCheck','-Dgame=.')]
             jobs+=[(launch,jar,cl,work/f'hair{i}','HairCheck',f'-Dshare={i}',f'-Dof=6') for i in range(6)]
+            jobs+=[(launch,jar,cl,work/f'armor{i}','ArmorCheck',f'-Dshare={i}',f'-Dof=6') for i in range(6)]
             jobs+=[(launch,jar,cl,work/f'atelier{i}','AtelierCheck',f'-Dshare={i}/4') for i in range(4)]
             if 'winter' in content:jobs.append((launch,jar,cl,work/'winter','WinterWardrobeTest'))
             if 'rose' in content:jobs.append((launch,jar,cl,work/'rose','RoseCheck'))

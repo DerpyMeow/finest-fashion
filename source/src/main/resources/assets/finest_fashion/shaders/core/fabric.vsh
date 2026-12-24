@@ -23,6 +23,7 @@ out vec2 place;
 out vec3 facing;
 out vec3 sight;
 flat out int cloth;
+flat out vec3 tint;
 
 void main() {
     gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
@@ -34,4 +35,7 @@ void main() {
     // In the inventory everyone is seen straight on. In the world the eye is the origin.
     sight = ProjMat[3][3] == 1.0 ? vec3(0.0, 0.0, 1.0) : -Position;
     cloth = UV1.x;
+    // Leather, enamel and trims bring their own color beside the number of the cloth. Zero stands for none.
+    int dyed = UV1.y & 65535;
+    tint = dyed == 0 ? vec3(1.0) : vec3(float(dyed >> 11) / 31.0, float((dyed >> 5) & 63) / 63.0, float(dyed & 31) / 31.0);
 }
