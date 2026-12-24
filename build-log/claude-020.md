@@ -60,3 +60,21 @@ Branch atelier, d19b152, 6.3.0-atelier.2, latest-jar SHA-256 d44c312ae30388e6845
 * HairCheck now covers swimming and gliding too. Long hair of Nocturne was under the bustle in a crouch, which the old check could not see. Fixed in `Fit.Comb`. Left: while riding, some curl ends of Frost and Sapphire lie up to 0.9 px under the collar.
 * In a crouch the middle of the hips is only estimated by ArmorCheck, so its limit is 20 % there. Pictures from the game showed clean plates.
 * Seen in a real client: runway run of all 22 outfits from three sides, idle, walk, gathered sprint, fan, sword and shield, guard stance, leap, landing, curtsy, crouch, riding, climbing, swimming, gliding on two to six outfits each. Not seen: other players on a real server.
+
+## Phase 6: the dressing salon
+
+A full-screen editor in a chamber of its own. Files: `Salon` (page, draft, dialogs), `Chamber` (room, camera, light), `Figure` (a lady without a player), `Portraits` (small pictures), `Brush` and `Quill` (drawing and letters), `Easel` (smooth edges), `Minstrel` (music and sounds). Generators: `salon.py` (furniture and baked light), `salon_paint.py` (materials), `salon_ui.py` (panels and icons), `chamber.py` (packs them and keeps the result, because baking takes about 15 s).
+
+* The room is real geometry, 151,843 quads with four baked kinds of light (window, hearth, candles, openness). Four moods mix them. Nothing of the world is drawn behind it or changed.
+* Letters come from the serif fonts of the computer (Palatino, Georgia, Times and relatives) and are drawn sharp at every size. No font file is shipped.
+* Music is an original piece for lute, harp and recorder, computed while the game runs. No recording is shipped. It was checked for its rhythm, not listened to.
+* The page edits a draft. Undo, redo, reset with a question, save, copy, delete, share as text or file, wear. The draft outlives the screen: being hurt closes the salon, and it opens again with everything in place.
+* Dyes work in two ways: on the first page related cloths are dyed as one family and keep their lighter and darker shades, on the page of a component each cloth separately.
+* A borrowed skirt that opens at the front brings its underskirt along.
+* The three keys are O (salon), K (previous), J (next).
+
+Seen in the real game (Forge 47.4, isolated test instance): all pages, four lights, front, back and portrait views, movements, armor try-on, colors, saving, naming, wearing, writing a file, rotation, import list, damage in survival and reopening, 1024x768, 1280x720, 1600x1000, 2560x1080, and once with Oculus and Complementary Reimagined. That last test found that shader packs exchange the vertex layout of the room, which is now written out in the code. 563 frames a second standing and 489 running at 1600x1000 on an RTX 3050 (medians 1.72 and 1.99 ms).
+
+Regression: 55 identical reference streams, 742 outside references match Forge, all outfit, hair, armor, look and first-person checks passed.
+
+Not checked by a person: how the music sounds, and the salon on Linux or macOS.

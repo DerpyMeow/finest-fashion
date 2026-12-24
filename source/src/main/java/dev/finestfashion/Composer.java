@@ -158,12 +158,15 @@ final class Composer {
         int t=Math.min(3,(int)(v*4))*4+Math.min(3,(int)(u*4)),q=((int)(v*8)&1)*2+((int)(u*8)&1);
         var c=all.get(t);return c!=null?c:all.get(100+4*t+q);
     }
-    /** The cloths a set of panels is made of, with the number of quads of each, largest first. */
+    /** The cloths a set of panels is made of, ordered by how much of each there is. */
     static List<Catalog.Cloth> cloths(List<Part> parts){
-        var n=new HashMap<Catalog.Cloth,Integer>();
+        var n=new HashMap<Catalog.Cloth,Float>();
         for(Part p:parts){var s=sheet(p);float[] v=p.mesh.v;
-            for(int f=0;f<p.mesh.index.length;f+=4){int j=p.mesh.index[f]*8,k=p.mesh.index[f+2]*8;var c=cloth(s,(v[j+3]+v[k+3])/2,(v[j+4]+v[k+4])/2);if(c!=null)n.merge(c,1,Integer::sum);}}
-        return n.entrySet().stream().sorted((a,b)->b.getValue()-a.getValue()).map(Map.Entry::getKey).toList();
+            for(int f=0;f<p.mesh.index.length;f+=4){int j=p.mesh.index[f]*8,k=p.mesh.index[f+2]*8;var c=cloth(s,(v[j+3]+v[k+3])/2,(v[j+4]+v[k+4])/2);if(c!=null)n.merge(c,area(v,j,p.mesh.index[f+1]*8,k,p.mesh.index[f+3]*8),Float::sum);}}
+        return n.entrySet().stream().sorted((a,b)->Float.compare(b.getValue(),a.getValue())).map(Map.Entry::getKey).toList();
+    }
+    private static float area(float[] v,int a,int b,int c,int d){
+        float x=v[c]-v[a],y=v[c+1]-v[a+1],z=v[c+2]-v[a+2],p=v[d]-v[b],q=v[d+1]-v[b+1],r=v[d+2]-v[b+2],i=y*r-z*q,j=z*p-x*r,k=x*q-y*p;return (float)Math.sqrt(i*i+j*j+k*k)/2;
     }
     private static Made compose(Look l,Gear gear){
         var list=new ArrayList<Part>();var dyes=new HashSet<Dye.Slot>();var origin=new IdentityHashMap<Part,String>();

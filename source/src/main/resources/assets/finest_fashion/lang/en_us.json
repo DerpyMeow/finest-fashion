@@ -1,15 +1,12 @@
 {
-  "key.finest_fashion.menu": "Open wardrobe menu",
-  "key.finest_fashion.stole": "Toggle outerwear, stole, muff or earrings",
-  "key.finest_fashion.switch": "Toggle Finest Fashion",
-  "key.finest_fashion.fan": "Toggle folding fan or runway walk",
-  "key.finest_fashion.pose": "Cycle fan pose or hold hood",
   "key.categories.finest_fashion": "Finest Fashion",
-  "key.finest_fashion.style": "Switch gown style or train length",
-  "key.finest_fashion.outfit": "Cycle wardrobe",
-  "key.finest_fashion.glove": "Toggle gloves",
-  "key.finest_fashion.hair": "Switch hairstyle or gold tears",
-  "key.finest_fashion.hat": "Toggle headwear or cycle hood",
-  "key.finest_fashion.veil": "Toggle veil, pendant or necklace",
-  "key.finest_fashion.extra": "Toggle sash"
+  "key.finest_fashion.menu": "Open the dressing salon",
+  "key.finest_fashion.previous": "Previous outfit",
+  "key.finest_fashion.next": "Next outfit",
+  "finest_fashion.salon": "The Dressing Salon",
+  "finest_fashion.salon.interrupted": "You were hurt. Your draft waits in the salon.",
+  "finest_fashion.salon.gone": "The mannequin is out of reach. Your draft waits in the salon.",
+  "finest_fashion.wearing": "You are wearing %s",
+  "finest_fashion.own_skin": "Your own appearance",
+  "finest_fashion.rotation.empty": "The outfit rotation is empty. Choose outfits for it in the salon."
 }

@@ -22,7 +22,7 @@ final class Closet {
         if(wait>0)write();
         wait=0;linked=ready=false;incoming=null;Avatar.others.clear();Avatar.self.wear(null);Avatar.self.look=null;Avatar.self.shown=null;
         if(!read){read=true;Taste.load();}
-        if(Minecraft.m_91087_().f_91074_==null)return;
+        Salon.forget();if(Minecraft.m_91087_().f_91074_==null)return;
         trunk=load();
         var line=Minecraft.m_91087_().m_91403_();
         linked=line!=null&&Mail.line!=null&&Mail.line.isRemotePresent(line.m_104910_());

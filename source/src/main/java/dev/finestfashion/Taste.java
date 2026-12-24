@@ -9,7 +9,7 @@ final class Taste {
     private Taste(){}
     /** 0 maximum, 1 fine, 2 light. Quality only thins out figures that are far away or many. */
     static int quality;
-    static float music=.35f,sounds=.6f,motion=1;
+    static float music=.35f,sounds=.6f,motion=1,page=1;
     static boolean others=true,ambience=true,combat=true,glint=true;
     static final String[] LIGHTS={"Morning window","Candlelight","Evening rose","Neutral"};
     static int light;
@@ -19,12 +19,12 @@ final class Taste {
         try{
             var o=JsonParser.parseString(Files.readString(f.resolve("settings.json"))).getAsJsonObject();
             quality=whole(o,"quality",0,2,0);light=whole(o,"salon_light",0,LIGHTS.length-1,0);
-            music=part(o,"music",.35f);sounds=part(o,"sounds",.6f);motion=part(o,"motion",1);
+            music=part(o,"music",.35f);sounds=part(o,"sounds",.6f);motion=part(o,"motion",1);page=.8f+.4f*part(o,"salon_size",.5f);
             others=flag(o,"show_other_players",true);ambience=flag(o,"salon_ambience",true);combat=flag(o,"combat_stance",true);glint=flag(o,"armor_glint",true);
         }catch(IOException|RuntimeException e){/* Unreadable settings start fresh. */}
     }
     static void save(){
-        var o=new JsonObject();o.addProperty("quality",quality);o.addProperty("salon_light",light);o.addProperty("music",music);o.addProperty("sounds",sounds);o.addProperty("motion",motion);
+        var o=new JsonObject();o.addProperty("quality",quality);o.addProperty("salon_light",light);o.addProperty("music",music);o.addProperty("sounds",sounds);o.addProperty("motion",motion);o.addProperty("salon_size",(page-.8f)/.4f);
         o.addProperty("show_other_players",others);o.addProperty("salon_ambience",ambience);o.addProperty("combat_stance",combat);o.addProperty("armor_glint",glint);
         write("settings.json",new GsonBuilder().setPrettyPrinting().create().toJson(o));
     }

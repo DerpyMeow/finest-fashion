@@ -30,6 +30,10 @@ final class Weave {
             // The game's own cloth lighting still works with everything else.
             shader=null;System.err.println("Finest Fashion: fabric lighting is unavailable, "+x);
         }
+        try{
+            e.registerShader(new ShaderInstance(e.getResourceProvider(),new ResourceLocation("finest_fashion","brush"),DefaultVertexFormat.f_85819_),s->Brush.shader=s);
+            e.registerShader(new ShaderInstance(e.getResourceProvider(),new ResourceLocation("finest_fashion","salon"),DefaultVertexFormat.f_85811_),s->Chamber.shader=s);
+        }catch(IOException|RuntimeException x){System.err.println("Finest Fashion: the dressing chamber is unavailable, "+x);}
     }
     /** A shader pack lights the whole world itself. Then the outfit uses the normal types, so it is lit alike. */
     private static final BooleanSupplier pack=pack();
@@ -44,7 +48,9 @@ final class Weave {
             return ()->{try{return (Boolean)m.invoke(null);}catch(ReflectiveOperationException e){return true;}};
         }catch(ReflectiveOperationException|LinkageError e){return ()->false;}
     }
-    static boolean ready(){return shader!=null&&!pack.getAsBoolean();}
+    /** In the salon there is no shader pack, whatever the world outside uses. */
+    static boolean indoors;
+    static boolean ready(){return shader!=null&&(indoors||!pack.getAsBoolean());}
 
     /** The game's type with another shader. Every other state stays what the game sets, and so does the glowing outline. */
     private static final class Woven extends RenderType {

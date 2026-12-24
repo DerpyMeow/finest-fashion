@@ -80,7 +80,8 @@ def package(content,classes,dest,frozen=False):
     entries[directory+'index.txt']=''.join(i+'\n' for i in content).encode()
     entries[directory+'surfaces.txt']=''.join(f'{cloth} {name}\n' for name,(_,_,cloth,_) in content.items()).encode()
     entries[directory+'components.txt']=(components.classic(ROOT.parent/'source/src/main/resources/assets/finest_fashion/textures')+components.listing({k:v[3] for k,v in content.items()})).encode()
-    from generators import armory,materials
+    from generators import armory,chamber,materials
+    entries.update(chamber.files())
     for name,image in armory.pictures().items():entries['assets/finest_fashion/armor/'+name]=materials.encoded(image)
     for name,(data,png,_,_) in content.items():
         entries[directory+name+'.bin']=data

@@ -87,7 +87,7 @@ public final class FinestFashion {
    while(open.m_90859_())if(p!=null&&client.f_91080_==null)Salon.open(null);
    while(before.m_90859_())if(p!=null)Closet.cycle(-1);
    while(next.m_90859_())if(p!=null)Closet.cycle(1);
-   Closet.tick();
+   Closet.tick();if(!(client.f_91080_ instanceof Salon)&&Minstrel.fading())Minstrel.tick(false);
    if(p!=null&&worn){motion.tick(p);Avatar.self.gait.tick(Avatar.self);}
   }
   @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST)

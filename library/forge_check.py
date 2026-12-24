@@ -18,6 +18,8 @@ def libraries():
     for p in where.rglob('*.jar'):
         s=p.as_posix()
         if any(x in s for x in ('neoforge','1.21')):continue
+        # Other versions of the game bring other versions of these.
+        if '/org/lwjgl/' in s and '/3.3.1/' not in s:continue
         if 'net/minecraft/client/' in s and 'srg' not in p.name:continue
         if 'net/minecraftforge/' in s and '1.20.1-' in s and '1.20.1-47.' not in s:continue
         found.append(p)
