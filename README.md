@@ -91,7 +91,7 @@ All keys can be changed in Minecraft's controls screen. To wear your normal skin
 
 ## Getting the JAR
 
-The finished JAR isn't among the files of this repository. It is attached to the [releases](https://github.com/DerpyMeow/finest-fashion/releases). On Windows 10 or 11, double-click **Download Finest Fashion.bat**. It fetches the newest release, checks that the file arrived complete and puts it into the folder `latest-jar`. A different JAR that was there moves to `other/previous-jars`.
+The finished JAR isn't among the files of this repository. It is attached to the [releases](https://github.com/DerpyMeow/finest-fashion/releases). On Windows 10 or 11, double-click **Download Finest Fashion.bat**. If you cloned the repository with Git, it first pulls the latest changes of the branch you are on. Your own changes are never overwritten: if they get in the way, the file says so and leaves the project files alone. Then it fetches the newest release, checks that the file arrived complete and puts it into the folder `latest-jar`. A different JAR that was there moves to `other/previous-jars`.
 
 You need the [GitHub CLI](https://cli.github.com/) and a GitHub account. If the tool or the sign-in is missing, the file offers to take care of it. While the repository is private, its owner also has to add your account as a collaborator. The window closes when it is done and stays open if something goes wrong.
 

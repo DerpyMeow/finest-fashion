@@ -1,24 +1,76 @@
 @echo off
-rem Double-click to get the newest released mod from GitHub. The JAR lands in the folder latest-jar.
+rem Double-click to update this folder from GitHub and to get the newest released mod.
+rem The project files are pulled on the branch you are on. The JAR lands in the folder latest-jar.
 rem This window closes when it worked and stays open if something went wrong.
 setlocal EnableExtensions DisableDelayedExpansion
 set "REPO=DerpyMeow/finest-fashion"
 set "JAR=Finest-Fashion.jar"
 title Finest Fashion
+set "SELF=%~f0"
+set "STALE="
 cd /d "%~dp0"
 set "NOTE=%TEMP%\finest-fashion-%RANDOM%%RANDOM%.txt"
 set "STAGE=latest-jar\.download"
-echo.
-echo  Finest Fashion
-echo  ==============
-echo.
+if not "%~1"=="pulled" (
+  echo.
+  echo  Finest Fashion
+  echo  ==============
+  echo.
+)
 if not exist "source\build.py" (
   echo  This file has to stay in the main folder of Finest Fashion.
   echo  If you opened it inside a ZIP file, extract the whole ZIP first.
   goto failed
 )
 
+rem ---- The project files. Only a plain step forward is taken, so work of your own is never touched ----
+if "%~1"=="pulled" (
+  echo  The project files were updated from GitHub.
+  goto tool
+)
+if not exist ".git" (
+  echo  This folder was not cloned with Git, so only the JAR is updated.
+  goto tool
+)
+set "STALE=1"
+call :findgit
+if not defined GIT (
+  echo  Git was not found, so the project files can't be updated. It is at https://git-scm.com/
+  goto tool
+)
+set "BRANCH="
+"%GIT%" symbolic-ref --quiet --short HEAD >"%NOTE%"
+set /p BRANCH=<"%NOTE%"
+del /q "%NOTE%"
+if not defined BRANCH (
+  echo  No branch is checked out here, so the project files can't be updated.
+  goto tool
+)
+echo  Looking for changes on the branch %BRANCH%.
+"%GIT%" fetch --quiet origin
+if errorlevel 1 (
+  echo  The changes could not be fetched from GitHub.
+  goto tool
+)
+"%GIT%" rev-parse --verify --quiet "refs/remotes/origin/%BRANCH%" >nul
+if errorlevel 1 (
+  echo  The branch %BRANCH% does not exist on GitHub, so there is nothing to pull.
+  set "STALE="
+  goto tool
+)
+"%GIT%" merge-base --is-ancestor "refs/remotes/origin/%BRANCH%" HEAD
+if not errorlevel 1 (
+  echo  The project files are up to date.
+  set "STALE="
+  goto tool
+)
+rem The pull may replace this very file. Windows reads a batch file while it runs, so the new one
+rem has to be started from the same line. Nothing after it is read when the pull worked.
+"%GIT%" merge --ff-only --quiet "refs/remotes/origin/%BRANCH%" && "%SELF%" pulled
+echo  The changes from GitHub don't fit onto your own changes or commits. Yours were kept as they are.
+
 rem ---- The command-line tool of GitHub ----
+:tool
 call :findgh
 if defined GH goto account
 echo  GitHub CLI, the command-line tool of GitHub, was not found.
@@ -113,6 +165,13 @@ if defined KEPT echo  The JAR that was there before is now %KEPT%
 
 :finished
 call :tidy
+if defined STALE (
+  echo.
+  echo  But the project files were not updated. The reason is printed above.
+  echo.
+  pause
+  exit /b 1
+)
 rem A short look at the result, then the window closes. PING waits even where TIMEOUT has no keyboard.
 ping -n 6 127.0.0.1 >nul
 exit /b 0
@@ -146,6 +205,12 @@ pause
 exit /b 1
 
 rem ==== Helpers ====
+
+:findgit
+set "GIT="
+for /f "delims=" %%P in ('where git.exe 2^>nul') do if not defined GIT set "GIT=%%P"
+for %%P in ("%ProgramFiles%\Git\cmd\git.exe" "%LOCALAPPDATA%\Programs\Git\cmd\git.exe") do if not defined GIT if exist "%%~P" set "GIT=%%~P"
+exit /b 0
 
 :findgh
 set "GH="

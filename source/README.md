@@ -2,7 +2,7 @@
 
 ## Only the finished JAR
 
-`Download Finest Fashion.bat` in the main folder fetches the newest GitHub release into latest-jar. It builds nothing. It takes the file `Finest-Fashion.jar` of the newest full release, so a release must carry the JAR under that name. Drafts and pre-releases are not offered. The SHA-256 that GitHub reports is compared before anything is replaced.
+`Download Finest Fashion.bat` in the main folder updates a Git clone (`git fetch origin`, then a fast-forward of the current branch to origin/<branch>) and fetches the newest GitHub release into latest-jar. It never merges, rebases, stashes or switches branches. If the pull replaces the file itself, the new one is started and goes on. If the pull is not possible, the JAR is still fetched, the window stays open and the exit code is 1. It builds nothing. It takes the file `Finest-Fashion.jar` of the newest full release, so a release must carry the JAR under that name. Drafts and pre-releases are not offered. The SHA-256 that GitHub reports is compared before anything is replaced.
 
 ## Building
 
