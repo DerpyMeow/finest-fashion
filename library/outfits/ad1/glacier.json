@@ -1,0 +1,510 @@
+{
+ "id": "glacier",
+ "tile": 512,
+ "defaults": [
+  "grand",
+  "hair",
+  "gloves",
+  "outer",
+  "veil"
+ ],
+ "replace": [
+  "body",
+  "left",
+  "right",
+  "skirt",
+  "boots",
+  "fan",
+  "handle"
+ ],
+ "profiles": {
+  "loose": [
+   0.95,
+   0.155,
+   0.64,
+   1.0,
+   0.7
+  ],
+  "sidecurl": [
+   0.88,
+   0.214,
+   0.57,
+   0.66,
+   0.6
+  ],
+  "guipure": [
+   0.85,
+   0.21,
+   0.6,
+   0.85,
+   0.55
+  ],
+  "close": [
+   1.55,
+   0.3,
+   0.64,
+   0.4,
+   0.12
+  ],
+  "gala": [
+   1.18,
+   0.205,
+   0.6,
+   0.86,
+   0.34
+  ],
+  "ribbonfall": [
+   1.1,
+   0.19,
+   0.62,
+   0.9,
+   0.4
+  ],
+  "heavy": [
+   1.62,
+   0.25,
+   0.66,
+   0.62,
+   0.16
+  ],
+  "veil": [
+   0.55,
+   0.1,
+   0.66,
+   1.2,
+   0.9
+  ]
+ },
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#ffe8de"
+  },
+  "flax": {
+   "kind": "rc_hair",
+   "color": "#f3dcae"
+  },
+  "honey": {
+   "kind": "rc_hair",
+   "color": "#e2c08c"
+  },
+  "chiffon": {
+   "kind": "at_cloth",
+   "color": "#7fb0cc",
+   "deep": "#2f6288",
+   "lit": "#d8eef6",
+   "shadow": "#1f4a70"
+  },
+  "silverlace": {
+   "kind": "md_lace_vine",
+   "style": "beaded",
+   "color": "#dfe3ea",
+   "deep": "#8d94a5",
+   "lit": "#ffffff",
+   "accent": "#ffffff"
+  },
+  "bluelace": {
+   "kind": "md_lace_vine",
+   "color": "#c9dfea",
+   "deep": "#7fa5bf",
+   "lit": "#ffffff",
+   "seed": 4
+  },
+  "fur": {
+   "kind": "nd_fur",
+   "color": "#f5e3e4",
+   "deep": "#dcbcc1",
+   "lit": "#ffffff"
+  },
+  "tuft": {
+   "kind": "nd_tuft_vine",
+   "color": "#f5e3e4",
+   "deep": "#dcbcc1",
+   "lit": "#ffffff"
+  },
+  "fan": {
+   "kind": "at_art_fan",
+   "color": "#a9cbdc",
+   "deep": "#4f7f9f",
+   "lit": "#eefaff",
+   "accent": "#c5c8d1",
+   "petal": "#eef4f8"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#9cc0d2",
+     "deep": "#5b87a3",
+     "lit": "#d5ebf3",
+     "shadow": "#456f8c"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#cfe3e4",
+     "deep": "#93b4be",
+     "lit": "#f8fffd",
+     "shadow": "#7a9fac"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#e6e6e8",
+     "deep": "#aab0bd",
+     "lit": "#ffffff",
+     "shadow": "#979eae"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#a9cbdc",
+     "deep": "#6793ae",
+     "lit": "#eaf7fc",
+     "shadow": "#527e9a"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_gem",
+     "color": "#eef1f6",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#c5c8d1",
+     "deep": "#767b8a",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dfe8f4",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#1f3f86",
+     "lit": "#8fb6ff"
+    }
+   ]
+  },
+  "leathers": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_leather",
+     "color": "#6f7f8c",
+     "lit": "#b9c8d4"
+    }
+   ]
+  },
+  "spare0": {
+   "kind": "at_cloth",
+   "color": "#808080",
+   "deep": "#404040",
+   "lit": "#c0c0c0",
+   "shadow": "#303030"
+  },
+  "spare1": {
+   "kind": "at_cloth",
+   "color": "#808080",
+   "deep": "#404040",
+   "lit": "#c0c0c0",
+   "shadow": "#303030"
+  },
+  "spare2": {
+   "kind": "at_cloth",
+   "color": "#808080",
+   "deep": "#404040",
+   "lit": "#c0c0c0",
+   "shadow": "#303030"
+  },
+  "spare3": {
+   "kind": "at_cloth",
+   "color": "#808080",
+   "deep": "#404040",
+   "lit": "#c0c0c0",
+   "shadow": "#303030"
+  }
+ },
+ "pieces": [
+  {
+   "id": "scalp",
+   "kind": "salonstyles",
+   "part": "smoothhead",
+   "bone": "head",
+   "require": [
+    "hair"
+   ],
+   "gold": 1
+  },
+  {
+   "id": "knot",
+   "kind": "salonstyles",
+   "part": "lowbun",
+   "bone": "head",
+   "require": [
+    "hair"
+   ],
+   "gold": 1
+  },
+  {
+   "id": "tendrils",
+   "kind": "salonstyles",
+   "part": "strands",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [
+    -2.6,
+    2.6
+   ],
+   "require": [
+    "hair"
+   ],
+   "gold": 1
+  },
+  {
+   "id": "crown_b",
+   "kind": "salonstyles",
+   "part": "waves_top",
+   "bone": "head",
+   "exclude": [
+    "hat",
+    "hair"
+   ],
+   "gold": 1
+  },
+  {
+   "id": "low_cap_b",
+   "kind": "salonstyles",
+   "part": "waves_flat",
+   "bone": "head",
+   "require": [
+    "hat"
+   ],
+   "exclude": [
+    "hair"
+   ],
+   "gold": 1
+  },
+  {
+   "id": "waves_b",
+   "kind": "salonstyles",
+   "part": "waves_back",
+   "bone": "hair",
+   "motion": "loose",
+   "span": [
+    -2.6,
+    9.5
+   ],
+   "exclude": [
+    "hair"
+   ],
+   "gold": 1
+  },
+  {
+   "id": "facelocks_b",
+   "kind": "salonstyles",
+   "part": "waves_front",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [
+    -2.6,
+    5.5
+   ],
+   "exclude": [
+    "hair"
+   ],
+   "gold": 1
+  },
+  {
+   "id": "bodice",
+   "kind": "soiree",
+   "part": "glacier_bodice",
+   "bone": "body"
+  },
+  {
+   "id": "skin",
+   "kind": "soiree",
+   "part": "skin",
+   "bone": "body"
+  },
+  {
+   "id": "necklace",
+   "kind": "soiree",
+   "part": "glacier_chains",
+   "bone": "body",
+   "require": [
+    "veil"
+   ]
+  },
+  {
+   "id": "left_bare",
+   "kind": "soiree",
+   "part": "arm",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "right_bare",
+   "kind": "soiree",
+   "part": "arm",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "left_glove",
+   "kind": "soiree",
+   "part": "glacier_sleeve",
+   "bone": "left",
+   "side": 1,
+   "require": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "right_glove",
+   "kind": "soiree",
+   "part": "glacier_sleeve",
+   "bone": "right",
+   "side": -1,
+   "require": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "skirt_day",
+   "kind": "soiree",
+   "part": "glacier_skirt",
+   "bone": "skirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "close",
+   "span": [
+    9.8,
+    24.9
+   ]
+  },
+  {
+   "id": "skirt_grand",
+   "kind": "soiree",
+   "part": "glacier_skirt",
+   "bone": "skirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "close",
+   "span": [
+    9.8,
+    24.9
+   ]
+  },
+  {
+   "id": "overskirt_day",
+   "kind": "soiree",
+   "part": "glacier_over",
+   "bone": "overskirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    24.9
+   ]
+  },
+  {
+   "id": "overskirt_grand",
+   "kind": "soiree",
+   "part": "glacier_over",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    24.9
+   ]
+  },
+  {
+   "id": "trimming_day",
+   "kind": "soiree",
+   "part": "glacier_pearls",
+   "bone": "overskirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    24.9
+   ]
+  },
+  {
+   "id": "trimming_grand",
+   "kind": "soiree",
+   "part": "glacier_pearls",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    24.9
+   ]
+  },
+  {
+   "id": "stole",
+   "kind": "soiree",
+   "part": "glacier_stole",
+   "bone": "capelet",
+   "require": [
+    "outer"
+   ],
+   "motion": "guipure",
+   "span": [
+    0.5,
+    5.5
+   ]
+  },
+  {
+   "id": "earrings",
+   "kind": "soiree",
+   "part": "glacier_earrings",
+   "bone": "head",
+   "require": [
+    "veil"
+   ]
+  },
+  {
+   "id": "shoes",
+   "kind": "soiree",
+   "part": "glacier_shoes",
+   "bone": "boots"
+  },
+  {
+   "id": "fan",
+   "kind": "soiree",
+   "part": "glacier_fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "soiree",
+   "part": "glacier_handle",
+   "bone": "handle"
+  }
+ ],
+ "budget": 80000,
+ "grid": true
+}

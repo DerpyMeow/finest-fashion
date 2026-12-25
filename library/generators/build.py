@@ -197,7 +197,7 @@ def make(file):
             if not active and key not in ('hair','fringe','overskirt','hood'):raise ValueError(f'Missing replacement for {key}, mask {state}')
             if key in ('boots','fan','handle') and (len(active)!=1 or (key!='fan' and active[0].transparent)):raise ValueError('Use one panel (opaque except for fan) for '+key)
         worst=max(worst,sum(len(p.mesh.faces) for p in visible))
-    if worst>min(250000,spec.get('budget',80000)):raise ValueError(f'{worst} quads exceed budget')
+    if worst>min(250000,spec.get('budget',80000)):raise ValueError(f"{spec.get('id')}: {worst} quads exceed budget")
     total=sum(len(p.mesh.vertices) for p in panels)
     if total>520000:raise ValueError('Split the asset or reduce tessellation (520,000 vertices per entry)')
     result=struct.pack('>4sIBBH',b'RW01',replace,default,2 if couture else int(bool(spec.get('fur_grip',False))),len(panels))

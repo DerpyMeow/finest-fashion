@@ -41,7 +41,7 @@ final class Wardrobe {
     static Wardrobe current;
     int flags,pose;
     int replace;
-    boolean fur,winter,slim,couture,empress,paired,gala,waves,styled,coat;
+    boolean fur,winter,slim,couture,empress,paired,gala,waves,styled,coat,bouquet;
     /** The skirt is cut close or short, so the legs carry it. */
     boolean close;
     /** Put together from parts of several outfits, or recoloured. Its parts are all worn, whatever the switches say. */
@@ -66,6 +66,8 @@ final class Wardrobe {
         RenderType cloth;
         /** Component name, set when an outfit is taken apart. */
         String component="";
+        /** Openwork that is cut out, so the skin behind it shows. */
+        boolean open;
         /** A dyed face keeps its closed eyes on another place of the page. */
         Mesh shut;RenderType shutCloth;
         float[] fit;
@@ -96,7 +98,7 @@ final class Wardrobe {
         Part(Part p,Mesh mesh,RenderType cloth,boolean always){this(p,mesh,cloth,always,p.slot>=13&&p.slot<=15&&always?8:p.slot);}
         Part(Part p,Mesh mesh,RenderType cloth,boolean always,int slot){
             this.slot=slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;hinge=p.hinge;fist=p.fist;hidden=p.hidden;shut=p.shut;shutCloth=p.shutCloth;
-            stiffness=p.stiffness;drag=p.drag;flex=p.flex;flutter=p.flutter;this.cloth=cloth;component=p.component;
+            stiffness=p.stiffness;drag=p.drag;flex=p.flex;flutter=p.flutter;this.cloth=cloth;component=p.component;open=p.open;
         }
         /** A panel of the two outfits that predate the catalog. motion: mass, stiffness, drag, flex, flutter. */
         Part(int slot,Mesh mesh,int on,int off,boolean alpha,RenderType cloth,String component,float... motion){
@@ -120,7 +122,7 @@ final class Wardrobe {
     Wardrobe(String id){
         this.id=id;
         winter="winter".equals(id);slim="accused".equals(id);empress="empress".equals(id);paired="couturiere".equals(id);
-        waves="porcelain".equals(id);styled=STYLED.contains(id);coat=COATS.contains(id);gala=coat||GOWNS.contains(id);close=Couturier.SLENDER.contains(id);
+        waves="porcelain".equals(id);styled=STYLED.contains(id);coat=COATS.contains(id);gala=coat||GOWNS.contains(id);close=Couturier.SLENDER.contains(id);bouquet=BOUQUETS.contains(id);coat|=bouquet;
         if(!id.matches("[a-z][a-z0-9_]{0,39}"))throw new IllegalArgumentException(id);
         try(var in=new DataInputStream(read(id+".bin"))){
             int format=in.readInt();if(format!=0x52573031&&format!=0x52573032)throw new IOException("Invalid data for "+id);
@@ -146,11 +148,11 @@ final class Wardrobe {
         for(Part p:parts)if(p.alpha)sheet.sheer(p.mesh);
         solid=sheet.solid;transparent=sheet.glass;
         var panels=Catalog.entry(id).panels;
-        for(int i=0;i<parts.length;i++){parts[i].cloth=parts[i].alpha?transparent:solid;if(i<panels.size())parts[i].component=panels.get(i).slot();}
+        for(int i=0;i<parts.length;i++){parts[i].cloth=parts[i].alpha?transparent:solid;if(i<panels.size()){parts[i].component=panels.get(i).slot();parts[i].open=panels.get(i).piece().contains("_net");}}
     }
     /** The same outfit for another figure. Meshes and pictures are shared, motion and switches are not. */
     private Wardrobe(Wardrobe w){
-        close=w.close;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;
+        close=w.close;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;bouquet=w.bouquet;
         composed=w.composed;lace=w.lace;stoleCloth=w.stoleCloth;stoleMesh=w.stoleMesh;capelet=w.capelet;solid=w.solid;transparent=w.transparent;largest=w.largest;
         parts=new Part[w.parts.length];Part cord=null;
         for(int i=0;i<parts.length;i++){parts[i]=new Part(w.parts[i],w.parts[i].mesh,w.parts[i].cloth,false);if(w.parts[i]==w.rope)cord=parts[i];}
@@ -249,6 +251,8 @@ final class Wardrobe {
     static boolean bound(){return Events.crimson&&current!=null&&current.rope!=null&&current.rope.visible(state());}
     /** The hands rest in a fur muff instead of holding a rope. */
     static boolean muff(){return bound()&&current.coat;}
+    /** Outfits with flowers for both hands. */
+    static final Set<String> BOUQUETS=Set.of("chapel","swan","organza");
     static void nextPose(){
         if(Couture.active()){current.hold=!current.hold;return;}
         if(!Events.wearingFan())return;

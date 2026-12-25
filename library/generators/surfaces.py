@@ -5,7 +5,7 @@ A recipe may correct a material by name: "surfaces": {"cloth": "velvet"}.
 """
 NAMES=dict(linen='.',satin='s',velvet='v',silk='t',hair='h',metal='m',pearl='p',gem='g',skin='k',face='f',fur='u',sheer='o',lacquer='l',night='c')
 KINDS={k:v for v,ks in dict(
-    linen='lace linen vv_scroll vv_snow vv_fan rose_fan rose_petal em_lace em_fan ac_stripe ac_blouse ac_crepe ac_ruffle ac_ivory ac_rope ac_fan rc_straw rc_bloom rc_fan at_petal at_lace_vine at_art_fan at_wrap_vine at_art_panel_vine at_trim_vine an_scalp nd_wool nd_lace_vine nd_briar_vine nd_band nd_key_vine md_tweed md_knit md_eyelet_vine md_flora',
+    linen='lace linen vv_scroll vv_snow vv_fan rose_fan rose_petal em_lace em_fan ac_stripe ac_blouse ac_crepe ac_ruffle ac_ivory ac_rope ac_fan rc_straw rc_bloom rc_fan at_petal at_lace_vine at_art_fan at_wrap_vine at_art_panel_vine at_trim_vine an_scalp nd_wool nd_lace_vine nd_briar_vine nd_band nd_key_vine md_tweed md_knit md_eyelet_vine md_flora md_lace_vine',
     satin='satin rose_silk em_satin sky_lining ac_ribbon rc_satin rc_corset rc_cloth sv_flounce sv_wrap at_cloth at_damask_vine at_vine ob_taffeta ob_silk ob_train ob_slip nd_stripe nd_pinstripe nd_damask_vine md_twill md_satin md_bead',
     velvet='velvet em_jade sky_velvet sky_glove ac_band sv_glove nd_velvet',
     silk='silk brocade vv_damask rose_skirt rose_corset em_shawl ac_skirt sv_deep at_art_bodice ob_lining ob_ruche nd_damask nd_briar',

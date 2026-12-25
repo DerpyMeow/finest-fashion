@@ -51,9 +51,9 @@ final class Catalog {
         card("camellia",7,"The Camellia Tweed",46,"Flipped bob","Low knot","couture");
         card("glacier",0,"The Glacier Muse",47,"Low knot","Long curls","evening");
         card("gobelin",8,"The Gobelin Column",35,"Set waves","Flipped bob","evening");
-        card("chapel",0,"The Chapel Satin",35,"Long and straight","Long curls","bridal");
-        card("swan",5,"The Swan Vow",43,"Soft low roll","Long waves","bridal");
-        card("organza",8,"The Organza Vow",59,"Flipped bob","Set waves","bridal");
+        card("chapel",0,"The Chapel Satin",55,"Long and straight","Long curls","bridal");
+        card("swan",5,"The Swan Vow",171,"Soft low roll","Long waves","bridal");
+        card("organza",8,"The Organza Vow",51,"Flipped bob","Set waves","bridal");
         try(var s=Catalog.class.getResourceAsStream("/assets/finest_fashion/wardrobe/components.txt")){
             Entry e=null;
             if(s!=null)for(String l:new String(s.readAllBytes(),StandardCharsets.UTF_8).split("\n")){

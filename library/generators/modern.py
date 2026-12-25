@@ -106,6 +106,17 @@ def textile(kind,color='#ffffff',res=504,deep='#404040',lit='#ffffff',shadow=Non
     if kind=='md_net_vine':
         # Fine net with crystals at its crossings.
         a=(12*x+12*y)%1-.5;b=(12*x-12*y)%1-.5;net=np.maximum(bell(a,.075),bell(b,.075));stone=np.hypot(a,b)<.20;img=ramp(np.clip(.45+.5*cos(TAU*(a*1.4+b)),0,1),[deep,color,lit]);return out(img,np.where((net>.45)|stone,255,0))
+    if kind=='md_lace_vine':
+        # All-over lace, seamless both ways: corded blossoms and leaves on a fine net. style beaded adds pearls and crystal along the cords.
+        net=np.maximum(bell((22*x+22*y)%1-.5,.11),bell((22*x-22*y)%1-.5,.11));solid=np.zeros_like(x);light=np.zeros_like(x);bead=np.zeros_like(x);rng2=np.random.default_rng(70+seed)
+        spots=[((i+.5*(j%2)+rng2.uniform(-.10,.10))/3,(j+.5+rng2.uniform(-.08,.08))/4,rng2.uniform(.112,.140) if (i+j)%2 else rng2.uniform(.078,.096),rng2.uniform(0,TAU)) for j in range(4) for i in range(3)]
+        for u,v,R,b in spots:
+            dx=(x-u+.5)%1-.5;dy=(y-v+.5)%1-.5;d=np.hypot(dx,dy)/R;a=np.arctan2(dy,dx)+b;rim=.76+.24*abs(cos(2.5*a));on=d<rim;solid=np.maximum(solid,on);light=np.where(on,.50+.50*bell(d-rim+.06,.05)+.35*bell(sin(2.5*a),.12)*(d>.25)+.45*bell(d-.22,.06)+.14*cos(TAU*9*d),light);bead=np.maximum(bead,on*bell(d,.10)+bell(d-rim-.06,.03)*(cos(18*a)>.2))
+            for k in range(3):
+                q=b+2.1*k+.6;cx=1.42*cos(q-b);cy=1.42*sin(q-b);ux=(dx/R-cx)*cos(q)+(dy/R-cy)*sin(q);uy=-(dx/R-cx)*sin(q)+(dy/R-cy)*cos(q);w=.24*np.sqrt(np.clip(1-(ux/.55)**2,0,1));leaf_=abs(uy)<w;light=np.where(leaf_&(solid<.5),.48+.5*bell(abs(uy)-w+.03,.04)+.5*bell(uy,.03),light);solid=np.maximum(solid,leaf_)
+        on=solid>.5;img=ramp(np.clip(np.where(on,light,.62),0,1),[deep,color,lit])
+        if style=='beaded':b_=np.clip(bead,0,1)[...,None];img=img*(1-b_)+rgb(accent)*b_;on=on|(bead>.5)
+        return out(img*(1+.03*grain)[...,None],np.where(on|(net>.52),255,0))
     if kind=='md_satin':
         # Heavy duchess satin: a broad bright crest and a deep valley. y is the light level.
         k=[0,.16,.40,.62,.80,.92,1.];s=rgb(shadow) if shadow else rgb(deep)*.72;l=rgb(lit);d=rgb(deep);q=np.array([s,d,d+(c-d)*.75,c,c+(l-c)*.55,l,np.minimum(255,l*1.02+4)]);img=np.stack([np.interp(y,k,q[:,i]) for i in range(3)],-1);return out(img*(1+.014*sin(4*X+3*Y)+.009*sin(13*X-2*Y+1)+.010*grain)[...,None])
@@ -350,7 +361,11 @@ def closed_skirt(S,top,hem,mat,lining,scale=None,off=.10,rows=33,cols=105,level_
     else:p=S.grid(top,hem,off,cols=cols,rows=rows);k=np.linspace(0,1,rows)[:,None];t=np.linspace(0,1,cols)[None];y=p[...,1];o=off(t,y) if callable(off) else off
     if scale:yield from cloth(p,mat,scale,start=start,closed=slit is None)
     else:yield lit(p,mat,level_(t,y) if level_ else .55+.12*cos(TAU*2*t)-.10*k,slit is None)
-    n=outwards(p,slit is None);q,m_=half(p-n*.10,n);yield lit(q,lining,.42+.05*cos(TAU*9*half(np.broadcast_to(t,p.shape[:2]))),n=-m_)
+    n=outwards(p,slit is None)
+    if isinstance(S,Trained):
+        # The inside is smooth and lies below the deepest fold, so the two never meet, on the floor either.
+        f_=lambda x:np.array(np.broadcast_to(x,p.shape[:2]),float);Y_=f_(y);i=np.unique(np.r_[np.arange(0,rows,2),np.where(Y_.max(1)>S.floor-S.bend-.8)[0],rows-1]);j=np.unique(np.r_[np.arange(0,cols,2),cols-1]);pick=lambda x:x[np.ix_(i,j)];T_,Y_,O_=pick(f_(t)),pick(Y_),pick(f_(f_(o).min(1)[:,None]));q=S.at(T_,Y_,O_-.12-.12*ease((Y_-S.floor+S.bend+.8)/1.6));yield lit(q,lining,.42+.05*cos(TAU*9*T_),n=-outwards(q,slit is None))
+    else:q,m_=half(p-n*.10,n);yield lit(q,lining,.42+.05*cos(TAU*9*half(np.broadcast_to(t,p.shape[:2]))),n=-m_)
     yield cord_(p[-1]-n[-1]*.05,lining if scale else mat,.050,5,(.22,.50))
     if slit:
         for j in (0,-1):yield cord_(p[:,j]-n[:,j]*.05,mat if not scale else lining,.055,5)
@@ -419,3 +434,86 @@ def sprig(at,deg,y,size,petal_,leaf_,core,seed=0,off=.05,turn=0):
     yield from flower(c,o,size,((6,1.,.94,.36,.10),(5,.55,.7,.40,.0)),petal_,core,b,abs(seed),3,4,3)
     for i in range(3):a=b+2.1*i+rng.uniform(-.3,.3);g=e*cos(a)+d*sin(a);yield leaf(c+g*size*.75-o*.02,g,o,size*rng.uniform(.75,1.0),leaf_)
     for i in range(6):a=b+1.05*i+.5;g=(e*cos(a)+d*sin(a))*size*rng.uniform(1.25,1.9);yield core,orb(c+g,[.055]*3,6,4)
+
+# ---------------------------------------------------------------- long gowns
+class Trained(Sheath):
+    """A long skirt that reaches the floor, bends and runs on along it behind. Height counts the length of cloth, so past the floor it measures the train."""
+    def __init__(self,rows,floor=24.92,train=0.,fan=.40,bend=2.2,power=1.5,sharp=.94,front=.22):
+        super().__init__(rows,sharp);del self.hem;self.floor=floor;self.train=train;self.fan=fan;self.bend=bend;self.power=power;self.front=front
+    def rear(self,turn):return ease(np.clip((-cos(TAU*np.asarray(turn,float))+.15)/1.10,0,1))
+    def turnup(self,turn):return self.front+self.bend*self.rear(turn)
+    def hem(self,turn):R=self.turnup(turn);return self.floor+R*(pi/2-1)+self.train*self.rear(turn)**self.power
+    def at(self,turn,y,off=0):
+        turn,y,off=np.broadcast_arrays(np.asarray(turn,float),np.asarray(y,float),np.asarray(off,float));R=self.turnup(turn);y0=self.floor-R;s=np.maximum(0,y-y0);th=np.minimum(s/R,pi/2);out=R*(1-cos(th))+np.maximum(0,s-R*pi/2)
+        p=super().at(turn,np.minimum(y,self.floor),off*cos(th));p[...,1]=np.minimum(y,y0)+R*sin(th)-(off+.34*self.rear(turn))*sin(th);a=TAU*turn;b=self.rear(turn)[...,None]
+        return p+unit(np.stack([sin(a),0*a,-cos(a)],-1)*(1-b)+np.stack([self.fan*sin(a),0*a,1+0*a],-1)*b)*out[...,None]
+def hang(at,lo,hi,top,line,count,depth=.35,lift=.12,belly=.10,cols=61,rows=25,seed=0,ends=(.05,.05),rise=.4,uneven=.35,keep=.05,power=1.):
+    """A length of cloth gathered along its top. lo, hi: turns, or functions of the share fallen. top, line: heights, or functions of the turn."""
+    z=np.random.default_rng(seed).uniform(0,TAU,8);s=np.linspace(0,1,cols)[None];t=np.linspace(0,1,rows)[:,None]**power;f=lambda q,x:q(x) if callable(q) else q+0*x;a=f(lo,t)+(f(hi,t)-f(lo,t))*s;y0=f(top,a[:1]);y1=f(line,a[-1:])
+    ph=TAU*count*(s+uneven/count*(sin(TAU*s*max(1,count*.23)+z[0])*.9+sin(TAU*s*max(1,count*.41)+z[1])*.55)+.012*t*sin(TAU*2.1*s+z[2]));fold=pleat(ph)*(.74+.30*sin(TAU*s*max(1,count*.31)+z[3])+.14*sin(TAU*s*1.3+z[4]));crease=.18*pleat(2.3*ph+z[5])*(1-t)**.8+.07*pleat(2*ph+z[6])*t
+    side=np.ones_like(s)
+    if ends[0]:side=side*ease(np.minimum(1,s/ends[0]))
+    if ends[1]:side=side*ease(np.minimum(1,(1-s)/ends[1]))
+    return at(a,y0+(y1-y0)*t,keep+np.maximum(0,(lift+belly*sin(pi*t**.8)+depth*(fold+crease))*ease(np.minimum(1,t/rise)))*side)
+def gathered(at,lo,hi,top,line,hips,lift=.25,deep=.4,cols=65,rows=33,seed=0,belly=.35,ends=(.05,.05),fine=.05,tuck=0,rest=.6,wide=4.4,keep=.04):
+    """Silk gathered at a few points. Folds start in the gathers and widen as they fall. lo, hi in degrees. hips: (degrees, height, folds)."""
+    rng=np.random.default_rng(seed);s=np.linspace(0,1,cols)[None];t=np.linspace(0,1,rows)[:,None];a=lo+(hi-lo)*s
+    def edge(l):
+        if callable(l):return l(a/360)
+        if np.ndim(l)==0:return np.full_like(s,l)
+        L=np.array(l,float);q=path(np.c_[L,0*L[:,:1]],160);return np.interp(a[0],q[:,0],q[:,1])[None]
+    y0=edge(top);y1=edge(line);y=y0+(y1-y0)*(1-(1-t)**1.15);fold=0;total=0
+    for d0,h0,count in hips:
+        dx=(a-d0)*pi/180*wide;dy=y-h0+.8;d=np.hypot(dx,dy);th=np.arctan2(dx,np.maximum(dy,-.4*d));z=rng.uniform(0,TAU,4);ph=count*(th+.16*sin(3.1*th+z[0])+.07*sin(7.3*th+z[1]))+z[2]+.05*d*sin(2*th+z[3]);size=np.minimum(1,d/4)*(.78+.30*sin(2.3*th+z[1])+.18*sin(5.1*th+z[0]));w=1/(d+.25)**2.4
+        fold=fold+w*(size*pleat(ph)+fine*np.exp(-(d/4.5)**2)*pleat(2*ph+1)*ease(np.minimum(1,d/2.5)));total=total+w
+    side=ease(np.minimum(1,s/ends[0]))*ease(np.minimum(1,(1-s)/ends[1]));off=.10+lift*ease(np.minimum(1,t/.34))+belly*sin(pi*t**.8)+deep*fold/total*np.minimum(1,t/.12);off=off+(np.minimum(off,rest)-off)*tuck*ease(np.clip((t-.60)/.40,0,1))
+    a,y,off=np.broadcast_arrays(a,y,off);return at(a/360,y,keep+np.maximum(off-.04,.10*np.minimum(1,t/.1))*side)
+def drape_(p,mat,lining=None,base=.58,gap=.05,rim=('hem',),axis=(0,0),r=.045,closed=False,fade=None):
+    """Cloth with folds, lit by its own shape, and its inside. rim: which edges are rolled: top, hem, sides."""
+    v=shade(p,closed,base)
+    if fade is not None:v=np.clip(v*fade,.04,.96)
+    n=outwards(p,closed,axis);low=abs(n[...,1]).max(1)>.45;i=np.unique(np.r_[np.arange(0,len(p),2),np.where(low&(p[...,1].max(1)>21))[0],len(p)-1]);yield lit(p,mat,v,closed,axis,n=n);extra=np.zeros(p.shape[:2])
+    for a_,b_ in zip(i[:-1],i[1:]):
+        # Where the inside spans a hollow of the cloth it goes deeper, so it never comes through.
+        for m in range(a_+1,b_):w=(m-a_)/(b_-a_);dev=np.maximum(0,((p[a_]*(1-w)+p[b_]*w-p[m])*n[m]).sum(-1));extra[a_]=np.maximum(extra[a_],dev);extra[b_]=np.maximum(extra[b_],dev)
+    yield lit((p-n*(gap+1.3*extra[...,None]+.10*ease((p[...,1:2]-21)/2)))[i],lining or mat,v[i]*.72,n=-n[i])
+    for name,e in (('top',p[0]),('hem',p[-1]),('sides',p[:,0]),('sides',p[:,-1])):
+        if name in rim:yield cord_(e,mat,r,5,(.45,.80))
+def shaggy(p,mat,tuft,scale=3.6,every=1.15,length=.62,closed=False,axis=(0,0),lift=.16,ends=True):
+    """A broad piece of fur: hair on the cloth and rows of longer tufts that overlap down it."""
+    n=outwards(p,closed,axis);yield from cloth(p,mat,scale,closed=closed,n=n,axis=axis);d=unit(np.gradient(p,axis=0));L=np.r_[0,np.linalg.norm(np.diff(p,axis=0),axis=2).mean(1).cumsum()];k=int(L[-1]/every)
+    for i in range(1,k+1 if ends else k):
+        x=L[-1]*i/k;r=min(int(np.searchsorted(L,x)),len(p)-1);q,m_,w=p[r],n[r],d[r];g=(length*(1+.25*sin(3.1*np.arange(len(q))*.37+2.1*i)))[:,None];f=np.stack([q-w*.10-m_*.02,q+w*g*.45+m_*lift,q+w*g*.95+m_*lift*.9])
+        yield from stripes(f,tuft,3.1,m_)
+def furstole(mat='fur',tuft='tuft',r=1.0,drop=0.,ends=7.6,seed=0,fall_=0.):
+    """A roll of fur round both arms and the back. It ends in two tails in front."""
+    H=np.array([[2.55,ends+fall_,-4.0],[2.75,5.6+drop,-3.95],[3.55,4.1+drop,-3.55],[5.2,3.15+drop,-2.85],[7.05,2.75+drop,-1.75],[7.75,2.7+drop,0],[7.0,2.75+drop,1.85],[5.0,3.0+drop,3.05],[2.6,3.45+drop,3.75],[0,3.65+drop,3.95]]);q=np.concatenate([H,(H*[-1,1,1])[-2::-1]]);t=np.linspace(0,1,41);R=r*(.86+.20*bell(t-.5,.30))*np.clip(np.minimum(t,1-t)/.035,.35,1)**.5
+    return fur(q,R,mat,tuft,seed,11,out=unit(np.concatenate([H,(H*[-1,1,1])[-2::-1]])*[1,0,1]+[0,-.25,0]),flat=.80,step=.46,reach=.50)
+def chandelier(s,plan,metal='silver',stone='crystal',x=4.10,z=-1.95,top=-1.75,r=.13):
+    """Earring of several tiers. plan: (drop below the ear, half width, stones)."""
+    yield stone,orb([s*x,top,z],[r*.8,r*1.2,r*1.2],8,6);last=top
+    for d,w,k in plan:
+        y=top+d;yield cord_([[s*(x+.02),last,z],[s*(x+.03),y,z]],metal,.025,4)
+        for i in range(k):
+            u=(i/(k-1)-.5)*2 if k>1 else 0;c=np.array([s*(x+.05),y-.10*(1-u*u),z+w*u]);yield from jewel(c,[s,0,0],r*(.75 if k>1 else 1.1),metal,stone)
+            if k>1:yield cord_([[s*(x+.03),last+.05,z],c],metal,.018,4)
+        last=y
+    yield drop([s*(x+.05),last+.42,z],.20,stone)
+def wide_(at,t0,t1,y0,y1,off,cols,rows):return at(np.linspace(t0,t1,cols)[None],np.linspace(y0,y1,rows)[:,None],off)
+def tulleveil(mat,tiers,top=-8.95,z=1.2,edge=None,width=5.0,seed=0,cols=77,rows=21,comb='pearl'):
+    """Tiers of tulle gathered on a comb at the back of the crown. tiers: (length, spread, lift). They hang from the head, free of the hair."""
+    for j,(low,wide,lift) in enumerate(tiers):
+        u=np.linspace(-1,1,cols)[None];t=np.linspace(0,1,rows)[:,None];a=u*pi*.60;zz=np.random.default_rng(seed+j).uniform(0,TAU,4);y=top+(low-top)*(t**1.10)*(1-.16*abs(u)**2.5);bow_=ease(np.minimum(1,t/.22));R=(1.2+(4.35+.35*lift)*bow_+wide*np.clip(t-.12,0,1)**1.15);fold=(sin(TAU*6.5*u+zz[0]+.8*sin(TAU*1.4*u))+.45*sin(TAU*14*u+zz[1]))*(.05+.32*t+.05*wide*t)
+        k=(abs(sin(a))**3.0+abs(cos(a))**3.0)**(-1/3.0);k=1+(k-1)*np.clip(1-t*1.2,0,1);p=np.stack([(R*k+fold)*sin(a),y-lift*.5*sin(pi*np.minimum(1,t/.24)),z*(1-bow_)+(-.35)*bow_+(R*k*(.98+.05*t)+fold)*cos(a)*bow_+1.0*(1-bow_)*cos(a)+.55*t*wide*.3],-1);n=outwards(p,False,(0,0));yield mat,piece(p,n,(u*.49+.5)*1.0,np.clip(t,.01,.99))
+        if edge:yield cord_(p[-1],edge,.028,4,(.6,.9));yield cord_(p[:,0],edge,.024,4,(.6,.9));yield cord_(p[:,-1],edge,.024,4,(.6,.9))
+    q=np.stack([np.linspace(-2.3,2.3,17),top-.12+.10*np.linspace(-1,1,17)**2,z+.35+.25*np.linspace(-1,1,17)**2],1);yield from pearls(q,comb,.20,1.75)
+def bouquet(blooms,leaf_='leaf',stem='stem',ribbon_='ribbon',size=1.75,seed=0,center=(0,-1.55,-.95),core='gold',count=17,trail=0,tie=None):
+    """Flowers for two hands. blooms: (material, rings). The stems run down between the palms, the heads lean forward."""
+    c0=np.array(center,float);rng=np.random.default_rng(seed);G=2.39996;up=unit(np.array([0,-.86,-.52]));e=np.array([1.,0,0]);w=np.cross(up,e)
+    for i in range(count):
+        h=1-1.35*(i+.5)/count;r=np.sqrt(max(0,1-h*h));b=G*i;o=unit(up*h+(e*cos(b)+w*sin(b))*r);mat,rings,k=blooms[i%len(blooms)];z=size*k*rng.uniform(.34,.44);yield from flower(c0+o*size*np.array([1.0,.80,.92]),o,z,rings,mat,core,rng.uniform(0,TAU),i,3,4,3)
+    for i in range(16):b=TAU*i/16+rng.uniform(-.15,.15);o=unit(up*-.35+(e*cos(b)+w*sin(b)));yield leaf(c0+o*size*.70,unit(o+up*rng.uniform(-.1,.4)),unit(up+o*.4),size*rng.uniform(.62,.86),leaf_)
+    foot=c0-up*size*2.05
+    for i in range(9):b=G*i;d=(e*cos(b)+w*sin(b))*.16*np.sqrt(i/8);yield cord_([c0+d*2.6-up*size*.3,c0+d*1.1-up*size*1.05,foot+d*1.7+up*.12*(i%3)],stem,.075,5,(.35,.8))
+    a=np.linspace(0,TAU,19)[None];k=np.linspace(0,1,7)[:,None];p=c0-up*(size*(.82+.55*k))[...,None]+(e*cos(a)[...,None]+w*sin(a)[...,None])*(.30+.03*cos(TAU*3*k))[...,None];n=normals(p,True);n=n*(1 if (n*(p-c0+up*size)).sum()>0 else -1);yield ribbon_,piece(p,n,np.linspace(0,1,19)[None],.55+.2*cos(TAU*3*k))
+    f=unit(np.array([0,.25,-1.]));yield from knotbow(c0-up*size*.95+f*.34,(e,unit(np.array([0,1.,.10])),f),.95,.42,ribbon_,((-.55,2.3+trail,.17),(.50,2.9+trail,.17)),.20,-.1,seed)

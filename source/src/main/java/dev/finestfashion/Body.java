@@ -137,15 +137,13 @@ final class Body {
      */
     static void tuck(List<Part> list){
         for(int slot=2;slot<=4;slot++){
-            Cast cloth=new Cast();for(Part p:list)if(p.slot==slot&&!p.alpha&&!SELF.equals(p.component)&&!lace(p))cloth.add(p.mesh);
+            Cast cloth=new Cast();for(Part p:list)if(p.slot==slot&&!p.alpha&&!SELF.equals(p.component)&&!p.open)cloth.add(p.mesh);
             if(cloth.empty())continue;
             for(int i=0;i<list.size();i++){Part p=list.get(i);if(p.slot!=slot||!SELF.equals(p.component)||p.mesh.hold!=null)continue;
                 Mesh m=under(p.mesh,cloth);if(m==p.mesh)continue;if(m==null){list.remove(i--);continue;}
                 Part q=new Part(p,m,p.cloth,true);list.set(i,q);}
         }
     }
-    /** Openwork that is cut out instead of blended still shows the skin behind it. */
-    private static boolean lace(Part p){return false;}
     private static final float NEAR=.13f,DEEP=1.05f,OVER=1.7f;
     private static Mesh under(Mesh m,Cast cloth){
         int n=m.weight.length;float[] v=m.v,d=new float[n];boolean[] hidden=new boolean[n];boolean any=false;

@@ -115,7 +115,7 @@ def flip_ends(low=-.35,out=1.15,back=True):
     for s in (-1,1):
         for i,d in enumerate(A):
             for l in (0,1):
-                b=np.radians(d+(7 if l else 0));o=np.array([sin(b)*s,0,-cos(b)]);R=np.interp(d,[72,90,130,180],[4.88,4.72,5.05,4.72])-.16*l;y0=low-.35*l+.30*(i%2);q=np.array([o*(R-.22)+[0,-5.6,.25],o*(R+.02)+[0,-3.9,.25],o*(R-.12)+[0,-2.3,.25],o*(R+.02)+[0,-1.0+y0*.4,.25],o*(R+out*.62)+[0,-.35+y0*.6,.25],o*(R+out*1.12)+[0,-1.10+y0*.6,.25],o*(R+out*.98)+[0,-1.75+y0*.6,.25]]);yield (B,W)[(i+l)%2],lock(q,np.array([.45,1.0,1.10,1.12,1.02,.66,.05])*(1.02-.10*l),30,np.cross(o,[0,1.,0]),.32,.10*s,8)
+                b=np.radians(d+(7 if l else 0));o=np.array([sin(b)*s,0,-cos(b)]);R=np.interp(d,[72,90,130,180],[4.88,4.72,5.05,4.72])-.16*l;y0=low-.35*l+.30*(i%2);q=np.array([o*(R-.22)+[0,-5.6,.25],o*(R+.02)+[0,-3.9,.25],o*(R-.12)+[0,-2.3,.25],o*(R+.02)+[0,-1.0+y0*.4,.25],o*(R+out*.62)+[0,-.35+y0*.6,.25],o*(R+out*1.12)+[0,-1.10+y0*.6,.25],o*(R+out*.98)+[0,-1.75+y0*.6,.25]]);yield (B,W)[(i+l)%2],lock(q,np.array([.45,1.0,1.10,1.12,1.02,.66,.05])*(1.02-.10*l),23,np.cross(o,[0,1.,0]),.32,.10*s,8)
 def flip_front(part=-1.5,mats=(B,W)):
     for s,k in ((1,1.),(-1,.72)):
         for i,(dy,w) in enumerate(((0,1.02),(.55,.78))):
@@ -132,7 +132,7 @@ def set_curls():
     for s in (-1,1):
         for row,(y,R,r,n) in enumerate(((-1.9,4.75,1.06,7),(-.35,4.55,.90,7))):
             for i in range(n):
-                b=np.radians(34+146*(i+.25*row)/(n-1+.25));o=np.array([sin(b)*s,0,-cos(b)]);t=np.linspace(0,1,13);w=-.6+TAU*1.25*t;c=o*R+np.array([0,y,.25]);h=np.cross(o,[0,1.,0]);q=c+np.outer(r*(.95-.5*t)*sin(w),o)+np.outer(-r*(.95-.5*t)*cos(w),[0,1,0])+np.outer(.42*(t-.5)*(1 if i%2 else -1),h);q[0]=c+[0,-r*1.7,0]-o*.3;yield (B,W,B)[(i+row)%3],lock(q,np.array([.35,.95,1.08,1.08,1.,.85,.3])*r*.66,28,h,.72,0,8)
+                b=np.radians(64+116*(i+.25*row)/(n-1+.25));o=np.array([sin(b)*s,0,-cos(b)]);t=np.linspace(0,1,13);w=-.6+TAU*1.25*t;c=o*R+np.array([0,y,.25]);h=np.cross(o,[0,1.,0]);q=c+np.outer(r*(.95-.5*t)*sin(w),o)+np.outer(-r*(.95-.5*t)*cos(w),[0,1,0])+np.outer(.42*(t-.5)*(1 if i%2 else -1),h);q[0]=c+[0,-r*1.7,0]-o*.3;yield (B,W,B)[(i+row)%3],lock(q,np.array([.35,.95,1.08,1.08,1.,.85,.3])*r*.66,28,h,.72,0,8)
 def set_front():
     for i,(dy,w,m) in enumerate(((0,1.10,B),(.75,.85,W))):
         q=np.array([[1.5,-9.2,-3.1],[-.2,-9.75+.25*i,-4.45],[-2.2,-9.0+dy,-5.0],[-3.7,-7.5+dy,-4.6],[-4.15,-6.1+dy*.6,-4.0],[-4.75,-4.9+dy*.4,-3.55],[-4.45,-3.4,-3.2]]);yield m,lock(q,np.array([.2,.85,1.05,1.05,.98,.95,.5])*w,32,(0,0,1),.42,-.5,9)

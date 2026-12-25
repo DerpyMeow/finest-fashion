@@ -258,7 +258,7 @@ final class Composer {
         list=Fit.adapt(l,list,origin);if(l.wood==0)Body.tuck(list);list=Armory.dress(l,list,gear);
         var w=new Wardrobe(list,VESPERS.solid,VESPERS.glass);
         w.gala=skirt!=null&&(Wardrobe.GOWNS.contains(skirt)||Wardrobe.COATS.contains(skirt));w.slim="accused".equals(skirt);w.close=skirt!=null&&Couturier.SLENDER.contains(skirt);w.empress=false;w.paired="couturiere".equals(skirt);
-        w.coat=w.rope!=null&&hand!=null&&Wardrobe.COATS.contains(hand);w.fur=fur||lace;w.lace=lace;
+        w.coat=w.rope!=null&&hand!=null&&(Wardrobe.COATS.contains(hand)||Wardrobe.BOUQUETS.contains(hand));w.bouquet=w.coat&&Wardrobe.BOUQUETS.contains(hand);w.fur=fur||lace;w.lace=lace;
         if(fur||lace){
             boolean black=stole.equals("empress");var s=lace?AUBERGINE:black?Atelier.sheet("textures/noir_fur.png","u"):CRIMSON;
             Mesh m=lace?Dress.meshes[11]:black?Dress.noirStole:Dress.crimsonMeshes[18];
