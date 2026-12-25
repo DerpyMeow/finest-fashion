@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Finest Fashion development commands. No network access required."""
-import argparse, hashlib, json, os, subprocess, tempfile, sys
+import argparse, hashlib, json, os, struct, subprocess, tempfile, sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 from generators.build import ROOT,BASE,BONES,make,export,fabrics,load
 from generators import pack
-import foundation,components
+import bytecode,foundation,components
 SHA='7b87a6ebb50a1e9671de2ce42e1f1cacb8f47703d5866cfb162bfc9044dff0f9'
 GALA=('sapphire','porcelain','rosempress')
 COUTURE=('reverie','rosarium','nocturne','verdant','mourning')
@@ -28,6 +28,7 @@ def compile_sources(work,legacy=False):
     stubs=sorted((ROOT/'tests/stubs').rglob('*.java'))
     if not legacy:
         mod=javac(work/'classes',[API],sorted((ROOT.parent/'source/src/main/java').rglob('*.java')),work)
+        bytecode.check(mod)
         javac(work/'checks',[mod,API],stubs+sorted((ROOT/'tests').glob('*.java')),work)
         return mod
     # VV1.4 predates the FinestFashion class and package. Give its tests the original names.
@@ -125,15 +126,31 @@ def together(jobs):
     """Independent checks, each in its own folder. The first failure still stops the release."""
     with ThreadPoolExecutor(4) as pool:
         return [f.result() for f in [pool.submit(*job) for job in jobs]]
+SHOES=2792
+def corners(file,plain):
+    """All corners of one pose with their cloth. The files of Check have one head for everything, the others one for each cloth."""
+    data=file.read_bytes();at=0;out=[]
+    while at<len(data):
+        n,_,cloth=struct.unpack_from('>iii',data,at);at+=24 if plain else 12
+        out+=[(cloth,data[at+32*k:at+32*k+32]) for k in range(n)];at+=36*n
+    return out
+def same_but_shoes(a,b):
+    """The gown, the hair and the arms are where they always were. Only one run as long as both shoes may differ, because 2.1 stands and walks anew. In a crouch the old JAR has none."""
+    if len(b)-len(a) not in (0,SHOES):return False
+    n=len(a);first=next((i for i in range(n) if a[i]!=b[i]),n)
+    last=next((i for i in range(n-first) if a[-1-i]!=b[-1-i]),n-first)
+    return n-first-last<=(SHOES if len(a)==len(b) else 0)
 def compare(work,classes,empty):
+    cases=[('Check',[]),('Check',['-Dgrand=true']),('VVCheck',[]),('Compare',[]),('FlowCheck',[])]
     def snapshots(jar,classes,folder):
-        cases=[('Check',[]),('Check',['-Dgrand=true']),('VVCheck',[]),('Compare',[]),('FlowCheck',[])]
         folder.mkdir(exist_ok=True)
         together([(launch,jar,classes,folder/str(i),case,'-Dinspect=1',*args) for i,(case,args) in enumerate(cases)])
-        return {(case,tuple(args),f.name):digest(f) for i,(case,args) in enumerate(cases) for f in (folder/str(i)).glob('*.bin')}
+        return {f.relative_to(folder):f for f in folder.rglob('*.bin')}
     a=snapshots(BASE,compile_sources(work,True),work/'original');b=snapshots(empty,classes,work/'modern')
-    if len(a)<30 or a!=b:raise ValueError('Changed pose streams '+str(set(a.items())^set(b.items())))
-    print('Identical reference streams:',len(a))
+    if len(a)<30 or a.keys()!=b.keys():raise ValueError('Missing pose streams '+str(set(a)^set(b)))
+    wrong=[str(k) for k in sorted(a) if not same_but_shoes(*(corners(f[k],k.parts[0] in '01') for f in (a,b)))]
+    if wrong:raise ValueError('Changed pose streams '+', '.join(wrong))
+    print('Reference streams identical except for the shoes:',len(a))
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

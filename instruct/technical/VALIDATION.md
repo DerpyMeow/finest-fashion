@@ -30,7 +30,7 @@ Tested with Python 3.12, NumPy 2.3.5 and a JDK 21 compiler targeting Java 17 cla
 | Fitting entry | 16 compiled panels, up to 15,917 generated quads. Default pose with inherited parts yielded 22,850 quads |
 | Accessory entry | 3 compiled panels, 81 added quads, 41,296 total default quads with the fur wrap |
 | Catalog switching | Test build switched across the originals and both fixtures and restored their settings |
-| Original and Crimson regression | 55 captured pose outputs were byte-identical in the stock and empty-catalog builds |
+| Original and Crimson regression | 55 captured pose outputs were byte-identical in the stock and empty-catalog builds. Since 2.1 the shoes may differ, see collection-2.1.md |
 | Movement | Offline tests exercised walking, sprint, crouch, turning, settling, switching hands, items, fan, glove, teleport and reset |
 | Packaging | JAR archive integrity and Java class version checked. Startup probe renders each supplied entry |
 

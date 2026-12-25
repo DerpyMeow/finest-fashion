@@ -6,6 +6,8 @@ import net.minecraft.client.Minecraft;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.io.*;
 public class VVCheck{
+ /** The frozen JAR leaves the shoes out while she crouches. Since 2.1 they are drawn. */
+ static final boolean OLD=VVCheck.class.getName().startsWith("dev.ruby");
  static Minecraft mc=Minecraft.m_91087_();
  static net.minecraft.client.player.LocalPlayer p=mc.f_91074_;
  static Dress d;static PoseStack stack=new PoseStack();
@@ -22,7 +24,7 @@ public class VVCheck{
    material[emitted++]=type==Dress.crimsonFabric?3:type==Dress.silk?1:type==Dress.veilLayer?0:2;
   },137,p,tick,p.run?1:0,.78f,tick,0,0);
   if(Events.crimson){
-   int expected=(Events.wearingCurls()?Dress.crimsonMeshes[15].index.length:0)+count(2)+count(5)+count(8)+count(0)+count(1)+count(6)+count(7)+count(3)+count(4)+(p.crouch?0:2*count(12));
+   int expected=(Events.wearingCurls()?Dress.crimsonMeshes[15].index.length:0)+count(2)+count(5)+count(8)+count(0)+count(1)+count(6)+count(7)+count(3)+count(4)+(OLD&&p.crouch?0:2*count(12));
    if(Events.wearingStole())expected+=Dress.crimsonMeshes[18].index.length;
    if(d.carry>.02f)expected+=Dress.crimsonMeshes[16].index.length+Dress.crimsonMeshes[17].index.length;
    for(int h=0;h<2;h++){

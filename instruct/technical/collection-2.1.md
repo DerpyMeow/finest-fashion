@@ -26,7 +26,7 @@ Wide gowns are bent by `giveWay` and `drape` in FinestFashion.java. Close gowns 
 * `Trained` in `modern.py` measures the length of cloth past the floor, so patterns run on along the train.
 * `Couturier.HEELS` is the height a gown is cut for. On flat shoes the whole length is taken up evenly.
 
-`KneeCheck` looks at every outfit from the front, both sides and behind, in every movement, and measures legs, shoes and linings that come through.
+`KneeCheck` looks at every outfit from the front, both sides and behind, in every movement, and measures legs, shoes and linings that come through, and cloth that is turned over on a seat or a horse. With `-Dlook=id` it also says at which hour of the clock round her and at which height.
 
 ## Cloth in the generators
 
@@ -60,4 +60,24 @@ The recipes in `outfits/ad1` are written by `library/collection.py`. Change them
 
 ## Elytra, saddle, chair
 
-`Gait.Shape.fold` measures the back of the gown and turns the wings of the game just far enough to clear it. The wings keep their picture. `Gait.side` is the side saddle, the default for skirts and a choice in every look, `ride` is astride, `chair` is everything else one sits on. `lap` lays wide skirts and their armor plates over both knees.
+`Gait.Shape.fold` measures the back of the gown and turns the wings of the game just far enough to clear it. The wings keep their picture.
+
+`Gait.side` is the side saddle, the default for skirts and a choice in every look, `ride` is astride, `chair` is everything else one sits on.
+
+* `saddle` lays a wide gown over the horse: over the lap in front, over the croup behind, down both flanks. `leg` is the same for one thigh. `Gait.Shape.unroll` first turns a train back into a straight length of cloth, and `Gait.Shape.hug` knows where the innermost layer hangs. A point is then placed by its distance below the waist and by the layers under it, so the layers keep their order whatever they lie on.
+* `lap` is the same idea for a chair. In front the cloth goes over both knees. Beside and behind it falls until it meets the seat, with a round corner. How far it is drawn in depends on its distance from her alone.
+* A mapping for cloth must never run backwards: lower on the gown stays lower or farther out. Where that breaks, the inside shows, a bow is upside down, or dark patches appear near the waist. `KneeCheck` measures the share of cloth that is turned over.
+* `Mesh.sewn` finds bows, ribbon ends and flowers. They are separate pieces and get more room than cloth on cloth. `Mesh.below` names the one swag that belongs under another layer (Violet).
+* `Mesh.pieces` numbers the small sewn things among them. A bow or a flower does not bend: `grasp` finds where its middle goes and how the cloth turns there, and `whole` moves the piece as one. Lace and cords are long and narrow and keep bending. Pieces are joined where their points coincide first, because lace is cut wherever its picture repeats.
+* Armor plates lie above every layer and are never drawn inward.
+
+## The frozen reference
+
+`python library/wardrobe.py test` draws 55 poses of the first two gowns with the old JAR and with today's code. Every corner has to be the same to the last bit, apart from one run as long as both shoes, because 2.1 stands and walks anew. In a crouch the old JAR had no shoes at all. A change that touches anything else in these poses is a mistake.
+
+## Speed
+
+* Java compiles no method of more than 8000 bytes of bytecode. Such a method stays interpreted, about ten times slower, without any message. `Dress.pose` had grown to 8775 bytes and one gown took 30 ms a frame. `library/bytecode.py` looks at all methods in every build and stops it above 7500. `python library/bytecode.py some.jar` lists the longest.
+* Panels are bent on several cores, each by its own copy of `Dress` from `hand`. Anything a panel writes to while it bends has to be cloned there. Long cloth is cut into parts of about 1800 points (`PIECE`), otherwise all wait for the largest panel.
+* On a horse or a chair the direction of the cloth comes from three evaluations of `drape`, not five.
+* Measure with a quiet machine. The first seconds after a change of outfit are slower.

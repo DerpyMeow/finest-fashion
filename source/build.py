@@ -7,7 +7,7 @@ from pathlib import Path
 import hashlib, os, subprocess, sys, shutil, zipfile, tempfile
 here=Path(__file__).resolve().parent
 root=here.parent
-VERSION='2.0.0'
+VERSION='2.1.0'
 NAME='Finest-Fashion.jar'
 IDS=b'winter rose emerald celestial accused empress couturiere sapphire porcelain rosempress reverie rosarium nocturne verdant mourning woodland burgundy sovereign frost blossom maison olive ermine peony camellia glacier gobelin chapel swan organza'.split()
 

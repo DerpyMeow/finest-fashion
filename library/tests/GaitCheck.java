@@ -23,13 +23,22 @@ public class GaitCheck extends HairCheck {
   return Math.sqrt(worst)*16;
  }
  double feet(){double y=-99;Loom l=Avatar.at.loom;for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh!=null&&c.slot==12)for(int i=0;i<c.mesh.weight.length;i++)y=Math.max(y,c.data[i*6+1]*16);}return y;}
+ private static final int SPAN=120;private final float[] roof=new float[SPAN*SPAN];
+ private static int spot(float a){return Math.round(a*3)+SPAN/2;}
+ /** The highest cloth over every third of a pixel. On a lap the knees can be higher than the hand behind them, so cloth farther out says nothing there. Only cloth above a hand hides it. */
+ void roof(Loom l){
+  Arrays.fill(roof,99);
+  for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null||c.slot!=5&&c.slot!=8)continue;float[] q=c.data;int[] f=c.mesh.index;
+   for(int i=0;i<f.length;i+=4)for(int u=0;u<=6;u++)for(int w=0;w<=6;w++){float s=u/6f,t=w/6f,x=0,y=0,z=0;for(int k=0;k<4;k++){float g=(k==0||k==3?1-s:s)*(k<2?1-t:t)*16;x+=g*q[f[i+k]*6];y+=g*q[f[i+k]*6+1];z+=g*q[f[i+k]*6+2];}
+    int X=spot(x),Z=spot(z);if(X>=0&&Z>=0&&X<SPAN&&Z<SPAN)roof[X*SPAN+Z]=Math.min(roof[X*SPAN+Z],y);}}
+ }
  /** Share of the hands more than a pixel under cloth, and whether one is in the face. */
  double[] hands(){
-  Loom l=Avatar.at.loom;cloth(l);int all=0,under=0;double face=0;float hy=(float)(Avatar.at.gait.py);
+  Loom l=Avatar.at.loom;cloth(l);if(p.ride)roof(l);int all=0,under=0;double face=0;float hy=(float)(Avatar.at.gait.py);
   for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null||c.slot!=3&&c.slot!=4)continue;
    for(int i=0;i<c.mesh.weight.length;i++){if(c.mesh.v[i*8+1]*16<10.2f)continue;float x=c.data[i*6]*16,y=c.data[i*6+1]*16,z=c.data[i*6+2]*16;
     if(y<hy-.6f&&y>hy-7.5f&&Math.abs(x)<3.7f&&z>-6&&z<3)face++;
-    int h=(int)((y+1)*10);if(h<0||h>=ROWS)continue;all++;z-=mid[h];double d=map[h*TURN+cell(x,z)]-Math.hypot(x,z);if(d>1)under++;}}
+    int h=(int)((y+1)*10);if(h<0||h>=ROWS)continue;all++;if(p.ride){int X=spot(x),Z=spot(z);if(X<0||Z<0||X>=SPAN||Z>=SPAN||roof[X*SPAN+Z]>y-1)continue;}z-=mid[h];double d=map[h*TURN+cell(x,z)]-Math.hypot(x,z);if(d>1)under++;}}
   return new double[]{all==0?0:under/(double)all,face};
  }
  double stride;
@@ -68,7 +77,7 @@ public class GaitCheck extends HairCheck {
      fastest=Math.max(fastest,fast);if(free)inside=Math.max(inside,in);
      String s=String.format("%-10s fan %d %-8s fastest %.2f px  feet %.2f to %.2f  hands under cloth %.0f%%  in face %d  (%s)",id,fan,m,fast,low,high,in*100,face,where);
      if(only!=null)System.out.println(s);
-     if(fast>(LONG_GOWNS.contains(id)?7.5:6.5)&&!p.glide&&!p.swim||stands&&low<22.6||high>25.3||free&&face>0||free&&in>(m.equals("curtsy")?.95:m.equals("gathered")?.85:.45))bad.add(s);
+     if(fast>(LONG_GOWNS.contains(id)?7.5:6.5)&&!p.glide&&!p.swim||stands&&low<22.6||high>25.3||free&&face>0||free&&in>(m.equals("curtsy")?.95:m.equals("gathered")?.85:p.ride?.08:.45))bad.add(s);
     }
    }
    // The classic choice: nothing of this may touch the pose.

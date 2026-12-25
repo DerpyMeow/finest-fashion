@@ -22,7 +22,8 @@ public class WinterWardrobeTest extends WardrobeCheck.Scenario {
    assert state()==bits&&!d.furOn();
    int[] seen=new int[18];
    for(var part:current.parts)if(part.visible(state()))seen[part.slot]++;
-   assert seen[1]==Integer.bitCount(bits&(HAIR|HAT));
+   // The crown of the hair shows only without the bonnet.
+   assert seen[1]==((bits&HAT)==0?0:1)+((bits&HAIR)==0?0:(bits&HAT)==0?2:1);
    assert seen[2]==((bits&OUTER)==0?1:4);
    assert seen[3]==1&&seen[4]==1&&seen[5]==1;
    assert seen[6]==seen[7]&&seen[7]==((bits&HAIR)==0?0:1);

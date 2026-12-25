@@ -20,7 +20,8 @@ import net.minecraftforge.network.simple.SimpleChannel;
  */
 final class Mail {
     private Mail(){}
-    static final String VERSION="2";
+    /** Raise it with every new outfit or component. An older server does not know them and would save another look in their place. */
+    static final String VERSION="3";
     /** To the server. */
     static final int WEAR=0,SAVE=1,DELETE=2,ADJUST=3,LISTS=4,GESTURE=5,START=6,FIGURE=7;
     /** To a player. */

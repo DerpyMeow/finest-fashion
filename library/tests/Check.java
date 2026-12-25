@@ -6,6 +6,8 @@ import net.minecraft.client.Minecraft;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.io.*;
 public class Check{
+ /** The frozen JAR leaves the shoes out while she crouches. Since 2.1 they are drawn. */
+ static final boolean OLD=Check.class.getName().startsWith("dev.ruby");
  static int tick,emitted,total,base,blink,extra; static boolean grand=Boolean.getBoolean("grand");
  static Minecraft mc=Minecraft.m_91087_();
  static net.minecraft.client.player.LocalPlayer p=mc.f_91074_;
@@ -25,7 +27,7 @@ public class Check{
    int i=emitted*8;data[i]=x*16;data[i+1]=y*16;data[i+2]=z*16;data[i+3]=u;data[i+4]=v;data[i+5]=nx;data[i+6]=ny;data[i+7]=nz;
    emitted++;
   },137,p,tick,p.run?1:0,.78f,tick,0,0);
-  assert emitted==(fan?total:base)-(p.crouch&&!p.ride?2*Dress.meshes[12].index.length:0)+(Events.grand?extra:0)+(Events.stole?Dress.meshes[11].index.length:0):"tick "+tick+" counts "+emitted+" "+fan;
+  assert emitted==(fan?total:base)-(OLD&&p.crouch&&!p.ride?2*Dress.meshes[12].index.length:0)+(Events.grand?extra:0)+(Events.stole?Dress.meshes[11].index.length:0):"tick "+tick+" counts "+emitted+" "+fan;
   assert stack.depth==0;
   Events.after(new RenderLivingEvent.Post<>());assert !d.masked&&d.parts[2].f_233556_&&!d.parts[0].f_233556_;
  }

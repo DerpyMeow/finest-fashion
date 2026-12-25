@@ -255,7 +255,7 @@ final class Gait {
             if(glide>0)hand(glide*1.5f,hand*6.9f,10.2f,1.5f,.5f,.6f);
             if(stairs>.05f&&walk>0)hand(.8f*stairs*walk,hand*(max(5.8f,min(7.6f,body.side+.3f))+.5f),9.6f,-2.6f,.4f,.3f);
             if(fight>0)hand(fight,hand*(main?5.2f:6.1f),main?8.3f:7.7f,main?-3.4f:-2.7f,.45f,.35f);
-            if(lap>0&&l.idle==0)hand(lap,who.mounted?(i==0?1.7f:-.5f):hand*(i==0?1.05f:.92f),7.9f+lift,-4.85f-(i==0?0:.5f),.55f,.1f);
+            if(lap>0&&l.idle==0)hand(lap,who.mounted?(i==0?1.7f:-.5f):hand*(i==0?1.05f:.92f),7.9f+lift-(who.mounted?0:body.crest),-4.85f-(i==0?0:.5f),.55f,.1f);
             if(climb>0){float t=(float)sin(mix(oldHeight,height,f)*3.4+(i==0?0:PI));hand(climb,hand*4.7f,2.3f-2.2f*t,-6.6f,.6f,.2f);}
             // Close to the ground the hands lie on the skirt, which stands wider there.
             if(low>0)hand(low,hand*(max(6.4f,min(8.6f,body.side+.3f))+1.1f),8.2f,-2.9f,.55f,.3f);
@@ -362,6 +362,8 @@ final class Gait {
         private final float[] high=new float[BINS],low=new float[BINS];
         /** Radius of the innermost layer of the skirt in front, for every pixel of height from 10 on. */
         final float[] core=new float[16];
+        /** How much higher a lap is under this gown than under a single layer of cloth. */
+        float crest;
         /** How far the innermost layer hangs from the axis at a height. */
         float core(float y){float f=max(0,min(14.99f,y-10));int i=(int)f;return core[i]+(core[i+1]-core[i])*(f-i);}
         private void core(Wardrobe w){
@@ -373,6 +375,35 @@ final class Gait {
             for(int i=0;i<core.length;i++)if(core[i]>98)core[i]=i==0?3.4f:core[i-1]+.3f;
             // A skirt only gets wider. A trim that hangs further in must not count for what is above it.
             for(int i=core.length-2;i>=0;i--)core[i]=min(core[i],core[i+1]+.2f);
+            float[] deep=new float[24];int all=0;
+            for(var p:w.parts){
+                if(!(p.slot==5||p.slot==8||p.slot>=13&&p.slot<=15)||p.component.startsWith("armor")||!p.visible(w.flags))continue;float[] v=p.mesh.v;
+                for(int j=0;j<v.length;j+=8){float x=v[j]*16,y=v[j+1]*16,z=v[j+2]*16;if(z>=0||abs(x)>-z*.9f||y<11.5f||y>13.5f)continue;all++;deep[max(0,min(23,(int)(((float)sqrt(x*x+z*z)-core(y))*6)))]++;}
+            }
+            // What stands out farthest, like the loop of a bow, does not carry a hand.
+            float sum=0;int k=23;for(;k>0&&all>0;k--)if((sum+=deep[k])>.12f*all)break;crest=min(1.9f,.46f*max(0,k/6f-.3f));
+        }
+        private static final int ROUND=9,DOWN=34;private final float[][] hug=new float[ROUND][DOWN];
+        /** How far the innermost layer hangs from the axis in this direction and at this height, with the train unrolled. */
+        float hug(float back,float y){
+            float a=(1+back)*.5f*(ROUND-1.001f),f=max(0,min(DOWN-1.01f,y-10));int i=(int)a,j=(int)f;a-=i;f-=j;float[] u=hug[i],v=hug[i+1];
+            return mix(mix(u[j],u[j+1],f),mix(v[j],v[j+1],f),a);
+        }
+        /** The way down from the waist and the distance from the axis when a train hangs straight. */
+        void unroll(float x,float y,float z,float r,float[] to){
+            float on=trained&&y>11?ease((z/r-.35f)/.5f)*ease((y-11)/3):0;if(on<=0){to[0]=y;to[1]=r;return;}
+            stream(y,z,to);y+=(to[0]-y)*on;z+=(to[1]-z)*on;to[0]=y;to[1]=(float)sqrt(x*x+z*z)+1e-3f;
+        }
+        private void hug(Wardrobe w){
+            for(float[] h:hug)Arrays.fill(h,99);float[] to=new float[3];
+            for(var p:w.parts){
+                if(!(p.slot==5||p.slot==8||p.slot>=13&&p.slot<=15)||p.component.startsWith("armor")||!p.visible(w.flags))continue;float[] v=p.mesh.v;
+                for(int k=0;k<v.length;k+=8){
+                    float x=v[k]*16,y=v[k+1]*16,z=v[k+2]*16;if(y<10)continue;float r=(float)sqrt(x*x+z*z)+1e-3f;int i=(int)round((1+z/r)*.5f*(ROUND-1));
+                    unroll(x,y,z,r,to);y=to[0];r=to[1];int j=min(DOWN-1,(int)round(y-10));if(j>=0)hug[i][j]=min(hug[i][j],r);}
+            }
+            for(float[] h:hug){float last=3.4f;for(int j=0;j<DOWN;j++)if(h[j]>98)h[j]=last;else last=h[j];}
+            for(int n=0;n<2;n++)for(int j=0;j<DOWN;j++){float a=hug[0][j];for(int i=1;i<ROUND-1;i++){float b=hug[i][j];hug[i][j]=.25f*a+.5f*b+.25f*hug[i+1][j];a=b;}}
         }
         static Shape of(Avatar a){
             Wardrobe w=a.outfit();if(w==null)return PLAIN;
@@ -391,7 +422,7 @@ final class Gait {
                     if(y<9.6f)s.high[k]=max(s.high[k],r);if(y>8.8f)s.low[k]=max(s.low[k],r);
                 }
             }
-            s.fold(w);s.core(w);s.rail(w);known.put(w.parts,s);return s;
+            s.fold(w);s.core(w);s.rail(w);s.hug(w);known.put(w.parts,s);return s;
         }
         /** The middle of the train behind her as a curve, one point for each pixel of y + z from 12 on, and the same curve when the train streams along her legs. */
         private static final int RAIL=54;private final float[] railY=new float[RAIL],railZ=new float[RAIL],flowY=new float[RAIL],flowZ=new float[RAIL],bend=new float[RAIL];

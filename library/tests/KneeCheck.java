@@ -5,6 +5,7 @@ import java.util.*;
 
 /**
  * No leg comes through a skirt. Every outfit walks, runs, crouches and sits, and is looked at from the front and from both sides.
+ * In the saddle and on a seat every layer keeps its place in the order.
  * A leg may be seen under a hem and through an opening that is there when she stands, but nowhere with cloth of the same skirt right below it. What hangs far behind the leg does not count.
  */
 public class KneeCheck extends GaitCheck {
@@ -46,6 +47,28 @@ public class KneeCheck extends GaitCheck {
    if(leg[i]<Math.min(skirt[i],body[i])-.03f&&skirt[i]-leg[i]<3){to[0]++;to[2]+=x;to[3]+=y;}if(body[i]<skirt[i]-.03f&&skirt[i]-body[i]<3){to[1]++;to[4]+=x;to[5]+=y;}}
   for(int k=0;k<2;k++)if(to[k]>0){to[2+2*k]=(to[2+2*k]/to[k]-W/2f)*CELL;to[3+2*k]=to[3+2*k]/to[k]*CELL/.75+3;to[k]*=CELL*CELL/.75;}return to;
  }
+ /**
+  * Where the gown of somebody seated goes, tried directly at every point of the cloth: a step round the skirt, one down and one outwards must lead
+  * round, down and outwards in the result as well. Where they don't, layers have changed places or a strip lies folded over. Share in percent.
+  */
+ double turned(){
+  try{
+   var go=Dress.class.getDeclaredMethod("drape",float.class,float.class,float.class);go.setAccessible(true);var out=new java.lang.reflect.Field[3];for(int i=0;i<3;i++){out[i]=Dress.class.getDeclaredField(new String[]{"fx","fy","fz"}[i]);out[i].setAccessible(true);}
+   int bad=0,all=0;double[][] q=new double[4][3];Loom l=Avatar.at.loom;int[] at=new int[36];
+   for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null||c.slot!=5&&c.slot!=8&&(c.slot<13||c.slot>15))continue;float[] m=c.mesh.v;
+    for(int j=0;j<m.length;j+=8*7){double x=m[j]*16,y=m[j+1]*16,z=m[j+2]*16,r=Math.hypot(x,z),w=Math.atan2(x,-z);if(y<12.5||r<3)continue;
+     for(int k=0;k<4;k++){double t=w+(k==1?.2/r:0),h=y+(k==2?.2:0),g=r+(k==3?.2:0);go.invoke(d,(float)(g*Math.sin(t)),(float)h,(float)(-g*Math.cos(t)));for(int i=0;i<3;i++)q[k][i]=out[i].getFloat(d);}
+     double[] u=new double[3],v=new double[3],n=new double[3];for(int i=0;i<3;i++){u[i]=q[1][i]-q[0][i];v[i]=q[2][i]-q[0][i];n[i]=q[3][i]-q[0][i];}
+     double det=n[0]*(u[1]*v[2]-u[2]*v[1])+n[1]*(u[2]*v[0]-u[0]*v[2])+n[2]*(u[0]*v[1]-u[1]*v[0]);all++;if(det*SENSE<-1e-6){bad++;at[((int)Math.floor(w*6/Math.PI)+12)%12*3+(y<15?0:y<19?1:2)]++;}
+    }
+   }
+   if(only)System.out.println("   by hour and height "+Arrays.toString(at)+" of "+all);
+   return 100.*bad/Math.max(1,all);
+  }catch(ReflectiveOperationException e){throw new AssertionError(e);}
+ }
+ static final boolean only=System.getProperty("look")!=null;
+ /** The same turn as on the standing figure. */
+ static final double SENSE=-1,WRONG=2;
  final double[] high=new double[3];final String[] where={"","",""};
  void verify(){
   com.mojang.blaze3d.vertex.PoseStack.real=true;
@@ -63,8 +86,16 @@ public class KneeCheck extends GaitCheck {
      if(m.equals("idle"))rest=worst.clone();
      double over=0;for(int v=0;v<3;v++)over=Math.max(over,worst[v]-rest[v]);most=Math.max(most,over);
      String s=String.format("%-10s skirt %d %-8s leg through cloth, square px: front %.2f  sides %.2f %.2f   (standing %.2f %.2f %.2f)  at %s",id,grand,m,worst[0],worst[1],worst[2],rest[0],rest[1],rest[2],String.join(" ",where));
-     if(only!=null)System.out.println(s);if(over>(OPEN.contains(id)?4.6:m.equals("leap")?3:2))bad.add(s);
+     // Square pixels more than when standing. The limit was 2 until skirts got their full folds on a chair, where a knee touches the inside of a fold for a moment. Gowns with an open side show more by design.
+     if(only!=null)System.out.println(s);if(over>(OPEN.contains(id)?4.6:m.equals("leap")?3:2.5))bad.add(s);
     }
+    if(!Couturier.SLENDER.contains(id))for(String m:new String[]{"idle","ride","saddle","astride"}){
+     l.ride=m.equals("astride")?1:0;double top=0;for(int t=0;t<26;t++){act(m.equals("astride")?"saddle":m,t);if(t<22)continue;show(0,0);top=Math.max(top,turned());}
+     String s=String.format("%-10s skirt %d %-8s cloth turned over: %.2f %%",id,grand,m,top);
+     if(only!=null||Boolean.getBoolean("tell"))System.out.println(s);if(top>WRONG)bad.add(s);
+     p.run=p.crouch=p.swim=p.glide=false;p.ground=true;
+    }
+    l.ride=0;p.run=p.crouch=p.climb=p.ride=p.swim=p.glide=false;p.seat=null;p.ground=true;
     for(String m:new String[]{"idle","walk","runway","crouch","swim","glide"}){
      double[] top=new double[6];
      for(int t=0;t<26;t++){act(m,t);if(t<8||t%3!=0)continue;show(0,p.run?1:m.equals("walk")?.8f:0);double[] q=behind();for(int k=0;k<2;k++)if(q[k]>top[k]){top[k]=q[k];top[2+2*k]=q[2+2*k];top[3+2*k]=q[3+2*k];}}

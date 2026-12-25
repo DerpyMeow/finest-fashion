@@ -178,7 +178,7 @@ final class Purse {
                 float r=body.radius(.60f,7,11)+k.deep+.80f;to(g,i,s*(float)sin(.52f)*r,9.35f+.12f*step,-(float)cos(.52f)*r,.80f,.25f,w);holds[i]=max(holds[i],w);clasps[i]=max(clasps[i],.35f*w);
             }
             case LAP->{
-                float top=LAPS-k.high;boolean own=k.grip>0;to(g,i,s*(own?1.3f:2.4f),own?top-k.grip+.25f:top-.35f,own?-6.0f:-6.3f,.75f,.25f,w);holds[i]=max(holds[i],w);clasps[i]=max(clasps[i],(own?1:.25f)*w);
+                float top=LAPS-g.chair*Gait.Shape.of(v).crest-k.high;boolean own=k.grip>0;to(g,i,s*(own?1.3f:2.4f),own?top-k.grip+.25f:top-.35f,own?-6.0f:-6.3f,.75f,.25f,w);holds[i]=max(holds[i],w);clasps[i]=max(clasps[i],(own?1:.25f)*w);
             }
             default->{}
         }
@@ -287,7 +287,10 @@ final class Purse {
             case CROSS->{
                 float[] q=before(k,l,body);float r=min(q[0],limit)+deep*.5f+.05f,low=body.radius(q[2],q[1]+k.high-1,q[1]+k.high),lean=limit<99?0:min(.45f,max(0,low-q[0])/k.high),sx=s*(float)sin(q[2]),sz=-(float)cos(q[2]);
                 torso.transformPosition(t0.set(sx*r/16,q[1]/16,sz*r/16)).mul(16);float beatLag=.06f*pace*(float)sin(beat+.4);t1.set(down.x+sx*(lean+max(0,.4f*b*s)),down.y,down.z+sz*(lean+max(0,.4f*beatLag-.3f*a))).normalize();
-                orient(h,piece,t1,-s*q[2]+.3f*c,s);h.at.set(t0);shift(h,piece,s);across(h,k,size,body,s,limit,l.strap);
+                // Seated it stands on her lap, beyond the hands.
+                float sit=ease(min(1,g.side+g.ride+g.chair));
+                if(sit>0){t0.lerp(t3.set(s*2.6f,LAPS-Gait.Shape.of(v).crest-high,-7.1f-.5f*deep),sit);t1.lerp(t3.set(0,1,-.12f),sit).normalize();}
+                orient(h,piece,t1,-s*mix(q[2],.22f,sit)+.3f*c*(1-sit),s);h.at.set(t0);shift(h,piece,s);across(h,k,size,body,s,limit,l.strap);
             }
             case CLUTCH->{
                 float t=.50f,y=6.9f,r=body.radius(t,y,y+k.high)+deep*.5f+.05f;torso.transformPosition(t0.set(s*(float)sin(t)*r/16,y/16,-(float)cos(t)*r/16)).mul(16);
@@ -296,7 +299,7 @@ final class Purse {
                 t1.set(down).normalize();orient(h,piece,t1,-s*t,s);h.turn.rotateZ(-s*.10f);h.at.set(t0);shift(h,piece,s);h.end();
             }
             case LAP->{
-                t1.set(0,1,-.10f).normalize();orient(h,piece,t1,-s*.16f,s);h.at.set(s*1.3f,LAPS-high,-5.7f);shift(h,piece,s);
+                t1.set(0,1,-.10f).normalize();orient(h,piece,t1,-s*.16f,s);h.at.set(s*1.3f,LAPS-g.chair*Gait.Shape.of(v).crest-high,-5.7f);shift(h,piece,s);
                 if(k.eyeX>0){
                     // The strap has sunk behind the bag.
                     h.turn.transform(face.set(0,0,-1));h.begin();

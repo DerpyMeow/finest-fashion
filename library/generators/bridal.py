@@ -172,8 +172,15 @@ def o_sleeve(side=1):
     k=np.linspace(0,1,17)[:,None];q=TAU*(2.7*k+.25*sin(a+2*k));p=armat(side,a,3.5+(1.9+.55*cos(a-side*.6))*k,.30+.55*sin(pi*k)**.8+.10*pleat(q));yield lit(p,'organza',.62+.22*pleat(q),True,ax);m=outwards(p,True,ax);yield lit((p-m*.06)[::2],'organzain',.45,True,ax,n=-m[::2])
 def o_band():
     """A band of crystals across the hair."""
-    b=np.linspace(-1.42,1.42,37);q=onhead(np.stack([4.55*sin(b),-9.15+4.6*(1-cos(b))**1.25,-1.35+.5*abs(sin(b))**2],1),1.20);yield cord_(q,'silver',.12,6,(.5,.95));o=unit(q*[1,1,.4]-[0,-4.5,0])
-    for i in range(2,35,2):yield from jewel(q[i]+o[i]*.10,o[i],.19 if i%4==0 else .14,'silver','crystal' if i%4 else 'pearl')
+    from .salonstyles import flip_top,flip_front
+    # The hair itself is measured, so the band lies on the locks from ear to ear and presses into them a little.
+    hair=np.concatenate([np.asarray(getattr(m,'vertices',m),float).reshape(-1,8)[:,:3] for f in (flip_top,flip_front) for _,m in f()]);c=np.array([0,-5.2])
+    a=np.linspace(-1.62,1.62,61);z=-1.15+.55*sin(a)**2;ha=np.arctan2(hair[:,0],c[1]-hair[:,1]);hr=np.hypot(hair[:,0],hair[:,1]-c[1])
+    r=np.array([np.percentile(hr[(abs(ha-x)<.07)&(abs(hair[:,2]-w)<.6)],97) for x,w in zip(a,z)])
+    r=np.array([np.average(r,weights=np.exp(-((a-x)/.13)**2)) for x in a]);w=np.linspace(-1,1,9);R=r[:,None]-.04+.20*np.sqrt(np.clip(1-w**2,0,1))
+    p=np.stack(np.broadcast_arrays(R*sin(a)[:,None],c[1]-R*cos(a)[:,None],z[:,None]+.44*w*(1-.35*abs(a[:,None]/1.62)**4)),-1);o=np.stack([sin(a),-cos(a),0*a],1);n=unit(o[:,None]+w[:,None]*np.array([0,0,1.1]));yield 'silver',piece(p,n,.5+.4*sin(7*a)[:,None],.62+.25*w)
+    for s in (0,-1):yield cord_(p[:,s]+o*.05,'silver',.055,5,(.5,.95))
+    for i in range(3,58,3):yield from jewel(p[i,4]+o[i]*.03,o[i]-[0,0,.05],.21 if i%2 else .15,'silver','crystal' if i%2 else 'pearl')
 def o_veil():yield from tulleveil('tulle',((11.4,3.8,.3),),edge='hemcord',seed=9)
 CELL10=dict(lining=('cloths',0),blushcloth=('cloths',1),organzain=('cloths',2),ribbon=('cloths',3),satinshoe=('cloths',3),hemcord=('cloths',2),pearl=('trims',0),silver=('trims',1),crystal=('trims',2),sole=('trims',3),rosea=('petals',0),roseb=('petals',1),leaf=('petals',2),stem=('petals',3))
 parts|=table('organza',dict(bodice=o_bodice,yoke=o_yoke,skirt=o_skirt,over=o_over,pearls=o_pearls,sleeve=o_sleeve,band=o_band,veil=o_veil,bouquet=bridebouquet('rosea','roseb','roseb',5,1.75,.5),earrings=pearldrops(1.1),shoes=shoe('satinshoe'),fan=lambda:fan('fan','silver','silver'),handle=handle_('silver','pearl','lining')),CELL10)

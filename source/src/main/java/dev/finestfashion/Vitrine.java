@@ -59,7 +59,9 @@ final class Vitrine extends EntityRenderer<Mannequin> {
     private static final Map<Mannequin,Cast> shown=new WeakHashMap<>();
     private static final Set<String> lost=new HashSet<>();
     private static long frame,round;private static boolean inLevel,packed;private static int age=-1;
-    private static Figure sitter;private static String busy;private static int patience;
+    private static Figure sitter;private static String busy;private static long since;
+    /** How often a figure was not ready in time. Loading may take long on a busy computer, so it is asked for again. */
+    private static final Map<String,Integer> late=new HashMap<>();
     static String key(Look l,Mannequin.Setup s){
         Look k=l==null?bare():l.copy();if(l!=null)k.wood=1;
         return Composer.key(k)+"/"+s.pose+(s.stand?"s":"")+Arrays.toString(s.armor)+(k.armor?"":"n")+(k.visor==1?"v":"")+(k.on(Look.FAN)?"f"+k.pose:"")+Taste.glint;
@@ -93,18 +95,20 @@ final class Vitrine extends EntityRenderer<Mannequin> {
             var e=orders.entrySet().iterator().next();busy=e.getKey();var o=e.getValue();
             if(sitter==null){sitter=new Figure();sitter.avatar.palms=new Matrix4f[2];}
             Look l=o.look==null?bare():o.look.copy();if(o.look!=null)l.wood=1;
-            sitter.act=Figure.IDLE;sitter.pose=o.setup.pose;sitter.stand=o.setup.stand;sitter.avatar.set=gear(o.setup);sitter.avatar.wear(l);patience=1200;
+            sitter.act=Figure.IDLE;sitter.pose=o.setup.pose;sitter.stand=o.setup.stand;sitter.avatar.set=gear(o.setup);sitter.avatar.wear(l);since=now;
         }
         try{
             sitter.avatar.refresh();
-            if(!sitter.ready()){if(--patience<0)fail();return;}
+            if(!sitter.ready()){if(now-since>20_000_000_000L)postpone();return;}
             // Cloth and hair settle before the picture is taken.
             for(int i=0;i<40;i++)sitter.tick();
-            cast(busy);orders.remove(busy);busy=null;
+            cast(busy);orders.remove(busy);late.remove(busy);busy=null;
         }catch(RuntimeException e){System.err.println("Finest Fashion: a mannequin could not be dressed, "+e);fail();}
     }
+    /** The others come first, then it is this one's turn again. */
+    private static void postpone(){if(late.merge(busy,1,Integer::sum)>5){fail();return;}Order o=orders.remove(busy);if(o!=null)orders.put(busy,o);busy=null;}
     private static void fail(){lost.add(busy);orders.remove(busy);busy=null;}
-    static void clear(){for(Cast c:casts.values())c.close();casts.clear();orders.clear();shown.clear();lost.clear();busy=null;}
+    static void clear(){for(Cast c:casts.values())c.close();casts.clear();orders.clear();shown.clear();lost.clear();late.clear();busy=null;}
 
     /** One type after the other goes through a single buffer, which is kept for the next figure. */
     private static final class Table implements MultiBufferSource {

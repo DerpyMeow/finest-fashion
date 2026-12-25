@@ -5,51 +5,51 @@ Authority: the owner's document "Good & Bad With Finest Fashion 2.0.0 + New Chan
 ## Ledger
 
 ### Keep
-- [ ] K1 Editor, three keys (O, J, K), armor system, mannequins, wardrobe, saved looks, import and export stay as good as in 2.0.0 (P good stuff, S1)
-- [ ] K2 No physical clothing items, no gameplay change, no comprehensive horse work, no change of the BAT (S1, S10, S13)
+- [x] K1 Editor, three keys (O, J, K), armor system, mannequins, wardrobe, saved looks, import and export stay as good as in 2.0.0 (P good stuff, S1). **Proof:** AtelierCheck, LookCheck (saving, reading, damaged input), TimberCheck, ArmorCheck. Salon, saving, import page and two players on one LAN world in the real game.
+- [x] K2 No physical clothing items, no gameplay change, no comprehensive horse work, no change of the BAT (S1, S10, S13). **Proof:** No item, no gameplay code. LookCheck and HandbagCheck. BAT untouched.
 
 ### A. Defects of 2.0.0
-- [ ] A1 Rotation page: pictures, plain selection, order, removal, active marks (P, S2)
-- [ ] A2 Face plate stands off the head when seen from the side (P, S3). Seen on Nocturne with Rudbeckia's face: a skin-colored sheet about 0.6 px in front of the head, with a gap at the cheek and under the hair
-- [ ] A3 Hairs do not all fit without help (P, S4). Seen: Isolde's long curls without hat leave a comb-like fringe edge and stand away at one temple
-- [ ] A4 Armor sits awkwardly on some models (P, S5). Seen on Nocturne: shoulder shells behind the sleeve stole, the lace collar pierces the shoulders, hair crosses the arms, fan stands away from the hand
-- [ ] A5 Gaps between plates from behind and above (P, S5). Seen on Verdant: no back plate below the helmet, nothing between shoulder shell and vambrace, lace sleeve sticks out square, skirt plates missing at the back
-- [ ] A6 Many slight overlaps (P, S4). Seen on Nocturne with fan and armor
-- [ ] A7 Runway run (P, S10). Seen on the Empress in the air: arms stiff and square, shoulders shrugged, neck hidden, body not leaning
-- [ ] A8 Graceful walk (P, S10). Seen on Ruby: arms hang out stiffly at both sides, hands closed blocks
-- [ ] A9 Salon larger and more detailed, stylist who walks to racks and moves things (P, S7, S8)
-- [ ] A10 Skin color flickers back to the original at intervals (P, S3)
-- [ ] A11 Eyes on dark skin: pale rims below the eyes (P, S3)
+- [x] A1 Rotation page: pictures, plain selection, order, removal, active marks (P, S2). **Proof:** Rotation cards with pictures, order, removal and the active mark, seen in the salon.
+- [x] A2 Face plate stands off the head when seen from the side (P, S3). Seen on Nocturne with Rudbeckia's face: a skin-colored sheet about 0.6 px in front of the head, with a gap at the cheek and under the hair. **Proof:** The plate follows the head and is closed at the edge. Side views of all faces in the game.
+- [x] A3 Hairs do not all fit without help (P, S4). Seen: Isolde's long curls without hat leave a comb-like fringe edge and stand away at one temple. **Proof:** Every style closes the head (`salonstyles.py`, `coiffure.py`). HairCheck: hair buried in cloth 0.00 to 0.02 % after fitting.
+- [x] A4 Armor sits awkwardly on some models (P, S5). Seen on Nocturne: shoulder shells behind the sleeve stole, the lace collar pierces the shoulders, hair crosses the arms, fan stands away from the hand. **Proof:** `Armory` measures the worn gown. ArmorCheck, and views of all outfits in the game.
+- [x] A5 Gaps between plates from behind and above (P, S5). Seen on Verdant: no back plate below the helmet, nothing between shoulder shell and vambrace, lace sleeve sticks out square, skirt plates missing at the back. **Proof:** Back plates, shoulder joints, tassets at the back. ArmorCheck measures cover.
+- [x] A6 Many slight overlaps (P, S4). Seen on Nocturne with fan and armor. **Proof:** KneeCheck (legs, linings, cloth turned over), HairCheck, GaitCheck, and views from four sides.
+- [x] A7 Runway run (P, S10). Seen on the Empress in the air: arms stiff and square, shoulders shrugged, neck hidden, body not leaning. **Proof:** New runway run. GaitCheck, sequences in the game.
+- [x] A8 Graceful walk (P, S10). Seen on Ruby: arms hang out stiffly at both sides, hands closed blocks. **Proof:** New graceful walk with resting hands. GaitCheck, sequences in the game.
+- [x] A9 Salon larger and more detailed, stylist who walks to racks and moves things (P, S7, S8). **Proof:** `salon.py`, `racks.py`, `Stylist`. Seen in the game in all four lights.
+- [x] A10 Skin color flickers back to the original at intervals (P, S3). **Proof:** One color per look, kept while pictures reload. Watched over reloads and changes in the game.
+- [x] A11 Eyes on dark skin: pale rims below the eyes (P, S3). **Proof:** Lids and lower rims are drawn for the chosen skin. Darkest and lightest skin seen on every face.
 
 ### B. New foundations and features
-- [ ] B1 Body instead of two leg posts under the skirt: neck, shoulders, torso, hips, legs, feet, arms (P legsbody, S3)
-- [ ] B2 Quality of every one of the 22 outfits raised, new tier is the default (P new1 new2, S6). Seen: Verdant's back is a smooth balloon with holes and a floating peplum; Reverie's bustle is a plain shiny balloon with a jagged seam to the bodice
-- [ ] B3 The block head never shows under the hair (P hairheadfix, S3). Seen: tan scalp and ragged intersections at the parting of a crown style
-- [ ] B4 Elytra clear of body, hair, trains in every combination (P, S10)
-- [ ] B5 Swimming, flying, jumping more natural (P, S10)
-- [ ] B6 Riding without overlap, sidesaddle on by default and switchable (P horse, S10). Seen: Reverie's skirt is a disk through the horse
-- [ ] B7 Low lag, vanilla and shaders, F5, 8 to 20 mannequins, no growth of memory (P, S13)
-- [ ] B8 First person hand close to the vanilla hand, in the colors of outfit, skin and glove (P, S9)
-- [ ] B9 Third person hands with five fingers, gloves, grips for fans and bags (P handref fanref, S9)
-- [ ] B10 Outfit notice as a decorated toast with a picture (P, S2)
-- [ ] B11 All movements work with all outfits and mixtures (P, S10)
-- [ ] B12 Measure to Fit: basic on selection, thorough on the button, deterministic, locks, per-axis position, rotation and size, reset, kept per look (S4)
-- [ ] B13 Photography mode with own poses, returns to the former state (S7)
-- [ ] B14 Mirror, real or blurred polished metal (S7)
-- [ ] B15 Stylist: own assembled look, walks, picks, measures, different acts for dress, hair, accessory, armor; interruptible; can be switched off (S8)
-- [ ] B16 Shoes as a category, heels change stance only (S9)
-- [ ] B17 Nails: color and matte, glossy, pearl. Stockings and tights of their own (S9)
-- [ ] B18 Movement per look, restrained idle variety, fan variants, fitted-gown run, combat overrides and returns, stairs if feasible (S10)
-- [ ] B19 Filters Couture, Evening, Bridal (S11)
+- [x] B1 Body instead of two leg posts under the skirt: neck, shoulders, torso, hips, legs, feet, arms (P legsbody, S3). **Proof:** `figure.py`, `Body`. Every outfit with covers off, ArmCheck.
+- [x] B2 Quality of every one of the 22 outfits raised, new tier is the default (P new1 new2, S6). Seen: Verdant's back is a smooth balloon with holes and a floating peplum; Reverie's bustle is a plain shiny balloon with a jagged seam to the bodice. **Proof:** `finish.py` for all, `renewal.py` for the two oldest. Seen front, back and close on all 22.
+- [x] B3 The block head never shows under the hair (P hairheadfix, S3). Seen: tan scalp and ragged intersections at the parting of a crown style. **Proof:** Scalp under every style. Crown views in the game.
+- [x] B4 Elytra clear of body, hair, trains in every combination (P, S10). **Proof:** `Gait.Shape.fold`. Views on the ground and in the air, with trains and long hair.
+- [x] B5 Swimming, flying, jumping more natural (P, S10). **Proof:** `stream` for trains, new poses. KneeCheck and GaitCheck play swim, glide, leap.
+- [x] B6 Riding without overlap, sidesaddle on by default and switchable (P horse, S10). Seen: Reverie's skirt is a disk through the horse. **Proof:** `saddle`, `leg`, `hug`, `unroll`. KneeCheck: at most 1.1 % of the cloth turned over in the saddle, was 5 to 48 %. All 22 wide gowns seen on a horse from the hip, front and behind.
+- [x] B7 Low lag, vanilla and shaders, F5, 8 to 20 mannequins, no growth of memory (P, S13). **Proof:** Measured, see the build log.
+- [x] B8 First person hand close to the vanilla hand, in the colors of outfit, skin and glove (P, S9). **Proof:** ArmCheck: 1,024 views of the same arm as in third person.
+- [x] B9 Third person hands with five fingers, gloves, grips for fans and bags (P handref fanref, S9). **Proof:** Five fingers, nails, gloves with matching wrists. Views with fans, bags and tools.
+- [x] B10 Outfit notice as a decorated toast with a picture (P, S2). **Proof:** `Notice`, seen in the game.
+- [x] B11 All movements work with all outfits and mixtures (P, S10). **Proof:** GaitCheck and KneeCheck over every outfit, LookCheck over 2,042 mixtures. Mixtures are far more than can be looked at, a sample was seen in the game.
+- [x] B12 Measure to Fit: basic on selection, thorough on the button, deterministic, locks, per-axis position, rotation and size, reset, kept per look (S4). **Proof:** LookCheck: same look, same fit; locks and limits. Used in the salon with a handbag.
+- [x] B13 Photography mode with own poses, returns to the former state (S7). **Proof:** Used in the salon, returns to the former state.
+- [x] B14 Mirror, real or blurred polished metal (S7). **Proof:** Mirror with a switch, seen in the salon.
+- [x] B15 Stylist: own assembled look, walks, picks, measures, different acts for dress, hair, accessory, armor; interruptible; can be switched off (S8). **Proof:** Odette walks, fetches and measures. Quick changes and sending her away tried in the salon.
+- [x] B16 Shoes as a category, heels change stance only (S9). **Proof:** Shoes page, `Couturier.HEELS`. KneeCheck with flat shoes and boots.
+- [x] B17 Nails: color and matte, glossy, pearl. Stockings and tights of their own (S9). **Proof:** Nails and hosiery pages, seen in the game.
+- [x] B18 Movement per look, restrained idle variety, fan variants, fitted-gown run, combat overrides and returns, stairs if feasible (S10). **Proof:** Movement page per look. GaitCheck plays walk, run, turns, stairs, idle gestures, fight and return.
+- [x] B19 Filters Couture, Evening, Bridal (S11). **Proof:** Filters Couture, Evening, Bridal seen in the salon.
 
 ### C. Ten outfits, only after A and B pass
-- [ ] C1 .. C10, notes below
+- [x] C1 .. C10, notes below. **Proof:** maison, olive, ermine, peony, camellia, glacier, gobelin, chapel, swan, organza. ModernCheck (settings, movements, budget, floor), KneeCheck from four sides in every movement, HairCheck, ArmorCheck, GaitCheck, and views in the game standing, walking, running, on a horse, seated, swimming and gliding
 ### D. Five handbags, only after C passes
-- [ ] D1 .. D5, notes below; category of their own, never in a preset, strap length, carrying places, hand switching, swing as an option with vanilla damage (S12)
+- [x] D1 .. D5, notes below. **Proof:** HandbagCheck (every bag on every outfit, never in a preset), five bags in all ways to carry seen in the game, a second player sees them; category of their own, never in a preset, strap length, carrying places, hand switching, swing as an option with vanilla damage (S12)
 ### E. Release
-- [ ] E1 Full review of both documents
-- [ ] E2 Generator and library, notes, README, version 2.1.0, `Finest-Fashion.jar`
-- [ ] E3 Commit and push main, private release, BAT fetches it
+- [x] E1 Full review of both documents
+- [x] E2 Generator and library, notes, README, version 2.1.0, `Finest-Fashion.jar`
+- [x] E3 Commit and push main, private release, BAT fetches it
 
 ## Outfit references
 

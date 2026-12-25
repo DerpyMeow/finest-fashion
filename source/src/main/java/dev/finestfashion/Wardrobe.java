@@ -78,6 +78,8 @@ final class Wardrobe {
         /** A hand as the player sees it before the camera, and pieces that are not shown there. */
         Mesh fist;boolean hidden;
         boolean wrap;
+        /** A gloved hand knows the cloth of its glove. */
+        Catalog.Cloth palm;
         /** Which piece of a handbag it is. */
         int limb;
         /** Part of a visor. It turns round the temples. */
@@ -104,7 +106,7 @@ final class Wardrobe {
         Part(Part p,Mesh mesh,RenderType cloth,boolean always){this(p,mesh,cloth,always,p.slot>=13&&p.slot<=15&&always?8:p.slot);}
         Part(Part p,Mesh mesh,RenderType cloth,boolean always,int slot){
             this.slot=slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;hinge=p.hinge;limb=p.limb;fist=p.fist;hidden=p.hidden;shut=p.shut;shutCloth=p.shutCloth;
-            stiffness=p.stiffness;drag=p.drag;flex=p.flex;flutter=p.flutter;this.cloth=cloth;component=p.component;open=p.open;
+            stiffness=p.stiffness;drag=p.drag;flex=p.flex;flutter=p.flutter;this.cloth=cloth;component=p.component;open=p.open;palm=p.palm;
         }
         /** A panel of the two outfits that predate the catalog. motion: mass, stiffness, drag, flex, flutter. */
         Part(int slot,Mesh mesh,int on,int off,boolean alpha,RenderType cloth,String component,float... motion){

@@ -71,7 +71,7 @@ final class Body {
         if(keep.size()==n)k.parts.add(p);
         else if(!keep.isEmpty()){Part r=new Part(p,m.only(keep),p.cloth,false);k.parts.add(r);}
         if(glove!=null){
-            Part h=piece(p.slot==3?"hand_l":"hand_r");Part r=new Part(p,larger(onto(h.mesh,glove),.045f),p.cloth,false);r.fist=larger(onto(h.fist,glove),.03f);k.parts.add(r);
+            Part h=piece(p.slot==3?"hand_l":"hand_r");Part r=new Part(p,larger(onto(h.mesh,glove),.045f),p.cloth,false);r.fist=larger(onto(h.fist,glove),.03f);r.palm=glove;k.parts.add(r);
         }
     }
     /** A mesh of the first tile of the body, moved to the place of a cloth on the sheet of an outfit. */
@@ -94,6 +94,11 @@ final class Body {
         return r;
     }
 
+    /** The last pixel of an arm before the hand, or all the rest of it. */
+    private static Mesh wrist(Mesh m,boolean end){
+        var quads=new ArrayList<Integer>();for(int q=0;q<m.index.length;q+=4){float y=0;for(int k=0;k<4;k++)y+=m.v[m.index[q+k]*8+1]*4;if(y>8.9f==end)quads.add(q);}return m.only(quads);
+    }
+
     // ------------------------------------------------------------------ putting the body in
     /** Outfits that show legs or are cut close. They go without gathered linen below. */
     private static boolean plain(String skirt){return skirt!=null&&Couturier.SLENDER.contains(skirt);}
@@ -101,9 +106,9 @@ final class Body {
     static void wear(Look l,Gear gear,int skin,List<Part> list,Map<Part,String> origin,Set<Dye.Slot> dyes,Map<Part,Boolean> bark){
         // A wooden figure has the same limbs, carved. Its head, and whatever nothing is worn on, is turned in Timber.
         boolean wood=l.wood>0,trunk=!wood||l.source("bodice")!=null,arms=!wood||l.source("sleeves")!=null,legs=!wood||l.source("shoes")!=null;if(wood)skin=0xc49a68;
-        var out=new ArrayList<Part>();boolean[] gloved=new boolean[2];boolean bodice=false,skirt=false,shoes=false;
+        var out=new ArrayList<Part>();boolean[] gloved=new boolean[2];Part[] glove=new Part[2];boolean bodice=false,skirt=false,shoes=false;
         for(Part p:list){
-            if((p.slot==3||p.slot==4)&&p.mesh.hold!=null&&!p.alpha)gloved[p.slot-3]=true;
+            if((p.slot==3||p.slot==4)&&p.mesh.hold!=null&&!p.alpha){gloved[p.slot-3]=true;glove[p.slot-3]=p;}
             bodice|=p.slot==2&&p.component.equals("bodice");skirt|=p.slot==5;shoes|=p.slot==12;
         }
         // Shoes that show the foot stand on it. Armor boots take the place of heels.
@@ -113,7 +118,12 @@ final class Body {
         if(trunk)limb(out,dyes,"torso",skin,bark);
         if(!wood){add(out,dyes,"head",SKIN,skin);add(out,dyes,"scalp",l.source("hair")==null?SKIN:SCALP,l.source("hair")==null?skin:roots(l,list));}
         if(arms)for(int i=0;i<2;i++){
-            String s=i==0?"_l":"_r";limb(out,dyes,"arm"+s,skin,bark);if(gloved[i])continue;
+            String s=i==0?"_l":"_r";if(!wood&&glove[i]!=null&&glove[i].palm!=null&&glove[i].palm.fabric()!='l'){
+                // The glove goes on over the wrist. Otherwise a strip of skin shows between a wide cuff and the hand.
+                var c=glove[i].palm;var own=l.piece(glove[i].component);int color=own!=null&&own.dye.containsKey(c.number())?own.dye.get(c.number()):c.color();
+                Part arm=piece("arm"+s);out.add(tinted(new Part(arm,wrist(arm.mesh,false),arm.cloth,true),SKIN,skin,dyes));out.add(tinted(new Part(arm,wrist(arm.mesh,true),arm.cloth,true),SILK,color,dyes));continue;
+            }
+            limb(out,dyes,"arm"+s,skin,bark);if(gloved[i])continue;
             limb(out,dyes,"hand"+s,skin,bark);if(wood)continue;var n=l.piece("nails");String kind=n==null||n.from==null?"natural":n.from;if(kind.equals(Look.NONE))continue;
             int tile=kind.equals("matte")?NAIL:kind.equals("pearl")?PEARL:GLOSS,color=n!=null&&n.dye.containsKey(NAIL)?n.dye.get(NAIL):kind.equals("natural")?mix(skin,0xe0969a,.38f):0xb03a4e;
             add(out,dyes,"nails"+s,tile,color);
