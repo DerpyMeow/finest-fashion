@@ -47,6 +47,9 @@ public final class Look {
     int state,pose;
     final TreeMap<String,Piece> pieces=new TreeMap<>();
     int idle,walk,sprint,mood,ride;
+    /** How the handbag is carried: a way from CARRIES, the length of its strap, the arm, and whether an empty fist strikes with it. */
+    int carry,arm;float strap=1;boolean strike;
+    static final String[] CARRIES={"usual","hand","elbow","shoulder","crossbody","clutch"},ARMS={"auto","left","right"};
     /** Outfit whose way of moving she borrows. null: that of the preset. */
     String carriage;
     String moves(){return carriage==null?base:carriage;}
@@ -54,7 +57,7 @@ public final class Look {
     boolean armor=true;int visor;
     /** Measure to Fit: every worn piece is fitted to all the others, not only new ones to their neighbours. */
     boolean measured;
-    /** Who wears it: 0 somebody alive, 1 a wooden figure, 2 a wooden figure without any clothes. Never written down. */
+    /** Who wears it: 0 somebody alive, 1 a wooden figure, 2 a wooden figure without any clothes, 3 nobody: the handbag alone. Never written down. */
     int wood;
 
     static Look preset(String id){Look l=new Look();l.base=id;Catalog.Card c=Catalog.card(id);l.name=c.title();l.state=c.defaults();return l;}
@@ -79,6 +82,9 @@ public final class Look {
         if(idle!=0)o.addProperty("idle",IDLES[idle]);if(walk!=0)o.addProperty("walk",WALKS[walk]);if(sprint!=0)o.addProperty("sprint",SPRINTS[sprint]);
         if(ride!=0)o.addProperty("ride",RIDES[ride]);if(carriage!=null)o.addProperty("carriage",carriage);if(mood!=0)o.addProperty("expression",MOODS[mood]);
         if(measured)o.addProperty("measured",true);if(!armor)o.addProperty("armor",false);if(visor!=0)o.addProperty("visor",VISORS[visor]);
+        if(carry!=0||arm!=0||strap!=1||strike){
+            var b=new JsonObject();if(carry!=0)b.addProperty("carry",CARRIES[carry]);if(arm!=0)b.addProperty("arm",ARMS[arm]);if(strap!=1)b.addProperty("strap",round(strap));if(strike)b.addProperty("strike",true);o.add("bag",b);
+        }
         var all=new JsonObject();
         pieces.forEach((k,p)->{
             if(p.plain())return;
@@ -123,6 +129,7 @@ public final class Look {
             l.state=number(o,"switches",Catalog.card(l.base).defaults(),0,255);l.pose=number(o,"fan_pose",0,0,3);
             l.idle=choice(o,"idle",IDLES);l.walk=choice(o,"walk",WALKS);l.sprint=choice(o,"sprint",SPRINTS);l.mood=choice(o,"expression",MOODS);l.ride=choice(o,"ride",RIDES);String like=word(o,"carriage",null);if(like!=null&&Catalog.known(like)&&!like.equals(l.base))l.carriage=like;
             l.armor=!o.has("armor")||!o.get("armor").isJsonPrimitive()||o.get("armor").getAsBoolean();l.visor=choice(o,"visor",VISORS);l.measured=yes(o,"measured");
+            if(o.has("bag")&&o.get("bag").isJsonObject()){var b=o.getAsJsonObject("bag");l.carry=choice(b,"carry",CARRIES);l.arm=choice(b,"arm",ARMS);l.strike=yes(b,"strike");if(b.has("strap")&&b.get("strap").isJsonPrimitive())l.strap=limit(b.get("strap").getAsFloat(),.7f,1.4f,1);}
             if(o.has("components")&&o.get("components").isJsonObject())for(var c:o.getAsJsonObject("components").entrySet()){
                 if(!SLOT.contains(c.getKey())||!c.getValue().isJsonObject()){notes.add("Unknown component "+clean(c.getKey(),24));continue;}
                 var q=c.getValue().getAsJsonObject();Piece p=new Piece();

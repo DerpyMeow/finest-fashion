@@ -142,18 +142,18 @@ final class Timber {
         for(int j=0;j<r.v.length;j+=8){float x=r.v[j]*16-cx,y=r.v[j+1]*16,z=r.v[j+2]*16,g=.5f+.47f*max(-1,min(1,(x+.6f*z)/wide)),h=.03f+.94f*max(0,min(1,(y-y0)/(y1-y0)));r.v[j+3]=(tile%4+g)/4;r.v[j+4]=(tile/4+h)/4;}
         return r;
     }
-    /** Ball joints where an arm is not covered. skin and cloth: how far each reaches from the middle of the arm at a height. */
+    /** Ball joints where an arm or a knee is not covered. skin and cloth: how far each reaches from the middle of the arm at a height. */
     static List<Part> joints(List<Part> worn,Map<Part,Boolean> skin){
         var out=new ArrayList<Part>();
-        for(int slot=3;slot<=4;slot++){
-            float cx=slot==3?ARM:-ARM;
-            for(float at:new float[]{5.72f,10.0f}){
+        for(int slot:new int[]{3,4,12}){
+            float cx=slot==3?ARM:slot==4?-ARM:0;
+            for(float at:slot==12?new float[]{17.45f}:new float[]{5.72f,10.0f}){
                 float bare=0,cloth=0,sx=0,sz=0;int n=0;
                 for(Part p:worn){if(p.slot!=slot)continue;boolean s=skin.getOrDefault(p,false);
                     for(int j=0;j<p.mesh.v.length;j+=8){float y=p.mesh.v[j+1]*16;if(abs(y-at)>.55f)continue;float x=p.mesh.v[j]*16-cx,z=p.mesh.v[j+2]*16;if(s){sx+=x;sz+=z;n++;}else cloth=max(cloth,(float)sqrt(x*x+z*z));}}
                 if(n<6||cloth>.3f)continue;sx/=n;sz/=n;
                 for(Part p:worn){if(p.slot!=slot||!skin.getOrDefault(p,false))continue;for(int j=0;j<p.mesh.v.length;j+=8){float y=p.mesh.v[j+1]*16;if(abs(y-at)>.35f)continue;float x=p.mesh.v[j]*16-cx-sx,z=p.mesh.v[j+2]*16-sz;bare=max(bare,(float)sqrt(x*x+z*z));}}
-                Block b=new Block();b.ball(cx+sx,at,sz,bare*1.10f+.06f,min(1.1f,bare*.95f),JOINT);if(at<7)b.pin(cx+sx,at,sz,.27f,bare*1.10f+.04f);out.add(part(slot,b.mesh(slot),"sleeves"));
+                Block b=new Block();b.ball(cx+sx,at,sz,bare*1.10f+.06f,min(1.1f,bare*.95f),JOINT);if(at!=10)b.pin(cx+sx,at,sz,.27f,bare*1.10f+.04f);out.add(part(slot,b.mesh(slot),slot==12?"shoes":"sleeves"));
             }
         }
         return out;

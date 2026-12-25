@@ -25,7 +25,20 @@ public class ArmorCheck extends WardrobeCheck.Scenario {
   int all=0,under=0;double deep=0;for(int i=0;i<plate.length;i++)if(plate[i]>0){all++;float r=plate[i];for(int k=-4;k<=4;k++){int j=i+k*TURN;if(j>=0&&j<plate.length)r=Math.max(r,plate[j]);}double d=cloth[i]-r;if(d>.2){under++;if(d>deep){deep=d;String part="";for(var p:parts())if(p.mesh==whose[i])part=p.component;place=String.format("%s at height %.1f, %d degrees",part,i/TURN*.1-1,i%TURN);}}}
   return new double[]{all==0?0:under/(double)all,deep,all};
  }
+ static final int SIZE=400;float[] near=new float[SIZE*SIZE],over=new float[SIZE*SIZE];
+ /** What somebody in front of a seated figure and a little above her sees. Plates far behind the lap are hidden rightly. Around her axis a lap that lies flat cannot be measured. */
+ double[] look(Set<Mesh> plates,Set<Mesh> skirts,double yaw){
+  Arrays.fill(near,99);Arrays.fill(over,99);Loom l=Avatar.at.loom;double cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(.7),sp=Math.sin(.7);
+  for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null)continue;float[] to=plates.contains(c.mesh)?near:skirts.contains(c.mesh)?over:null;if(to==null)continue;
+   for(int f=0;f<c.mesh.index.length;f+=4){double[][] q=new double[4][];double wide=0;for(int i=0;i<4;i++){int o=c.mesh.index[f+i]*6;double x=16*c.data[o],y=16*c.data[o+1],z=16*c.data[o+2],a=x*cy+z*sy,e=z*cy-x*sy;q[i]=new double[]{a,y*cp-e*sp,e*cp+y*sp};if(i>0)wide=Math.max(wide,Math.hypot(q[i][0]-q[0][0],q[i][1]-q[0][1]));}
+    int n=(int)Math.min(60,Math.ceil(wide*12)+1);for(int i=0;i<=n;i++)for(int k=0;k<=n;k++){double u=i/(double)n,v=k/(double)n;double[] g=new double[3];for(int a=0;a<3;a++)g[a]=(1-u)*(1-v)*q[0][a]+u*(1-v)*q[1][a]+u*v*q[2][a]+(1-u)*v*q[3][a];
+     int px=(int)Math.floor(g[0]*10)+SIZE/2,py=(int)Math.floor(g[1]*10)+SIZE/4;if(px<0||py<0||px>=SIZE||py>=SIZE)continue;int t=py*SIZE+px;if(g[2]<to[t])to[t]=(float)g[2];}}}
+  int all=0,under=0;double deep=0;for(int i=0;i<near.length;i++)if(near[i]<99){double d=near[i]-over[i];if(d>2)continue;all++;if(d>.1){under++;if(d>deep){deep=d;place=String.format("seen at %.1f, %.1f",(i%SIZE-SIZE/2)*.1,(i/SIZE-SIZE/4)*.1);}}}
+  return new double[]{all==0?0:under/(double)all,deep,all};
+ }
  void draw(){d.masked=true;Avatar.at.loom.key=null;Puppet.pose(d.parts,p,tick,p.run?1:.6f,tick);d.m_6494_(stack,type->(x,y,z,r,g,b,a,u,v,o,l,nx,ny,nz)->{},137,p,tick,p.run?1:.6f,.5f,tick,0,0);d.masked=false;}
+ /** Their skirts lie on the thighs, so the crease of the hips closes over the upper plates of a seated wearer. */
+ static final Set<String> CLOSE=Set.of("maison","olive","camellia","vivienne");
  static final String[] MOVES={"idle","turning","walking","sprinting","crouching","riding"};
  void move(int m,int t){
   p.run=m==3;p.crouch=m==4;p.ride=m==5;
@@ -73,8 +86,8 @@ public class ArmorCheck extends WardrobeCheck.Scenario {
      for(int t=0;t<24;t++){move(m,t);if(t%6!=5)continue;draw();
       Set<Mesh> plates=Collections.newSetFromMap(new IdentityHashMap<>()),skirts=Collections.newSetFromMap(new IdentityHashMap<>());
       for(var q:parts())if(armor(q)&&q.slot==5)plates.add(q.mesh);else if(!armor(q)&&(q.slot==5||q.slot==8))skirts.add(q.mesh);
-      double[] q=measure(plates,skirts);assert q[2]>200:id+" shows no skirt plates while "+MOVES[m];share2=Math.max(share2,q[0]);deep=Math.max(deep,q[1]);}
-     worst=Math.max(worst,share2);boolean train=GaitCheck.LONG_GOWNS.contains(id);if(share2>(m==5?train?.28:.12:m==4?train?.35:.20:.06))bad.add(String.format("%s %s grand %d %s: %.1f%% of the plates under cloth, %.2f deep, %s",id,Gear.KINDS[kind],grand,MOVES[m],share2*100,deep,place));
+      double[] q=m==5?look(plates,skirts,(t/6-1.5)*.5):measure(plates,skirts);assert q[2]>200:id+" shows no skirt plates while "+MOVES[m];share2=Math.max(share2,q[0]);deep=Math.max(deep,q[1]);}
+     worst=Math.max(worst,share2);boolean train=GaitCheck.LONG_GOWNS.contains(id);boolean close=train||CLOSE.contains(id);if(share2>(m==5?close?.66:.33:m==4?train?.35:.20:.06))bad.add(String.format("%s %s grand %d %s: %.1f%% of the plates under cloth, %.2f deep, %s",id,Gear.KINDS[kind],grand,MOVES[m],share2*100,deep,place));
      p.run=p.crouch=p.ride=false;
     }
    }

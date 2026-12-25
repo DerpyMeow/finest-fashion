@@ -138,11 +138,11 @@ def half(*a):
     r=[f(np.asarray(x)) for x in a];return r if len(r)>1 else r[0]
 def beneath(p,n,gap=.12,least=.09):
     """A lining at half the detail, and its outward normals. Where its wide meshes would bridge a hollow of the cloth it lies deeper."""
-    R,C=p.shape[:2];i,j=[np.unique(np.r_[np.arange(0,m,2),m-1]) for m in (R,C)];q=p[np.ix_(i,j)];m=n[np.ix_(i,j)];e=np.full((len(i),len(j)),float(gap));N=n
+    R,C=p.shape[:2];i,j=[np.unique(np.r_[np.arange(0,m,2),m-1]) for m in (R,C)];q=p[np.ix_(i,j)];m=n[np.ix_(i,j)];e=np.array(np.broadcast_to(gap if np.isscalar(gap) else gap[np.ix_(i,j)],(len(i),len(j))),float);N=n
     def full(a):
         a=np.stack([[np.interp(np.arange(C),j,r) for r in a[...,k]] for k in range(a.shape[2])],-1)
         return np.stack([np.stack([np.interp(np.arange(R),i,a[:,c,k]) for c in range(C)],1) for k in range(a.shape[2])],-1)
-    for _ in range(3):
+    for _ in range(5):
         d=((full(q-m*e[...,None])-p)*N).sum(-1)+least
         for a in range(len(i)):
             for b in range(len(j)):w=d[i[max(a-1,0)]:i[min(a+1,len(i)-1)]+1,j[max(b-1,0)]:j[min(b+1,len(j)-1)]+1].max();e[a,b]=min(.9,e[a,b]+max(0,w)*1.05)
@@ -375,7 +375,7 @@ def closed_skirt(S,top,hem,mat,lining,scale=None,off=.10,rows=33,cols=105,level_
     n=outwards(p,slit is None)
     if isinstance(S,Trained):
         # The inside is smooth and lies below the deepest fold, so the two never meet, on the floor either.
-        f_=lambda x:np.array(np.broadcast_to(x,p.shape[:2]),float);Y_=f_(y);i=np.unique(np.r_[np.arange(0,rows,2),np.where(Y_.max(1)>S.floor-S.bend-.8)[0],rows-1]);j=np.unique(np.r_[np.arange(0,cols,2),cols-1]);pick=lambda x:x[np.ix_(i,j)];T_,Y_,O_=pick(f_(t)),pick(Y_),pick(f_(f_(o).min(1)[:,None]));q=S.at(T_,Y_,O_-.12-.12*ease((Y_-S.floor+S.bend+.8)/1.6));yield lit(q,lining,.42+.05*cos(TAU*9*T_),n=-outwards(q,slit is None))
+        f_=lambda x:np.array(np.broadcast_to(x,p.shape[:2]),float);Y_=f_(y);i=np.unique(np.r_[np.arange(0,rows,2),np.where(Y_.max(1)>S.floor-S.bend-.8)[0],rows-1]);j=np.unique(np.r_[np.arange(0,cols,2),cols-1]);pick=lambda x:x[np.ix_(i,j)];T_,Y_,O_=pick(f_(t)),pick(Y_),pick(f_(f_(o).min(1)[:,None]));q=S.at(T_,Y_,O_-.14-.34*ease((Y_-S.floor+S.bend+2.4)/2.0)*np.interp(i/(rows-1),(0,.9,1),(1,1,0))[:,None]);yield lit(q,lining,.42+.05*cos(TAU*9*T_),n=-outwards(q,slit is None))
     else:q,m_=beneath(p,n,.10);yield lit(q,lining,.42+.05*cos(TAU*9*half(np.broadcast_to(t,p.shape[:2]))),n=-m_)
     yield cord_(p[-1]-n[-1]*.05,lining if scale else mat,.050,5,(.22,.50))
     if slit:

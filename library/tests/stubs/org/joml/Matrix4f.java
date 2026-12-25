@@ -20,4 +20,11 @@ public class Matrix4f implements Matrix4fc{
  }
  public Vector3f transformDirection(float x,float y,float z,Vector3f v){v.x=m[0]*x+m[1]*y+m[2]*z;v.y=m[4]*x+m[5]*y+m[6]*z;v.z=m[8]*x+m[9]*y+m[10]*z;return v;}
  public Vector3f transformPosition(Vector3f v){return transformPosition(v.x,v.y,v.z,v);}
+ public Matrix4f mul(Matrix4fc o,Matrix4f r){r.m=new Matrix4f(this).mul(o).m;return r;}
+ public Matrix4f rotate(Quaternionfc q){turn((Quaternionf)q);return this;}
+ public Matrix4f rotateX(float a){return rotate(new Quaternionf().rotationX(a));} public Matrix4f rotateZ(float a){return rotate(new Quaternionf().rotationZ(a));}
+ public Matrix4f scale(float x,float y,float z){for(int r=0;r<12;r+=4){m[r]*=x;m[r+1]*=y;m[r+2]*=z;}return this;} public Matrix4f scale(float f){return scale(f,f,f);}
+ public Matrix4f translate(float x,float y,float z){move(x,y,z);return this;}
+ public Matrix4f translation(Vector3fc v){m=new float[]{1,0,0,v.x(), 0,1,0,v.y(), 0,0,1,v.z()};return this;}
+ public Vector3f transformDirection(Vector3f v){return transformDirection(v.x,v.y,v.z,v);}
 }

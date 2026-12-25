@@ -50,6 +50,14 @@ public class LookCheck extends WardrobeCheck.Scenario {
     p.run=made%2==0;for(int i=0;i<3;i++){step();draw();}made++;pieces+=Wardrobe.current.parts.length;
    }
   }
+  // Any piece can be left away, and all of them together. Every jacket goes over every bodice, and a wooden figure wears whatever a living one does.
+  for(String base:Catalog.ids()){
+   var some=new ArrayList<Look>();Look none=Look.preset(base);
+   for(String slot:Look.SLOTS)if(!Catalog.OPTIONS.containsKey(slot)||slot.equals("hosiery")||slot.equals("nails")){if(!slot.equals("face")){none.edit(slot).from=Look.NONE;some.add(only(base,slot,Look.NONE));}}
+   some.add(none);Look feet=Look.preset(base);for(String slot:new String[]{"skirt","underskirt","overskirt","drapery","flourish","bow"})feet.edit(slot).from=Look.NONE;some.add(feet);
+   for(String from:Catalog.ids())if(!from.equals(base)&&Composer.offers(from,"jacket"))some.add(only(base,"jacket",from));
+   for(Look one:some)for(int wood=0;wood<2;wood++){one.tidy();one.wood=wood;Avatar.self.look=one;Avatar.self.shown=null;Avatar.self.change(true);p.run=false;step();draw();made++;}
+  }
   Avatar.self.wear(null);assert !Events.worn;
   // Three figures share the table without disturbing each other.
   Avatar x=new Avatar(),y=new Avatar();x.look=Look.preset("winter");x.change(true);y.look=Look.preset("violet");y.change(true);
@@ -61,7 +69,7 @@ public class LookCheck extends WardrobeCheck.Scenario {
  static Look only(String base,String slot,String from){Look l=Look.preset(base);l.edit(slot).from=from;return l;}
  void draw(){
   int[] n={0};d.masked=true;
-  d.m_6494_(stack,type->(x,y,z,r,g,b,a,u,v,overlay,light,nx,ny,nz)->{assert Float.isFinite(x+y+z+u+v+nx+ny+nz)&&Math.abs(nx*nx+ny*ny+nz*nz-1)<.01&&u>=0&&u<=1&&v>=0&&v<=1;assert Math.abs(x)<4&&y>-3&&y<4&&Math.abs(z)<5:x+" "+y+" "+z;n[0]++;},137,p,tick,p.run?1:0,.5f,tick,0,0);
+  d.m_6494_(stack,type->(x,y,z,r,g,b,a,u,v,overlay,light,nx,ny,nz)->{assert Float.isFinite(x+y+z+u+v+nx+ny+nz)&&Math.abs(nx*nx+ny*ny+nz*nz-1)<.01&&u>=0&&u<=1&&v>=0&&v<=1:Avatar.at.look.text()+" wood "+Avatar.at.look.wood+" at "+x+" "+y+" "+z+" uv "+u+" "+v+" normal "+nx+" "+ny+" "+nz;assert Math.abs(x)<4&&y>-3&&y<4&&Math.abs(z)<5:x+" "+y+" "+z;n[0]++;},137,p,tick,p.run?1:0,.5f,tick,0,0);
   d.masked=false;assert n[0]>1000;
  }
  public static void main(String[] a)throws Exception{new LookCheck().verify();}

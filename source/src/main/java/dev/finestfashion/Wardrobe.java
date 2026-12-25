@@ -56,6 +56,8 @@ final class Wardrobe {
     /** Optional couture poses, remembered with the outfit. */
     boolean walk,hold;
     Part rope;
+    /** The handbag, if one is carried. It is drawn by Purse and never one of the parts. */
+    Part[] purse;
     boolean capelet;
     Part[] parts;
     final RenderType solid,transparent;
@@ -76,6 +78,8 @@ final class Wardrobe {
         /** A hand as the player sees it before the camera, and pieces that are not shown there. */
         Mesh fist;boolean hidden;
         boolean wrap;
+        /** Which piece of a handbag it is. */
+        int limb;
         /** Part of a visor. It turns round the temples. */
         boolean hinge;
         final float stiffness,drag,flex,flutter;
@@ -99,7 +103,7 @@ final class Wardrobe {
         /** The same piece on another figure, or with another mesh or cloth. Only the motion is new. */
         Part(Part p,Mesh mesh,RenderType cloth,boolean always){this(p,mesh,cloth,always,p.slot>=13&&p.slot<=15&&always?8:p.slot);}
         Part(Part p,Mesh mesh,RenderType cloth,boolean always,int slot){
-            this.slot=slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;hinge=p.hinge;fist=p.fist;hidden=p.hidden;shut=p.shut;shutCloth=p.shutCloth;
+            this.slot=slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;hinge=p.hinge;limb=p.limb;fist=p.fist;hidden=p.hidden;shut=p.shut;shutCloth=p.shutCloth;
             stiffness=p.stiffness;drag=p.drag;flex=p.flex;flutter=p.flutter;this.cloth=cloth;component=p.component;open=p.open;
         }
         /** A panel of the two outfits that predate the catalog. motion: mass, stiffness, drag, flex, flutter. */
@@ -154,7 +158,7 @@ final class Wardrobe {
     }
     /** The same outfit for another figure. Meshes and pictures are shared, motion and switches are not. */
     private Wardrobe(Wardrobe w){
-        close=w.close;cut=w.cut;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;bouquet=w.bouquet;
+        purse=w.purse;close=w.close;cut=w.cut;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;bouquet=w.bouquet;
         composed=w.composed;lace=w.lace;stoleCloth=w.stoleCloth;stoleMesh=w.stoleMesh;capelet=w.capelet;solid=w.solid;transparent=w.transparent;largest=w.largest;
         parts=new Part[w.parts.length];Part cord=null;
         for(int i=0;i<parts.length;i++){parts[i]=new Part(w.parts[i],w.parts[i].mesh,w.parts[i].cloth,false);if(w.parts[i]==w.rope)cord=parts[i];}

@@ -98,7 +98,9 @@ final class Body {
     /** Outfits that show legs or are cut close. They go without gathered linen below. */
     private static boolean plain(String skirt){return skirt!=null&&Couturier.SLENDER.contains(skirt);}
     /** Adds everything of the body that this look needs. skin: its color. */
-    static void wear(Look l,Gear gear,int skin,List<Part> list,Map<Part,String> origin,Set<Dye.Slot> dyes){
+    static void wear(Look l,Gear gear,int skin,List<Part> list,Map<Part,String> origin,Set<Dye.Slot> dyes,Map<Part,Boolean> bark){
+        // A wooden figure has the same limbs, carved. Its head, and whatever nothing is worn on, is turned in Timber.
+        boolean wood=l.wood>0,trunk=!wood||l.source("bodice")!=null,arms=!wood||l.source("sleeves")!=null,legs=!wood||l.source("shoes")!=null;if(wood)skin=0xc49a68;
         var out=new ArrayList<Part>();boolean[] gloved=new boolean[2];boolean bodice=false,skirt=false,shoes=false;
         for(Part p:list){
             if((p.slot==3||p.slot==4)&&p.mesh.hold!=null&&!p.alpha)gloved[p.slot-3]=true;
@@ -108,20 +110,20 @@ final class Body {
         String feet=l.source("shoes");float heel=Couturier.heel(l,gear);
         if(gear.feet()!=null&&feet!=null&&Couturier.HEELS.containsKey(feet)){list.removeIf(p->p.slot==12&&p.component.equals("shoes"));shoes=false;}
         boolean foot=!shoes||Couturier.OPEN.contains(feet);String step=heel<.1f||!shoes?"":heel<1?"_mid":"_high";
-        add(out,dyes,"head",SKIN,skin);add(out,dyes,"torso",SKIN,skin);
-        add(out,dyes,"scalp",l.source("hair")==null?SKIN:SCALP,l.source("hair")==null?skin:roots(l,list));
-        for(int i=0;i<2;i++){
-            String s=i==0?"_l":"_r";add(out,dyes,"arm"+s,SKIN,skin);if(gloved[i])continue;
-            add(out,dyes,"hand"+s,SKIN,skin);var n=l.piece("nails");String kind=n==null||n.from==null?"natural":n.from;if(kind.equals(Look.NONE))continue;
+        if(trunk)limb(out,dyes,"torso",skin,bark);
+        if(!wood){add(out,dyes,"head",SKIN,skin);add(out,dyes,"scalp",l.source("hair")==null?SKIN:SCALP,l.source("hair")==null?skin:roots(l,list));}
+        if(arms)for(int i=0;i<2;i++){
+            String s=i==0?"_l":"_r";limb(out,dyes,"arm"+s,skin,bark);if(gloved[i])continue;
+            limb(out,dyes,"hand"+s,skin,bark);if(wood)continue;var n=l.piece("nails");String kind=n==null||n.from==null?"natural":n.from;if(kind.equals(Look.NONE))continue;
             int tile=kind.equals("matte")?NAIL:kind.equals("pearl")?PEARL:GLOSS,color=n!=null&&n.dye.containsKey(NAIL)?n.dye.get(NAIL):kind.equals("natural")?mix(skin,0xe0969a,.38f):0xb03a4e;
             add(out,dyes,"nails"+s,tile,color);
         }
-        if(!bodice||!skirt)out.add(piece("chemise"));
+        if(!wood&&(!bodice||!skirt))out.add(piece("chemise"));
         String gown=l.source("skirt");boolean close=plain(gown);
-        if(!close||!skirt)out.add(piece("drawers"));
+        if(!wood&&(!close||!skirt))out.add(piece("drawers"));
         var h=l.piece("hosiery");String kind=h==null||h.from==null?null:h.from;boolean bare=Look.NONE.equals(kind)||kind==null&&close&&!Couturier.HOSE.containsKey(gown);
-        add(out,dyes,"leg",SKIN,skin);if(foot)add(out,dyes,"foot"+step,SKIN,skin);
-        if(!bare){
+        if(legs){limb(out,dyes,"leg",skin,bark);if(foot)limb(out,dyes,"foot"+step,skin,bark);}
+        if(!bare&&legs){
             Integer own=Couturier.HOSE.get(gown);int tile=kind==null?own!=null?SHEER:SILK:switch(kind){case "sheer","pearl"->SHEER;case "net"->NET;case "wool"->WOOL;default->SILK;};
             int color=h!=null&&h.dye.containsKey(SILK)?h.dye.get(SILK):hue(l,kind);
             // Sheer cloth lets the skin show through. That is cheaper and calmer as one mixed color than as a second glass layer.
@@ -186,6 +188,11 @@ final class Body {
         Part q=new Part(p,d==null?m:Composer.placed(m,c,d),d==null?SHEET.solid:d.page.sheet.solid,true);
         if(p.fist!=null){Mesh f=onto(p.fist,c);q.fist=d==null?f:Composer.placed(f,c,d);}
         if(d!=null)dyes.add(d);return q;
+    }
+    /** A piece of skin, or the same piece in wood. */
+    private static void limb(List<Part> out,Set<Dye.Slot> dyes,String name,int skin,Map<Part,Boolean> bark){
+        if(bark==null){add(out,dyes,name,SKIN,skin);return;}
+        Part p=piece(name),q=new Part(p,Timber.carved(p.mesh,p.slot),Timber.WOOD.solid,true);out.add(q);bark.put(q,true);
     }
     private static void add(List<Part> out,Set<Dye.Slot> dyes,String name,int tile,int color){out.add(tinted(piece(name),tile,color,dyes));}
 }

@@ -77,6 +77,8 @@ final class Gait {
     boolean busy(){return gesture!=0;}
     private static float go(float a,boolean on,float up,float down){return max(0,min(1,a+(on?up:-down)));}
     void reset(){known=false;Arrays.fill(now,0);Arrays.fill(was,0);beat=oldBeat=0;pace=oldPace=rise=oldRise=dip=oldDip=dipRate=turn=oldTurn=0;gesture=0;airborne=0;}
+    /** Whether a hand is free for a pose, softly. */
+    float able(int i){return ease(mix(wasAble[i],able[i],part));}private float part;
     void tick(Avatar a){
         Actor who=a.actor;Look l=a.look;
         if(who.player!=null)who.of(who.player);
@@ -84,7 +86,7 @@ final class Gait {
         oldVisor=visor;
         boolean closed=l!=null&&(l.visor==1||l.visor==2&&calm<100);
         visor=max(0,min(1,visor+(closed?.13f:-.11f)));
-        serve();advance(who,l);a.motion.runway=l!=null&&Atelier.on&&l.sprint==0;
+        serve();advance(who,l);a.purse.tick(a);a.motion.runway=l!=null&&Atelier.on&&l.sprint==0;
     }
     private float keepX,keepY,keepZ;
     /** Holds an arm of the model with its small change, for the arm itself and for the thing in its hand. */
@@ -201,7 +203,7 @@ final class Gait {
     private void hand(float w,float x,float y,float z,float out,float behind){sumX+=w*x;sumY+=w*y;sumZ+=w*z;sumP+=w*out;sumB+=w*behind;sumW+=w;}
 
     void sample(Avatar a,float f,float time){
-        f=max(0,min(1,f));this.time=time;Look l=a.look;Actor who=a.actor;
+        f=max(0,min(1,f));this.time=time;part=f;a.purse.sample(a,f);Look l=a.look;Actor who=a.actor;
         float[] w=new float[STATES];float all=0;for(int i=0;i<STATES;i++){w[i]=ease(mix(was[i],now[i],f));all+=w[i];}
         float jolt=mix(oldDip,dip,f);
         if(l==null||!Atelier.on||pose==0&&all<=0){still();return;}
@@ -285,13 +287,13 @@ final class Gait {
         for(int i=0;i<2;i++)spread[i]*=s.spread;
         // Nobody holds a skirt that does not reach out. High heels lift the whole figure, so the knees stay as they are.
         if(s.spread<.2f)for(int i=0;i<2;i++)hold2[i]=0;else hold2[0]=hold2[1]=1;
-        lift(a);
+        lift(a);if(pose==0)a.purse.hands(a,this,f);
         q.rotationYXZ(yawing,pitch,roll);inverse.set(q).conjugate();
         for(int i=0;i<2;i++){
-            pinch[i]=hold2[i]*hold[i]*max(run*pc,.25f*bow);at.set(hx[i],hy[i]-HIP,hz[i]);q.transform(at);
+            pinch[i]=(1-a.purse.holds[i])*hold2[i]*hold[i]*max(run*pc,.25f*bow);at.set(hx[i],hy[i]-HIP,hz[i]);q.transform(at);
             gripX[i]=at.x+px;gripY[i]=at.y+HIP+py;gripZ[i]=at.z+pz;
         }
-        if(pose!=0){figure(body);lift(a);q.rotationYXZ(yawing,pitch,roll);}
+        if(pose!=0){figure(body);a.purse.hands(a,this,f);lift(a);q.rotationYXZ(yawing,pitch,roll);}
     }
     private final float[] hold2=new float[2];
     private void lift(Avatar a){heels=Couturier.heel(a.look,a.gear());if(side+ride+chair<.01f)py-=heels*(1-stream);}
@@ -333,6 +335,8 @@ final class Gait {
         if(!live)return;
         stack.m_252880_(px/16,(py+HIP)/16,pz/16);stack.m_252781_(q);stack.m_252880_(0,-HIP/16,0);
     }
+    /** Which way things hang in the frame of the upper body. In water and in the air they trail behind the feet. */
+    void down(org.joml.Vector3f to){to.set(0,1,0);if(!live)return;inverse.transform(to);to.lerp(new org.joml.Vector3f(0,1,0),stream).normalize();}
     /** Keeps the gaze level while the shoulders work below it. */
     void head(PoseStack stack,float x,float y,float z){
         if(!live)return;
@@ -356,6 +360,20 @@ final class Gait {
         static final Shape PLAIN=new Shape();
         float front=3.3f,side=5.9f,brim=8,hem=23;
         private final float[] high=new float[BINS],low=new float[BINS];
+        /** Radius of the innermost layer of the skirt in front, for every pixel of height from 10 on. */
+        final float[] core=new float[16];
+        /** How far the innermost layer hangs from the axis at a height. */
+        float core(float y){float f=max(0,min(14.99f,y-10));int i=(int)f;return core[i]+(core[i+1]-core[i])*(f-i);}
+        private void core(Wardrobe w){
+            Arrays.fill(core,99);
+            for(var p:w.parts){
+                if(!(p.slot==5||p.slot==8||p.slot>=13&&p.slot<=15)||!p.visible(w.flags))continue;float[] v=p.mesh.v;
+                for(int j=0;j<v.length;j+=8){float x=v[j]*16,y=v[j+1]*16,z=v[j+2]*16;if(z>=0||abs(x)>-z*.9f)continue;int k=(int)round(y-10);if(k>=0&&k<core.length)core[k]=min(core[k],(float)sqrt(x*x+z*z));}
+            }
+            for(int i=0;i<core.length;i++)if(core[i]>98)core[i]=i==0?3.4f:core[i-1]+.3f;
+            // A skirt only gets wider. A trim that hangs further in must not count for what is above it.
+            for(int i=core.length-2;i>=0;i--)core[i]=min(core[i],core[i+1]+.2f);
+        }
         static Shape of(Avatar a){
             Wardrobe w=a.outfit();if(w==null)return PLAIN;
             Shape s=known.get(w.parts);if(s!=null)return s;
@@ -373,7 +391,7 @@ final class Gait {
                     if(y<9.6f)s.high[k]=max(s.high[k],r);if(y>8.8f)s.low[k]=max(s.low[k],r);
                 }
             }
-            s.fold(w);known.put(w.parts,s);return s;
+            s.fold(w);s.core(w);known.put(w.parts,s);return s;
         }
         /** Vanilla wings start one pixel behind the back and go out a little more than a quarter. */
         float wingsFrom=1,wingsOut=.268f;

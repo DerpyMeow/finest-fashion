@@ -14,9 +14,10 @@ public final class TimberCheck {
             // Without a bodice, sleeves and shoes the turned body shows instead.
             if(!bare&&n%4==3)for(String s:new String[]{"bodice","jacket","sleeves","shoes","gloves"})l.edit(s).from=Look.NONE;
             Gear g=bare?n%7==0?Gear.NONE:Gear.suit(n%6):n%4==1?Gear.suit(n/4%6):Gear.NONE;
-            var made=Composer.make(l,g).wardrobe;int quads=0,heads=0;boolean trunk=false,arms=false;
+            var made=Composer.make(l,g).wardrobe;int quads=0,heads=0;boolean trunk=false,arms=false,left=false,right=false,shin=false;
             for(var p:made.parts){
-                if(!p.visible(made.flags))continue;var m=p.mesh;quads+=m.index.length/4;var sheet=Atelier.sheets.get(p.cloth);if(p.slot==0)heads++;
+                if(!p.visible(made.flags))continue;var m=p.mesh;quads+=m.index.length/4;var sheet=Atelier.sheets.get(p.cloth);if(p.slot==0)heads++;if(p.slot==3&&m.hold!=null)left=true;if(p.slot==4&&m.hold!=null)right=true;
+                if(p.slot==12)for(int j=1;j<m.v.length;j+=8)if(m.v[j]>16/16f&&m.v[j]<18/16f)shin=true;
                 if(sheet==Timber.WOOD&&p.slot==2)trunk=true;if(sheet==Timber.WOOD&&p.slot==3)arms=true;
                 for(float v:m.v)need(Float.isFinite(v),l.base+" "+p.component+" has a broken point");
                 for(int k=0;k<m.index.length&&sheet!=null;k++){int j=m.index[k]*8,c=sheet.cloth(m.v[j+3],m.v[j+4]);need(c!=skin&&c!=face,l.base+" "+n%4+" shows living skin in slot "+p.slot+" "+p.component);}
@@ -27,7 +28,7 @@ public final class TimberCheck {
                     if(p.slot==0||bare)need(s>=-1e-6f,"a wooden side looks inwards in slot "+p.slot);
                 }
             }
-            need(heads==1,l.base+" has "+heads+" heads");if(bare||n%4==3)need(trunk&&arms,l.base+" "+n%4+" lost its body");
+            need(heads==1,l.base+" has "+heads+" heads");if(bare||n%4==3)need(trunk&&arms,l.base+" "+n%4+" lost its body");else need(left&&right&&shin,l.base+" "+n%4+" lost a hand or its legs");
             most=Math.max(most,quads);looks++;
         }
         String[] bad={"","{","[]","null","{\"pose\":99,\"armor\":[9,-7,3],\"hands\":[],\"glint\":[true]}","{\"pose\":\"x\"}","{\"name\":\"\\u00a7cRed\\n\"}","{\"armor\":{}}","x".repeat(5000)};

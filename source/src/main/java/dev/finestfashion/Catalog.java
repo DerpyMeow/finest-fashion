@@ -13,7 +13,8 @@ final class Catalog {
     /** A picture that is one single cloth. */
     static final int WHOLE=99;
     /** Components that are chosen by kind and not by outfit. */
-    static final Map<String,List<String>> OPTIONS=Map.of("hosiery",List.of("silk","sheer","net","wool","pearl"),"nails",List.of("natural","matte","gloss","pearl"));
+    static final Map<String,List<String>> OPTIONS=Map.of("hosiery",List.of("silk","sheer","net","wool","pearl"),"nails",List.of("natural","matte","gloss","pearl"),
+        "handbag",List.of("chandelle","coquelle","channoir","chenille","birdkin"));
     /** One cloth of an outfit. number: a tile, or 100+4*tile+quarter, or WHOLE. */
     record Cloth(int number,String name,char fabric,int color,int light){}
     record Panel(int index,String slot,String piece){}

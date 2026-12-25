@@ -463,7 +463,8 @@ public final class FinestFashion {
     d.p=new Vector3f();d.n=new Vector3f();d.other=new Vector3f();d.armPoint=new Vector3f();d.armNormal=new Vector3f();
     if(arm){d.upper=upper.clone();d.lower=lower.clone();}
     d.temp=out;d.woven=true;
-    if(close){d.joint=new Vector3f();d.limbs=new float[][]{limbs[0].clone(),limbs[1].clone()};d.hips=new Matrix4f(hips);}
+    d.joint=new Vector3f();d.limbs=new float[][]{limbs[0].clone(),limbs[1].clone()};d.hips=new Matrix4f(hips);
+    if(strides){d.lanes=new float[2][2][];d.lanesX=new float[][]{lanesX[0].clone(),lanesX[1].clone()};for(int i=0;i<4;i++)d.lanes[i/2][i%2]=lanes[i/2][i%2].clone();}
     return d;
    }catch(CloneNotSupportedException e){throw new AssertionError(e);}
   }
@@ -486,7 +487,7 @@ public final class FinestFashion {
    open*=1-run;veil*=1-run;wave*=1-run;
    for(int i=0;i<2;i++){
     float available=relax[i]?soft:0;
-    grips[i]=ease(mix(m.was[i],m.grip[i],f))*available;
+    grips[i]=ease(mix(m.was[i],m.grip[i],f))*available*(1-Avatar.at.purse.holds[i]);
     if((i==0?1:-1)==arm)grips[i]=min(grips[i],1-carry);
    }
   }
@@ -925,7 +926,9 @@ public final class FinestFashion {
   /** Where both legs stand in this frame. */
   void stance(PoseStack.Pose root,float stride,float speed,Actor who){
    boolean swim=who.swimming||who.gliding;
-   float strength=(who.riding||swim)?0:clamp(speed*1.6f,0,1),phase=stride*.6662f;
+   // She sits down and gets up with her skirt. The cloth is a little ahead, so it is there before a knee rises.
+   float seated=swim?0:gait!=null&&gait.live?min(1,gait.side+gait.ride+gait.chair):who.riding?1:0;seated*=seated;boolean astride=gait!=null&&gait.live?gait.side+gait.ride>0:who.mounted;
+   float strength=(1-seated)*(swim?0:1)*clamp(speed*1.6f,0,1),phase=stride*.6662f;
    float sweep=(float)cos(phase)*strength,rise=(float)sin(phase)*strength;
    // On the runway each step lands nearer the centre line. The feet still pass at full width.
    float cross=Couture.active()?Events.motion.flow.walk*.52f*abs(sweep):gait.line*abs(sweep);
@@ -942,14 +945,14 @@ public final class FinestFashion {
     float outX=s*.10f,outY=0,outZ=-1,yaw=-s*.10f;
     if(who.crouching){z+=2.35f;pitch+=.10f;}
     if(swim){float kick=(float)sin(fanTime*.3f);z=.6f+s*.9f*kick;y=LEG_ANKLE-.15f;pitch=1.12f+.10f*s*kick;outZ=-1;}
-    else if(who.riding){float[] q=gait.seat(s,who.mounted);x=q[0];y=q[1];z=q[2];pitch=q[3];yaw=q[4];outX=q[5];outY=q[6];outZ=q[7];}
-    else if(gait.live&&gait.hang>0){
+    else if(seated<1&&gait.live&&gait.hang>0){
      // In the air the legs trail a little, one knee before the other.
      float h=gait.hang,j=gait.split,lead=gait.lead;y-=h*(s>0?1.5f:.5f)*(1-j)+j*(s==lead?1.0f:2.6f);z+=h*(s>0?-.9f:1.6f)*(1-j)+j*(s==lead?-3.4f:5.0f);pitch+=h*(s>0?.55f:.85f);
     }
     // The ball of the foot stays above the ground, so a turned foot lifts the ankle.
-    if(!swim&&!who.riding&&pitch>0)y-=1.9f*(float)sin(min(1.2f,pitch))*(1-min(1,lift));
-    if(!who.riding)y-=gait.heels;
+    if(!swim&&seated<1&&pitch>0)y-=(1-seated)*1.9f*(float)sin(min(1.2f,pitch))*(1-min(1,lift));
+    y-=gait.heels*(1-seated);
+    if(seated>0){float[] q=gait.seat(s,astride);x=mix(x,q[0],seated);y=mix(y,q[1],seated);z=mix(z,q[2],seated);pitch=mix(pitch,q[3],seated);yaw=mix(yaw,q[4],seated);outX=mix(outX,q[5],seated);outY=mix(outY,q[6],seated);outZ=mix(outZ,q[7],seated);}
     bend(a,jx,jy,jz,x,y,z,outX,outY,outZ,pitch,yaw,s);
    }
   }
@@ -981,9 +984,11 @@ public final class FinestFashion {
    piece(out,12);
    var mat=root.m_252922_();var nm=root.m_252943_();
    // In the saddle a long skirt lies tight over the hips. What is under it gives way.
-   float under=gait.live&&gait.hem>17&&!close?min(1,gait.side+gait.ride):0;
+   boolean wide=gait.live&&gait.hem>17&&!close;float rides=wide?min(1,gait.side+gait.ride):0;
    for(int i=0;i<2;i++){
     float[] a=limbs[i];int s=i==0?1:-1;
+    // The same for a thigh that is raised on a seat or in a crouch.
+    float under=wide?max(rides,1.4f*ease((1-a[4])*2.6f)*(1-gait.stream)):0;
     for(int k=0,j=0,t=0;k<m.weight.length;k++,j+=8,t+=6){
      float x=m.v[j]*16,y=m.v[j+1]*16,z=m.v[j+2]*16,nx=m.v[j+5],ny=m.v[j+6],nz=m.v[j+7];
      if(under>0){float slim=1-.46f*under*(1-ease((y-13.6f)/3));x*=slim;z*=slim;}
@@ -1074,7 +1079,7 @@ public final class FinestFashion {
    float[] a=new float[7*6+7+Gait.NOTES];a[7*6+6]=visor=Avatar.at.gait.visor(partial);Avatar.at.gait.note(a,7*6+7);int n=0;
    for(int i=0;i<7;i++){ModelPart q=parts[i];a[n++]=q.f_104200_;a[n++]=q.f_104201_;a[n++]=q.f_104202_;a[n++]=q.f_104203_;a[n++]=q.f_104204_;a[n++]=q.f_104205_;}
    a[n++]=stride;a[n++]=speed;a[n++]=partial;a[n++]=time;a[n++]=Events.motion.beat;a[n]=light;
-   return java.util.List.of(Wardrobe.current==null?Wardrobe.worn():Wardrobe.current,Wardrobe.state(),who.busy,java.nio.FloatBuffer.wrap(a));
+   return java.util.List.of(Wardrobe.current==null?Wardrobe.worn():Wardrobe.current,Wardrobe.state(),who.busy,java.nio.FloatBuffer.wrap(a),Avatar.at.purse.note(Avatar.at.look));
   }
   private void paint(PoseStack stack,MultiBufferSource buffers,int light,Actor who,float stride,float speed,float partial,float time){
    gait=Avatar.at.gait;if(!Atelier.on)gait.still();
@@ -1085,7 +1090,7 @@ public final class FinestFashion {
    this.who=who;relax[0]=who.free[0];relax[1]=who.free[1];
    animate(who,partial,time,speed);
    // A hand with a fan, a muff or a stole does not hold the skirt as well.
-   if(gait.live)for(int i=0;i<2;i++)gait.pinch[i]*=(1-tie)*((i==0?1:-1)==arm?1-carry:1)*(furOn()?0:1);
+   if(gait.live)for(int i=0;i<2;i++)gait.pinch[i]*=(1-tie)*(1-Avatar.at.purse.holds[i])*((i==0?1:-1)==arm?1-carry:1)*(furOn()?0:1);
    Wardrobe kit=Wardrobe.current;
    if(kit!=null){
     if(temp.length<kit.largest*6)temp=new float[kit.largest*6];
@@ -1134,7 +1139,8 @@ public final class FinestFashion {
     if(flow!=null)flow.sway(this,stack);
     PoseStack.Pose body=stack.m_85850_();
     root.m_252922_().invert(hips).mul(body.m_252922_());
-    close=kit!=null&&kit.close;if(close)stance(root,stride,move,who);
+    if(kit!=null&&kit.purse!=null)Avatar.at.purse.begin(chest,body);
+    close=kit!=null&&kit.close;stance(root,stride,move,who);strides(kit,who);
     if(flow!=null)flow.locate(root,body,flow.torso);
     shoulderDrop=riding?0:crouchDrop(chest,body);
     if(shoulderDrop==0&&!riding&&who.crouching)shoulderDrop=3.2f;
@@ -1170,7 +1176,7 @@ public final class FinestFashion {
     if(kit!=null&&kit.replaces(0)){
      for(var part:kit.parts)if(part.slot==0&&part.visible(Wardrobe.state()))
       if(blink&&part.shut!=null)panel(0,part.shut,head,chest,buffers.m_6299_(part.shutCloth),light,false,part);
-      else panel(0,part.mesh,head,chest,buffers.m_6299_(part.cloth),light,blink,part);
+      else panel(0,part.mesh,head,chest,buffers.m_6299_(part.cloth),light,blink&&part.cloth!=Timber.WOOD.solid,part);
     }else draw(0,head,null,buf,light,blink);
     if(kit!=null){
      kit.render(this,1,head,chest,buffers,light);
@@ -1190,7 +1196,8 @@ public final class FinestFashion {
      try{parts[k].m_104299_(stack);}finally{gait.release(parts[k],k-3);}
      stack.m_252880_((k==3?-5:5)/16f,-2/16f,0);
      prepareArm(k-3);
-     clench[k-3]=who.free[k-3]?clamp(max((k==3?1:-1)==arm?carry:0,max(furGrip[k-3],max(gait.pinch[k-3],grips[k-3]))),0,1):1;
+     clench[k-3]=who.free[k-3]?clamp(max((k==3?1:-1)==arm?carry:0,max(furGrip[k-3],max(Avatar.at.purse.clasps[k-3],max(gait.pinch[k-3],grips[k-3])))),0,1):1;
+     if(kit!=null&&kit.purse!=null)for(int j=0;j<3;j++){wrist(k-3,0,j==0?6.2f:j==1?10.2f:11.35f,0,stack.m_85850_(),chest);Avatar.at.purse.arm(k-3,j,knots[k-3]);}
      if(Avatar.at.palms!=null)palm(k-3,stack.m_85850_(),chest);
      if(kit!=null&&kit.rope!=null&&tie>0)knot(k-3,stack.m_85850_(),chest);
      if(Events.wearingStole()||shoulderLace||flow!=null)anchor(k-3,stack.m_85850_(),chest);
@@ -1204,6 +1211,7 @@ public final class FinestFashion {
     }finally{stack.m_85849_();}
    }
    if(kit!=null&&kit.rope!=null&&tie>0&&kit.rope.visible(Wardrobe.state())){if(Wardrobe.muff())muff(kit.rope.mesh,chest,buffers.m_6299_(kit.rope.cloth),light);else rope(kit.rope.mesh,chest,buffers.m_6299_(kit.rope.cloth),light);}
+   if(kit!=null&&kit.purse!=null)Avatar.at.purse.draw(Avatar.at,kit.purse,chest,buffers,light,this);
    if(flow!=null)for(var part:kit.parts)if(part.slot==Couture.HOOD&&part.visible(Wardrobe.state()))flow.hood(this,part,root,buffers.m_6299_(kit.solid),light);
    {
     stance(root,stride,move,who);
@@ -1259,6 +1267,7 @@ public final class FinestFashion {
     slim=kit!=null&&(kit.paired||kit.gala);block=true;
     if(kit!=null){for(var part:kit.parts)if(part.slot==slot&&!part.hidden&&part.visible(Wardrobe.state()))panel(slot,part.fist!=null?part.fist:part.mesh,stack.m_85850_(),hanging.m_85850_(),buffers.m_6299_(part.cloth),light,false,part);}
     else draw(slot,stack.m_85850_(),hanging.m_85850_(),buffers.m_6299_(Events.crimson?crimsonFabric:silk),light,false);
+    if(kit!=null&&kit.purse!=null)Avatar.at.purse.first(Avatar.at,kit.purse,stack.m_85850_(),slot==3?1:-1,buffers,light,partial,this);
    }finally{slim=block=false;stack.m_85849_();}
   }
   void draw(int slot,PoseStack.Pose pose,PoseStack.Pose base,VertexConsumer out,int light,boolean closed){
@@ -1338,7 +1347,8 @@ public final class FinestFashion {
    }
    float w=g.side+g.ride+g.chair;if(w<=0)return;
    float sx=x,sy=y,sz=z;
-   if(g.chair>0){sx=x*(1-.30f*s);sz=(z<0?z*.95f-1.4f*s:z*.55f);sy=11.6f+t*(z<0?.20f+.35f*clear(-z-7.5f,4):.16f)-.26f*out;}
+   if(g.chair>0&&!close&&shape!=null){lap(x,y,z,t,s);sx=lapX;sy=lapY;sz=lapZ;}
+   else if(g.chair>0){sx=x*(1-.30f*s);sz=(z<0?z*.95f-1.4f*s:z*.55f);sy=11.6f+t*(z<0?.20f+.35f*clear(-z-7.5f,4):.16f)-.26f*out;}
    else{
     // The cloth lies over saddle and croup, and falls at the flank where the legs are.
     boolean one=g.side>0;float front=clear(-z,5),wide=clamp(8.6f/max(3,g.brim),1,1.9f),shift=one?(4.2f+4.3f*front)*s:0;
@@ -1366,6 +1376,68 @@ public final class FinestFashion {
    float side=1-ease((abs(px)-7.6f-py*.33f)/2.6f),top=ease((py+8.4f)/7.2f),over=gait.wingsFrom+4.3f*(float)sqrt(1+gait.wingsOut*gait.wingsOut)+gait.wingsOut*max(-1,py)+.20f*z*16;
    float up=max(0,over-pz)*gait.wings*side*top/16;p.x+=rear.x*up;p.y+=rear.y*up;p.z+=rear.z*up;
   }
+  private static final int LANES=33;private static final float LANE=8.5f;
+  /** Where the legs are in this frame, for a wide skirt: how far each one reaches forwards and backwards at every half pixel of height, and how far it stands from the middle there. */
+  private float[][][] lanes=new float[2][2][LANES];private float[][] lanesX=new float[2][LANES];
+  private Gait.Shape shape;private boolean strides;
+  private void strides(Wardrobe kit,Actor who){
+   strides=false;shape=kit==null?null:Gait.Shape.of(Avatar.at);
+   if(kit==null||kit.close||gait==null||gait.side+gait.ride+gait.chair+gait.stream>.6f)return;strides=true;
+   for(int i=0;i<2;i++){
+    float[] a=limbs[i];float hx=a[9],hy=a[10],hz=a[11],kx=a[21],ky=a[22],kz=a[23],ax=a[33],ay=a[34],az=a[35];
+    for(int j=0;j<LANES;j++){
+     float y=LANE+j*.5f,x,z,R,slant;
+     if(y<ky){float f=clamp((y-hy)/max(.8f,ky-hy),0,1);x=mix(hx,kx,f);z=mix(hz,kz,f);R=mix(GIRTH[1],GIRTH[6],f);slant=(kz-hz)/max(1.2f,ky-hy);}
+     else{float f=clamp((y-ky)/max(.8f,ay-ky),0,1);x=mix(kx,ax,f);z=mix(kz,az,f);R=mix(GIRTH[6],GIRTH[11],f);slant=(az-kz)/max(1.2f,ay-ky);}
+     R=min(2.6f,R*(float)sqrt(1+slant*slant))+.30f;lanesX[i][j]=x;
+     // Above the hip and below the ankle there is less and less in the way.
+     float fade=.9f*max(0,hy-y)+.8f*max(0,y-ay),knee=1.75f*1.75f-(y-ky)*(y-ky),cap=knee>0?(float)sqrt(knee):-99;
+     lanes[0][i][j]=max(-z+R,-kz+cap)-fade;lanes[1][i][j]=max(z+R,kz+cap)-fade;
+    }
+   }
+  }
+  private float reach(float[][] lane,float x,float y){
+   float f=clamp((y-LANE)*2,0,LANES-1.001f),best=-99;int j=(int)f;f-=j;
+   for(int i=0;i<2;i++){
+    float d=abs(x-mix(lanesX[i][j],lanesX[i][j+1],f)),h=mix(lane[i][j],lane[i][j+1],f)-(d<1.2f?.18f*d*d:.26f+.43f*(d-1.2f))-(d>2.6f?.28f*(d-2.6f)*(d-2.6f):0);
+    if(i==0)best=h;else{float t=max(0,1.6f-abs(h-best));best=max(h,best)+t*t/6.4f;}
+   }
+   return best;
+  }
+  /** Lays a point of a wide skirt over the legs. (x, y, z) is its place on the standing figure, in pixels. All layers keep their order. */
+  private void giveWay(float x,float y,float z,Matrix4f in,Matrix4f base,Matrix3f normal){
+   if(y<10.6f)return;float r=(float)sqrt(x*x+z*z)+1e-3f,w=ease((abs(z)/r-.15f)/.35f)*ease((y-10.6f)/1.6f);if(w<=0)return;
+   int s=z<0?-1:1;float[][] lane=lanes[z<0?0:1];in.transformPosition(p);float gx=p.x*16,gy=p.y*16,a=s*p.z*16;
+   float h=reach(lane,gx,gy)+.55f*clamp(r-shape.core(y),0,3),d=h-a;if(d<=-1)return;
+   float t=max(0,1-abs(d)),up=(max(d,0)+t*t/4)*w;if(up<=.004f)return;
+   base.transformPosition(gx/16,gy/16,s*(a+up)/16,p);
+   // The surface is sheared, so its light changes with it while every fold stays.
+   float k=clamp(.5f+.5f*d,0,1)*w,dx=(reach(lane,gx+.3f,gy)-reach(lane,gx-.3f,gy))/.6f+gx/max(3,a),dy=(reach(lane,gx,gy+.3f)-reach(lane,gx,gy-.3f))/.6f-.42f;
+   base.transformDirection(1,0,0,joint);float l=1/joint.lengthSquared(),nx=(n.x*joint.x+n.y*joint.y+n.z*joint.z);base.transformDirection(0,1,0,joint);float ny=(n.x*joint.x+n.y*joint.y+n.z*joint.z);base.transformDirection(0,0,1,joint);float nz=(n.x*joint.x+n.y*joint.y+n.z*joint.z);
+   l=(float)sqrt(l);nx*=l;ny*=l;nz*=l;nx-=s*k*dx*nz;ny-=s*k*dy*nz;normal.transform(nx,ny,nz,n);if(n.lengthSquared()>1e-9f)n.normalize();
+  }
+  /** On a seat the front of the gown lies over both thighs, bends at the knees and falls before the shins. */
+  private void lap(float x,float y,float z,float t,float s){
+   float r=(float)sqrt(x*x+z*z)+1e-3f,deep=max(0,r-shape.core(y)),layer=deep<3?deep:3+3*(1-(float)exp((3-deep)/3)),on=ease((-z/r-.05f)/.55f),plate=metal?PLATED*ease(t/3):0;
+   // Beside and behind her it lies on the seat.
+   float bx=x*(1-.30f*s),bz=z*.55f,by=11.6f+.16f*t-.26f*clamp(r-(3.4f+.66f*t),-2.2f,3.2f)-.6f*plate;
+   if(on>0){
+    float[] a=limbs[0],b=limbs[1];float hz=.5f*(a[11]+b[11]),ky=.5f*(a[22]+b[22]),kz=.5f*(a[23]+b[23]),ay=.5f*(a[34]+b[34]),az=.5f*(a[35]+b[35]);
+    // Three straight pieces with the corner at the knee rounded off: from the waist over the thigh, down the shin, free fall.
+    float y0=9.6f,z0=-2.8f,y1=ky-2.35f,z1=kz-1.0f,y2=ay-.4f,z2=min(az-2.9f,kz-2.7f),l1=(float)sqrt((y1-y0)*(y1-y0)+(z1-z0)*(z1-z0)),l2=(float)sqrt((y2-y1)*(y2-y1)+(z2-z1)*(z2-z1)),dy1=(y1-y0)/l1,dz1=(z1-z0)/l1,dy2=(y2-y1)/l2,dz2=(z2-z1)/l2;
+    float u=t-l1,c=2.2f,m=u<=-c?0:u>=c?u:(u+c)*(u+c)/(4*c),q=t-m,turn=clamp((u+c)/(2*c),0,1),end=max(0,m-l2),py=y0+dy1*q+dy2*min(m,l2)+end,pz=z0+dz1*q+dz2*min(m,l2);
+    float ty=mix(dy1,mix(dy2,1,ease(end)),turn),tz=mix(dz1,dz2*(1-ease(end)),turn),tl=1/(float)sqrt(ty*ty+tz*tz);ty*=tl;tz*=tl;float off=.10f+layer*mix(.16f,.40f,ease(t/7))+plate;
+    // Out of the cloth is to the left of its way down.
+    py+=tz*off;pz-=ty*off;float half=min(r,4.7f+.10f*t+.3f*layer),px=x/r*half*1.12f;
+    // Between and beside the knees it sinks a little.
+    float gap=max(0,abs(px)-3.4f);py+=(1-turn)*.10f*gap*gap;pz+=turn*.07f*gap*gap;
+    bx=mix(bx,px,on);by=mix(by,py,on);bz=mix(bz,pz,on);
+   }
+   lapX=bx;lapY=by;lapZ=bz;
+  }
+  private float lapX,lapY,lapZ;
+  /** How far plates stand off the cloth of a seated wearer, whose folds are pressed together. */
+  private static final float PLATED=.42f;
   /** A close skirt is worn: the legs carry it. */
   private boolean close;
   /** Mean radius of a leg at a height, from the hip down, one value for each pixel. */
@@ -1453,7 +1525,7 @@ public final class FinestFashion {
     // In water and in the air it follows the feet, and a slow wave runs through it.
     gy+=fall;float wave=.05f*fall+.02f*max(0,y-14);gx+=stream*wave*(float)sin(gait.time*.19f-(gy)*.30f);gz+=stream*wave*(float)cos(gait.time*.23f-(gy)*.26f);
    }else if(fall>0){float on=gait.chair>0?3*(1-(float)exp(-fall/3)):fall;gy+=.66f*on;gz+=.30f*on;}
-   else if(seat<=0){float floor=23.97f-(gait==null?0:gait.sunk);if(gy>floor)gy=floor;}
+   else if(seat<=0){float floor=(lining?23.985f:23.90f)-(gait==null?0:gait.sunk);if(gy>floor)gy=floor;}
    base.transformPosition(gx/16,gy/16,gz/16,p);normal.transform(qx,qy,qz,other);if(other.lengthSquared()>1e-6f){other.normalize();n.x+=(other.x-n.x)*k;n.y+=(other.y-n.y)*k;n.z+=(other.z-n.z)*k;}n.normalize();
   }
   /** Bends one panel into its place. The result is left in temp. */
@@ -1470,15 +1542,23 @@ public final class FinestFashion {
    boolean draped=gait!=null&&gait.live&&(slot==5||slot==8||slot>=13&&slot<=15)&&gait.side+gait.ride+gait.chair+gait.stream>0;
    // On heels a wide skirt still reaches the floor.
    float taller=gait!=null&&!this.close&&(slot==5||slot==8||slot>=13&&slot<=15)?gait.heels-gait.sunk:0;
-   boolean legged=this.close&&(slot==5||slot==8||slot>=13&&slot<=15);Matrix4f ground=legged?baseMat.invert(new Matrix4f()):null;
+   boolean skirt=slot==5||slot==8||slot>=13&&slot<=15,legged=this.close&&skirt,yields=skirt&&strides&&!draped;Matrix4f ground=legged||yields?baseMat.invert(new Matrix4f()):null;
    if(legged){longCloth=Wardrobe.current!=null&&Wardrobe.current.cut>0;shoeless=longCloth&&gait!=null?Wardrobe.current.cut-gait.heels+gait.sunk:0;metal=custom!=null&&custom.component.startsWith("armor");}
-   lifted=legged&&longCloth&&gait!=null&&gait.live&&gait.side+gait.ride+gait.chair<.01f?(gait.heels-.12f)*(1-gait.stream):0;
-   BitSet lining=legged?mesh.lining():null;
+   lifted=legged&&longCloth&&gait!=null&&gait.live&&gait.side+gait.ride+gait.chair<.01f?(gait.heels-.12f)*(1-gait.stream):0;if(!legged)metal=skirt&&custom!=null&&custom.component.startsWith("armor");
+   BitSet lining=legged?mesh.lining():null;float lapped=draped&&!this.close&&shape!=null?ease(gait.chair):0;
    for(int i=0,j=0,t=0;j<v.length;i++,j+=8,t+=6){
     float x=v[j],y=v[j+1],z=v[j+2],w=mesh.weight[i];
     if(draped&&y>10.2f/16){
      float e=.35f,ax=v[j+5],ay=v[j+6],az=v[j+7];drape(x*16,y*16,z*16);float ox=fx,oy=fy,oz=fz;drape(x*16+e*ax,y*16+e*ay,z*16+e*az);
      float bx=fx-ox,by=fy-oy,bz=fz-oz,bl=1/(float)sqrt(bx*bx+by*by+bz*bz+1e-9f),k=ease((y*16-10.2f)/2.4f);
+     if(lapped>0){
+      // Cloth on a lap lies so close that a step out of it mostly leads along it. There two steps along the cloth tell where it faces.
+      boolean flat=abs(ay)<.8f;float ux=flat?-az:0,uy=flat?0:az,uz=flat?ax:-ay,ul=e/(float)sqrt(ux*ux+uy*uy+uz*uz+1e-9f);ux*=ul;uy*=ul;uz*=ul;float wx=(ay*uz-az*uy),wy=(az*ux-ax*uz),wz=(ax*uy-ay*ux);
+      drape(x*16+ux,y*16+uy,z*16+uz);float cx=fx,cy=fy,cz=fz;drape(x*16-ux,y*16-uy,z*16-uz);cx-=fx;cy-=fy;cz-=fz;
+      drape(x*16+wx,y*16+wy,z*16+wz);float dx=fx,dy=fy,dz=fz;drape(x*16-wx,y*16-wy,z*16-wz);dx-=fx;dy-=fy;dz-=fz;
+      float mx=cy*dz-cz*dy,my=cz*dx-cx*dz,mz=cx*dy-cy*dx,ml=mx*mx+my*my+mz*mz;
+      if(ml>1e-7f){ml=1/(float)sqrt(ml);bx=mix(bx*bl,mx*ml,lapped);by=mix(by*bl,my*ml,lapped);bz=mix(bz*bl,mz*ml,lapped);bl=1/(float)sqrt(bx*bx+by*by+bz*bz+1e-9f);}
+     }
      mat.transformPosition(ox/16,oy/16,oz/16,p);baseMat.transformPosition(ox/16,oy/16,oz/16,other);p.x+=(other.x-p.x)*k;p.y+=(other.y-p.y)*k;p.z+=(other.z-p.z)*k;
      nm.transform(bx*bl,by*bl,bz*bl,n);baseNormal.transform(bx*bl,by*bl,bz*bl,other);n.x+=(other.x-n.x)*k;n.y+=(other.y-n.y)*k;n.z+=(other.z-n.z)*k;float nl=n.x*n.x+n.y*n.y+n.z*n.z;if(nl<1e-6f)nm.transform(ax,ay,az,n);n.normalize();
      if(legged)follow(lining.get(i)?mesh.face:null,i*3,ease((y*16-10.2f)/2.4f),x*16,y*16,z*16,ax,ay,az,ground,baseMat,baseNormal);
@@ -1691,6 +1771,7 @@ public final class FinestFashion {
     }
     n.normalize();
     if(taller!=0){float e=taller*ease((v[j+1]*16-10.4f)/13.4f)/16;p.x+=baseMat.m10()*e;p.y+=baseMat.m11()*e;p.z+=baseMat.m12()*e;}
+    if(yields)giveWay(v[j]*16,v[j+1]*16,v[j+2]*16,ground,baseMat,baseNormal);
     if(legged)follow(lining.get(i)?mesh.face:null,i*3,min(1,w),v[j]*16,v[j+1]*16,v[j+2]*16,v[j+5],v[j+6],v[j+7],ground,baseMat,baseNormal);
     temp[t]=p.x;temp[t+1]=p.y;temp[t+2]=p.z;temp[t+3]=n.x;temp[t+4]=n.y;temp[t+5]=n.z;
    }
@@ -1714,6 +1795,8 @@ public final class FinestFashion {
   }
   /** The body part being drawn, or -1 for things held in a hand. */
   private void piece(VertexConsumer out,int slot){if(out instanceof Loom.Strand s)s.slot(slot);}
+  /** Room for the points of a mesh. */
+  float[] room(int n){if(temp.length<n)temp=new float[n];return temp;}
   void emit(Mesh mesh,VertexConsumer out,int light,float offset){
    if(out instanceof Loom.Strand s){s.mesh(mesh,temp,light,offset);return;}
    float[] v=mesh.v;

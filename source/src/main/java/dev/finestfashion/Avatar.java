@@ -30,6 +30,8 @@ final class Avatar {
     Gear gear=Gear.NONE,set;private Gear forged=Gear.NONE;private int seen=-1;
     /** Where animations and real armor are kept. */
     final Gait gait=new Gait();
+    /** Her handbag. */
+    final Purse purse=new Purse();
     Object last;
     /** Where the palms are and how they are turned, in the space of the figure, for figures that show things in their hands. */
     org.joml.Matrix4f[] palms;

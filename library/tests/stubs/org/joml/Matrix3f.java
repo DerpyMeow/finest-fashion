@@ -8,4 +8,8 @@ public class Matrix3f implements Matrix3fc{
   Vector3f[] c={new Vector3f().set(1,0,0),new Vector3f().set(0,1,0),new Vector3f().set(0,0,1)};for(var v:c)q.transform(v);
   for(int r=0;r<3*n;r+=n){float a=m[r],b=m[r+1],d=m[r+2];for(int k=0;k<3;k++)m[r+k]=a*c[k].x+b*c[k].y+d*c[k].z;}
  }
+ public Matrix3f rotate(Quaternionfc q){turn((Quaternionf)q);return this;}
+ public Matrix3f rotateX(float a){return rotate(new Quaternionf().rotationX(a));} public Matrix3f rotateZ(float a){return rotate(new Quaternionf().rotationZ(a));}
+ public Matrix3f rotationX(float a){m=new float[]{1,0,0, 0,1,0, 0,0,1};return rotateX(a);}
+ public Matrix3f scale(float x,float y,float z){for(int r=0;r<9;r+=3){m[r]*=x;m[r+1]*=y;m[r+2]*=z;}return this;}
 }

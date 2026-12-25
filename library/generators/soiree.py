@@ -44,7 +44,7 @@ def e_sleeve(side=1):
 def e_skirt(grand=0):
     S=S3(grand);slit=(.105,13.2,.105);top=9.55
     list(closed_skirt(S,top,S.hem,'fur','ivory',3.6,off=lambda t,y:.18+.05*sin(TAU*5*t+.7*y)+.04*sin(TAU*9*t-1.1*y),rows=39,cols=97,slit=slit));p=closed_skirt.p;yield from shaggy(p,'fur','tuft',3.6,1.25,.70)
-    n=outwards(p);q,m=beneath(p,n,.12);yield lit(q,'ivory',.52,n=-m)
+    n=outwards(p);q,m=beneath(p,n,.12+.30*ease((p[...,1]-18.6)/2.2)*np.interp(np.linspace(0,1,len(p)),(0,.88,1),(1.7,1.7,0))[:,None],.14);yield lit(q,'ivory',.52,n=-m)
     for e in (p[7:,0],p[7:,-1]):yield from fur(e,.34,'fur','tuft',5,8,out=unit(e*[1,0,1]),step=.5,reach=.5)
     yield from fur(p[-1]-n[-1]*.05,.40,'fur','tuft',9,8,out=n[-1],step=.55,reach=.5)
     k=np.linspace(0,1,5)[:,None];w=S.at(np.linspace(0,1,89)[None],9.45+.55*k,.26+.06*sin(pi*k));yield lit(w,'ivory',.55+.25*sin(pi*k),True)
@@ -75,13 +75,13 @@ def p_bodice():
     s=np.linspace(0,1,81)[None];k=np.linspace(0,1,41)[:,None];turn=-.27+.54*s;up=T4(turn)-.06;down=5.9-1.5*s**1.4+1.0*np.exp(-((s-.42)/.24)**2);q=TAU*(6.2*k**.9+.55*s*(1-k)+.10*sin(TAU*1.3*s+4*k));amp=(.35+.65*sin(pi*np.clip(s*1.02,0,1))**.6)*np.minimum(1,(1-k)/.10+.15);p=B4(turn,up+(down-up)*k,.17+.080*(.5+.5*pleat(q))*amp);yield lit(p,'satin',.52+.22*pleat(q)*amp*(.8+.2*sin(5*s+3*k))+.12*np.exp(-((s-.62)/.18)**2))
     yield from boned(B4,(.060,.130,.36,.43),lambda a:5.6 if abs(a)<.2 else 3.2,10.0,'satin',.13,.028);yield from backseams('satin',3.2,9.6,lines=(),surface=B4);yield from buttonrow('pearl',3.4,9.4,15,.18,.10)
 def p_skirt(grand=0):
-    S=S4(grand);fl=lambda t,y:.10+.42*ease((y-17.6)/6)*(.5+.5*pleat(TAU*9*t+.5*sin(TAU*2*t)))
+    S=S4(grand);fl=lambda t,y:.10+.42*ease((y-17.6)/6)*(.5+.5*pleat(TAU*9*t+.5*sin(TAU*2*t)))*(1-.88*ease((y-S.hem(t)+1.5)/1.3)) # The folds run out flat at the hem.
     yield from closed_skirt(S,9.3,S.hem,'satin','lining',None,off=fl,rows=51,cols=129,level_=lambda t,y:np.clip(p_level(t,np.minimum(y,17))+.24*ease((y-17.6)/5)*pleat(TAU*9*t+.5*sin(TAU*2*t)),.05,.97))
     # Ruching over the hips: folds that swing up to the right.
     t=np.linspace(-.5,.5,105)[None];y=np.linspace(9.2,14.2,53)[:,None];q=TAU*(y*1.55+1.15*cos(TAU*(t+.24))+.12*sin(TAU*3*t+.8*y)+.10*sin(TAU*5*t-y));w=(1-ease((y-13.0)/1.2))*ease((y-9.1)/.35);p=S.at(t,y+.10*sin(TAU*2*t),.13+.095*(.5+.5*pleat(q))*w*(.6+.4*sin(TAU*2*t+1.3*y)));yield lit(p,'satin',.53+.24*pleat(q)*w*(.65+.35*sin(TAU*2*t+1.3*y))+.12*cos(TAU*(t+.03)),True)
     # The long drape from her right hip.
     for j,(a0,a1,b0,b1,d,l) in enumerate(((-.235,-.175,-.335,-.115,.42,.62),(-.250,-.200,-.40,-.225,.38,.40))):
-        p=hang(lambda t,y,o:S.at(t,y,o+fl(t,y)-.10),lambda x:a0+(b0-a0)*x**1.1,lambda x:a1+(b1-a1)*x**1.1,10.1+.3*j,lambda q:S.hem(q)-(.25 if j else .9)-3.4*(1-j)*np.exp(-((q+.115)/.05)**2),4.5,d,l,.35,49,33,4+j,(.10,.10),.25);yield from drape_(p,'satin','lining',.60,rim=('hem','sides'))
+        p=hang(lambda t,y,o:S.at(t,y,o*(1-.74*ease((y-S.floor+S.bend+1.2)/3.2))+fl(t,y)-.10),lambda x:a0+(b0-a0)*x**1.1,lambda x:a1+(b1-a1)*x**1.1,10.1+.3*j,lambda q:S.hem(q)-(.25 if j else .9)-3.4*(1-j)*np.exp(-((q+.115)/.05)**2),4.5,d,l,.35,49,33,4+j,(.10,.10),.25);yield from drape_(p,'satin','lining',.60,rim=('hem','sides'))
     c,e,d,o=S.place(-76,10.25,.42);yield from rosette(c,o,.95,'satin',2.4,3,44,4)
 def p_yoke():
     t=np.linspace(-.5,.5,89)[None];k=np.linspace(0,1,13)[:,None];a=-.25+.10*cos(TAU*t);b=T4(t)+.12;yield from cloth(onbody(t,a+(b-a)*k,.10),'net',2.6,start=(.5,0),closed=True)

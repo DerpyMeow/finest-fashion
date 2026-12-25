@@ -33,7 +33,7 @@ final class Shade {
     void begin(){now.clear();}
     void wear(Mesh m,int slot,boolean sheer){
         // Fan, rope and legs move too freely to share shadows with the rest.
-        if(slot<0||slot==12||slot==Wardrobe.ROPE)return;
+        if(slot<0||slot==12||slot==Purse.SLOT||slot==Wardrobe.ROPE)return;
         now.putIfAbsent(m,new Worn(m,slot==3?1:slot==4?2:0,sheer));
     }
     /** Called once the outfit is collected. Starts or picks up the shadows of this combination. */

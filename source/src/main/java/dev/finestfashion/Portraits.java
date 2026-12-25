@@ -20,6 +20,8 @@ final class Portraits {
     private Portraits(){}
     static final int W=288,H=384,COLUMNS=7,ROWS=5,SIDE=2048,PAGES=4;
     /** Changes whenever pictures of older versions no longer fit. */
+    /** Height of the middle of a handbag on show. */
+    private static final float BAG=1.0f;
     private static final String EDITION="2.1-1";
     record Cell(int texture,float u0,float v0,float u1,float v1){
         /** A part of the picture, from 0 to 1. */
@@ -35,7 +37,7 @@ final class Portraits {
     private static final Map<String,String> names=new HashMap<>();
 
     private static String key(Look l){
-        String t=Composer.key(l)+(l.on(Look.FAN)?"f"+l.pose:"");
+        String t=Composer.key(l)+(l.on(Look.FAN)?"f"+l.pose:"")+(Purse.kind(l)==null||l.wood==3?"":"b"+l.carry+l.arm+(int)(l.strap*50+.5f));
         return names.computeIfAbsent(t,k->{try{var b=MessageDigest.getInstance("SHA-1").digest((EDITION+k).getBytes(StandardCharsets.UTF_8));var s=new StringBuilder();for(int i=0;i<12;i++)s.append(String.format("%02x",b[i]));return s.toString();}catch(Exception e){return Integer.toHexString(k.hashCode());}});
     }
     /** The picture of a look, or null while it is still to be painted. */
@@ -88,7 +90,7 @@ final class Portraits {
         RenderSystem.enableDepthTest();RenderSystem.depthFunc(GL11.GL_LEQUAL);RenderSystem.disableCull();
         RenderSystem.backupProjectionMatrix();RenderSystem.setProjectionMatrix(new Matrix4f().perspective(.30f,W/(float)H,.5f,20),VertexSorting.f_276450_);
         var stack=RenderSystem.getModelViewStack();stack.m_85836_();stack.m_166856_();RenderSystem.applyModelViewMatrix();
-        Matrix4f view=new Matrix4f().lookAt(0,1.42f,7.9f,0,1.09f,0,0,1,0);Matrix3f turn=new Matrix3f(view),back=new Matrix3f(RenderSystem.getInverseViewRotationMatrix());RenderSystem.setInverseViewRotationMatrix(new Matrix3f(turn).transpose());
+        boolean alone=sitter.avatar.look.wood==3;Matrix4f view=alone?new Matrix4f().lookAt(0,BAG+.17f,2.35f,0,BAG,0,0,1,0):new Matrix4f().lookAt(0,1.42f,7.9f,0,1.09f,0,0,1,0);Matrix3f turn=new Matrix3f(view),back=new Matrix3f(RenderSystem.getInverseViewRotationMatrix());RenderSystem.setInverseViewRotationMatrix(new Matrix3f(turn).transpose());
         float fog0=RenderSystem.getShaderFogStart(),fog1=RenderSystem.getShaderFogEnd();RenderSystem.setShaderFogStart(1e6f);RenderSystem.setShaderFogEnd(2e6f);
         try{
             RenderSystem.setShaderLights(turn.transform(new Vector3f(-.46f,.62f,.63f).normalize()),turn.transform(new Vector3f(.72f,.28f,.50f).normalize()));RenderSystem.setShaderColor(1,1,1,1);

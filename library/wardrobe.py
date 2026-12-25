@@ -81,9 +81,12 @@ def package(content,classes,dest,frozen=False):
     entries[directory+'index.txt']=''.join(i+'\n' for i in content).encode()
     entries[directory+'surfaces.txt']=''.join(f'{cloth} {name}\n' for name,(_,_,cloth,_) in content.items()).encode()
     entries[directory+'components.txt']=(components.classic(ROOT.parent/'source/src/main/resources/assets/finest_fashion/textures')+components.listing({k:v[3] for k,v in content.items()})).encode()
-    from generators import armory,chamber,figure,materials,renewal,timber
+    from generators import armory,chamber,figure,handbags,materials,renewal,timber
     shape,names=figure.encode();entries[directory+'figure.bin']=shape;entries[directory+'figure.png']=materials.encoded(figure.sheet())
     entries[directory+'surfaces.txt']+=(figure.letters()+' figure\n').encode();entries[directory+'components.txt']+=figure.listing(names).encode()
+    # Handbags belong to no outfit. Their cloths can be dyed like any other.
+    entries[directory+'handbags.bin'],names=handbags.encode();entries[directory+'handbags.png']=picture=materials.encoded(handbags.sheet());letters=handbags.letters()
+    entries[directory+'surfaces.txt']+=(letters+' handbags\n').encode();entries[directory+'components.txt']+=handbags.listing(names,components.tiles(picture,handbags.MATERIALS,letters)).encode()
     # New work on the two oldest gowns. It lies on their own pictures.
     entries[directory+'renewal.bin'],names=renewal.encode();entries[directory+'components.txt']+=renewal.listing(names).encode()
     entries.update(chamber.files(content))
@@ -170,6 +173,8 @@ def main():
             jobs+=[(launch,jar,cl,work/f'hair{i}','HairCheck',f'-Dshare={i}',f'-Dof=6') for i in range(6)]
             jobs+=[(launch,jar,cl,work/f'gait{i}','GaitCheck',f'-Dshare={i}',f'-Dof=6') for i in range(6)]
             jobs+=[(launch,jar,cl,work/f'armor{i}','ArmorCheck',f'-Dshare={i}',f'-Dof=6') for i in range(6)]
+            jobs+=[(launch,jar,cl,work/f'knee{i}','KneeCheck',f'-Dshare={i}',f'-Dof=6') for i in range(6)]
+            jobs+=[(launch,jar,cl,work/f'bag{i}','HandbagCheck',f'-Dshare={i}',f'-Dof=6') for i in range(6)]
             jobs+=[(launch,jar,cl,work/f'atelier{i}','AtelierCheck',f'-Dshare={i}/4') for i in range(4)]
             if 'winter' in content:jobs.append((launch,jar,cl,work/'winter','WinterWardrobeTest'))
             if 'rose' in content:jobs.append((launch,jar,cl,work/'rose','RoseCheck'))
