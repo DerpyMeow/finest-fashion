@@ -4,6 +4,7 @@ Every part takes first=<outfit id>. Nothing here is a recolour: the shapes come 
 from .tailor import *
 from . import couturiere as rc
 from .empress import skin as bare_skin,raised
+from .finish import boxpleat,tucks,flap
 
 # ---------------------------------------------------------------- cut
 ROWS=dict(
@@ -179,10 +180,17 @@ def skirt(grand=0,first='woodland'):
 def trimming(grand=0,first='woodland'):
     """Fur, cords and buttons on the coat skirt."""
     c=coat(first,grand);p=c.p;n=normals(p,False);n=n*np.sign((n*p*[1,0,1]).sum(-1,keepdims=True));low=p[-1]+n[-1]*.12
+    # Every coat has its fullness laid in deep pleats behind, and pockets with buttoned flaps on the hips.
+    piping=dict(woodland='cord',burgundy='jet',sovereign='lining',frost='metal',blossom=None)[first];wool=dict(sovereign='velvet').get(first,'wool');button='button' if first in('woodland','frost','blossom') else 'metal'
+    if first!='burgundy':
+        if first in('frost','blossom'):yield from tucks(c.at,.5,9.95,14.6 if first=='frost' else 13.6,9,.018,'wool')
+        else:
+            for a in (.5,.418,.582):yield from boxpleat(c.at,a,9.95,float(c.edge(a*360))-.55,.010,.036 if a==.5 else .027,'wool',piping if a==.5 else None,.26)
+        for s in (-1,1):q,e,d,o=c.place((.5+s*.028)*360,10.05,.22);yield from button_(q,(e,d,o),.24,button)
+    for s in (-1,1):yield from flap(c.place,s*62,11.3,17,1.35,wool,piping or 'inner',button,button_,.35*s)
     if first=='woodland':
         yield from furring(low[:-1]-[0,.10,0],.92,seed=2,step=.46,sides=9,fins=(-.5,.1,.8),reach=.30,rough=.10)
         yield from closure(c,[(12.2,9.75)]+[q for q in LINE[first] if q[1]>10],'cord','button',7,'cord','wool',.013,7,size=.32,n=73,wide=.04)
-        # Two pressed pleats behind, held by buttons.
     if first=='burgundy':
         # Fur borders the open fronts and meets at the hem.
         edge=np.concatenate([p[3:,0],p[-1,1:-1],p[3:,-1][::-1]]);o=np.concatenate([n[3:,0],n[-1,1:-1],n[3:,-1][::-1]]);L=np.r_[0,np.linalg.norm(np.diff(edge,axis=0),axis=1).cumsum()]/1.;r=np.interp(np.linspace(0,1,40),[0,.05,.25,.75,.95,1],[.28,.56,.80,.80,.56,.28]);yield from fur(edge+o*.12,r,seed=4,step=.46,sides=8,fins=(-.5,.1,.8),out=o)

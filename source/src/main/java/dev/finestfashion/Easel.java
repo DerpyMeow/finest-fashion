@@ -28,10 +28,22 @@ final class Easel {
         GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER,frame);GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER,target);
         GL30.glBlitFramebuffer(0,0,w,h,0,0,w,h,GL11.GL_COLOR_BUFFER_BIT,GL11.GL_NEAREST);
     }
+    /** The finished picture as a texture, for the mirror. */
+    int page;private int sheet;
+    boolean print(){
+        if(page==0){
+            page=com.mojang.blaze3d.platform.TextureUtil.generateTextureId();RenderSystem.bindTexture(page);GL11.glTexParameteri(GL11.GL_TEXTURE_2D,GL11.GL_TEXTURE_MIN_FILTER,GL11.GL_LINEAR);GL11.glTexParameteri(GL11.GL_TEXTURE_2D,GL11.GL_TEXTURE_MAG_FILTER,GL11.GL_LINEAR);
+            GL11.glTexParameteri(GL11.GL_TEXTURE_2D,GL11.GL_TEXTURE_WRAP_S,GL12.GL_CLAMP_TO_EDGE);GL11.glTexParameteri(GL11.GL_TEXTURE_2D,GL11.GL_TEXTURE_WRAP_T,GL12.GL_CLAMP_TO_EDGE);GL11.glTexImage2D(GL11.GL_TEXTURE_2D,0,GL11.GL_RGBA8,w,h,0,GL11.GL_RGBA,GL11.GL_UNSIGNED_BYTE,(java.nio.ByteBuffer)null);
+            sheet=GL30.glGenFramebuffers();GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER,sheet);GL30.glFramebufferTexture2D(GL30.GL_FRAMEBUFFER,GL30.GL_COLOR_ATTACHMENT0,GL11.GL_TEXTURE_2D,page,0);
+            if(GL30.glCheckFramebufferStatus(GL30.GL_FRAMEBUFFER)!=GL30.GL_FRAMEBUFFER_COMPLETE){close();window();return false;}
+        }
+        onto(sheet);window();return true;
+    }
     /** Back to the window of the game. */
     static void window(){Minecraft.m_91087_().m_91385_().m_83947_(true);}
     void close(){
         if(frame!=0){GL30.glDeleteFramebuffers(frame);GL30.glDeleteRenderbuffers(color);GL30.glDeleteRenderbuffers(depth);}
-        frame=color=depth=w=h=0;
+        if(page!=0){com.mojang.blaze3d.platform.TextureUtil.releaseTextureId(page);GL30.glDeleteFramebuffers(sheet);}
+        frame=color=depth=w=h=page=sheet=0;
     }
 }

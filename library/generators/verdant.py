@@ -3,6 +3,7 @@ from .coiffure import drawn_back
 from .tailor import *
 from . import couturiere as rc
 from .empress import skin as bare_skin,raised
+from .finish import pouf,heading
 
 G=Gown([[9.0,3.25,2.26,2.28],[9.7,3.45,2.42,2.65],[10.4,4.15,2.82,3.55],[11.3,5.30,3.50,4.70],[12.4,6.65,4.30,5.70],[13.8,8.05,5.20,6.70],[15.6,9.30,6.30,7.70],[17.8,10.45,7.40,8.80],[20.2,11.60,8.45,10.05],[22.2,12.40,9.15,11.00],[23.8,12.90,9.55,11.60]],tail=(.6,5.6),wide=(.5,.2,.4))
 HIP=(60,14.1)
@@ -13,6 +14,8 @@ def gap(y):
 
 # ---------------------------------------------------------------- jacket
 def bodice():
+    from .finish import backseams,buttonrow
+    yield from backseams('metal',1.8,9.2,off=.22,r=.028);yield from buttonrow('metal',1.9,8.9,9,.24,.14,'green')
     y=np.linspace(0,1,20)[:,None];shine=panels(.52,((.150,.105),(.255,.245),(.385,.440)),.20,.14)
     for lo,hi in ((-.25,0),(0,.25),(.25,.75)):
         if lo==.25:t=np.broadcast_to(np.linspace(.25,.75,65)[None],(20,65));h=1.0+8.8*y*np.ones((1,65))
@@ -46,7 +49,7 @@ def waist():
 def back():
     """The jacket ends behind in two short pleated tabs under a modest bow."""
     for s in (-1,1):
-        k=np.linspace(0,1,17)[None];t=np.linspace(0,1,7)[:,None];a=(180+s*(3+34*k))/360;p=G.surface(a,9.35+(2.0-.7*k)*t,.42+.13*t*pleat(TAU*3.5*k),0);p=shift(p,Cover(G,0).add(oversheets(0)[2]).at(p,2)*np.minimum(1,t*2)+.10*t)
+        k=np.linspace(0,1,17)[None];t=np.linspace(0,1,7)[:,None];a=(180+s*(3+34*k))/360;p=G.surface(a,9.35+(2.0-.7*k)*t,.42+.13*t*pleat(TAU*3.5*k),0);p=Cover(G,0).add(*oversheets(0)).rest(p,.22+.10*t*pleat(TAU*3.5*k),4)
         for name,m in twosided(p,'green',np.clip(.50+.20*pleat(TAU*3.5*k)*t+.08*t,0,1),.04):yield name,m
         yield 'metal',tube(p[-1]+unit(p[-1]*[1,0,1])*.03,.045,5)
     c=torso(.5,9.05,.40);yield from bigbow(c,frame([0,-.15,1]),1.9,.75,'stripe',.35,(-.2,-.2),(.35,.3),3,'green',.08,.35,(.30,.5,.42),((1.5,.45,.35),(1.4,.42,-.35)),n=17,rows=9)
@@ -88,7 +91,9 @@ def skirt(grand=0):
     """Green panels with corded steps above a broad hem of antique gold."""
     p=panelsheet(grand);yield from G.lined(p,'green','gold',base=.50,up=((.08,.4),),grand=grand);c=Cover(G,grand).add(p)
     lo,hi=opening(21.6),360-opening(21.6);yield from flounced(G,c,20.75,2.80,27,lo,hi,'gold',None,depth=.34,flare=.42,cols=175,rows=6,seed=5,ends=(0,0),wave=0,base=.54)
-    yield from stitched(p,'key',(10,15),(3,172),.05,(0,1),width=8.)
+    
+    # Three gold cords run round above the hem. They follow the cloth, so they never break.
+    for i,r in ((-2,.060),(-3,.038)):yield 'metal',uv(tube(c.rest(soften(p,1)[i,4:171],.07,1),r,5),None,(.45,.92))
     for e in (1,-1):
         i=np.arange(1,5) if e>0 else np.arange(173,169,-1);q=(p+normals(p,False)*.06)[2:-1,i].transpose(1,0,2)
         for k in (0,1,2):yield 'metal',tube(q[k],.05,4)
@@ -98,7 +103,7 @@ def oversheets(grand,_c={}):
     c=Cover(G,grand).add(panelsheet(grand));out=[]
     for s in (-1,1):
         L=[(s*7,10.2),(s*17,12.0),(s*32,14.2),(s*48,15.5),(s*HIP[0],15.9),(s*80,15.3),(s*104,14.6)];p,_=G.swag(min(s*7,s*104),max(s*7,s*104),9.62,sorted(L),[(s*HIP[0],HIP[1]-.3,10),(s*20,9.5,7),(s*92,9.6,7)],1.25,.95,69,17,20+s,grand,.95,(.03,.03),.08,tuck=.8,rest=1.0);p=soften(p,1);c.add(p);out.append(p)
-    p,_=G.swag(74,286,9.62,[(74,15.4),(96,16.2),(126,17.4),(154,18.2),(180,18.5),(206,18.2),(234,17.4),(264,16.2),(286,15.4)],[(84,11.0,12),(276,11.0,12),(180,9.3,14)],1.35,1.30,117,19,30,grand,.95,(.05,.05),.08,tuck=.8,rest=1.1);p=soften(shift(p,np.maximum(0,c.at(p,2)+.14-G.land(p,grand))*np.linspace(0,1,19)[:,None]**.6),1);c.add(p);out.append(p);_c[grand]=out;return out
+    p=pouf(G,74,286,9.62,[(74,15.4),(96,16.2),(126,17.4),(154,18.2),(180,18.5),(206,18.2),(234,17.4),(264,16.2),(286,15.4)],15,1.55,.50,30,grand,19,scallop=3);p=shift(p,np.maximum(0,c.at(p,2)+.14-G.land(p,grand))*np.linspace(0,1,19)[:,None]**.6);c.add(p);out.append(p);_c[grand]=out;return out
 def overskirt(grand=0):
     c=Cover(G,grand).add(panelsheet(grand),*oversheets(grand))
     for i,p in enumerate(oversheets(grand)):

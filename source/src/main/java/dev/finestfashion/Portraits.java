@@ -20,7 +20,7 @@ final class Portraits {
     private Portraits(){}
     static final int W=288,H=384,COLUMNS=7,ROWS=5,SIDE=2048,PAGES=4;
     /** Changes whenever pictures of older versions no longer fit. */
-    private static final String EDITION="2.0-1";
+    private static final String EDITION="2.1-1";
     record Cell(int texture,float u0,float v0,float u1,float v1){
         /** A part of the picture, from 0 to 1. */
         Cell crop(float a,float b,float c,float d){return new Cell(texture,u0+(u1-u0)*a,v0+(v1-v0)*b,u0+(u1-u0)*c,v0+(v1-v0)*d);}

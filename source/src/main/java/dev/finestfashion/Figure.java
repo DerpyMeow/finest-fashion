@@ -11,7 +11,7 @@ final class Figure {
     static final int IDLE=0,WALK=1,RUN=2,LEAP=3,GUARD=4,LOW=5,TURN=6;
     static final String[] ACTS={"Idle","Walk","Run","Leap","Guard","Crouch","Turn"};
     final Avatar avatar=new Avatar();
-    int act;float stride,swing,oldSwing,yaw,oldYaw;private float drop,height,oldHeight;private int rest;
+    int act;/** Blocks a tick while walking, or below zero for the pace of the game. */float pace=-1;float stride,swing,oldSwing,yaw,oldYaw;private float drop,height,oldHeight;private int rest;
     /** What the head looks at, in degrees. */
     float look,nod;
     /** A fixed pose of Gait while standing, a turned stand under the feet, and pictures of things in the hands. Only wooden figures use them. */
@@ -24,7 +24,7 @@ final class Figure {
 
     void tick(){
         avatar.gait.pose=act==IDLE?pose:0;Actor a=avatar.actor;a.age++;oldSwing=swing;oldYaw=yaw;oldHeight=height;
-        float v=act==WALK?.2158f:act==RUN||act==LEAP?.2806f:0;
+        float v=pace>=0?pace:act==WALK?.2158f:act==RUN||act==LEAP?.2806f:0;
         a.sprinting=act==RUN||act==LEAP;a.crouching=act==LOW;a.fighting=act==GUARD;if(act==TURN)yaw+=4.5f;a.yaw=yaw;
         double t=Math.toRadians(yaw);a.x-=Math.sin(t)*v;a.z+=Math.cos(t)*v;
         // Jumps as high and as long as the game does.

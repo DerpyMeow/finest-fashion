@@ -74,7 +74,11 @@ def blouse():
     chest=lathe([[-.75,1.92,1.81],[.17,2.25,2.01],[.61,3.63,2.08],[1.25,4.17,2.23],[2.45,4.19,2.34],[3.01,4.08,2.4]],42,.71)
     yield 'skin',chest
     yield 'skin',seal(chest,42,.95)
-    yield 'milk',lathe([[1.96,4.26,2.52],[3.4,4.27,2.63],[4.51,4.08,2.6],[6.52,3.48,2.26],[8.41,3.12,2.1],[9.82,3.49,2.27],[10.4,3.69,2.44]],46,.76,.024)
+    body=lathe([[1.96,4.26,2.52],[3.4,4.27,2.63],[4.51,4.08,2.6],[6.52,3.48,2.26],[8.41,3.12,2.1],[9.82,3.49,2.27],[10.4,3.69,2.44]],46,.76,.024)
+    yield 'milk',body
+    # Behind, the blouse is laced like the front.
+    from .finish import Relief,laced
+    yield from laced(Relief([body]),2.25,8.7,'milk','night','lacing','gold',(.022,.032),7,'gold',.66,.05,8,.034)
     # Raised scalloped linen collar and suspended circular locket.
     a,u=np.meshgrid(np.linspace(0,TAU,89),np.linspace(0,1,5))
     p=np.stack([2.43*sin(a),-.12+.76*u+.073*cos(22*a)*u,-2.24*cos(a)],2)
@@ -197,31 +201,19 @@ def over(train=0):
                         yield 'pool',tube(p[:,1],.045,5)
                 yield 'gold' if lining else 'pool',tube(p[-1],.045 if lining else .078,5)
 def cascade(train=0):
-    # One continuous panel per side with three folded returns. Each tuck flattens
-    # into the brocade along the upper edge and both ends of the drape.
+    """Three lengths of night blue silk hang from hip to back on each side, one over the other. Tassels follow every edge, bows hold the ends."""
+    from .finish import festoon3,tassels
+    from .atelier import bow,frame
+    from .core import unit
+    def on(turn,y,off):
+        a=TAU*np.asarray(turn,float);y=np.asarray(y,float);h=np.clip((y-9.42)/13.28,0,1);return shape(a,y,.234+.91*h+.33*sin(pi*h)*sin(4*abs(a)+.8*h)**2+off,train)
+    def at(turn,y,off):return on(np.array([[turn]]),np.array([[y]]),off)[0,0]
     for side in (-1,1):
-        u,t=np.meshgrid(np.linspace(0,1,47),np.linspace(0,1,40))
-        k=3*t
-        a=.94+.52*t+1.93*u-.35*t*u+.12*sin(pi*u)*sin(3.6*t)
-        fullness=sin(pi*u)**.61
-        top=9.67+1.09*u+1.61*sin(pi*u)
-        drop=8.65+1.07*u+1.32*sin(pi*u)
-        phase=TAU*k+.42*sin(3*pi*u+.3*t)-.22*u
-        flow=sin(pi*t)**.48*fullness
-        y=top+drop*t+flow*(.88*sin(phase-.87)+.19*sin(2*phase+.32)+.34*sin(TAU*3*u+.73*t))
-        h=np.clip((y-9.42)/13.28,0,1)
-        base=.234+.91*h+.33*sin(pi*h)*sin(4*a+.8*h)**2
-        edge=np.clip(u*9,0,1)*np.clip((1-u)*8,0,1)
-        d=base-.45+.65*edge+.34*fullness+.19*t
-        d+=flow*(.44*cos(phase-.84)+.16*sin(phase*2)+.16*cos(20*u+4*t))
-        d+=.102*sin(32*u+3*t)*fullness-.43*(1-t)**8-.46*t**12
-        p=shape(side*a,y,d,train)
-        yield 'night',grid(p,reverse=side<0)
-        # Darkened piping in the valley of each folded return.
-        for i in [9,22]:
-            yield 'ink',tube(p[i,3:-3],.028,5)
-        yield 'ink',tube(p[-1],.037,5)
-
+        lo,hi=(56,163) if side>0 else (-163,-56);yield from festoon3(on,((17.0,3.5),(13.9,3.6),(10.9,3.7)),lo,hi,'night',3.0,57,19,.54,'ink',5+side,.62,.24,.20)
+        for p in festoon3.edges:
+            yield 'gold',tube(p[-1]+unit(p[-1]*[1,0,1])*.05,.050,5);yield from tassels(p[-1,2:-2],'gold',.55,.62)
+        for d in (lo,hi):
+            for i,y in enumerate((17.1,14.0,11.0)):c=at(d/360,y,.62+.2*i);yield from bow(c,frame(unit(c*[1,0,1])),1.05-.08*i,.50,'ink',.24,((-.2,1.5,.13),(.28,1.9,.13)),.05,i,None,.2,11,4)
 def lace_tile(res,c):
     # Three scallops per repeat. Cutwork teardrops radiate from a stitched daisy.
     y,x=np.mgrid[:res,:res]/(res-1)

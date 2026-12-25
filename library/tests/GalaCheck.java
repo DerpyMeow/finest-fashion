@@ -80,7 +80,7 @@ public class GalaCheck extends WardrobeCheck.Scenario {
    rest(3);assert foreign==0&&sparks==0:"Foreign texture";if(!rud)assert silk==0;peak=Math.max(peak,frame()/4);
    p.crouch=true;rest(3);p.crouch=false;rest(1);
   }
-  assert peak<=(n==0?68000:n<3?65000:70000):id+" peak "+peak;
+  assert peak<=80000:id+" peak "+peak;
   for(int j=0;j<6;j++)if(((state()^START[n])>>j&1)!=0)press(keys[j]);
   assert frame()==plain;
   for(int grand=1;grand>=0;grand--){

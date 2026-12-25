@@ -32,7 +32,7 @@ public class PenelopeCheck extends WardrobeCheck.Scenario {
    for(int slot:new int[]{0,3,4,5,6,7,12,16,17})assert seen[slot]==1;
    assert seen[8]==3&&seen[9]==((bits&OUTER)!=0?2:0);
    frame();assert (alpha>0)==((bits&OUTER)!=0);
-   assert count/4<=65000;
+   assert count/4<=80000;
    p.crouch=true;step();frame();assert (alpha>0)==((bits&OUTER)!=0);p.crouch=false;step();
   }
   p.run=true;

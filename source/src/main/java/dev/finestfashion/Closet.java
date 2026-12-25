@@ -30,6 +30,7 @@ final class Closet {
         if(linked){Look l=trunk.look(trunk.worn);send(Mail.START,0,l==null?"":l.text());}else{ready=true;dress();}
     }
     static void tick(){
+        Salon.idle();
         if(wait>0&&--wait==0)write();
         for(var it=Avatar.others.entrySet().iterator();it.hasNext();){
             var e=it.next();var w=Minecraft.m_91087_().f_91073_;
@@ -77,11 +78,11 @@ final class Closet {
     static void cycle(int step){
         if(!ready)return;
         var list=trunk.rotation.stream().filter(k->k.equals("none")||trunk.has(k)).toList();var player=Minecraft.m_91087_().f_91074_;
-        if(list.isEmpty()){if(player!=null)player.m_5661_(Component.m_237115_("finest_fashion.rotation.empty"),true);return;}
+        if(list.isEmpty()){if(player!=null)Notice.show(null,Component.m_237115_("finest_fashion.rotation.empty").getString(),"Rotation");return;}
         int i=list.indexOf(trunk.worn.isEmpty()?"none":trunk.worn);
         i=i<0?(step>0?0:list.size()-1):Math.floorMod(i+step,list.size());
         Look l=trunk.look(list.get(i));wear(l);
-        if(player!=null)player.m_5661_(l==null?Component.m_237115_("finest_fashion.own_skin"):Component.m_237113_(l.name),true);
+        if(player!=null)Notice.show(l,l==null?Component.m_237115_("finest_fashion.own_skin").getString():l.name,l==null?"As you are":"Now wearing  ·  "+(i+1)+" of "+list.size());
     }
 
     // ------------------------------------------------------------------ the file

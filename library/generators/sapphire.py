@@ -13,6 +13,8 @@ def neckline(turn):
     """Square in front, on the shoulder at the side, shallow behind."""
     t=abs((np.asarray(turn)+.5)%1-.5);front=2.62-1.80*ease((t-.092)/.040);return np.where(t<.25,front,.82+.75*ease((t-.30)/.16))
 def bodice():
+    from .finish import backseams,buttonrow
+    yield from backseams('gold',2.7,9.5,off=.15);yield from buttonrow('gold',2.6,9.1,10,.17,.12,'velvet')
     y=np.linspace(0,1,18)[:,None]
     for k in (0,1):
         turn=np.linspace(-.25,.25,53)+.5*k;top=neckline(turn);m=grid(on(turn[None],top+(9.75-top)*y,.13));yield 'navy',m

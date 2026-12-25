@@ -217,6 +217,8 @@ def bow():
 
 def waistcoat():
     """Two pinstriped fronts crossing at the centre, with pointed hems and a clean back."""
+    from .finish import backseams,cinch
+    yield from cinch('crepe','gold',8.35);yield from backseams('crepe',6.2,9.5,((.10,.075),(.19,.15)),.19,.030)
     def top(X,z):
         return 6.02+np.where(z<0,.55*exp(-(X/1.5)**2),-.05)
     def hem(X,z):

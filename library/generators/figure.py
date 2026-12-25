@@ -201,7 +201,7 @@ def foot(off=0.):
     p=lathe([(y,w+off,d+off,d*.93+off,2.4,z) for y,z,w,d in smooth([(a,b,w,d) for a,b,w,d in c],18)],32);return tubed(dome(p,(0,23.97,-.8),2))
 def drawers():
     """Linen to above the knee, gathered into a lace edge with a ribbon."""
-    a=np.linspace(0,TAU,65)[None];y=np.linspace(10.9,16.1,26)[:,None];r=smooth(LEG,90);q=[np.interp(y,r[:,0],r[:,i]) for i in range(1,6)]
+    a=np.linspace(0,TAU,65)[None];y=np.linspace(11.9,16.1,22)[:,None];r=smooth(LEG,90);q=[np.interp(y,r[:,0],r[:,i]) for i in range(1,6)]
     off=.12+.34*bell(y-14.6,1.5)+.055*sin(18*a+sin(2*a))*(.3+.7*ease((y-12)/3));x,z=ring(a,q[0]+off,q[1]+off,q[2]+off,q[3],q[4]);p=np.stack((x,y+0*x,z),-1);yield 'linen',tubed(p)
     yield 'ribbon',tube(p[-1]+unit(p[-1]*[1,0,1])*.04,.07,6,closed=True)
     h=np.linspace(0,1,4)[:,None,None];w=unit(p[-1]*[1,0,1]);e=p[-1][None]+w[None]*(.10*h+.07*sin(24*a[0])[None,:,None]*h)+np.array([0,1,0])*(.62+.07*abs(sin(12*a[0]))[None,:,None])*h;yield 'lace',lift_uv(tubed(e),7)

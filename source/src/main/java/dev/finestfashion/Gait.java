@@ -61,6 +61,12 @@ final class Gait {
     private float fall,stair,oldStair;
     /** A fixed pose for a figure that stands still, or 0. */
     int pose;
+    /** Something a hand is asked to do: a goal like those of the poses, and how far the hand has turned to it. */
+    private final float[][] errand={null,null},reached=new float[2][5];private final float[] duty=new float[2],wasDuty=new float[2];
+    /** Leaning over something, in the unit of the pitch. */
+    float stoop;private float bent,wasBent;
+    void ask(int i,float... goal){if(duty[i]<=0&&goal!=null)reached[i]=goal.clone();errand[i]=goal;}
+    private void serve(){for(int i=0;i<2;i++){wasDuty[i]=duty[i];duty[i]=go(duty[i],errand[i]!=null,.17f,.14f);if(errand[i]!=null)for(int k=0;k<5;k++)reached[i][k]+=(errand[i][k]-reached[i][k])*.32f;}wasBent=bent;bent+=(stoop-bent)*.22f;}
     void play(int g){if(g==SALUTE){gesture=g;clock=0;}}
     boolean busy(){return gesture!=0;}
     private static float go(float a,boolean on,float up,float down){return max(0,min(1,a+(on?up:-down)));}
@@ -72,7 +78,7 @@ final class Gait {
         oldVisor=visor;
         boolean closed=l!=null&&(l.visor==1||l.visor==2&&calm<100);
         visor=max(0,min(1,visor+(closed?.13f:-.11f)));
-        advance(who,l);a.motion.runway=l!=null&&Atelier.on&&l.sprint==0;
+        serve();advance(who,l);a.motion.runway=l!=null&&Atelier.on&&l.sprint==0;
     }
     private float keepX,keepY,keepZ;
     /** Holds an arm of the model with its small change, for the arm itself and for the thing in its hand. */
@@ -203,7 +209,8 @@ final class Gait {
         pitch=rest*(.006f*breath-.012f)+pc*(walk*(.018f+.008f*c2)+run*s.lean*(.158f+.022f*c2)+gather*(.052f+.012f*c2))+air*(.05f-.10f*max(-.4f,min(.4f,up)))+jolt*.05f+fight*.055f+bow*.20f+climb*.04f+.05f*max(0,stairs)*walk;
         yawing=rest*.022f*look+side*.07f-pc*c*(walk*.082f*s.sway+run*.135f+gather*.070f)-spin*.16f*(rest+walk+run)+fight*.13f*(who.right?-1:1);
         roll=rest*.018f*lean-pc*n*(walk*.020f*s.sway+run*.030f)-spin*(.05f*walk+.11f*run);
-        nod=rest*(.018f+.010f*(float)sin(time*.083-.6))+run*.035f+bow*.30f+walk*.012f;
+        pitch+=mix(wasBent,bent,f);
+        nod=.35f*mix(wasBent,bent,f)+rest*(.018f+.010f*(float)sin(time*.083-.6))+run*.035f+bow*.30f+walk*.012f;
         glance=rest*.045f*slow(time,.0131,.0211)+pc*c*(walk*.012f+run*.018f);tip=rest*.025f*look+bow*.05f;
         // Now and then she smooths her skirt, puts a lock back, straightens a glove or looks about.
         int act=0;float e=0,go=0;
@@ -240,6 +247,8 @@ final class Gait {
             hx[i]=sumX*k;hy[i]=sumY*k;hz[i]=sumZ*k;pole[i]=sumP*k;poleBack[i]=sumB*k;
             // Off the cloth, as wide as the gown is there.
             if(folded<.99f&&sumW>0){float need=body.clear(hx[i],hy[i]+3*(bow+low),hz[i]),is=(float)sqrt(hx[i]*hx[i]+hz[i]*hz[i])+.001f,push=min(1.5f,max(0,need/is-1))*(1-min(1,folded+climb+lap));hx[i]*=1+push;hz[i]*=1+push;}
+            float task=ease(mix(wasDuty[i],duty[i],f));
+            if(task>0){float[] t=reached[i];if(total<=0){hx[i]=hand*5.9f;hy[i]=10;hz[i]=-.6f;pole[i]=.3f;poleBack[i]=.3f;}hx[i]=mix(hx[i],t[0],task);hy[i]=mix(hy[i],t[1],task);hz[i]=mix(hz[i],t[2],task);pole[i]=mix(pole[i],t[3],task);poleBack[i]=mix(poleBack[i],t[4],task);total=max(total,task);}
             // Nobody reaches further than the arm.
             float ex=hx[i]-hand*5.62f,ey=hy[i]-1.05f,ez=hz[i],far=(float)sqrt(ex*ex+ey*ey+ez*ez);
             if(far>9.75f){float r=9.75f/far;hx[i]=hand*5.62f+ex*r;hy[i]=1.05f+ey*r;hz[i]=ez*r;}

@@ -8,6 +8,8 @@ def on(turn,y,off):return raised(torso(np.asarray(turn),np.asarray(y,float),off)
 
 # ---------------------------------------------------------------- bodice
 def bodice():
+    from .finish import backseams,laced,onbody
+    yield from laced(onbody,2.1,9.0,'velvet','satin','silver','silver',(.020,.030),8,'silver',.70,.16,4,.034);yield from backseams('silver',1.7,9.4,((.125,.075),(.225,.160)),.16,.026)
     y=np.linspace(0,1,21)[:,None];shine=panels(.54,((.060,.022),(.150,.100),(.300,.330),(.390,.440)),.22,.16)
     for k in (0,1):
         t=np.linspace(-.25,.25,53)+.5*k;h=1.05+(9.55+.8*bell(TAU*t,.34)*(k==0)-1.05)*y;p=on(np.broadcast_to(t[None],h.shape),np.minimum(h,9.9),.14+.28*np.clip((h-9.2)/.8,0,1))+np.stack([0*h,np.maximum(0,h-9.9),0*h],-1);m=grid(p)

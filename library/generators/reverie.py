@@ -4,6 +4,7 @@ from .tailor import *
 from . import couturiere as rc,court
 from .accused import strand
 from .empress import skin as bare_skin
+from .finish import pouf,heading
 
 G=Gown([[9.0,3.25,2.26,2.26],[9.7,3.45,2.42,2.60],[10.4,4.10,2.80,3.55],[11.3,5.15,3.45,4.90],[12.4,6.50,4.25,6.05],[13.8,8.10,5.20,7.00],[15.6,9.60,6.35,7.95],[17.8,10.95,7.50,9.05],[20.2,12.15,8.55,10.30],[22.2,12.95,9.20,11.20],[23.8,13.45,9.60,11.80]],tail=(.8,8.6),wide=(.55,.25,.4))
 FLOWERS=(('ivorybloom',.92,PEONY),('bluebloom',.70,BUD),('blushbloom',.62,BUD),('ivorybloom',.62,DAISY),('bluebloom',.86,PEONY),('ivorybloom',.52,BUD))
@@ -68,8 +69,9 @@ def bustle(grand=0):
     p,_=G.fall(100,262,11.0,[(100,19.6),(128,21.6),(158,22.9),(190,23.3),(222,22.6),(246,21.0),(262,18.9)],10,.85,.70,113,17,40,grand,(.07,.07),.45,.5,.35,rise=.35);p=shift(p,np.maximum(0,c.at(p,2)+.12-G.land(p,grand)));yield from G.lined(p,'satin','veilcloth',base=.58,up=((.08,.35),(.2,.6)),grand=grand)
     yield from hemlace(G,c,p,'lace',9.,1.1);c.add(p)
     for lo,hi,L,hips,l,d,s,m in ((84,276,[(84,14.4),(108,16.2),(140,17.7),(176,18.5),(212,17.9),(250,16.0),(276,13.9)],[(100,10.9,11),(262,10.6,11),(182,9.4,12)],1.65,1.25,44,'satin'),(98,264,[(98,12.0),(120,13.6),(150,14.8),(184,15.3),(220,14.6),(246,13.2),(264,11.6)],[(108,9.7,11),(256,9.7,11),(182,9.2,12)],1.75,.85,45,'satin')):
-        p,_=G.swag(lo,hi,9.62,L,hips,l,d,109,15,s,grand,1.15,(.05,.05),.08,tuck=.9,rest=1.6);p=shift(p,np.maximum(0,c.at(p,1)+.10-G.land(p,grand))*np.linspace(0,1,15)[:,None]**.5);yield from G.lined(p,m,'veilcloth',base=.58,grand=grand,gap=.30)
+        p=pouf(G,lo,hi,9.62,L,15 if s==44 else 13,l*(.95 if s==44 else .80),.40,s,grand,18,scallop=4 if s==44 else 3);p=shift(p,np.maximum(0,c.at(p,2)+.12-G.land(p,grand))*np.linspace(0,1,18)[:,None]**.5);yield from G.lined(p,m,'veilcloth',base=.58,grand=grand,gap=.30)
         yield from hemlace(G,c,p,'lace',7.6,1.25);c.add(p)
+    yield from heading(G,c,96,266,26,'satin',grand=grand)
 def garlands(grand=0):
     c=Cover(G,grand).add(*sheets(grand))
     yield from garland(c,[(58,10.3),(46,12.0),(26,13.8),(6,15.9),(-4,18.2),(10,20.4),(34,21.6)],20,FLOWERS,'ivorybloom','silver',.60,50,.18,(1.05,.92),1.15)

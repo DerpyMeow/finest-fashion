@@ -10,6 +10,8 @@ SPOT=57;DROP=15.4   # Where each hip drape is caught up: degrees from the front,
 def neckline(turn):
     a=TAU*np.asarray(turn);return 2.72+.22*bell(sin(a),.20)*(cos(a)>0)-.12*bell(abs(sin(a))-.55,.30)*(cos(a)>0)+.55*ease((.1-cos(a))/1.1)
 def bodice():
+    from .finish import backseams,laced
+    yield from laced(torso,3.6,8.9,'brocade','aqua','satin','silver',(.018,.028),6,'silver',.66,.16,6,.040);yield from backseams('silver',3.6,9.3,((.110,.066),(.205,.150)),.15,.026)
     y=np.linspace(0,1,17)[:,None]
     for k in (0,1):
         turn=np.linspace(-.25,.25,49)+.5*k;top=neckline(turn)+1.15;low=9.45+.55*bell(TAU*turn,.35)*(k==0);m=grid(torso(turn[None],np.minimum(top+(low-top)*y,9.9),.13+.22*np.clip((top+(low-top)*y-9.2)/.8,0,1)));yield 'brocade',m

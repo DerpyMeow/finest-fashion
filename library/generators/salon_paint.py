@@ -204,6 +204,65 @@ def tapestry(n=1024):
     for k in range(40):
         q=(k+.5)/40*4;e=int(q);f=(q-e)*n;p=[(f,.032*n),(n-.032*n,f),(n-f,n-.032*n),(.032*n,n-f)][e];c.rose(*p,13,('#c58084','#dfaaa2')[k%2],k+400)
     img=mix(c.i,rgb('#b08a4a'),step(.003-np.abs(d-.062),.002)+step(.003-np.abs(d-.004),.002));return img*(.90+.12*(np.sin(TAU*x*256)*.5+.5)*(np.sin(TAU*y*300)*.5+.5))[...,None]
+# ---------------------------------------------------------------------- the workshop
+def iron(n=N):
+    x,y=plane(n);h=noise(n,5,40)*.5+noise(n,9,140)*.35;img=flat('#3a3431',n)*light(h,.6)[...,None]*(.86+.22*h[...,None]);return np.clip(img,0,1)
+def leather(n=N):
+    h=noise(n,14,60)*.6+noise(n,15,150)*.5;return np.clip(flat('#7a4a2e',n)*light(h,1.1)[...,None]*(.80+.30*h[...,None]),0,1)
+def bolts(n=N):
+    """Rolls of cloth on a shelf, seen from the end: five rows of eight."""
+    img=flat('#2c1d14',n);Y,X=np.mgrid[0:n,0:n]+.5;g=np.random.default_rng(12);tones=['#a4545c','#d9c2a0','#6b7f9e','#7d6a86','#e6dcc8','#5f7a62','#b98a4e','#8c3f4a','#c7a7a4','#4e5a74','#efe6d6','#93a08a']
+    w=n/8;h=n/5
+    for j in range(5):
+        for i in range(8):
+            cx=(i+.5)*w+g.uniform(-2,2);cy=(j+1)*h-w*.50-3;c=rgb(tones[g.integers(len(tones))]);rr=np.hypot(X-cx,Y-cy);r=w*.47;ring=.82+.18*np.cos(rr*1.55+.35*np.arctan2(Y-cy,X-cx))
+            img=mix(img,c*ring[...,None]*(1.1-.30*(Y-cy+r)[...,None]/(2*r)),step(r-rr,1.4));img=mix(img,rgb('#b99a6a')*.8,step(r*.20-rr,1.2));img=mix(img,rgb('#241710'),step(r*.10-rr,1.2))
+            # A second roll leans on the gap above.
+            if j%2==0 and i<7:
+                cx2=cx+w*.5;cy2=cy-w*.78;c=rgb(tones[g.integers(len(tones))]);rr=np.hypot(X-cx2,Y-cy2);r=w*.36;img=mix(img,c*(.82+.18*np.cos(rr*1.7))[...,None],step(r-rr,1.4));img=mix(img,rgb('#b99a6a')*.75,step(r*.22-rr,1.2))
+        img=mix(img,rgb('#5a3b26'),step(3.2-np.abs(Y-(j+1)*h+1.5),1.))
+    return img
+def swatches(n=N):
+    """Samples of cloth with pinked edges, pinned in rows on linen."""
+    x,y=plane(n);img=flat('#e4d8c2',n)*(.93+.07*np.sin(TAU*x*170)*np.sin(TAU*y*170))[...,None];Y,X=np.mgrid[0:n,0:n]+.5;g=np.random.default_rng(3);tones=['#8f3f4d','#d6a9a6','#5d7193','#cdb98c','#6d8268','#7a5d86','#e9dfcf','#a9683e','#39465f','#b78a94','#c9d3dc','#42352f']
+    for j in range(5):
+        for i in range(6):
+            cx=(i+.5)*n/6+g.uniform(-3,3);cy=(j+.5)*n/5+g.uniform(-3,3);w=n/6*.40;h=n/5*.40;a=g.uniform(-.05,.05);u=(X-cx)*np.cos(a)+(Y-cy)*np.sin(a);v=-(X-cx)*np.sin(a)+(Y-cy)*np.cos(a);zig=2.2*np.abs((u/6)%2-1);zag=2.2*np.abs((v/6)%2-1);d=np.minimum(w-zag-np.abs(u),h-zig-np.abs(v))
+            c=rgb(tones[(j*6+i*5+j)%12]);k=(j+i)%4;pat={0:np.sin(u*.9)*np.sin(v*.9)*.10,1:np.sign(np.sin(u*.42))*.09,2:.12*np.exp(-((np.hypot((u%22)-11,(v%22)-11)-4)/1.6)**2),3:.08*np.sin((u+v)*.5)}[k]
+            img=mix(img,img*.72,step(d+5,4)*.7);img=mix(img,np.clip(c*(1+pat)[...,None],0,1),step(d,1.4));img=mix(img,rgb('#d9b45c'),step(3.2-np.hypot(X-cx,Y-cy+h*.82),1.2))
+    return img
+def pattern(n=N):
+    """A paper pattern: cutting lines, notches, notes in pencil."""
+    x,y=plane(n);c=Canvas(flat('#dcc79b',n)*(.94+.08*noise(n,8,60))[...,None]);q=lambda *p:np.array(p)*n
+    for pts,w in (([(.10,.08),(.34,.08),(.40,.20),(.37,.34),(.45,.62),(.44,.92),(.06,.92),(.08,.55),(.05,.30),(.10,.08)],1.5),([(.55,.10),(.80,.06),(.93,.16),(.88,.40),(.95,.90),(.58,.94),(.62,.52),(.55,.10)],1.5),([(.14,.14),(.31,.14),(.36,.22),(.335,.35),(.41,.62),(.40,.88),(.10,.88),(.12,.55),(.09,.30),(.14,.14)],.7)):
+        t=np.array(pts)*n;c.line(t,w,'#5b4028',.9)
+    for a,b in (((.22,.2),(.22,.84)),((.74,.14),(.76,.86)),((.12,.55),(.41,.55))):
+        p,r=q(*a),q(*b)
+        for k in np.linspace(0,.96,24):c.line([p+(r-p)*k,p+(r-p)*(k+.02)],.8,'#8c3a3f',.9)
+    g=np.random.default_rng(5)
+    for k in range(9):
+        a=q(g.uniform(.14,.7),g.uniform(.2,.8));t=np.linspace(0,1,14);c.line(np.stack((a[0]+t*46,a[1]+2.6*np.sin(t*31+k)),1),.6,'#4c3a2a',.75)
+    return c.i*(1-.10*np.exp(-((x-.5)/.006)**2)-.08*np.exp(-((y-.5)/.006)**2))[...,None]
+def hatbox(n=N):
+    x,y=plane(n);s=np.cos(TAU*x*10);img=mix(flat('#efe3cd',n),flat('#c98f93',n),step(s,.18));c=Canvas(img)
+    for i in range(5):
+        for j in range(5):c.rose((i+.5)*n/5,(j+.5)*n/5+((i%2)*.5-.25)*n/10,15,('#a8505b','#f1ddd0')[(i+j)%2],i*7+j)
+    return c.i
+def brick(n=N):
+    x,y=plane(n);row=np.floor(y*8);u=(x*4+.5*(row%2))%1;v=(y*8)%1;g=np.random.default_rng(6);tone=g.uniform(.80,1.14,(8,5));k=tone[row.astype(int),(np.floor(x*4+.5*(row%2))%4).astype(int)];d=np.minimum(np.minimum(u,1-u)/4,np.minimum(v,1-v)/8);h=noise(n,3,60)*.4+noise(n,4,160)*.4
+    img=flat('#8f5a48',n)*k[...,None]*light(h*.6+ease(d/.012)*1.2,1.)[...,None]*(.86+.2*h[...,None]);return np.clip(mix(img,flat('#b9a893',n)*(.8+.2*h[...,None]),step(.0055-d,.003)),0,1)
+def ledger(n=N):
+    """Fashion plates: four little ladies in frames of ink."""
+    x,y=plane(n);c=Canvas(flat('#efe4cc',n)*(.95+.06*noise(n,2,50))[...,None])
+    for k,(col,dark) in enumerate((('#b4656e','#6d2f3b'),('#6d84a8','#33456a'),('#7f9474','#41543a'),('#a986b0','#5b3d66'))):
+        ox=(k%2)*n/2;oy=(k//2)*n/2;w=n/2;P=lambda a,b:(ox+a*w,oy+b*w)
+        c.line([P(.06,.05),P(.94,.05),P(.94,.95),P(.06,.95),P(.06,.05)],.9,'#7b6243',.9)
+        for t in np.linspace(-1,1,13):c.line([P(.5+.05*t,.42),P(.5+.17*t,.60),P(.5+.27*t,.86)],4.2,rgb(col)*(1.0-.16*np.cos(t*9)),.95)
+        for t in np.linspace(-1,1,5):c.line([P(.5+.085*t,.235),P(.5+.045*t,.42)],3.8,rgb(dark),.95)
+        for s in(-1,1):c.line([P(.5+s*.085,.25),P(.5+s*.17,.36),P(.5+s*.08,.44)],3.2,rgb(dark),.95)
+        c.line([P(.5,.16),P(.5,.23)],2.8,'#e6bfa4');c.dot(*P(.5,.135),9,'#e6bfa4');c.dot(*P(.5,.108),10,'#5b3a28');c.line([P(.40,.10),P(.60,.09)],2.6,rgb(dark));c.line([P(.25,.90),P(.75,.90)],.8,'#7b6243',.8)
+    return c.i
+WORK=('iron','leather','bolts','swatches','pattern','hatbox','brick','ledger')
 NAMES=('plaster','damask','oak','walnut','parquet','velvet','gilt','stone','window','painting','marble','linen','books','blooms','small','cream')
 def job(name):
     if name=='oak':return wood()
@@ -211,9 +270,10 @@ def job(name):
     if name=='cream':return velvet('#e9dcc4',9)
     return globals()[name]()
 def sheet():
-    """3072 x 2048: sixteen tiles, the rug and the tapestry."""
+    """4096 x 2048: sixteen tiles, the rug and the tapestry, eight tiles of the workshop."""
     from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(8) as pool:got=dict(zip(NAMES+('rug','tapestry'),pool.map(job,NAMES+('rug','tapestry'))))
-    out=np.zeros((2048,3072,3))
+    with ProcessPoolExecutor(8) as pool:got=dict(zip(NAMES+('rug','tapestry')+WORK,pool.map(job,NAMES+('rug','tapestry')+WORK)))
+    out=np.zeros((2048,4096,3))
+    for k,n in enumerate(WORK):out[k//2*N:k//2*N+N,3072+k%2*N:3072+k%2*N+N]=got[n]
     for k,n in enumerate(NAMES):out[k//4*N:k//4*N+N,k%4*N:k%4*N+N]=got[n]
-    out[:1024,2048:]=got['rug'];out[1024:,2048:]=got['tapestry'];return (np.clip(out,0,1)*255+.5).astype(np.uint8)
+    out[:1024,2048:3072]=got['rug'];out[1024:,2048:3072]=got['tapestry'];return (np.clip(out,0,1)*255+.5).astype(np.uint8)

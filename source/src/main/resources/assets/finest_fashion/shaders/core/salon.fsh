@@ -1,6 +1,11 @@
 #version 150
 
 uniform sampler2D Sampler0;
+uniform sampler2D Sampler1;
+uniform vec4 Clip;
+uniform vec2 Frame;
+uniform float Fade;
+uniform float Glass;
 uniform vec3 Eye;
 uniform float Clock;
 uniform vec3 Day;
@@ -22,10 +27,14 @@ out vec4 fragColor;
 const int MATTE = 0, POLISH = 1, GILT = 2, MARBLE = 3, VELVET = 4, FLAME = 5, PANE = 6, EMBER = 7, MIRROR = 8, PETAL = 9;
 
 vec4 pick(vec2 shift) {
-    vec2 size = tile < 16 ? vec2(1.0 / 6.0, 0.25) : vec2(1.0 / 3.0, 0.5);
-    vec2 base = tile < 16 ? vec2(float(tile & 3), float(tile >> 2)) * size : vec2(2.0 / 3.0, tile == 16 ? 0.0 : 0.5);
+    // The gowns on the racks have a sheet of their own.
+    if (tile == 26) { return texture(Sampler0, place); }
+    bool large = tile == 16 || tile == 17;
+    vec2 size = large ? vec2(0.25, 0.5) : vec2(0.125, 0.25);
+    int far = tile - 18;
+    vec2 base = tile < 16 ? vec2(float(tile & 3), float(tile >> 2)) * size : large ? vec2(0.5, tile == 16 ? 0.0 : 0.5) : vec2(0.75 + 0.125 * float(far & 1), 0.25 * float(far >> 1));
     vec2 dx = dFdx(place), dy = dFdy(place);
-    float n = tile < 16 ? 512.0 : 1024.0;
+    float n = large ? 1024.0 : 512.0;
     float level = clamp(0.5 * log2(max(dot(dx, dx), dot(dy, dy)) * n * n), 0.0, 4.0);
     float rim = 0.5 * exp2(level) / n;
     vec2 at = clamp(fract(place + shift), rim, 1.0 - rim);
@@ -41,6 +50,9 @@ vec3 room(vec3 r) {
     return c + Wax * smoothstep(0.93, 1.0, dot(r, normalize(vec3(0.0, 0.95, -0.3)))) * 0.8;
 }
 void main() {
+    if (dot(Clip.xyz, spot) + Clip.w < 0.0) { discard; }
+    // What stands between her and whoever looks at her thins out grain by grain.
+    if (Fade < 0.999 && fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) > Fade) { discard; }
     vec3 v = normalize(Eye - spot);
     vec3 n = normalize(facing);
     if (dot(n, v) < 0.0) { n = -n; }
@@ -61,7 +73,7 @@ void main() {
     vec3 fall = day + fire + wax + Air * (0.25 + 0.75 * light.a);
     vec3 color = paint * fall;
     float edge = 1.0 - max(dot(n, v), 0.0);
-    vec3 toWindow = normalize(vec3(spot.x < 0.0 ? -2.35 : 2.35, 2.1, -4.7) - spot), toFire = normalize(vec3(4.4, 0.3, 0.1) - spot), toWax = normalize(vec3(0.0, 3.2, -1.55) - spot);
+    vec3 toWindow = normalize(vec3(spot.x < 0.0 ? -4.05 : 4.05, 2.4, -6.0) - spot), toFire = normalize(vec3(5.8, 0.3, 0.1) - spot), toWax = normalize(vec3(0.0, 3.8, -1.55) - spot);
     if (kind == PANE) {
         color = paint * Sky * 1.7;
     } else if (kind == EMBER) {
@@ -71,6 +83,13 @@ void main() {
         vec3 r = reflect(-v, normalize(n + (grain - 0.65) * 0.25));
         color = paint * (fall * 0.55 + room(r) * 1.9) + vec3(1.0, 0.86, 0.60) * (shine(n, toWindow, v, 60.0) * day * 0.8 + shine(n, toFire, v, 40.0) * fire + shine(n, toWax, v, 50.0) * wax * 0.9);
     } else if (kind == MIRROR) {
+        if (Glass > 0.5) {
+            // Old silvered glass: the room itself, a little warmer, softer and darker towards the rim.
+            vec2 at = gl_FragCoord.xy / Frame, e = 0.7 / Frame;
+            vec3 seen = (texture(Sampler1, at + e).rgb + texture(Sampler1, at - e).rgb + texture(Sampler1, at + vec2(e.x, -e.y)).rgb + texture(Sampler1, at + vec2(-e.x, e.y)).rgb) * 0.25;
+            fragColor = vec4(seen * vec3(0.955, 0.950, 0.925) + vec3(0.018, 0.016, 0.012) + 0.10 * pow(edge, 4.0), 1.0);
+            return;
+        }
         color = room(reflect(-v, n)) * vec3(0.95, 0.97, 1.0) * 0.95 + paint * fall * 0.25;
     } else if (kind == POLISH || kind == MARBLE) {
         float gloss = kind == MARBLE ? 0.16 : 0.10 + 0.22 * grain;

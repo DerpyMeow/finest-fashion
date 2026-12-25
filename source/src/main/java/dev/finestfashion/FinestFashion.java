@@ -1322,9 +1322,9 @@ public final class FinestFashion {
     float a=one?sx:abs(sx),hang=clear(a-4.7f,3.0f),flat=11.95f+.045f*t-.24f*out;
     if(sz>4)flat-=.10f*(sz-4);
     // Over the knee.
-    float knee=one?(sx-3.4f)/3.4f:(a-3.6f)/2.6f,lap=(sz+4.0f)/3.0f;flat-=(one?2.3f:1.5f)*s*hump((float)sqrt(knee*knee+lap*lap)*.8f);
-    float down=12.1f+.92f*max(0,t-1.5f);if(down>20)down=20+2.9f*(1-(float)exp((20-down)/2.9f));sy=mix(flat,down,hang);
-    if(a>4.7f){float side=4.7f+(a-4.7f)*.62f+.20f*out*hang;side=max(side,mix(4.7f,8.1f,clear(a-4.7f,2.2f))*min(1,.55f+t*.06f));sx=one||sx>0?side:-side;}
+    float knee=one?(sx-3.4f)/3.4f:(a-5.2f)/3.6f,lap=(sz+(one?4.0f:4.4f))/(one?3.0f:3.4f),over=s*hump((float)sqrt(knee*knee+lap*lap)*.8f);flat-=(one?2.3f:2.9f)*over;
+    float down=12.1f+.92f*max(0,t-1.5f);if(down>20)down=20+2.9f*(1-(float)exp((20-down)/2.9f));sy=mix(flat,down,hang)-(one?0:1.6f*over*hang);
+    if(a>4.7f){float side=4.7f+(a-4.7f)*.62f+.20f*out*hang;side=max(side,mix(4.7f,8.1f,clear(a-4.7f,2.2f))*min(1,.55f+t*.06f));if(!one)side+=1.5f*over*hang;sx=one||sx>0?side:-side;}
    }
    float k=w*clear(t,2.6f);fx=mix(fx,sx,k);fy=mix(fy,sy,k);fz=mix(fz,sz,k);
   }

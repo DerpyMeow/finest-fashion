@@ -119,7 +119,7 @@ final class Body {
         add(out,dyes,"leg",SKIN,skin);if(!shoes)add(out,dyes,"foot",SKIN,skin);
         if(!bare){
             Integer own=Couturier.HOSE.get(gown);int tile=kind==null?own!=null?SHEER:SILK:switch(kind){case "sheer"->SHEER;case "net"->NET;case "wool"->WOOL;default->SILK;};
-            int color=h!=null&&h.dye.containsKey(SILK)?h.dye.get(SILK):own!=null&&kind==null?own:"net".equals(kind)?0x2a2326:"sheer".equals(kind)?0x3a3033:"wool".equals(kind)?0xd9cdbb:hose(l);
+            int color=h!=null&&h.dye.containsKey(SILK)?h.dye.get(SILK):hue(l,kind);
             // Sheer cloth lets the skin show through. That is cheaper and calmer as one mixed color than as a second glass layer.
             if(tile==SHEER)color=mix(skin,color,.55f);
             add(out,dyes,close||tile==SHEER?"tights":"stocking",tile,color);if(!shoes)add(out,dyes,"stocking_foot",tile,color);
@@ -158,6 +158,10 @@ final class Body {
         Mesh r=m.retile(1);for(int i=0,j=0;i<n;i++,j+=8)for(int k=0;k<3;k++)r.v[j+k]-=v[j+5+k]*d[i]/16;
         return r.only(quads);
     }
+    /** The color of the stockings before anybody dyes them. */
+    static int hue(Look l,String kind){Integer own=Couturier.HOSE.get(l.source("skirt"));return own!=null&&kind==null?own:"net".equals(kind)?0x2a2326:"sheer".equals(kind)?0x3a3033:"wool".equals(kind)?0xd9cdbb:hose(l);}
+    /** Whether stockings are worn at all, chosen or as the gown has them. */
+    static boolean hosed(Look l){var h=l.piece("hosiery");String kind=h==null||h.from==null?null:h.from,gown=l.source("skirt");return !Look.NONE.equals(kind)&&(kind!=null||!plain(gown)||Couturier.HOSE.containsKey(gown));}
     /** Dark gowns came with dark legs, bright ones with bright legs. The color of the old pair decides. */
     static int hose(Look l){
         String from=l.source("shoes");if(from==null)from=l.base;var c=kit(from,Composer.whole(from)).hose;
