@@ -1360,7 +1360,9 @@ public final class FinestFashion {
    * and below the knee it hangs. Whatever is left to the wind comes from the usual motion. At the end no leg stands in the cloth.
    * The point is in p and n, in the space of the camera. (x, y, z) is its place on the standing figure, in pixels.
    */
-  private boolean longCloth,topCloth;
+  private boolean longCloth;
+  /** How much lower she stands than the skirt was cut for, pixels. */
+  private float shoeless;
   private void follow(float x,float y,float z,float nx,float ny,float nz,Matrix4f in,Matrix4f base,Matrix3f normal){
    if(y<10.4f)return;
    // In a side saddle and on a chair a long narrow skirt stays round both legs. Wide cloth is gathered to them, and what trails falls from the hem.
@@ -1415,6 +1417,8 @@ public final class FinestFashion {
      to*=1-ease((to-need*1.75f)/(need*.9f));gx+=wx*to;gy+=wy*to;gz+=wz*to;
     }
    }
+   // On flat shoes a gown cut for heels is taken up along its whole length, so the train keeps its thickness.
+   if(shoeless!=0&&seat<=0)gy-=shoeless*ease((y-10.4f)/13.2f);
    if(stream>0){
     // In water and in the air it follows the feet, and a slow wave runs through it.
     gy+=fall;float wave=.05f*fall+.02f*max(0,y-14);gx+=stream*wave*(float)sin(gait.time*.19f-(gy)*.30f);gz+=stream*wave*(float)cos(gait.time*.23f-(gy)*.26f);
@@ -1437,7 +1441,7 @@ public final class FinestFashion {
    // On heels a wide skirt still reaches the floor.
    float taller=gait!=null&&!this.close&&(slot==5||slot==8||slot>=13&&slot<=15)?gait.heels:0;
    boolean legged=this.close&&(slot==5||slot==8||slot>=13&&slot<=15);Matrix4f ground=legged?new Matrix4f(baseMat).invert():null;
-   if(legged){longCloth=false;topCloth=slot==8;for(int j=1;j<v.length;j+=8)if(v[j]>21.5f/16){longCloth=true;break;}}
+   if(legged){longCloth=Wardrobe.current!=null&&Wardrobe.current.cut>0;shoeless=longCloth&&gait!=null?Wardrobe.current.cut-gait.heels:0;}
    for(int i=0,j=0,t=0;j<v.length;i++,j+=8,t+=6){
     float x=v[j],y=v[j+1],z=v[j+2],w=mesh.weight[i];
     if(draped&&y>10.2f/16){
@@ -1605,7 +1609,7 @@ public final class FinestFashion {
        dx=mix(dx,tx*inv,rear);
        dy=mix(dy,ty*inv,rear);
        dz=mix(dz,tz*inv,rear);
-       dy=min(dy,(1.484f-y)*inv);
+       dy=min(dy,(1.484f+(legged?max(0,shoeless)/16:0)-y)*inv);
        yawAmount=mix(yawAmount,yaw,rear);
        tilt=pitch*rear;
       }

@@ -42,6 +42,8 @@ final class Wardrobe {
     int flags,pose;
     int replace;
     boolean fur,winter,slim,couture,empress,paired,gala,waves,styled,coat,bouquet;
+    /** A close skirt to the floor is cut for heels of this height, in pixels. */
+    float cut;
     /** The skirt is cut close or short, so the legs carry it. */
     boolean close;
     /** Put together from parts of several outfits, or recoloured. Its parts are all worn, whatever the switches say. */
@@ -122,7 +124,7 @@ final class Wardrobe {
     Wardrobe(String id){
         this.id=id;
         winter="winter".equals(id);slim="accused".equals(id);empress="empress".equals(id);paired="couturiere".equals(id);
-        waves="porcelain".equals(id);styled=STYLED.contains(id);coat=COATS.contains(id);gala=coat||GOWNS.contains(id);close=Couturier.SLENDER.contains(id);bouquet=BOUQUETS.contains(id);coat|=bouquet;
+        waves="porcelain".equals(id);styled=STYLED.contains(id);coat=COATS.contains(id);gala=coat||GOWNS.contains(id);close=Couturier.SLENDER.contains(id);cut=Couturier.COLUMNS.contains(id)?Couturier.HEELS.get(id):0;bouquet=BOUQUETS.contains(id);coat|=bouquet;
         if(!id.matches("[a-z][a-z0-9_]{0,39}"))throw new IllegalArgumentException(id);
         try(var in=new DataInputStream(read(id+".bin"))){
             int format=in.readInt();if(format!=0x52573031&&format!=0x52573032)throw new IOException("Invalid data for "+id);
@@ -152,7 +154,7 @@ final class Wardrobe {
     }
     /** The same outfit for another figure. Meshes and pictures are shared, motion and switches are not. */
     private Wardrobe(Wardrobe w){
-        close=w.close;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;bouquet=w.bouquet;
+        close=w.close;cut=w.cut;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;bouquet=w.bouquet;
         composed=w.composed;lace=w.lace;stoleCloth=w.stoleCloth;stoleMesh=w.stoleMesh;capelet=w.capelet;solid=w.solid;transparent=w.transparent;largest=w.largest;
         parts=new Part[w.parts.length];Part cord=null;
         for(int i=0;i<parts.length;i++){parts[i]=new Part(w.parts[i],w.parts[i].mesh,w.parts[i].cloth,false);if(w.parts[i]==w.rope)cord=parts[i];}

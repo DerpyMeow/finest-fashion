@@ -11,6 +11,8 @@ final class Couturier {
     static final Map<String,Integer> HOSE=Map.of("maison",0xe6bc9c,"olive",0x6a4a3e,"camellia",0xb98a68,"ermine",0xe6c4ae);
     /** Outfits whose tights carry small pearls. */
     static final Set<String> PEARLED=Set.of("olive");
+    /** Close skirts that reach the floor. */
+    static final Set<String> COLUMNS=Set.of("ermine","peony","glacier","gobelin","chapel","swan","organza");
     /** Height of the heels an outfit has, in pixels of the model. */
     static final Map<String,Float> HEELS=Map.of("maison",1.2f,"olive",1.2f,"ermine",1.2f,"peony",1.2f,"camellia",.8f,"glacier",1.2f,"gobelin",1.2f,"chapel",1.2f,"swan",.8f,"organza",1.2f);
     /** Boots of armor are flat. */
