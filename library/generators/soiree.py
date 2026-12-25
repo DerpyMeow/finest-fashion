@@ -123,7 +123,8 @@ def g_chains():
     for y,z in ((1.9,.15),(2.8,.18),(3.7,.22)):c,e,d,o=place(onbody,180,y,.20);yield from jewel(c,o,z,'silver','sapphire')
     for s in (-1,1):yield from links(np.array([[s*2.2,-.05,.4],[s*3.2,.35,.35],[s*4.55,1.35,.1]]),'silver',.11,.62,.02,seg=5)
 def g_skirt(grand=0):
-    S=S6(0);S.train=.8;yield from closed_skirt(S,9.6,S.hem,'aqua','lining',None,off=lambda t,y:.08+.16*(.5+.5*pleat(TAU*15*t))*ease((y-11)/7),rows=29,cols=97,level_=lambda t,y:.64+.20*pleat(TAU*15*t)*ease((y-10)/4)-.10*ease((y-17)/8)+.12*np.exp(-(t/.08)**2))
+    S=S6(0);S.train=.8;back=lambda t:ease((abs((np.asarray(t,float)+.5)%1-.5)-.17)/.05)  # Under the chiffon it lies flat.
+    yield from closed_skirt(S,9.6,S.hem,'aqua','lining',None,off=lambda t,y:.08-.08*back(t)*ease((y-9.8)/.6)+.16*(1-.8*back(t))*(.5+.5*pleat(TAU*15*t))*ease((y-11)/7),rows=29,cols=97,level_=lambda t,y:.64+.20*pleat(TAU*15*t)*ease((y-10)/4)-.10*ease((y-17)/8)+.12*np.exp(-(t/.08)**2))
     # Silver ornament down the panel.
     for i,y in enumerate(np.linspace(10.7,21.6,8)):
         c,e,d,o=S.place(0,y,.30);z=.46-.030*i
@@ -132,7 +133,7 @@ def g_skirt(grand=0):
 def g_over(grand=0):
     """Chiffon from the sides to the train, paler above and deep blue at the hem."""
     S=S6(grand);fade=lambda n:np.interp(np.linspace(0,1,n)[:,None],[0,.45,1],[1.18,1.0,.62])
-    p=hang(S.at,lambda x:.145-.030*x,lambda x:.855+.030*x,9.7,lambda q:S.hem(q)-.10,17,.42,.30,.12,121,27,3,(.02,.02),.35);yield from drape_(p,'chiffon','chiffon',.62,.06,rim=('hem',),fade=fade(27))
+    p=hang(S.at,lambda x:.145-.030*x,lambda x:.855+.030*x,9.7,lambda q:S.hem(q)-.10,17,.42,.30,.12,121,27,3,(.02,.02),.35,keep=.10);yield from drape_(p,'chiffon','chiffon',.62,.06,rim=('hem',),fade=fade(27))
     for s in (-1,1):
         # Falls of chiffon that turn back from the opening, one behind the other.
         for j,(a,b,reach,off) in enumerate(((.142,.118,.085,.62),(.175,.158,.090,.86),(.215,.210,.095,.95),(.27,.285,.10,.85))):

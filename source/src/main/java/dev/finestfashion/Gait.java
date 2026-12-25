@@ -391,7 +391,34 @@ final class Gait {
                     if(y<9.6f)s.high[k]=max(s.high[k],r);if(y>8.8f)s.low[k]=max(s.low[k],r);
                 }
             }
-            s.fold(w);s.core(w);known.put(w.parts,s);return s;
+            s.fold(w);s.core(w);s.rail(w);known.put(w.parts,s);return s;
+        }
+        /** The middle of the train behind her as a curve, one point for each pixel of y + z from 12 on, and the same curve when the train streams along her legs. */
+        private static final int RAIL=54;private final float[] railY=new float[RAIL],railZ=new float[RAIL],flowY=new float[RAIL],flowZ=new float[RAIL],bend=new float[RAIL];
+        /** Whether anything trails at all. */
+        boolean trained;
+        private void rail(Wardrobe w){
+            float[] best=new float[RAIL];Arrays.fill(best,-99);
+            for(var p:w.parts){
+                if(p.slot!=5&&p.slot!=8||p.component.startsWith("armor")||!p.visible(w.flags))continue;float[] v=p.mesh.v;
+                for(int j=0;j<v.length;j+=8){float x=v[j]*16,y=v[j+1]*16,z=v[j+2]*16;if(abs(x)>2.6f||z<0||y<11)continue;int k=(int)round(y+z-12);if(k>=0&&k<RAIL&&z-y>best[k]){best[k]=z-y;railY[k]=y;railZ[k]=z;}}
+            }
+            int last=-1;for(int k=0;k<RAIL;k++)if(best[k]>-98)last=k;if(last<8)return;trained=railZ[last]>7.5f;
+            for(int k=0;k<RAIL;k++)if(best[k]<-98){int a=k-1,b=k+1;while(b<=last&&best[b]<-98)b++;
+                if(a<0){int f=0;while(best[f]<-98)f++;railY[k]=12+k-3;railZ[k]=3;}
+                else if(b>last){railY[k]=railY[a];railZ[k]=railZ[a]+1;}
+                else{float f=1f/(b-a);railY[k]=railY[a]+(railY[b]-railY[a])*f;railZ[k]=railZ[a]+(railZ[b]-railZ[a])*f;}}
+            for(int n=0;n<5;n++){float[] y=railY.clone(),z=railZ.clone();for(int k=1;k<RAIL-1;k++){railY[k]=.25f*y[k-1]+.5f*y[k]+.25f*y[k+1];railZ[k]=.25f*z[k-1]+.5f*z[k]+.25f*z[k+1];}}
+            flowY[0]=railY[0];flowZ[0]=railZ[0];
+            for(int k=0;k<RAIL;k++){
+                int a=max(0,k-1),b=min(RAIL-1,k+1);float ty=max(.02f,railY[b]-railY[a]),tz=railZ[b]-railZ[a],is=(float)atan2(tz,ty),to=is<.10f?is:.10f-.05f*(is-.10f);bend[k]=is-to;
+                if(k>0){float dy=railY[k]-railY[k-1],dz=railZ[k]-railZ[k-1],l=(float)sqrt(dy*dy+dz*dz),m=.5f*(bend[k]+bend[k-1]),c=(float)cos(m),s=(float)sin(m);flowY[k]=flowY[k-1]+dy*c+dz*s;flowZ[k]=flowZ[k-1]+dz*c-dy*s;}
+            }
+        }
+        /** Where a point of the standing skirt lies when the train streams: y, z, and by how much the cloth has turned. Every layer keeps its distance. */
+        void stream(float y,float z,float[] to){
+            float f=max(0,min(RAIL-1.01f,y+z-12));int k=(int)f;f-=k;float a=bend[k]+(bend[k+1]-bend[k])*f,c=(float)cos(a),s=(float)sin(a),ry=railY[k]+(railY[k+1]-railY[k])*f,rz=railZ[k]+(railZ[k+1]-railZ[k])*f,oy=y-ry,oz=z-rz;
+            to[0]=flowY[k]+(flowY[k+1]-flowY[k])*f+oy*c+oz*s;to[1]=flowZ[k]+(flowZ[k+1]-flowZ[k])*f+oz*c-oy*s;to[2]=a;
         }
         /** Vanilla wings start one pixel behind the back and go out a little more than a quarter. */
         float wingsFrom=1,wingsOut=.268f;

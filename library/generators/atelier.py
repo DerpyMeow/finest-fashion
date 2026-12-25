@@ -194,7 +194,12 @@ class Gown:
         v=shade(p,closed,base);n=normals(p,closed);k=len(p)-1;down=unit(p[-1]-p[-2]);flat=unit(p*[1,0,1])
         back=[p[-1]+down*.05-n[-1]*.05,p[-1]+down*.02-n[-1]*gap*.8];light=[v[-1],np.full(p.shape[1],inner)]
         for w,g in up:
-            r=k*(1-w);i=int(r);f=r-i;j=min(i+1,k);back.append(p[i]*(1-f)+p[j]*f-flat[i]*g);light.append(np.full(p.shape[1],inner-.5*w))
+            r=k*(1-w);i=int(r);f=r-i;j=min(i+1,k);at=p[i]*(1-f)+p[j]*f;here=self.land(at[None],grand)[0]
+            # Folds have steep sides. The lining runs behind the lowest fold near by, or it would come out through the next one.
+            m=np.pad(here,2,mode="wrap" if closed else "edge");low=np.min([m[x:x+len(here)] for x in range(5)],0);off=here-low+np.minimum(g,np.maximum(.03,.6*low))
+            # At an open side it lies against the cloth.
+            if not closed:e=np.minimum(np.arange(len(here)),np.arange(len(here))[::-1]);off=np.minimum(off,np.array([.03,.12])[np.minimum(e,1)]+99*(e>1))
+            back.append(at-flat[i]*off[:,None]);light.append(np.full(p.shape[1],inner-.5*w))
         back=np.array(back);back=shift(back,np.maximum(0,.02-self.land(back,grand)));light=np.array(light)
         def close(q):return np.concatenate([q,q[:,:1]],1) if closed else q
         if lining is None:sheets=[(mat,np.concatenate([p,back]),np.concatenate([v,light]))]

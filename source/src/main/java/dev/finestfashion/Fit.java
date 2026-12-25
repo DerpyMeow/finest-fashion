@@ -49,6 +49,15 @@ final class Fit {
                 }
             }
         }
+        /** Lays a smooth sheet over the field. It rests on every peak and spans what lies between. */
+        void cover(int rounds){
+            float[] need=a.clone();
+            for(;rounds>0;rounds--){
+                float[] s=a.clone();
+                for(int h=0;h<rows;h++){int o=h*turns,up=h>0?turns:0,down=h<rows-1?turns:0;
+                    for(int t=0;t<turns;t++){int i=o+t;a[i]=Math.max(need[i],.3f*s[i]+.175f*(s[t+1<turns?i+1:o]+s[t>0?i-1:o+turns-1]+s[i-up]+s[i+down]));}}
+            }
+        }
         /** Evens the field out without ever going below what is needed by much. */
         void soften(int rounds){
             if(spare==null)spare=new float[a.length];
@@ -171,21 +180,34 @@ final class Fit {
                 if(!foreign.isEmpty()){
                     Field under=new Field(120,110,-3,.3f),inner=new Field(120,110,-3,.3f),push=new Field(120,110,-3,.3f);
                     for(Part p:foreign)trace(under,p.mesh);
-                    under.grow(2);under.soften(1);
+                    under.grow(2);
                     // The inside of this layer, as the smallest distance.
                     Arrays.fill(inner.a,-99);
                     for(int i:mine){Mesh m=out.get(i).mesh;for(int j=0;j<m.v.length;j+=8){float x=m.v[j]*16,y=m.v[j+1]*16,z=m.v[j+2]*16;inner.most(x,y,z,-(float)Math.sqrt(x*x+z*z));}}
-                    for(int i=0;i<push.a.length;i++)if(inner.a[i]>-99&&under.a[i]>0)push.a[i]=Math.max(0,Math.min(5,under.a[i]+.22f+inner.a[i]));
-                    push.grow(2);push.soften(5);
+                    for(int i=0;i<push.a.length;i++)if(inner.a[i]>-99&&under.a[i]>0)push.a[i]=Math.max(0,Math.min(12,under.a[i]+.22f+inner.a[i]));
+                    // Near the floor a train runs away from the body, and distances from it say nothing. There the measure from above its bend goes on.
+                    int bend=(int)((21.6f+3)/.3f)*120;for(int i=bend+120;i<push.a.length;i++)push.a[i]=push.a[bend+i%120];
+                    push.grow(2);push.cover(9);
                     for(int i:mine){Part p=out.get(i);Part q=new Part(p,pushed(p.mesh,push),p.cloth,true);q.component=p.component;moved.put(q,origin.containsKey(p)?origin.get(p):moved.get(p));out.set(i,q);}
                 }
                 for(Part p:out)if(round(p)&&layer.contains(p.component))below.add(p);
             }
         }
+        level(l,out,origin,list);
         hat(l,out,origin);
         if(l.measured)measure(l,out);
         moved.clear();
         return out;
+    }
+    /** A train cut for high heels would lie in the ground on a wide gown. There it is taken up along its whole length, as a tailor would. */
+    private static void level(Look l,List<Part> list,Map<Part,String> origin,List<Part> old){
+        String skirt=l.source("skirt");if(skirt!=null&&Couturier.COLUMNS.contains(skirt))return;
+        for(int i=0;i<list.size();i++){
+            Part p=list.get(i);if(p.slot!=5&&p.slot!=8)continue;String s=from(p,origin,old);if(s==null||!Couturier.COLUMNS.contains(s))continue;
+            Mesh r=p.mesh.retile(1);float up=Couturier.HEELS.getOrDefault(s,0f)/16;
+            for(int j=1;j<r.v.length;j+=8)r.v[j]-=up*ease((r.v[j]*16-10.4f)/13.2f);
+            replace(list,i,r);
+        }
     }
     static boolean locked(Look l,Part p){var c=l.piece(p.component);return c!=null&&c.locked;}
     /** What lies over what on each part of the body, in the thorough fit. */
@@ -274,10 +296,12 @@ final class Fit {
     private static final Map<Part,String> moved=new IdentityHashMap<>();
     private static String from(Part p,Map<Part,String> origin,List<Part> list){String s=origin.get(p);return s!=null?s:moved.get(p);}
     private static Mesh pushed(Mesh m,Field push){
-        Mesh r=m.retile(1);
+        Mesh r=m.retile(1);var lining=m.lining();
         for(int j=0;j<r.v.length;j+=8){
             float x=r.v[j]*16,y=r.v[j+1]*16,z=r.v[j+2]*16,d=(float)Math.sqrt(x*x+z*z);if(d<.05f)continue;
-            float k=push.at(push.turn(x,z),y)/d/16;r.v[j]+=x*k;r.v[j+2]+=z*k;
+            // The lining has wider meshes. Where both are let out it stays a little further in, so it never comes through its own cloth.
+            float s=push.at(push.turn(x,z),y);if(lining.get(j/8))s-=.26f*Math.min(1,s*2);
+            float k=s/d/16;r.v[j]+=x*k;r.v[j+2]+=z*k;
         }
         return r;
     }

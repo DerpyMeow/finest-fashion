@@ -463,7 +463,7 @@ public final class FinestFashion {
     d.p=new Vector3f();d.n=new Vector3f();d.other=new Vector3f();d.armPoint=new Vector3f();d.armNormal=new Vector3f();
     if(arm){d.upper=upper.clone();d.lower=lower.clone();}
     d.temp=out;d.woven=true;
-    d.joint=new Vector3f();d.limbs=new float[][]{limbs[0].clone(),limbs[1].clone()};d.hips=new Matrix4f(hips);
+    d.joint=new Vector3f();d.flow=new float[3];d.limbs=new float[][]{limbs[0].clone(),limbs[1].clone()};d.hips=new Matrix4f(hips);
     if(strides){d.lanes=new float[2][2][];d.lanesX=new float[][]{lanesX[0].clone(),lanesX[1].clone()};for(int i=0;i<4;i++)d.lanes[i/2][i%2]=lanes[i/2][i%2].clone();}
     return d;
    }catch(CloneNotSupportedException e){throw new AssertionError(e);}
@@ -1342,8 +1342,9 @@ public final class FinestFashion {
    float r=(float)sqrt(x*x+z*z),out=clamp(r-(3.4f+.66f*t),-2.2f,3.2f),s=clear(t,6);
    if(g.stream>0){
     // Water and wind draw the cloth along the legs. A slow wave runs through it.
-    float k=g.stream*ease(t/9),tight=1-.46f*k,wave=k*(.55f+.05f*t);
-    fx=x*tight+wave*(float)sin(g.time*.24f-y*.42f+z*.2f);fz=(z>0?z*(1-.60f*k):z*tight)+wave*.7f*(float)cos(g.time*.21f-y*.37f);
+    // It never gets narrower than the legs and the stretched feet, and what hangs further out stays further out.
+    float k=g.stream*ease(t/9),wave=k*(.55f+.05f*t),room=mix(3.5f,4.3f,ease((y-18)/4)),tight=1-k*(.46f+.14f*max(0,z/(r+1e-4f))),f=r<=room?1:(room+(r-room)*tight)/r;
+    fx=x*f+wave*(float)sin(g.time*.24f-y*.42f+z*.2f);fz=z*f+wave*.7f*(float)cos(g.time*.21f-y*.37f);
    }
    float w=g.side+g.ride+g.chair;if(w<=0)return;
    float sx=x,sy=y,sz=z;
@@ -1450,7 +1451,7 @@ public final class FinestFashion {
    */
   private boolean longCloth;
   /** How much lower she stands than the skirt was cut for, pixels. */
-  private float shoeless,lifted;
+  private float shoeless,lifted;private float[] flow=new float[3];
   /** Plates move by the measure of the cloth right under them. */
   private boolean metal;private static final float PLATE=.45f;
   private void follow(float[] face,int at,float loose,float x,float y,float z,float nx,float ny,float nz,Matrix4f in,Matrix4f base,Matrix3f normal){
@@ -1459,12 +1460,17 @@ public final class FinestFashion {
    // A plate goes with the cloth right under it and is lifted off again at the end, so it lies on the lap as it lay on the skirt.
    float px0=0,pz0=0;if(metal){float q=(float)sqrt(x*x+z*z)+1e-4f,s=min(PLATE,.4f*q);px0=x/q*s;pz0=z/q*s;x-=px0;z-=pz0;}
    // In a side saddle and on a chair a long narrow skirt stays round both legs. Wide cloth is gathered to them, and what trails falls from the hem.
-   float seat=0,fall=0,stream=0;
+   float seat=0,fall=0,stream=0,jx=0,jy=0,jz=0;if(lining){jx=face[at];jy=face[at+1];jz=face[at+2];}
    if(longCloth&&gait!=null&&gait.live){
-    stream=gait.stream;seat=min(1,gait.side+gait.ride+gait.chair+stream);
+    stream=gait.stream;seat=min(1,gait.side+gait.ride+gait.chair+stream);boolean flows=stream>0&&shape!=null&&shape.trained&&z>0&&y>11;
+    if(flows){
+     // In water and in the air the train streams along the legs instead of standing off behind them.
+     float on=stream*ease(z/2.5f)*ease((y-11)/3);shape.stream(y,z,flow);y+=(flow[0]-y)*on;z+=(flow[1]-z)*on;
+     float c=(float)cos(flow[2]*on),s=(float)sin(flow[2]*on),a=ny*c+nz*s;nz=nz*c-ny*s;ny=a;a=jy*c+jz*s;jz=jz*c-jy*s;jy=a;
+    }
     if(seat>0){
-     float q=(float)sqrt(x*x+z*z)+1e-4f,free=2.4f+(.10f+.07f*stream)*(y-10.4f),far=q>free?free+1.9f*(1-(float)exp((free-q)/(z>0&&y>18?4.2f:3.4f))):q,f=mix(1,far/q,seat*ease((y-10.4f)/2));
-     fall=(seat-min(seat,gait.ride))*max(0,z-5.2f)*ease((y-17)/5);x*=f;z*=f;
+     float q=(float)sqrt(x*x+z*z)+1e-4f,free=2.4f+(.10f+.07f*stream)*(y-10.4f),far=q>free?free+1.9f*(1-(float)exp((free-q)/(z>0&&y>18?4.2f:3.4f))):q,f=mix(1,far/q,seat*ease((y-10.4f-2.2f*stream)/(2+4*stream)));
+     fall=flows?0:(seat-min(seat,gait.ride))*max(0,z-5.2f)*ease((y-17)/5);x*=f;z*=f;
     }
    }
    // Only what hangs from the bodice was lifted with it by the heels. A long gown is cut for that height, so its hem comes along.
@@ -1475,8 +1481,10 @@ public final class FinestFashion {
    boolean inside=lining||nx*ex+nz*z<-.2f*d;float ahead=ease(-z/d*1.6f),k=ease((y-10.4f)/2.2f)*(1-ease((d+(lining?.08f:0)-r-.9f-1.5f*ahead)/(3.4f+.8f*ahead)));if(y>LEG_KNEE)k*=1-.30f*ease((y-LEG_KNEE)/5);
    // Who sits has the cloth lying under and behind the legs.
    if(longCloth&&gait!=null&&gait.live){if(seat>0)k+=(ease((y-10.4f)/2.2f)-k)*seat;}
+   // Behind a leg that steps forward the cloth hangs down. It is not drawn in under the hip.
+   if(z>0&&seat<1)k*=1-.8f*(1-seat)*ease(z/d*1.3f)*(part*ease(-1.7f*limbs[0][7])+(1-part)*ease(-1.7f*limbs[1][7]));
    float ox=ex/d,oz=z/d,hip=1-ease((y-10.7f)/(2.5f+1.5f*ahead)),t=y-LEG_KNEE+1,u=t<=0?0:t<2?t*t/4:t-1,low=ease(u/2.4f),v=y-u-LEG_HIP;
-   float sx=0,sy=0,sz=0,qx=0,qy=0,qz=0,wx=0,wy=0,wz=0,ix=0,iy=0,iz=0,jx=0,jy=0,jz=0;if(lining){jx=face[at];jy=face[at+1];jz=face[at+2];}
+   float sx=0,sy=0,sz=0,qx=0,qy=0,qz=0,wx=0,wy=0,wz=0,ix=0,iy=0,iz=0;
    for(int i=0;i<2;i++){
     float w=i==0?part:1-part;if(w<=0)continue;float[] a=limbs[i];int s=i==0?1:-1;
     if(hip>0){
@@ -1484,7 +1492,7 @@ public final class FinestFashion {
      hips.transformDirection(nx,ny,nz,joint);qx+=w*hip*joint.x;qy+=w*hip*joint.y;qz+=w*hip*joint.z;if(lining){hips.transformDirection(jx,jy,jz,joint);ix+=w*hip*joint.x;iy+=w*hip*joint.y;iz+=w*hip*joint.z;}hips.transformDirection(ox,0,oz,joint);wx+=w*hip*joint.x;wy+=w*hip*joint.y;wz+=w*hip*joint.z;}
     float h=w*(1-hip);if(h<=0)continue;
     // Down the thigh, then below the knee more down than along the shin. No hem goes through the floor.
-    float X=a[0]*ex+a[2]*z,Y=a[3]*ex+a[5]*z,Z=a[6]*ex+a[8]*z,D=u*(.42f*a[16]+.58f),room=23.85f-a[22],full=(23.85f-LEG_KNEE)*(.42f*a[16]+.58f);if(full>room)D*=max(.2f,room/full);
+    float X=a[0]*ex+a[2]*z,Y=a[3]*ex+a[5]*z,Z=a[6]*ex+a[8]*z,D=u*(.42f*a[16]+.58f),room=23.85f-a[22],full=(23.85f-LEG_KNEE)*(.42f*a[16]+.58f);if(full>room)D*=mix(max(.2f,room/full),1,stream);
     sx+=h*(a[9]+a[1]*v+mix(X,ex,low)+.42f*a[13]*u);sy+=h*(a[10]+a[4]*v+mix(Y,0,low)+D);sz+=h*(a[11]+a[7]*v+mix(Z,z,low)+.42f*a[19]*u);
     qx+=h*mix(a[0]*nx+a[1]*ny+a[2]*nz,nx,low);qy+=h*mix(a[3]*nx+a[4]*ny+a[5]*nz,ny,low);qz+=h*mix(a[6]*nx+a[7]*ny+a[8]*nz,nz,low);
     if(lining){ix+=h*mix(a[0]*jx+a[1]*jy+a[2]*jz,jx,low);iy+=h*mix(a[3]*jx+a[4]*jy+a[5]*jz,jy,low);iz+=h*mix(a[6]*jx+a[7]*jy+a[8]*jz,jz,low);}
@@ -1494,22 +1502,22 @@ public final class FinestFashion {
    float l=1/(float)sqrt(wx*wx+wy*wy+wz*wz+1e-9f);wx*=l;wy*=l;wz*=l;
    // The inside of the cloth stays well under the outside where a knee stretches both.
    // On a long skirt it sinks towards the leg as hip and knee bend, for its wide meshes would bridge the hollows of the cloth.
-   float under=inside?.42f:0;
+   float under=inside?.42f:0;if(inside&&!lining&&stream>0){float a=.14f*stream*k;gx-=wx*a;gy-=wy*a;gz-=wz*a;}
    // It gives way along its own face: over a bent hip that is down rather than forward.
    if(lining){ix=jx+(ix-jx)*k;iy=jy+(iy-jy)*k;iz=jz+(iz-jz)*k;float e=1/(float)sqrt(ix*ix+iy*iy+iz*iz+1e-9f);ix*=e;iy*=e;iz*=e;float half=1.1f*k*(1-k)*(1-ease((y-21.5f)/1.8f));gx+=ix*half;gy+=iy*half;gz+=iz*half;}
    if(lining&&longCloth){
     float bent=0;for(int i=0;i<2;i++){float w=i==0?part:1-part;bent+=w*max(0,1-limbs[i][4]);}
-    float near=ease((y-10.6f)/1.2f)*(1-ease((d-r-3.4f)/4.6f)),sink=min(1.9f,4.2f*bent)*max(k,near)*(1-ease((y-18.6f)/3.4f));gx+=ix*sink;gy+=iy*sink;gz+=iz*sink;under+=sink;
+    float near=ease((y-10.6f)/1.2f)*(1-ease((d-r-3.4f)/4.6f)),sink=min(1.9f,4.2f*bent)*max(k,near)*(1-ease((y-18.6f)/3.4f));if(stream>0)sink=max(sink,.70f*stream*ease((y-10.5f)/.8f));gx+=ix*sink;gy+=iy*sink;gz+=iz*sink;under+=sink;
    }
    for(int i=0;i<2;i++){
     float[] a=limbs[i];int s=i==0?1:-1;float rx=x-s*LEG_OUT,rest=(float)sqrt(rx*rx+z*z);
-    for(int b=0;b<3;b++){
-     // Thigh, shin and foot as rods. The wide meshes of a lining would bulge round the toe, and nobody sees the shoe behind it.
-     if(lining&&b==2)continue;
-     float ax=a[9+b*12],ay=a[10+b*12],az=a[11+b*12],bx,by,bz,y0=b==0?LEG_HIP:b==1?LEG_KNEE:LEG_ANKLE,y1=b==0?LEG_KNEE:b==1?LEG_ANKLE:23;
-     if(b<2){bx=a[21+b*12]-ax;by=a[22+b*12]-ay;bz=a[23+b*12]-az;}else{float e=1+gait.heels;bx=a[25]*e-a[26]*2.3f;by=a[28]*e-a[29]*2.3f;bz=a[31]*e-a[32]*2.3f;}
+    for(int b=0,rods=stream>0&&gait.heels>.1f?4:3;b<rods;b++){
+     // Thigh, shin and foot as rods, and the heel as well when the feet are stretched. The wide meshes of a lining would bulge round the toe, and nobody sees the shoe behind it.
+     if(lining&&b>=2)continue;
+     int o=min(b,2)*12;float ax=a[9+o],ay=a[10+o],az=a[11+o],bx,by,bz,y0=b==0?LEG_HIP:b==1?LEG_KNEE:LEG_ANKLE,y1=b==0?LEG_KNEE:b==1?LEG_ANKLE:23;
+     if(b<2){bx=a[21+b*12]-ax;by=a[22+b*12]-ay;bz=a[23+b*12]-az;}else if(b==3){float e=1.9f+gait.heels;bx=a[25]*e+a[26]*.6f;by=a[28]*e+a[29]*.6f;bz=a[31]*e+a[32]*.6f;}else{float e=1+gait.heels;bx=a[25]*e-a[26]*2.3f;by=a[28]*e-a[29]*2.3f;bz=a[31]*e-a[32]*2.3f;}
      float m=((gx-ax)*bx+(gy-ay)*by+(gz-az)*bz)/(bx*bx+by*by+bz*bz);if(m<-.35f||m>1.35f)continue;m=clamp(m,0,1);
-     float R=b==2?.92f:girth(mix(y0,y1,m)),need=R+.11f;need=rest<need?max(rest,R*.7f):need+(rest-need<.6f?rest-need:min(1.5f,.6f+.38f*(rest-need-.6f)));need=max(inside?.15f*R:R*.6f,need-under);
+     float R=b==2?.92f:b==3?.45f:girth(mix(y0,y1,m)),need=R+.11f;need=rest<need?max(rest,R*.7f):need+(rest-need<.6f?rest-need:min(1.5f,.6f+.38f*(rest-need-.6f)));need=max(inside?.15f*R:R*.6f,need-under);
      // Off a raised thigh the way out is up, however the cloth faced at the hip.
      float ux=wx,uy=wy,uz=wz,turn=b==0?ease((1-a[4])*2.5f):0;if(turn>0){ux+=(a[0]*ox+a[2]*oz-ux)*turn;uy+=(a[3]*ox+a[5]*oz-uy)*turn;uz+=(a[6]*ox+a[8]*oz-uz)*turn;float e=1/(float)sqrt(ux*ux+uy*uy+uz*uz+1e-9f);ux*=e;uy*=e;uz*=e;}
      float dx=gx-ax-m*bx,dy=gy-ay-m*by,dz=gz-az-m*bz,out=dx*ux+dy*uy+dz*uz,off=dx*dx+dy*dy+dz*dz-out*out;
@@ -1523,7 +1531,7 @@ public final class FinestFashion {
    if(shoeless!=0&&seat<=0)gy-=shoeless*ease((y-10.4f)/13.2f);
    if(stream>0){
     // In water and in the air it follows the feet, and a slow wave runs through it.
-    gy+=fall;float wave=.05f*fall+.02f*max(0,y-14);gx+=stream*wave*(float)sin(gait.time*.19f-(gy)*.30f);gz+=stream*wave*(float)cos(gait.time*.23f-(gy)*.26f);
+    gy+=fall;float wave=.05f*max(fall,min(20,y-24))+.02f*min(12,max(0,y-14));gx+=stream*wave*(float)sin(gait.time*.19f-(gy)*.30f);gz+=stream*wave*(float)cos(gait.time*.23f-(gy)*.26f);
    }else if(fall>0){float on=gait.chair>0?3*(1-(float)exp(-fall/3)):fall;gy+=.66f*on;gz+=.30f*on;}
    else if(seat<=0){float floor=(lining?23.985f:23.90f)-(gait==null?0:gait.sunk);if(gy>floor)gy=floor;}
    base.transformPosition(gx/16,gy/16,gz/16,p);normal.transform(qx,qy,qz,other);if(other.lengthSquared()>1e-6f){other.normalize();n.x+=(other.x-n.x)*k;n.y+=(other.y-n.y)*k;n.z+=(other.z-n.z)*k;}n.normalize();
@@ -1559,6 +1567,7 @@ public final class FinestFashion {
       float mx=cy*dz-cz*dy,my=cz*dx-cx*dz,mz=cx*dy-cy*dx,ml=mx*mx+my*my+mz*mz;
       if(ml>1e-7f){ml=1/(float)sqrt(ml);bx=mix(bx*bl,mx*ml,lapped);by=mix(by*bl,my*ml,lapped);bz=mix(bz*bl,mz*ml,lapped);bl=1/(float)sqrt(bx*bx+by*by+bz*bz+1e-9f);}
      }
+     if(gait.stream>0&&ax*x+az*z<0){float in=.22f*gait.stream*k*bl;ox+=bx*in;oy+=by*in;oz+=bz*in;}
      mat.transformPosition(ox/16,oy/16,oz/16,p);baseMat.transformPosition(ox/16,oy/16,oz/16,other);p.x+=(other.x-p.x)*k;p.y+=(other.y-p.y)*k;p.z+=(other.z-p.z)*k;
      nm.transform(bx*bl,by*bl,bz*bl,n);baseNormal.transform(bx*bl,by*bl,bz*bl,other);n.x+=(other.x-n.x)*k;n.y+=(other.y-n.y)*k;n.z+=(other.z-n.z)*k;float nl=n.x*n.x+n.y*n.y+n.z*n.z;if(nl<1e-6f)nm.transform(ax,ay,az,n);n.normalize();
      if(legged)follow(lining.get(i)?mesh.face:null,i*3,ease((y*16-10.2f)/2.4f),x*16,y*16,z*16,ax,ay,az,ground,baseMat,baseNormal);
