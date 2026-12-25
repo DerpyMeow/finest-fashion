@@ -1,0 +1,128 @@
+{
+ "replace": [
+  "face",
+  "head",
+  "fringe",
+  "hair"
+ ],
+ "profiles": {
+  "loose": [
+   0.95,
+   0.155,
+   0.64,
+   1.0,
+   0.7
+  ],
+  "sidecurl": [
+   0.88,
+   0.214,
+   0.57,
+   0.66,
+   0.6
+  ]
+ },
+ "hair": [
+  "berry",
+  "wine"
+ ],
+ "materials": {
+  "portrait": {
+   "kind": "at_face",
+   "color": "#d9a583",
+   "style": "amara"
+  },
+  "skin": {
+   "kind": "skin",
+   "color": "#d7a280"
+  },
+  "wine": {
+   "kind": "at_hair",
+   "color": "#4b2316",
+   "deep": "#220d08",
+   "lit": "#8a4a30"
+  },
+  "berry": {
+   "kind": "at_hair",
+   "color": "#663222",
+   "deep": "#33160d",
+   "lit": "#b06a48"
+  },
+  "blink": {
+   "kind": "at_blink",
+   "color": "#d9a583",
+   "style": "amara"
+  }
+ },
+ "pieces": [
+  {
+   "id": "face",
+   "kind": "suits",
+   "part": "face",
+   "bone": "face"
+  },
+  {
+   "id": "crown",
+   "kind": "salonstyles",
+   "part": "flip_top",
+   "bone": "head",
+   "require": [
+    "hair"
+   ]
+  },
+  {
+   "id": "curls",
+   "kind": "salonstyles",
+   "part": "flip_ends",
+   "bone": "hair",
+   "motion": "sidecurl",
+   "span": [
+    -3.0,
+    2.4
+   ],
+   "require": [
+    "hair"
+   ]
+  },
+  {
+   "id": "sweep",
+   "kind": "salonstyles",
+   "part": "flip_front",
+   "bone": "head",
+   "require": [
+    "hair"
+   ]
+  },
+  {
+   "id": "scalp_b",
+   "kind": "salonstyles",
+   "part": "smoothhead",
+   "bone": "head",
+   "exclude": [
+    "hair"
+   ]
+  },
+  {
+   "id": "knot_b",
+   "kind": "salonstyles",
+   "part": "lowbun",
+   "bone": "head",
+   "exclude": [
+    "hair"
+   ]
+  },
+  {
+   "id": "tendrils_b",
+   "kind": "salonstyles",
+   "part": "strands",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [
+    -2.6,
+    2.6
+   ],
+   "exclude": [
+    "hair"
+   ]
+  }
+ ]
+}

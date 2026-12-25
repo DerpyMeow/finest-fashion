@@ -26,6 +26,9 @@ def cutout(work,thread,petal,light,edge=.34):
     img=img*(1-edge*rim)[...,None];img=img+(rgb(light)-img)*np.clip(work.light,0,1)[...,None]
     return np.dstack((img,np.where(cover>.42,255,0))).clip(0,255).astype('uint8')
 
+def modern_():
+    from .modern import textile
+    return textile
 def textile(kind,color='#ffffff',res=504,deep='#404040',lit='#ffffff',shadow=None,to=None,accent='#ffffff',petal='#ffffff',style=None,seed=0,cells=None):
     from . import faces,gala
     if kind in ('at_face','at_blink'):return faces.portrait(res,color,kind=='at_blink',faces.STYLES[style])
@@ -33,7 +36,7 @@ def textile(kind,color='#ffffff',res=504,deep='#404040',lit='#ffffff',shadow=Non
     if kind=='at_sheet_vine':
         # Four small cloths share one tile. Each has its own padding, see cells().
         from .needle import textile as stitched_
-        h=res//2;tiles=[np.pad((stitched_ if k['kind'].startswith('nd_') else textile)(res=h-8,**k),((4,4),(4,4),(0,0)),mode='edge') for k in cells]
+        h=res//2;tiles=[np.pad((stitched_ if k['kind'].startswith('nd_') else modern_() if k['kind'].startswith('md_') else textile)(res=h-8,**k),((4,4),(4,4),(0,0)),mode='edge') for k in cells]
         while len(tiles)<4:tiles.append(tiles[-1])
         return np.concatenate([np.concatenate(tiles[:2],1),np.concatenate(tiles[2:4],1)])
     y,x=np.mgrid[:res,:res]/res;X=x*TAU;Y=y*TAU;c=rgb(color);rng,grain=grainy(res,310+seed+sum(map(ord,kind)))

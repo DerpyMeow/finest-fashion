@@ -1,0 +1,143 @@
+{
+ "replace": [
+  "face",
+  "head",
+  "fringe",
+  "hair"
+ ],
+ "profiles": {
+  "loose": [
+   0.95,
+   0.155,
+   0.64,
+   1.0,
+   0.7
+  ],
+  "sidecurl": [
+   0.88,
+   0.214,
+   0.57,
+   0.66,
+   0.6
+  ]
+ },
+ "hair": [
+  "berry",
+  "wine"
+ ],
+ "materials": {
+  "portrait": {
+   "kind": "at_face",
+   "color": "#ffeae0",
+   "style": "rosalie"
+  },
+  "skin": {
+   "kind": "skin",
+   "color": "#ffe9df"
+  },
+  "wine": {
+   "kind": "at_hair",
+   "color": "#e3a5b9",
+   "deep": "#bd7a93",
+   "lit": "#fbdce5"
+  },
+  "berry": {
+   "kind": "at_hair",
+   "color": "#f2bfce",
+   "deep": "#d391a8",
+   "lit": "#fff0f4"
+  },
+  "blink": {
+   "kind": "at_blink",
+   "color": "#ffeae0",
+   "style": "rosalie"
+  }
+ },
+ "pieces": [
+  {
+   "id": "face",
+   "kind": "rosempress",
+   "part": "face",
+   "bone": "face"
+  },
+  {
+   "id": "bangs",
+   "kind": "rosempress",
+   "part": "bangs",
+   "bone": "head",
+   "exclude": [
+    "hair"
+   ]
+  },
+  {
+   "id": "framing",
+   "kind": "rosempress",
+   "part": "framing",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [
+    -3.2,
+    3.2
+   ],
+   "exclude": [
+    "hair"
+   ]
+  },
+  {
+   "id": "heart",
+   "kind": "rosempress",
+   "part": "heart",
+   "bone": "head",
+   "exclude": [
+    "hat",
+    "hair"
+   ]
+  },
+  {
+   "id": "crown",
+   "kind": "rosempress",
+   "part": "crown",
+   "bone": "head",
+   "exclude": [
+    "hair"
+   ]
+  },
+  {
+   "id": "waves",
+   "kind": "rosempress",
+   "part": "waves",
+   "bone": "hair",
+   "motion": "loose",
+   "span": [
+    -2.6,
+    9.5
+   ],
+   "exclude": [
+    "hair"
+   ]
+  },
+  {
+   "id": "scalp",
+   "kind": "salonstyles",
+   "part": "romantic",
+   "bone": "head",
+   "require": [
+    "hair"
+   ]
+  },
+  {
+   "id": "tendrils",
+   "kind": "salonstyles",
+   "part": "framed",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [
+    -2.6,
+    1.8
+   ],
+   "require": [
+    "hair"
+   ]
+  }
+ ]
+}

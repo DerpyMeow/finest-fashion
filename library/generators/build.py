@@ -16,7 +16,7 @@ FLAGS=dict(grand=1,hair=2,gloves=4,outer=8,hat=16,veil=32,extra=128)
 # Couture entries read the same mask byte as two three-way selectors and four accessories.
 # Plain train and raised hood are the zero values. A selector never holds both of its bits.
 COUTURE=dict(extended=1,runway=2,lowered=4,removed=8,gloves=16,tears=32,necklace=64,earrings=128)
-TAILORED=('sapphire','porcelain','rosempress','reverie','rosarium','nocturne','verdant','mourning','winterwear','coiffure')
+TAILORED=('sapphire','porcelain','rosempress','reverie','rosarium','nocturne','verdant','mourning','winterwear','coiffure','salonstyles','suits','soiree','bridal')
 def states(couture):
     return [s for s in range(256) if s&3!=3 and s&12!=12] if couture else [s for s in range(256) if not s&64]
 def read(p):

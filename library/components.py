@@ -6,20 +6,20 @@ One line per outfit, then one per panel and one per cloth:
   t <tile> <material> <fabric letter> <typical color> <light color>
 The slots are those of Look.SLOTS. A piece without a rule stops the build, so a new outfit is always editable."""
 import re
-SLOTS=('face','hair','headwear','veil','earrings','necklace','bodice','collar','waist','ornament','sleeves','gloves','underskirt','skirt','overskirt','drapery','flourish','bow','stole','handpiece','ribbons','fan','shoes')
+SLOTS=('face','hair','headwear','veil','earrings','necklace','bodice','collar','waist','ornament','sleeves','gloves','underskirt','skirt','overskirt','drapery','flourish','bow','stole','handpiece','ribbons','fan','shoes','jacket','handbag')
 RULES=dict(
     face='face',
     hair='parting forelocks cape_waves indoor_waves fringe curl waves head bangs wave tucked twist chignon sweep temples pinned nape crown fringe_soft longwaves temple_waves facelocks facelocks_tucked updo tendrils sides fall knot curls wisps scalp coils side_curls back_curls hairline long_curls framing heart gathered tail lengths locks low_cap low_back low_lowroll low_pinktwist lowroll nape_curls temple_curls crown_blonde coil plait hat_waves',
     headwear='bonnet spray comb headpiece millinery hat clip_waves clip_updo bow_tail bow_loose pins_up pins_down comb_up comb_down flower bonnet_ties',
     veil='veil',earrings='earrings drops',necklace='pendant necklace choker',
-    bodice='court bodice blouse corset skin shoulders back',collar='collar jabot',waist='sash waist belt waistcoat lacing',
+    bodice='court bodice blouse corset skin shoulders back',collar='collar jabot',waist='sash waist belt belt_hips waistcoat lacing',
     ornament='ribbons pearls fire bow posy brooch',
     sleeves='sleeve_left sleeve_right bare_left bare_right left right left_gloved right_gloved arm_l arm_r satin_l satin_r left_skin right_skin left_sleeve right_sleeve left_shoulder right_shoulder left_bare right_bare left_arm right_arm',
     gloves='left_opera right_opera left_glove right_glove',
     underskirt='under base base_stars petticoat lining',skirt='bell train classic grand silk silk_train middle middle_stars skirt gown tiers front ruffles pleats frontpanel panel',
     overskirt='mantle mantle_stars peplum overskirt basque flounces',drapery='tails cascade long_cascade falls drapery bustle drapes swags swagged',
     flourish='flowers bows emblem garlands roses trimming ribbons',bow='rear_sash hipbow hipknot',stole='cloak cravat capelet stole',
-    handpiece='left_wrap right_wrap rope muff',ribbons='streamers',fan='folding_fan fan_grip fan handle',shoes='boots slippers shoes')
+    handpiece='left_wrap right_wrap rope muff',ribbons='streamers',fan='folding_fan fan_grip fan handle',shoes='boots slippers shoes',jacket='jacket left_jacket right_jacket',handbag='handbag')
 TABLE={}
 for slot,names in RULES.items():
     for n in names.split():TABLE.setdefault(n,slot)
@@ -28,18 +28,19 @@ OWN={'winter':{'collar':'stole'},'emerald':{'ribbons':'ornament','front':'hair'}
      # The ivory front lies under an open gown, which is the skirt.
      'verdant':{'front':'underskirt'},'sapphire':{'front':'underskirt','overskirt':'skirt'},'rosempress':{'front':'underskirt','overskirt':'skirt'},
      'mourning':{'sash@overskirt':'bow','ribbons@overskirt':'flourish'},'couturiere':{'sweep':'hair'}}
+MODERN=('maison','olive','ermine','peony','camellia','glacier','gobelin','chapel','swan','organza')
 COATS=('woodland','burgundy','sovereign','frost','blossom')
-OUTFITS=('winter','rose','emerald','celestial','accused','empress','couturiere','sapphire','porcelain','rosempress','reverie','rosarium','nocturne','verdant','mourning',*COATS,'obsidian')
+OUTFITS=('winter','rose','emerald','celestial','accused','empress','couturiere','sapphire','porcelain','rosempress','reverie','rosarium','nocturne','verdant','mourning',*COATS,*MODERN,'obsidian')
 # Trial recipes may name their pieces freely.
 BONES=dict(face='face',head='hair',fringe='hair',hair='hair',body='bodice',left='sleeves',right='sleeves',skirt='skirt',overskirt='overskirt',cape='stole',rope='handpiece',fan='fan',fan_handle='fan',boots='shoes')
 # A name can fit two places. The bone shows whether the right one was found: hair never hangs from a skirt.
-SEATS={**{k:'head hair fringe' for k in('hair','headwear')},'face':'face','bodice':'body','sleeves':'left right','gloves':'left right','shoes':'boots',**{k:'skirt overskirt' for k in('underskirt','skirt','overskirt','drapery')}}
+SEATS={'jacket':'body left right',**{k:'head hair fringe' for k in('hair','headwear')},'face':'face','bodice':'body','sleeves':'left right','gloves':'left right','shoes':'boots',**{k:'skirt overskirt' for k in('underskirt','skirt','overskirt','drapery')}}
 def slot(outfit,piece,bone):
     found=find(outfit,piece,bone)
     if outfit in OUTFITS and found in SEATS and bone not in SEATS[found].split():raise ValueError(f'{outfit}/{piece}: a {found} on the {bone}. Correct library/components.py')
     return found
 def find(outfit,piece,bone):
-    n=re.sub(r'_(day|grand|long)(?=$|_stars$)','',piece);own=OWN.get(outfit,{})
+    n=re.sub(r'_(day|grand|long|b)(?=$|_stars$)','',piece);own=OWN.get(outfit,{})
     if n+'@'+bone in own:return own[n+'@'+bone]
     if n in own:return own[n]
     if n=='front' and bone=='body':return 'bodice'

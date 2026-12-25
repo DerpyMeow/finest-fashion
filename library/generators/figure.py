@@ -5,7 +5,7 @@ and moves the faces of gloves and stockings onto the cloth an outfit uses for th
 import struct
 import numpy as np
 from math import pi
-from .core import Mesh,grid,tube,join,unit,path,TAU
+from .core import Mesh,grid,tube,join,unit,path,TAU,orb
 from . import materials,surfaces
 
 sin,cos=np.sin,np.cos
@@ -199,6 +199,19 @@ def foot(off=0.):
     """A slender foot that stands on its toes only as much as a small heel asks for."""
     c=[(22.0,.05,.62,.68),(22.45,-.05,.66,.86),(22.85,-.32,.74,1.22),(23.2,-.62,.84,1.62),(23.5,-.76,.92,1.90),(23.75,-.82,.94,1.98),(23.92,-.82,.88,1.90)]
     p=lathe([(y,w+off,d+off,d*.93+off,2.4,z) for y,z,w,d in smooth([(a,b,w,d) for a,b,w,d in c],18)],32);return tubed(dome(p,(0,23.97,-.8),2))
+def arch(p,h):
+    """Bends a flat foot or shoe for a heel of height h. The ankle stays, and the ball stands on the ground, which then lies h lower than for a flat shoe."""
+    p=np.array(p,float);y,z=p[...,1],p[...,2];s=np.clip((.62-z)/2.25,0,1);s=s*s*(1.5-.5*s);k=ease((y-21.7)/1.3);p[...,1]=y+h*s*k;p[...,2]=z+.15*h*h*s*k;return p
+def arched(m,h):
+    """The same for a finished mesh. Its normals turn with the surface."""
+    v=m.vertices.copy();e=.02;p=v[:,:3];n=unit(v[:,5:]);a=unit(np.cross(n,np.where(abs(n[:,1:2])<.9,[[0,1.,0]],[[1.,0,0]])));b=np.cross(n,a);q=arch(p,h);n2=np.cross(arch(p+a*e,h)-q,arch(p+b*e,h)-q);v[:,:3]=q;v[:,5:]=unit(n2);return Mesh(v,m.faces)
+HEELS=(('_mid',.80),('_high',1.20))
+def studs():
+    """Small pearls scattered over a leg, for tights."""
+    r=smooth(LEG,90);out=[]
+    for i in range(34):
+        y=12.6+9.2*((i*.7549+.5)%1);a=TAU*((i*.5698+.5)%1);w=[np.interp(y,r[:,0],r[:,j]) for j in range(1,6)];x,z=ring(np.array([a]),*[np.array([w[0]+.05]),np.array([w[1]+.05]),np.array([w[2]+.05]),np.array([w[3]]),np.array([w[4]])]);out.append(orb([float(x.ravel()[0]),y,float(z.ravel()[0])],[.062]*3,6,4))
+    return join(out)
 def drawers():
     """Linen to above the knee, gathered into a lace edge with a ribbon."""
     a=np.linspace(0,TAU,65)[None];y=np.linspace(11.9,16.1,22)[:,None];r=smooth(LEG,90);q=[np.interp(y,r[:,0],r[:,i]) for i in range(1,6)]
@@ -251,6 +264,8 @@ def panels():
         out.append(('fist_'+s,slot,on(fist(side),'skin')))
     from .penelope import face
     out+=[('plate',0,on(next(iter(face()))[1],'skin')),('leg',12,on(tubed(leg()),'skin')),('foot',12,on(foot(),'skin')),('stocking',12,on(tubed(leg(.035,13.6)),'silk')),('stocking_foot',12,on(foot(.035),'silk')),('tights',12,on(tubed(leg(.030)),'silk')),('drawers',12,join([on(m,k) for k,m in drawers()]))]
+    for n,h in HEELS:out+=[('foot'+n,12,on(arched(foot(),h),'skin')),('stocking_foot'+n,12,on(arched(foot(.035),h),'silk'))]
+    out.append(('studs',12,on(studs(),'pearl')))
     return out
 def fold(v,f):
     """The front of every quad looks the way its normals do. Shader packs depend on it."""

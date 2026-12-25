@@ -6,7 +6,15 @@ import java.util.*;
 final class Couturier {
     private Couturier(){}
     /** Close skirts and short ones: no gathered linen, tights instead of stockings, and legs that carry the cloth. */
-    static final Set<String> SLENDER=new HashSet<>();
+    static final Set<String> SLENDER=Set.of("maison","olive","ermine","peony","camellia","glacier","gobelin","chapel","swan","organza");
     /** Color of the sheer tights an outfit is shown with. */
-    static final Map<String,Integer> HOSE=new HashMap<>();
+    static final Map<String,Integer> HOSE=Map.of("maison",0xe6bc9c,"olive",0x6a4a3e,"camellia",0xb98a68,"ermine",0xe6c4ae);
+    /** Outfits whose tights carry small pearls. */
+    static final Set<String> PEARLED=Set.of("olive");
+    /** Height of the heels an outfit has, in pixels of the model. */
+    static final Map<String,Float> HEELS=Map.of("maison",1.2f,"olive",1.2f,"ermine",1.2f,"peony",1.2f,"camellia",.8f,"glacier",1.2f,"gobelin",1.2f,"chapel",1.2f,"swan",.8f,"organza",1.2f);
+    /** Boots of armor are flat. */
+    static float heel(Look l,Gear g){String s=l.source("shoes");return s==null||g!=null&&g.feet()!=null?0:HEELS.getOrDefault(s,0f);}
+    /** Shoes that show the foot. */
+    static final Set<String> OPEN=HEELS.keySet();
 }

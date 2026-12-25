@@ -17,10 +17,11 @@ final class Wardrobe {
     /** One more optional piece, such as the sash of the Sapphire Aristocrat. */
     static final int EXTRA=128;
     /** Wide gowns that share their hand poses and the way long hair clears the bustle. */
-    static final Set<String> GOWNS=Set.of("sapphire","porcelain","rosempress","reverie","rosarium","nocturne","verdant","mourning"),
+    static final Set<String> GOWNS=Set.of("sapphire","porcelain","rosempress","reverie","rosarium","nocturne","verdant","mourning",
+            "maison","olive","ermine","peony","camellia","glacier","gobelin","chapel","swan","organza"),
         COATS=Set.of("woodland","burgundy","sovereign","frost","blossom"),
         /** Rudbeckia wears a style made for the outfit, and her long waves when the hair switch is off. */
-        STYLED=Set.of("reverie","verdant","woodland");
+        STYLED=Set.of("reverie","verdant","woodland","glacier","chapel");
     static final Events.Press hat=new Events.Press();
     static final Events.Press veil=new Events.Press();
     static final Events.Press extra=new Events.Press();
@@ -41,6 +42,8 @@ final class Wardrobe {
     int flags,pose;
     int replace;
     boolean fur,winter,slim,couture,empress,paired,gala,waves,styled,coat;
+    /** The skirt is cut close or short, so the legs carry it. */
+    boolean close;
     /** Put together from parts of several outfits, or recoloured. Its parts are all worn, whatever the switches say. */
     boolean composed;
     /** The violet lace stole hangs from both elbows. Only a composed look can wear it with another gown. */
@@ -117,7 +120,7 @@ final class Wardrobe {
     Wardrobe(String id){
         this.id=id;
         winter="winter".equals(id);slim="accused".equals(id);empress="empress".equals(id);paired="couturiere".equals(id);
-        waves="porcelain".equals(id);styled=STYLED.contains(id);coat=COATS.contains(id);gala=coat||GOWNS.contains(id);
+        waves="porcelain".equals(id);styled=STYLED.contains(id);coat=COATS.contains(id);gala=coat||GOWNS.contains(id);close=Couturier.SLENDER.contains(id);
         if(!id.matches("[a-z][a-z0-9_]{0,39}"))throw new IllegalArgumentException(id);
         try(var in=new DataInputStream(read(id+".bin"))){
             int format=in.readInt();if(format!=0x52573031&&format!=0x52573032)throw new IOException("Invalid data for "+id);
@@ -147,7 +150,7 @@ final class Wardrobe {
     }
     /** The same outfit for another figure. Meshes and pictures are shared, motion and switches are not. */
     private Wardrobe(Wardrobe w){
-        id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;
+        close=w.close;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;
         composed=w.composed;lace=w.lace;stoleCloth=w.stoleCloth;stoleMesh=w.stoleMesh;capelet=w.capelet;solid=w.solid;transparent=w.transparent;largest=w.largest;
         parts=new Part[w.parts.length];Part cord=null;
         for(int i=0;i<parts.length;i++){parts[i]=new Part(w.parts[i],w.parts[i].mesh,w.parts[i].cloth,false);if(w.parts[i]==w.rope)cord=parts[i];}

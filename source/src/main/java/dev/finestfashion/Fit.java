@@ -143,7 +143,7 @@ final class Fit {
 
     // ------------------------------------------------------------------ layers of different outfits
     /** From the body outwards. Pieces of one outfit already fit each other. */
-    private static final List<List<String>> LAYERS=List.of(List.of("bodice","collar"),List.of("waist"),List.of("ornament","necklace"),
+    private static final List<List<String>> LAYERS=List.of(List.of("bodice","collar"),List.of("waist"),List.of("ornament","necklace"),List.of("jacket"),
         List.of("underskirt"),List.of("skirt"),List.of("overskirt"),List.of("drapery"),List.of("flourish"),List.of("bow"),List.of("stole"),List.of("ribbons"));
     private static boolean round(Part p){return p.slot==2||p.slot==5||p.slot==8||p.slot==9;}
     private static void trace(Field f,Mesh m){
@@ -189,8 +189,8 @@ final class Fit {
     }
     static boolean locked(Look l,Part p){var c=l.piece(p.component);return c!=null&&c.locked;}
     /** What lies over what on each part of the body, in the thorough fit. */
-    private static final List<List<String>> TRUNK=List.of(List.of("body"),List.of("bodice"),List.of("collar","waist"),List.of("necklace","ornament")),
-        ARM=List.of(List.of("body"),List.of("gloves"),List.of("sleeves"),List.of("ribbons","handpiece"));
+    private static final List<List<String>> TRUNK=List.of(List.of("body"),List.of("bodice"),List.of("collar","waist"),List.of("necklace","ornament"),List.of("jacket")),
+        ARM=List.of(List.of("body"),List.of("gloves"),List.of("sleeves"),List.of("jacket"),List.of("ribbons","handpiece"));
     /**
      * Measure to Fit. Each layer is compared with everything below it, point by point. Where it would be pierced it is let out, where it floats
      * it is taken in, both only there and with soft edges. The same look always gives the same result and no source is touched.
@@ -211,7 +211,7 @@ final class Fit {
                 Field inner=new Field(120,150,-2,.12f),push=new Field(120,150,-2,.12f);Arrays.fill(inner.a,-99);
                 for(int i:free){float[] v=list.get(i).mesh.v;for(int j=0;j<v.length;j+=8){float x=v[j]*16-cx,y=v[j+1]*16,z=v[j+2]*16;inner.most(x,y,z,-(float)Math.sqrt(x*x+z*z));}}
                 // Only small pieces are taken in. The shape of a gown is its own.
-                boolean small=!layer.contains("bodice")&&!layer.contains("sleeves");
+                boolean small=!layer.contains("bodice")&&!layer.contains("sleeves")&&!layer.contains("jacket");
                 for(int i=0;i<push.a.length;i++)if(inner.a[i]>-99&&under.a[i]>0){float d=under.a[i]+.09f+inner.a[i];push.a[i]=Math.max(0,Math.min(1.6f,d));}
                 float gap=small?gap(inner,under):0;
                 push.grow(1);push.soften(3);

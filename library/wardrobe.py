@@ -11,6 +11,7 @@ SHA='7b87a6ebb50a1e9671de2ce42e1f1cacb8f47703d5866cfb162bfc9044dff0f9'
 GALA=('sapphire','porcelain','rosempress')
 COUTURE=('reverie','rosarium','nocturne','verdant','mourning')
 WINTER=('woodland','burgundy','sovereign','frost','blossom')
+MODERN=tuple(n for n in ('maison','olive','ermine','peony','camellia','glacier','gobelin','chapel','swan','organza') if (ROOT/f'outfits/ad1/{n}.json').exists())
 API=ROOT/'tests/api.jar'
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def check_base():
@@ -159,7 +160,7 @@ def main():
         else:
             foundation.check()
             cl=compile_sources(work)
-            content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json",ROOT/"outfits/sv1/empress.json",ROOT/"outfits/rc1/couturiere.json",*(ROOT/f"outfits/to1/{n}.json" for n in GALA),*(ROOT/f"outfits/cw1/{n}.json" for n in COUTURE+WINTER)])
+            content=collect(args.files or [ROOT/"outfits/vv2/winter.json",ROOT/"outfits/vv3/rose.json",ROOT/"outfits/pe1/emerald.json",ROOT/"outfits/pv2/celestial.json",ROOT/"outfits/pv3/accused.json",ROOT/"outfits/sv1/empress.json",ROOT/"outfits/rc1/couturiere.json",*(ROOT/f"outfits/to1/{n}.json" for n in GALA),*(ROOT/f"outfits/cw1/{n}.json" for n in COUTURE+WINTER),*(ROOT/f"outfits/ad1/{n}.json" for n in MODERN)])
             jar=package(content,cl,work/'candidate.jar')
             if args.quick:
                 # Whoever only wants the JAR has no use for the long pose comparisons. A release runs them all.
@@ -177,7 +178,7 @@ def main():
             if 'accused' in content:jobs.append((launch,jar,cl,work/'accused','AccusedCheck'))
             if 'empress' in content:jobs.append((launch,jar,cl,work/'empress','EmpressCheck'))
             if 'couturiere' in content:jobs.append((launch,jar,cl,work/'couturiere','CouturiereCheck'))
-            jobs+=[(launch,jar,cl,work/n,'GalaCheck','-Dlook='+n) for n in GALA+COUTURE+WINTER if n in content]
+            jobs+=[(launch,jar,cl,work/n,'GalaCheck','-Dlook='+n) for n in GALA+COUTURE+WINTER+MODERN if n in content]
             # Obsidian Couture is archived. Build its recipe by path to restore and check it.
             if 'obsidian' in content:jobs.append((launch,jar,cl,work/'obsidian','ObsidianCheck'))
             together(jobs)

@@ -45,6 +45,12 @@ final class Gait {
         return styles.getOrDefault(id,PLAIN);
     }
 
+    /** A close skirt keeps its own steps on every outfit, and a wide one its folds. Everything else belongs to the person. */
+    private static Style style(Look l){
+        Style s=style(l.moves());String skirt=l.source("skirt");if(skirt==null||Couturier.SLENDER.contains(skirt)==Couturier.SLENDER.contains(l.moves()))return s;
+        Style k=style(skirt);return new Style(k.weight,k.spread,k.lift,k.ruffle,k.train,s.lean,min(s.stride,k.stride),s.arms,s.clasp,s.sway,s.hair);
+    }
+
     // ------------------------------------------------------------------ advanced once per tick
     private float visor,oldVisor;
     /** Ticks since the last blow, given or taken. */
@@ -93,7 +99,7 @@ final class Gait {
         float forward=(float)(dz*cos(angle)-dx*sin(angle)),speed=(float)sqrt(dx*dx+dz*dz);
         System.arraycopy(now,0,was,0,STATES);System.arraycopy(able,0,wasAble,0,2);
         oldBeat=beat;oldPace=pace;oldRise=rise;oldDip=dip;oldTurn=turn;oldHeight=height;oldStair=stair;
-        boolean fresh=l!=null&&Atelier.on;Style s=style(l==null?"":l.moves());
+        boolean fresh=l!=null&&Atelier.on;Style s=l==null?PLAIN:style(l);
         boolean special=p.riding||p.swimming||p.gliding;
         boolean climb=p.climbing&&!p.ground&&!special;
         if(!p.ground&&!special&&!climb&&!p.wet)airborne++;
@@ -197,7 +203,7 @@ final class Gait {
         float[] w=new float[STATES];float all=0;for(int i=0;i<STATES;i++){w[i]=ease(mix(was[i],now[i],f));all+=w[i];}
         float jolt=mix(oldDip,dip,f);
         if(l==null||!Atelier.on||pose==0&&all<=0){still();return;}
-        Style s=style(l.moves());Shape body=Shape.of(a);
+        Style s=style(l);Shape body=Shape.of(a);
         brim=body.brim;hem=body.hem;live=true;
         wingsFrom=body.wingsFrom;wingsOut=body.wingsOut+.10f*w[RUNWAY]+.05f*w[GATHER];wingsFrom+=2.2f*w[LOW];wingsTurn=(float)atan(wingsOut)+.30f*w[LOW];wingsOut=(float)tan(wingsTurn-.08f*w[LOW]);wings=who.wings?1-w[STREAM]:0;steps=l.walk==0||w[GATHER]+w[RUNWAY]>0;
         double turnCycle=mix((float)(oldBeat-floor(oldBeat)),(float)(beat-floor(oldBeat)),f)*2*PI;
@@ -275,15 +281,20 @@ final class Gait {
         // The strength chosen in the settings. The steps stay, only cloth, hair and sway calm down.
         float lively=.25f+.75f*Taste.motion;ruffle*=lively;train*=lively;swing*=lively;sweep*=lively;px*=lively;roll*=lively;
         for(int i=0;i<2;i++)spread[i]*=s.spread;
+        // Nobody holds a skirt that does not reach out. High heels lift the whole figure, so the knees stay as they are.
+        if(s.spread<.2f)for(int i=0;i<2;i++)hold2[i]=0;else hold2[0]=hold2[1]=1;
+        lift(a);
         q.rotationYXZ(yawing,pitch,roll);inverse.set(q).conjugate();
         for(int i=0;i<2;i++){
-            pinch[i]=hold[i]*max(run*pc,.25f*bow);at.set(hx[i],hy[i]-HIP,hz[i]);q.transform(at);
+            pinch[i]=hold2[i]*hold[i]*max(run*pc,.25f*bow);at.set(hx[i],hy[i]-HIP,hz[i]);q.transform(at);
             gripX[i]=at.x+px;gripY[i]=at.y+HIP+py;gripZ[i]=at.z+pz;
         }
-        if(pose!=0)figure(body);
+        if(pose!=0){figure(body);lift(a);q.rotationYXZ(yawing,pitch,roll);}
     }
+    private final float[] hold2=new float[2];
+    private void lift(Avatar a){heels=Couturier.heel(a.look,a.gear());if(side+ride+chair<.01f)py-=heels*(1-stream);}
     void still(){
-        live=steps=false;px=py=pz=pitch=yawing=roll=nod=glance=tip=0;front=ruffle=train=swing=sweep=knee=sink=back=puff=line=hang=split=stairs=side=ride=chair=stream=glide=0;
+        live=steps=false;px=py=pz=pitch=yawing=roll=nod=glance=tip=0;front=ruffle=train=swing=sweep=knee=sink=back=puff=line=hang=split=stairs=side=ride=chair=stream=glide=heels=0;
         for(int i=0;i<2;i++)hold[i]=spread[i]=pinch[i]=armX[i]=armY[i]=armZ[i]=0;
         q.identity();inverse.identity();
     }

@@ -13,7 +13,7 @@ public final class Look {
     /** Longest text of one look anywhere: files, packets and world data. */
     static final int LIMIT=12000;
     static final String[] SLOTS={"face","hair","headwear","veil","earrings","necklace","bodice","collar","waist","ornament","sleeves","gloves",
-        "underskirt","skirt","overskirt","drapery","flourish","bow","stole","handpiece","ribbons","fan","shoes","hosiery","nails"};
+        "underskirt","skirt","overskirt","drapery","flourish","bow","stole","handpiece","ribbons","fan","shoes","hosiery","nails","jacket","handbag"};
     static final List<String> SLOT=List.of(SLOTS);
     /** Switches, the same bits as Wardrobe. */
     static final int GRAND=1,HAIR=2,GLOVES=4,OUTER=8,HAT=16,VEIL=32,FAN=64,EXTRA=128;

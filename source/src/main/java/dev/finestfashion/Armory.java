@@ -458,7 +458,7 @@ final class Armory {
     private interface Edge{float at(float a);}
     private static void chest(Look l,List<Part> list,List<Part> made,Gear.Piece metal){
         Style st=style(source(l,"bodice"));var s=new Smith();s.metal=metal;s.style=st;s.slot=2;s.limit=open();s.inside(0,5,0,true);
-        var body=new ArrayList<>(only(list,2,"bodice","waist","collar"));if(body.isEmpty())body.addAll(only(list,2));
+        var body=new ArrayList<>(only(list,2,"bodice","waist","collar","jacket"));if(body.isEmpty())body.addAll(only(list,2));
         var f=measure(body,0,5.6f,4);
         boolean leather=metal.kind()==Gear.LEATHER,mail=metal.kind()==Gear.MAIL;float g=mail?.12f:leather?.22f:.30f,keel=mail||leather?0:st.keel;
         Edge arm=a->2.3f*ease((Math.abs(a)-.80f)/.45f);

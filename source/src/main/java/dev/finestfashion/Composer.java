@@ -155,7 +155,7 @@ final class Composer {
     static boolean offers(String outfit,String slot){
         if(slot.equals("stole")&&(outfit.equals("violet")||outfit.equals("crimson")||outfit.equals("empress")))return true;
         if(slot.equals("earrings")&&outfit.equals("violet"))return true;
-        if(slot.equals("face"))return !Set.of("crimson","winter","rose","couturiere","porcelain","reverie","verdant","woodland").contains(outfit);
+        if(slot.equals("face"))return !Set.of("crimson","winter","rose","couturiere","porcelain","reverie","verdant","woodland","glacier","chapel").contains(outfit);
         if(slot.equals("hair"))return true;
         for(var p:Catalog.entry(outfit).panels)if(p.slot().equals(slot))return true;
         return (outfit.equals("violet")||outfit.equals("crimson"))&&classic(outfit).stream().anyMatch(p->p.component.equals(slot));
@@ -230,7 +230,7 @@ final class Composer {
                 if(rest!=null){Part q=new Part(p,rest,p.cloth,true);list.add(q);origin.put(q,slot.equals("face")?who:l.source(slot));}
             }
         }
-        if(l.wood==0)Body.wear(l,skin>=0?skin:own==null?Catalog.entry("figure").cloths.get(Body.SKIN).color():own.color(),list,origin,dyes);
+        if(l.wood==0)Body.wear(l,gear,skin>=0?skin:own==null?Catalog.entry("figure").cloths.get(Body.SKIN).color():own.color(),list,origin,dyes);
         if(l.wood>0){var more=Timber.joints(list,bark);more.addAll(Timber.body(l));for(Part q:more)origin.put(q,l.base);list.addAll(more);}
         return dressed(l,list,origin,dyes,gear);
     }
@@ -253,9 +253,11 @@ final class Composer {
         String skirt=l.source("skirt"),stole=l.source("stole"),hand=l.source("handpiece");
         boolean chosen=l.piece("stole")!=null&&l.piece("stole").from!=null,wrapped=stole!=null&&(chosen||l.on(Look.OUTER));
         boolean fur=wrapped&&(stole.equals("crimson")||stole.equals("empress")),lace=wrapped&&stole.equals("violet");
+        // A jacket brings its own sleeves.
+        if(list.stream().anyMatch(p->(p.slot==3||p.slot==4)&&p.component.equals("jacket")))list=new ArrayList<>(list.stream().filter(p->!p.component.equals("sleeves")).toList());
         list=Fit.adapt(l,list,origin);if(l.wood==0)Body.tuck(list);list=Armory.dress(l,list,gear);
         var w=new Wardrobe(list,VESPERS.solid,VESPERS.glass);
-        w.gala=skirt!=null&&(Wardrobe.GOWNS.contains(skirt)||Wardrobe.COATS.contains(skirt));w.slim="accused".equals(skirt);w.empress=false;w.paired="couturiere".equals(skirt);
+        w.gala=skirt!=null&&(Wardrobe.GOWNS.contains(skirt)||Wardrobe.COATS.contains(skirt));w.slim="accused".equals(skirt);w.close=skirt!=null&&Couturier.SLENDER.contains(skirt);w.empress=false;w.paired="couturiere".equals(skirt);
         w.coat=w.rope!=null&&hand!=null&&Wardrobe.COATS.contains(hand);w.fur=fur||lace;w.lace=lace;
         if(fur||lace){
             boolean black=stole.equals("empress");var s=lace?AUBERGINE:black?Atelier.sheet("textures/noir_fur.png","u"):CRIMSON;

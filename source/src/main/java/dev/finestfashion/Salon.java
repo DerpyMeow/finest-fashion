@@ -289,7 +289,7 @@ final class Salon extends Screen {
     }
 
     // ------------------------------------------------------------------ left: the wardrobe
-    private static final String[] SHELVES={"Presets","My looks","Favorites","Rotation"},MOODS={"All","Court","Garden","Day","Night","Winter"};
+    private static final String[] SHELVES={"Presets","My looks","Favorites","Rotation"},MOODS={"All","Court","Garden","Day","Night","Winter","Couture","Evening","Bridal"};
     private void left(){
         float x=16,y=16,w=side(),h=b.h-32;b.frame("panel",x,y,w,h,50,WHITE);if(over(x,y,w,h)&&press&&button!=0)press=false;
         float ix=x+30,iw=w-60;b.center("Wardrobe",x+w/2,y+58,34,ITALIC,INK);b.piece("divider",x+w/2-128,y+66,256,20,WHITE);
@@ -298,7 +298,7 @@ final class Salon extends Screen {
         if(now.shelf!=3){
             search(ix,t,iw);t+=46;
             if(now.shelf==0){t+=chips("mood",MOODS,i->now.mood.equals(i==0?"":MOODS[i].toLowerCase(Locale.ROOT)),i->now.mood=i==0?"":MOODS[i].toLowerCase(Locale.ROOT),ix,t,iw);
-                String[] who=new String[]{"Rudbeckia","Penelope","Seraphina","Isolde","Rosalie"};t+=chips("who",who,i->now.who.equals(who[i]),i->now.who=now.who.equals(who[i])?"":who[i],ix,t,iw);}
+                String[] who=new String[]{"Rudbeckia","Penelope","Seraphina","Isolde","Rosalie","Vivienne","Amara","Marcelle"};t+=chips("who",who,i->now.who.equals(who[i]),i->now.who=now.who.equals(who[i])?"":who[i],ix,t,iw);}
         }
         float end=y+h-(now.shelf==1?130:80);float from=t+4;
         scroll("shelf"+now.shelf,ix-6,from,iw+16,end-from,now.shelf==3?v->rotation(ix,(float)v,iw):v->cards(ix,(float)v,iw));
@@ -378,9 +378,9 @@ final class Salon extends Screen {
     private static final String[] PAGES={"Overview","Face","Hair","Hats and jewels","Gown","Accessories","Armor","Movement","Mannequin","Shoes, stockings and nails"},ICONS={"person","face","hair","hat","gown","glove","armor","walk","fit","shoe"};
     /** The order in which the pages stand above the panel. */
     private static final int[] ORDER={0,1,2,3,4,5,9,6,7,8};
-    private static final String[][] SLOTS={{"headwear","veil","earrings","necklace"},{"bodice","collar","waist","ornament","sleeves","underskirt","skirt","overskirt","drapery","flourish","bow"},{"gloves","stole","handpiece","ribbons","fan"},{"shoes","hosiery","nails"}};
+    private static final String[][] SLOTS={{"headwear","veil","earrings","necklace"},{"jacket","bodice","collar","waist","ornament","sleeves","underskirt","skirt","overskirt","drapery","flourish","bow"},{"gloves","stole","handpiece","ribbons","fan"},{"shoes","hosiery","nails"}};
     static String slotName(String s){return switch(s){case "headwear"->"Headwear";case "veil"->"Veil";case "earrings"->"Earrings";case "necklace"->"Necklace";case "bodice"->"Bodice";case "collar"->"Collar";case "waist"->"Waist";case "ornament"->"Ornament";
-        case "sleeves"->"Sleeves";case "underskirt"->"Underskirt";case "skirt"->"Skirt";case "overskirt"->"Overskirt";case "drapery"->"Drapery";case "flourish"->"Flourish";case "bow"->"Bow";case "gloves"->"Gloves";case "stole"->"Stole or wrap";case "handpiece"->"Muff or cord";
+        case "sleeves"->"Sleeves";case "jacket"->"Jacket";case "handbag"->"Handbag";case "underskirt"->"Underskirt";case "skirt"->"Skirt";case "overskirt"->"Overskirt";case "drapery"->"Drapery";case "flourish"->"Flourish";case "bow"->"Bow";case "gloves"->"Gloves";case "stole"->"Stole or wrap";case "handpiece"->"Muff or cord";
         case "ribbons"->"Ribbons";case "fan"->"Fan";case "shoes"->"Shoes";case "hosiery"->"Stockings";case "nails"->"Nails";case "face"->"Face";default->"Hair";};}
     private void right(){
         float w=side(),x=b.w-w-16,y=16,h=b.h-32;b.frame("panel",x,y,w,h,50,WHITE);if(over(x,y,w,h)&&press&&button!=0)press=false;
@@ -433,7 +433,7 @@ final class Salon extends Screen {
             if(button("del","Delete","trash",x+z+8,y,z,42,false,true,null))ask("Delete this look?","“"+l.name+"” leaves your wardrobe for good.",new String[]{"Delete","Keep it"},i->{if(i==0){Closet.delete(l().id);take(Look.preset(l().base));show();say("Deleted");}});y+=50;}
         return y+10;
     }
-    private static String words(String kind){return switch(kind){case "silk"->"silk";case "sheer"->"sheer tights";case "net"->"net";case "wool"->"wool";case "gloss"->"glossy";default->kind;};}
+    private static String words(String kind){return switch(kind){case "silk"->"silk";case "sheer"->"sheer tights";case "net"->"net";case "wool"->"wool";case "pearl"->"pearl";case "gloss"->"glossy";default->kind;};}
     private final Map<String,List<Catalog.Cloth>> made=new HashMap<>();
     /** What a component of the draft is made of, largest first. */
     private List<Catalog.Cloth> cloths(String slot){
@@ -448,7 +448,7 @@ final class Salon extends Screen {
         var key=new StringBuilder().append(l().base).append(l().state);for(String s:Look.SLOTS)key.append(l().source(s)).append(worn(s));
         if(key.toString().equals(familyKey))return families;
         var out=new ArrayList<Family>();
-        for(String slot:new String[]{"overskirt","skirt","bodice","stole","underskirt","sleeves","drapery","collar","flourish","gloves","waist","bow","headwear","veil","ribbons","handpiece","ornament","necklace","earrings","shoes"}){
+        for(String slot:new String[]{"overskirt","skirt","jacket","bodice","stole","underskirt","sleeves","drapery","collar","flourish","gloves","waist","bow","headwear","veil","ribbons","handpiece","ornament","necklace","earrings","shoes"}){
             if(!worn(slot))continue;
             for(var c:cloths(slot)){
                 char f=c.fabric();if(f=='k'||f=='f'||f=='h')continue;char kind=f=='m'||f=='p'||f=='g'?f:'c';float[] t=new float[3];Dye.lab(c.color(),t);Family in=null;
@@ -479,7 +479,7 @@ final class Salon extends Screen {
         if(bit==Look.FAN&&l().on(Look.FAN))l().state&=~Look.OUTER;if(bit==Look.OUTER&&l().on(Look.OUTER))l().state&=~Look.FAN;
     }
     // Which part of a portrait shows a component: left, top, right, bottom.
-    private static float[] crop(String slot){return switch(slot){case "hair","headwear","veil"->new float[]{.24f,.0f,.76f,.40f};case "face","earrings","necklace"->new float[]{.34f,.09f,.66f,.33f};case "bodice","collar","waist","ornament"->new float[]{.26f,.21f,.74f,.57f};
+    private static float[] crop(String slot){return switch(slot){case "hair","headwear","veil"->new float[]{.24f,.0f,.76f,.40f};case "face","earrings","necklace"->new float[]{.34f,.09f,.66f,.33f};case "bodice","collar","waist","ornament","jacket"->new float[]{.26f,.21f,.74f,.57f};
         case "sleeves","gloves","stole","handpiece","ribbons","fan"->new float[]{.16f,.22f,.84f,.73f};case "shoes"->new float[]{.32f,.77f,.68f,.96f};default->new float[]{0,.36f,1,1};};}
     /** A row of small pictures to choose from. */
     private float gallery(String id,List<String> outfits,Function<String,Look> picture,Predicate<String> on,Function<String,String> label,Consumer<String> pick,String slot,float x,float y,float w){
@@ -491,7 +491,7 @@ final class Salon extends Screen {
         }
         return (outfits.size()+3)/4*(ch+gap)+4;
     }
-    private static final int[] IRIS={0x6f95c4,0x55a39c,0x9c2f38,0x555560,0x6f8fae,0x6fb0c0};
+    private static final int[] IRIS={0x6f95c4,0x55a39c,0x9c2f38,0x555560,0x6f8fae,0x6fb0c0,0x7b5a3a,0x5d3520,0x5d857c};
     private double face(float x,float y,float w){
         if(now.guest.figure()){heading("Face",x,y,w);return words("The face of a mannequin is plain wood, whatever it wears. Hair, hats and jewels are on the next pages.",x,y+30,w);}
         heading("Portrait",x,y,w);y+=34;var list=new ArrayList<String>();for(String o:Catalog.ids())if(Composer.offers(o,"face"))list.add(o);String who=Composer.portrait(l());
@@ -580,7 +580,7 @@ final class Salon extends Screen {
         if(!head){b.text(slot.equals("stole")?"This fur keeps its own color.":"Nothing to dye here.",x+2,y+18,17,ITALIC,SOFT);y+=32;}
         if(!slot.equals("stole")||!cloths.isEmpty())if(!slot.equals("fan"))y=fit(slot,x,y,w);return y+10;
     }
-    private static final List<String> HOSE=Arrays.asList(null,"silk","sheer","net","wool",Look.NONE),FINISH=List.of("natural","matte","gloss","pearl",Look.NONE);
+    private static final List<String> HOSE=Arrays.asList(null,"silk","sheer","net","wool","pearl",Look.NONE),FINISH=List.of("natural","matte","gloss","pearl",Look.NONE);
     private static final int[] POLISH={0xf0c2bd,0xd88f96,0xb03a4e,0x7a1f35,0x4c1e3c,0x2a2228,0xf4ece4,0xc9a35a,0x6f8fae,0x3e6b52};
     private double legs(float x,float y,float w){
         String[] slots=SLOTS[3];if(!List.of(slots).contains(now.slot))now.slot=slots[0];
@@ -589,7 +589,7 @@ final class Salon extends Screen {
         var names=new String[slots.length];for(int i=0;i<slots.length;i++)names[i]=slotName(slots[i])+(l().piece(slots[i])==null?"":" •");
         y+=2;y+=chips("slot",names,i->now.slot.equals(slots[i]),i->{now.slot=slots[i];dyeing="";frame(slots[i]);},x,y,w)+4;var p=l().piece(now.slot);String is=p==null?null:p.from;
         if(now.slot.equals("hosiery")){
-            heading("Kind",x,y,w);y+=34;y+=chips("hose",new String[]{"As the gown has them","Silk","Sheer tights","Net","Wool","None"},i->Objects.equals(is,HOSE.get(i)),i->change("",()->l().edit("hosiery").from=HOSE.get(i)),x,y,w);
+            heading("Kind",x,y,w);y+=34;y+=chips("hose",new String[]{"As the gown has them","Silk","Sheer tights","Net","Wool","Pearled","None"},i->Objects.equals(is,HOSE.get(i)),i->change("",()->l().edit("hosiery").from=HOSE.get(i)),x,y,w);
             if(!Body.hosed(l())){return words(is==null?"This gown is worn with bare legs. Choose a kind to add some.":"Bare legs.",x,y,w)+10;}
             heading("Colors",x,y,w);y+=34;y=dye("hosiery",Body.SILK,"Stockings",Body.hue(l(),is),x,y,w);return words("They stay the same under every skirt and in every pair of shoes.",x,y+6,w)+10;
         }
@@ -605,7 +605,7 @@ final class Salon extends Screen {
         var l=l();var old=l.piece("underskirt");if(old!=null&&(Look.NONE.equals(old.from)||!old.dye.isEmpty()))return;
         l.pieces.remove("underskirt");if(!o.equals(l.base)){if(Composer.offers(o,"underskirt"))l.edit("underskirt").from=o;else if(Composer.offers(l.base,"underskirt"))l.edit("underskirt").from=Look.NONE;}
     }
-    private void frame(String slot){float yaw=now.view.yaw;switch(slot){case "headwear","veil","earrings","necklace","collar"->now.view.aim(yaw,3,1.95f,1.60f);case "bodice","sleeves","waist","ornament","stole","gloves","handpiece","fan","ribbons"->now.view.aim(yaw,3,2.3f,1.25f);case "shoes","hosiery"->now.view.aim(yaw,10,2.0f,.32f);case "nails"->now.view.aim(yaw,8,1.55f,1.02f);case "bow"->now.view.aim(168,6,2.9f,.98f);default->now.view.aim(yaw,5,3.7f,.92f);}}
+    private void frame(String slot){float yaw=now.view.yaw;switch(slot){case "headwear","veil","earrings","necklace","collar"->now.view.aim(yaw,3,1.95f,1.60f);case "bodice","jacket","sleeves","waist","ornament","stole","gloves","handpiece","fan","ribbons"->now.view.aim(yaw,3,2.3f,1.25f);case "shoes","hosiery"->now.view.aim(yaw,10,2.0f,.32f);case "nails"->now.view.aim(yaw,8,1.55f,1.02f);case "bow"->now.view.aim(168,6,2.9f,.98f);default->now.view.aim(yaw,5,3.7f,.92f);}}
     private boolean fine;
     /** One measure of a piece: what it is called, its limits, its rest and how it reads. */
     private record Tape(String name,float lo,float hi,float rest,java.util.function.Function<Look.Piece,Float> get,java.util.function.BiConsumer<Look.Piece,Float> set){

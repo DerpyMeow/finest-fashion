@@ -20,5 +20,15 @@
  "burgundy":{"weight": 0.85, "spread": 0.8, "lift": 0.9, "ruffle": 0.55, "train": 0.75, "lean": 0.9, "stride": 0.95, "arms": 0.85, "clasp": 0.7, "sway": 0.85, "hair": 0.6},
  "sovereign":{"weight": 0.8, "spread": 0.85, "lift": 0.9, "ruffle": 0.6, "train": 0.85, "lean": 0.95, "stride": 1.0, "arms": 0.9, "clasp": 0.4, "sway": 0.95, "hair": 0.6},
  "frost":{"weight": 0.7, "spread": 0.9, "lift": 0.95, "ruffle": 0.75, "train": 0.8, "lean": 0.9, "stride": 0.95, "arms": 0.95, "clasp": 0.5, "sway": 0.85, "hair": 0.7},
- "blossom":{"weight": 0.5, "spread": 1.0, "lift": 1.0, "ruffle": 0.95, "train": 0.85, "lean": 0.95, "stride": 1.0, "arms": 1.0, "clasp": 0.0, "sway": 1.0, "hair": 0.75}
+ "blossom":{"weight": 0.5, "spread": 1.0, "lift": 1.0, "ruffle": 0.95, "train": 0.85, "lean": 0.95, "stride": 1.0, "arms": 1.0, "clasp": 0.0, "sway": 1.0, "hair": 0.75},
+ "maison":{"weight": 0.9, "spread": 0.0, "lift": 0.0, "ruffle": 0.1, "train": 0.0, "lean": 0.95, "stride": 0.95, "arms": 0.8, "clasp": 0.0, "sway": 1.1, "hair": 1.0},
+ "olive":{"weight": 0.9, "spread": 0.0, "lift": 0.0, "ruffle": 0.12, "train": 0.0, "lean": 0.95, "stride": 0.95, "arms": 0.8, "clasp": 0.0, "sway": 1.1, "hair": 0.6},
+ "ermine":{"weight": 0.75, "spread": 0.1, "lift": 0.15, "ruffle": 0.45, "train": 0.75, "lean": 0.9, "stride": 0.85, "arms": 0.8, "clasp": 0.15, "sway": 1.05, "hair": 0.7},
+ "peony":{"weight": 0.85, "spread": 0.05, "lift": 0.05, "ruffle": 0.25, "train": 0.8, "lean": 0.85, "stride": 0.66, "arms": 0.85, "clasp": 0.25, "sway": 1.2, "hair": 0.5},
+ "camellia":{"weight": 0.95, "spread": 0.0, "lift": 0.0, "ruffle": 0.08, "train": 0.0, "lean": 0.9, "stride": 0.64, "arms": 0.8, "clasp": 0.0, "sway": 1.1, "hair": 0.7},
+ "glacier":{"weight": 0.4, "spread": 0.08, "lift": 0.1, "ruffle": 0.55, "train": 0.8, "lean": 0.9, "stride": 0.78, "arms": 0.95, "clasp": 0.1, "sway": 1.15, "hair": 0.6},
+ "gobelin":{"weight": 0.8, "spread": 0.05, "lift": 0.05, "ruffle": 0.3, "train": 0.8, "lean": 0.88, "stride": 0.68, "arms": 0.85, "clasp": 0.1, "sway": 1.2, "hair": 0.7},
+ "chapel":{"weight": 0.7, "spread": 0.05, "lift": 0.05, "ruffle": 0.35, "train": 0.85, "lean": 0.85, "stride": 0.66, "arms": 0.85, "clasp": 0.3, "sway": 1.05, "hair": 1.0},
+ "swan":{"weight": 0.6, "spread": 0.05, "lift": 0.05, "ruffle": 0.4, "train": 0.8, "lean": 0.85, "stride": 0.7, "arms": 0.85, "clasp": 0.2, "sway": 1.05, "hair": 0.6},
+ "organza":{"weight": 0.35, "spread": 0.1, "lift": 0.1, "ruffle": 0.5, "train": 0.85, "lean": 0.9, "stride": 0.76, "arms": 0.9, "clasp": 0.15, "sway": 1.1, "hair": 0.7}
 }

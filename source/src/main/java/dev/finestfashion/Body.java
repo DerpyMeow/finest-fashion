@@ -98,12 +98,16 @@ final class Body {
     /** Outfits that show legs or are cut close. They go without gathered linen below. */
     private static boolean plain(String skirt){return skirt!=null&&Couturier.SLENDER.contains(skirt);}
     /** Adds everything of the body that this look needs. skin: its color. */
-    static void wear(Look l,int skin,List<Part> list,Map<Part,String> origin,Set<Dye.Slot> dyes){
+    static void wear(Look l,Gear gear,int skin,List<Part> list,Map<Part,String> origin,Set<Dye.Slot> dyes){
         var out=new ArrayList<Part>();boolean[] gloved=new boolean[2];boolean bodice=false,skirt=false,shoes=false;
         for(Part p:list){
             if((p.slot==3||p.slot==4)&&p.mesh.hold!=null&&!p.alpha)gloved[p.slot-3]=true;
             bodice|=p.slot==2&&p.component.equals("bodice");skirt|=p.slot==5;shoes|=p.slot==12;
         }
+        // Shoes that show the foot stand on it. Armor boots take the place of heels.
+        String feet=l.source("shoes");float heel=Couturier.heel(l,gear);
+        if(gear.feet()!=null&&feet!=null&&Couturier.HEELS.containsKey(feet)){list.removeIf(p->p.slot==12&&p.component.equals("shoes"));shoes=false;}
+        boolean foot=!shoes||Couturier.OPEN.contains(feet);String step=heel<.1f||!shoes?"":heel<1?"_mid":"_high";
         add(out,dyes,"head",SKIN,skin);add(out,dyes,"torso",SKIN,skin);
         add(out,dyes,"scalp",l.source("hair")==null?SKIN:SCALP,l.source("hair")==null?skin:roots(l,list));
         for(int i=0;i<2;i++){
@@ -116,13 +120,14 @@ final class Body {
         String gown=l.source("skirt");boolean close=plain(gown);
         if(!close||!skirt)out.add(piece("drawers"));
         var h=l.piece("hosiery");String kind=h==null||h.from==null?null:h.from;boolean bare=Look.NONE.equals(kind)||kind==null&&close&&!Couturier.HOSE.containsKey(gown);
-        add(out,dyes,"leg",SKIN,skin);if(!shoes)add(out,dyes,"foot",SKIN,skin);
+        add(out,dyes,"leg",SKIN,skin);if(foot)add(out,dyes,"foot"+step,SKIN,skin);
         if(!bare){
-            Integer own=Couturier.HOSE.get(gown);int tile=kind==null?own!=null?SHEER:SILK:switch(kind){case "sheer"->SHEER;case "net"->NET;case "wool"->WOOL;default->SILK;};
+            Integer own=Couturier.HOSE.get(gown);int tile=kind==null?own!=null?SHEER:SILK:switch(kind){case "sheer","pearl"->SHEER;case "net"->NET;case "wool"->WOOL;default->SILK;};
             int color=h!=null&&h.dye.containsKey(SILK)?h.dye.get(SILK):hue(l,kind);
             // Sheer cloth lets the skin show through. That is cheaper and calmer as one mixed color than as a second glass layer.
             if(tile==SHEER)color=mix(skin,color,.55f);
-            add(out,dyes,close||tile==SHEER?"tights":"stocking",tile,color);if(!shoes)add(out,dyes,"stocking_foot",tile,color);
+            add(out,dyes,close||tile==SHEER?"tights":"stocking",tile,color);if(foot)add(out,dyes,"stocking_foot"+step,tile,color);
+            if("pearl".equals(kind)||kind==null&&Couturier.PEARLED.contains(gown))out.add(piece("studs"));
         }
         for(Part p:out){list.add(p);origin.put(p,SELF);}
     }
@@ -159,7 +164,7 @@ final class Body {
         return r.only(quads);
     }
     /** The color of the stockings before anybody dyes them. */
-    static int hue(Look l,String kind){Integer own=Couturier.HOSE.get(l.source("skirt"));return own!=null&&kind==null?own:"net".equals(kind)?0x2a2326:"sheer".equals(kind)?0x3a3033:"wool".equals(kind)?0xd9cdbb:hose(l);}
+    static int hue(Look l,String kind){Integer own=Couturier.HOSE.get(l.source("skirt"));return own!=null&&kind==null?own:"net".equals(kind)?0x2a2326:"sheer".equals(kind)||"pearl".equals(kind)?0x3a3033:"wool".equals(kind)?0xd9cdbb:hose(l);}
     /** Whether stockings are worn at all, chosen or as the gown has them. */
     static boolean hosed(Look l){var h=l.piece("hosiery");String kind=h==null||h.from==null?null:h.from,gown=l.source("skirt");return !Look.NONE.equals(kind)&&(kind!=null||!plain(gown)||Couturier.HOSE.containsKey(gown));}
     /** Dark gowns came with dark legs, bright ones with bright legs. The color of the old pair decides. */

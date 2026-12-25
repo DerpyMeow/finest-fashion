@@ -15,15 +15,33 @@ ROSALIE=dict(upper=[(.88,5.13),(1.14,4.78),(1.56,4.47),(2.06,4.33),(2.56,4.36),(
     crease=[(1.16,4.52),(1.58,4.25),(2.08,4.115),(2.58,4.145),(3.00,4.31)],wing=(3.46,4.42),brow=[(.86,3.86),(1.34,3.68),(1.96,3.52),(2.56,3.50),(3.02,3.62),(3.34,3.83)],browsize=.80,
     brown=('#b98290','#8d5a69'),iris=('#4c2a56','#9a68a4','#dba6cc','#f6dbe8','#241026'),eye=(1.95,4.87,.555),lash='#3a2130',warm='#a35d6c',cheek=.33,lid='#c98a9c',lashes=1.12,
     mouth=('#e08c92','#c25f70','#dd7f88','#8a3a4e'),smile=.034,half=.50)
-STYLES=dict(isolde=ISOLDE,rosalie=ROSALIE)
+VIVIENNE=dict(upper=[(.90,5.10),(1.18,4.83),(1.60,4.57),(2.10,4.44),(2.60,4.47),(2.95,4.61),(3.15,4.76)],
+    lower=[(.90,5.10),(1.24,5.21),(1.71,5.27),(2.21,5.225),(2.65,5.075),(2.96,4.90),(3.15,4.76)],shut=[(.92,5.06),(1.26,5.15),(1.71,5.19),(2.21,5.14),(2.65,5.00),(2.96,4.86),(3.15,4.78)],
+    crease=[(1.20,4.60),(1.62,4.36),(2.12,4.24),(2.62,4.27),(3.06,4.43)],wing=(3.42,4.55),brow=[(.78,3.86),(1.30,3.70),(1.96,3.58),(2.58,3.56),(3.06,3.67),(3.42,3.90)],browsize=1.06,
+    brown=('#5c4033','#35231c'),iris=('#33231a','#7b5a3a','#b58f5c','#e6cf9d','#170e0a'),eye=(1.95,4.87,.525),lash='#1f1512',warm='#86594e',cheek=.20,lid='#b08878',lashes=.96,
+    mouth=('#d58079','#b5534f','#cf726c','#74302f'),smile=.006,half=.54)
+AMARA=dict(tone=1,upper=[(.90,5.09),(1.18,4.80),(1.60,4.53),(2.10,4.40),(2.62,4.42),(2.98,4.55),(3.19,4.68)],
+    lower=[(.90,5.09),(1.24,5.21),(1.71,5.275),(2.22,5.22),(2.68,5.05),(3.00,4.85),(3.19,4.68)],shut=[(.92,5.05),(1.26,5.14),(1.71,5.19),(2.22,5.13),(2.68,4.98),(3.00,4.81),(3.19,4.70)],
+    crease=[(1.20,4.56),(1.62,4.31),(2.12,4.19),(2.66,4.21),(3.12,4.36)],wing=(3.52,4.38),brow=[(.82,3.92),(1.32,3.66),(1.98,3.44),(2.60,3.38),(3.10,3.52),(3.46,3.80)],browsize=1.02,
+    brown=('#4a2c20','#26150f'),iris=('#24120b','#5d3520','#9a6238','#dcab6c','#0f0705'),eye=(1.96,4.86,.53),lash='#160c0a',warm='#70392a',cheek=.30,lid='#8f5846',lashes=1.06,
+    mouth=('#b85a4e','#8c3a35','#b0564c','#4c1a1a'),smile=.016,half=.57)
+MARCELLE=dict(upper=[(.92,5.08),(1.20,4.80),(1.62,4.55),(2.12,4.43),(2.62,4.44),(2.98,4.55),(3.20,4.67)],
+    lower=[(.92,5.08),(1.26,5.19),(1.72,5.25),(2.22,5.205),(2.68,5.05),(2.99,4.85),(3.20,4.67)],shut=[(.94,5.04),(1.28,5.13),(1.72,5.17),(2.22,5.12),(2.68,4.97),(2.99,4.81),(3.20,4.69)],
+    crease=[(1.20,4.53),(1.64,4.29),(2.14,4.16),(2.66,4.18),(3.12,4.34)],wing=(3.66,4.32),brow=[(.86,3.78),(1.34,3.50),(1.98,3.28),(2.58,3.27),(3.08,3.47),(3.44,3.79)],browsize=.74,
+    brown=('#a98d72','#7a5f48'),iris=('#2c3f3c','#5d857c','#a5c7b6','#dcefdd','#101a19'),eye=(1.97,4.86,.515),lash='#17131a',warm='#7d5a5a',cheek=.24,lid='#a78f97',lashes=1.16,
+    mouth=('#cf3f45','#a61f2c','#c8323b','#5c0f1a'),smile=.010,half=.50)
+STYLES=dict(isolde=ISOLDE,rosalie=ROSALIE,vivienne=VIVIENNE,amara=AMARA,marcelle=MARCELLE)
+# Colors of light on skin. On a darker complexion they are deepened with it.
+SKINS=set('#ffe6da #ea8f93 #f4b3a6 #d99a94 #c98a94 #d18d86 #e39a8f #fff9f0 #a65c5c #ffe9e2 #bd7a74 #d79a92 #fff0e6 #fff3ea'.split())
 
 def portrait(n,color,closed,S):
     y,x=np.mgrid[:n,:n]/(n-1);X=(x-.5)*8;Y=y*8;a=abs(X)
     def mix(c,b,t):return c+(b-c)*np.clip(t,0,1)[...,None]
-    base=mix(rgb(color),rgb('#e3a7a0'),.18*(a/4)**4+.18*(1-y)**3+.14*y**12)
+    tone=np.minimum(1,rgb(color)/rgb('#ffeee4'))**.92 if S.get('tone') else 1.
+    base=mix(rgb(color),rgb('#e3a7a0')*tone,.18*(a/4)**4+.18*(1-y)**3+.14*y**12)
     def paint(c,t):
         nonlocal base
-        base=mix(base,rgb(c) if isinstance(c,str) else c,t)
+        base=mix(base,(rgb(c)*tone if c in SKINS else rgb(c)) if isinstance(c,str) else c,t)
     def spot(dx,dy,w,h):return exp(-(dx/w)**2-(dy/h)**2)
     def cut(t,soft=1):return np.clip(.5+t*62/soft,0,1)
     def curve(points,m=48):return path(np.array([[p[0],p[1],0] for p in points],float),m)[:,:2]

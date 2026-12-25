@@ -9,11 +9,11 @@ final class Catalog {
     private Catalog(){}
     /** @param hair labels of the two hairstyles, the first worn while the hair switch is on. */
     record Card(String id,int person,String title,int defaults,String hairOn,String hairOff,String mood){}
-    static final String[] PEOPLE={"Rudbeckia","Penelope","Seraphina","Anok","Isolde","Rosalie"};
+    static final String[] PEOPLE={"Rudbeckia","Penelope","Seraphina","Anok","Isolde","Rosalie","Vivienne","Amara","Marcelle"};
     /** A picture that is one single cloth. */
     static final int WHOLE=99;
     /** Components that are chosen by kind and not by outfit. */
-    static final Map<String,List<String>> OPTIONS=Map.of("hosiery",List.of("silk","sheer","net","wool"),"nails",List.of("natural","matte","gloss","pearl"));
+    static final Map<String,List<String>> OPTIONS=Map.of("hosiery",List.of("silk","sheer","net","wool","pearl"),"nails",List.of("natural","matte","gloss","pearl"));
     /** One cloth of an outfit. number: a tile, or 100+4*tile+quarter, or WHOLE. */
     record Cloth(int number,String name,char fabric,int color,int light){}
     record Panel(int index,String slot,String piece){}
@@ -44,6 +44,16 @@ final class Catalog {
         card("sovereign",2,"Winter Sovereign",62,"Dark updo","Long dark hair","winter");
         card("frost",4,"Sapphire Frost",62,"Rolled curls","Long curls","winter");
         card("blossom",5,"Winter Blossom",62,"Low twist","Long waves","winter");
+        card("maison",6,"The Maison Ivory",58,"Loose waves","Curled bob","couture");
+        card("olive",4,"The Olive Promenade",42,"Low knot","Long curls","couture");
+        card("ermine",6,"The Ermine Soirée",39,"Curled bob","Loose waves","evening");
+        card("peony",2,"The Peony Satin",47,"Curls piled high","Long dark hair","evening");
+        card("camellia",7,"The Camellia Tweed",46,"Flipped bob","Low knot","couture");
+        card("glacier",0,"The Glacier Muse",47,"Low knot","Long curls","evening");
+        card("gobelin",8,"The Gobelin Column",35,"Set waves","Flipped bob","evening");
+        card("chapel",0,"The Chapel Satin",35,"Long and straight","Long curls","bridal");
+        card("swan",5,"The Swan Vow",43,"Soft low roll","Long waves","bridal");
+        card("organza",8,"The Organza Vow",59,"Flipped bob","Set waves","bridal");
         try(var s=Catalog.class.getResourceAsStream("/assets/finest_fashion/wardrobe/components.txt")){
             Entry e=null;
             if(s!=null)for(String l:new String(s.readAllBytes(),StandardCharsets.UTF_8).split("\n")){
