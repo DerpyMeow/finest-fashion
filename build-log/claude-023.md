@@ -41,6 +41,8 @@ Java: Gait, Purse, Body, Armory, Stylist, Vitrine, Shade, Notice and the drawing
 latest-jar/Finest-Fashion.jar, 166,534,208 bytes
 ae7788978f1b458ca2b6930d86f2783d81b8528cc8c528da962e7af91f939ad7
 
+Published as v2.1.0 on 099c731 in the private repository. `Download Finest Fashion.bat`, unchanged, brought a fresh clone from the state of 2.0 to 2.1.0 and fetched the same JAR.
+
 ## Limitations and next task
 
 * No live dedicated server. The files are not on this computer, and a server asks for the owner's consent to its terms. ServerCheck loads the server side without any client class, and two players shared a LAN world, where each saw the other's outfit, handbag and mannequin.
