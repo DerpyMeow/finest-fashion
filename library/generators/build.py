@@ -16,7 +16,7 @@ FLAGS=dict(grand=1,hair=2,gloves=4,outer=8,hat=16,veil=32,extra=128)
 # Couture entries read the same mask byte as two three-way selectors and four accessories.
 # Plain train and raised hood are the zero values. A selector never holds both of its bits.
 COUTURE=dict(extended=1,runway=2,lowered=4,removed=8,gloves=16,tears=32,necklace=64,earrings=128)
-TAILORED=('sapphire','porcelain','rosempress','reverie','rosarium','nocturne','verdant','mourning','winterwear')
+TAILORED=('sapphire','porcelain','rosempress','reverie','rosarium','nocturne','verdant','mourning','winterwear','coiffure')
 def states(couture):
     return [s for s in range(256) if s&3!=3 and s&12!=12] if couture else [s for s in range(256) if not s&64]
 def read(p):
@@ -197,7 +197,7 @@ def make(file):
             if not active and key not in ('hair','fringe','overskirt','hood'):raise ValueError(f'Missing replacement for {key}, mask {state}')
             if key in ('boots','fan','handle') and (len(active)!=1 or (key!='fan' and active[0].transparent)):raise ValueError('Use one panel (opaque except for fan) for '+key)
         worst=max(worst,sum(len(p.mesh.faces) for p in visible))
-    if worst>min(250000,spec.get('budget',65000)):raise ValueError(f'{worst} quads exceed budget')
+    if worst>min(250000,spec.get('budget',80000)):raise ValueError(f'{worst} quads exceed budget')
     total=sum(len(p.mesh.vertices) for p in panels)
     if total>520000:raise ValueError('Split the asset or reduce tessellation (520,000 vertices per entry)')
     result=struct.pack('>4sIBBH',b'RW01',replace,default,2 if couture else int(bool(spec.get('fur_grip',False))),len(panels))

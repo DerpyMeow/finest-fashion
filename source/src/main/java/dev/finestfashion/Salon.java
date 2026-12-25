@@ -546,13 +546,28 @@ final class Salon extends Screen {
         l.pieces.remove("underskirt");if(!o.equals(l.base)){if(Composer.offers(o,"underskirt"))l.edit("underskirt").from=o;else if(Composer.offers(l.base,"underskirt"))l.edit("underskirt").from=Look.NONE;}
     }
     private void frame(String slot){float yaw=now.view.yaw;switch(slot){case "headwear","veil","earrings","necklace","collar"->now.view.aim(yaw,3,1.95f,1.60f);case "bodice","sleeves","waist","ornament","stole","gloves","handpiece","fan","ribbons"->now.view.aim(yaw,3,2.3f,1.25f);case "shoes"->now.view.aim(yaw,8,1.6f,.25f);case "bow"->now.view.aim(168,6,2.9f,.98f);default->now.view.aim(yaw,5,3.7f,.92f);}}
-    /** Moving and scaling, always within limits that keep the figure together. */
-    private float fit(String slot,float x,float y,float w){
-        y+=6;heading("Fit",x,y,w);y+=34;var p=l().piece(slot);float[] v=p==null?new float[]{0,0,0,1}:new float[]{p.x,p.y,p.z,p.size};String[] n={"Sideways","Height","Depth","Size"};
-        for(int i=0;i<4;i++){int k=i;float a=i<3?(v[i]+3)/6:(v[i]-.6f)/.9f;String s=i<3?Math.abs(v[i])<.005f?"0":String.format(Locale.ROOT,"%+.2f",i==1?-v[i]:v[i]):Math.round(v[i]*100)+" %";if(i==1)a=1-a;
-            float c=slider("fit"+slot+i,n[i],s,a,x,y,w);if(c==c){float f=k==1?1-c:c;change("fit"+slot+k,()->{var q=l().edit(slot);float t=k<3?f*6-3:.6f+f*.9f;if(k<3&&Math.abs(t)<.09f)t=0;if(k==3&&Math.abs(t-1)<.012f)t=1;switch(k){case 0->q.x=t;case 1->q.y=t;case 2->q.z=t;default->q.size=t;}});}y+=54;}
-        boolean moved=v[0]!=0||v[1]!=0||v[2]!=0||v[3]!=1;if(button("unfit"+slot,"Automatic fit","fit",x,y,w,40,false,moved,"The tailor's own fit"))change("",()->{var q=l().edit(slot);q.x=q.y=q.z=0;q.size=1;});return y+48;
+    private boolean fine;
+    /** One measure of a piece: what it is called, its limits, its rest and how it reads. */
+    private record Tape(String name,float lo,float hi,float rest,java.util.function.Function<Look.Piece,Float> get,java.util.function.BiConsumer<Look.Piece,Float> set){
+        String text(float v){return rest==1?Math.round(v*100)+" %":Math.abs(v)<.005f?"0":hi>10?String.format(Locale.ROOT,"%+.0f\u00b0",v):String.format(Locale.ROOT,"%+.2f",v);}
     }
+    private static final List<Tape> TAPES=List.of(
+        new Tape("Sideways",-3,3,0,p->p.x,(p,v)->p.x=v),new Tape("Height",-3,3,0,p->-p.y,(p,v)->p.y=-v),new Tape("Depth",-3,3,0,p->p.z,(p,v)->p.z=v),new Tape("Size",.6f,1.5f,1,p->p.size,(p,v)->p.size=v),
+        new Tape("Width",.6f,1.5f,1,p->p.wide,(p,v)->p.wide=v),new Tape("Length",.6f,1.5f,1,p->p.high,(p,v)->p.high=v),new Tape("Fullness",.6f,1.5f,1,p->p.deep,(p,v)->p.deep=v),
+        new Tape("Tilt forward",-45,45,0,p->p.pitch,(p,v)->p.pitch=v),new Tape("Turn",-45,45,0,p->p.yaw,(p,v)->p.yaw=v),new Tape("Tilt sideways",-45,45,0,p->p.roll,(p,v)->p.roll=v));
+    /** Measure to Fit, then moving, scaling and turning by hand. Always within limits that keep the figure together. */
+    private float fit(String slot,float x,float y,float w){
+        y+=6;heading("Fit",x,y,w);y+=34;var p=l().piece(slot);boolean lock=p!=null&&p.locked;
+        if(button("measure"+slot,l().measured?"Measured to fit":"Measure to Fit","fit",x,y,w,40,l().measured,true,"Fits everything she wears to everything else. Locked pieces stay as they are."))tailor();
+        y+=48;if(toggle("lock"+slot,"Lock this piece",lock,x,y,w,true))change("",()->l().edit(slot).locked=!lock);
+        y+=46;if(toggle("fine"+slot,"Fine adjustments",fine,x,y,w,true))fine=!fine;
+        y+=46;
+        for(int i=0;i<(fine?TAPES.size():4);i++){var t=TAPES.get(i);float v=p==null?t.rest:t.get.apply(p),c=slider("fit"+slot+i,t.name,t.text(v),(v-t.lo)/(t.hi-t.lo),x,y,w);
+            if(c==c)change("fit"+slot+i,()->{float to=t.lo+c*(t.hi-t.lo);if(Math.abs(to-t.rest)<(t.hi-t.lo)*.014f)to=t.rest;t.set.accept(l().edit(slot),to);});y+=54;}
+        if(button("unfit"+slot,"Undo adjustments","fit",x,y,w,40,false,p!=null&&p.placed(),"Back to the tailor's own fit"))change("",()->l().edit(slot).unplace());return y+48;
+    }
+    private void carriage(String id){change("",()->l().carriage=id.equals(l().base)?null:id);act(Figure.WALK);}
+    void tailor(){boolean on=!l().measured;change("",()->l().measured=on);say(on?"Measured. Every piece now fits the others":"The simple fit is back");}
     private double armor(float x,float y,float w){
         if(now.guest.figure()){y=now.guest.armor(this,x,y,w);heading("Visor",x,y,w);y+=34;return y+10+chips("visor",new String[]{"Open","Closed"},i->l().visor==1?i==1:i==0,i->change("",()->l().visor=i),x,y,w);}
         heading("Your real equipment",x,y,w);y+=32;if(toggle("armor","Show it, tailored to the gown",l().armor,x,y,w,true))change("",()->l().armor=!l().armor);y+=46;
@@ -566,6 +581,11 @@ final class Salon extends Screen {
         heading("Standing",x,y,w);y+=34;y+=chips("idle",new String[]{"Composed, hands folded","Classic"},i->l().idle==i,i->{change("",()->l().idle=i);act(Figure.IDLE);},x,y,w);
         heading("Walking",x,y,w);y+=34;y+=chips("walk",new String[]{"Graceful","Classic"},i->l().walk==i,i->{change("",()->l().walk=i);act(Figure.WALK);},x,y,w);
         heading("Sprinting",x,y,w);y+=34;y+=chips("sprint",new String[]{"Runway run","Gathered skirts"},i->l().sprint==i,i->{change("",()->l().sprint=i);act(Figure.RUN);},x,y,w);
+        heading("Riding",x,y,w);y+=34;y+=chips("ride",new String[]{"Sidesaddle","Astride"},i->l().ride==i,i->change("",()->l().ride=i),x,y,w);
+        heading("Moves like",x,y,w);y+=34;{var ids=Catalog.ids();int at=ids.indexOf(l().moves());
+            if(button("carriageback","<",null,x,y,44,40,false,true,"The outfit before"))carriage(ids.get(Math.floorMod(at-1,ids.size())));
+            b.center(Catalog.card(l().moves()).title(),x+w/2,y+26,18,PLAIN,INK);
+            if(button("carriagenext",">",null,x+w-44,y,44,40,false,true,"The next outfit"))carriage(ids.get(Math.floorMod(at+1,ids.size())));y+=52;}
         for(String s:b.wrap("How fast you move never changes. The buttons below the stage show each movement.",w,16.5f,ITALIC)){y+=20;b.text(s,x+2,y,16.5f,ITALIC,SOFT);}y+=20;
         if(now.guest.figure())return words("A mannequin keeps the pose from its own page. These movements belong to the look and show when somebody wears it.",x,y-12,w)+10;
         heading("Greeting",x,y,w);y+=34;if(button("curtsy2","Curtsy to the players around you","curtsy",x,y,w,42,false,!now.guest.figure(),"Everyone near you sees it. You must be dressed and stand still."))Closet.gesture(Gait.SALUTE);return y+54;

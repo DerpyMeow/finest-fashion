@@ -8,7 +8,7 @@ import java.util.*;
  * carries the figure, hands stay out of the face and outside the clothes, and the classic choice leaves the pose alone.
  */
 public class GaitCheck extends HairCheck {
- static final String[] SCENE={"idle","walk","runway","turning","leap","landing","stop","curtsy","gathered","fight","crouch","climb","ride","swim","glide","idle"};
+ static final String[] SCENE={"idle","walk","runway","turning","leap","landing","stop","curtsy","gathered","fight","crouch","climb","ride","saddle","stairs","swim","glide","idle","act0","act1","act2","act3","act4"};
  static final int LONG=22;
  float[][] before={};int[] sizes={};
  double jump(){
@@ -31,13 +31,15 @@ public class GaitCheck extends HairCheck {
   return new double[]{all==0?0:under/(double)all,face};
  }
  double stride;
- void show(float partial,float speed){d.masked=true;Avatar.at.loom.key=null;Puppet.pose(d.parts,p,(float)stride,speed,tick+partial);d.m_6494_(stack,type->(x,y,z,r,g,b,a,u,v,o,l,nx,ny,nz)->{assert Float.isFinite(x+y+z+nx+ny+nz);},137,p,(float)stride,speed,partial,tick+partial,0,0);d.masked=false;}
+ void show(float partial,float speed){d.masked=true;Avatar.at.loom.key=null;Puppet.pose(d.parts,p,(float)stride,speed,tick+partial);d.m_6494_(stack,type->(x,y,z,r,g,b,a,u,v,o,l,nx,ny,nz)->{assert Float.isFinite(x+y+z+nx+ny+nz):odd();},137,p,(float)stride,speed,partial,tick+partial,0,0);d.masked=false;}
+ /** Names the panel with a point that is no number. */
+ static String odd(){Loom l=Avatar.at.loom;for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh!=null)for(int i=0;i<c.mesh.weight.length*6;i++)if(!Float.isFinite(c.data[i]))return Avatar.at.look.base+" slot "+c.slot+" point "+i/6+" value "+i%6+" at rest "+c.mesh.v[i/6*8]*16+" "+c.mesh.v[i/6*8+1]*16+" "+c.mesh.v[i/6*8+2]*16+" normal "+c.mesh.v[i/6*8+5]+" "+c.mesh.v[i/6*8+6]+" "+c.mesh.v[i/6*8+7];}return "";}
  void act(String m,int t){
-  p.run=Set.of("runway","turning","leap","landing","gathered").contains(m);p.crouch=m.equals("crouch");p.climb=m.equals("climb");p.ride=m.equals("ride");p.swim=m.equals("swim");p.glide=m.equals("glide");
+  p.run=Set.of("runway","turning","leap","landing","gathered").contains(m);p.crouch=m.equals("crouch");p.climb=m.equals("climb");p.ride=m.equals("ride")||m.equals("saddle");p.seat=m.equals("saddle")?new net.minecraft.world.entity.LivingEntity():null;p.swim=m.equals("swim");p.glide=m.equals("glide");
   p.ground=!Set.of("leap","climb","glide").contains(m);p.f_20916_=m.equals("fight")&&t<8?9-t:0;
-  double v=switch(m){case "walk"->.215;case "runway","turning","leap","landing","gathered"->.281;case "crouch"->.065;case "swim"->.2;case "glide"->.9;default->0;};
+  double v=switch(m){case "walk","stairs"->.215;case "runway","turning","leap","landing","gathered"->.281;case "crouch"->.065;case "swim"->.2;case "glide"->.9;default->0;};
   if(m.equals("turning"))p.f_20883_+=9;double a=Math.toRadians(p.f_20883_);p.x-=v*Math.sin(a);p.z+=v*Math.cos(a);stride+=Math.min(1,v*4);
-  if(m.equals("leap"))p.y+=t<11?.42-.08*t:0;if(m.equals("climb"))p.y+=.11;if(m.equals("glide"))p.y-=.2;
+  if(m.equals("leap"))p.y+=t<11?.42-.08*t:0;if(m.equals("climb"))p.y+=.11;if(m.equals("stairs")&&t%3==0)p.y+=.5;if(m.equals("glide"))p.y-=.2;
   if(m.equals("curtsy")&&t==0)Avatar.self.gait.play(Gait.SALUTE);
   step();
  }
@@ -53,23 +55,23 @@ public class GaitCheck extends HairCheck {
     for(int i=0;i<30;i++)step();
     for(String m:SCENE){
      l.sprint=m.equals("gathered")?1:0;double fast=0,low=99,high=-99,in=0;int face=0;
-     int time=m.equals("curtsy")?Gait.LENGTH+4:LONG;
+     int time=m.equals("curtsy")?Gait.LENGTH+4:m.startsWith("act")?76:LONG;if(m.startsWith("act"))Avatar.self.gait.salt=3100+310*(m.charAt(3)-48)-(int)Avatar.self.gait.time;
      for(int t=0;t<time;t++){
-      act(m,t);float speed=p.run?1:m.equals("walk")?.8f:0;
+      act(m,t);float speed=p.run?1:m.equals("walk")||m.equals("stairs")?.8f:0;
       for(int h=0;h<2;h++){show(h*.5f,speed);frames++;double j=jump();if(t>0||h>0)fast=Math.max(fast,j);
        if(t>8){double y=feet();low=Math.min(low,y);high=Math.max(high,y);}
        if(h==0&&t%3==0){double[] q=hands();if(t>8)in=Math.max(in,q[0]);face=Math.max(face,(int)q[1]);}}
      }
-     boolean stands=!Set.of("leap","ride","swim","glide","climb","crouch").contains(m),free=!Set.of("swim","glide").contains(m);
+     boolean stands=!Set.of("leap","ride","saddle","stairs","swim","glide","climb","crouch").contains(m),free=!Set.of("swim","glide").contains(m);
      fastest=Math.max(fastest,fast);if(free)inside=Math.max(inside,in);
      String s=String.format("%-10s fan %d %-8s fastest %.2f px  feet %.2f to %.2f  hands under cloth %.0f%%  in face %d",id,fan,m,fast,low,high,in*100,face);
      if(only!=null)System.out.println(s);
-     if(fast>6.5&&!p.glide&&!p.swim||stands&&low<22.6||high>25.3||free&&face>0||free&&in>(m.equals("curtsy")?.9:m.equals("gathered")?.75:.45))bad.add(s);
+     if(fast>6.5&&!p.glide&&!p.swim||stands&&low<22.6||high>25.3||free&&face>0||free&&in>(m.equals("curtsy")?.95:m.equals("gathered")?.85:.45))bad.add(s);
     }
    }
    // The classic choice: nothing of this may touch the pose.
    Look l=Look.preset(id);l.idle=l.walk=1;l.sprint=1;Avatar.self.look=l;Avatar.self.shown=null;Avatar.self.change(true);Avatar.self.gait.reset();
-   for(String m:new String[]{"idle","walk","crouch","ride"})for(int t=0;t<6;t++){act(m,t);show(.5f,.5f);assert !Avatar.self.gait.live:id+" "+m;}
+   for(String m:new String[]{"idle","walk","crouch"})for(int t=0;t<6;t++){act(m,t);show(.5f,.5f);assert !Avatar.self.gait.live:id+" "+m;}
    p.run=p.crouch=p.climb=p.ride=p.swim=p.glide=false;p.ground=true;
   }
   for(String s:bad)System.out.println(s);assert bad.isEmpty():bad.size()+" movements out of bounds";

@@ -29,7 +29,7 @@ final class Composer {
     static volatile int age;
     static void forget(){synchronized(made){made.clear();age++;}}
     /** The parts of a look that decide its cut and color. Names and poses do not. */
-    static String key(Look l){Look k=l.copy();k.id="";k.name="";k.idle=k.walk=k.sprint=k.visor=k.pose=0;k.armor=true;k.state&=~Look.FAN;return l.wood==0?k.text():l.wood==2?"bare":"wood"+k.text();}
+    static String key(Look l){Look k=l.copy();k.id="";k.name="";k.idle=k.walk=k.sprint=k.visor=k.pose=k.ride=0;k.carriage=null;k.armor=true;k.state&=~Look.FAN;return l.wood==0?k.text():l.wood==2?"bare":"wood"+k.text();}
 
     /** The finished clothes, or null while they are being made. Presets come from here as well, because reading one takes a moment. */
     static Made get(Look look,boolean wait){return get(look,Gear.NONE,wait);}
@@ -54,10 +54,8 @@ final class Composer {
             return dressed(k,all,from,new HashSet<>(),gear);
         }
         if(l.wood==1)return compose(l,gear);
-        if(!l.altered()&&gear.none()){
-            if(l.base.equals("violet")||l.base.equals("crimson"))return new Made(null,Set.of());
-            return new Made(Wardrobe.source(l.base),Set.of());
-        }
+        // The one outfit with controls of its own is shown as it was made.
+        if(!l.altered()&&gear.none()&&!classic.contains(l.base)&&Wardrobe.source(l.base).couture)return new Made(Wardrobe.source(l.base),Set.of());
         return compose(l,gear);
     }
 
@@ -69,7 +67,7 @@ final class Composer {
     private static synchronized List<Part> classic(String id){
         Mesh[] a=Dress.meshes,b=Dress.crimsonMeshes;var v=VESPERS.solid;var c=CRIMSON.solid;int G=Look.GRAND,H=Look.HAIR,L=Look.GLOVES;
         if(violet==null)violet=List.of(
-            new Part(0,a[0],0,0,false,v,"face",FIXED),new Part(2,a[2],0,0,false,v,"bodice",FIXED),
+            new Part(0,Body.plate(),0,0,false,v,"face",FIXED),new Part(2,a[2],0,0,false,v,"bodice",FIXED),
             new Part(3,a[3],0,0,false,v,"sleeves",FIXED),new Part(4,a[4],0,0,false,v,"sleeves",FIXED),
             new Part(5,a[5],0,G,false,v,"skirt",SILK),new Part(5,tucked(a[5]),G,0,false,v,"skirt",SILK),new Part(8,a[8],0,G,false,v,"overskirt",SILK),
             new Part(8,a[13],G,0,false,SATIN.solid,"overskirt",SILK),new Part(8,a[14],G,0,false,SATIN.solid,"overskirt",SILK),new Part(8,a[15],G,0,false,SATIN.solid,"drapery",SILK),
@@ -92,7 +90,11 @@ final class Composer {
         return t;
     }
     private static float ease(float a){a=Math.max(0,Math.min(1,a));return a*a*(3-2*a);}
-    static List<Part> parts(String outfit){return outfit.equals("violet")||outfit.equals("crimson")?classic(outfit):Arrays.asList(Wardrobe.source(outfit).parts);}
+    private static final Set<String> classic=Set.of("violet","crimson");
+    /** Everything an outfit file holds, with the patches of skin older files bring along. */
+    static List<Part> whole(String outfit){return classic.contains(outfit)?classic(outfit):Arrays.asList(Wardrobe.source(outfit).parts);}
+    /** Its clothes alone. The body below them comes from Body. */
+    static List<Part> parts(String outfit){return Body.kit(outfit,whole(outfit)).parts;}
     /** Outfits whose two hairstyles belong to the hat switch. */
     static boolean paired(String outfit){return outfit.equals("empress")||outfit.equals("couturiere");}
     static int style(Look l){
@@ -107,7 +109,8 @@ final class Composer {
     static List<Part> hair(String outfit,int style,boolean hat,boolean cloak,int state){
         // Outfits of Rudbeckia inherit the approved long styles instead of carrying copies.
         boolean curls=style==0&&(outfit.equals("couturiere")||Wardrobe.STYLED.contains(outfit))||style==1&&outfit.equals("porcelain");
-        if(curls)return hair("crimson",1,hat,cloak,state);
+        // The long curls of all her gowns are one style now. It is made with the rose gown.
+        if(curls||style==1&&classic.contains(outfit))return hair("rose",1,hat,cloak,state);
         if(style==0&&(outfit.equals("winter")||outfit.equals("rose")))return hair("violet",0,hat,cloak,state);
         state&=~(Look.HAIR|Look.HAT|Look.OUTER);
         if(paired(outfit)){if(style==1)state|=Look.HAT;state|=Look.HAIR;}else{if(style==1)state|=Look.HAIR;if(hat)state|=Look.HAT;}
@@ -125,7 +128,7 @@ final class Composer {
     /** Panels of one component as the look wears it. Empty if there is nothing. */
     static List<Part> pick(Look l,String slot){
         String from=l.source(slot);
-        if(from==null)return List.of();
+        if(from==null||Catalog.OPTIONS.containsKey(slot))return List.of();
         boolean own=from.equals(l.base),hat=l.source("headwear")!=null&&(l.on(Look.HAT)||l.piece("headwear")!=null&&l.piece("headwear").from!=null);
         if(slot.equals("face")){var list=new ArrayList<Part>();for(Part p:parts(portrait(l)))if(p.slot==0)list.add(p);return list;}
         if(slot.equals("hair"))return hair(from,style(l),hat,from.equals("winter")&&"winter".equals(l.source("stole"))&&l.on(Look.OUTER),l.state);
@@ -184,11 +187,12 @@ final class Composer {
             if(l.wood>0&&slot.equals("face")){Part q=Timber.face();list.add(q);origin.put(q,l.base);continue;}
             Look.Piece change=l.piece(slot);var chosen=pick(l,slot);
             if(chosen.isEmpty())continue;
-            float[] middle=change!=null&&(change.size!=1||change.x!=0||change.y!=0||change.z!=0)?middle(chosen):null;
+            float[] middle=change!=null&&change.placed()?middle(chosen):null;
             for(Part p:chosen){
                 var s=sheet(p);Mesh m=p.mesh;
                 if(middle!=null)m=moved(m,p.slot,middle,change);
-                var groups=split(m,s);
+                var groups=l.wood==0&&!dyed(change,slot,skin,own,who,l,p)?Map.<Catalog.Cloth,Mesh>of():split(m,s);
+                if(groups.isEmpty()){Part q=new Part(p,m,p.cloth,true);list.add(q);origin.put(q,slot.equals("face")?who:l.source(slot));continue;}
                 Mesh rest=null;
                 for(var g:groups.entrySet()){
                     var c=g.getKey();Dye.Key key=null;
@@ -217,8 +221,14 @@ final class Composer {
                 if(rest!=null){Part q=new Part(p,rest,p.cloth,true);list.add(q);origin.put(q,slot.equals("face")?who:l.source(slot));}
             }
         }
+        if(l.wood==0)Body.wear(l,skin>=0?skin:own==null?Catalog.entry("figure").cloths.get(Body.SKIN).color():own.color(),list,origin,dyes);
         if(l.wood>0){var more=Timber.joints(list,bark);more.addAll(Timber.body(l));for(Part q:more)origin.put(q,l.base);list.addAll(more);}
         return dressed(l,list,origin,dyes,gear);
+    }
+    /** Whether any cloth of a panel may change its color. If not, the panel is worn as it is, without a copy. */
+    private static boolean dyed(Look.Piece change,String slot,int skin,Catalog.Cloth own,String who,Look l,Part p){
+        if(slot.equals("face"))return change!=null&&!change.dye.isEmpty()||l.mood>0;
+        return change!=null&&!change.dye.isEmpty();
     }
     private static int value(Look.Piece p,int k){return p==null?-1:p.dye.getOrDefault(k,-1);}
     static int distance(int a,int b){return Math.abs((a>>16&255)-(b>>16&255))+Math.abs((a>>8&255)-(b>>8&255))+Math.abs((a&255)-(b&255));}
@@ -234,7 +244,7 @@ final class Composer {
         String skirt=l.source("skirt"),stole=l.source("stole"),hand=l.source("handpiece");
         boolean chosen=l.piece("stole")!=null&&l.piece("stole").from!=null,wrapped=stole!=null&&(chosen||l.on(Look.OUTER));
         boolean fur=wrapped&&(stole.equals("crimson")||stole.equals("empress")),lace=wrapped&&stole.equals("violet");
-        list=Armory.dress(l,Fit.adapt(l,list,origin),gear);
+        list=Fit.adapt(l,list,origin);if(l.wood==0)Body.tuck(list);list=Armory.dress(l,list,gear);
         var w=new Wardrobe(list,VESPERS.solid,VESPERS.glass);
         w.gala=skirt!=null&&(Wardrobe.GOWNS.contains(skirt)||Wardrobe.COATS.contains(skirt));w.slim="accused".equals(skirt);w.empress=false;w.paired="couturiere".equals(skirt);
         w.coat=w.rope!=null&&hand!=null&&Wardrobe.COATS.contains(hand);w.fur=fur||lace;w.lace=lace;
@@ -258,11 +268,18 @@ final class Composer {
     }
     /** Both sides of a pair move apart together. Skirts only change below the waist seam. */
     private static Mesh moved(Mesh m,int slot,float[] mid,Look.Piece c){
-        Mesh r=m.retile(1);
+        Mesh r=m.retile(1);boolean arm=slot==3||slot==4,skirt=slot==5||slot==8,turned=c.pitch!=0||c.yaw!=0||c.roll!=0;
+        float side=slot==4?-1:1,cx=arm?side*5.95f/16:mid[0],cy=skirt?10.5f/16:mid[1],cz=arm?0:mid[2],wide=c.size*c.wide,deep=c.size*c.deep,high=skirt?c.high:c.size*c.high;
+        // The two arms mirror each other.
+        var turn=new org.joml.Matrix3f().rotateZ((float)Math.toRadians(c.roll*side)).rotateY((float)Math.toRadians(c.yaw*side)).rotateX((float)Math.toRadians(c.pitch));var p=new org.joml.Vector3f();
         for(int j=0;j<r.v.length;j+=8){
-            float x=r.v[j],y=r.v[j+1],z=r.v[j+2],k=slot==5||slot==8?ease((y*16-10.5f)/4):1;
-            boolean arm=slot==3||slot==4;float cx=arm?slot==3?5.95f/16:-5.95f/16:mid[0],cy=slot==5||slot==8?10.5f/16:mid[1],cz=arm?0:mid[2],side=arm?Math.signum(cx):1;
-            r.v[j]=x+k*((x-cx)*(c.size-1)+side*c.x/16);r.v[j+1]=y+k*((slot==5||slot==8?0:(y-cy)*(c.size-1))+c.y/16);r.v[j+2]=z+k*((z-cz)*(c.size-1)+c.z/16);
+            float x=r.v[j],y=r.v[j+1],z=r.v[j+2],k=skirt?ease((y*16-10.5f)/4):1;
+            p.set((x-cx)*wide,(y-cy)*high,(z-cz)*deep);if(turned)turn.transform(p);
+            float ty=cy+p.y+c.y/16;
+            // No hem reaches below the ground.
+            if(skirt)ty=Math.min(ty,Math.max(y,23.7f/16));
+            r.v[j]=x+k*(cx+p.x+side*c.x/16-x);r.v[j+1]=y+k*(ty-y);r.v[j+2]=z+k*(cz+p.z+c.z/16-z);
+            if(turned||wide!=high||wide!=deep){p.set(r.v[j+5]/wide,r.v[j+6]/high,r.v[j+7]/deep);if(turned&&k>.5f)turn.transform(p);p.normalize();r.v[j+5]=p.x;r.v[j+6]=p.y;r.v[j+7]=p.z;}
         }
         return r;
     }
@@ -280,7 +297,7 @@ final class Composer {
     }
     static Mesh join(Mesh a,Mesh b){return a.with(b);}
     /** Moves the picture places of a cloth onto its dyed copy. */
-    private static Mesh placed(Mesh m,Catalog.Cloth c,Dye.Slot d){return placed(m.retile(1),c,null,d,m);}
+    static Mesh placed(Mesh m,Catalog.Cloth c,Dye.Slot d){return placed(m.retile(1),c,null,d,m);}
     private static Mesh placed(Mesh r,Catalog.Cloth c,Object unused,Dye.Slot d,Mesh from){
         int number=c==null?-1:c.number();float s=number==Catalog.WHOLE?1:number>=100?.125f:.25f;
         float u0,v0;

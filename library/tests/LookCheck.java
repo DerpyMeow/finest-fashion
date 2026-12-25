@@ -19,8 +19,8 @@ public class LookCheck extends WardrobeCheck.Scenario {
   // Everything a look can hold survives a trip through its text.
   Random r=new Random(7);
   for(int i=0;i<400;i++){
-   var ids=Catalog.ids();Look l=Look.preset(ids.get(r.nextInt(ids.size())));l.id=i%3==0?"":"look"+i;l.name="Äbtissin "+i;l.state=r.nextInt(256);l.pose=r.nextInt(4);l.idle=r.nextInt(2);l.walk=r.nextInt(2);l.sprint=r.nextInt(2);l.mood=r.nextInt(4);l.visor=r.nextInt(3);l.armor=r.nextBoolean();
-   for(int k=r.nextInt(8);k>0;k--){var p=l.edit(Look.SLOTS[r.nextInt(Look.SLOTS.length)]);p.from=r.nextInt(4)==0?Look.NONE:ids.get(r.nextInt(ids.size()));if(p.from.equals(l.base))p.from=null;p.style=r.nextInt(3)-1;p.size=(60+r.nextInt(90))/100f;p.x=r.nextInt(300)/100f;p.dye.put(r.nextInt(16),r.nextInt(0x1000000));}
+   var ids=Catalog.ids();Look l=Look.preset(ids.get(r.nextInt(ids.size())));l.id=i%3==0?"":"look"+i;l.name="Äbtissin "+i;l.state=r.nextInt(256);l.pose=r.nextInt(4);l.idle=r.nextInt(2);l.ride=r.nextInt(2);l.measured=r.nextInt(2)==0;l.carriage=r.nextInt(3)==0?ids.get(r.nextInt(ids.size())):null;if(l.base.equals(l.carriage))l.carriage=null;l.walk=r.nextInt(2);l.sprint=r.nextInt(2);l.mood=r.nextInt(4);l.visor=r.nextInt(3);l.armor=r.nextBoolean();
+   for(int k=r.nextInt(8);k>0;k--){String slot=Look.SLOTS[r.nextInt(Look.SLOTS.length)];var kinds=Catalog.OPTIONS.getOrDefault(slot,ids);var p=l.edit(slot);p.from=r.nextInt(4)==0?Look.NONE:kinds.get(r.nextInt(kinds.size()));if(p.from.equals(l.base))p.from=null;p.locked=r.nextInt(5)==0;if(r.nextInt(3)==0){p.wide=1.1f;p.high=.9f;p.yaw=12;p.roll=-7;}p.style=r.nextInt(3)-1;p.size=(60+r.nextInt(90))/100f;p.x=r.nextInt(300)/100f;p.dye.put(r.nextInt(16),r.nextInt(0x1000000));}
    l.tidy();trip(l);
   }
   // Nothing from outside may stop the game or slip through unchecked.
@@ -53,8 +53,9 @@ public class LookCheck extends WardrobeCheck.Scenario {
   Avatar.self.wear(null);assert !Events.worn;
   // Three figures share the table without disturbing each other.
   Avatar x=new Avatar(),y=new Avatar();x.look=Look.preset("winter");x.change(true);y.look=Look.preset("violet");y.change(true);
-  assert x.dressed()&&y.dressed()&&!Avatar.self.dressed()&&Avatar.at==Avatar.self;x.with(()->{assert Events.crimson&&Wardrobe.ids[Wardrobe.index].equals("winter");});y.with(()->{assert !Events.crimson&&Wardrobe.current==null;});
-  assert x.outfit().parts[0].mesh==Wardrobe.source("winter").parts[0].mesh&&x.outfit().parts[0].swing!=Wardrobe.source("winter").parts[0].swing;
+  assert x.dressed()&&y.dressed()&&!Avatar.self.dressed()&&Avatar.at==Avatar.self;x.with(()->{assert Wardrobe.current==x.outfit():Wardrobe.current+" "+x.outfit();});y.with(()->{assert Wardrobe.current==y.outfit();});
+  Avatar z=new Avatar();z.look=Look.preset("winter");z.change(true);
+  assert z.outfit().parts.length==x.outfit().parts.length&&z.outfit().parts[0].mesh==x.outfit().parts[0].mesh&&z.outfit().parts[0].swing!=x.outfit().parts[0].swing;
   System.out.println("Looks passed: "+made+" mixed looks with "+pieces+" panels");
  }
  static Look only(String base,String slot,String from){Look l=Look.preset(base);l.edit(slot).from=from;return l;}

@@ -13,8 +13,8 @@
    "pearl":{"kind":"pearl","color":"#f8f7f2"},
    "navy":{"kind":"satin","color":"#2c3659"},
    "ice":{"kind":"gem","color":"#65a2d8"},
-   "flax":{"kind":"vv_blonde","color":"#f8dfa9"},
-   "honey":{"kind":"vv_blonde","color":"#e5c58b"},
+   "flax":{"kind":"rc_hair","color":"#f3dcae"},
+   "honey":{"kind":"rc_hair","color":"#e2c08c"},
    "skin":{"kind":"skin","color":"#fbe7df"},
    "fan":{"kind":"vv_fan","color":"#4a5e89","accent":"#a7b8db"}
  },
@@ -31,10 +31,11 @@
   {"id":"collar","kind":"winter","part":"collar","bone":"body","require":["outer"]},
   {"id":"cravat","kind":"winter","part":"ties","bone":"body","motion":"ribbon","span":[3.2,8.1],"require":["outer"]},
   {"id":"bonnet","kind":"winter","part":"bonnet","bone":"head","require":["hat"]},
-  {"id":"parting","kind":"winter","part":"bangs","bone":"head","require":["hair"]},
-  {"id":"forelocks","kind":"winter","part":"wisps","bone":"fringe","span":[-2.5,2.4],"require":["hair"]},
+  {"id":"parting","kind":"coiffure","part":"low","bone":"head","require":["hair"]},
+  {"id":"crown","kind":"coiffure","part":"top","bone":"head","require":["hair"],"exclude":["hat"]},
+  {"id":"forelocks","kind":"coiffure","part":"curls","bone":"fringe","span":[-2.5,2.4],"require":["hair"]},
   {"id":"cape_waves","kind":"winter","part":"waves","bone":"hair","motion":"locks","span":[-4.3,5.8],"require":["outer","hair"]},
-  {"id":"indoor_waves","kind":"winter","part":"waves","outer":false,"bone":"hair","motion":"locks","span":[-4.3,5.8],"require":["hair"],"exclude":["outer"]},
+  {"id":"indoor_waves","kind":"coiffure","part":"waves","bone":"hair","motion":"locks","span":[-4.3,5.8],"require":["hair"],"exclude":["outer"]},
   {"id":"folding_fan","kind":"winter","part":"fan","bone":"fan"},
   {"id":"fan_grip","kind":"winter","part":"handle","bone":"handle"}
  ]

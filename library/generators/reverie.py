@@ -1,4 +1,5 @@
 """Porcelain Reverie (Rudbeckia). Powder blue satin under gathered ivory lace, garlands of small flowers, a full bustle and a tapering train."""
+from .coiffure import drawn_back
 from .tailor import *
 from . import couturiere as rc,court
 from .accused import strand
@@ -88,9 +89,9 @@ def footwear():return shoes('satin','silver','gem')
 # ---------------------------------------------------------------- hair
 def crown():
     """Hair is rolled off the brow and pinned at the crown in curls. The lengths stay loose below."""
-    yield from recolor(combed(),GOLDEN);yield from lean(swept())
+    yield from drawn_back()
     # A plait runs from ear to ear over the back. The loose lengths leave from under it.
-    t=np.linspace(-1,1,13);yield from braid(onhead(np.stack([4.5*sin(t*1.85),-6.35-.55*cos(t*pi/2*.9)-.35*abs(t)**2,.2-4.6*cos(t*1.85)*-1],1),.42),.92,('honey','flax','honey'),8,n=84)
+    t=np.linspace(-1,1,13);yield from braid(onhead(np.stack([4.5*sin(t*1.85),-6.45-.50*cos(t*pi/2*.9)-.30*abs(t)**2,.2+4.6*cos(t*1.85)],1),.32),.84,('honey','flax','honey'),8,n=84)
     for k in (-1,1):yield from braid(onhead(np.array([[k*1.0,-8.9,-1.9],[k*2.7,-8.55,-1.1],[k*3.8,-7.7,.2],[k*3.9,-7.0,1.8],[k*3.2,-6.8,3.2]]),.34),.56,('flax','honey','honey'),5,n=40,sides=6)
 def lengths():
     """Large loose curls leave the pinned crown. They are broad locks in two layers that roll in at the ends, over a smooth ground."""

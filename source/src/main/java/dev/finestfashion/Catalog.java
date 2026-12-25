@@ -12,6 +12,8 @@ final class Catalog {
     static final String[] PEOPLE={"Rudbeckia","Penelope","Seraphina","Anok","Isolde","Rosalie"};
     /** A picture that is one single cloth. */
     static final int WHOLE=99;
+    /** Components that are chosen by kind and not by outfit. */
+    static final Map<String,List<String>> OPTIONS=Map.of("hosiery",List.of("silk","sheer","net","wool"),"nails",List.of("natural","matte","gloss","pearl"));
     /** One cloth of an outfit. number: a tile, or 100+4*tile+quarter, or WHOLE. */
     record Cloth(int number,String name,char fabric,int color,int light){}
     record Panel(int index,String slot,String piece){}

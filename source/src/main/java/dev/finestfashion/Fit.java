@@ -159,12 +159,12 @@ final class Fit {
         var all=new HashSet<String>();
         for(Part p:list)if(round(p))all.add(origin.get(p));
         var out=new ArrayList<>(list);
-        if(all.size()>1){
+        if(all.size()>1||l.measured){
             tuck(out,origin,list);
             var below=new ArrayList<Part>();
             for(var layer:LAYERS){
                 var mine=new ArrayList<Integer>();
-                for(int i=0;i<out.size();i++)if(round(out.get(i))&&layer.contains(out.get(i).component))mine.add(i);
+                for(int i=0;i<out.size();i++)if(round(out.get(i))&&layer.contains(out.get(i).component)&&!locked(l,out.get(i)))mine.add(i);
                 if(mine.isEmpty())continue;
                 var own=new HashSet<String>();for(int i:mine)own.add(from(out.get(i),origin,list));
                 var foreign=below.stream().filter(p->!own.contains(from(p,origin,list))).toList();
@@ -179,12 +179,80 @@ final class Fit {
                     push.grow(2);push.soften(5);
                     for(int i:mine){Part p=out.get(i);Part q=new Part(p,pushed(p.mesh,push),p.cloth,true);q.component=p.component;moved.put(q,origin.containsKey(p)?origin.get(p):moved.get(p));out.set(i,q);}
                 }
-                for(int i:mine)below.add(out.get(i));
+                for(Part p:out)if(round(p)&&layer.contains(p.component))below.add(p);
             }
         }
         hat(l,out,origin);
+        if(l.measured)measure(l,out);
         moved.clear();
         return out;
+    }
+    static boolean locked(Look l,Part p){var c=l.piece(p.component);return c!=null&&c.locked;}
+    /** What lies over what on each part of the body, in the thorough fit. */
+    private static final List<List<String>> TRUNK=List.of(List.of("body"),List.of("bodice"),List.of("collar","waist"),List.of("necklace","ornament")),
+        ARM=List.of(List.of("body"),List.of("gloves"),List.of("sleeves"),List.of("ribbons","handpiece"));
+    /**
+     * Measure to Fit. Each layer is compared with everything below it, point by point. Where it would be pierced it is let out, where it floats
+     * it is taken in, both only there and with soft edges. The same look always gives the same result and no source is touched.
+     */
+    private static void measure(Look l,List<Part> list){
+        layers(l,list,TRUNK,0,p->p.slot==2,.9f);
+        for(int s=3;s<=4;s++){int slot=s;layers(l,list,ARM,s==3?5.95f:-5.95f,p->p.slot==slot,.35f);}
+        settle(l,list);
+        jewels(l,list);
+    }
+    private static void layers(Look l,List<Part> list,List<List<String>> order,float cx,java.util.function.Predicate<Part> here,float slack){
+        Field under=new Field(120,150,-2,.12f);boolean any=false;
+        for(var layer:order){
+            var mine=new ArrayList<Integer>();for(int i=0;i<list.size();i++)if(here.test(list.get(i))&&layer.contains(list.get(i).component))mine.add(i);
+            if(mine.isEmpty())continue;
+            var free=mine.stream().filter(i->!locked(l,list.get(i))&&list.get(i).mesh.hold==null).toList();
+            if(any&&!free.isEmpty()&&!layer.contains("body")){
+                Field inner=new Field(120,150,-2,.12f),push=new Field(120,150,-2,.12f);Arrays.fill(inner.a,-99);
+                for(int i:free){float[] v=list.get(i).mesh.v;for(int j=0;j<v.length;j+=8){float x=v[j]*16-cx,y=v[j+1]*16,z=v[j+2]*16;inner.most(x,y,z,-(float)Math.sqrt(x*x+z*z));}}
+                // Only small pieces are taken in. The shape of a gown is its own.
+                boolean small=!layer.contains("bodice")&&!layer.contains("sleeves");
+                for(int i=0;i<push.a.length;i++)if(inner.a[i]>-99&&under.a[i]>0){float d=under.a[i]+.09f+inner.a[i];push.a[i]=Math.max(0,Math.min(1.6f,d));}
+                float gap=small?gap(inner,under):0;
+                push.grow(1);push.soften(3);
+                for(int i:free){Part p=list.get(i);Mesh r=p.mesh.retile(1);float[] v=r.v;
+                    for(int j=0;j<v.length;j+=8){float x=v[j]*16-cx,y=v[j+1]*16,z=v[j+2]*16,d=(float)Math.sqrt(x*x+z*z);if(d<.05f)continue;float k=(push.at(push.turn(x,z),y)-Math.max(0,gap-slack))/d/16;v[j]+=x*k;v[j+2]+=z*k;}
+                    replace(list,i,r);}
+            }
+            for(int i:mine)if(!list.get(i).alpha)trace(under,list.get(i).mesh,cx);
+            under.grow(1);any=true;
+        }
+    }
+    /** How far a layer stands off everywhere. */
+    private static float gap(Field inner,Field under){float least=99;for(int i=0;i<inner.a.length;i++)if(inner.a[i]>-99&&under.a[i]>0)least=Math.min(least,-inner.a[i]-under.a[i]);return least>90?0:Math.max(0,least);}
+    private static void trace(Field f,Mesh m,float cx){
+        float[] v=m.v;for(int q=0;q<m.index.length;q+=4){float x=0,y=0,z=0;for(int k=0;k<4;k++){int j=m.index[q+k]*8;float a=v[j]*16-cx,b=v[j+1]*16,c=v[j+2]*16;f.most(a,b,c,(float)Math.sqrt(a*a+c*c));x+=a/4;y+=b/4;z+=c/4;}f.most(x,y,z,(float)Math.sqrt(x*x+z*z));}
+    }
+    private static void replace(List<Part> list,int i,Mesh r){Part p=list.get(i),q=new Part(p,r,p.cloth,true);q.component=p.component;moved.put(q,moved.get(p));list.set(i,q);}
+    /** Hair that would come through a hat lies flat under it. */
+    private static void settle(Look l,List<Part> list){
+        Cast hat=new Cast();for(Part p:list)if(p.slot==1&&p.component.equals("headwear")&&!p.alpha)hat.add(p.mesh);
+        if(hat.empty())return;
+        for(int i=0;i<list.size();i++){Part p=list.get(i);if(p.slot!=1||!p.component.equals("hair")||locked(l,p))continue;
+            Mesh r=null;float[] v=p.mesh.v;
+            for(int j=0;j<v.length;j+=8){
+                float x=v[j]*16,y=v[j+1]*16,z=v[j+2]*16;if(y>-6.5f)continue;
+                float down=hat.first(x,y,z,0,1,0,0,1.7f);if(down==Cast.MISS)continue;
+                // Under the lowest shell of the hat, not between its two sides.
+                float more=hat.first(x,y+down+.05f,z,0,1,0,0,.7f);if(more!=Cast.MISS)down+=more+.05f;
+                if(r==null)r=p.mesh.retile(1);r.v[j+1]+=Math.min(1.9f,down+.12f)/16;
+            }
+            if(r!=null)replace(list,i,r);}
+    }
+    /** Earrings hang from the ear, outside of hair that covers it. */
+    private static void jewels(Look l,List<Part> list){
+        Cast hair=new Cast();for(Part p:list)if((p.slot==1||p.slot==6)&&p.component.equals("hair")&&!p.alpha)hair.add(p.mesh);
+        if(hair.empty())return;
+        for(int i=0;i<list.size();i++){Part p=list.get(i);if(p.slot!=1||!p.component.equals("earrings")||locked(l,p))continue;
+            float[] out=new float[2];float[] v=p.mesh.v;
+            for(int j=0;j<v.length;j+=8){int s=v[j]>0?1:0;float d=hair.first(v[j]*16,v[j+1]*16,v[j+2]*16,s*2-1,0,0,0,.8f);if(d!=Cast.MISS)out[s]=Math.max(out[s],d+.1f);}
+            if(out[0]==0&&out[1]==0)continue;
+            Mesh r=p.mesh.retile(1);for(int j=0;j<v.length;j+=8)r.v[j]+=v[j]>0?out[1]/16:-out[0]/16;replace(list,i,r);}
     }
     /** The tails of a bodice go under a skirt of another outfit. */
     private static void tuck(List<Part> out,Map<Part,String> origin,List<Part> list){

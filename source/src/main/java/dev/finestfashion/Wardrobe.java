@@ -66,6 +66,8 @@ final class Wardrobe {
         /** A dyed face keeps its closed eyes on another place of the page. */
         Mesh shut;RenderType shutCloth;
         float[] fit;
+        /** A hand as the player sees it before the camera, and pieces that are not shown there. */
+        Mesh fist;boolean hidden;
         boolean wrap;
         /** Part of a visor. It turns round the temples. */
         boolean hinge;
@@ -90,7 +92,7 @@ final class Wardrobe {
         /** The same piece on another figure, or with another mesh or cloth. Only the motion is new. */
         Part(Part p,Mesh mesh,RenderType cloth,boolean always){this(p,mesh,cloth,always,p.slot>=13&&p.slot<=15&&always?8:p.slot);}
         Part(Part p,Mesh mesh,RenderType cloth,boolean always,int slot){
-            this.slot=slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;hinge=p.hinge;
+            this.slot=slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;hinge=p.hinge;fist=p.fist;hidden=p.hidden;shut=p.shut;shutCloth=p.shutCloth;
             stiffness=p.stiffness;drag=p.drag;flex=p.flex;flutter=p.flutter;this.cloth=cloth;component=p.component;
         }
         /** A panel of the two outfits that predate the catalog. motion: mass, stiffness, drag, flex, flutter. */
@@ -269,11 +271,11 @@ final class Wardrobe {
         boolean alternate=hair&&!Events.crimsonCurls&&!replaces(0);
         boolean inherited=!composed&&(!replaces(slot)||alternate);
         // The hat comes with its own updo. Without it she wears the long waves of the crimson look, unchanged.
-        if(paired&&hair)inherited=(state&HAT)==0;
+        if(paired&&hair&&!composed)inherited=(state&HAT)==0;
         // The Porcelain Duchess keeps the approved waves as her first style and adds an updo as the second.
-        if(waves&&hair)inherited=(state&HAIR)!=0;
+        if(waves&&hair&&!composed)inherited=(state&HAIR)!=0;
         // Later outfits of hers start with a style of their own. The switch brings the approved waves back.
-        if(styled&&hair)inherited=(state&HAIR)==0;
+        if(styled&&hair&&!composed)inherited=(state&HAIR)==0;
         if(slot!=9&&inherited){
             var old=(hair?Dress.silk:Dress.crimsonFabric);
             d.draw(slot,pose,root,buffers.m_6299_(old),light,false);

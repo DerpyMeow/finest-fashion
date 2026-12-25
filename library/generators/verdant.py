@@ -1,4 +1,5 @@
 """Verdant Estate (Rudbeckia). A country aristocrat: tailored green jacket over ivory, brown and gold corset, overskirt caught up in striped hip bows."""
+from .coiffure import drawn_back
 from .tailor import *
 from . import couturiere as rc
 from .empress import skin as bare_skin,raised
@@ -118,7 +119,7 @@ def footwear():return shoes('brown','metal','emerald')
 # ---------------------------------------------------------------- hair
 def crown():
     """Hair is drawn back loosely, with a plait over the crown."""
-    yield from recolor(combed(),GOLDEN);yield from lean(swept());t=np.linspace(-1,1,11);yield from braid(onhead(np.stack([4.4*sin(t*1.7),-7.35-.9*cos(t*pi/2),.4+4.4*cos(t*1.7)*.95],1),.30),.80,('honey','flax','honey'),7,n=66,sides=6)
+    yield from drawn_back();t=np.linspace(-1,1,11);yield from braid(onhead(np.stack([4.4*sin(t*1.7),-6.75-.5*cos(t*pi/2),.4+4.2*cos(t*1.7)],1),.28),.80,('honey','flax','honey'),7,n=66,sides=6)
 def lengths():
     """Soft waves, not curls: broad locks in two layers over a smooth ground. Two more come forward over the collarbones."""
     yield from tresses([(x,z,y,1.22,0) for x,z,y in ((-4.3,2.2,5.6),(-3.0,3.9,7.2),(-1.5,4.45,7.9),(0,4.6,8.1),(1.5,4.45,7.7),(3.0,3.9,7.0),(4.3,2.2,5.4))],('honey','flax'),.40,7.6,.3,start=-7.7)

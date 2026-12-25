@@ -227,6 +227,8 @@ final class Armory {
                 weave(r,at,nu,nv);
             }
         }
+        /** Mail that closes a joint between plates. Cloth stays below it. */
+        void under(Shape s){press(s);mail(s,LINKS,-.06f);}
         /** Mail ends in a row of brass rings, or a leather band where it is worn on the body. */
         private void hem(Shape s,int nu,int sides){
             int n=Math.max(8,nu*2);
@@ -478,6 +480,19 @@ final class Armory {
                 s.plate(torso(f,0,1.46f,a->6.9f-1.4f*bell(a,.55f),a->9.2f+1.5f*bell(a,.42f),g+.16f,keel),24,7,false,Smith.ALL,1);
                 s.plate(torso(f,PI,1.42f,a->1.9f+2.2f*ease((Math.abs(a)-.75f)/.45f),a->9.1f+.4f*bell(a,.5f),g,0),18,9,true,Smith.ENDS,.8f);}
         }
+        // Between front and back: mail against the cloth, and three lames that slide over each other when she bends.
+        boolean open=st.cut.equals("yoke")||st.cut.equals("plastron");
+        if(!mail){
+            Edge under=a->Math.max(2.5f,crest(f,a)+.12f);
+            if(!leather){
+                if(open)for(int q=0;q<4;q++){float m=-PI+(q+.5f)*PI/2;s.under(torso(f,m,PI/4,a->under.at(a+m),a->9.7f,.05f,0));}
+                else for(int k=-1;k<=1;k+=2){float m=k*PI/2;s.under(torso(f,m,.66f,a->Math.max(3.0f,under.at(a+m)),a->9.7f,.05f,0));}
+            }
+            for(int k=-1;k<=1;k+=2)for(int row=2;row>=0;row--){float y0=4.5f+1.55f*row,m=k*PI/2,w=open?.60f:.46f;
+                Shape lame=torso(f,m,w,a->Math.max(y0,under.at(a+m)+.1f)-.18f*bell(a,.3f),a->Math.max(y0+.6f,y0+1.95f)-.22f*bell(a,.3f),g-.20f+.05f*(2-row),0);
+                s.plate(lame,10,3,false,Smith.BOTTOM,.35f);
+                for(int e=-1;e<=1;e+=2)s.rivet(s.spot(lame,e*.55f,.72f,.07f),.11f);}
+        }
         if(mail){var steel=s.metal;s.metal=new Gear.Piece(Gear.IRON,-1,steel.glint(),steel.trim(),steel.metal());Shape disc=torso(f,0,.36f,a->3.4f,a->5.9f+.5f*bell(a,.2f),.34f,.1f);s.plate(disc,10,6,true,Smith.ALL,.7f);s.metal=steel;
             s.strap(torso(f,PI,2.8f,a->4.6f,a->4.7f,.24f,0),30,.24f);}
         if(!st.cut.equals("plastron")&&!mail)for(int k=-1;k<=1;k+=2)for(float y:new float[]{6.4f,8.1f}){
@@ -496,6 +511,8 @@ final class Armory {
         deliver(s,made,"armor_chest",List.of());
         press(list,s.limit,0,p->p.slot==2&&!p.component.equals("stole"));
     }
+    /** The upper edge of the cloth in a direction. */
+    private static float crest(Fit.Field f,float a){for(float y=.4f;y<9;y+=.3f)if(at(f,a,y)>1.2f)return y;return 9;}
     private static String source(Look l,String slot){String s=l.source(slot);return s==null?l.base:s;}
 
     // ------------------------------------------------------------------ shoulders, arms and hands
@@ -533,14 +550,25 @@ final class Armory {
             }
             if(cut.equals("layered")&&metal.kind()==Gear.NETHERITE)for(int i=-1;i<=1;i++){var t=s.spot(cap,.17f*i,.34f+.10f*Math.abs(i),.25f);s.spike(s.raw(),s.spot(t.o(),t.x(),0),0,0,PI/2,0,.9f,.30f,.30f,s.edge());}
             if(!cut.equals("small"))s.emblem(s.spot(cap,0,.52f,metal.kind()==Gear.NETHERITE?.60f:.30f),main?.70f:.5f);
-            // Elbow, forearm and hand. Tight sleeves go under the plates, wide ones fall over them.
+            // The upper arm below the bands. A full sleeve is gathered in under it, so shoulder, elbow and forearm are one closed line.
+            float low=1.55f+.86f*(lames-1)+1.05f,full=puff;
+            java.util.function.Function<Float,Float> arm=y->{float t=ease((y-1.6f)/3.4f);return r*.86f*(1-t)+Math.min(1.95f,Math.max(1.42f,Math.min(full,1.75f)))*t;};
+            s.inside(cx,3,0,true);
+            Shape tube=(u,v,p)->{float a=u*PI,y=1.35f+4.75f*v,q=arm.apply(y);p[0]=cx+q*sin(a);p[1]=y;p[2]=-q*cos(a);};
+            if(plain&&metal.kind()==Gear.LEATHER)s.plate(tube,18,6,false,0,0);else s.under(tube);
+            if(!plain){
+                Shape upper=(u,v,p)->{float a=k*PI/2+u*2.35f,y=Math.min(low,3.9f)-.35f+(5.15f-Math.min(low,3.9f)+.35f)*v+.18f*cos(u*PI)*v,q=arm.apply(y)+.13f;p[0]=cx+q*sin(a);p[1]=y;p[2]=-q*cos(a);};
+                s.plate(upper,16,4,false,Smith.ALL,.5f);
+                for(int e=-1;e<=1;e+=2)s.rivet(s.spot(upper,e*.88f,.5f,.09f),.13f);
+            }
+            // Elbow, forearm and hand. Sleeves go under the plates, however wide they were.
             s.inside(cx,8,0,true);
             float sleeve=0,flounce=0;for(int t=0;t<24;t++){sleeve=Math.max(sleeve,at(far,t*PI/12,5.2f));for(float y=6.6f;y<9.6f;y+=.5f)flounce=Math.max(flounce,at(far,t*PI/12,y));}
-            boolean over=flounce<2.45f;Fit.Field lay=over?far:near;float cover=over?2.0f:1.55f;
+            boolean slim=flounce<2.45f,over=true;Fit.Field lay=slim?far:near;float cover=slim?2.0f:1.55f;
             java.util.function.BiFunction<Float,Float,Float> skin=(a,y)->Math.max(1.12f,Math.min(cover,at(lay,a,y)));
             float outer=k*PI/2;
-            if(sleeve<2.9f){
-                float lift=Math.min(2.2f,Math.max(1.3f,sleeve));
+            {
+                float lift=Math.min(2.0f,Math.max(1.45f,Math.min(sleeve,arm.apply(5.45f)+.1f)));
                 Shape cop=(u,v,p)->{float a=PI-k*.35f+u*1.75f,b=1-u*u,y=5.45f+(v-.5f)*(1.0f+1.1f*b),q=lift+.18f+.46f*b*sin(PI*v);p[0]=cx+q*sin(a);p[1]=y;p[2]=-q*cos(a);};
                 s.plate(cop,16,6,true,Smith.ENDS,.5f,false,true);
                 if(!plain){Shape fan=(u,v,p)->{float b=outer+k*.35f+u*.62f,y=5.45f+(v-.5f)*2.2f*(float)Math.sqrt(Math.max(.02f,1-u*u*.9f)),q=lift+.42f+.35f*(1-Math.abs(u));p[0]=cx+q*sin(b);p[1]=y;p[2]=-q*cos(b);};
@@ -548,7 +576,7 @@ final class Armory {
             }
             Shape fore=(u,v,p)->{float a=outer+u*PI,y=6.35f+2.6f*v,q=skin.apply(a,y)+.20f;p[0]=cx+q*sin(a);p[1]=y;p[2]=-q*cos(a);};
             s.plate(fore,20,5,false,Smith.ENDS,.5f,false,over);
-            float flare=switch(st.cuff){case "slim"->.10f;case "bell"->.95f;default->.62f;};if(plain)flare*=.7f;float fl=over?flare:Math.min(flare,.35f);
+            float flare=switch(st.cuff){case "slim"->.10f;case "bell"->.95f;default->.62f;};if(plain)flare*=.7f;float fl=flare;
             Shape cuff=(u,v,p)->{float a=outer+u*PI,y=7.55f+2.35f*v-(st.cuff.equals("slim")?0:.55f*cos(u*PI)*(1-v)),q=skin.apply(a,y)+.30f+fl*(1-v)*(1-v);p[0]=cx+q*sin(a);p[1]=y;p[2]=-q*cos(a);};
             s.plate(cuff,22,5,true,Smith.ENDS,.8f,true,over);
             java.util.function.BiFunction<Float,Float,Float> hand=(a,y)->Math.max(.85f,Math.min(1.65f,at(near,a,y)));
@@ -558,6 +586,8 @@ final class Armory {
                 Shape back=(u,v,p)->{float a=outer+u*wide,y=y0+(y1-y0)*v+(n==3&&claw?.45f*(1-Math.abs(u)):.10f*Math.abs(cos(u*PI*2))*v),q=hand.apply(a,Math.min(11.6f,y))+.16f+.05f*(3-n)*.5f;p[0]=cx+q*sin(a);p[1]=y;p[2]=-q*cos(a);};
                 s.plate(back,12,2,false,Smith.BOTTOM|(i==0?Smith.LEFT|Smith.RIGHT:0),i==0?.4f:0,false,false);
             }
+            // Lace that hung wide over the hand keeps to the wrist.
+            for(int h=0;h<s.limit.rows;h++){float y=s.limit.top+h*s.limit.step;if(y>9.8f&&y<14)for(int t=0;t<s.limit.turns;t++)s.limit.a[h*s.limit.turns+t]=Math.min(s.limit.a[h*s.limit.turns+t],2.0f);}
             deliver(s,made,"armor_arms",List.of());
             press(list,s.limit,cx,p->p.slot==slot&&!p.component.equals("handpiece"));
         }
@@ -586,19 +616,19 @@ final class Armory {
         if(mail){
             // A skirt of mail with a dagged hem lies below the plates of the other metals. Here it is the whole protection.
             float deep=10.2f+len;int teeth=Math.max(8,st.count*2);
-            for(int q=0;q<6;q++){float az=-PI+(q+.5f)*PI/3;if(bustle&&Math.abs(az)>2.2f)continue;
+            for(int q=0;q<6;q++){float az=-PI+(q+.5f)*PI/3;
                 Shape t=(u,v,p)->{float a=az+u*PI/6,y=10.0f+(deep+.75f*Math.abs(((a/PI*teeth/2%1)+1)%1*2-1)-10.0f)*v,r=at(f,a,y)+gap;p[0]=r*sin(a);p[1]=y;p[2]=-r*cos(a);};
                 s.plate(t,12,8,false,Smith.BOTTOM,0);}
         }else switch(st.hips){
-            case "peplum"->{int n=Math.max(6,st.count);for(int row=st.rows>1?1:0;row>=0;row--)for(int i=0;i<n;i++){float a=-PI+(i+(row==1?1:.5f))*2*PI/n;if(bustle&&Math.abs(Math.atan2(sin(a),cos(a)))>2.5f)continue;hip.put(a,PI/n*1.10f,10.0f+row*1.4f,10.0f+len*(row==0?.62f:1),row==0?.20f:0,.55f,row==0);}}
-            case "petals"->{int n=Math.max(5,st.count);for(int row=st.rows-1;row>=0;row--)for(int i=0;i<n;i++){float a=-PI+(i+(row%2==0?.5f:1f))*2*PI/n;float b=(float)Math.atan2(sin(a),cos(a));if(bustle&&Math.abs(b)>2.4f)continue;hip.put(b,PI/n*1.12f,10.0f+row*1.5f,10.0f+len*(row+1.6f)/(st.rows+.6f),.16f*(st.rows-1-row),1.7f,row==0);}}
+            case "peplum"->{int n=Math.max(6,st.count);for(int row=st.rows>1?1:0;row>=0;row--)for(int i=0;i<n;i++){float a=-PI+(i+(row==1?1:.5f))*2*PI/n;hip.put(a,PI/n*1.10f,10.0f+row*1.4f,10.0f+len*(row==0?.62f:1),row==0?.20f:0,.55f,row==0);}}
+            case "petals"->{int n=Math.max(5,st.count);for(int row=st.rows-1;row>=0;row--)for(int i=0;i<n;i++){float a=-PI+(i+(row%2==0?.5f:1f))*2*PI/n;float b=(float)Math.atan2(sin(a),cos(a));hip.put(b,PI/n*1.12f,10.0f+row*1.5f,10.0f+len*(row+1.6f)/(st.rows+.6f),.16f*(st.rows-1-row),1.7f,row==0);}}
             case "pannier"->{for(int k=-1;k<=1;k+=2)for(int row=st.rows-1;row>=0;row--){float a=10.0f+len*row/st.rows*.92f;hip.put(k*1.42f,.74f-.03f*row,a,a+len/st.rows*1.35f,.14f*(st.rows-1-row),.8f,row==st.rows-1);}
                 for(int row=1;row>=0;row--)hip.put(0,.42f-.06f*row,10.0f+row*1.3f,12.2f+row*1.5f,.14f*(1-row),.9f,row==1);}
             case "split"->{for(int k=-1;k<=1;k+=2)for(int row=st.rows-1;row>=0;row--){float a=10.0f+len*row/st.rows*.95f;hip.put(k*.60f,.40f,a,a+len/st.rows*1.30f,.14f*(st.rows-1-row),.85f,row==st.rows-1);
                     float b=10.0f+len*.62f*row/st.rows;hip.put(k*1.48f,.42f,b,b+len*.62f/st.rows*1.32f,.14f*(st.rows-1-row)+.05f,.7f,row==st.rows-1);}}
             default->{int n=Math.max(4,st.count);for(int i=0;i<n;i++){float a=-2.30f+4.60f*(i+.5f)/n;for(int row=st.rows-1;row>=0;row--){float len2=len*(1-.16f*Math.abs(a)/2.3f),y=10.0f+len2*row/st.rows*.95f;hip.put(a,2.30f/n*.90f,y,y+len2/st.rows*1.32f,.14f*(st.rows-1-row),row==st.rows-1?1.0f:.45f,row==st.rows-1);}}}
         }
-        if(!bustle&&!mail&&!st.hips.equals("peplum")&&!st.hips.equals("petals"))for(int row=2;row>=0;row--)hip.put(PI,.66f-.12f*row,10.0f+row*.85f,11.35f+row*.95f,.13f*(2-row),.5f,row==2);
+        if(!mail&&!st.hips.equals("peplum")&&!st.hips.equals("petals"))for(int row=2;row>=0;row--){float reach=bustle?1.75f:1.05f;hip.put(PI,.80f-.13f*row,10.0f+row*reach,11.5f+row*reach*1.12f,.13f*(2-row),.5f,row==2);}
         // The belt that carries it all.
         Shape belt=(u,v,p)->{float a=u*PI,dip=.75f*bell(a,.45f),y=9.35f+dip+1.05f*v,r=Math.max(at(w,a,y),Math.min(at(f,a,y),at(w,a,y)+.7f))+.34f+(mail?.05f:.10f)+.10f*sin(PI*v);p[0]=r*sin(a);p[1]=y;p[2]=-r*cos(a);};
         if(mail||leather){s.press(belt);s.strap((u,v,p)->belt.at(u,.5f,p),44,.46f);}else s.plate(belt,40,3,false,Smith.ENDS,.4f);

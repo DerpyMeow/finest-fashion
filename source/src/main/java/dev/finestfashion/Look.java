@@ -13,13 +13,13 @@ public final class Look {
     /** Longest text of one look anywhere: files, packets and world data. */
     static final int LIMIT=12000;
     static final String[] SLOTS={"face","hair","headwear","veil","earrings","necklace","bodice","collar","waist","ornament","sleeves","gloves",
-        "underskirt","skirt","overskirt","drapery","flourish","bow","stole","handpiece","ribbons","fan","shoes"};
+        "underskirt","skirt","overskirt","drapery","flourish","bow","stole","handpiece","ribbons","fan","shoes","hosiery","nails"};
     static final List<String> SLOT=List.of(SLOTS);
     /** Switches, the same bits as Wardrobe. */
     static final int GRAND=1,HAIR=2,GLOVES=4,OUTER=8,HAT=16,VEIL=32,FAN=64,EXTRA=128;
     static final String NONE="-";
     static final String[] IDLES={"composed","classic"},WALKS={"graceful","classic"},SPRINTS={"runway","gathered"},VISORS={"open","closed","combat"};
-    static final String[] MOODS={"serene","smile","stern","wistful"};
+    static final String[] RIDES={"sidesaddle","astride"},MOODS={"serene","smile","stern","wistful"};
 
     /** A changed component. */
     static final class Piece {
@@ -31,8 +31,14 @@ public final class Look {
         final TreeMap<Integer,Integer> dye=new TreeMap<>();
         /** Moved in model pixels, and scaled round its own middle. */
         float x,y,z,size=1;
-        boolean plain(){return from==null&&style<0&&dye.isEmpty()&&x==0&&y==0&&z==0&&size==1;}
-        Piece copy(){Piece p=new Piece();p.from=from;p.style=style;p.dye.putAll(dye);p.x=x;p.y=y;p.z=z;p.size=size;return p;}
+        /** Scaled along each axis on top of that, and turned round the same middle, in degrees. */
+        float wide=1,high=1,deep=1,pitch,yaw,roll;
+        /** The automatic fit leaves a locked piece alone. */
+        boolean locked;
+        boolean placed(){return x!=0||y!=0||z!=0||size!=1||wide!=1||high!=1||deep!=1||pitch!=0||yaw!=0||roll!=0;}
+        void unplace(){x=y=z=pitch=yaw=roll=0;size=wide=high=deep=1;}
+        boolean plain(){return from==null&&style<0&&dye.isEmpty()&&!placed()&&!locked;}
+        Piece copy(){Piece p=new Piece();p.from=from;p.style=style;p.dye.putAll(dye);p.x=x;p.y=y;p.z=z;p.size=size;p.wide=wide;p.high=high;p.deep=deep;p.pitch=pitch;p.yaw=yaw;p.roll=roll;p.locked=locked;return p;}
     }
     /** Empty for a preset. Saved looks have an id of their own that never changes. */
     String id="";
@@ -40,16 +46,21 @@ public final class Look {
     String base="violet";
     int state,pose;
     final TreeMap<String,Piece> pieces=new TreeMap<>();
-    int idle,walk,sprint,mood;
+    int idle,walk,sprint,mood,ride;
+    /** Outfit whose way of moving she borrows. null: that of the preset. */
+    String carriage;
+    String moves(){return carriage==null?base:carriage;}
     /** Whether real equipment shows, and what the visor does. */
     boolean armor=true;int visor;
+    /** Measure to Fit: every worn piece is fitted to all the others, not only new ones to their neighbours. */
+    boolean measured;
     /** Who wears it: 0 somebody alive, 1 a wooden figure, 2 a wooden figure without any clothes. Never written down. */
     int wood;
 
     static Look preset(String id){Look l=new Look();l.base=id;Catalog.Card c=Catalog.card(id);l.name=c.title();l.state=c.defaults();return l;}
     boolean custom(){return !id.isEmpty();}
     /** Whether any component differs from the preset. Otherwise the original drawing path is used. */
-    boolean altered(){return !pieces.isEmpty()||mood!=0;}
+    boolean altered(){return !pieces.isEmpty()||mood!=0||measured;}
     Piece piece(String slot){return pieces.get(slot);}
     Piece edit(String slot){return pieces.computeIfAbsent(slot,s->new Piece());}
     void tidy(){pieces.values().removeIf(Piece::plain);}
@@ -66,8 +77,8 @@ public final class Look {
         o.addProperty("name",name);o.addProperty("base",base);o.addProperty("switches",state);
         if(pose!=0)o.addProperty("fan_pose",pose);
         if(idle!=0)o.addProperty("idle",IDLES[idle]);if(walk!=0)o.addProperty("walk",WALKS[walk]);if(sprint!=0)o.addProperty("sprint",SPRINTS[sprint]);
-        if(mood!=0)o.addProperty("expression",MOODS[mood]);
-        if(!armor)o.addProperty("armor",false);if(visor!=0)o.addProperty("visor",VISORS[visor]);
+        if(ride!=0)o.addProperty("ride",RIDES[ride]);if(carriage!=null)o.addProperty("carriage",carriage);if(mood!=0)o.addProperty("expression",MOODS[mood]);
+        if(measured)o.addProperty("measured",true);if(!armor)o.addProperty("armor",false);if(visor!=0)o.addProperty("visor",VISORS[visor]);
         var all=new JsonObject();
         pieces.forEach((k,p)->{
             if(p.plain())return;
@@ -76,11 +87,15 @@ public final class Look {
             if(!p.dye.isEmpty()){var d=new JsonObject();p.dye.forEach((c,v)->d.addProperty(c.toString(),String.format("#%06x",v)));q.add("dye",d);}
             if(p.x!=0||p.y!=0||p.z!=0){var a=new JsonArray();a.add(round(p.x));a.add(round(p.y));a.add(round(p.z));q.add("move",a);}
             if(p.size!=1)q.addProperty("size",round(p.size));
+            if(p.wide!=1||p.high!=1||p.deep!=1)q.add("scale",three(p.wide,p.high,p.deep));
+            if(p.pitch!=0||p.yaw!=0||p.roll!=0)q.add("turn",three(p.pitch,p.yaw,p.roll));
+            if(p.locked)q.addProperty("locked",true);
             all.add(k,q);
         });
         if(all.size()>0)o.add("components",all);
         return o;
     }
+    private static JsonArray three(float x,float y,float z){var a=new JsonArray();a.add(round(x));a.add(round(y));a.add(round(z));return a;}
     String text(){return json().toString();}
 
     /** What a reader had to leave out. The salon tells the player. */
@@ -106,14 +121,14 @@ public final class Look {
             if(keepId){String id=word(o,"id","");if(id.matches("[a-z0-9]{4,24}"))l.id=id;}
             l.name=clean(string(o,"name",Catalog.card(l.base).title()),32);
             l.state=number(o,"switches",Catalog.card(l.base).defaults(),0,255);l.pose=number(o,"fan_pose",0,0,3);
-            l.idle=choice(o,"idle",IDLES);l.walk=choice(o,"walk",WALKS);l.sprint=choice(o,"sprint",SPRINTS);l.mood=choice(o,"expression",MOODS);
-            l.armor=!o.has("armor")||!o.get("armor").isJsonPrimitive()||o.get("armor").getAsBoolean();l.visor=choice(o,"visor",VISORS);
+            l.idle=choice(o,"idle",IDLES);l.walk=choice(o,"walk",WALKS);l.sprint=choice(o,"sprint",SPRINTS);l.mood=choice(o,"expression",MOODS);l.ride=choice(o,"ride",RIDES);String like=word(o,"carriage",null);if(like!=null&&Catalog.known(like)&&!like.equals(l.base))l.carriage=like;
+            l.armor=!o.has("armor")||!o.get("armor").isJsonPrimitive()||o.get("armor").getAsBoolean();l.visor=choice(o,"visor",VISORS);l.measured=yes(o,"measured");
             if(o.has("components")&&o.get("components").isJsonObject())for(var c:o.getAsJsonObject("components").entrySet()){
                 if(!SLOT.contains(c.getKey())||!c.getValue().isJsonObject()){notes.add("Unknown component "+clean(c.getKey(),24));continue;}
                 var q=c.getValue().getAsJsonObject();Piece p=new Piece();
                 String from=word(q,"from",null);
                 if(from!=null){
-                    if(from.equals(NONE)||Catalog.known(from))p.from=from.equals(l.base)?null:from;
+                    if(from.equals(NONE)||Catalog.known(from)&&!Catalog.OPTIONS.containsKey(c.getKey())||Catalog.OPTIONS.getOrDefault(c.getKey(),List.of()).contains(from))p.from=from.equals(l.base)?null:from;
                     else notes.add("Unknown outfit "+from+" for "+c.getKey());
                 }
                 p.style=number(q,"style",-1,-1,1);
@@ -125,11 +140,17 @@ public final class Look {
                 if(q.has("move")&&q.get("move").isJsonArray()&&q.getAsJsonArray("move").size()==3){
                     var a=q.getAsJsonArray("move");p.x=limit(a.get(0).getAsFloat(),-3,3,0);p.y=limit(a.get(1).getAsFloat(),-3,3,0);p.z=limit(a.get(2).getAsFloat(),-3,3,0);}
                 if(q.has("size")&&q.get("size").isJsonPrimitive())p.size=limit(q.get("size").getAsFloat(),.6f,1.5f,1);
+                if(q.has("scale")&&q.get("scale").isJsonArray()&&q.getAsJsonArray("scale").size()==3){
+                    var a=q.getAsJsonArray("scale");p.wide=limit(a.get(0).getAsFloat(),.6f,1.5f,1);p.high=limit(a.get(1).getAsFloat(),.6f,1.5f,1);p.deep=limit(a.get(2).getAsFloat(),.6f,1.5f,1);}
+                if(q.has("turn")&&q.get("turn").isJsonArray()&&q.getAsJsonArray("turn").size()==3){
+                    var a=q.getAsJsonArray("turn");p.pitch=limit(a.get(0).getAsFloat(),-45,45,0);p.yaw=limit(a.get(1).getAsFloat(),-45,45,0);p.roll=limit(a.get(2).getAsFloat(),-45,45,0);}
+                p.locked=yes(q,"locked");
                 if(!p.plain())l.pieces.put(c.getKey(),p);
             }
             return l;
         }catch(RuntimeException|StackOverflowError e){return null;}
     }
+    private static boolean yes(JsonObject o,String k){return o.has(k)&&o.get(k).isJsonPrimitive()&&o.get(k).getAsBoolean();}
     private static String string(JsonObject o,String k,String or){return o.has(k)&&o.get(k).isJsonPrimitive()?o.get(k).getAsString():or;}
     private static String word(JsonObject o,String k,String or){String s=string(o,k,or);return s!=null&&s.matches("-|[a-z0-9_]{1,40}")?s:or;}
     private static int number(JsonObject o,String k,int or,int lo,int hi){

@@ -31,14 +31,17 @@ final class Face {
             }
         }
         float[] c=new float[3],skin=new float[3],to=new float[3],eye=new float[3],lip=new float[3];
-        // The complexion as painted: a quiet place on the cheek.
-        int s0=a[(int)(.70f*n)*n+(int)(.30f*n)];Dye.lab(Dye.swap(s0)&0xffffff,skin);
+        // The complexion as painted: the bridge of the nose, where no portrait has blush.
+        int s0=a[(int)(.47f*n)*n+n/2];Dye.lab(Dye.swap(s0)&0xffffff,skin);
         if(k.skin()>=0)Dye.lab(k.skin(),to);if(k.eyes()>=0)Dye.lab(k.eyes(),eye);if(k.lips()>=0)Dye.lab(k.lips(),lip);
         for(int j=0;j<n;j++)for(int i=0;i<n;i++){
             float x=Math.abs((i+.5f)/n-.5f)*8,y=(j+.5f)/n*8;int o=j*n+i;
             Dye.lab(Dye.swap(a[o])&0xffffff,c);float L=c[0],A=c[1],B=c[2],C=(float)Math.hypot(A,B);
             float inEye=1-Dye.smooth(.82f,1.02f,(float)Math.hypot((x-EYE_X)/EYE,(y-EYE_Y)/(y>EYE_Y?EYE*.80f:EYE*.98f)));
-            float white=Dye.smooth(.84f,.93f,L)*(1-Dye.smooth(.03f,.07f,C));
+            // How much a color looks like this skin: along its hue, neither gray like the white of an eye nor as strong as an iris.
+            float ss=skin[1]*skin[1]+skin[2]*skin[2]+1e-6f,hue=(A*skin[1]+B*skin[2])/ss,off=Math.abs(A*skin[2]-B*skin[1])/(float)Math.sqrt(ss);
+            float like=Dye.smooth(.30f,.62f,hue)*(1-Dye.smooth(2.0f,3.2f,hue))*(1-Dye.smooth(.018f,.040f,off));
+            float white=Dye.smooth(.78f,.90f,L)*(1-like)*(1-Dye.smooth(.03f,.07f,C));
             if(k.eyes()>=0&&inEye>0){
                 // Pupil, lashes and glints stay. Between them the light of the painted iris decides.
                 float iris=inEye*(1-white)*Dye.smooth(.17f,.30f,L)*(1-Dye.smooth(.86f,.95f,L));
@@ -54,7 +57,7 @@ final class Face {
             }
             if(k.skin()>=0){
                 // Whatever is close to the painted complexion follows, blush and shadows included. Eyes, brows and lips stay.
-                float w=(1-inEye*Math.max(white,1-Dye.smooth(.70f,.80f,c[0])))*Dye.smooth(.42f,.66f,c[0])*(1-Math.min(1,inMouth*1.5f)*red*.6f);
+                float w=(1-inEye*(1-like)*Math.max(white,1-Dye.smooth(.70f,.80f,c[0])))*Dye.smooth(.42f,.66f,c[0])*(1-Math.min(1,inMouth*1.5f)*red*.6f);
                 float M=c[0]/skin[0]*to[0];float da=A-skin[1],db=B-skin[2];
                 L+=(M-L)*w;A+=(to[1]+da*.85f-A)*w;B+=(to[2]+db*.85f-B)*w;
             }

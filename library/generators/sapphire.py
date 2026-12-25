@@ -151,7 +151,9 @@ def long_curls():
     from .empress import fall
     for m,p in list(fall())[:14]:
         # The straight under-layer stops high, so the lengths end in curls.
-        v=p.vertices;v[:,1]=np.where(v[:,1]>-1,-1+(v[:,1]+1)*.33,v[:,1]);yield m,thin(p)
+        v=p.vertices;v[:,1]=np.where(v[:,1]>-1,-1+(v[:,1]+1)*.33,v[:,1])
+        # It opened wide further down. That much higher it would stand out over the shoulders.
+        a=abs(v[:,0]);v[:,0]=np.sign(v[:,0])*np.where(a>3.9,3.9+.9*np.tanh((a-3.9)/.9),a);yield m,thin(p)
     for i,(x,z,y0,y1,r) in enumerate(((-4.7,2.5,1.5,7.4,.92),(-3.2,4.2,1.0,9.3,1.0),(-1.3,5.0,1.4,8.4,1.0),(.6,5.05,.9,9.6,1.02),(2.5,4.5,1.4,8.6,1.0),(4.3,2.9,1.1,7.8,.94))):
         yield from ringlet([[x*.88,-3.4,z*.92],[x*.98,-1.2,z],[x*1.04,y0,z+.05],[x*1.10,(y0+y1)/2,z+.55],[x*1.06,y1,z+.95]],[.25,r*.8,r*1.1,r,.10],5.*(-1 if i%2 else 1),'berry',50,14,1,.38,i)
 
