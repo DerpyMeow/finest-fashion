@@ -159,6 +159,12 @@ final class Gait {
     final float[] spread=new float[2];
     /** Half the width of the skirt where a fold is taken. */
     float brim;
+    /** How far down the skirt reaches, in pixels of the model. */
+    float hem;
+    /** Folded wings lie on the gown: where they begin behind the back, in pixels, and how far they go out for each pixel down. weight: 0 while they are spread. */
+    float wingsFrom,wingsOut,wings;
+    /** The angle of the folded wings, in radians, whatever the game does with them meanwhile. */
+    float wingsTurn;
     /** Where in the ground frame each hand holds the cloth, and how firmly. */
     final float[] pinch=new float[2],gripX=new float[2],gripY=new float[2],gripZ=new float[2];
     private final org.joml.Vector3f at=new org.joml.Vector3f();
@@ -192,7 +198,8 @@ final class Gait {
         float jolt=mix(oldDip,dip,f);
         if(l==null||!Atelier.on||pose==0&&all<=0){still();return;}
         Style s=style(l.moves());Shape body=Shape.of(a);
-        brim=body.brim;live=true;steps=l.walk==0||w[GATHER]+w[RUNWAY]>0;
+        brim=body.brim;hem=body.hem;live=true;
+        wingsFrom=body.wingsFrom;wingsOut=body.wingsOut+.10f*w[RUNWAY]+.05f*w[GATHER];wingsFrom+=2.2f*w[LOW];wingsTurn=(float)atan(wingsOut)+.30f*w[LOW];wingsOut=(float)tan(wingsTurn-.08f*w[LOW]);wings=who.wings?1-w[STREAM]:0;steps=l.walk==0||w[GATHER]+w[RUNWAY]>0;
         double turnCycle=mix((float)(oldBeat-floor(oldBeat)),(float)(beat-floor(oldBeat)),f)*2*PI;
         float c=(float)cos(turnCycle),n=(float)sin(turnCycle),c2=(float)cos(2*turnCycle),pc=ease(mix(oldPace,pace,f));
         stride=(float)(turnCycle/.6662);move=pc;
@@ -334,16 +341,17 @@ final class Gait {
         private static final Map<Object,Shape> known=new WeakHashMap<>();
         private static final int BINS=13;
         static final Shape PLAIN=new Shape();
-        float front=3.3f,side=5.9f,brim=8;
+        float front=3.3f,side=5.9f,brim=8,hem=23;
         private final float[] high=new float[BINS],low=new float[BINS];
         static Shape of(Avatar a){
             Wardrobe w=a.outfit();if(w==null)return PLAIN;
             Shape s=known.get(w.parts);if(s!=null)return s;
-            s=new Shape();s.front=2.6f;s.side=4.6f;s.brim=5;
+            s=new Shape();s.front=2.6f;s.side=4.6f;s.brim=5;s.hem=10;
             for(var p:w.parts){
                 if(p.slot!=2&&p.slot!=5&&p.slot!=8||p.component.equals("stole")||!p.visible(w.flags))continue;float[] v=p.mesh.v;
                 for(int j=0;j<v.length;j+=8){
                     float x=abs(v[j]*16),y=v[j+1]*16,z=v[j+2]*16;
+                    if(p.slot==5)s.hem=max(s.hem,y);
                     if(x<2.6f&&y>7.4f&&y<9.6f)s.front=max(s.front,-z);
                     if(abs(z)<2.4f&&y>8.6f&&y<11)s.side=max(s.side,x);
                     if(abs(z)<2.4f&&y>13.6f&&y<15.6f)s.brim=max(s.brim,x);
@@ -352,7 +360,19 @@ final class Gait {
                     if(y<9.6f)s.high[k]=max(s.high[k],r);if(y>8.8f)s.low[k]=max(s.low[k],r);
                 }
             }
-            known.put(w.parts,s);return s;
+            s.fold(w);known.put(w.parts,s);return s;
+        }
+        /** Vanilla wings start one pixel behind the back and go out a little more than a quarter. */
+        float wingsFrom=1,wingsOut=.268f;
+        private void fold(Wardrobe w){
+            float[] back=new float[20];
+            for(var p:w.parts){
+                if(p.slot!=2&&p.slot!=5&&p.slot!=8&&p.slot!=9&&p.slot!=11||p.alpha&&p.slot!=9||!p.visible(w.flags))continue;float[] v=p.mesh.v;
+                for(int j=0;j<v.length;j+=8){float x=abs(v[j]*16),y=v[j+1]*16,z=v[j+2]*16;if(x<5+y*.27f&&y>=0&&y<19.5f){int k=(int)y;back[k]=max(back[k],z);}}
+            }
+            // Off the shoulders first, then as steep as the skirt lets them hang.
+            for(int k=0;k<8;k++)wingsFrom=max(wingsFrom,min(4.8f,back[k]+.75f-.268f*k));
+            for(int k=8;k<20;k++)wingsOut=max(wingsOut,min(.8f,(back[k]+.5f-wingsFrom)/(k+.3f)));
         }
         /** How far a hand at this place has to be from the middle. */
         float clear(float x,float y,float z){

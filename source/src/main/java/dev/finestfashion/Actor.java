@@ -13,6 +13,8 @@ class Actor {
     final boolean[] free={true,true};
     /** An item in use, and whether it is a shield, food, a bow. */
     boolean using;
+    /** Folded elytra or a cape on the back. */
+    boolean wings;
     /** The free hand that carries a fan: 1 left, -1 right, 0 none. */
     int hand(){
         int primary=right?-1:1;
@@ -25,6 +27,7 @@ class Actor {
         riding=p.m_20159_();mounted=saddled(p.m_20202_());crouching=p.m_6047_();swimming=p.m_6067_();gliding=p.m_21255_();sprinting=p.m_20142_();ground=p.m_20096_();climbing=p.m_6147_();wet=p.m_20069_();
         right=p.m_5737_()==HumanoidArm.RIGHT;boolean main=p.m_21205_().m_41619_(),off=p.m_21206_().m_41619_();
         free[0]=right?off:main;free[1]=right?main:off;using=p.m_6117_();busy=busy(p);
+        wings=p.m_6844_(net.minecraft.world.entity.EquipmentSlot.CHEST).m_41720_() instanceof net.minecraft.world.item.ElytraItem||p.m_108555_()&&p.m_36170_(net.minecraft.world.entity.player.PlayerModelPart.CAPE)&&p.m_108561_()!=null;
         fighting=p.f_20916_>0||p.f_20911_&&armed(p.m_21205_())||p.m_21254_();
         return this;
     }

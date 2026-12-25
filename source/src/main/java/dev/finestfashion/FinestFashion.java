@@ -961,10 +961,13 @@ public final class FinestFashion {
   void legs(PoseStack.Pose root,VertexConsumer out,int light,float stride,float speed,Actor who,Mesh m){
    piece(out,12);
    var mat=root.m_252922_();var nm=root.m_252943_();
+   // In the saddle a long skirt lies tight over the hips. What is under it gives way.
+   float under=gait.live&&gait.hem>17?min(1,gait.side+gait.ride):0;
    for(int i=0;i<2;i++){
     float[] a=limbs[i];int s=i==0?1:-1;
     for(int k=0,j=0,t=0;k<m.weight.length;k++,j+=8,t+=6){
      float x=m.v[j]*16,y=m.v[j+1]*16,z=m.v[j+2]*16,nx=m.v[j+5],ny=m.v[j+6],nz=m.v[j+7];
+     if(under>0){float slim=1-.46f*under*(1-ease((y-13.6f)/3));x*=slim;z*=slim;}
      float shin=ease((y-16.3f)/2.2f),foot=ease((y-21.45f)/.95f),hip=1-ease((y-10.7f)/2.5f),thigh=(1-hip)*(1-shin);shin*=1-foot;
      float px=0,py=0,pz=0,qx=0,qy=0,qz=0;
      if(hip>0){hips.transformPosition((x+s*LEG_OUT)/16,y/16,z/16,joint);px+=hip*joint.x*16;py+=hip*joint.y*16;pz+=hip*joint.z*16;hips.transformDirection(nx,ny,nz,joint);qx+=hip*joint.x;qy+=hip*joint.y;qz+=hip*joint.z;}
@@ -1318,15 +1321,30 @@ public final class FinestFashion {
    if(g.chair>0){sx=x*(1-.30f*s);sz=(z<0?z*.95f-1.4f*s:z*.55f);sy=11.6f+t*(z<0?.20f+.35f*clear(-z-7.5f,4):.16f)-.26f*out;}
    else{
     // The cloth lies over saddle and croup, and falls at the flank where the legs are.
-    boolean one=g.side>0;float shift=one?4.5f*s:0;sx=x*(1-.24f*s)+shift;sz=z<0?z*(1-.42f*s):z*(1-.18f*s);
+    boolean one=g.side>0;float front=clear(-z,5),wide=clamp(8.6f/max(3,g.brim),1,1.9f),shift=one?(4.2f+4.3f*front)*s:0;
+    // A narrow skirt is let out until it reaches over both knees.
+    sx=x*(1-.24f*s)*(1+(wide-1)*s)+shift;sz=z<0?z*(1-(one?.04f:.42f)*s)*(1+(one?.5f:.9f)*(wide-1)*s):z*(1-.18f*s);
     float a=one?sx:abs(sx),hang=clear(a-4.7f,3.0f),flat=11.95f+.045f*t-.24f*out;
     if(sz>4)flat-=.10f*(sz-4);
     // Over the knee.
-    float knee=one?(sx-3.4f)/3.4f:(a-5.2f)/3.6f,lap=(sz+(one?4.0f:4.4f))/(one?3.0f:3.4f),over=s*hump((float)sqrt(knee*knee+lap*lap)*.8f);flat-=(one?2.3f:2.9f)*over;
-    float down=12.1f+.92f*max(0,t-1.5f);if(down>20)down=20+2.9f*(1-(float)exp((20-down)/2.9f));sy=mix(flat,down,hang)-(one?0:1.6f*over*hang);
-    if(a>4.7f){float side=4.7f+(a-4.7f)*.62f+.20f*out*hang;side=max(side,mix(4.7f,8.1f,clear(a-4.7f,2.2f))*min(1,.55f+t*.06f));if(!one)side+=1.5f*over*hang;sx=one||sx>0?side:-side;}
+    float knee=one?(sx-4.6f)/4.6f:(a-5.0f)/4.2f,lap=(sz+(one?3.6f:3.9f))/(one?4.0f:4.0f),over=clear(t,3.4f)*hump((float)sqrt(knee*knee+lap*lap)*.72f);flat-=(one?3.5f:3.6f)*over;
+    float down=12.1f+.92f*max(0,t-1.5f);if(down>20)down=20+2.9f*(1-(float)exp((20-down)/2.9f));
+    // Towards the croup the hem climbs, and the cloth keeps close to the flank there. Otherwise one would look in from behind.
+    float rear=clear(sz-1.5f,6.5f);down=mix(down,flat+1.2f,.72f*rear);sy=mix(flat,down,hang)-(one?0:1.6f*over*hang);
+    if(a>4.7f){
+     // Outside the legs in front, outside the saddle behind them, and close to the flank at the croup. Every layer keeps its distance.
+     float legs=one?10.0f-2.0f*clear(sz+.5f,3.5f):8.4f,side=4.7f+(a-4.7f)*.62f;side=max(side,mix(4.7f,legs,clear(a-4.7f,2.2f))*min(1,.62f+t*.06f));
+     side=mix(side,min(side,7.8f),rear)+.26f*out*hang;if(!one)side+=1.5f*over*hang;sx=one||sx>0?side:-side;}
    }
    float k=w*clear(t,2.6f);fx=mix(fx,sx,k);fy=mix(fy,sy,k);fz=mix(fz,sz,k);
+  }
+  private final Vector3f fallen=new Vector3f(),rear=new Vector3f();
+  /** Long hair falls over folded wings, wherever head and wind have carried it. Its layers, z deep, stay in their order. */
+  private void overWings(Matrix4f base,float z){
+   base.transformDirection(0,1,0,fallen);base.transformDirection(0,0,1,rear);float size=rear.lengthSquared(),x0=p.x-base.m30(),y0=p.y-base.m31(),z0=p.z-base.m32();
+   float py=(x0*fallen.x+y0*fallen.y+z0*fallen.z)/size*16,pz=(x0*rear.x+y0*rear.y+z0*rear.z)/size*16;base.transformDirection(1,0,0,other);float px=(x0*other.x+y0*other.y+z0*other.z)/size*16;
+   float side=1-ease((abs(px)-7.6f-py*.33f)/2.6f),top=ease((py+8.4f)/7.2f),over=gait.wingsFrom+4.3f*(float)sqrt(1+gait.wingsOut*gait.wingsOut)+gait.wingsOut*max(-1,py)+.20f*z*16;
+   float up=max(0,over-pz)*gait.wings*side*top/16;p.x+=rear.x*up;p.y+=rear.y*up;p.z+=rear.z*up;
   }
   /** Bends one panel into its place. The result is left in temp. */
   private void pose(int slot,Mesh mesh,Matrix4f mat,Matrix3f nm,Matrix4f baseMat,Matrix3f baseNormal,Wardrobe.Part custom){
@@ -1550,6 +1568,7 @@ public final class FinestFashion {
      if(gait!=null&&gait.live&&(slot==6||slot==7)){float a=ease((y-.02f)/.7f);dx+=a*(.17f*gait.swing+.09f*a*gait.sweep+.05f*gait.train*(float)sin(gait.time*.11f));dz+=a*.05f*gait.train;}
      baseMat.transformPosition(x+dx,y+dy,z+dz,other);
      p.x+=(other.x-p.x)*w;p.y+=(other.y-p.y)*w;p.z+=(other.z-p.z)*w;
+     if(slot==7&&gait!=null&&gait.live&&gait.wings>0&&z>0)overWings(baseMat,z);
      if(slot!=5&&slot!=8&&slot<13)baseNormal.transform(v[j+5],v[j+6],v[j+7],armNormal);
      n.x+=(armNormal.x-n.x)*w;n.y+=(armNormal.y-n.y)*w;n.z+=(armNormal.z-n.z)*w;
     }

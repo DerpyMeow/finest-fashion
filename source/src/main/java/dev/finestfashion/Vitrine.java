@@ -42,11 +42,15 @@ final class Vitrine extends EntityRenderer<Mannequin> {
     // ------------------------------------------------------------------ finished figures
     private static final class Panel {
         final RenderType type;final VertexBuffer mesh;final boolean glass;final int lamp;
-        Panel(RenderType t,VertexBuffer m,boolean g,int l){type=t;mesh=m;glass=g;lamp=l;}
+        /** The same cloth with everything finer than half a model pixel left out, for somebody far away. */
+        final VertexBuffer distant;
+        Panel(RenderType t,VertexBuffer m,VertexBuffer d,boolean g,int l){type=t;mesh=m;distant=d;glass=g;lamp=l;}
+        void close(){mesh.close();if(distant!=null)distant.close();}
+        VertexBuffer mesh(boolean far){return far&&distant!=null?distant:mesh;}
     }
     private static final class Cast {
         final List<Panel> panels=new ArrayList<>();final Matrix4f[] palms=new Matrix4f[2];Set<Dye.Slot> dyes=Set.of();long used,seen;boolean gone;
-        void close(){gone=true;for(Panel p:panels)p.mesh.close();panels.clear();}
+        void close(){gone=true;for(Panel p:panels)p.close();panels.clear();}
     }
     private static final Map<String,Cast> casts=new LinkedHashMap<>();
     private record Order(Look look,Mannequin.Setup setup){}
@@ -108,13 +112,39 @@ final class Vitrine extends EntityRenderer<Mannequin> {
         private final Cast cast;private RenderType type;
         Table(Cast c){cast=c;}
         public VertexConsumer m_6299_(RenderType t){if(t!=type){finish();type=t;paper.m_166779_(t.m_173186_(),t.m_110508_());}return paper;}
+        private static VertexBuffer keep(BufferBuilder.RenderedBuffer data,int lamp){
+            var m=new VertexBuffer(VertexBuffer.Usage.STATIC);m.m_85921_();m.m_231221_(data);if(lamp>=0)GL20.glDisableVertexAttribArray(lamp);VertexBuffer.m_85931_();return m;
+        }
+        private static final BufferBuilder draft=new BufferBuilder(1<<18);
+        /** Moves the corners within one small cell together. Quads that vanish by it are left out, the others keep their pictures and normals. */
+        private static BufferBuilder.RenderedBuffer coarse(BufferBuilder.RenderedBuffer data){
+            var state=data.m_231198_();int size=state.f_85733_().m_86020_(),count=state.f_85734_();
+            if(state.f_85735_()!=com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS||count<400)return null;
+            var from=data.m_231196_().order(java.nio.ByteOrder.nativeOrder());int base=from.position();
+            var first=new HashMap<Long,float[]>(count/2);float[][] at=new float[4][];byte[] row=new byte[size*4];
+            var out=java.nio.ByteBuffer.allocateDirect(count*size).order(java.nio.ByteOrder.nativeOrder());
+            for(int q=0;q+3<count;q+=4){
+                for(int k=0;k<4;k++){
+                    int j=base+(q+k)*size;float x=from.getFloat(j),y=from.getFloat(j+4),z=from.getFloat(j+8);
+                    long cell=(long)Math.floor(x*CELLS)+4096<<40|(long)Math.floor(y*CELLS)+4096<<20|(long)Math.floor(z*CELLS)+4096;
+                    at[k]=first.computeIfAbsent(cell,c->new float[]{x,y,z});
+                }
+                float ax=at[2][0]-at[0][0],ay=at[2][1]-at[0][1],az=at[2][2]-at[0][2],bx=at[3][0]-at[1][0],by=at[3][1]-at[1][1],bz=at[3][2]-at[1][2];
+                float nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;if(nx*nx+ny*ny+nz*nz<1e-14f)continue;
+                for(int i=0;i<row.length;i++)row[i]=from.get(base+q*size+i);int start=out.position();out.put(row);
+                for(int k=0;k<4;k++)for(int i=0;i<3;i++)out.putFloat(start+k*size+i*4,at[k][i]);
+            }
+            if(out.position()==0||out.position()>count*size*.75f)return null;
+            out.flip();draft.m_166779_(state.f_85735_(),state.f_85733_());draft.putBulkData(out);return draft.m_231168_();
+        }
+        private static final float CELLS=30;
         void finish(){
             if(type==null)return;RenderType t=type;type=null;var data=paper.m_231168_();if(data==null)return;
-            var format=data.m_231198_().f_85733_();var m=new VertexBuffer(VertexBuffer.Usage.STATIC);m.m_85921_();m.m_231221_(data);
+            var format=data.m_231198_().f_85733_();var rough=coarse(data);
             // The light of a place is given with every drawing, so a figure is not made again when a torch is lit.
-            int lamp=format.m_166911_().indexOf("UV2");if(lamp>=0)GL20.glDisableVertexAttribArray(lamp);
-            VertexBuffer.m_85931_();String name=t.toString();
-            cast.panels.add(new Panel(t,m,name.contains("translucent")||name.contains("sheer")||lamp<0,lamp));
+            int lamp=format.m_166911_().indexOf("UV2");
+            var m=keep(data,lamp);var d=rough==null?null:keep(rough,lamp);String name=t.toString();
+            cast.panels.add(new Panel(t,m,d,name.contains("translucent")||name.contains("sheer")||lamp<0,lamp));
         }
     }
     private static void cast(String key){
@@ -126,15 +156,21 @@ final class Vitrine extends EntityRenderer<Mannequin> {
     }
 
     // ------------------------------------------------------------------ drawing
-    private record Veil(Panel panel,Matrix4f at,int light){}
+    private record Veil(Panel panel,VertexBuffer mesh,Matrix4f at,int light){}
+    /** Whether a figure at this place is small on the screen. A spyglass brings her near again. */
+    private static boolean far(Mannequin m){
+        var projection=RenderSystem.getProjectionMatrix();float zoom=projection.m33()==1?1:projection.m11()/1.43f;
+        double from=Minecraft.m_91087_().f_91063_.m_109153_().m_90583_().m_82554_(m.m_20182_())/Math.max(.2f,zoom);
+        return from>(Taste.quality==0?26:Taste.quality==1?18:11);
+    }
     private static final ArrayList<Veil> veils=new ArrayList<>();
-    private static void draw(Panel p,Matrix4f at,int light){
+    private static void draw(Panel p,VertexBuffer mesh,Matrix4f at,int light){
         boolean turned=!packed&&p.lamp>=0&&!p.type.toString().contains("finest_fashion");
         p.type.m_110185_();
         try{
-            p.mesh.m_85921_();if(p.lamp>=0)GL30.glVertexAttribI2i(p.lamp,light&65535,light>>16&65535);
+            mesh.m_85921_();if(p.lamp>=0)GL30.glVertexAttribI2i(p.lamp,light&65535,light>>16&65535);
             if(turned)lights(new Matrix4f(at).setTranslation(0,0,0).normalize3x3().transpose().mul(view));
-            p.mesh.m_253207_(new Matrix4f(RenderSystem.getModelViewMatrix()).mul(at),RenderSystem.getProjectionMatrix(),RenderSystem.getShader());
+            mesh.m_253207_(new Matrix4f(RenderSystem.getModelViewMatrix()).mul(at),RenderSystem.getProjectionMatrix(),RenderSystem.getShader());
         }finally{VertexBuffer.m_85931_();p.type.m_110188_();if(turned){lights(view);}}
     }
     private static Matrix4f view=new Matrix4f();
@@ -144,7 +180,7 @@ final class Vitrine extends EntityRenderer<Mannequin> {
     private static void later(){
         if(veils.isEmpty())return;
         veils.sort(Comparator.comparingDouble(v->-(v.at.m30()*v.at.m30()+v.at.m31()*v.at.m31()+v.at.m32()*v.at.m32())));
-        for(Veil v:veils)if(!v.panel.mesh.m_231230_())draw(v.panel,v.at,v.light);veils.clear();
+        for(Veil v:veils)if(!v.mesh.m_231230_())draw(v.panel,v.mesh,v.at,v.light);veils.clear();
     }
     @Override public void m_7392_(Mannequin m,float yaw,float partial,PoseStack s,MultiBufferSource buffers,int light){
         Cast c=of(m);var setup=m.setup();
@@ -152,7 +188,8 @@ final class Vitrine extends EntityRenderer<Mannequin> {
             s.m_85836_();s.m_252781_(Axis.f_252436_.m_252977_(-m.m_146908_()));
             float t=m.f_19797_-m.wobble+partial;if(t>=0&&t<10)s.m_252781_(Axis.f_252403_.m_252977_((float)Math.sin(t*1.9)*(10-t)*.35f));
             Matrix4f at=new Matrix4f(s.m_85850_().m_252922_());
-            for(Panel p:c.panels)if(p.glass&&inLevel&&!packed)veils.add(new Veil(p,at,light));else draw(p,at,light);
+            boolean far=inLevel&&far(m);
+            for(Panel p:c.panels){var mesh=p.mesh(far);if(p.glass&&inLevel&&!packed)veils.add(new Veil(p,mesh,at,light));else draw(p,mesh,at,light);}
             items(setup,c.palms,m.look(),s,buffers,light,m.m_19879_());
             s.m_85849_();
         }

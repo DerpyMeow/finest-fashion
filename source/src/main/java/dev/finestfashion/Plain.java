@@ -41,6 +41,9 @@ final class Plain extends RenderLayer<AbstractClientPlayer,PlayerModel<AbstractC
         float lx=m.f_102812_.f_104203_,ly=m.f_102812_.f_104204_,lz=m.f_102812_.f_104205_,rx=m.f_102811_.f_104203_,ry=m.f_102811_.f_104204_,rz=m.f_102811_.f_104205_;
         try{
             a.gait.carry(m.f_102812_,0);a.gait.carry(m.f_102811_,1);
+            if((layer instanceof ElytraLayer||layer instanceof CapeLayer)&&a.gait.wings>0){
+                float k=a.gait.wings;stack.m_252880_(0,0,(2+k*(a.gait.wingsFrom-1))/16);stack.m_252781_(new org.joml.Quaternionf().rotationX(k*(a.gait.wingsTurn-(layer instanceof ElytraLayer?who.f_108542_:.10f))));stack.m_252880_(0,0,-2/16f);
+            }
             layer.m_6494_(stack,buffers,light,who,stride,speed,partial,time,yaw,pitch);
         }finally{
             m.f_102812_.f_104203_=lx;m.f_102812_.f_104204_=ly;m.f_102812_.f_104205_=lz;m.f_102811_.f_104203_=rx;m.f_102811_.f_104204_=ry;m.f_102811_.f_104205_=rz;stack.m_85849_();
