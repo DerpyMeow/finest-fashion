@@ -12,7 +12,7 @@ public final class TimberCheck {
             boolean bare=n>=ids.size()*4;Look l=Look.preset(bare?"accused":ids.get(n/4));l.wood=bare?2:1;
             if(!bare&&n%4==1)l.state=255&~Look.FAN;if(!bare&&n%4==2)l.state=0;
             // Without a bodice, sleeves and shoes the turned body shows instead.
-            if(!bare&&n%4==3)for(String s:new String[]{"bodice","sleeves","shoes","gloves"})l.edit(s).from=Look.NONE;
+            if(!bare&&n%4==3)for(String s:new String[]{"bodice","jacket","sleeves","shoes","gloves"})l.edit(s).from=Look.NONE;
             Gear g=bare?n%7==0?Gear.NONE:Gear.suit(n%6):n%4==1?Gear.suit(n/4%6):Gear.NONE;
             var made=Composer.make(l,g).wardrobe;int quads=0,heads=0;boolean trunk=false,arms=false;
             for(var p:made.parts){

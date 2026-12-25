@@ -64,6 +64,7 @@ public class ArmorCheck extends WardrobeCheck.Scenario {
     }
    }
    // In a crouch the middle of the hips is only estimated, so its limit is wide. There pictures from the game decide.
+   // A narrow gown with a train keeps that train behind the plates of whoever sits or crouches, and its lap folds over their upper edge.
    // No cloth over the plates, in both skirts and with and without the outer garment.
    for(int kind:new int[]{Gear.IRON,Gear.DIAMOND})for(int grand=0;grand<2;grand++){
     Look l=plain.copy();l.state=l.state&~(Look.GRAND|Look.OUTER)|grand;wear(l,Gear.suit(kind));p.f_20883_=0;p.x=p.z=0;Events.motion.reset(p);
@@ -73,7 +74,7 @@ public class ArmorCheck extends WardrobeCheck.Scenario {
       Set<Mesh> plates=Collections.newSetFromMap(new IdentityHashMap<>()),skirts=Collections.newSetFromMap(new IdentityHashMap<>());
       for(var q:parts())if(armor(q)&&q.slot==5)plates.add(q.mesh);else if(!armor(q)&&(q.slot==5||q.slot==8))skirts.add(q.mesh);
       double[] q=measure(plates,skirts);assert q[2]>200:id+" shows no skirt plates while "+MOVES[m];share2=Math.max(share2,q[0]);deep=Math.max(deep,q[1]);}
-     worst=Math.max(worst,share2);if(share2>(m==5?.12:m==4?.20:.06))bad.add(String.format("%s %s grand %d %s: %.1f%% of the plates under cloth, %.2f deep, %s",id,Gear.KINDS[kind],grand,MOVES[m],share2*100,deep,place));
+     worst=Math.max(worst,share2);boolean train=GaitCheck.LONG_GOWNS.contains(id);if(share2>(m==5?train?.28:.12:m==4?train?.35:.20:.06))bad.add(String.format("%s %s grand %d %s: %.1f%% of the plates under cloth, %.2f deep, %s",id,Gear.KINDS[kind],grand,MOVES[m],share2*100,deep,place));
      p.run=p.crouch=p.ride=false;
     }
    }

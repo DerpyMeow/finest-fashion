@@ -179,6 +179,8 @@ final class Gait {
     float line,hang,heels,split,stairs;
     /** How she sits: beside the horse, across it, on a seat. stream: cloth and legs trail in water or in the wind. */
     float side,ride,chair,stream,glide;
+    /** How far a crouch lets the figure down into the ground, in pixels. Hem and train are taken up by as much. */
+    float sunk;
     /** Leads a hand from where it rests to something it does. */
     private void touch(float e,float x,float y,float z,float out,float behind){if(sumW<=0)return;float k=1/sumW;sumX+=(x-sumX*k)*sumW*e;sumY+=(y-sumY*k)*sumW*e;sumZ+=(z-sumZ*k)*sumW*e;sumP+=(out-sumP*k)*sumW*e;sumB+=(behind-sumB*k)*sumW*e;}
     private static final float[][] SEATS={
@@ -212,7 +214,7 @@ final class Gait {
         // Ways that exclude each other share the figure.
         float rest=w[REST],walk=w[STROLL],run=w[RUNWAY]*(1-.62f*w[AIR]),gather=w[GATHER],air=w[AIR],fight=w[COMBAT],lap=w[LAP],climb=w[CLIMB],low=w[LOW],bow=curtsy(f)*w[CURTSY];
         float leap=w[RUNWAY]*w[AIR],flow=w[STREAM];stairs=mix(oldStair,stair,f);
-        side=chair=ride=0;if(who.mounted){if(l.ride==0)side=lap;else ride=lap;}else chair=lap;stream=flow;glide=who.gliding?flow:0;
+        side=chair=ride=0;if(who.mounted){if(l.ride==0)side=lap;else ride=lap;}else chair=lap;stream=flow;glide=who.gliding?flow:0;sunk=who.crouching?2.1f*low:0;
         float up=mix(oldRise,rise,f),spin=mix(oldTurn,turn,f),soft=.75f+.5f*(1-s.weight);
         // Breath, and weight that wanders from one foot to the other.
         float breath=(float)sin(time*.083),lean=slow(time,.0171,.0293),look=slow(time,.0113,.0237);
@@ -294,7 +296,7 @@ final class Gait {
     private final float[] hold2=new float[2];
     private void lift(Avatar a){heels=Couturier.heel(a.look,a.gear());if(side+ride+chair<.01f)py-=heels*(1-stream);}
     void still(){
-        live=steps=false;px=py=pz=pitch=yawing=roll=nod=glance=tip=0;front=ruffle=train=swing=sweep=knee=sink=back=puff=line=hang=split=stairs=side=ride=chair=stream=glide=heels=0;
+        live=steps=false;sunk=0;px=py=pz=pitch=yawing=roll=nod=glance=tip=0;front=ruffle=train=swing=sweep=knee=sink=back=puff=line=hang=split=stairs=side=ride=chair=stream=glide=heels=0;
         for(int i=0;i<2;i++)hold[i]=spread[i]=pinch[i]=armX[i]=armY[i]=armZ[i]=0;
         q.identity();inverse.identity();
     }

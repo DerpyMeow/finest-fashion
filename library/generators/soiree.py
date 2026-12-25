@@ -44,7 +44,7 @@ def e_sleeve(side=1):
 def e_skirt(grand=0):
     S=S3(grand);slit=(.105,13.2,.105);top=9.55
     list(closed_skirt(S,top,S.hem,'fur','ivory',3.6,off=lambda t,y:.18+.05*sin(TAU*5*t+.7*y)+.04*sin(TAU*9*t-1.1*y),rows=39,cols=97,slit=slit));p=closed_skirt.p;yield from shaggy(p,'fur','tuft',3.6,1.25,.70)
-    n=outwards(p);q,m=half(p-n*.12,n);yield lit(q,'ivory',.52,n=-m)
+    n=outwards(p);q,m=beneath(p,n,.12);yield lit(q,'ivory',.52,n=-m)
     for e in (p[7:,0],p[7:,-1]):yield from fur(e,.34,'fur','tuft',5,8,out=unit(e*[1,0,1]),step=.5,reach=.5)
     yield from fur(p[-1]-n[-1]*.05,.40,'fur','tuft',9,8,out=n[-1],step=.55,reach=.5)
     k=np.linspace(0,1,5)[:,None];w=S.at(np.linspace(0,1,89)[None],9.45+.55*k,.26+.06*sin(pi*k));yield lit(w,'ivory',.55+.25*sin(pi*k),True)
@@ -81,7 +81,7 @@ def p_skirt(grand=0):
     t=np.linspace(-.5,.5,105)[None];y=np.linspace(9.2,14.2,53)[:,None];q=TAU*(y*1.55+1.15*cos(TAU*(t+.24))+.12*sin(TAU*3*t+.8*y)+.10*sin(TAU*5*t-y));w=(1-ease((y-13.0)/1.2))*ease((y-9.1)/.35);p=S.at(t,y+.10*sin(TAU*2*t),.13+.095*(.5+.5*pleat(q))*w*(.6+.4*sin(TAU*2*t+1.3*y)));yield lit(p,'satin',.53+.24*pleat(q)*w*(.65+.35*sin(TAU*2*t+1.3*y))+.12*cos(TAU*(t+.03)),True)
     # The long drape from her right hip.
     for j,(a0,a1,b0,b1,d,l) in enumerate(((-.235,-.175,-.335,-.115,.42,.62),(-.250,-.200,-.40,-.225,.38,.40))):
-        p=hang(S.at,lambda x:a0+(b0-a0)*x**1.1,lambda x:a1+(b1-a1)*x**1.1,10.1+.3*j,lambda q:S.hem(q)-(.25 if j else .9)-3.4*(1-j)*np.exp(-((q+.115)/.05)**2),4.5,d,l,.35,49,33,4+j,(.10,.10),.25);yield from drape_(p,'satin','lining',.60,rim=('hem','sides'))
+        p=hang(lambda t,y,o:S.at(t,y,o+fl(t,y)-.10),lambda x:a0+(b0-a0)*x**1.1,lambda x:a1+(b1-a1)*x**1.1,10.1+.3*j,lambda q:S.hem(q)-(.25 if j else .9)-3.4*(1-j)*np.exp(-((q+.115)/.05)**2),4.5,d,l,.35,49,33,4+j,(.10,.10),.25);yield from drape_(p,'satin','lining',.60,rim=('hem','sides'))
     c,e,d,o=S.place(-76,10.25,.42);yield from rosette(c,o,.95,'satin',2.4,3,44,4)
 def p_yoke():
     t=np.linspace(-.5,.5,89)[None];k=np.linspace(0,1,13)[:,None];a=-.25+.10*cos(TAU*t);b=T4(t)+.12;yield from cloth(onbody(t,a+(b-a)*k,.10),'net',2.6,start=(.5,0),closed=True)

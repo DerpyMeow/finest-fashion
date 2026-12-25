@@ -10,12 +10,14 @@ import java.util.*;
 public class GaitCheck extends HairCheck {
  static final String[] SCENE={"idle","walk","runway","turning","leap","landing","stop","curtsy","gathered","fight","crouch","climb","ride","saddle","stairs","swim","glide","idle","act0","act1","act2","act3","act4"};
  static final int LONG=22;
- float[][] before={};int[] sizes={};
+ /** Narrow gowns down to the floor. Their hems go with the feet and a little further, and their trains hang behind whatever is worn on the legs. */
+ static final Set<String> LONG_GOWNS=Set.of("ermine","peony","glacier","gobelin","chapel","swan","organza");
+ float[][] before={};int[] sizes={};String spot="";
  double jump(){
   Loom l=Avatar.at.loom;double worst=0;boolean same=sizes.length==l.used;
   for(int b=0;b<l.used&&same;b++)same=sizes[b]==(l.bolts.get(b).mesh==null?0:l.bolts.get(b).mesh.weight.length);
   if(same)for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null||c.slot==0||c.slot==11)continue;
-   for(int i=0;i<sizes[b];i+=3){double s=0;for(int k=0;k<3;k++){double q=c.data[i*6+k]-before[b][i*3+k];s+=q*q;}worst=Math.max(worst,s);}}
+   for(int i=0;i<sizes[b];i+=3){double s=0;for(int k=0;k<3;k++){double q=c.data[i*6+k]-before[b][i*3+k];s+=q*q;}if(s>worst){worst=s;spot=String.format("slot %d at %.1f %.1f %.1f",c.slot,c.mesh.v[i*8]*16,c.mesh.v[i*8+1]*16,c.mesh.v[i*8+2]*16);}}}
   sizes=new int[l.used];before=new float[l.used][];
   for(int b=0;b<l.used;b++){var c=l.bolts.get(b);sizes[b]=c.mesh==null?0:c.mesh.weight.length;before[b]=new float[sizes[b]*3];for(int i=0;i<sizes[b];i++)for(int k=0;k<3;k++)before[b][i*3+k]=c.data[i*6+k];}
   return Math.sqrt(worst)*16;
@@ -54,19 +56,19 @@ public class GaitCheck extends HairCheck {
     Look l=Look.preset(id);l.state=l.state&~Look.FAN|(fan==1?Look.FAN:0);Avatar.self.look=l;Avatar.self.shown=null;Avatar.self.change(true);p.f_20883_=0;p.x=p.y=p.z=0;Events.motion.reset(p);Avatar.self.gait.reset();sizes=new int[0];
     for(int i=0;i<30;i++)step();
     for(String m:SCENE){
-     l.sprint=m.equals("gathered")?1:0;double fast=0,low=99,high=-99,in=0;int face=0;
+     l.sprint=m.equals("gathered")?1:0;double fast=0,low=99,high=-99,in=0;int face=0;String where="";
      int time=m.equals("curtsy")?Gait.LENGTH+4:m.startsWith("act")?76:LONG;if(m.startsWith("act"))Avatar.self.gait.salt=3100+310*(m.charAt(3)-48)-(int)Avatar.self.gait.time;
      for(int t=0;t<time;t++){
       act(m,t);float speed=p.run?1:m.equals("walk")||m.equals("stairs")?.8f:0;
-      for(int h=0;h<2;h++){show(h*.5f,speed);frames++;double j=jump();if(t>0||h>0)fast=Math.max(fast,j);
+      for(int h=0;h<2;h++){show(h*.5f,speed);frames++;double j=jump();if((t>0||h>0)&&j>fast){fast=j;where=spot;}
        if(t>8){double y=feet();low=Math.min(low,y);high=Math.max(high,y);}
        if(h==0&&t%3==0){double[] q=hands();if(t>8)in=Math.max(in,q[0]);face=Math.max(face,(int)q[1]);}}
      }
      boolean stands=!Set.of("leap","ride","saddle","stairs","swim","glide","climb","crouch").contains(m),free=!Set.of("swim","glide").contains(m);
      fastest=Math.max(fastest,fast);if(free)inside=Math.max(inside,in);
-     String s=String.format("%-10s fan %d %-8s fastest %.2f px  feet %.2f to %.2f  hands under cloth %.0f%%  in face %d",id,fan,m,fast,low,high,in*100,face);
+     String s=String.format("%-10s fan %d %-8s fastest %.2f px  feet %.2f to %.2f  hands under cloth %.0f%%  in face %d  (%s)",id,fan,m,fast,low,high,in*100,face,where);
      if(only!=null)System.out.println(s);
-     if(fast>6.5&&!p.glide&&!p.swim||stands&&low<22.6||high>25.3||free&&face>0||free&&in>(m.equals("curtsy")?.95:m.equals("gathered")?.85:.45))bad.add(s);
+     if(fast>(LONG_GOWNS.contains(id)?7.5:6.5)&&!p.glide&&!p.swim||stands&&low<22.6||high>25.3||free&&face>0||free&&in>(m.equals("curtsy")?.95:m.equals("gathered")?.85:.45))bad.add(s);
     }
    }
    // The classic choice: nothing of this may touch the pose.

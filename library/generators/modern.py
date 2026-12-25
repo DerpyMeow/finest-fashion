@@ -136,6 +136,17 @@ def half(*a):
     """Every second row and column, with the last ones kept. For linings."""
     def f(x):i,j=[np.unique(np.r_[np.arange(0,m,2),m-1]) for m in x.shape[:2]];return x[np.ix_(i,j)]
     r=[f(np.asarray(x)) for x in a];return r if len(r)>1 else r[0]
+def beneath(p,n,gap=.12,least=.09):
+    """A lining at half the detail, and its outward normals. Where its wide meshes would bridge a hollow of the cloth it lies deeper."""
+    R,C=p.shape[:2];i,j=[np.unique(np.r_[np.arange(0,m,2),m-1]) for m in (R,C)];q=p[np.ix_(i,j)];m=n[np.ix_(i,j)];e=np.full((len(i),len(j)),float(gap));N=n
+    def full(a):
+        a=np.stack([[np.interp(np.arange(C),j,r) for r in a[...,k]] for k in range(a.shape[2])],-1)
+        return np.stack([np.stack([np.interp(np.arange(R),i,a[:,c,k]) for c in range(C)],1) for k in range(a.shape[2])],-1)
+    for _ in range(3):
+        d=((full(q-m*e[...,None])-p)*N).sum(-1)+least
+        for a in range(len(i)):
+            for b in range(len(j)):w=d[i[max(a-1,0)]:i[min(a+1,len(i)-1)]+1,j[max(b-1,0)]:j[min(b+1,len(j)-1)]+1].max();e[a,b]=min(.9,e[a,b]+max(0,w)*1.05)
+    return q-m*e[...,None],m
 def outwards(p,closed=False,axis=(0,0)):
     n=normals(p,closed);d=(n*(p-[axis[0],0,axis[1]])*[1,0,1]).sum();return n if d>0 else -n
 def cloth(p,mat,scale=3.2,start=(0,0),closed=False,n=None,back=None,gap=.05,axis=(0,0)):
@@ -365,7 +376,7 @@ def closed_skirt(S,top,hem,mat,lining,scale=None,off=.10,rows=33,cols=105,level_
     if isinstance(S,Trained):
         # The inside is smooth and lies below the deepest fold, so the two never meet, on the floor either.
         f_=lambda x:np.array(np.broadcast_to(x,p.shape[:2]),float);Y_=f_(y);i=np.unique(np.r_[np.arange(0,rows,2),np.where(Y_.max(1)>S.floor-S.bend-.8)[0],rows-1]);j=np.unique(np.r_[np.arange(0,cols,2),cols-1]);pick=lambda x:x[np.ix_(i,j)];T_,Y_,O_=pick(f_(t)),pick(Y_),pick(f_(f_(o).min(1)[:,None]));q=S.at(T_,Y_,O_-.12-.12*ease((Y_-S.floor+S.bend+.8)/1.6));yield lit(q,lining,.42+.05*cos(TAU*9*T_),n=-outwards(q,slit is None))
-    else:q,m_=half(p-n*.10,n);yield lit(q,lining,.42+.05*cos(TAU*9*half(np.broadcast_to(t,p.shape[:2]))),n=-m_)
+    else:q,m_=beneath(p,n,.10);yield lit(q,lining,.42+.05*cos(TAU*9*half(np.broadcast_to(t,p.shape[:2]))),n=-m_)
     yield cord_(p[-1]-n[-1]*.05,lining if scale else mat,.050,5,(.22,.50))
     if slit:
         for j in (0,-1):yield cord_(p[:,j]-n[:,j]*.05,mat if not scale else lining,.055,5)

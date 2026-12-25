@@ -29,7 +29,7 @@ public class WardrobeCheck {
      sparks++;brilliance+=r;
     }
     if(Wardrobe.current!=null&&Wardrobe.current.replaces(0)){
-     if(type!=Wardrobe.current.transparent&&type!=Wardrobe.current.solid)foreign++;
+     if(type!=Wardrobe.current.transparent&&type!=Wardrobe.current.solid){if(foreign++==0&&Boolean.getBoolean("tell"))System.err.println("FOREIGN silk="+(type==FinestFashion.Dress.silk)+" "+Wardrobe.current.id+" replace "+Integer.toBinaryString(Wardrobe.current.replace)+" tick "+tick);}
      else if(u<.25f&&v<.25f)openFace++;
      else if(u>.75f&&v>.75f)closedFace++;
     }

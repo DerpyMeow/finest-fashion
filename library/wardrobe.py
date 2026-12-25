@@ -178,7 +178,8 @@ def main():
             if 'accused' in content:jobs.append((launch,jar,cl,work/'accused','AccusedCheck'))
             if 'empress' in content:jobs.append((launch,jar,cl,work/'empress','EmpressCheck'))
             if 'couturiere' in content:jobs.append((launch,jar,cl,work/'couturiere','CouturiereCheck'))
-            jobs+=[(launch,jar,cl,work/n,'GalaCheck','-Dlook='+n) for n in GALA+COUTURE+WINTER+MODERN if n in content]
+            jobs+=[(launch,jar,cl,work/n,'GalaCheck','-Dlook='+n) for n in GALA+COUTURE+WINTER if n in content]
+            jobs+=[(launch,jar,cl,work/n,'ModernCheck','-Dlook='+n) for n in MODERN if n in content]
             # Obsidian Couture is archived. Build its recipe by path to restore and check it.
             if 'obsidian' in content:jobs.append((launch,jar,cl,work/'obsidian','ObsidianCheck'))
             together(jobs)

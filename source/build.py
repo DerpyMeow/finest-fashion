@@ -9,7 +9,7 @@ here=Path(__file__).resolve().parent
 root=here.parent
 VERSION='2.0.0'
 NAME='Finest-Fashion.jar'
-IDS=b'winter rose emerald celestial accused empress couturiere sapphire porcelain rosempress reverie rosarium nocturne verdant mourning woodland burgundy sovereign frost blossom'.split()
+IDS=b'winter rose emerald celestial accused empress couturiere sapphire porcelain rosempress reverie rosarium nocturne verdant mourning woodland burgundy sovereign frost blossom maison olive ermine peony camellia glacier gobelin chapel swan organza'.split()
 
 def aside(latest):
     """Two copies in a mods folder would stop the game, so latest-jar holds one. Others are moved, never deleted."""

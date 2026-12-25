@@ -5,7 +5,7 @@ from .soiree import front_top,folds_,boned,FRAMEHEM
 parts=dict(skin=bareskin,arm=armbare,face=face)
 def laced_skirt(S,top,mat,scale,back,lining,off=.10,rows=37,cols=97,start=(.5,0),level_=None):
     """Openwork over a plain skirt, both to the floor."""
-    f=off if callable(off) else lambda t,y:off+0*t;yield from closed_skirt(S,top,S.hem,back,lining,None,off=lambda t,y:f(t,y)-.09,rows=rows,cols=cols,level_=level_ or (lambda t,y:.60+.10*cos(TAU*2*t)));p=S.grid(top,S.hem,f,cols=cols,rows=rows);yield from cloth(p,mat,scale,start=start,closed=True)
+    f=off if callable(off) else lambda t,y:off+0*t;yield from closed_skirt(S,top,S.hem,back,lining,None,off=lambda t,y:f(t,y)-.15,rows=rows,cols=cols,level_=level_ or (lambda t,y:.60+.10*cos(TAU*2*t)));p=S.grid(top,S.hem,f,cols=cols,rows=rows);yield from cloth(p,mat,scale,start=start,closed=True)
 def wirebow(c,ax,r,mat='pearl',wire='silver'):
     """A little bow of beaded wire."""
     e,d,o=ax;t=np.linspace(0,1,13)
