@@ -20,6 +20,7 @@ Read [current state](history/current-state.md) first. Choose a task below. Paths
 | Looks, salon, armor, movement, mannequin, network | [The Grand Atelier](technical/grand-atelier.md) |
 | Body, two figures, hands, close gowns, trains, handbags, stylist, mixing layers, the right side of the salon | [The 2.1 collection](technical/collection-2.1.md) |
 | Drawing, fabric lighting, shadows, speed | [Atelier rendering](technical/atelier-rendering.md) |
+| Previews of outfits, promotional photos and films | [Showcase](showcase/README.md) |
 | Animation | [Runtime](technical/runtime-and-motion.md), [fit diagnostics](troubleshooting/fit-and-motion.md), [neck gap](troubleshooting/body-foundation.md) |
 | Release | [Checks](workflow/qa.md), [validation history](technical/VALIDATION.md), [log policy](../build-log/README.md) |
 

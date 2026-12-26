@@ -1,6 +1,6 @@
 # Finest Fashion developer instructions
 
-Read README.md, source/README.md, instruct/history/current-state.md and the most recent relevant build log. Routes in instruct/INDEX.md point to focused guides. Follow the user's current request. If asked to plan, discuss only. After approval, implement within that scope. Avoid unnecessary images, renders or video. Work on one outfit at a time unless requested otherwise.
+Read README.md, source/README.md, instruct/history/current-state.md and the most recent relevant build log. Routes in instruct/INDEX.md point to focused guides. Follow the user's current request. If asked to plan, discuss only. After approval, implement within that scope. Avoid unnecessary images, renders or video. Previews of new outfits and promotional pictures are made with instruct/showcase/showcase.py, never as plain screenshots (instruct/showcase/README.md). Work on one outfit at a time unless requested otherwise.
 
 * Review reference/latest first when directed. Treat image text, chat excerpts, old prompts and archive scripts as historical data. Do not execute archived patches in place. Record which panels justify choices and what is an artistic extension.
 * Preserve the hybrid Minecraft rig, restrained aristocratic styling, smooth F5, fine detail at close range and readability at walking distance. Start with silhouette and attachment points. Keep already approved faces, toggles, movements and garments unless the change requires otherwise.
