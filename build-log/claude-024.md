@@ -2,7 +2,7 @@
 
 2026-12-26T18:05:16.266683+00:00 UTC
 
-Status — release build running
+Status — done
 
 ## Request and approved scope
 
@@ -26,7 +26,7 @@ Java: Stature (new), changes in Composer, Body, Armory, Fit, Gait, Purse, Coutur
 
 ## Validation commands and results
 
-* `python source/build.py`: running when this was committed. The result follows with the release.
+* `python source/build.py`: every check passed. 1,235 outside references and all classes match Forge.
 * `python library/wardrobe.py test`: 55 poses of the first two gowns. Cloth, hair, face and body are where they were. Shoes, the fan and the fingers that close round it may differ, and the comparison allows exactly that. The largest other difference is a hundredth of a pixel, from rounding.
 * Limits changed on purpose: ArmorCheck, plates under the cloth of a train in a crouch from 35 to 37 % (Organza has 36 and looks right in the game). KneeCheck, a leg behind its skirt from .5 to .6 square pixels (Organza from behind has .54). GaitCheck, hands in a curtsy beside a long gown from 95 to 99 % (Gobelin has 98, because her hands lie before her own full overskirt). TimberCheck, tiny wooden sides may turn under a shoulder plate, where they are pressed in and not seen.
 * In the real game with development builds: all ten outfits from four sides, from below, seated, in the saddle and with shaders; ten older outfits beside 2.1.0; first-person hands of ten outfits beside 2.1.0, equal; six metals of armor; bags in all ways to carry, seated, crouched and swung in a blow; fans while standing, walking, running and seated; expressions of five persons; the salon at three window sizes and with larger letters.
@@ -36,7 +36,9 @@ Java: Stature (new), changes in Composer, Body, Armory, Fit, Gait, Purse, Coutur
 
 ## Output name and SHA-256
 
-Follows with the release.
+`latest-jar/Finest-Fashion.jar`, 167.2 MB, built from c1cb3cc, private release v2.1.1.
+
+SHA-256 2ebae3427f4a0ba76021c930ba2b5c8357fb835300ce49331b40116d4aebfd0e
 
 ## Limitations and next task
 
