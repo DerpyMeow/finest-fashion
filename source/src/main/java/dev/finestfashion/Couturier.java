@@ -12,6 +12,8 @@ final class Couturier {
     static final Map<String,Integer> HOSE=new HashMap<>(Map.of("maison",0xe6bc9c,"olive",0x6a4a3e,"camellia",0xb98a68,"ermine",0xe6c4ae));
     /** Outfits whose tights carry small pearls. */
     static final Set<String> PEARLED=new HashSet<>(List.of("olive"));
+    /** Hems above the knee, and slits. The linen below stays short there. */
+    static final Set<String> SHORT=new HashSet<>(List.of("maison","olive","camellia","ermine","organza"));
     /** Close skirts that reach the floor. */
     static final Set<String> COLUMNS=new HashSet<>(List.of("ermine","peony","glacier","gobelin","chapel","swan","organza"));
     /** Height of the heels an outfit has, in pixels of the model. */

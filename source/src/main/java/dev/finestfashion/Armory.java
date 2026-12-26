@@ -524,13 +524,17 @@ final class Armory {
             float puff=0;for(int t=0;t<24;t++)for(float y=.4f;y<3.2f;y+=.4f)puff=Math.max(puff,at(far,t*PI/12,y));
             boolean plain=metal.kind()==Gear.LEATHER||metal.kind()==Gear.MAIL,main=!st.single||side>0;
             String cut=main?st.shoulder:"small";float size=(main?st.size:.92f)*(metal.kind()==Gear.NETHERITE?1.07f:plain?.95f:1);
-            float r=(Math.max(2.25f,Math.min(3.05f,puff+.12f)))*size+.16f;int lames=main?st.lames:2;
+            // The cap lies on the shoulder that is there: as wide as the sleeve needs, and as high as its cloth and that of the bodice beside it.
+            float r=Math.max(1.72f,Math.min(3.05f,puff+.20f))*(1+(size-1)*.55f)+.12f;int lames=main?st.lames:2;
+            float crown=.80f;for(Part p:list)if((p.slot==slot||p.slot==2&&!p.component.equals("collar"))&&!p.component.equals("stole")&&!p.alpha)for(int j=0;j<p.mesh.v.length;j+=8){float x=p.mesh.v[j]*16-cx,z=p.mesh.v[j+2]*16;if(x*x+z*z<1.5f*1.5f)crown=Math.min(crown,p.mesh.v[j+1]*16);}
+            float flat=Math.min(1,(1.15f-Math.max(-1.6f,crown)+(metal.kind()==Gear.NETHERITE?.42f:.32f))/(r*.94f));
+            java.util.function.UnaryOperator<Float> settle=y->y<1.15f?1.15f-(1.15f-y)*flat:y;
             // The cap over the shoulder.
             float ax=.60f*k,ay=-.80f,bx=.80f*k,by=.60f;
             Shape cap=(u,v,p)->{
                 float a=u*PI,out=cos(a),end=(cut.equals("small")?1.10f:1.46f)*(1-.26f*(1-out)/2)+(cut.equals("wing")?.16f*bell(a,.5f):0);
                 float t=.04f+v*end,c=cos(t),d=sin(t),q=r*(1+(cut.equals("shell")?.030f*cos(a*9)*v:0)+(cut.equals("layered")?.05f*v*v:0));
-                p[0]=cx+q*(c*ax+d*out*bx);p[1]=1.15f+q*(c*ay+d*out*by)*.94f;p[2]=q*d*sin(a)*.98f;};
+                p[0]=cx+q*(c*ax+d*out*bx);p[1]=settle.apply(1.15f+q*(c*ay+d*out*by)*.94f);p[2]=q*d*sin(a)*.98f;};
             s.plate(cap,28,8,true,Smith.BOTTOM,cut.equals("small")?.5f:1);
             // Bands that slide over each other down the arm.
             for(int i=0;i<lames;i++){
@@ -545,11 +549,12 @@ final class Armory {
             if(cut.equals("wing")&&!plain){
                 // A standing guard between shoulder and neck.
                 Shape guard=(u,v,p)->{float a=PI+u*.95f,t=.74f+.04f*v,rise=(1.55f*(1-u*u)+.25f)*v,c=cos(t),d=sin(t);
-                    p[0]=cx+r*(c*ax+d*cos(a)*bx)-k*.22f*v;p[1]=1.15f+r*(c*ay+d*cos(a)*by)*.94f-rise;p[2]=r*d*sin(a)*.98f*(1+.06f*v);};
+                    p[0]=cx+r*(c*ax+d*cos(a)*bx)-k*.22f*v;p[1]=settle.apply(1.15f+r*(c*ay+d*cos(a)*by)*.94f)-rise*.8f;p[2]=r*d*sin(a)*.98f*(1+.06f*v);};
                 s.inside(cx,1.2f,0,false);s.plate(guard,12,4,false,Smith.ALL,0);
             }
             if(cut.equals("layered")&&metal.kind()==Gear.NETHERITE)for(int i=-1;i<=1;i++){var t=s.spot(cap,.17f*i,.34f+.10f*Math.abs(i),.25f);s.spike(s.raw(),s.spot(t.o(),t.x(),0),0,0,PI/2,0,.9f,.30f,.30f,s.edge());}
-            if(!cut.equals("small"))s.emblem(s.spot(cap,0,.52f,metal.kind()==Gear.NETHERITE?.60f:.30f),main?.70f:.5f);
+            // It sits in the metal, for a flat flower on a round cap would show air behind its leaves.
+            if(!cut.equals("small"))s.emblem(s.spot(cap,0,.52f,metal.kind()==Gear.NETHERITE?.38f:.06f),main?.62f:.46f);
             // The upper arm below the bands. A full sleeve is gathered in under it, so shoulder, elbow and forearm are one closed line.
             float low=1.55f+.86f*(lames-1)+1.05f,full=puff;
             java.util.function.Function<Float,Float> arm=y->{float t=ease((y-1.6f)/3.4f);return r*.86f*(1-t)+Math.min(1.95f,Math.max(1.42f,Math.min(full,1.75f)))*t;};
@@ -579,7 +584,7 @@ final class Armory {
             float flare=switch(st.cuff){case "slim"->.10f;case "bell"->.95f;default->.62f;};if(plain)flare*=.7f;float fl=flare;
             Shape cuff=(u,v,p)->{float a=outer+u*PI,y=7.55f+2.35f*v-(st.cuff.equals("slim")?0:.55f*cos(u*PI)*(1-v)),q=skin.apply(a,y)+.30f+fl*(1-v)*(1-v);p[0]=cx+q*sin(a);p[1]=y;p[2]=-q*cos(a);};
             s.plate(cuff,22,5,true,Smith.ENDS,.8f,true,over);
-            java.util.function.BiFunction<Float,Float,Float> hand=(a,y)->Math.max(.85f,Math.min(1.65f,at(near,a,y)));
+            java.util.function.BiFunction<Float,Float,Float> hand=(a,y)->Math.max(.70f,Math.min(1.65f,at(near,a,y)));
             boolean claw=st.cuff.equals("claw")&&!plain;
             for(int i=0;i<4;i++){
                 float y0=9.75f+.60f*i,y1=y0+.80f,wide=i==0?1.30f:1.12f;int n=i;

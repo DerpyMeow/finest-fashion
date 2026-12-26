@@ -128,9 +128,9 @@ def sphere(q,c):
 
 # ------------------------------------------------------------------ hands
 # Knuckle: height, place in z. Length, radius, and how much the finger opens to the side. Fore finger in front, beside the thumb.
-FINGERS=[(11.46,-.66,1.10,.225,-.10),(11.55,-.20,1.25,.232,-.02),(11.52,.25,1.15,.222,.06),(11.39,.66,.90,.196,.15)]
+FINGERS=[(11.36,-.565,1.34,.214,-.045),(11.46,-.185,1.50,.220,-.01),(11.42,.195,1.40,.210,.025),(11.27,.545,1.10,.184,.07)]
 # Bend of the three joints in radians, for the hand at rest and the hand that holds.
-REST=[(.10,.16,.10),(.16,.22,.14),(.22,.28,.16),(.26,.32,.18)];HOLD=[(1.02,1.28,.62),(1.12,1.36,.66),(1.16,1.38,.66),(1.18,1.30,.60)]
+REST=[(.12,.20,.12),(.20,.32,.18),(.28,.42,.22),(.32,.46,.24)];HOLD=[(.62,1.34,.86),(.64,1.42,.92),(.68,1.44,.92),(.78,1.40,.86)]
 def chain(start,length,bends,spread,side,parts=(.44,.31,.25)):
     """Joints of a finger. Bending turns it towards the palm, which looks at the body."""
     p=[np.array(start,float)];angle=0.
@@ -152,24 +152,27 @@ def tubed(g):
     m=grid(g,True);c=np.repeat(g[:,:-1].mean(1),g.shape[1],0);v=m.vertices
     if ((v[:,:3]-c)*v[:,5:]).sum()<0:v[:,5:]*=-1;m.faces=m.faces[:,::-1]
     return m
-PALM=[(10.05,.60,.76,.72,2.25,0),(10.35,.58,.80,.75,2.35,0),(10.7,.56,.90,.82,2.5,0),(11.05,.52,.98,.88,2.7,0),(11.4,.47,.99,.90,2.8,0),(11.68,.40,.94,.86,2.8,0),(11.86,.27,.80,.72,2.6,0)]
+PALM=[(10.05,.60,.76,.72,2.25,0),(10.32,.52,.74,.72,2.35,0),(10.66,.46,.80,.76,2.5,0),(11.0,.41,.85,.80,2.7,0),(11.3,.35,.84,.79,2.8,0),(11.5,.29,.78,.73,2.8,0),(11.66,.20,.64,.60,2.6,0)]
+# Where a stick lies in the closed hand: distance from the middle of the arm towards the body, and height. It runs from the little finger to the thumb.
+GRIP=(.50,11.55)
 def hand(side,pose):
-    """Palm, four fingers and a thumb. pose: 0 rests, 1 holds something of the thickness of a fan stick."""
+    """Palm, four fingers and a thumb. pose: 0 rests, 1 closes round something of the thickness of a fan stick."""
     cx=side*ARM;out=[];nails=[]
-    p=lathe(smooth(PALM,16),28);x=p[...,0]*side;y=p[...,1]
-    # The back of the hand is a little rounded, the palm hollow, the ball of the thumb full.
-    dx=.05*bell(y-11.1,.5)*(x>0)+.09*bell(y-11.25,.35)*bell(p[...,2],.5)*(x<0)-.12*bell(y-10.75,.35)*bell(p[...,2]+.5,.35)*(x<0)
-    # Knuckles.
-    for h,z,_,_,_ in FINGERS:dx+=.055*bell(y-h+.02,.13)*bell(p[...,2]-z,.15)*(x>0)
-    p[...,0]=(x+dx+pose*(-.10)*ease((y-11.2)/.5))*side+cx
-    p=dome(p,(cx-side*.10*pose,11.98,0),3);out.append(('skin',tubed(p)))
+    p=lathe(smooth(PALM,16),28);x=p[...,0]*side;y=p[...,1];z=p[...,2].copy()
+    # The back of the hand is a little rounded, the palm hollow, the ball of the thumb full. The closed hand bends its palm round what it holds.
+    back=ease(x/.24+.5);inner=1-back;dx=.05*bell(y-10.95,.5)*back+.07*bell(y-11.1,.30)*bell(z,.45)*inner-(.17+.05*pose)*bell(y-10.80,.34)*bell(z+.46,.30)*inner-.07*bell(y-10.72,.38)*bell(z-.52,.24)*inner
+    p[...,2]-=.13*bell(y-10.80,.36)*np.clip(-z/.8,0,1)
+    # Knuckles, and the small hollows between them.
+    for h,k,_,_,_ in FINGERS:dx+=(.045+.035*pose)*bell(y-h+.08,.18)*bell(z-k,.17)*back
+    p[...,0]=(x+dx-pose*.13*ease((y-11.0)/.6))*side+cx
+    p=dome(p,(cx-side*.13*pose,11.76,0),3);out.append(('skin',tubed(p)))
     rows=REST if pose==0 else HOLD
-    for (h,z,l,r,spread),bends in zip(FINGERS,rows):
-        q=chain((cx-side*.08*pose,h-.10,z*(1-.06*pose)),l+.10,bends,spread*(1-.8*pose),side);g,c,w=digit(q,r);out.append(('skin',tubed(g)));nails.append(nail(q,w,side))
-    # The thumb starts at the wrist side of the palm and lies in front of it.
-    if pose==0:q=np.array([[cx-side*.16,10.62,-.62],[cx-side*.30,11.05,-1.08],[cx-side*.40,11.52,-1.28],[cx-side*.46,11.94,-1.30]])
-    else:q=np.array([[cx-side*.16,10.62,-.62],[cx-side*.42,11.02,-1.10],[cx-side*.86,11.36,-1.12],[cx-side*1.18,11.56,-.86]])
-    g,c,w=digit(q,.27,flat=.92,taper=.80);out.append(('skin',tubed(g)));nails.append(nail(q,w,side,1.15,pose))
+    for (h,k,l,r,spread),bends in zip(FINGERS,rows):
+        q=chain((cx-side*(.03+.06*pose),h-.22,k*(1-.05*pose)),l+.20,bends,spread*(1-.8*pose),side);g,c,w=digit(q,r,taper=.70);out.append(('skin',tubed(g)));nails.append(nail(q,w,side))
+    # The thumb grows out of its ball at the wrist, lies along the fore finger and closes over the fingers when the hand does.
+    if pose==0:q=np.array([[cx-side*.16,10.50,-.44],[cx-side*.36,11.00,-.92],[cx-side*.50,11.50,-1.06],[cx-side*.60,11.90,-1.02]])
+    else:q=np.array([[cx-side*.16,10.50,-.44],[cx-side*.60,10.88,-.90],[cx-side*.98,11.24,-.80],[cx-side*1.12,11.52,-.50]])
+    g,c,w=digit(q,.222,flat=.90,taper=.82);out.append(('skin',tubed(g)));nails.append(nail(q,w,side,1.12,pose))
     return join([m for _,m in out]),join(nails)
 def nail(p,w,side,size=1.,pose=-1):
     """An almond on the back of the last joint."""
@@ -219,6 +222,15 @@ def drawers():
     yield 'ribbon',tube(p[-1]+unit(p[-1]*[1,0,1])*.04,.07,6,closed=True)
     h=np.linspace(0,1,4)[:,None,None];w=unit(p[-1]*[1,0,1]);e=p[-1][None]+w[None]*(.10*h+.07*sin(24*a[0])[None,:,None]*h)+np.array([0,1,0])*(.62+.07*abs(sin(12*a[0]))[None,:,None])*h;yield 'lace',lift_uv(tubed(e),7)
 
+def briefs():
+    """What closes the figure from below: opaque linen from the waist to between the legs. Worn under every outfit."""
+    n=96;a=np.linspace(0,TAU,n+1)[None];t=np.linspace(0,1,26)[:,None];y=9.3+(13.1-9.3)*t+0*a;r=cloth_ring(y,.055+.02*bell(t,.05));x,z=ring(a,*r);p=np.stack((x,y,z),-1)
+    yield 'linen',outward(closed(dome(p,(0,13.17,.06),4)),(0,0))
+def shorts(low):
+    """Fitted linen on the leg, for what is cut close. It ends in a flat hem with a narrow lace."""
+    a=np.linspace(0,TAU,65)[None];y=np.linspace(10.9,low,22)[:,None];r=smooth(LEG,90);q=[np.interp(y,r[:,0],r[:,i]) for i in range(1,6)];off=.075+.03*bell(y-low,.25);x,z=ring(a,q[0]+off,q[1]+off,q[2]+off,q[3],q[4]);p=np.stack((x,y+0*x,z),-1);yield 'linen',tubed(p)
+    h=np.linspace(0,1,4)[:,None,None];w=unit(p[-1]*[1,0,1]);e=p[-1][None]+w[None]*(.02+.02*sin(24*a[0])[None,:,None]*h)+np.array([0,1,0])*(.30+.04*abs(sin(12*a[0]))[None,:,None])*h;yield 'lace',lift_uv(tubed(e),9)
+
 # ------------------------------------------------------------------ pictures
 MATERIALS=['skin','scalp','nail','gloss','pearl','silk','sheer','linen','lace','ribbon','fishnet','wool']
 KINDS='khslptt..s..'
@@ -263,7 +275,8 @@ def panels():
             a,b=hand(side,pose);out+=[('hand_'+s+k,slot,on(a,'skin')),('nails_'+s+k,slot,on(b,'nail'))]
         out.append(('fist_'+s,slot,on(fist(side),'skin')))
     from .penelope import face
-    out+=[('plate',0,on(next(iter(face()))[1],'skin')),('leg',12,on(tubed(leg()),'skin')),('foot',12,on(foot(),'skin')),('stocking',12,on(tubed(leg(.035,13.6)),'silk')),('stocking_foot',12,on(foot(.035),'silk')),('tights',12,on(tubed(leg(.030)),'silk')),('drawers',12,join([on(m,k) for k,m in drawers()]))]
+    out+=[('plate',0,on(next(iter(face()))[1],'skin')),('leg',12,on(tubed(leg()),'skin')),('foot',12,on(foot(),'skin')),('stocking',12,on(tubed(leg(.035,13.6)),'silk')),('stocking_foot',12,on(foot(.035),'silk')),('tights',12,on(tubed(leg(.030)),'silk')),('drawers',12,join([on(m,k) for k,m in drawers()])),
+          ('briefs',2,join([on(m,k) for k,m in briefs()])),('shorts',12,join([on(m,k) for k,m in shorts(13.3)])),('longshorts',12,join([on(m,k) for k,m in shorts(16.0)]))]
     for n,h in HEELS:out+=[('foot'+n,12,on(arched(foot(),h),'skin')),('stocking_foot'+n,12,on(arched(foot(.035),h),'silk'))]
     out.append(('studs',12,on(studs(),'pearl')))
     return out

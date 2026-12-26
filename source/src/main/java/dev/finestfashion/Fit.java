@@ -188,11 +188,12 @@ final class Fit {
                     // Near the floor a train runs away from the body, and distances from it say nothing. There the measure from above its bend goes on.
                     int bend=(int)((21.6f+3)/.3f)*120;for(int i=bend+120;i<push.a.length;i++)push.a[i]=push.a[bend+i%120];
                     push.grow(2);push.cover(9);
-                    for(int i:mine){Part p=out.get(i);Part q=new Part(p,pushed(p.mesh,push),p.cloth,true);q.component=p.component;moved.put(q,origin.containsKey(p)?origin.get(p):moved.get(p));out.set(i,q);}
+                    for(int i:mine){Part p=out.get(i);Part q=new Part(p,pushed(p.mesh,push,layer.contains("jacket")),p.cloth,true);q.component=p.component;moved.put(q,origin.containsKey(p)?origin.get(p):moved.get(p));out.set(i,q);}
                 }
                 for(Part p:out)if(round(p)&&layer.contains(p.component))below.add(p);
             }
         }
+        cover(out,origin,list);for(int side=3;side<5;side++)sleeve(out,origin,list,side,side==3?5.95f:-5.95f);
         level(l,out,origin,list);
         hat(l,out,origin);
         if(l.measured)measure(l,out);
@@ -238,7 +239,7 @@ final class Fit {
                 float gap=small?gap(inner,under):0;
                 push.grow(1);push.soften(3);
                 for(int i:free){Part p=list.get(i);Mesh r=p.mesh.retile(1);float[] v=r.v;
-                    for(int j=0;j<v.length;j+=8){float x=v[j]*16-cx,y=v[j+1]*16,z=v[j+2]*16,d=(float)Math.sqrt(x*x+z*z);if(d<.05f)continue;float k=(push.at(push.turn(x,z),y)-Math.max(0,gap-slack))/d/16;v[j]+=x*k;v[j+2]+=z*k;}
+                    for(int j=0;j<v.length;j+=8){float x=v[j]*16-cx,y=v[j+1]*16,z=v[j+2]*16,d=(float)Math.sqrt(x*x+z*z);if(d<.05f)continue;float k=(push.at(push.turn(x,z),y)*(small?1:flat(y,cx==0?.8f:1.1f))-Math.max(0,gap-slack))/d/16;v[j]+=x*k;v[j+2]+=z*k;}
                     replace(list,i,r);}
             }
             for(int i:mine)if(!list.get(i).alpha)trace(under,list.get(i).mesh,cx);
@@ -293,14 +294,59 @@ final class Fit {
             if(any){Part q=new Part(p,r,p.cloth,true);moved.put(q,origin.get(p));out.set(i,q);}
         }
     }
+    /** Long gloves, with whatever is sewn to them at the shoulder, go into the sleeve of a jacket. */
+    private static void sleeve(List<Part> out,Map<Part,String> origin,List<Part> list,int slot,float cx){
+        Field side=null;String of=null;
+        for(Part p:out)if(p.slot==slot&&p.component.equals("jacket")&&!p.alpha){if(side==null){side=new Field(120,110,-3,.3f);of=from(p,origin,list);}trace(side,p.mesh,cx);}
+        if(side==null)return;side.grow(1);
+        for(int i=0;i<out.size();i++){
+            Part p=out.get(i);if(p.slot!=slot||!p.component.equals("gloves")&&!p.component.equals("ribbons")||of.equals(from(p,origin,list)))continue;
+            Mesh r=p.mesh.retile(1);if(p.mesh.hold!=null)r.hold=p.mesh.hold.clone();boolean any=false;
+            for(int j=0;j<r.v.length;j+=8){
+                float x=r.v[j]*16-cx,y=r.v[j+1]*16,z=r.v[j+2]*16,d=(float)Math.sqrt(x*x+z*z);if(y>9||d<.05f)continue;
+                float in=side.at(side.turn(x,z),Math.max(y,1.6f)),most=in-.2f;if(in<.8f||d<=most)continue;
+                float k=(1-most/d)*(1-ease((y-6.5f)/2f))/16;r.v[j]-=x*k;r.v[j+2]-=z*k;if(r.hold!=null){r.hold[j]-=x*k;r.hold[j+2]-=z*k;}any=true;
+            }
+            if(any){Part q=new Part(p,r,p.cloth,true);q.component=p.component;moved.put(q,from(p,origin,list));out.set(i,q);}
+        }
+    }
+    /** Shoulders, straps and drapes of another bodice lie under a jacket and not on it. Where the jacket is open nothing changes. */
+    private static void cover(List<Part> out,Map<Part,String> origin,List<Part> list){
+        final int n=96;final float cell=.15f;Field side=null;float[] top=null;String of=null;
+        for(Part p:out)if(p.slot==2&&p.component.equals("jacket")&&!p.alpha){
+            if(side==null){side=new Field(120,110,-3,.3f);top=new float[n*n];Arrays.fill(top,99);of=from(p,origin,list);}
+            trace(side,p.mesh);float[] v=p.mesh.v;
+            for(int q=0;q<p.mesh.index.length;q+=4)for(int a=0;a<5;a++)for(int b=0;b<5;b++){
+                float x=0,y=0,z=0;for(int k=0;k<4;k++){int j=p.mesh.index[q+k]*8;float w=(k==0||k==3?1-a/4f:a/4f)*(k<2?1-b/4f:b/4f);x+=v[j]*16*w;y+=v[j+1]*16*w;z+=v[j+2]*16*w;}
+                int i=(int)(x/cell+n/2f),h=(int)(z/cell+n/2f);if(y<3.4f&&i>=0&&h>=0&&i<n&&h<n)top[h*n+i]=Math.min(top[h*n+i],y);}
+        }
+        if(side==null)return;side.grow(1);
+        for(int i=0;i<out.size();i++){
+            Part p=out.get(i);if(p.slot!=2||!List.of("bodice","ornament","collar","flourish","bow").contains(p.component)||of.equals(from(p,origin,list)))continue;
+            Mesh r=p.mesh.retile(1);boolean any=false;
+            for(int j=0;j<r.v.length;j+=8){
+                float x=r.v[j]*16,y=r.v[j+1]*16,z=r.v[j+2]*16,d=(float)Math.sqrt(x*x+z*z);if(y>9||d<(p.component.equals("collar")?3.3f:2.3f))continue;
+                // First from the side: nothing stands out further than the jacket does.
+                int t=(int)side.turn(x,z)%120,h=(int)((Math.max(y,1.3f)+3)/.3f);float a=side.a[h*120+t],b=side.a[h*120+(t+1)%120],c=side.a[h*120+(t+119)%120];
+                if(a>2&&b>2&&c>2){float most=Math.min(a,Math.min(b,c))-.42f;if(d>most){float k=1-(1-most/d)*(1-ease((y-7.5f)/1.5f));x*=k;z*=k;any=true;}}
+                // Then from above.
+                int e=(int)(x/cell+n/2f),g=(int)(z/cell+n/2f);if(y<3.4f&&e>0&&g>0&&e<n-1&&g<n-1){float low=-99;for(int m=-1;m<2;m++)for(int o=-1;o<2;o++){float q=top[(g+m)*n+e+o];if(q<90)low=Math.max(low,q);}
+                    if(low>-90&&y<low+.24f){y=low+.24f;any=true;}}
+                r.v[j]=x/16;r.v[j+1]=y/16;r.v[j+2]=z/16;
+            }
+            if(any){Part q=new Part(p,r,p.cloth,true);q.component=p.component;moved.put(q,from(p,origin,list));out.set(i,q);}
+        }
+    }
     private static final Map<Part,String> moved=new IdentityHashMap<>();
     private static String from(Part p,Map<Part,String> origin,List<Part> list){String s=origin.get(p);return s!=null?s:moved.get(p);}
-    private static Mesh pushed(Mesh m,Field push){
+    /** The top of a shoulder lies flat. There a distance from the axis says nothing, and cloth that followed it would tear into teeth. */
+    private static float flat(float y,float from){return ease((y-from)/1.7f);}
+    private static Mesh pushed(Mesh m,Field push,boolean shoulders){
         Mesh r=m.retile(1);var lining=m.lining();
         for(int j=0;j<r.v.length;j+=8){
             float x=r.v[j]*16,y=r.v[j+1]*16,z=r.v[j+2]*16,d=(float)Math.sqrt(x*x+z*z);if(d<.05f)continue;
             // The lining has wider meshes. Where both are let out it stays a little further in, so it never comes through its own cloth.
-            float s=push.at(push.turn(x,z),y);if(lining.get(j/8))s-=.26f*Math.min(1,s*2);
+            float s=push.at(push.turn(x,z),y);if(lining.get(j/8))s-=.26f*Math.min(1,s*2);if(shoulders)s*=flat(y,.8f);
             float k=s/d/16;r.v[j]+=x*k;r.v[j+2]+=z*k;
         }
         return r;

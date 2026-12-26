@@ -276,9 +276,15 @@ final class Composer {
         boolean chosen=l.piece("stole")!=null&&l.piece("stole").from!=null,wrapped=stole!=null&&(chosen||l.on(Look.OUTER));
         boolean fur=wrapped&&(stole.equals("crimson")||stole.equals("empress")),lace=wrapped&&stole.equals("violet");
         // A jacket brings its own sleeves.
-        if(list.stream().anyMatch(p->(p.slot==3||p.slot==4)&&p.component.equals("jacket")))list=new ArrayList<>(list.stream().filter(p->!p.component.equals("sleeves")).toList());
+        if(list.stream().anyMatch(p->(p.slot==3||p.slot==4)&&p.component.equals("jacket"))){
+            // It also covers what another bodice drapes round the arms.
+            String from=l.source("jacket");list=new ArrayList<>(list.stream().filter(p->!p.component.equals("sleeves")&&((p.slot!=3&&p.slot!=4)||!Set.of("bodice","ornament","collar","flourish","bow").contains(p.component)||Objects.equals(origin.get(p),from))).toList());
+        }
         list=Fit.adapt(l,list,origin);Body.tuck(list);list=Armory.dress(l,list,gear);
+        // Everything is cut and layered on one figure. Close clothes are worn by the other.
+        boolean slender=l.wood!=2&&Stature.slender(l);if(slender)list=Stature.slender(list);
         var w=new Wardrobe(list,VESPERS.solid,VESPERS.glass);
+        if(slender)w.build=Stature.SLENDER;
         w.gala=skirt!=null&&(Wardrobe.GOWNS.contains(skirt)||Wardrobe.COATS.contains(skirt));w.slim="accused".equals(skirt);w.close=skirt!=null&&Couturier.SLENDER.contains(skirt);w.cut=skirt!=null&&Couturier.COLUMNS.contains(skirt)?Couturier.HEELS.get(skirt):0;w.empress=false;w.paired="couturiere".equals(skirt);
         w.coat=w.rope!=null&&hand!=null&&(Wardrobe.COATS.contains(hand)||Wardrobe.BOUQUETS.contains(hand));w.bouquet=w.coat&&Wardrobe.BOUQUETS.contains(hand);w.fur=fur||lace;w.lace=lace;
         if(fur||lace){

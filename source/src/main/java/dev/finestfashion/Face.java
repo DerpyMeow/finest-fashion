@@ -7,26 +7,29 @@ final class Face {
     static final float EYE_X=1.96f,EYE_Y=4.87f,EYE=.60f,MOUTH_Y=6.52f;
     private static float bell(float v){return (float)Math.exp(-v*v);}
     /**
-     * An expression moves small parts of the painting: corners of the mouth, inner and outer brows, upper lids.
-     * All of them are zero for the portrait as it was painted.
+     * An expression moves small parts of the painting: the mouth as a whole curve, inner and outer brows, and the upper lids by a hair.
+     * The movements are small and belong together. Eyes keep their shape. All of them are zero for the portrait as it was painted.
      */
     private static float lift(int mood,float a,float y){
-        float mouth=bell((y-MOUTH_Y)/.42f),corner=Dye.smooth(.12f,.55f,a)*bell((a-.55f)/.62f),brow=bell((y-3.70f)/.42f),in=bell((a-1.0f)/.62f),out=bell((a-2.9f)/.75f),lid=bell((y-4.35f)/.30f)*bell((a-2f)/1.1f),cheek=bell((y-5.35f)/.36f)*bell((a-2f)/1f);
+        float mouth=bell((y-MOUTH_Y)/.46f),curve=a<.56f?a*a/.3136f:bell((a-.56f)/.50f),middle=bell(a/.34f),brow=bell((y-3.66f)/.50f),in=bell((a-1.05f)/.80f),out=bell((a-2.75f)/.95f),lid=bell((y-4.42f)/.24f)*bell((a-2.1f)/1.2f);
         return switch(mood){
-            case 1->.15f*mouth*corner+.05f*brow*out+.055f*cheek;
-            case 2->-.07f*mouth*corner-.105f*brow*in+.045f*brow*out-.035f*lid;
-            case 3->-.075f*mouth*corner+.115f*brow*in-.055f*brow*out-.055f*lid;
+            case 1->.066f*mouth*curve-.012f*mouth*middle+.030f*brow*(in+out);
+            case 2->-.024f*mouth*curve+.008f*mouth*middle-.052f*brow*in+.018f*brow*out-.014f*lid;
+            case 3->-.030f*mouth*curve+.060f*brow*in-.022f*brow*out-.020f*lid;
             default->0;
         };
     }
+    /** How much broader the mouth is painted. A smile spreads it, a stern mouth is a little closer. */
+    private static float broad(int mood,float a,float y){return (mood==1?.115f:mood==2?-.045f:mood==3?-.030f:0)*bell((y-MOUTH_Y)/.42f)*(1-Dye.smooth(.55f,1.25f,a));}
     static int[] paint(int[] p,Dye.Key k,Catalog.Cloth cloth){
         int n=(int)Math.sqrt(p.length);int[] a=p;
         if(k.mood()>0){
             a=new int[p.length];
             for(int j=0;j<n;j++)for(int i=0;i<n;i++){
-                float x=Math.abs((i+.5f)/n-.5f)*8,y=(j+.5f)/n*8,v=j+lift(k.mood(),x,y)*n/8;
-                v=Math.max(0,Math.min(n-1.001f,v));int q=(int)v;float t=v-q;int c0=p[q*n+i],c1=p[(q+1)*n+i],c=0;
-                for(int b=0;b<32;b+=8)c|=(int)((c0>>>b&255)*(1-t)+(c1>>>b&255)*t+.5f)<<b;
+                float side=((i+.5f)/n-.5f)*8,x=Math.abs(side),y=(j+.5f)/n*8,v=j+lift(k.mood(),x,y)*n/8,u=i-side*broad(k.mood(),x,y)/(1+Math.abs(broad(k.mood(),x,y)))*n/8;
+                v=Math.max(0,Math.min(n-1.001f,v));u=Math.max(0,Math.min(n-1.001f,u));int q=(int)v,h=(int)u,c=0;float t=v-q,g=u-h;
+                int c0=p[q*n+h],c1=p[(q+1)*n+h],d0=p[q*n+h+1],d1=p[(q+1)*n+h+1];
+                for(int b=0;b<32;b+=8)c|=(int)(((c0>>>b&255)*(1-g)+(d0>>>b&255)*g)*(1-t)+((c1>>>b&255)*(1-g)+(d1>>>b&255)*g)*t+.5f)<<b;
                 a[j*n+i]=c;
             }
         }

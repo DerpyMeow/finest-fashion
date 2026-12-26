@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Finest Fashion development commands. No network access required."""
 import argparse, hashlib, json, os, struct, subprocess, tempfile, sys
+import numpy as np
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
@@ -126,7 +127,8 @@ def together(jobs):
     """Independent checks, each in its own folder. The first failure still stops the release."""
     with ThreadPoolExecutor(4) as pool:
         return [f.result() for f in [pool.submit(*job) for job in jobs]]
-SHOES=2792
+# Corners of both shoes, of the fan with its cord, and of the fingers that close round it.
+SHOES,FAN,GRIP=2792,4476,1420
 def corners(file,plain):
     """All corners of one pose with their cloth. The files of Check have one head for everything, the others one for each cloth."""
     data=file.read_bytes();at=0;out=[]
@@ -135,11 +137,19 @@ def corners(file,plain):
         out+=[(cloth,data[at+32*k:at+32*k+32]) for k in range(n)];at+=36*n
     return out
 def same_but_shoes(a,b):
-    """The gown, the hair and the arms are where they always were. Only one run as long as both shoes may differ, because 2.1 stands and walks anew. In a crouch the old JAR has none."""
+    """The gown, the hair, the face and the body are where they always were. Three things may differ: the shoes, because 2.1 stands and walks anew (in a crouch the old JAR has none), and since 2.1.1 the fan and the hand closed round it.
+    The new wrists turn the hands by another path, which rounds the last digit differently, so a hundredth of a pixel counts as the same place."""
     if len(b)-len(a) not in (0,SHOES):return False
-    n=len(a);first=next((i for i in range(n) if a[i]!=b[i]),n)
-    last=next((i for i in range(n-first) if a[-1-i]!=b[-1-i]),n-first)
-    return n-first-last<=(SHOES if len(a)==len(b) else 0)
+    u,v=(np.frombuffer(b''.join(d for _,d in q),'>f4').reshape(-1,8) for q in (a,b));ca,cb=(np.array([c for c,_ in q]) for q in (a,b))
+    far=lambda p,q:np.abs(p[:,:3]-q[:,:3]).max(1)>.01
+    if len(a)<len(b):
+        # The shoes were put in where the rest starts to match from behind.
+        n=len(a);other=np.where(far(u,v[-n:]))[0];k=other[-1]+1 if len(other) else 0;v=np.concatenate((v[:k],v[k+SHOES:]));cb=np.concatenate((cb[:k],cb[k+SHOES:]))
+    if (ca!=cb).any():return False
+    moved=np.where(far(u,v))[0];fan=len(moved)-(SHOES if len(a)==len(b) else 0)
+    # Coordinates on the cloth belong to a corner for ever, only a new fan or shoe could change them.
+    still=np.ones(len(u),bool);still[moved]=False
+    return fan<=FAN+GRIP and not (np.abs(u[still,3:5]-v[still,3:5])>1e-6).any()
 def compare(work,classes,empty):
     cases=[('Check',[]),('Check',['-Dgrand=true']),('VVCheck',[]),('Compare',[]),('FlowCheck',[])]
     def snapshots(jar,classes,folder):
@@ -150,7 +160,7 @@ def compare(work,classes,empty):
     if len(a)<30 or a.keys()!=b.keys():raise ValueError('Missing pose streams '+str(set(a)^set(b)))
     wrong=[str(k) for k in sorted(a) if not same_but_shoes(*(corners(f[k],k.parts[0] in '01') for f in (a,b)))]
     if wrong:raise ValueError('Changed pose streams '+', '.join(wrong))
-    print('Reference streams identical except for the shoes:',len(a))
+    print('Reference streams identical except for the shoes, the fan and the hand that holds it:',len(a))
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

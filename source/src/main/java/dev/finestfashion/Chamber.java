@@ -199,8 +199,8 @@ final class Chamber {
             var pose=new PoseStack();pose.m_85850_().m_252922_().mul(eyeSpace);pose.m_85850_().m_252943_().mul(turn);
             pose.m_252880_(0,.013f,0);
             var buffers=mc.m_91269_().m_110104_();Weave.indoors=true;
-            try{lady.draw(pose,buffers,15728880,partial);buffers.m_109911_();if(maid!=null&&maid.present()&&(clip==null||maid.before(clip))){maid.draw(pose,buffers,partial);buffers.m_109911_();}}finally{Weave.indoors=false;}
-            if(maid!=null&&maid.present()&&(clip==null||maid.before(clip)))maid.extras(partial);
+            try{lady.draw(pose,buffers,15728880,partial);buffers.m_109911_();if(maid!=null&&maid.present()&&(clip==null||maid.before(clip))){float seen=clip==null?maid.seen(eye,partial):1;if(seen>.02f){RenderSystem.setShaderColor(now[15],now[16],now[17],seen);maid.draw(pose,buffers,partial);buffers.m_109911_();RenderSystem.setShaderColor(now[15],now[16],now[17],1);}}}finally{Weave.indoors=false;}
+            if(maid!=null&&maid.present()&&(clip==null?maid.seen(eye,partial)>.5f:maid.before(clip)))maid.extras(partial);
             RenderSystem.setShaderColor(1,1,1,1);
             // Fire over everything, then light that hangs in the air.
             RenderSystem.enableDepthTest();RenderSystem.depthMask(false);RenderSystem.enableBlend();RenderSystem.disableCull();

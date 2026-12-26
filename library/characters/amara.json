@@ -63,7 +63,16 @@
   {
    "id": "crown",
    "kind": "salonstyles",
-   "part": "flip_top",
+   "part": "bobcrown",
+   "bone": "head",
+   "require": [
+    "hair"
+   ]
+  },
+  {
+   "id": "sweep",
+   "kind": "salonstyles",
+   "part": "sideswept",
    "bone": "head",
    "require": [
     "hair"
@@ -72,53 +81,81 @@
   {
    "id": "curls",
    "kind": "salonstyles",
-   "part": "flip_ends",
+   "part": "shortbob",
    "bone": "hair",
    "motion": "sidecurl",
    "span": [
     -3.0,
-    2.4
+    1.6
    ],
    "require": [
     "hair"
    ]
   },
   {
-   "id": "sweep",
+   "id": "sides",
    "kind": "salonstyles",
-   "part": "flip_front",
-   "bone": "head",
+   "part": "shortsides",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [
+    -3.0,
+    1.6
+   ],
    "require": [
     "hair"
    ]
   },
   {
-   "id": "scalp_b",
+   "id": "twist_b",
    "kind": "salonstyles",
-   "part": "smoothhead",
+   "part": "rolltwist",
    "bone": "head",
    "exclude": [
     "hair"
    ]
   },
   {
-   "id": "knot_b",
-   "kind": "salonstyles",
-   "part": "lowbun",
+   "id": "lowroll_b",
+   "kind": "winterwear",
+   "part": "lowroll",
    "bone": "head",
    "exclude": [
     "hair"
    ]
   },
   {
-   "id": "tendrils_b",
+   "id": "sweep_b",
    "kind": "salonstyles",
-   "part": "strands",
+   "part": "rollsweep",
+   "bone": "head",
+   "exclude": [
+    "hair"
+   ]
+  },
+  {
+   "id": "temples_b",
+   "kind": "celestial",
+   "part": "curls",
    "bone": "fringe",
    "motion": "sidecurl",
    "span": [
     -2.6,
-    2.6
+    3.3
+   ],
+   "exclude": [
+    "hair"
+   ]
+  },
+  {
+   "id": "nape_b",
+   "kind": "celestial",
+   "part": "wisps",
+   "bone": "hair",
+   "motion": "loose",
+   "span": [
+    -2.36,
+    2.74
    ],
    "exclude": [
     "hair"

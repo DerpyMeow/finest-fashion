@@ -61,9 +61,18 @@
    "bone": "face"
   },
   {
-   "id": "updo",
+   "id": "crown",
    "kind": "salonstyles",
-   "part": "bob_top",
+   "part": "bobcrown",
+   "bone": "head",
+   "require": [
+    "hair"
+   ]
+  },
+  {
+   "id": "sweep",
+   "kind": "salonstyles",
+   "part": "sideswept",
    "bone": "head",
    "require": [
     "hair"
@@ -72,11 +81,11 @@
   {
    "id": "curls",
    "kind": "salonstyles",
-   "part": "bob_curls",
+   "part": "bob",
    "bone": "hair",
    "motion": "sidecurl",
    "span": [
-    -3.2,
+    -2.6,
     3.0
    ],
    "require": [
@@ -84,10 +93,15 @@
    ]
   },
   {
-   "id": "sweep",
+   "id": "sides",
    "kind": "salonstyles",
-   "part": "bob_front",
-   "bone": "head",
+   "part": "bobsides",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [
+    -2.6,
+    2.4
+   ],
    "require": [
     "hair"
    ]
@@ -95,21 +109,17 @@
   {
    "id": "crown_b",
    "kind": "salonstyles",
-   "part": "waves_top",
+   "part": "crown",
    "bone": "head",
    "exclude": [
-    "hat",
     "hair"
    ]
   },
   {
-   "id": "low_cap_b",
+   "id": "sweep_b",
    "kind": "salonstyles",
-   "part": "waves_flat",
+   "part": "curtain",
    "bone": "head",
-   "require": [
-    "hat"
-   ],
    "exclude": [
     "hair"
    ]
@@ -117,12 +127,12 @@
   {
    "id": "waves_b",
    "kind": "salonstyles",
-   "part": "waves_back",
+   "part": "loose",
    "bone": "hair",
    "motion": "loose",
    "span": [
     -2.6,
-    9.5
+    9.8
    ],
    "exclude": [
     "hair"
@@ -131,7 +141,7 @@
   {
    "id": "facelocks_b",
    "kind": "salonstyles",
-   "part": "waves_front",
+   "part": "forelocks",
    "bone": "fringe",
    "motion": "sidecurl",
    "span": [

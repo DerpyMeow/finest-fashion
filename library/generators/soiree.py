@@ -23,7 +23,7 @@ def silkgloves(side,start,mat,folds=0):
 
 # ================================================================ The Ermine Soiree
 # A sheer boned corset hung with slanting strings of pearls between a fur band and a long fur skirt that opens over the left leg.
-def S3(g):return Trained([(9.0,3.34,2.29,2.29),(9.8,3.55,2.40,2.55),(10.8,3.98,2.55,2.95),(12.0,4.38,2.70,3.25),(14.0,4.80,2.90,3.50),(17.0,5.32,3.22,3.95),(20.0,5.95,3.62,4.50),(FRAMEHEM,7.05,4.30,5.50)],FRAMEHEM,8.6 if g else 2.0,.42)
+def S3(g):return Trained([(9.0,3.34,2.29,2.29),(9.8,3.55,2.40,2.55),(10.8,4.20,2.62,3.10),(12.0,4.95,2.92,3.65),(14.0,5.95,3.35,4.40),(17.0,7.10,3.95,5.35),(20.0,8.20,4.60,6.35),(FRAMEHEM,9.70,5.50,7.80)],FRAMEHEM,8.6 if g else 2.0,.42)
 B3=bodyat(S3(0))
 def e_corset():
     low=lambda t:9.8+0*np.asarray(t);yield from shell(B3,2.0,low,'nude',None,.09,rows=19,cols=89)
@@ -43,7 +43,7 @@ def e_sleeve(side=1):
     p=armat(side,a,8.6+.5*np.linspace(0,1,3)[:,None],.30);yield lit(p,'ivory',.25,True,ax,n=-outwards(p,True,ax))
 def e_skirt(grand=0):
     S=S3(grand);slit=(.105,13.2,.105);top=9.55
-    list(closed_skirt(S,top,S.hem,'fur','ivory',3.6,off=lambda t,y:.18+.05*sin(TAU*5*t+.7*y)+.04*sin(TAU*9*t-1.1*y),rows=39,cols=97,slit=slit));p=closed_skirt.p;yield from shaggy(p,'fur','tuft',3.6,1.25,.70)
+    list(closed_skirt(S,top,S.hem,'fur','ivory',3.6,off=lambda t,y:.18+.30*ease((y-10.5)/2.5)*(.5+.5*sin(1.75*y+1.3*sin(TAU*3*t)+.8*sin(TAU*5*t+1)))**1.3+.10*sin(TAU*5*t+.7*y)+.08*sin(TAU*9*t-1.1*y),rows=39,cols=97,slit=slit));p=closed_skirt.p;yield from shaggy(p,'fur','tuft',3.6,1.25,.70)
     n=outwards(p);q,m=beneath(p,n,.12+.30*ease((p[...,1]-18.6)/2.2)*np.interp(np.linspace(0,1,len(p)),(0,.88,1),(1.7,1.7,0))[:,None],.14);yield lit(q,'ivory',.52,n=-m)
     for e in (p[7:,0],p[7:,-1]):yield from fur(e,.34,'fur','tuft',5,8,out=unit(e*[1,0,1]),step=.5,reach=.5)
     yield from fur(p[-1]-n[-1]*.05,.40,'fur','tuft',9,8,out=n[-1],step=.55,reach=.5)
@@ -192,11 +192,11 @@ def t_skirt(grand=0):
     for i,(d,y,z,m) in enumerate(((-20,11.2,.50,('plum','rosevelvet','goldleaf')),(20,11.6,.50,('teal','blush','goldleaf')),(0,13.0,.42,('rosevelvet','blush','goldleaf')),(13,16.6,.42,('plum','rosevelvet','goldleaf')),(-22,19.6,.62,('teal','blush','goldleaf')),(6,21.0,.80,('rosevelvet','plum','goldleaf')),(32,20.6,.58,('plum','blush','goldleaf')),(-6,23.3,.50,('blush','rosevelvet','goldleaf')),(-34,22.9,.60,('plum','rosevelvet','goldleaf')),(26,23.4,.52,('teal','blush','goldleaf')))):yield from velvetbloom(S.at,d,y,z,m,i+7,.16)
 def t_wings(grand=0):
     """Taffeta gathered into each hip: a high puffed fold in front, then long lengths to the floor."""
-    W=W7(grand);p=gathered(W.at,50,310,9.8,lambda q:W.hem(q)-.05,[(60,10.2,15),(118,9.7,9),(180,9.6,13),(242,9.7,9),(300,10.2,15)],.25,.80,157,43,3,.45,(.025,.025),.10,wide=6.4);yield from drape_(p,'taffeta','lining',.56,.07,rim=('hem','sides'))
+    W=W7(grand);p=hang(W.at,lambda x:.139-.012*x,lambda x:.861+.012*x,9.7,lambda q:W.hem(q)-.05,25,.58,.26,.24,193,39,3,(.02,.02),.22,.40);yield from drape_(p,'taffeta','lining',.56,.07,rim=('hem','sides'))
     for s in (-1,1):
         f=lambda v:[(s*d,y) for d,y in v]
         for j,(lo,hi,top,line,l,b) in enumerate(((50,128,9.9,[(50,14.4),(76,16.7),(104,16.4),(128,13.0)],.62,.85),(52,112,9.9,[(52,11.8),(74,13.5),(96,13.1),(112,11.2)],.95,.75))):
-            p=gathered(W.at,s*lo,s*hi,top,f(line),[(s*58,10.1,13),(s*hi*.97,10.6,9)],l,.60,61,27,9+j+(s>0),b,(.10,.10),.06,1,.35+.35*j,6.4);q=p if s>0 else p[:,::-1];yield from drape_(q,'taffeta','lining',.62,.07,rim=('hem',))
+            p=gathered(W.at,s*lo,s*hi,top,f(line),[(s*58,10.1,19),(s*hi*.97,10.6,13)],l,.56,77,27,9+j+(s>0),b,(.10,.10),.12,1,.35+.35*j,4.4);q=p if s>0 else p[:,::-1];yield from drape_(q,'taffeta','lining',.62,.07,rim=('hem',))
         c,e,d,o=S7(0).place(s*58,10.15,.42);yield from jewel(c,o,.26,'gold','ruby')
         for i in range(8):b=TAU*i/8;yield 'crystal',orb(c+(e*cos(b)+d*sin(b))*.36,[.08]*3,6,4)
 def t_hem(grand=0):

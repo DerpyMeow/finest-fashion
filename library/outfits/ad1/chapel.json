@@ -255,17 +255,16 @@
   {
    "id": "crown",
    "kind": "salonstyles",
-   "part": "straight_top",
+   "part": "blonde",
    "bone": "head",
    "require": [
     "hair"
-   ],
-   "gold": 1
+   ]
   },
   {
    "id": "lengths",
-   "kind": "salonstyles",
-   "part": "straight_lengths",
+   "kind": "coiffure",
+   "part": "waves",
    "bone": "hair",
    "motion": "loose",
    "span": [
@@ -274,77 +273,53 @@
    ],
    "require": [
     "hair"
-   ],
-   "gold": 1
+   ]
   },
   {
    "id": "facelocks",
-   "kind": "salonstyles",
-   "part": "straight_front",
+   "kind": "coiffure",
+   "part": "curls",
    "bone": "fringe",
    "motion": "sidecurl",
    "span": [
     -2.6,
-    6.2
+    3.3
    ],
    "require": [
     "hair"
-   ],
-   "gold": 1
+   ]
   },
   {
    "id": "crown_b",
-   "kind": "salonstyles",
-   "part": "waves_top",
+   "kind": "winterwear",
+   "part": "crown_blonde",
    "bone": "head",
    "exclude": [
-    "hat",
     "hair"
-   ],
-   "gold": 1
+   ]
   },
   {
-   "id": "low_cap_b",
-   "kind": "salonstyles",
-   "part": "waves_flat",
+   "id": "coil_b",
+   "kind": "winterwear",
+   "part": "lowcoil",
    "bone": "head",
-   "require": [
-    "hat"
-   ],
    "exclude": [
     "hair"
-   ],
-   "gold": 1
+   ]
   },
   {
-   "id": "waves_b",
-   "kind": "salonstyles",
-   "part": "waves_back",
-   "bone": "hair",
-   "motion": "loose",
-   "span": [
-    -2.6,
-    9.5
-   ],
-   "exclude": [
-    "hair"
-   ],
-   "gold": 1
-  },
-  {
-   "id": "facelocks_b",
-   "kind": "salonstyles",
-   "part": "waves_front",
+   "id": "framing_b",
+   "kind": "winterwear",
+   "part": "framing",
    "bone": "fringe",
    "motion": "sidecurl",
    "span": [
     -2.6,
-    5.5
+    3.3
    ],
    "exclude": [
     "hair"
-   ],
-   "gold": 1
+   ]
   },
   {
    "id": "bodice",
@@ -544,6 +519,6 @@
    "bone": "handle"
   }
  ],
- "budget": 80000,
+ "budget": 84000,
  "grid": true
 }

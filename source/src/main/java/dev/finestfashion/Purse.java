@@ -142,8 +142,8 @@ final class Purse {
     private void to(Gait g,int i,float x,float y,float z,float pole,float behind,float w){
         if(w<=0)return;float h=g.hold[i],k=h<=.001f?1:w/(w+h*(1-w));
         g.hx[i]=mix(g.hx[i],x,k);g.hy[i]=mix(g.hy[i],y,k);g.hz[i]=mix(g.hz[i],z,k);g.pole[i]=mix(g.pole[i],pole,k);g.poleBack[i]=mix(g.poleBack[i],behind,k);g.hold[i]=h+(1-h)*w;
-        float ex=g.hx[i]-(i==0?5.62f:-5.62f),ey=g.hy[i]-1.05f,ez=g.hz[i],far=(float)sqrt(ex*ex+ey*ey+ez*ez);
-        if(far>9.8f){float r=9.8f/far;g.hx[i]=(i==0?5.62f:-5.62f)+ex*r;g.hy[i]=1.05f+ey*r;g.hz[i]=ez*r;}
+        float sx=i==0?g.build.joint:-g.build.joint,arm=9.8f*g.build.limb,ex=g.hx[i]-sx,ey=g.hy[i]-1.05f,ez=g.hz[i],far=(float)sqrt(ex*ex+ey*ey+ez*ez);
+        if(far>arm){float r=arm/far;g.hx[i]=sx+ex*r;g.hy[i]=1.05f+ey*r;g.hz[i]=ez*r;}
     }
     private void goal(Avatar v,Gait g,Contour body,int m,int s,float w){
         int i=s>0?0:1;Actor p=v.actor;Kind k=kind(v.look);if(k==null||m==SHOW||!p.free[i])return;
@@ -175,10 +175,10 @@ final class Purse {
                 to(g,i,s*(float)sin(q[2]+.10f)*r,q[1]+.75f,-(float)cos(q[2]+.10f)*r,.75f,.30f,on);holds[i]=max(holds[i],on);clasps[i]=max(clasps[i],.15f*w);
             }
             case CLUTCH->{
-                float r=body.radius(.60f,7,11)+k.deep+.80f;to(g,i,s*(float)sin(.52f)*r,9.35f+.12f*step,-(float)cos(.52f)*r,.80f,.25f,w);holds[i]=max(holds[i],w);clasps[i]=max(clasps[i],.35f*w);
+                float r=body.radius(.60f,7,11)+k.deep+.80f,low=knees(g);to(g,i,s*(float)sin(.52f)*r,9.35f+.12f*step-2.2f*low,-(float)cos(.52f)*r-1.2f*low,.80f,.25f,w);holds[i]=max(holds[i],w);clasps[i]=max(clasps[i],.35f*w);
             }
             case LAP->{
-                float top=LAPS-g.chair*Gait.Shape.of(v).crest-k.high;boolean own=k.grip>0;to(g,i,s*(own?1.3f:2.4f),own?top-k.grip+.25f:top-.35f,own?-6.0f:-6.3f,.75f,.25f,w);holds[i]=max(holds[i],w);clasps[i]=max(clasps[i],(own?1:.25f)*w);
+                float top=LAPS-lap(g,v)-k.high;boolean own=k.grip>0;to(g,i,s*(own?1.3f:2.4f),own?top-k.grip+.25f:top-.35f,own?-6.0f:-6.3f,.75f,.25f,w);holds[i]=max(holds[i],w);clasps[i]=max(clasps[i],(own?1:.25f)*w);
             }
             default->{}
         }
@@ -189,6 +189,10 @@ final class Purse {
     }
     /** Height of a lap. */
     private static final float LAPS=11.0f;
+    /** How far the knees of the slender figure come up before her in a crouch, from 0 to 1. */
+    private static float knees(Gait g){return g.sunk/2.1f*min(1,g.build.up/2);}
+    /** What a lap lies higher under several layers, and with a waist that sits higher. */
+    private static float lap(Gait g,Avatar v){return g.chair*Gait.Shape.of(v).crest+1.40f*g.build.up*max(g.chair,max(g.side,g.ride));}
     /** Under the arm: distance of the middle from the body, height of the upper edge, how much further out the lower edge is. */
     private static float[] beside(Kind k,Look l,Contour body){
         float top=body.shoulder(4.3f),y=max(4.4f,min(12.5f,top+6.9f*l.strap)),r=body.radius(1.55f,y,y+1.6f),low=max(r,body.radius(1.55f,y+k.high-1.4f,y+k.high));return new float[]{r+.5f*k.deep+.10f,y,low-r};
@@ -296,10 +300,11 @@ final class Purse {
                 float t=.50f,y=6.9f,r=body.radius(t,y,y+k.high)+deep*.5f+.05f;torso.transformPosition(t0.set(s*(float)sin(t)*r/16,y/16,-(float)cos(t)*r/16)).mul(16);
                 // It goes with the hand that presses it to the waist.
                 if(!busy(v,s)){float full=body.radius(.60f,7,11)+k.deep+.80f;t0.add((arm[2].x-s*(float)sin(.52f)*full)*.6f,(arm[2].y-9.35f)*.6f,0);}
+                t0.add(0,-1.5f*knees(g),-1.5f*knees(g));
                 t1.set(down).normalize();orient(h,piece,t1,-s*t,s);h.turn.rotateZ(-s*.10f);h.at.set(t0);shift(h,piece,s);h.end();
             }
             case LAP->{
-                t1.set(0,1,-.10f).normalize();orient(h,piece,t1,-s*.16f,s);h.at.set(s*1.3f,LAPS-g.chair*Gait.Shape.of(v).crest-high,-5.7f);shift(h,piece,s);
+                t1.set(0,1,-.10f).normalize();orient(h,piece,t1,-s*.16f,s);h.at.set(s*1.3f,LAPS-lap(g,v)-high,-5.7f);shift(h,piece,s);
                 if(k.eyeX>0){
                     // The strap has sunk behind the bag.
                     h.turn.transform(face.set(0,0,-1));h.begin();
@@ -432,6 +437,45 @@ final class Purse {
     }
     /** What the picture of a frame depends on. */
     List<Object> note(Look l){return known&&l!=null?List.of(way,side,oldWay,oldSide,share,strike,swing,a,b,c,d,l.strap):List.of();}
+
+    // ------------------------------------------------------------------ hair beside it
+    /** The room a bag takes, so that long locks fall before it or behind it and never through it. */
+    static final class Fence {
+        private final Vector3f behind=new Vector3f();private final Matrix4f into,rest,out;private final float half,high,deep,share;
+        private Fence(Matrix4f into,Matrix4f rest,Matrix4f out,float half,float high,float deep,float share){this.into=into;this.rest=rest;this.out=out;this.half=half;this.high=high;this.deep=deep;this.share=share;}
+        /** Moves a point of the hair, given where it is drawn. own: middle and radius of its lock, i: the point, y: its height at rest, a, b: room for the work. */
+        void part(float[] own,int i,float y,Vector3f p,Vector3f a,Vector3f b){
+            // Down the back the hair lies over the strap.
+            if(own[i*3+1]>1){float k=ease((y-.8f)/2.2f)*share;p.add(behind.x*k,behind.y*k,behind.z*k);}
+            into.transformPosition(p.x,p.y,p.z,a);if(a.y<-3.4f||a.y>high+6)return;
+            float r=own[i*3+2],to;boolean small=r<1.7f;
+            if(small)rest.transformPosition(own[i*3],y,own[i*3+1],b);else{b.set(a);r=0;}
+            // Only a lock that hangs in the depth of the bag has to give way.
+            float near=1-ease((abs(b.z)-r-deep)/.9f);if(near<=0)return;
+            to=max(0,half+r-abs(b.x));if(to<=0)return;to=min(to,6.5f)*(b.x<0?-1:1)*near*ease((a.y+3.4f)/3.2f)*(1-ease((a.y-high)/6))*share;
+            out.transformDirection(b.set(to,0,0));p.add(b);
+        }
+    }
+    /** Before the hair is drawn: where the bag will be, as far as it lies against the body. Null if no lock comes near it. */
+    Fence fence(Avatar v,PoseStack.Pose chest){
+        Kind k=kind(v.shown!=null?v.shown:v.look);if(!known||k==null||v.look==null||kind(v.look)==null||way!=SHOULDER&&way!=CROSS&&way!=CLUTCH||share<.02f)return null;
+        place(ahead,v,k,way,side,Contour.of(v.outfit()));Look.Piece q=v.look.piece("handbag");float size=q==null?1:q.size;
+        Matrix4f rest=new Matrix4f().translation(ahead.at).rotate(ahead.turn),out=new Matrix4f(chest.m_252922_()).scale(1/16f).mul(rest);
+        Fence made=new Fence(out.invert(new Matrix4f()),rest.invert(new Matrix4f()),out,k.wide*size*(q==null?1:q.wide)*.5f+.30f,k.high*size*(q==null?1:q.high),k.deep*size*(q==null?1:q.deep)*.5f+.25f,share);
+        if(way!=CLUTCH)chest.m_252922_().transformDirection(0,0,.42f/16,made.behind);return made;
+    }
+    private final Hang ahead=new Hang();
+    private static final Map<Mesh,float[]> locks=Collections.synchronizedMap(new WeakHashMap<>());
+    /** For every point of a head of hair the middle of its lock, in x and z, and how thick the lock is. */
+    static float[] locks(Mesh m){
+        float[] known=locks.get(m);if(known!=null)return known;int n=m.weight.length;int[] up=new int[n];for(int i=0;i<n;i++)up[i]=i;
+        for(int f=0;f<m.index.length;f+=4)for(int c=1;c<4;c++){int a=m.index[f],b=m.index[f+c];while(up[a]!=a)a=up[a]=up[up[a]];while(up[b]!=b)b=up[b]=up[up[b]];if(a!=b)up[b]=a;}
+        float[] lo=new float[n*2],hi=new float[n*2],out=new float[n*3];Arrays.fill(lo,99);Arrays.fill(hi,-99);
+        // Above the shoulders nothing is in the way, so only the hanging length counts.
+        for(int i=0;i<n;i++){int r=i;while(up[r]!=r)r=up[r]=up[up[r]];up[i]=r;if(m.v[i*8+1]*16<1.5f)continue;for(int c=0;c<2;c++){float q=m.v[i*8+c*2]*16;lo[r*2+c]=min(lo[r*2+c],q);hi[r*2+c]=max(hi[r*2+c],q);}}
+        for(int i=0;i<n;i++){int r=up[i];if(hi[r*2]<lo[r*2]){out[i*3+2]=9;continue;}out[i*3]=(lo[r*2]+hi[r*2])/2;out[i*3+1]=(lo[r*2+1]+hi[r*2+1])/2;out[i*3+2]=max(hi[r*2]-lo[r*2],hi[r*2+1]-lo[r*2+1])/2;}
+        locks.put(m,out);return out;
+    }
 
     // ------------------------------------------------------------------ the gown it lies on
     /** The outline of the clothes: their radius all round at every height, and how high they are on the shoulder. */

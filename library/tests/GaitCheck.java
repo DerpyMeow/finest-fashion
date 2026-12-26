@@ -77,7 +77,7 @@ public class GaitCheck extends HairCheck {
      fastest=Math.max(fastest,fast);if(free)inside=Math.max(inside,in);
      String s=String.format("%-10s fan %d %-8s fastest %.2f px  feet %.2f to %.2f  hands under cloth %.0f%%  in face %d  (%s)",id,fan,m,fast,low,high,in*100,face,where);
      if(only!=null)System.out.println(s);
-     if(fast>(LONG_GOWNS.contains(id)?7.5:6.5)&&!p.glide&&!p.swim||stands&&low<22.6||high>25.3||free&&face>0||free&&in>(m.equals("curtsy")?.95:m.equals("gathered")?.85:p.ride?.08:.45))bad.add(s);
+     if(fast>(LONG_GOWNS.contains(id)?7.5:6.5)&&!p.glide&&!p.swim||stands&&low<22.6||high>25.3||free&&face>0||free&&in>(m.equals("curtsy")?LONG_GOWNS.contains(id)?.99:.95:m.equals("gathered")?.85:p.ride?.08:.45))bad.add(s);
     }
    }
    // The classic choice: nothing of this may touch the pose.

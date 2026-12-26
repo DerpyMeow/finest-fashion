@@ -61,9 +61,27 @@
    "bone": "face"
   },
   {
-   "id": "crown",
+   "id": "scalp",
    "kind": "salonstyles",
-   "part": "set_top",
+   "part": "setscalp",
+   "bone": "head",
+   "require": [
+    "hair"
+   ]
+  },
+  {
+   "id": "sweep",
+   "kind": "sapphire",
+   "part": "bangs",
+   "bone": "head",
+   "require": [
+    "hair"
+   ]
+  },
+  {
+   "id": "coils",
+   "kind": "salonstyles",
+   "part": "setcoils",
    "bone": "head",
    "require": [
     "hair"
@@ -72,22 +90,27 @@
   {
    "id": "curls",
    "kind": "salonstyles",
-   "part": "set_curls",
+   "part": "setcurls",
    "bone": "hair",
    "motion": "sidecurl",
    "span": [
     -3.0,
-    2.4
+    2.0
    ],
    "require": [
     "hair"
    ]
   },
   {
-   "id": "sweep",
+   "id": "sides",
    "kind": "salonstyles",
-   "part": "set_front",
-   "bone": "head",
+   "part": "setsides",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [
+    -3.0,
+    1.6
+   ],
    "require": [
     "hair"
    ]
@@ -95,7 +118,16 @@
   {
    "id": "crown_b",
    "kind": "salonstyles",
-   "part": "flip_top",
+   "part": "bobcrown",
+   "bone": "head",
+   "exclude": [
+    "hair"
+   ]
+  },
+  {
+   "id": "sweep_b",
+   "kind": "salonstyles",
+   "part": "sideswept",
    "bone": "head",
    "exclude": [
     "hair"
@@ -104,22 +136,27 @@
   {
    "id": "curls_b",
    "kind": "salonstyles",
-   "part": "flip_ends",
+   "part": "shortbob",
    "bone": "hair",
    "motion": "sidecurl",
    "span": [
     -3.0,
-    2.4
+    1.6
    ],
    "exclude": [
     "hair"
    ]
   },
   {
-   "id": "sweep_b",
+   "id": "sides_b",
    "kind": "salonstyles",
-   "part": "flip_front",
-   "bone": "head",
+   "part": "shortsides",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [
+    -3.0,
+    1.6
+   ],
    "exclude": [
     "hair"
    ]

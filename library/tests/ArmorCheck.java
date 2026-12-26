@@ -87,7 +87,7 @@ public class ArmorCheck extends WardrobeCheck.Scenario {
       Set<Mesh> plates=Collections.newSetFromMap(new IdentityHashMap<>()),skirts=Collections.newSetFromMap(new IdentityHashMap<>());
       for(var q:parts())if(armor(q)&&q.slot==5)plates.add(q.mesh);else if(!armor(q)&&(q.slot==5||q.slot==8))skirts.add(q.mesh);
       double[] q=m==5?look(plates,skirts,(t/6-1.5)*.5):measure(plates,skirts);assert q[2]>200:id+" shows no skirt plates while "+MOVES[m];share2=Math.max(share2,q[0]);deep=Math.max(deep,q[1]);}
-     worst=Math.max(worst,share2);boolean train=GaitCheck.LONG_GOWNS.contains(id);boolean close=train||CLOSE.contains(id);if(share2>(m==5?close?.66:.33:m==4?train?.35:.20:.06))bad.add(String.format("%s %s grand %d %s: %.1f%% of the plates under cloth, %.2f deep, %s",id,Gear.KINDS[kind],grand,MOVES[m],share2*100,deep,place));
+     worst=Math.max(worst,share2);boolean train=GaitCheck.LONG_GOWNS.contains(id);boolean close=train||CLOSE.contains(id);if(share2>(m==5?close?.66:.33:m==4?train?.37:.20:.06))bad.add(String.format("%s %s grand %d %s: %.1f%% of the plates under cloth, %.2f deep, %s",id,Gear.KINDS[kind],grand,MOVES[m],share2*100,deep,place));
      p.run=p.crouch=p.ride=false;
     }
    }

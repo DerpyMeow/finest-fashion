@@ -147,7 +147,7 @@ def o_jacket():
             else:yield cord_(c[None]+e[None]*np.linspace(-.20,.20,5)[:,None],'seam',.035,4,(.3,.6))
         for a,b in ((.165,.150),(.26,.262)):yield from seamline(P2.at,lambda y,a=a,b=b:s*(b+(a-b)*abs((y-6)/4.6)**1.4),1.7,8.05,'seam',.02,.022)
         # Beadwork on the shoulder.
-        for i,(a,h,z) in enumerate(((60,1.28,.40),(46,1.42,.30),(74,1.95,.33),(52,2.15,.24),(120,1.22,.32),(140,1.45,.24))):yield from sprig(P2.at,s*a,h,z,'beadgold','beadleaf','gold',i+5*s,.05,i)
+        for i,(a,h,z) in enumerate(((82,1.95,.34),(70,3.05,.30),(58,4.05,.26),(118,2.05,.32),(140,2.65,.26))):yield from sprig(P2.at,s*a,h,z,'beadgold','beadleaf','gold',i+5*s,.05,i)
     yield from seamline(P2.at,.5,.75,8.05,'seam',.02,.024);yield from backseams('seam',1.5,8.0,off=.02,surface=P2.at)
 def o_sleeve(side=1):
     yield from sleeve_(side,np.r_[.74,.80,.94,1.2,1.6,2.15,2.8,3.4,4.0,4.6,5.2,5.8,6.4,7.0,7.8,8.6,9.45],lambda y:.13+.16*ease((y-5)/4.4),'twill',None,'lining',.52,.045,cap=.13)

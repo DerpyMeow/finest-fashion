@@ -1,6 +1,6 @@
 {
  "id": "peony",
- "character": "seraphina_pile",
+ "character": "seraphina_salon",
  "tile": 512,
  "defaults": [
   "grand",
@@ -320,6 +320,6 @@
    "bone": "handle"
   }
  ],
- "budget": 80000,
+ "budget": 84000,
  "grid": true
 }

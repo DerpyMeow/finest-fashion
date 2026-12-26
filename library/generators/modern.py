@@ -26,7 +26,8 @@ def textile(kind,color='#ffffff',res=504,deep='#404040',lit='#ffffff',shadow=Non
         if style=='check':
             # White columns between blue ones, with rungs. A rose thread runs beside each.
             wi=i%6;we=j%4;warp=np.where((wi<3)[...,None],a,np.where((wi==4)[...,None],e,d));weft=np.where((we<2)[...,None],a,d);tone=np.where(over[...,None],warp,weft)
-            blue=(wi>=3)&(we>=1);tone=np.where(blue[...,None],np.where(((i+j)%3==0)[...,None],e,d)*1.0,a);tone=np.where((slub[j,i]>.86)[...,None],rgb(lit),tone)
+            # The blue is spun from two tones, the rose only glints between them, and the ground closes up, so the check reads as cloth and not as tiles.
+            blue=(wi>=3)&(we>=1);pale=d*.52+a*.48;tone=np.where(blue[...,None],np.where((slub[j,i]>.56)[...,None],d,d*.78+a*.22),np.where(((wi>=3)|(we>=1)&(wi==1))[...,None],pale*.45+a*.55,a));tone=np.where((blue&(wi==5)&(slub[(j*3+1)%N,i]>.80))[...,None],e*.6+d*.4,tone);tone=np.where((slub[j,i]>.90)[...,None],rgb(lit),tone);b=b*.55+a*.45
         else:
             pick=slub[(j*7+3)%N,(i*5+1)%N];tone=np.where((pick>.92)[...,None],d*.6+a*.4,np.where((pick<.16)[...,None],e,np.where((pick>.62)[...,None],a*.955+b*.045,a)))
         img=b*(1-np.clip(light*1.35,0,1))[...,None]*.9+tone*np.clip(light*1.12+.08,0,1.12)[...,None]
@@ -228,7 +229,8 @@ class Jacket:
     def shell(self,mat,lining,scale=3.2,level_=None):
         if level_ is None:yield from cloth(self.p,mat,scale,start=(.5,0))
         else:yield lit(self.p,mat,level_(self.t,self.y))
-        T,Y=half(self.t,self.y);q=self.P.at(T,Y,-.13);yield lit(q,lining,.50+.06*cos(TAU*6*T),n=-outwards(q))
+        # The lining lies under the cloth, not only behind it: the shoulders are almost level. Up there it has as many rows as the cloth, so no coarse fold cuts through.
+        n=outwards(self.p);r=np.r_[np.arange(0,9),np.arange(10,len(self.p)-1,2),len(self.p)-1];c=np.r_[np.arange(0,self.p.shape[1]-1,2),self.p.shape[1]-1];q=(self.p-n*.13)[np.ix_(r,c)];yield lit(q,lining,.50+.06*cos(TAU*6*self.t[np.ix_(r,c)]),n=-n[np.ix_(r,c)])
         for e in (self.rim()):yield cord_(e-unit(e*[1,0,1])*.065,lining,.060,5,(.22,.50))
     def rim(self,off=0,inset=0):
         """The two open edges, the neck and the hem as lines."""
@@ -260,13 +262,17 @@ def armat(side,a,y,off):
 def sleeve_(side,rows,off,mat,scale=None,lining=None,base=.55,crease=.03,n=33,cap=.24):
     """A set-in sleeve with creases at the elbow. scale: size of a weave, or none for a cloth with painted light."""
     y=np.asarray(rows,float)[:,None];a=np.linspace(0,TAU,n)[None]-pi/2;o=(off(y) if callable(off) else off)+crease*sin(6.2*y+.9*sin(a))*bell(y-5.7,.9)+crease*.5*sin(9*y+1.4*cos(a))*bell(y-4.6,.7);p=armat(side,a,y,o);ax=(5.95*side,0)
-    if scale:yield from cloth(p,mat,scale,closed=True,axis=ax)
+    # A weave starts under the crown of the shoulder, whose cap carries its own piece: round a point the threads would run together in a star.
+    i=int(np.searchsorted(y[:,0],1.55)) if scale and cap is not None else 0
+    if scale:yield from cloth(p[i:],mat,scale,closed=True,axis=ax)
     else:yield lit(p,mat,base+.12*cos(a-.7)+.10*bell(y-5.7,.8)*sin(6.2*y+1.2*cos(a)),True,ax)
     if cap is not None:
         from .empress import shoulder
         for _,m in shoulder(side):
             v=m.vertices.copy();v[:,:3]+=v[:,5:]*cap
-            if scale:tri=lambda q:abs((q%2)-1)*.985+.0075;s=np.broadcast_to(scale,2);b=np.arctan2((v[:,0]-5.95*side)*side,-v[:,2]);v[:,3]=tri(b*1.35/s[0]);v[:,4]=tri(v[:,1]/s[1])
+            if scale:
+                # Laid over the crown from its middle outwards, so warp and weft keep their width.
+                v[:,:3]+=v[:,5:]*.012;r_=np.broadcast_to(scale,2);tri=lambda q:abs((q%2)-1)*.985+.0075;d=v[:,[0,2]]-[5.95*side,0];r=np.hypot(d[:,0],d[:,1]);s_=(r+np.maximum(0,v[:,1]-.62)*.92)/np.maximum(r,1e-4);v[:,3]=tri(d[:,1]*s_/r_[0]+.5);v[:,4]=tri(d[:,0]*s_/r_[1]+.5);f=m.faces[(v[m.faces,1].min(1)<1.95)];yield mat,Mesh(v,f);continue
             else:v[:,3]=.5;v[:,4]=np.clip(base-.10*v[:,6]+.05,.05,.95)
             yield mat,Mesh(v,m.faces)
     if lining:

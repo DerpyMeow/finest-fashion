@@ -35,6 +35,10 @@ void main() {
     if (color.a < 0.1) {
         discard;
     }
+    // Whoever stands between the lens and the lady gives way softly, in a fine grain.
+    if (ColorModulator.a < 0.999 && fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) > ColorModulator.a) {
+        discard;
+    }
     vec3 n = normalize(facing);
     vec3 v = normalize(sight);
     vec3 l0 = normalize(Light0_Direction);
@@ -108,7 +112,7 @@ void main() {
     vec3 lit = mix(deep, dye, smoothstep(0.35, 0.95, level)) * light * bounce;
     lit += gloss * open * open;
 
-    vec4 result = vec4(lit, color.a) * ColorModulator * vec4(1.0, 1.0, 1.0, shade.a);
+    vec4 result = vec4(lit, color.a) * vec4(ColorModulator.rgb, 1.0) * vec4(1.0, 1.0, 1.0, shade.a);
     result.rgb *= lamp.rgb;
     fragColor = linear_fog(result, vertexDistance, FogStart, FogEnd, FogColor);
 }

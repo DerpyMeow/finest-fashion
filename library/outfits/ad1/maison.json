@@ -295,6 +295,11 @@
    "bone": "head",
    "require": [
     "hat"
+   ],
+   "offset": [
+    0,
+    -0.3,
+    -0.12
    ]
   },
   {
@@ -316,6 +321,6 @@
    "bone": "handle"
   }
  ],
- "budget": 80000,
+ "budget": 84000,
  "grid": true
 }

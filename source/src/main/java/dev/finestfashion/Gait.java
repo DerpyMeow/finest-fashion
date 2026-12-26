@@ -46,8 +46,11 @@ final class Gait {
     }
 
     /** A close skirt keeps its own steps on every outfit, and a wide one its folds. Everything else belongs to the person. */
+    /** Whether there is a wide skirt to carry. Everything else runs with arms that swing. */
+    static boolean carries(Look l){return l!=null&&style(l).spread>=.2f;}
     private static Style style(Look l){
-        Style s=style(l.moves());String skirt=l.source("skirt");if(skirt==null||Couturier.SLENDER.contains(skirt)==Couturier.SLENDER.contains(l.moves()))return s;
+        Style s=style(l.moves());String skirt=l.source("skirt");if(skirt==null&&l.base!=null&&!Couturier.SLENDER.contains(l.moves()))return new Style(s.weight,0,0,s.ruffle,s.train,s.lean,s.stride,s.arms,s.clasp,s.sway,s.hair);
+        if(skirt==null||Couturier.SLENDER.contains(skirt)==Couturier.SLENDER.contains(l.moves()))return s;
         Style k=style(skirt);return new Style(k.weight,k.spread,k.lift,k.ruffle,k.train,s.lean,min(s.stride,k.stride),s.arms,s.clasp,s.sway,s.hair);
     }
 
@@ -157,6 +160,8 @@ final class Gait {
     float px,py,pz,pitch,yawing,roll;
     /** Nodding and turning of the head beyond level. */
     float nod,glance,tip;
+    /** The figure whose limbs are led. */
+    Stature build=Stature.CLASSIC;
     /** Goal of each hand in the frame of the upper body, how much it holds, and where the elbow points. */
     final float[] hx=new float[2],hy=new float[2],hz=new float[2],hold=new float[2],pole=new float[2],poleBack=new float[2];
     /** Small changes to an arm that carries something. */
@@ -207,8 +212,8 @@ final class Gait {
         float[] w=new float[STATES];float all=0;for(int i=0;i<STATES;i++){w[i]=ease(mix(was[i],now[i],f));all+=w[i];}
         float jolt=mix(oldDip,dip,f);
         if(l==null||!Atelier.on||pose==0&&all<=0){still();return;}
-        Style s=style(l);Shape body=Shape.of(a);
-        brim=body.brim;hem=body.hem;live=true;
+        Style s=style(l);Shape body=Shape.of(a);build=a.outfit()==null?Stature.CLASSIC:a.outfit().build;
+        brim=body.brim;hem=body.hem;live=true;boolean carried=s.spread>=.2f;
         wingsFrom=body.wingsFrom;wingsOut=body.wingsOut+.10f*w[RUNWAY]+.05f*w[GATHER];wingsFrom+=2.2f*w[LOW];wingsTurn=(float)atan(wingsOut)+.30f*w[LOW];wingsOut=(float)tan(wingsTurn-.08f*w[LOW]);wings=who.wings?1-w[STREAM]:0;steps=l.walk==0||w[GATHER]+w[RUNWAY]>0;
         double turnCycle=mix((float)(oldBeat-floor(oldBeat)),(float)(beat-floor(oldBeat)),f)*2*PI;
         float c=(float)cos(turnCycle),n=(float)sin(turnCycle),c2=(float)cos(2*turnCycle),pc=ease(mix(oldPace,pace,f));
@@ -248,31 +253,36 @@ final class Gait {
             // Long quiet arms that swing beside the skirt, wrist leading. Over a wide skirt they glide along its front.
             float open=walk*(1-s.clasp);
             if(open>0){float wide=max(0,min(1,(body.side-5.6f)/2.6f));hand(open,hand*(6.15f+.45f*s.arms+.35f*wide-.35f*pc*max(0,late)),10.05f-.8f*wide-pc*(late>0?1.35f*late*late:.35f*late*late),-.75f-2.3f*wide-(2.75f-.9f*wide)*pc*late,.18f+.14f*wide,.30f);}
+            // Without a wide skirt the arms swing from the shoulder, elbows bent, against the opposite leg.
+            if(!carried&&run+gather>0){float on=run+.9f*gather,fore=max(0,late),aft=max(0,-late),deep=.62f+.38f*run;hand(on,hand*(6.05f-.95f*fore+.30f*aft),9.15f-pc*deep*(2.15f*fore+.85f*aft)+.16f*pc*c2,-1.35f-pc*deep*(3.5f*fore-3.3f*aft),.16f+.12f*aft,1.0f);}
             // The skirt is carried wide at the hips. The arms stay bent and answer the opposite leg.
-            if(run>0)hand(run,hand*(max(7.0f,min(8.3f,body.side+.4f))+1.0f*s.arms+.25f*c2),9.0f-.70f*pc*swingZ+.25f*c2,-1.3f-1.6f*pc*swingZ,.85f,.7f);
+            if(carried&&run>0)hand(run,hand*(max(7.0f,min(8.3f,body.side+.4f))+1.0f*s.arms+.25f*c2),9.0f-.70f*pc*swingZ+.25f*c2,-1.3f-1.6f*pc*swingZ,.85f,.7f);
             if(air>0)hand(air*1.2f,hand*(max(6.9f,min(8.4f,body.side+.6f))+.9f+.9f*leap),8.4f-1.1f*max(-.5f,min(.5f,up))-leap*(3.1f+1.4f*hand),-1.4f-leap*1.5f*hand,.55f+.3f*leap,.3f);
             // Gliding the arms lie back along the gown.
             if(glide>0)hand(glide*1.5f,hand*6.9f,10.2f,1.5f,.5f,.6f);
             if(stairs>.05f&&walk>0)hand(.8f*stairs*walk,hand*(max(5.8f,min(7.6f,body.side+.3f))+.5f),9.6f,-2.6f,.4f,.3f);
             if(fight>0)hand(fight,hand*(main?5.2f:6.1f),main?8.3f:7.7f,main?-3.4f:-2.7f,.45f,.35f);
-            if(lap>0&&l.idle==0)hand(lap,who.mounted?(i==0?1.7f:-.5f):hand*(i==0?1.05f:.92f),7.9f+lift-(who.mounted?0:body.crest),-4.85f-(i==0?0:.5f),.55f,.1f);
+            if(lap>0&&l.idle==0)hand(lap,who.mounted?(i==0?1.7f:-.5f):hand*(i==0?1.05f:.92f),7.75f+lift-lap(body,who.mounted),-4.85f-(i==0?0:.5f),.55f,.1f);
             if(climb>0){float t=(float)sin(mix(oldHeight,height,f)*3.4+(i==0?0:PI));hand(climb,hand*4.7f,2.3f-2.2f*t,-6.6f,.6f,.2f);}
             // Close to the ground the hands lie on the skirt, which stands wider there.
             if(low>0)hand(low,hand*(max(6.4f,min(8.6f,body.side+.3f))+1.1f),8.2f,-2.9f,.55f,.3f);
-            if(bow>0)hand(bow*2,hand*(max(6.6f,min(8.2f,body.side+.4f))+.8f),9.0f-3.6f*bow,-1.9f,.40f,.35f);
+            if(bow>0)hand(bow*2,hand*(max(6.6f,min(9.6f,body.side+.4f))+.8f),9.0f-3.6f*bow,-1.9f,.40f,.35f);
             float total=min(1,sumW),k=sumW>0?1/sumW:0;
-            hx[i]=sumX*k;hy[i]=sumY*k;hz[i]=sumZ*k;pole[i]=sumP*k;poleBack[i]=sumB*k;
+            // Goals are those of the first figure. The other has her shoulders closer together.
+            hx[i]=sumX*k-hand*(5.95f-build.axis)*(1-min(1,folded+lap+climb));hy[i]=sumY*k;hz[i]=sumZ*k;pole[i]=sumP*k;poleBack[i]=sumB*k;
             // Off the cloth, as wide as the gown is there.
             if(folded<.99f&&sumW>0){float need=body.clear(hx[i],hy[i]+3*(bow+low),hz[i]),is=(float)sqrt(hx[i]*hx[i]+hz[i]*hz[i])+.001f,push=min(1.5f,max(0,need/is-1))*(1-min(1,folded+climb+lap));hx[i]*=1+push;hz[i]*=1+push;}
             float task=ease(mix(wasDuty[i],duty[i],f));
             if(task>0){float[] t=reached[i];if(total<=0){hx[i]=hand*5.9f;hy[i]=10;hz[i]=-.6f;pole[i]=.3f;poleBack[i]=.3f;}hx[i]=mix(hx[i],t[0],task);hy[i]=mix(hy[i],t[1],task);hz[i]=mix(hz[i],t[2],task);pole[i]=mix(pole[i],t[3],task);poleBack[i]=mix(poleBack[i],t[4],task);total=max(total,task);}
             // Nobody reaches further than the arm.
-            float ex=hx[i]-hand*5.62f,ey=hy[i]-1.05f,ez=hz[i],far=(float)sqrt(ex*ex+ey*ey+ez*ez);
-            if(far>9.75f){float r=9.75f/far;hx[i]=hand*5.62f+ex*r;hy[i]=1.05f+ey*r;hz[i]=ez*r;}
+            float ex=hx[i]-hand*build.joint,ey=hy[i]-1.05f,ez=hz[i],far=(float)sqrt(ex*ex+ey*ey+ez*ez),arm=9.75f*build.limb;
+            if(far>arm){float r=arm/far;hx[i]=hand*build.joint+ex*r;hy[i]=1.05f+ey*r;hz[i]=ez*r;}
             hold[i]=ease(mix(wasAble[i],able[i],f))*total;
             // A carried thing swings less than an empty arm, and in a fight it is held ready.
             boolean calmArm=!who.free[i]&&!who.busy;
             armX[i]=calmArm?-.16f*(rest+walk)-.20f*run-.34f*fight*(main?1:.55f):0;armY[i]=calmArm?-hand*(.05f*(rest+walk)+.16f*fight):0;armZ[i]=calmArm?-hand*(.03f+.08f*run):0;
+            // An arm that swings has a half closed hand.
+            loose[i]=(carried?0:.42f*(run+gather)*pc)+.12f*walk*pc+.10f*air;
             // The cloth beside the hips rises a moment after the step.
             spread[i]=run*pc*(.84f+.26f*hand*(.55f*c+.83f*n))+bow*.32f+air*.24f;
         }
@@ -280,7 +290,7 @@ final class Gait {
         reach=mix(reach,2.48f,gather);reachBack=mix(reachBack,1.6f,gather);heel=mix(heel,2.0f,gather);
         reach=mix(reach,4.1f*s.stride,run);reachBack=mix(reachBack,3.5f*s.stride,run);heel=mix(heel,3.1f,run);
         move*=1-.55f*air*(1-run);
-        front=(run*pc*1.0f+air*.35f)*s.lift;ruffle=(run*pc+.35f*air)*s.ruffle;train=run*pc*s.train;swing=run*pc*c*s.hair;line=pc*(.34f*walk+.62f*run);hang=air;split=leap;sweep=run*pc*n;knee=(run+.38f*walk)*pc*c;front+=.45f*max(0,stairs)*walk+.8f*leap;
+        front=(run*pc*(carried?1f:.25f)+air*.35f)*s.lift;ruffle=(run*pc+.35f*air)*s.ruffle;train=run*pc*s.train;swing=run*pc*c*s.hair;line=pc*(.34f*walk+.62f*run);hang=air;split=leap;sweep=run*pc*n;knee=(run+.38f*walk)*pc*c;front+=.45f*max(0,stairs)*walk+.8f*leap;
         sink=bow;back=bow*3.1f;puff=air*soft*max(0,min(1,-up*1.9f));
         // The strength chosen in the settings. The steps stay, only cloth, hair and sway calm down.
         float lively=.25f+.75f*Taste.motion;ruffle*=lively;train*=lively;swing*=lively;sweep*=lively;px*=lively;roll*=lively;
@@ -295,11 +305,13 @@ final class Gait {
         }
         if(pose!=0){figure(body);a.purse.hands(a,this,f);lift(a);q.rotationYXZ(yawing,pitch,roll);}
     }
+    /** How far a hand that holds nothing is closed. */
+    final float[] loose=new float[2];
     private final float[] hold2=new float[2];
-    private void lift(Avatar a){heels=Couturier.heel(a.look,a.gear());if(side+ride+chair<.01f)py-=heels*(1-stream);}
+    private void lift(Avatar a){heels=Couturier.heel(a.look,a.gear());if(side+ride+chair<.01f)py-=heels*(1-stream);py+=build.up*(side+ride+chair);}
     void still(){
         live=steps=false;sunk=0;px=py=pz=pitch=yawing=roll=nod=glance=tip=0;front=ruffle=train=swing=sweep=knee=sink=back=puff=line=hang=split=stairs=side=ride=chair=stream=glide=heels=0;
-        for(int i=0;i<2;i++)hold[i]=spread[i]=pinch[i]=armX[i]=armY[i]=armZ[i]=0;
+        for(int i=0;i<2;i++)hold[i]=spread[i]=pinch[i]=loose[i]=armX[i]=armY[i]=armZ[i]=0;
         q.identity();inverse.identity();
     }
     /** Down, a held moment, and slower up again. */
@@ -330,6 +342,8 @@ final class Gait {
     }
 
     // ------------------------------------------------------------------ applying it
+    /** How much higher than on the first figure in a single layer of cloth the hands lie on a lap. Her thighs start higher, and they are rounder. */
+    float lap(Shape body,boolean mounted){return 1.40f*build.up+(mounted?0:body.crest);}
     /** Turns the ground frame into the frame of the upper body. */
     void body(PoseStack stack){
         if(!live)return;

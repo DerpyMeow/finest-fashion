@@ -57,6 +57,7 @@ Press **O**. You stand in a tall atelier with windows, racks of gowns, a workben
 
 - **Browse** all outfits by picture. Search, filter by mood or by Couture, Evening and Bridal, and mark favorites.
 - **Arrange the rotation** of the two outfit keys with pictures: tick what belongs to it, put it in order, take it out again.
+- **See what you wear** in five groups: Look, Head, Gown, Extras and Armor. Choose a piece, and its styles, colors and fit open on a page of their own. Rare settings are folded away.
 - **Combine** pieces of any outfit: hair, hats, jackets, bodice, sleeves, every skirt layer, drapes, bows, gloves, stoles, fans, jewelry, shoes, stockings and handbags. Hair, layers and armor are fitted to each other.
 - **Measure to Fit** lets the tailor go over the whole look once more. Lock a piece and it stays as it is.
 - **Dye** whole families of cloth or each cloth by itself, also hair and highlights, eyes, lips, skin and nails, which come matte, glossy or in pearl.
@@ -73,8 +74,8 @@ Drag to turn the figure, use the wheel to come closer. Light, music and quality 
 ## Features
 
 - **Armor made for the gown.** Wear real armor and it appears as plates shaped for the outfit you have on, in the material you wear, with trims, dyes and enchantment glint. Every outfit has its own cut. The visor can stay open, closed, or close only in combat.
-- **Expressive movement.** She walks and runs like a lady on a runway, gathers her skirts if you prefer, folds her hands at rest, takes up a guard when she fights and can curtsy to people near her. She rides sidesaddle unless you choose otherwise, and her skirts drape over the saddle, follow her in water and stream behind her in the air. Each outfit has its own weight and temper.
-- **A whole figure under the clothes**, with shoulders, legs, feet in real heels, and hands with five fingers that hold what they carry.
+- **Expressive movement.** She walks and runs like a lady on a runway, gathers a wide gown and lets her arms swing in a narrow one, folds her hands at rest, takes up a guard when she fights and can curtsy to people near her. She rides sidesaddle unless you choose otherwise, and her skirts drape over the saddle, follow her in water and stream behind her in the air. Each outfit has its own weight and temper.
+- **A whole figure under the clothes**, one for wide gowns and a slender one for suits and evening dresses, with proper underclothes, feet in real heels, and hands with five fingers that hold what they carry.
 - **Moving fabric and hair.** Skirts, trains, ribbons, veils and long hair sway, trail and settle.
 - **Fabrics with character.** Satin, velvet, fur, hair, metal and pearls each catch the light in their own way. No shader pack is needed, and shader packs work.
 - **Folding fans and fur muffs**, carried in their own poses.

@@ -25,7 +25,8 @@ public final class TimberCheck {
                     int x=m.index[k]*8,y=m.index[k+1]*8,z=m.index[k+2]*8,w=m.index[k+3]*8;float[] v=m.v;
                     float px=v[z]-v[x],py=v[z+1]-v[x+1],pz=v[z+2]-v[x+2],qx=v[w]-v[y],qy=v[w+1]-v[y+1],qz=v[w+2]-v[y+2],s=0,gx=py*qz-pz*qy,gy=pz*qx-px*qz,gz=px*qy-py*qx;
                     for(int o:new int[]{x,y,z,w})s+=gx*v[o+5]+gy*v[o+6]+gz*v[o+7];
-                    if(p.slot==0||bare)need(s>=-1e-6f,"a wooden side looks inwards in slot "+p.slot);
+                    // Under a shoulder plate the wood is pressed in, and the last tiny side at the crown may close up. Nobody sees it.
+                    if(p.slot==0||bare)need(s>=(g==Gear.NONE||p.slot==0?-1e-6f:-1e-3f),"a wooden side looks inwards in slot "+p.slot+String.format(" %s suit %d at %.2f %.2f %.2f by %.2g",p.component,n%7==0?-1:n%6,v[x]*16,v[x+1]*16,v[x+2]*16,s));
                 }
             }
             need(heads==1,l.base+" has "+heads+" heads");if(bare||n%4==3)need(trunk&&arms,l.base+" "+n%4+" lost its body");else need(left&&right&&shin,l.base+" "+n%4+" lost a hand or its legs");

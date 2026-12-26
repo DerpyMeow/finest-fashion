@@ -231,93 +231,73 @@
  },
  "pieces": [
   {
-   "id": "scalp",
-   "kind": "salonstyles",
-   "part": "smoothhead",
+   "id": "crown",
+   "kind": "winterwear",
+   "part": "crown_blonde",
    "bone": "head",
    "require": [
     "hair"
-   ],
-   "gold": 1
+   ]
   },
   {
-   "id": "knot",
-   "kind": "salonstyles",
-   "part": "lowbun",
+   "id": "coil",
+   "kind": "winterwear",
+   "part": "lowcoil",
    "bone": "head",
    "require": [
     "hair"
-   ],
-   "gold": 1
+   ]
   },
   {
-   "id": "tendrils",
-   "kind": "salonstyles",
-   "part": "strands",
+   "id": "framing",
+   "kind": "winterwear",
+   "part": "framing",
    "bone": "fringe",
    "motion": "sidecurl",
    "span": [
     -2.6,
-    2.6
+    3.3
    ],
    "require": [
     "hair"
-   ],
-   "gold": 1
+   ]
   },
   {
    "id": "crown_b",
    "kind": "salonstyles",
-   "part": "waves_top",
+   "part": "blonde",
    "bone": "head",
    "exclude": [
-    "hat",
     "hair"
-   ],
-   "gold": 1
+   ]
   },
   {
-   "id": "low_cap_b",
-   "kind": "salonstyles",
-   "part": "waves_flat",
-   "bone": "head",
-   "require": [
-    "hat"
-   ],
-   "exclude": [
-    "hair"
-   ],
-   "gold": 1
-  },
-  {
-   "id": "waves_b",
-   "kind": "salonstyles",
-   "part": "waves_back",
+   "id": "lengths_b",
+   "kind": "verdant",
+   "part": "lengths",
    "bone": "hair",
    "motion": "loose",
    "span": [
     -2.6,
-    9.5
+    9.0
    ],
    "exclude": [
     "hair"
-   ],
-   "gold": 1
+   ]
   },
   {
    "id": "facelocks_b",
-   "kind": "salonstyles",
-   "part": "waves_front",
+   "kind": "verdant",
+   "part": "locks",
    "bone": "fringe",
    "motion": "sidecurl",
    "span": [
     -2.6,
-    5.5
+    3.3
    ],
    "exclude": [
     "hair"
-   ],
-   "gold": 1
+   ]
   },
   {
    "id": "bodice",
@@ -506,6 +486,6 @@
    "bone": "handle"
   }
  ],
- "budget": 80000,
+ "budget": 84000,
  "grid": true
 }

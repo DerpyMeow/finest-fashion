@@ -14,32 +14,25 @@ def hair(style,where):
         d.update({k:list(v) for m in more for k,v in m.items()});d[where]=d.get(where,[])+['hair'];o.append(d)
     return o
 SS='salonstyles'
-WAVES=[('crown',SS,'waves_top','head',None,dict(exclude=['hat'])),('low_cap',SS,'waves_flat','head',None,dict(require=['hat'])),('waves',SS,'waves_back','hair',('loose',[-2.6,9.5])),('facelocks',SS,'waves_front','fringe',('sidecurl',[-2.6,5.5]))]
-BOB=[('updo',SS,'bob_top','head',None),('curls',SS,'bob_curls','hair',('sidecurl',[-3.2,3.0])),('sweep',SS,'bob_front','head',None)]
-KNOT=[('scalp',SS,'smoothhead','head',None),('knot',SS,'lowbun','head',None),('tendrils',SS,'strands','fringe',('sidecurl',[-2.6,2.6]))]
-PILE=[('updo',SS,'pile','head',None),('fringe',SS,'pilefringe','head',None),('tendrils',SS,'pilesides','fringe',('sidecurl',[-2.6,1.6]))]
-FLIP=[('crown',SS,'flip_top','head',None),('curls',SS,'flip_ends','hair',('sidecurl',[-3.0,2.4])),('sweep',SS,'flip_front','head',None)]
-SET=[('crown',SS,'set_top','head',None),('curls',SS,'set_curls','hair',('sidecurl',[-3.0,2.4])),('sweep',SS,'set_front','head',None)]
-LONG=[('crown',SS,'straight_top','head',None),('lengths',SS,'straight_lengths','hair',('loose',[-2.6,9.8])),('facelocks',SS,'straight_front','fringe',('sidecurl',[-2.6,6.2]))]
-ROLL=[('scalp',SS,'romantic','head',None),('tendrils',SS,'framed','fringe',('sidecurl',[-2.6,1.8]))]
+L_=('loose',[-2.6,9.8]);S_=('sidecurl',[-2.6,3.3])
+# Dark or bright hair in the materials berry and wine.
+WAVES=[('crown',SS,'crown','head',None),('sweep',SS,'curtain','head',None),('waves',SS,'loose','hair',L_),('facelocks',SS,'forelocks','fringe',('sidecurl',[-2.6,5.5]))]
+BOB=[('crown',SS,'bobcrown','head',None),('sweep',SS,'sideswept','head',None),('curls',SS,'bob','hair',('sidecurl',[-2.6,3.0])),('sides',SS,'bobsides','fringe',('sidecurl',[-2.6,2.4]))]
+FLIP=[('crown',SS,'bobcrown','head',None),('sweep',SS,'sideswept','head',None),('curls',SS,'shortbob','hair',('sidecurl',[-3.0,1.6])),('sides',SS,'shortsides','fringe',('sidecurl',[-3.0,1.6]))]
+SET=[('scalp',SS,'setscalp','head',None),('sweep','sapphire','bangs','head',None),('coils',SS,'setcoils','head',None),('curls',SS,'setcurls','hair',('sidecurl',[-3.0,2.0])),('sides',SS,'setsides','fringe',('sidecurl',[-3.0,1.6]))]
+ROLL=[('twist',SS,'rolltwist','head',None),('lowroll','winterwear','lowroll','head',None),('sweep',SS,'rollsweep','head',None),('temples','celestial','curls','fringe',S_),('nape','celestial','wisps','hair',('loose',[-2.36,2.74]))]
+# Golden hair in the materials flax and honey.
+CHIGNON=[('crown','winterwear','crown_blonde','head',None),('coil','winterwear','lowcoil','head',None),('framing','winterwear','framing','fringe',S_)]
+LONG=[('crown',SS,'blonde','head',None),('lengths','verdant','lengths','hair',('loose',[-2.6,9.0])),('facelocks','verdant','locks','fringe',S_)]
+FALL=[('crown',SS,'blonde','head',None),('lengths','coiffure','waves','hair',L_),('facelocks','coiffure','curls','fringe',S_)]
 def person(name,style,color,skin,wine,berry,on,off,face=('suits','face')):
     k='at_face';m={'portrait':dict(kind='at_face',color=color,style=style),'skin':dict(kind='skin',color=skin),'wine':dict(kind='at_hair',color=wine[0],deep=wine[1],lit=wine[2]),'berry':dict(kind='at_hair',color=berry[0],deep=berry[1],lit=berry[2]),'blink':dict(kind='at_blink',color=color,style=style)}
     dump(L/'characters'/(name+'.json'),dict(replace=['face','head','fringe','hair'],profiles={k:PRO[k] for k in('loose','sidecurl')},hair=['berry','wine'],materials=m,pieces=[dict(id='face',kind=face[0],part=face[1],bone='face')]+hair(on,'require')+hair(off,'exclude')))
 BRUNETTE=(('#2f1d16','#150b08','#6b4636'),('#442b20','#21130d','#8f6450'));AUBURN=(('#4b2316','#220d08','#8a4a30'),('#663222','#33160d','#b06a48'));PLATINUM=(('#dcc9a4','#a68d66','#fff3d8'),('#efe0c0','#bda57e','#fffaea'))
-def old(name):return [p for p in json.loads((L/'characters'/(name+'.json')).read_text(encoding='utf8'))['pieces']]
 person('vivienne','vivienne','#fbe3d6','#fbe1d3',*BRUNETTE,WAVES,BOB);person('vivienne_bob','vivienne','#fbe3d6','#fbe1d3',*BRUNETTE,BOB,WAVES)
-person('amara','amara','#d9a583','#d7a280',*AUBURN,FLIP,KNOT)
-person('marcelle','marcelle','#ffe9df','#fee6da',*PLATINUM,SET,FLIP);person('marcelle_flip','marcelle','#ffe9df','#fee6da',*PLATINUM,FLIP,SET)
-def other(name,base,on,drop=()):
-    """An existing person in a new style. The long style stays."""
-    d=json.loads((L/'characters'/(base+'.json')).read_text(encoding='utf8'));keep=[]
-    for p in d['pieces']:
-        if 'hair' in p.get('require',[]) or p['id'] in drop:continue
-        if p['bone']!='face' and 'hair' not in p.get('exclude',[]):p['exclude']=p.get('exclude',[])+['hair']
-        if p['id'] in {h[0] for h in on}:p['id']+='_b'
-        keep.append(p)
-    d['pieces']=keep+hair(on,'require');dump(L/'characters'/(name+'.json'),d)
-other('isolde_knot','isolde',KNOT);other('seraphina_pile','seraphina_salon',PILE);other('rosalie_roll','rosalie_winter',ROLL,('low_back','low_pinktwist'))
+person('amara','amara','#d9a583','#d7a280',*AUBURN,FLIP,ROLL)
+person('marcelle','marcelle','#ffe9df','#fee6da',*PLATINUM,SET,FLIP);person('marcelle_roll','marcelle','#ffe9df','#fee6da',*PLATINUM,ROLL,FLIP)
+# Olive, peony and swan wear approved styles as they are: isolde_low, seraphina_salon and rosalie_winter.
 def cl(c,d,l,s):return dict(kind='at_cloth',color=c,deep=d,lit=l,shadow=s)
 def plate(c,d,l):return dict(kind='at_plate',color=c,deep=d,lit=l)
 def gem(c,l='#ffffff'):return dict(kind='at_gem',color=c,lit=l)
@@ -62,7 +55,7 @@ def recipe(id,module,mats,pieces,character=None,defaults=(),replace=('body','lef
     i=0
     while len(mats)<n:mats['spare%d'%i]=cl('#808080','#404040','#c0c0c0','#303030');i+=1
     assert len(mats)==n,(id,len(mats))
-    spec.update(tile=512,defaults=list(defaults),replace=list(replace),profiles=PRO,materials=mats,pieces=P,budget=80000,grid=True);dump(L/'outfits/ad1'/(id+'.json'),spec)
+    spec.update(tile=512,defaults=list(defaults),replace=list(replace),profiles=PRO,materials=mats,pieces=P,budget=84000,grid=True);dump(L/'outfits/ad1'/(id+'.json'),spec)
 def req(*k):return dict(require=list(k))
 def exc(*k):return dict(exclude=list(k))
 def mo(m,a,b):return dict(motion=m,span=[a,b])
@@ -73,7 +66,7 @@ recipe('maison','suits',dict(tweed=dict(kind='md_tweed',color='#f2ebdc',deep='#a
     chain=dict(kind='md_chain',color='#d3ab5a',deep='#6b4a1b',lit='#fff0bf',accent='#f1e8d6'),fan=fan('#f3ecdd','#c8bb9f','#fffdf4','#cfa85a','#e6d3a6'),
     cloths=sheet(cl('#efe6d6','#b4a68f','#fffaf0','#9b8d77'),cl('#f4eee1','#c3b79f','#fffdf6','#ab9e86'),leather('#d8b878','#fff0c4'),leather('#8d6b4c','#c9a27c')),trims=sheet(GOLD,PEARL,gem('#e8b79c','#fff1e4'),gem('#8e2a34','#f2a9a4'))),
   [('bodice','maison_bustier','body'),('jacket','maison_jacket','body',req('outer')),*arms('jacket','maison_sleeve',require=['outer']),*arms('bare','arm'),('skirt','maison_skirt','skirt',CLOSE),('belt_hips','maison_belt','skirt',CLOSE),
-   ('necklace','maison_necklace','body',req('veil')),('earrings','maison_earrings','head',req('veil')),('hat','maison_hat','head',req('hat')),('shoes','maison_shoes','boots'),('fan','maison_fan','fan'),('handle','maison_handle','handle')],
+   ('necklace','maison_necklace','body',req('veil')),('earrings','maison_earrings','head',req('veil')),('hat','maison_hat','head',req('hat'),dict(offset=[0,-.30,-.12])),('shoes','maison_shoes','boots'),('fan','maison_fan','fan'),('handle','maison_handle','handle')],
   'vivienne',('hair','outer','hat','veil'))
 
 recipe('olive','suits',dict(twill=dict(kind='md_twill',color='#58542f',deep='#302e17',lit='#8b8558',shadow='#23210f'),eyelet=dict(kind='md_eyelet_vine',color='#ecdcbd',deep='#b0966c',lit='#fdf4df'),chiffon=cl('#efe2c9','#c4ad87','#fffaee','#ad9670'),
@@ -81,7 +74,7 @@ recipe('olive','suits',dict(twill=dict(kind='md_twill',color='#58542f',deep='#30
     trims=sheet(GOLD,PEARL,petal('#d9b978','#8d6a32','#fff0c4','#a8854a'),petal('#b08d4e','#6b4f22','#e6c98a','#8f6f38'))),
   [('blouse','olive_blouse','body'),('collar','olive_frills','body'),('posy','olive_bow','body'),('jacket','olive_jacket','body',req('outer')),*arms('jacket','olive_sleeve',require=['outer']),*arms('sleeve','olive_blousesleeve'),*arms('bare','arm'),
    ('skirt','olive_skirt','skirt',CLOSE),('peplum','olive_peplum','overskirt',CLOSE),('necklace','olive_necklace','body',req('veil')),('earrings','olive_earrings','head',req('veil')),('shoes','olive_shoes','boots'),('fan','olive_fan','fan'),('handle','olive_handle','handle')],
-  'isolde_knot',('hair','outer','veil'))
+  'isolde_low',('hair','outer','veil'))
 recipe('camellia','suits',dict(check=dict(kind='md_tweed',style='check',color='#fbfaf5',deep='#93a7c6',lit='#ffffff',accent='#6fa6e0',petal='#eec3d0',count=24),knit=dict(kind='md_knit',color='#fbf8f1',deep='#cbc4b8'),
     fan=fan('#f7f5ee','#cfd3dc','#ffffff','#16141a','#8db9ea'),cloths=sheet(cl('#e9e8e6','#b0b2ba','#fdfdfb','#9a9ca6'),cl('#f8f5ee','#c9c5bb','#ffffff','#b5b0a5'),cl('#a9c4e6','#7d9cc6','#e2eefb','#6d8bb4'),cl('#1b181d','#060507','#57525c','#020202')),
     trims=sheet(GOLD,PEARL,leather('#8d6b4c','#c9a27c'),leather('#17141a','#625d6b')),leathers=sheet(leather('#f6f2ea','#ffffff'),leather('#f1ebdf','#ffffff'),petal('#fbf7ee','#cfc6b8','#ffffff','#e8e0d0'))),
@@ -92,7 +85,7 @@ recipe('camellia','suits',dict(check=dict(kind='md_tweed',style='check',color='#
 def longs(id,part,bone,m,a=9.8,b=24.9):
     """A length with a short and a long train."""
     return [(id+'_day',part,bone,dict(grand=0),exc('grand'),mo(m,a,b)),(id+'_grand',part,bone,dict(grand=1),req('grand'),mo(m,a,b))]
-def golden(on,off):return [dict(p,gold=1) for p in hair(on,'require')+hair(off,'exclude')]
+def golden(on,off):return hair(on,'require')+hair(off,'exclude')
 BLONDE=dict(skin=dict(kind='skin',color='#ffe8de'),flax=dict(kind='rc_hair',color='#f3dcae'),honey=dict(kind='rc_hair',color='#e2c08c'))
 def furs(c,d,l):return dict(fur=dict(kind='nd_fur',color=c,deep=d,lit=l),tuft=dict(kind='nd_tuft_vine',color=c,deep=d,lit=l))
 CRYSTAL=gem('#dfe8f4')
@@ -103,11 +96,11 @@ recipe('ermine','soiree',dict(**furs('#f4eee4','#d3c8b8','#ffffff'),net=dict(kin
 recipe('peony','soiree',dict(satin=dict(kind='md_satin',color='#eeb4bc',deep='#c07c8b',lit='#ffeef0',shadow='#a5616f'),**furs('#f3c3cc','#d795a6','#ffeaf0'),net=dict(kind='md_net_vine',color='#f3e6e8',deep='#d3b4bb',lit='#ffffff'),fan=fan('#f2bcc4','#c58290','#fff0f2','#c5c8d1','#fbe1e4'),
     cloths=sheet(cl('#e3a5ae','#b17280','#f8d6da','#985b69'),cl('#efb6be','#c27e8d','#ffeef0','#a76675'),cl('#eeb4bc','#c07c8b','#ffeaed','#a5616f'),leather('#8a5c52','#c99c8f')),trims=sheet(PEARL,SILVER,gem('#f1e3ea'))),
   [('bodice','peony_bodice','body'),('skin','skin','body'),('collar_net','peony_yoke','body',req('veil')),*arms('bare','arm'),*arms('glove','peony_glove',require=['gloves']),*longs('skirt','peony_skirt','skirt','close'),('stole','peony_stole','capelet',req('outer'),mo('guipure',.5,5.5)),
-   ('earrings','peony_earrings','head',req('veil')),('shoes','peony_shoes','boots'),('fan','peony_fan','fan'),('handle','peony_handle','handle')],'seraphina_pile',('grand','hair','gloves','outer','veil'))
+   ('earrings','peony_earrings','head',req('veil')),('shoes','peony_shoes','boots'),('fan','peony_fan','fan'),('handle','peony_handle','handle')],'seraphina_salon',('grand','hair','gloves','outer','veil'))
 recipe('glacier','soiree',dict(**BLONDE,chiffon=cl('#7fb0cc','#2f6288','#d8eef6','#1f4a70'),silverlace=dict(kind='md_lace_vine',style='beaded',color='#dfe3ea',deep='#8d94a5',lit='#ffffff',accent='#ffffff'),bluelace=dict(kind='md_lace_vine',color='#c9dfea',deep='#7fa5bf',lit='#ffffff',seed=4),
     **furs('#f5e3e4','#dcbcc1','#ffffff'),fan=fan('#a9cbdc','#4f7f9f','#eefaff','#c5c8d1','#eef4f8'),cloths=sheet(cl('#9cc0d2','#5b87a3','#d5ebf3','#456f8c'),cl('#cfe3e4','#93b4be','#f8fffd','#7a9fac'),cl('#e6e6e8','#aab0bd','#ffffff','#979eae'),cl('#a9cbdc','#6793ae','#eaf7fc','#527e9a')),
     trims=sheet(gem('#eef1f6'),SILVER,CRYSTAL,gem('#1f3f86','#8fb6ff')),leathers=sheet(leather('#6f7f8c','#b9c8d4'))),
-  [*golden(KNOT,WAVES),('bodice','glacier_bodice','body'),('skin','skin','body'),('necklace','glacier_chains','body',req('veil')),*arms('bare','arm'),*arms('glove','glacier_sleeve',require=['gloves']),*longs('skirt','glacier_skirt','skirt','close'),*longs('overskirt','glacier_over','overskirt','gala'),*longs('trimming','glacier_pearls','overskirt','gala'),
+  [*golden(CHIGNON,LONG),('bodice','glacier_bodice','body'),('skin','skin','body'),('necklace','glacier_chains','body',req('veil')),*arms('bare','arm'),*arms('glove','glacier_sleeve',require=['gloves']),*longs('skirt','glacier_skirt','skirt','close'),*longs('overskirt','glacier_over','overskirt','gala'),*longs('trimming','glacier_pearls','overskirt','gala'),
    ('stole','glacier_stole','capelet',req('outer'),mo('guipure',.5,5.5)),('earrings','glacier_earrings','head',req('veil')),('shoes','glacier_shoes','boots'),('fan','glacier_fan','fan'),('handle','glacier_handle','handle')],None,('grand','hair','gloves','outer','veil'))
 recipe('gobelin','soiree',dict(flora=dict(kind='md_flora',color='#b58f9f',deep='#6d2039',accent='#4f2c55',petal='#a34a62',lit='#d9a48f'),taffeta=dict(kind='md_satin',color='#a2607a',deep='#5f2c44',lit='#dba6b8',shadow='#431c30'),fan=fan('#a2607a','#5f2c44','#dba6b8','#cfa85a','#6d2039'),
     cloths=sheet(cl('#8a4f66','#532a3d','#bd8397','#3f1e2d'),cl('#ae7d90','#74485b','#dcb4c3','#5c3647'),cl('#a2607a','#5f2c44','#dba6b8','#4a2134'),leather('#5a3a3f','#94686e')),trims=sheet(GOLD,gem('#dfeef0'),gem('#8a1f45','#f0a2be')),
@@ -123,13 +116,13 @@ def bride(id,flora_,extra=()):
     return [('earrings',id+'_earrings','head',req('veil')),('bouquet',id+'_bouquet','rope',req('outer')),('shoes',id+'_shoes','boots'),('fan',id+'_fan','fan'),('handle',id+'_handle','handle'),*extra]
 recipe('chapel','bridal',dict(**BLONDE,satin=dict(kind='md_satin',color='#ece5d9',deep='#a89c8b',lit='#ffffff',shadow='#8e8272'),lace=LACE,tulle=tulle(),fan=fan('#f3ede2','#c8bca9','#ffffff','#c5c8d1','#e9dfd0'),
     cloths=sheet(*IVORY,cl('#f1eadf','#b9ad9c','#ffffff','#a69a8a'),cl('#f6efe4','#c0b39f','#ffffff','#aca08f')),trims=sheet(PEARL,SILVER,CRYSTAL,leather('#8d6b4c','#c9a27c')),petals=sheet(*BLOOMS)),
-  [*golden(LONG,WAVES),('bodice','chapel_bodice','body'),('skin','skin','body'),*arms('bare','arm'),*arms('glove','chapel_sleeve',require=['gloves']),*longs('skirt','chapel_skirt','skirt','close'),('basque','chapel_basque','overskirt',CLOSE),*longs('overskirt','chapel_over','overskirt','heavy'),*longs('hipbow','chapel_bow','overskirt','heavy'),
+  [*golden(FALL,CHIGNON),('bodice','chapel_bodice','body'),('skin','skin','body'),*arms('bare','arm'),*arms('glove','chapel_sleeve',require=['gloves']),*longs('skirt','chapel_skirt','skirt','close'),('basque','chapel_basque','overskirt',CLOSE),*longs('overskirt','chapel_over','overskirt','heavy'),*longs('hipbow','chapel_bow','overskirt','heavy'),
    ('veil','chapel_veil','hair',req('hat'),mo('veil',-7.5,10.5)),*bride('chapel','')],None,('grand','hair','gloves','hat','veil'))
 recipe('swan','bridal',dict(baroque=dict(kind='md_bead',style='allover',color='#efe8db',accent='#fbf7ef',lit='#ffffff'),tulle=tulle(),fan=fan('#f3ede2','#c8bca9','#ffffff','#c5c8d1','#e9dfd0'),
     cloths=sheet(*IVORY,cl('#f1eadf','#b9ad9c','#ffffff','#a69a8a'),cl('#f6efe4','#c0b39f','#ffffff','#aca08f')),trims=sheet(PEARL,SILVER,CRYSTAL,leather('#8d6b4c','#c9a27c')),petals=sheet(BLOOMS[0],petal('#faf4ea','#dfd2c0','#fffdf9','#ece1d0'),*BLOOMS[2:])),
   [('bodice','swan_bodice','body'),('skin','skin','body'),*arms('sleeve','swan_sleeve'),*arms('bare','arm'),*longs('skirt','swan_skirt','skirt','close'),*longs('train','swan_train','overskirt','heavy'),('cape','swan_cape','capelet',req('extra'),mo('guipure',.5,6.5)),
-   ('veil','swan_veil','hair',req('hat'),mo('veil',-7.5,12)),*bride('swan','')],'rosalie_roll',('grand','hair','outer','veil','extra'))
+   ('veil','swan_veil','hair',req('hat'),mo('veil',-7.5,12)),*bride('swan','')],'rosalie_winter',('grand','hair','outer','veil','extra'))
 recipe('organza','bridal',dict(lace=LACE,organza=cl('#f4eee4','#c3b8a8','#ffffff','#aea393'),net=dict(kind='md_net_vine',color='#f3e6de',deep='#d3bfb3',lit='#ffffff'),tulle=tulle(),fan=fan('#f3ede2','#c8bca9','#ffffff','#c5c8d1','#ecd2cc'),
     cloths=sheet(IVORY[0],cl('#ecccc4','#c09489','#fbe8e2','#ab7f75'),cl('#ece5da','#b8ac9b','#fffefb','#a39786'),cl('#f6efe4','#c0b39f','#ffffff','#aca08f')),trims=sheet(PEARL,SILVER,CRYSTAL,leather('#8d6b4c','#c9a27c')),petals=sheet(*BLOOMS)),
   [('bodice','organza_bodice','body'),('skin','skin','body'),('collar_net','organza_yoke','body'),*arms('sleeve','organza_sleeve')[:1],*arms('bare','arm'),*longs('skirt','organza_skirt','skirt','close'),*longs('overskirt','organza_over','overskirt','gala'),*longs('trimming','organza_pearls','overskirt','gala'),
-   ('headband','organza_band','head',req('hat')),('veil','organza_veil','hair',req('extra'),mo('veil',-7.5,13)),*bride('organza','')],'marcelle_flip',('grand','hair','hat','veil'))
+   ('headband','organza_band','head',req('hat')),('veil','organza_veil','hair',req('extra'),mo('veil',-7.5,13)),*bride('organza','')],'marcelle_roll',('grand','hair','hat','veil'))

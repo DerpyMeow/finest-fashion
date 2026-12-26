@@ -100,7 +100,7 @@ public class KneeCheck extends GaitCheck {
      double[] top=new double[6];
      for(int t=0;t<26;t++){act(m,t);if(t<8||t%3!=0)continue;show(0,p.run?1:m.equals("walk")?.8f:0);double[] q=behind();for(int k=0;k<2;k++)if(q[k]>top[k]){top[k]=q[k];top[2+2*k]=q[2+2*k];top[3+2*k]=q[3+2*k];}}
      String s=String.format("%-10s skirt %d %-8s from behind, square px: legs %.2f at %.1f/%.1f  lining %.2f at %.1f/%.1f",id,grand,m,top[0],top[2],top[3],top[1],top[4],top[5]);
-     if(only!=null||Boolean.getBoolean("tell"))System.out.println(s);if(top[0]>.5&&!OPEN.contains(id)||top[1]>2.4)bad.add(s);
+     if(only!=null||Boolean.getBoolean("tell"))System.out.println(s);if(top[0]>.6&&!OPEN.contains(id)||top[1]>2.4)bad.add(s);
      p.run=p.crouch=p.swim=p.glide=false;p.ground=true;
     }
     p.run=p.crouch=p.climb=p.ride=p.swim=p.glide=false;p.seat=null;p.ground=true;

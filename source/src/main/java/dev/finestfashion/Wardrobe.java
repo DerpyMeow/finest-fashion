@@ -44,6 +44,8 @@ final class Wardrobe {
     boolean fur,winter,slim,couture,empress,paired,gala,waves,styled,coat,bouquet;
     /** A close skirt to the floor is cut for heels of this height, in pixels. */
     float cut;
+    /** Whose figure the clothes are on. */
+    Stature build=Stature.CLASSIC;
     /** The skirt is cut close or short, so the legs carry it. */
     boolean close;
     /** Put together from parts of several outfits, or recoloured. Its parts are all worn, whatever the switches say. */
@@ -76,7 +78,7 @@ final class Wardrobe {
         Mesh shut;RenderType shutCloth;
         float[] fit;
         /** A hand as the player sees it before the camera, and pieces that are not shown there. */
-        Mesh fist;boolean hidden;
+        Mesh fist,near;boolean hidden;
         boolean wrap;
         /** A gloved hand knows the cloth of its glove. */
         Catalog.Cloth palm;
@@ -105,7 +107,7 @@ final class Wardrobe {
         /** The same piece on another figure, or with another mesh or cloth. Only the motion is new. */
         Part(Part p,Mesh mesh,RenderType cloth,boolean always){this(p,mesh,cloth,always,p.slot>=13&&p.slot<=15&&always?8:p.slot);}
         Part(Part p,Mesh mesh,RenderType cloth,boolean always,int slot){
-            this.slot=slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;hinge=p.hinge;limb=p.limb;fist=p.fist;hidden=p.hidden;shut=p.shut;shutCloth=p.shutCloth;
+            this.slot=slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;hinge=p.hinge;limb=p.limb;fist=p.fist;near=p.near;hidden=p.hidden;shut=p.shut;shutCloth=p.shutCloth;
             stiffness=p.stiffness;drag=p.drag;flex=p.flex;flutter=p.flutter;this.cloth=cloth;component=p.component;open=p.open;palm=p.palm;
         }
         /** A panel of the two outfits that predate the catalog. motion: mass, stiffness, drag, flex, flutter. */
@@ -160,7 +162,7 @@ final class Wardrobe {
     }
     /** The same outfit for another figure. Meshes and pictures are shared, motion and switches are not. */
     private Wardrobe(Wardrobe w){
-        purse=w.purse;close=w.close;cut=w.cut;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;bouquet=w.bouquet;
+        purse=w.purse;close=w.close;build=w.build;cut=w.cut;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;bouquet=w.bouquet;
         composed=w.composed;lace=w.lace;stoleCloth=w.stoleCloth;stoleMesh=w.stoleMesh;capelet=w.capelet;solid=w.solid;transparent=w.transparent;largest=w.largest;
         parts=new Part[w.parts.length];Part cord=null;
         for(int i=0;i<parts.length;i++){parts[i]=new Part(w.parts[i],w.parts[i].mesh,w.parts[i].cloth,false);if(w.parts[i]==w.rope)cord=parts[i];}
