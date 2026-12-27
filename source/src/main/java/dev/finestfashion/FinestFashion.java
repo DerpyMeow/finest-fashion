@@ -25,7 +25,7 @@ public final class FinestFashion {
  public FinestFashion(){
   Mail.open();Mannequin.register();
   // The server list warns players without the mod, because a server with mannequins turns them away. With the mod every server is fine.
-  net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,()->new net.minecraftforge.fml.IExtensionPoint.DisplayTest(()->"2.2.0",(remote,server)->true));
+  net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,()->new net.minecraftforge.fml.IExtensionPoint.DisplayTest(()->"2.3.0",(remote,server)->true));
  }
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
  public static final class Setup {
@@ -534,7 +534,7 @@ public final class FinestFashion {
    open*=1-run;veil*=1-run;wave*=1-run;
    for(int i=0;i<2;i++){
     float available=relax[i]?soft:0;
-    grips[i]=ease(mix(m.was[i],m.grip[i],f))*available*(1-Avatar.at.purse.holds[i]);
+    grips[i]=ease(mix(m.was[i],m.grip[i],f))*available*(1-Avatar.at.holds(i));
     if((i==0?1:-1)==arm)grips[i]=min(grips[i],1-carry);
    }
   }
@@ -1152,7 +1152,7 @@ public final class FinestFashion {
    float[] a=new float[7*6+7+Gait.NOTES];a[7*6+6]=visor=Avatar.at.gait.visor(partial);Avatar.at.gait.note(a,7*6+7);int n=0;
    for(int i=0;i<7;i++){ModelPart q=parts[i];a[n++]=q.f_104200_;a[n++]=q.f_104201_;a[n++]=q.f_104202_;a[n++]=q.f_104203_;a[n++]=q.f_104204_;a[n++]=q.f_104205_;}
    a[n++]=stride;a[n++]=speed;a[n++]=partial;a[n++]=time;a[n++]=Events.motion.beat;a[n]=light;
-   return java.util.List.of(Wardrobe.current==null?Wardrobe.worn():Wardrobe.current,Wardrobe.state(),who.busy,java.nio.FloatBuffer.wrap(a),Avatar.at.purse.note(Avatar.at.look));
+   return java.util.List.of(Wardrobe.current==null?Wardrobe.worn():Wardrobe.current,Wardrobe.state(),who.busy,java.nio.FloatBuffer.wrap(a),Avatar.at.purse.note(Avatar.at.look),Avatar.at.parasol.note(Avatar.at.look));
   }
   private void paint(PoseStack stack,MultiBufferSource buffers,int light,Actor who,float stride,float speed,float partial,float time){
    gait=Avatar.at.gait;if(!Atelier.on)gait.still();
@@ -1164,7 +1164,7 @@ public final class FinestFashion {
    this.who=who;relax[0]=who.free[0];relax[1]=who.free[1];
    animate(who,partial,time,speed);
    // A hand with a fan, a muff or a stole does not hold the skirt as well.
-   if(gait.live)for(int i=0;i<2;i++)gait.pinch[i]*=(1-tie)*(1-Avatar.at.purse.holds[i])*((i==0?1:-1)==arm?1-carry:1)*(furOn()?0:1);
+   if(gait.live)for(int i=0;i<2;i++)gait.pinch[i]*=(1-tie)*(1-Avatar.at.holds(i))*((i==0?1:-1)==arm?1-carry:1)*(furOn()?0:1);
    Wardrobe kit=Wardrobe.current;
    if(kit!=null){
     if(temp.length<kit.largest*6)temp=new float[kit.largest*6];
@@ -1214,6 +1214,7 @@ public final class FinestFashion {
     PoseStack.Pose body=stack.m_85850_();
     root.m_252922_().invert(hips).mul(body.m_252922_());
     fence=null;if(kit!=null&&kit.purse!=null){Avatar.at.purse.begin(chest,body);fence=Avatar.at.purse.fence(Avatar.at,chest);}
+    if(kit!=null&&kit.parasol!=null)Avatar.at.parasol.begin(chest,body,root);
     close=kit!=null&&kit.close;stance(root,stride,move,who);strides(kit,who);
     if(flow!=null)flow.locate(root,body,flow.torso);
     shoulderDrop=riding?0:crouchDrop(chest,body);
@@ -1233,7 +1234,7 @@ public final class FinestFashion {
     if(upright)gait.head(stack,parts[0].f_104200_,parts[0].f_104201_,parts[0].f_104202_);
     parts[0].m_104299_(stack);
     PoseStack.Pose head=stack.m_85850_();
-    if(flow!=null){flow.locate(root,head,flow.head);flow.prepareHood();}
+    if(flow!=null){flow.locate(root,head,flow.head);flow.prepareHood();}if(kit!=null&&kit.parasol!=null)Avatar.at.parasol.head(head);
     if(Events.wearingCurls()&&kit==null){
      Mesh drops=crimsonMeshes[Events.crimson?15:22];
      var earringBuffer=buffers.m_6299_(crimsonFabric);
@@ -1270,8 +1271,9 @@ public final class FinestFashion {
      try{parts[k].m_104299_(stack);}finally{gait.release(parts[k],k-3);}
      stack.m_252880_((k==3?-5:5)/16f,-2/16f,0);
      prepareArm(k-3);
-     clench[k-3]=who.free[k-3]?clamp(max(gait.loose[k-3],max((k==3?1:-1)==arm?carry:0,max(furGrip[k-3],max(Avatar.at.purse.clasps[k-3],max(gait.pinch[k-3],grips[k-3]))))),0,1):1;
+     clench[k-3]=who.free[k-3]?clamp(max(gait.loose[k-3],max((k==3?1:-1)==arm?carry:0,max(furGrip[k-3],max(Avatar.at.clasps(k-3),max(gait.pinch[k-3],grips[k-3]))))),0,1):1;
      if(kit!=null&&kit.purse!=null)for(int j=0;j<3;j++){wrist(k-3,0,j==0?6.2f:j==1?10.2f:11.35f,0,stack.m_85850_(),chest);Avatar.at.purse.arm(k-3,j,knots[k-3]);}
+     if(kit!=null&&kit.parasol!=null){wrist(k-3,0,11.35f,0,stack.m_85850_(),chest);Avatar.at.parasol.palm(k-3,knots[k-3]);}
      if(Avatar.at.palms!=null)palm(k-3,stack.m_85850_(),chest);
      if(kit!=null&&kit.rope!=null&&tie>0)knot(k-3,stack.m_85850_(),chest);
      if(Events.wearingStole()||shoulderLace||flow!=null)anchor(k-3,stack.m_85850_(),chest);
@@ -1286,6 +1288,7 @@ public final class FinestFashion {
    }
    if(kit!=null&&kit.rope!=null&&tie>0&&kit.rope.visible(Wardrobe.state())){if(Wardrobe.muff())muff(kit.rope.mesh,chest,buffers.m_6299_(kit.rope.cloth),light);else rope(kit.rope.mesh,chest,buffers.m_6299_(kit.rope.cloth),light);}
    if(kit!=null&&kit.purse!=null)Avatar.at.purse.draw(Avatar.at,kit.purse,chest,buffers,light,this);
+   if(kit!=null&&kit.parasol!=null)Avatar.at.parasol.draw(Avatar.at,kit.parasol,chest,buffers,light,this);
    if(flow!=null)for(var part:kit.parts)if(part.slot==Couture.HOOD&&part.visible(Wardrobe.state()))flow.hood(this,part,root,buffers.m_6299_(kit.solid),light);
    {
     stance(root,stride,move,who);
@@ -1574,6 +1577,8 @@ public final class FinestFashion {
   }
   private void follow(float[] face,int at,float loose,float x,float y,float z,float nx,float ny,float nz,Matrix4f in,Matrix4f base,Matrix3f normal){
    boolean lining=face!=null;
+   // Somebody who sits has the front of a short skirt on her thighs. Its back hangs from the hips.
+   float brief=!longCloth&&gait!=null&&gait.live?min(1,gait.side+gait.ride+gait.chair):0;
    final float waist=10.4f-build.up;
    // Behind somebody who sits a full back sinks together, or it would stand off like a plate.
    float flat=!metal&&longCloth&&gait!=null&&gait.live&&gait.chair>0&&y>waist-1.9f?settled(x,y,z,waist):0;
@@ -1597,15 +1602,21 @@ public final class FinestFashion {
    }
    // Only what hangs from the bodice was lifted with it by the heels. A long gown is cut for that height, so its hem comes along.
    in.transformPosition(p);float gx=p.x*16,gy=p.y*16-loose*lifted,gz=p.z*16;gx-=px0;gz-=pz0;if(flat!=0){gx-=x0*flat;gz-=z0*flat;}
-   float c=clamp(x,-build.out,build.out),ex=x-c,d=(float)sqrt(ex*ex+z*z)+1e-4f,r=girth(y),part=.5f+.5f*c/build.out;
+   float c=clamp(x,-build.out,build.out),ex=x-c,d=(float)sqrt(ex*ex+z*z)+1e-4f,r=girth(y),hang=0,lead=0;
+   if(brief>0){
+    // Which side of the skirt the thighs go to: forward on a chair, to her left in a side saddle.
+    float tx=limbs[0][1]+limbs[1][1],tz=limbs[0][7]+limbs[1][7],to=(ex*tx+z*tz)/(float)sqrt(tx*tx+tz*tz+1e-3f)/d;hang=ease(-to*1.6f);lead=ease(to*1.6f);
+    float near=r+.55f,f=mix(1,d>near?(near+.95f*(1-(float)exp((near-d)/3f)))/d:1,brief*ease((y-waist)/2.4f)*(1-hang));ex*=f;z*=f;d*=f;}
+   float part=.5f+.5f*c/build.out;
    // In front, where the knee comes up, layers that lie close together go with the leg by the same measure. Otherwise the outer one lags and the inner one comes through.
    // The lining is measured as if it lay on the cloth itself, for the same reason, and wherever both only half follow it keeps a little further away.
    boolean inside=lining||nx*ex+nz*z<-.2f*d;float ahead=ease(-z/d*1.6f),k=ease((y-waist)/2.2f)*(1-ease((d+(lining?.08f:0)-r-.9f-1.5f*ahead)/(3.4f+.8f*ahead)));if(y>build.knee)k*=1-.30f*ease((y-build.knee)/5);
    // Who sits has the cloth lying under and behind the legs.
    if(longCloth&&gait!=null&&gait.live){if(seat>0)k+=(ease((y-waist)/2.2f)-k)*seat;}
+   if(brief>0){k+=(ease((y-waist)/2.2f)*(1-hang)-k)*brief;float air=1.1f*brief*hang*ease((y-waist-.6f)/1.6f);gx+=x/((float)sqrt(x*x+z*z)+1e-4f)*air;gz+=z/((float)sqrt(x*x+z*z)+1e-4f)*air;}
    // Behind a leg that steps forward the cloth hangs down. It is not drawn in under the hip.
-   if(z>0&&seat<1)k*=1-.8f*(1-seat)*ease(z/d*1.3f)*(part*ease(-1.7f*limbs[0][7])+(1-part)*ease(-1.7f*limbs[1][7]));
-   float ox=ex/d,oz=z/d,hip=1-ease((y-waist-.3f)/(2.5f+1.5f*ahead)),t=y-build.knee+1,u=t<=0?0:t<2?t*t/4:t-1,low=ease(u/2.4f),v=y-u-build.hip;
+   if(z>0&&seat<1&&brief<1)k*=1-.8f*(1-seat)*ease(z/d*1.3f)*(part*ease(-1.7f*limbs[0][7])+(1-part)*ease(-1.7f*limbs[1][7]));
+   float ox=ex/d,oz=z/d,hip=1-ease((y-waist-.3f)/(2.5f+1.5f*ahead)),t=y-build.knee+1,u=t<=0?0:t<2?t*t/4:t-1,low=ease(u/2.4f),v=y-u-build.hip+1.5f*brief*lead*ease((y-waist)/4);
    float sx=0,sy=0,sz=0,qx=0,qy=0,qz=0,wx=0,wy=0,wz=0,ix=0,iy=0,iz=0;
    for(int i=0;i<2;i++){
     float w=i==0?part:1-part;if(w<=0)continue;float[] a=limbs[i];int s=i==0?1:-1;

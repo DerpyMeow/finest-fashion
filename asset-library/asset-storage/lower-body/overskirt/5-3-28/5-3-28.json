@@ -1,0 +1,54 @@
+{
+ "id": "5-3-28",
+ "name": "Ruby Velvet Skirt with Striped Revers",
+ "type": "overskirt",
+ "place": "overskirt",
+ "version": 1,
+ "panels": [
+  {
+   "name": "overskirt",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 8062,
+   "faces": 6966
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "5-3-28_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "9c1b28", "cd3e46"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-3-28_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [0, "cloths", "88392d", "e0c178"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-28_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c49c49", "edd28e"],
+    [101, "trims_2", "881124", "da707f"],
+    [102, "trims_3", "e7e0d4", "ffffff"],
+    [103, "trims_4", "e7e0d4", "ffffff"]
+   ]
+  }
+ ]
+}

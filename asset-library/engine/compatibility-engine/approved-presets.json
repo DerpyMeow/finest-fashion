@@ -7,18 +7,21 @@
   "verdant": [0.8647, 2.26],
   "burgundy": [0.0272, 0.157],
   "blossom": [0.1145, 0.376],
+  "scarletregent": [0.6829, 0.288],
   "crimson": [0.8333, 0.475],
   "emerald": [0, 0],
   "empress": [0.4568, 0.22],
   "porcelain": [0.525, 0.245],
   "mourning": [0.875, 0.294],
   "sovereign": [0.0549, 0.228],
+  "ivorypromenade": [0.9535, 0.35],
   "winter": [0.9758, 0.385],
   "celestial": [0.2687, 0.269],
   "rosempress": [0.2308, 0.188],
   "nocturne": [0.4, 0.2],
   "woodland": [0.0267, 0.168],
-  "frost": [0.0336, 0.163]
+  "frost": [0.0336, 0.163],
+  "mayfaircheck": [0.0813, 0.199]
  },
  "body>bodice": {
   "violet": [0, 0],
@@ -29,6 +32,7 @@
   "verdant": [0, 0],
   "burgundy": [0, 0],
   "blossom": [0, 0],
+  "scarletregent": [0, 0],
   "crimson": [0, 0],
   "emerald": [0.0395, 0.46],
   "empress": [0, 0],
@@ -36,19 +40,22 @@
   "rosarium": [0, 0],
   "mourning": [0, 0],
   "sovereign": [0, 0],
+  "ivorypromenade": [0, 0],
   "winter": [0, 0],
   "celestial": [0.0015, 0.151],
   "couturiere": [0, 0],
   "rosempress": [0, 0],
   "nocturne": [0, 0],
   "woodland": [0, 0],
-  "frost": [0, 0]
+  "frost": [0, 0],
+  "mayfaircheck": [0, 0]
  },
  "skirt>overskirt": {
   "violet": [0.1519, 0.607],
   "sapphire": [0, 0],
   "reverie": [0.0268, 0.763],
   "verdant": [0.0137, 0.497],
+  "scarletregent": [0.0033, 0.264],
   "crimson": [0.0032, 0.877],
   "rosarium": [0.0331, 0.361],
   "mourning": [0.1193, 0.781],
@@ -62,6 +69,7 @@
   "verdant": [0, 0],
   "emerald": [0.0793, 0.305],
   "mourning": [0.0087, 0.153],
+  "ivorypromenade": [0.0029, 0.287],
   "nocturne": [0.0458, 0.229]
  },
  "skirt>drapery": {
@@ -69,10 +77,12 @@
   "reverie": [0.0752, 0.809],
   "verdant": [0.3218, 0.92],
   "burgundy": [0.0082, 0.496],
+  "scarletregent": [0, 0],
   "violet": [0.1739, 0.429],
   "emerald": [0.0708, 0.508],
   "porcelain": [0.0169, 0.632],
   "rosarium": [0.0033, 0.421],
+  "ivorypromenade": [0.0059, 0.438],
   "celestial": [0.0113, 0.341],
   "rosempress": [0.0444, 0.7],
   "nocturne": [0.0059, 0.367]
@@ -85,6 +95,7 @@
   "blossom": [0.1884, 0.583],
   "mourning": [0.0775, 0.321],
   "sovereign": [0.1387, 0.583],
+  "ivorypromenade": [0.17, 0.334],
   "woodland": [0.1608, 0.551],
   "frost": [0.1652, 0.547]
  },
@@ -95,16 +106,21 @@
   "verdant": [0.0177, 0.317],
   "burgundy": [0.0223, 0.425],
   "blossom": [0.0196, 0.548],
+  "scarletregent": [0.0048, 0.251],
   "emerald": [0.0013, 0.252],
   "empress": [0.0011, 0.243],
   "porcelain": [0.0132, 0.314],
   "rosarium": [0.0083, 0.854],
   "mourning": [0.0139, 0.217],
   "sovereign": [0.0344, 0.576],
+  "ivorypromenade": [0.019, 0.207],
   "celestial": [0.0056, 0.309],
   "rosempress": [0.007, 0.459],
   "nocturne": [0.0092, 0.278],
   "woodland": [0.0195, 0.342],
   "frost": [0.038, 0.292]
+ },
+ "bodice>jacket": {
+  "mayfaircheck": [0.002, 0.208]
  }
 }

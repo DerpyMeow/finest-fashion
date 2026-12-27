@@ -1,0 +1,42 @@
+{
+ "id": "3-2-14-1",
+ "name": "Ivory Frilled Standing Collar",
+ "type": "collar",
+ "place": "collar",
+ "panels": [
+  {
+   "name": "collar",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2504,
+   "faces": 1984
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cotton",
+   "file": "3-2-14-1_cotton.png",
+   "fabric": ".",
+   "colors": [
+    [0, "cotton", "ded6c3", "fcf8eb"]
+   ]
+  },
+  {
+   "name": "trim",
+   "file": "3-2-14-1_trim.png",
+   "fabric": "s",
+   "colors": [
+    [0, "trim", "7e7d4d", "b0af78"]
+   ]
+  }
+ ]
+}

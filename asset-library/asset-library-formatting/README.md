@@ -15,7 +15,7 @@ IDs never appear in the game. Players read the friendly name.
 | 5 Lower body | 1 underskirt, 2 skirt, 3 overskirt, 4 drapery |
 | 6 Outerwear | 1 stole, 2 jacket |
 | 7 Decorations | 1 flourish, 2 bow, 3 ribbons |
-| 8 Handheld | 1 handpiece, 2 fan, 3 handbag |
+| 8 Handheld | 1 handpiece, 2 fan, 3 handbag, 4 umbrella |
 | 9 Finishing | 1 shoes, 2 hosiery, 3 nails |
 
 A figure wears at most one asset of each type. Many types may stay empty.
@@ -52,6 +52,6 @@ A vertex has eight numbers: x, y, z in model pixels (16 to a block), u and v fro
 
 ## What the build adds
 
-The game loads one mesh file and one picture for each preset, as before 2.2. `other/assembly` says which panel of which asset comes where in them, so the files of the 22 presets are the same as in 2.1.1. Assets that belong to no such file, and presets made only from IDs, need no plan: they get files of their own or point at the ones that exist.
+The game loads one mesh file and one picture for each preset, as before 2.2. `other/assembly` says which panel of which asset comes where in them, so the files of the first 22 presets are the same as in 2.1.1. Assets that belong to no such file, and presets made only from IDs, need no plan: they get files of their own or point at the ones that exist. A preset that mixes new assets with pieces of older presets, such as Mayfair Check, has only its new pieces in its own file. The game takes the others from where they already are.
 
 `library_check.py` runs before every build. It compares each asset with the registry, with its latest version and with the limits of the mesh format.

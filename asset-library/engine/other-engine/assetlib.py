@@ -1,6 +1,6 @@
 """The asset library as files: identities, geometry, cloth, versions and the registry. Everything else in the engine uses this module.
 
-An asset is worn in one of the 28 places of a figure. Its identity is group-type-number, for example 5-2-7, and stays its own for ever.
+An asset is worn in one of the 29 places of a figure. Its identity is group-type-number, for example 5-2-7, and stays its own for ever.
 A version adds a fourth number: 5-2-7-1. In the folder of an asset lie
 
   5-2-7.json          name, panels, cloths and motion
@@ -30,11 +30,11 @@ GROUPS=(('character',(('base-model-shape','body'),('face','face'),('hair','hair'
     ('lower-body',(('underskirt','underskirt'),('skirt','skirt'),('overskirt','overskirt'),('drapery','drapery'))),
     ('outerwear',(('stole','stole'),('jacket','jacket'))),
     ('decorations',(('flourish','flourish'),('bow','bow'),('ribbons','ribbons'))),
-    ('handheld',(('handpiece','handpiece'),('fan','fan'),('handbag','handbag'))),
+    ('handheld',(('handpiece','handpiece'),('fan','fan'),('handbag','handbag'),('umbrella','umbrella'))),
     ('finishing',(('shoes','shoes'),('hosiery','hosiery'),('nails','nails'))))
 TYPES={f'{g+1}-{t+1}':dict(folder=f'{group}/{folder}',slot=slot,group=group,type=folder) for g,(group,types) in enumerate(GROUPS) for t,(folder,slot) in enumerate(types)}
 BY_SLOT={v['slot']:k for k,v in TYPES.items()}
-BONES=dict(face=0,head=1,body=2,left=3,right=4,skirt=5,fringe=6,hair=7,overskirt=8,capelet=9,boots=12,fan=16,handle=17,rope=18,hood=19,handbag=20)
+BONES=dict(face=0,head=1,body=2,left=3,right=4,skirt=5,fringe=6,hair=7,overskirt=8,capelet=9,boots=12,fan=16,handle=17,rope=18,hood=19,handbag=20,umbrella=21)
 BONE_NAMES={v:k for k,v in BONES.items()}
 MOTION=('mass','stiffness','drag','flex','flutter','start','end')
 IDENTITY=re.compile(r'([1-9])-([1-9])-([1-9][0-9]*)(?:-([1-9][0-9]*))?')

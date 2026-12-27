@@ -1,0 +1,102 @@
+{
+ "outfit": "promenade",
+ "recipe": "outfits/ga1/promenade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "left_shoulder",
+   "kind": "promenade",
+   "part": "shoulder",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "left_bare",
+   "kind": "promenade",
+   "part": "bare",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "left_sleeve",
+   "kind": "promenade",
+   "part": "sleeve",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "right_shoulder",
+   "kind": "promenade",
+   "part": "shoulder",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "right_bare",
+   "kind": "promenade",
+   "part": "bare",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "right_sleeve",
+   "kind": "promenade",
+   "part": "sleeve",
+   "bone": "right",
+   "side": -1
+  }
+ ],
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#f7e5dc"
+  },
+  "cotton": {
+   "kind": "at_cloth",
+   "color": "#e8e0cd",
+   "deep": "#a89d86",
+   "lit": "#fdf9ee",
+   "shadow": "#8c826d"
+  },
+  "trim": {
+   "kind": "at_cloth",
+   "color": "#858451",
+   "deep": "#4b4a29",
+   "lit": "#b5b47d",
+   "shadow": "#36351c"
+  },
+  "frill": {
+   "kind": "nd_lace_vine",
+   "color": "#f1eadb",
+   "deep": "#c0b59d",
+   "lit": "#fffdf6",
+   "style": "chantilly"
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b59a6c",
+     "deep": "#64502e",
+     "lit": "#ecd9ae"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2c2a2a",
+     "lit": "#b9b2ac"
+    }
+   ]
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "cotton": "linen"
+ }
+}

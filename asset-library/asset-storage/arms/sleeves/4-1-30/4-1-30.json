@@ -1,0 +1,150 @@
+{
+ "id": "4-1-30",
+ "name": "Ivory Gathered Blouse Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_shoulder",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_bare",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4438,
+   "faces": 3867
+  },
+  {
+   "name": "right_shoulder",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_bare",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4438,
+   "faces": 3867
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-30_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "cotton",
+   "file": "4-1-30_cotton.png",
+   "fabric": ".",
+   "colors": [
+    [0, "cotton", "ded6c3", "fcf8eb"]
+   ]
+  },
+  {
+   "name": "trim",
+   "file": "4-1-30_trim.png",
+   "fabric": "s",
+   "colors": [
+    [0, "trim", "7e7d4d", "b0af78"]
+   ]
+  },
+  {
+   "name": "frill",
+   "file": "4-1-30_frill.png",
+   "fabric": ".",
+   "colors": [
+    [0, "frill", "d9d3c6", "f9f6ee"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-30_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "b59a6c", "e3cfa3"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "2a2828", "8a8581"],
+    [103, "trims_4", "2a2828", "8a8581"]
+   ]
+  }
+ ]
+}

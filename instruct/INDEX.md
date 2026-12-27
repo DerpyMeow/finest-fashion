@@ -17,6 +17,8 @@ Read [current state](history/current-state.md) first. Choose a task below. Paths
 | Archived: hood, train, finger waves, runway poses | [Couture construction](design/couture-construction.md) |
 | Hair | [Lock geometry](design/hair-fundamentals.md), [fringe](design/seamless-bangs.md), [updos](design/hair-updos.md) |
 | Accessories | [Folding fan](design/fans.md), [fur and stoles](design/fur-and-stoles.md), [headwear, jewelry and ribbons](design/headwear-jewelry-and-ribbons.md), [lace](design/lace-and-transparency.md) |
+| Umbrellas and what else a hand holds | [Umbrellas](design/umbrellas.md) |
+| The three outfits of 2.3 | [Promenade, town and court](design/outfits-2.3.md) |
 | Generator | [Full schema](technical/AUTHORING.md), [binary format](technical/geometry-and-format.md), [atlas and budget](technical/materials-and-performance.md) |
 | Looks, salon, armor, movement, mannequin, network | [The Grand Atelier](technical/grand-atelier.md) |
 | Body, two figures, hands, close gowns, trains, handbags, stylist, mixing layers, the right side of the salon | [The 2.1 collection](technical/collection-2.1.md). Its ten outfits and the slender figure [rest](../asset-library/unintegrated/README.md) |

@@ -89,7 +89,8 @@ public class KneeCheck extends GaitCheck {
      // Square pixels more than when standing. The limit was 2 until skirts got their full folds on a chair, where a knee touches the inside of a fold for a moment. Gowns with an open side show more by design.
      if(only!=null)System.out.println(s);if(over>(OPEN.contains(id)?4.6:m.equals("leap")?3:2.5))bad.add(s);
     }
-    if(!Couturier.SLENDER.contains(id))for(String m:new String[]{"idle","ride","saddle","astride"}){
+    // Close skirts and minis are carried by the legs and never go through drape().
+    if(!Couturier.CLOSE.contains(id))for(String m:new String[]{"idle","ride","saddle","astride"}){
      l.ride=m.equals("astride")?1:0;double top=0;for(int t=0;t<26;t++){act(m.equals("astride")?"saddle":m,t);if(t<22)continue;show(0,0);top=Math.max(top,turned());}
      String s=String.format("%-10s skirt %d %-8s cloth turned over: %.2f %%",id,grand,m,top);
      if(only!=null||Boolean.getBoolean("tell"))System.out.println(s);if(top>WRONG)bad.add(s);

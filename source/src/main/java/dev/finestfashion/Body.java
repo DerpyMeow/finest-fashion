@@ -101,7 +101,7 @@ final class Body {
 
     // ------------------------------------------------------------------ putting the body in
     /** Outfits that show legs or are cut close. They go without gathered linen below. */
-    private static boolean plain(String skirt){return skirt!=null&&Couturier.SLENDER.contains(skirt);}
+    private static boolean plain(String skirt){return skirt!=null&&Couturier.CLOSE.contains(skirt);}
     /** Adds everything of the body that this look needs. skin: its color. */
     static void wear(Look l,Gear gear,int skin,List<Part> list,Map<Part,String> origin,Set<Dye.Slot> dyes,Map<Part,Boolean> bark){
         // A wooden figure has the same limbs, carved. Its head, and whatever nothing is worn on, is turned in Timber.

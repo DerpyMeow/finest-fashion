@@ -1,0 +1,38 @@
+{
+ "id": "3-3-14",
+ "name": "Gold Leaf Collar Necklace",
+ "type": "necklace",
+ "place": "necklace",
+ "version": 1,
+ "panels": [
+  {
+   "name": "necklace",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2312,
+   "faces": 963
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "3-3-14_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c49c49", "edd28e"],
+    [101, "trims_2", "881124", "da707f"],
+    [102, "trims_3", "e7e0d4", "ffffff"],
+    [103, "trims_4", "e7e0d4", "ffffff"]
+   ]
+  }
+ ]
+}

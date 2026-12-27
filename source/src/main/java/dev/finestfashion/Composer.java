@@ -29,7 +29,7 @@ final class Composer {
     static volatile int age;
     static void forget(){synchronized(made){made.clear();age++;}}
     /** The parts of a look that decide its cut and color. Names and poses do not. */
-    static String key(Look l){Look k=l.copy();k.id="";k.name="";k.idle=k.walk=k.sprint=k.visor=k.pose=k.ride=0;k.carriage=null;k.armor=true;k.carry=k.arm=0;k.strap=1;k.strike=false;k.state&=~Look.FAN;return l.wood==0?k.text():l.wood==2?"bare":l.wood==3?"bag"+k.text():"wood"+k.text();}
+    static String key(Look l){Look k=l.copy();k.id="";k.name="";k.idle=k.walk=k.sprint=k.visor=k.pose=k.ride=0;k.carriage=null;k.armor=true;k.carry=k.arm=0;k.strap=1;k.strike=false;k.shade=k.grasp=0;k.state&=~Look.FAN;return l.wood==0?k.text():l.wood==2?"bare":l.wood==3?"bag"+k.text():"wood"+k.text();}
 
     /** The finished clothes, or null while they are being made. Presets come from here as well, because reading one takes a moment. */
     static Made get(Look look,boolean wait){return get(look,Gear.NONE,wait);}
@@ -105,6 +105,13 @@ final class Composer {
     static List<Part> whole(String outfit){return classic.contains(outfit)?classic(outfit):Arrays.asList(Wardrobe.source(outfit).parts);}
     /** Its clothes alone. The body below them comes from Body. */
     static List<Part> parts(String outfit){return Body.kit(outfit,whole(outfit)).parts;}
+    /** What a preset wears without any change. One that was put together from assets borrows some places from the files of other outfits. */
+    static List<Part> dress(String preset){
+        if(!Catalog.mixed(preset))return parts(preset);
+        var all=new ArrayList<Part>();
+        for(String slot:Look.SLOTS){String from=Catalog.has(preset,slot)?Catalog.home(preset,slot):null;if(from!=null&&!Catalog.OPTIONS.containsKey(slot))for(Part p:parts(from))if(p.component.equals(slot))all.add(p);}
+        return all;
+    }
     /** Outfits whose two hairstyles belong to the hat switch. */
     static boolean paired(String outfit){return outfit.equals("empress")||outfit.equals("couturiere");}
     static int style(Look l){
@@ -139,6 +146,7 @@ final class Composer {
     static List<Part> pick(Look l,String slot){
         String from=l.source(slot);
         if(slot.equals("handbag"))return Purse.kind(l)==null?List.of():Purse.parts(from);
+        if(slot.equals("umbrella")&&(from==null||!Catalog.has(from,slot)))return List.of();
         if(from==null||Catalog.OPTIONS.containsKey(slot))return List.of();
         boolean own=from.equals(l.base)||l.own(slot),hat=l.source("headwear")!=null&&(l.on(Look.HAT)||l.piece("headwear")!=null&&l.piece("headwear").from!=null);
         if(slot.equals("face")){var list=new ArrayList<Part>();for(Part p:parts(portrait(l)))if(p.slot==0)list.add(p);return list;}
@@ -155,7 +163,7 @@ final class Composer {
     }
     /** Whether an outfit has anything to offer for a component, apart from the switches. */
     static boolean offers(String outfit,String slot){
-        if(Catalog.single(outfit)||Catalog.mixed(outfit))return Catalog.has(outfit,slot);
+        if(Catalog.single(outfit)||Catalog.mixed(outfit))return Catalog.has(outfit,slot)&&outfit.equals(Catalog.home(outfit,slot));
         if(slot.equals("stole")&&(outfit.equals("violet")||outfit.equals("crimson")||outfit.equals("empress")))return true;
         if(slot.equals("earrings")&&outfit.equals("violet"))return true;
         if(slot.equals("face"))return !Set.of("crimson","winter","rose","couturiere","porcelain","reverie","verdant","woodland","glacier","chapel").contains(outfit);
@@ -188,14 +196,15 @@ final class Composer {
     private static float area(float[] v,int a,int b,int c,int d){
         float x=v[c]-v[a],y=v[c+1]-v[a+1],z=v[c+2]-v[a+2],p=v[d]-v[b],q=v[d+1]-v[b+1],r=v[d+2]-v[b+2],i=y*r-z*q,j=z*p-x*r,k=x*q-y*p;return (float)Math.sqrt(i*i+j*j+k*k)/2;
     }
-    /** Only the handbag, for its picture in the salon. */
+    /** Only the handbag or the umbrella, for its picture in the salon. */
     private static Made bagged(Look l){
-        var dyes=new HashSet<Dye.Slot>();var w=new Wardrobe(List.of(),VESPERS.solid,VESPERS.glass);w.purse=purse(l,dyes);w.flags=Look.HAIR;return new Made(w,Set.copyOf(dyes));
+        var dyes=new HashSet<Dye.Slot>();var w=new Wardrobe(List.of(),VESPERS.solid,VESPERS.glass);w.purse=Purse.kind(l)==null?null:held(l,"handbag",dyes);w.parasol=umbrella(l,dyes);w.flags=Look.HAIR;return new Made(w,Set.copyOf(dyes));
     }
-    /** The handbag in its colors. It is no garment: nothing is fitted to it, and no change of clothes moves it. */
-    private static Part[] purse(Look l,Set<Dye.Slot> dyes){
-        var out=new ArrayList<Part>();Look.Piece change=l.piece("handbag");
-        for(Part p:pick(l,"handbag")){
+    private static Part[] umbrella(Look l,Set<Dye.Slot> dyes){Part[] all=held(l,"umbrella",dyes);return all.length==0?null:all;}
+    /** A handbag or an umbrella in its colors. It is no garment: nothing is fitted to it, and no change of clothes moves it. */
+    private static Part[] held(Look l,String slot,Set<Dye.Slot> dyes){
+        var out=new ArrayList<Part>();Look.Piece change=l.piece(slot);
+        for(Part p:pick(l,slot)){
             if(change==null||change.dye.isEmpty()){out.add(p);continue;}
             Mesh rest=null;
             for(var g:split(p.mesh,sheet(p)).entrySet()){
@@ -216,7 +225,7 @@ final class Composer {
         for(var c:Catalog.entry(who).cloths.values())if(c.fabric()=='k')own=c;
         for(String slot:Look.SLOTS){
             if(l.wood>0&&slot.equals("face")){Part q=Timber.face();list.add(q);origin.put(q,l.base);continue;}
-            if(slot.equals("handbag"))continue;
+            if(slot.equals("handbag")||slot.equals("umbrella"))continue;
             Look.Piece change=l.piece(slot);var chosen=pick(l,slot);
             if(chosen.isEmpty())continue;
             float[] middle=change!=null&&change.placed()?middle(chosen):null;var rules=rules(l,slot);
@@ -301,7 +310,7 @@ final class Composer {
         boolean slender=l.wood!=2&&Stature.slender(l);if(slender)list=Stature.slender(list);
         var w=new Wardrobe(list,VESPERS.solid,VESPERS.glass);
         if(slender)w.build=Stature.SLENDER;
-        w.gala=skirt!=null&&(Wardrobe.GOWNS.contains(skirt)||Wardrobe.COATS.contains(skirt));w.slim="accused".equals(skirt);w.close=skirt!=null&&Couturier.SLENDER.contains(skirt);w.cut=skirt!=null&&Couturier.COLUMNS.contains(skirt)?Couturier.HEELS.get(skirt):0;w.empress=false;w.paired="couturiere".equals(skirt);
+        w.gala=skirt!=null&&(Wardrobe.GOWNS.contains(skirt)||Wardrobe.COATS.contains(skirt));w.slim="accused".equals(skirt);w.close=skirt!=null&&Couturier.CLOSE.contains(skirt);w.cut=skirt!=null&&Couturier.COLUMNS.contains(skirt)?Couturier.HEELS.get(skirt):0;w.empress=false;w.paired="couturiere".equals(skirt);
         w.coat=w.rope!=null&&hand!=null&&(Wardrobe.COATS.contains(hand)||Wardrobe.BOUQUETS.contains(hand));w.bouquet=w.coat&&Wardrobe.BOUQUETS.contains(hand);w.fur=fur||lace;w.lace=lace;
         if(fur||lace){
             boolean black=stole.equals("empress");var s=lace?AUBERGINE:black?Atelier.sheet("textures/noir_fur.png","u"):CRIMSON;
@@ -311,7 +320,7 @@ final class Composer {
         int f=l.state&(Look.GRAND|Look.GLOVES|Look.FAN);
         f|=Look.HAIR;if(l.source("headwear")!=null)f|=Look.HAT;
         if(wrapped)f|=Look.OUTER;
-        w.flags=f;w.pose=l.pose;w.purse=l.wood==2||Purse.kind(l)==null?null:purse(l,dyes);
+        w.flags=f;w.pose=l.pose;w.purse=l.wood==2||Purse.kind(l)==null?null:held(l,"handbag",dyes);w.parasol=l.wood==2?null:umbrella(l,dyes);
         return new Made(w,Set.copyOf(dyes));
     }
 

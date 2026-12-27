@@ -1,0 +1,51 @@
+{
+ "outfit": "promenade",
+ "recipe": "outfits/ga1/promenade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "crown",
+   "kind": "promenade",
+   "part": "crown",
+   "bone": "head"
+  },
+  {
+   "id": "nape",
+   "kind": "promenade",
+   "part": "nape",
+   "bone": "head"
+  },
+  {
+   "id": "knot",
+   "kind": "promenade",
+   "part": "knot",
+   "bone": "head"
+  },
+  {
+   "id": "wisps",
+   "kind": "promenade",
+   "part": "wisps",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [-2.6, 2.6]
+  }
+ ],
+ "materials": {
+  "wine": {
+   "kind": "at_hair",
+   "color": "#3a2a22",
+   "deep": "#1b120d",
+   "lit": "#7a5d49"
+  },
+  "berry": {
+   "kind": "at_hair",
+   "color": "#463329",
+   "deep": "#231811",
+   "lit": "#8c6b54"
+  }
+ },
+ "profiles": {
+  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6]
+ }
+}

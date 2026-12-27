@@ -1,0 +1,46 @@
+{
+ "id": "3-5-16",
+ "name": "Cream Throat Flower and Brooch",
+ "type": "ornament",
+ "place": "ornament",
+ "version": 1,
+ "panels": [
+  {
+   "name": "throat",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1166,
+   "faces": 624
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "3-5-16_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "b59a6c", "e3cfa3"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "2a2828", "8a8581"],
+    [103, "trims_4", "2a2828", "8a8581"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "3-5-16_petals.png",
+   "fabric": ".",
+   "colors": [
+    [0, "petals", "4a503c", "f3ebd9"]
+   ]
+  }
+ ]
+}

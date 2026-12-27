@@ -100,14 +100,14 @@ final class Purse {
         if(l.wood==3){nextWay=SHOW;nextSide=1;striking=false;return;}
         // Both hands are in a muff, round flowers or in the fur.
         boolean both=w!=null&&(w.flags&Look.OUTER)!=0&&(w.rope!=null||w.fur&&!w.lace);
-        int fan=l.on(Look.FAN)?p.hand():0,s=l.arm==1?1:l.arm==2?-1:fan!=0?-fan:-main,m=way(l,k);
+        int fan=l.on(Look.FAN)?p.hand():0,shade=a.parasol.hand(),s=l.arm==1?1:l.arm==2?-1:fan!=0?-fan:shade!=0?-shade:-main,m=way(l,k);
         striking=l.strike&&since<READY&&free(p,main)&&!p.riding&&!p.swimming&&!p.gliding&&!p.climbing;
         if(striking){nextWay=HAND;nextSide=main;return;}
         // An empty fist that strikes without the bag has to be free of it.
         if(!l.strike&&since<24&&s==main&&m!=SHOULDER&&m!=CROSS&&free(p,-s))s=-s;
         if(m!=SHOULDER&&m!=CROSS){
-            if(!free(p,s)&&free(p,-s)&&fan!=-s)s=-s;
-            boolean hand=free(p,s)&&!both&&fan!=s;
+            if((!free(p,s)||shade==s)&&free(p,-s)&&fan!=-s&&shade!=-s)s=-s;
+            boolean hand=free(p,s)&&!both&&fan!=s&&shade!=s;
             if(p.riding&&hand)m=LAP;else if(!hand||p.climbing)m=ELBOW;else if((p.swimming||p.gliding)&&m!=HAND)m=HAND;
         }
         nextWay=m;nextSide=s;
@@ -139,7 +139,9 @@ final class Purse {
             float x=s*(1.7f+(float)sin(angle)*far),z=-(float)cos(angle)*far,y=mix(5.6f,4.1f,go);to(g,i,x,y,z,.7f,.4f,strike*(1-.6f*ease((t-.72f)/.28f)));clasps[i]=max(clasps[i],strike);
         }
     }
-    private void to(Gait g,int i,float x,float y,float z,float pole,float behind,float w){
+    private void to(Gait g,int i,float x,float y,float z,float pole,float behind,float w){reach(g,i,x,y,z,pole,behind,w);}
+    /** Leads a hand to a place as far as the arm goes. */
+    static void reach(Gait g,int i,float x,float y,float z,float pole,float behind,float w){
         if(w<=0)return;float h=g.hold[i],k=h<=.001f?1:w/(w+h*(1-w));
         g.hx[i]=mix(g.hx[i],x,k);g.hy[i]=mix(g.hy[i],y,k);g.hz[i]=mix(g.hz[i],z,k);g.pole[i]=mix(g.pole[i],pole,k);g.poleBack[i]=mix(g.poleBack[i],behind,k);g.hold[i]=h+(1-h)*w;
         float sx=i==0?g.build.joint:-g.build.joint,arm=9.8f*g.build.limb,ex=g.hx[i]-sx,ey=g.hy[i]-1.05f,ez=g.hz[i],far=(float)sqrt(ex*ex+ey*ey+ez*ez);
@@ -183,9 +185,9 @@ final class Purse {
             default->{}
         }
     }
-    /** Both hands together or a fan: the hand on this side has something else to do. */
+    /** Both hands together, a fan or an umbrella: the hand on this side has something else to do. */
     private static boolean busy(Avatar v,int s){
-        Wardrobe w=v.outfit();return w!=null&&(w.flags&Look.OUTER)!=0&&(w.rope!=null||w.fur&&!w.lace)||v.look.on(Look.FAN)&&v.actor.hand()==s;
+        Wardrobe w=v.outfit();return w!=null&&(w.flags&Look.OUTER)!=0&&(w.rope!=null||w.fur&&!w.lace)||v.look.on(Look.FAN)&&v.actor.hand()==s||v.parasol.hand()==s;
     }
     /** Height of a lap. */
     private static final float LAPS=11.0f;

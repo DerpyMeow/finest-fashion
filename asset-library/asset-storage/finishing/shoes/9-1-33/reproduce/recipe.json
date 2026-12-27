@@ -1,0 +1,47 @@
+{
+ "outfit": "city",
+ "recipe": "outfits/ga1/city.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shoes",
+   "kind": "city",
+   "part": "boots",
+   "bone": "boots"
+  }
+ ],
+ "materials": {
+  "suede": {
+   "kind": "ct_suede",
+   "color": "#453f35",
+   "deep": "#211d17",
+   "sand": "#7d7462"
+  },
+  "sole": {
+   "kind": "at_cloth",
+   "color": "#1d1a17",
+   "deep": "#0f0d0b",
+   "lit": "#3a352f",
+   "shadow": "#080706"
+  },
+  "strap": {
+   "kind": "at_cloth",
+   "color": "#332c24",
+   "deep": "#1a1611",
+   "lit": "#5e5245",
+   "shadow": "#0f0c09"
+  },
+  "buckle": {
+   "kind": "at_plate",
+   "color": "#8f897c",
+   "deep": "#3f3b34",
+   "lit": "#dcd7ca"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "sole": "satin",
+  "strap": "lacquer"
+ }
+}

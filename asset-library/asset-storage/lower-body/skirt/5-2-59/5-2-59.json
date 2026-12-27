@@ -1,0 +1,43 @@
+{
+ "id": "5-2-59",
+ "name": "Olive Pleated Mini Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "version": 1,
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.189999998,
+    "drag": 0.569999993,
+    "flex": 1.0,
+    "flutter": 0.649999976,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 7897,
+   "faces": 6064
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lining",
+   "file": "5-2-59_lining.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lining", "2d2a29", "514d4a"]
+   ]
+  },
+  {
+   "name": "olive",
+   "file": "5-2-59_olive.png",
+   "fabric": ".",
+   "colors": [
+    [0, "olive", "636149", "908d75"]
+   ]
+  }
+ ]
+}

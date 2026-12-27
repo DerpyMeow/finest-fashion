@@ -126,8 +126,41 @@ def single(lib,ident):
     # The mod knows pictures of one cloth and of sixteen places. More than one always takes sixteen.
     full,side,at,facts=sheet(lib,key,[dict(name=c.name,of=[[ident,c.name]]) for c in a.cloths],4);slot=TYPES[a.kind]['slot'];out=[];lines=['outfit '+key]
     for p in a.panels:
-        on,off=bits(p.when);out.append(dict(bone=p.bone,effect=p.effect,on=on,off=off,alpha=p.alpha,motion=p.motion,v=placed(a,ident,p,side,at),f=p.faces));lines.append(f'p {len(out)-1} {slot} {p.name}')
+        on,off=bits(p.when);out.append(dict(bone=p.bone,effect=p.effect,on=on|HABIT.get(slot,0),off=off,alpha=p.alpha,motion=p.motion,v=placed(a,ident,p,side,at),f=p.faces));lines.append(f'p {len(out)-1} {slot} {p.name}')
     return write_container(dict(replace=0,defaults=2,style=0),out),full,letters(facts,side),lines+swatches(facts)
+HABIT={'gloves':4,'headwear':16,'veil':16,'earrings':32,'necklace':32,'stole':8,'handpiece':8,'jacket':8}
+def exclusive(lib,p,alone,whole):
+    """The assets only this preset wears, with the switches of their form: [(asset, on, off)]. What finds no place among sixteen cloths stays in a file of its own.
+    A place takes all its forms from one file. Forms that no other outfit has together are therefore put in as well. whole: the forms every planned outfit has."""
+    out=[];seen=[];mark={'grand':(1,0),'day':(0,1),'style1':(2,0),'style0':(0,2),'gloved':(4,0),'bare':(0,4)}
+    for kind,forms in sorted(p['wears'].items(),key=lambda x:order(x[0])):
+        if not all(i in alone for i in forms.values()) and (len(set(forms.values()))<2 or (kind,forms) in whole):continue
+        more=list(seen)
+        for i in dict.fromkeys(forms.values()):more+=[c.pixels for c in lib.get(i).cloths if not any(c.pixels.shape==q.shape and np.array_equal(c.pixels,q) for q in more)]
+        if len(more)>16:continue
+        seen=more
+        for form,ident in forms.items():
+            on=off=0
+            for part in form.split('_'):a,b=mark.get(part,(0,0));on|=a;off|=b
+            out.append((ident,on|HABIT.get(TYPES[kind]['slot'],0),off))
+    return out
+def partly(lib,p,worn):
+    """The file of a preset without a plan: only what no other outfit wears. The mod takes the rest from the files of the others."""
+    key=p['id'];cloths=[]
+    for ident in dict.fromkeys(i for i,_,_ in worn):
+        for c in lib.get(ident).cloths:
+            same=next((d for d in cloths if d['x'].pixels.shape==c.pixels.shape and np.array_equal(d['x'].pixels,c.pixels)),None)
+            if same:same['of'].append([ident,c.name])
+            else:cloths.append(dict(name=c.name,x=c,of=[[ident,c.name]]))
+    for n in{c['name'] for c in cloths}:
+        # Two different cloths may have the same name in two assets.
+        for i,c in enumerate([c for c in cloths if c['name']==n][1:],2):c['name']=f'{n}{i}'
+    full,side,at,facts=sheet(lib,key,cloths,4);out=[];lines=['outfit '+key+' partial']
+    for ident,on,off in worn:
+        a=lib.get(ident)
+        for q in a.panels:
+            x,y=bits(q.when);out.append(dict(bone=q.bone,effect=q.effect,on=on|x,off=off|y,alpha=q.alpha,motion=q.motion,v=placed(a,ident,q,side,at),f=q.faces));lines.append(f"p {len(out)-1} {TYPES[a.kind]['slot']} {q.name}")
+    return write_container(dict(replace=0,defaults=p['defaults'],style=0),out),full,letters(facts,side),lines+swatches(facts)
 def key_of(ident):return 'a'+ident.replace('-','_')
 def build(lib=None,only=None,pending=False):
     """name in the JAR -> bytes, with meshes still unpacked, and the contents by outfit for the racks of the salon.
@@ -150,6 +183,13 @@ def build(lib=None,only=None,pending=False):
     planned={*ids,'renewal','vespers','crimson','figure','handbags'};plans=[json.loads(f.read_text(encoding='utf8')) for f in ASSEMBLY.glob('*.json') if f.stem in planned];inside={h[0] for d in plans for x in d.get('panels',[])+d.get('meshes',[]) for h in x.get('of',())}|{i for p in order_ if p['id'] in planned or p['id'] in('violet','crimson') for f in p['wears'].values() for i in f.values() if i not in lib.pending}
     alone=[k for k in lib.live() if k not in inside and lib.assets[k]['source'] not in('hosiery','nails','handbag','body')]
     if only is not None:alone=[]
+    many={i for i in alone if sum(i in f.values() for q in order_ for f in q['wears'].values())>1};habits={};whole=[(k,f) for q in order_ if q['id'] in planned or q['id'] in('violet','crimson') for k,f in q['wears'].items()]
+    for p in order_:
+        if p['id'] in planned or p['id'] in('violet','crimson') or not alone:continue
+        worn=exclusive(lib,p,[i for i in alone if i not in many],whole)
+        if not worn:continue
+        data,full,l,li=partly(lib,p,worn);n=p['id'];files[W+n+'.bin']=data;files[W+n+'.png']=full;letters_.append(f'{l} {n}');lines+=li;content[n]=(data,full);taken={i for i,_,_ in worn};alone=[i for i in alone if i not in taken]
+        habits[n]={t for i in taken for t in lib.get(i).facts.get('traits',[])}
     for ident in alone:
         data,full,l,li=single(lib,ident);n=key_of(ident);files[W+n+'.bin']=data;files[W+n+'.png']=full;letters_.append(f'{l} {n}');lines+=li
     for n in('figure','handbags'):data,full,l,li=made[n];files[W+n+'.bin']=data;files[W+n+'.png']=full;letters_.append(f'{l} {n}');lines+=li
@@ -158,7 +198,7 @@ def build(lib=None,only=None,pending=False):
         a,ident,q=shared(lib,x,'renewal');out.append(dict(bone=q.bone,effect=q.effect,on=x['on'],off=x['off'],alpha=q.alpha,motion=q.motion,v=to_atlas(q.vertices,lib.seat(ident)[q.cloth],4),f=q.faces));li.append(f"p {len(out)-1} {x['place']} {x['name']}")
     files[W+'renewal.bin']=write_container(r['head'],out);lines+=li
     files[W+'index.txt']=''.join(n+'\n' for n in ids).encode();files[W+'surfaces.txt']=''.join(l+'\n' for l in letters_).encode();files[W+'components.txt']=('\n'.join(lines)+'\n').encode()
-    files[W+'presets.txt']=''.join('|'.join([p['id'],str(p['person']),p['title'],str(p['defaults']),*p['hair'],p['mood'],' '.join(p.get('traits',[]))])+'\n' for p in order_).encode()
+    files[W+'presets.txt']=''.join('|'.join([p['id'],str(p['person']),p['title'],str(p['defaults']),*p['hair'],p['mood'],' '.join(dict.fromkeys([*p.get('traits',[]),*sorted(habits.get(p['id'],()))]))])+'\n' for p in order_).encode()
     rows=[]
     for p in order_:
         for kind,forms in sorted(p['wears'].items(),key=lambda x:order(x[0])):

@@ -1,0 +1,101 @@
+{
+ "id": "5-4-25-1",
+ "name": "Sage Hip Drape",
+ "type": "drapery",
+ "place": "drapery",
+ "panels": [
+  {
+   "name": "drape",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 21544,
+   "faces": 19008
+  },
+  {
+   "name": "hipknot",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 1234,
+   "faces": 901
+  }
+ ],
+ "cloths": [
+  {
+   "name": "sage",
+   "file": "5-4-25-1_sage.png",
+   "fabric": ".",
+   "colors": [
+    [0, "sage", "86826b", "b4b096"]
+   ]
+  },
+  {
+   "name": "trim",
+   "file": "5-4-25-1_trim.png",
+   "fabric": "s",
+   "colors": [
+    [0, "trim", "7e7d4d", "b0af78"]
+   ]
+  },
+  {
+   "name": "brocade",
+   "file": "5-4-25-1_brocade.png",
+   "fabric": "t",
+   "colors": [
+    [0, "brocade", "a8a286", "cfc7aa"]
+   ]
+  },
+  {
+   "name": "frill",
+   "file": "5-4-25-1_frill.png",
+   "fabric": ".",
+   "colors": [
+    [0, "frill", "d9d3c6", "f9f6ee"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-4-25-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [0, "cloths", "bfb49c", "fcf9ed"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-4-25-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "b59a6c", "e3cfa3"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "2a2828", "8a8581"],
+    [103, "trims_4", "2a2828", "8a8581"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "5-4-25-1_petals.png",
+   "fabric": ".",
+   "colors": [
+    [0, "petals", "4a503c", "f3ebd9"]
+   ]
+  }
+ ]
+}

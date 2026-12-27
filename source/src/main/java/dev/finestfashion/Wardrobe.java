@@ -61,6 +61,8 @@ final class Wardrobe {
     Part rope;
     /** The handbag, if one is carried. It is drawn by Purse and never one of the parts. */
     Part[] purse;
+    /** The umbrella, drawn by Parasol. */
+    Part[] parasol;
     boolean capelet;
     Part[] parts;
     final RenderType solid,transparent;
@@ -83,7 +85,7 @@ final class Wardrobe {
         boolean wrap;
         /** A gloved hand knows the cloth of its glove. */
         Catalog.Cloth palm;
-        /** Which piece of a handbag it is. */
+        /** Which piece of a handbag or an umbrella it is. */
         int limb;
         /** Part of a visor. It turns round the temples. */
         boolean hinge;
@@ -133,7 +135,7 @@ final class Wardrobe {
     Wardrobe(String id){
         this.id=id;
         winter="winter".equals(id);slim="accused".equals(id);empress="empress".equals(id);paired="couturiere".equals(id);
-        waves="porcelain".equals(id);styled=STYLED.contains(id);coat=COATS.contains(id);gala=coat||GOWNS.contains(id);close=Couturier.SLENDER.contains(id);cut=Couturier.COLUMNS.contains(id)?Couturier.HEELS.get(id):0;bouquet=BOUQUETS.contains(id);coat|=bouquet;
+        waves="porcelain".equals(id);styled=STYLED.contains(id);coat=COATS.contains(id);gala=coat||GOWNS.contains(id);close=Couturier.CLOSE.contains(id);cut=Couturier.COLUMNS.contains(id)?Couturier.HEELS.get(id):0;bouquet=BOUQUETS.contains(id);coat|=bouquet;
         if(!id.matches("[a-z][a-z0-9_]{0,39}"))throw new IllegalArgumentException(id);
         try(var in=new DataInputStream(read(id+".bin"))){
             int format=in.readInt();if(format!=0x52573031&&format!=0x52573032)throw new IOException("Invalid data for "+id);
@@ -159,11 +161,11 @@ final class Wardrobe {
         for(Part p:parts)if(p.alpha)sheet.sheer(p.mesh);
         solid=sheet.solid;transparent=sheet.glass;
         var panels=Catalog.entry(id).panels;
-        for(int i=0;i<parts.length;i++){parts[i].cloth=parts[i].alpha?transparent:solid;if(i<panels.size()){parts[i].component=panels.get(i).slot();parts[i].open=panels.get(i).piece().contains("_net");}}
+        for(int i=0;i<parts.length;i++){parts[i].cloth=parts[i].alpha?transparent:solid;if(i<panels.size()){parts[i].component=panels.get(i).slot();parts[i].open=panels.get(i).piece().contains("_net");if(parts[i].component.equals("umbrella"))parts[i].limb=Parasol.LIMBS.indexOf(panels.get(i).piece());}}
     }
     /** The same outfit for another figure. Meshes and pictures are shared, motion and switches are not. */
     private Wardrobe(Wardrobe w){
-        purse=w.purse;close=w.close;build=w.build;cut=w.cut;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;bouquet=w.bouquet;
+        purse=w.purse;parasol=w.parasol;close=w.close;build=w.build;cut=w.cut;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;bouquet=w.bouquet;
         composed=w.composed;lace=w.lace;stoleCloth=w.stoleCloth;stoleMesh=w.stoleMesh;capelet=w.capelet;solid=w.solid;transparent=w.transparent;largest=w.largest;
         parts=new Part[w.parts.length];Part cord=null;
         for(int i=0;i<parts.length;i++){parts[i]=new Part(w.parts[i],w.parts[i].mesh,w.parts[i].cloth,false);if(w.parts[i]==w.rope)cord=parts[i];}

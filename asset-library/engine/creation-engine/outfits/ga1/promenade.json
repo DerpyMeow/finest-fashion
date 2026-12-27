@@ -1,0 +1,471 @@
+{
+ "id": "promenade",
+ "recipe": "outfits/ga1/promenade.json",
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#f7e5dc"
+  },
+  "cotton": {
+   "kind": "at_cloth",
+   "color": "#e8e0cd",
+   "deep": "#a89d86",
+   "lit": "#fdf9ee",
+   "shadow": "#8c826d"
+  },
+  "sage": {
+   "kind": "at_cloth",
+   "color": "#8d8971",
+   "deep": "#55523f",
+   "lit": "#b9b59b",
+   "shadow": "#3f3d2f"
+  },
+  "trim": {
+   "kind": "at_cloth",
+   "color": "#858451",
+   "deep": "#4b4a29",
+   "lit": "#b5b47d",
+   "shadow": "#36351c"
+  },
+  "brocade": {
+   "kind": "nd_damask_vine",
+   "color": "#9c967b",
+   "petal": "#b7af92",
+   "lit": "#cfc7aa"
+  },
+  "insertion": {
+   "kind": "nd_lace_vine",
+   "color": "#cdbf9f",
+   "deep": "#93835f",
+   "lit": "#f3ead2",
+   "style": "point"
+  },
+  "frill": {
+   "kind": "nd_lace_vine",
+   "color": "#f1eadb",
+   "deep": "#c0b59d",
+   "lit": "#fffdf6",
+   "style": "chantilly"
+  },
+  "straw": {
+   "kind": "rc_straw",
+   "color": "#ece2c9"
+  },
+  "tulle": {
+   "kind": "organza",
+   "color": "#efe8d8",
+   "opacity": 0.4
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#31352b",
+     "deep": "#14160f",
+     "lit": "#5f6655",
+     "shadow": "#0b0c08"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#d4c8ac",
+     "deep": "#93876a",
+     "lit": "#f1e8d2",
+     "shadow": "#786d53"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#eee6d4",
+     "deep": "#b1a68e",
+     "lit": "#fffcf2",
+     "shadow": "#968b74"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b59a6c",
+     "deep": "#64502e",
+     "lit": "#ecd9ae"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2c2a2a",
+     "lit": "#b9b2ac"
+    }
+   ]
+  },
+  "petals": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_petal",
+     "color": "#f0e6cf",
+     "deep": "#bfae8b",
+     "lit": "#fffaf0",
+     "accent": "#6d7350"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#5c6350",
+     "deep": "#2c3024",
+     "lit": "#8f977c",
+     "accent": "#3c4331"
+    }
+   ]
+  },
+  "wine": {
+   "kind": "at_hair",
+   "color": "#3a2a22",
+   "deep": "#1b120d",
+   "lit": "#7a5d49"
+  },
+  "berry": {
+   "kind": "at_hair",
+   "color": "#463329",
+   "deep": "#231811",
+   "lit": "#8c6b54"
+  }
+ },
+ "profiles": {
+  "sidecurl": [
+   0.88,
+   0.214,
+   0.57,
+   0.66,
+   0.6
+  ],
+  "gala": [
+   1.18,
+   0.205,
+   0.6,
+   0.86,
+   0.34
+  ]
+ },
+ "surfaces": {
+  "cotton": "linen",
+  "sage": "linen",
+  "brocade": "silk"
+ },
+ "assets": {
+  "hair": {
+   "type": "1-3",
+   "name": "Brown Low Promenade Knot",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "promenade",
+     "part": "crown",
+     "bone": "head"
+    },
+    {
+     "id": "nape",
+     "kind": "promenade",
+     "part": "nape",
+     "bone": "head"
+    },
+    {
+     "id": "knot",
+     "kind": "promenade",
+     "part": "knot",
+     "bone": "head"
+    },
+    {
+     "id": "wisps",
+     "kind": "promenade",
+     "part": "wisps",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -2.6,
+      2.6
+     ]
+    }
+   ]
+  },
+  "hat": {
+   "type": "2-1",
+   "name": "Cream Promenade Hat",
+   "pieces": [
+    {
+     "id": "hat",
+     "kind": "promenade",
+     "part": "hat",
+     "bone": "head"
+    },
+    {
+     "id": "puffs",
+     "kind": "promenade",
+     "part": "puffs",
+     "bone": "head"
+    }
+   ]
+  },
+  "veil": {
+   "type": "2-2",
+   "name": "Ivory Tulle Hat Tail",
+   "pieces": [
+    {
+     "id": "tail",
+     "kind": "promenade",
+     "part": "tail",
+     "bone": "hair",
+     "motion": "organza",
+     "span": [
+      -7.5,
+      7.5
+     ]
+    }
+   ]
+  },
+  "bodice": {
+   "type": "3-1",
+   "name": "Ivory Pin-Tucked Blouse",
+   "pieces": [
+    {
+     "id": "shoulders",
+     "kind": "promenade",
+     "part": "skin",
+     "bone": "body"
+    },
+    {
+     "id": "bodice",
+     "kind": "promenade",
+     "part": "bodice",
+     "bone": "body"
+    }
+   ]
+  },
+  "collar": {
+   "type": "3-2",
+   "name": "Ivory Frilled Standing Collar",
+   "pieces": [
+    {
+     "id": "collar",
+     "kind": "promenade",
+     "part": "collar",
+     "bone": "body"
+    }
+   ]
+  },
+  "throat": {
+   "type": "3-5",
+   "name": "Cream Throat Flower and Brooch",
+   "pieces": [
+    {
+     "id": "throat",
+     "kind": "promenade",
+     "part": "throat",
+     "bone": "body"
+    }
+   ]
+  },
+  "waist": {
+   "type": "3-4",
+   "name": "Sage Brocade Corset",
+   "pieces": [
+    {
+     "id": "waist",
+     "kind": "promenade",
+     "part": "waist",
+     "bone": "body"
+    }
+   ]
+  },
+  "sleeves": {
+   "type": "4-1",
+   "name": "Ivory Gathered Blouse Sleeves",
+   "pieces": [
+    {
+     "id": "left_shoulder",
+     "kind": "promenade",
+     "part": "shoulder",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "left_bare",
+     "kind": "promenade",
+     "part": "bare",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "left_sleeve",
+     "kind": "promenade",
+     "part": "sleeve",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "right_shoulder",
+     "kind": "promenade",
+     "part": "shoulder",
+     "bone": "right",
+     "side": -1
+    },
+    {
+     "id": "right_bare",
+     "kind": "promenade",
+     "part": "bare",
+     "bone": "right",
+     "side": -1
+    },
+    {
+     "id": "right_sleeve",
+     "kind": "promenade",
+     "part": "sleeve",
+     "bone": "right",
+     "side": -1
+    }
+   ]
+  },
+  "under_day": {
+   "type": "5-1",
+   "form": "day",
+   "name": "Ivory Promenade Underskirt",
+   "pieces": [
+    {
+     "id": "under",
+     "kind": "promenade",
+     "part": "under",
+     "bone": "skirt",
+     "grand": 0,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  },
+  "skirt_day": {
+   "type": "5-2",
+   "form": "day",
+   "name": "Ivory Promenade Skirt",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "promenade",
+     "part": "skirt",
+     "bone": "skirt",
+     "grand": 0,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  },
+  "drape_day": {
+   "type": "5-4",
+   "form": "day",
+   "name": "Sage Hip Drape",
+   "pieces": [
+    {
+     "id": "drape",
+     "kind": "promenade",
+     "part": "drape",
+     "bone": "overskirt",
+     "grand": 0,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    },
+    {
+     "id": "hipknot",
+     "kind": "promenade",
+     "part": "hipknot",
+     "bone": "overskirt",
+     "grand": 0,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  },
+  "under_grand": {
+   "type": "5-1",
+   "form": "grand",
+   "name": "Ivory Promenade Underskirt with Sweep",
+   "pieces": [
+    {
+     "id": "under",
+     "kind": "promenade",
+     "part": "under",
+     "bone": "skirt",
+     "grand": 1,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  },
+  "skirt_grand": {
+   "type": "5-2",
+   "form": "grand",
+   "name": "Ivory Promenade Skirt with Sweep",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "promenade",
+     "part": "skirt",
+     "bone": "skirt",
+     "grand": 1,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  },
+  "drape_grand": {
+   "type": "5-4",
+   "form": "grand",
+   "name": "Sage Hip Drape with Sweep",
+   "pieces": [
+    {
+     "id": "drape",
+     "kind": "promenade",
+     "part": "drape",
+     "bone": "overskirt",
+     "grand": 1,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    },
+    {
+     "id": "hipknot",
+     "kind": "promenade",
+     "part": "hipknot",
+     "bone": "overskirt",
+     "grand": 1,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  }
+ }
+}

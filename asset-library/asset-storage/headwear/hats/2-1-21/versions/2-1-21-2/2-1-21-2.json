@@ -1,0 +1,93 @@
+{
+ "id": "2-1-21-2",
+ "name": "Cream Promenade Hat",
+ "type": "hats",
+ "place": "headwear",
+ "panels": [
+  {
+   "name": "hat",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5375,
+   "faces": 4101
+  },
+  {
+   "name": "puffs",
+   "bone": "head",
+   "see_through": true,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 630,
+   "faces": 504
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cotton",
+   "file": "2-1-21-2_cotton.png",
+   "fabric": ".",
+   "colors": [
+    [0, "cotton", "ded6c3", "fcf8eb"]
+   ]
+  },
+  {
+   "name": "straw",
+   "file": "2-1-21-2_straw.png",
+   "fabric": ".",
+   "colors": [
+    [0, "straw", "e7ddc5", "fffae0"]
+   ]
+  },
+  {
+   "name": "tulle",
+   "file": "2-1-21-2_tulle.png",
+   "fabric": "o",
+   "colors": [
+    [0, "tulle", "e2dccc", "fffff9"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "2-1-21-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [0, "cloths", "bfb49c", "fcf9ed"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-21-2_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "b59a6c", "e3cfa3"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "2a2828", "8a8581"],
+    [103, "trims_4", "2a2828", "8a8581"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "2-1-21-2_petals.png",
+   "fabric": ".",
+   "colors": [
+    [0, "petals", "4a503c", "f3ebd9"]
+   ]
+  }
+ ]
+}

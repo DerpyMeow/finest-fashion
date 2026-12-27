@@ -1,0 +1,123 @@
+{
+ "id": "8-4-1",
+ "name": "Ivory Lace Parasol",
+ "type": "umbrella",
+ "place": "umbrella",
+ "version": 1,
+ "panels": [
+  {
+   "name": "stick",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1248,
+   "faces": 980
+  },
+  {
+   "name": "open",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8922,
+   "faces": 6484
+  },
+  {
+   "name": "closed",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8922,
+   "faces": 6484
+  },
+  {
+   "name": "tie",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 667,
+   "faces": 476
+  }
+ ],
+ "cloths": [
+  {
+   "name": "canopy",
+   "file": "8-4-1_canopy.png",
+   "fabric": "t",
+   "colors": [
+    [0, "canopy", "e5dfd2", "fefcf5"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "8-4-1_lace.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lace", "e2dfd6", "f9f8f6"]
+   ]
+  },
+  {
+   "name": "frill",
+   "file": "8-4-1_frill.png",
+   "fabric": ".",
+   "colors": [
+    [0, "frill", "eeeae0", "fffffd"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "8-4-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "e6dccc", "fefaef"]
+   ]
+  },
+  {
+   "name": "handle",
+   "file": "8-4-1_handle.png",
+   "fabric": "l",
+   "colors": [
+    [0, "handle", "d5c9ad", "f5edd9"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "8-4-1_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "b8b4ab", "eae7e0"]
+   ]
+  }
+ ]
+}

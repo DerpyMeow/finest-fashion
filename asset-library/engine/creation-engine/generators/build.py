@@ -11,7 +11,7 @@ from .surfaces import letters
 ROOT=Path(__file__).resolve().parents[1]
 REPO=ROOT.parents[2]
 BASE=ROOT/'baseline/Rudbeckia-VV1.4-Forge-1.20.1.jar'
-BONES=dict(face=0,head=1,body=2,left=3,right=4,skirt=5,fringe=6,hair=7,overskirt=8,capelet=9,boots=12,fan=16,handle=17,rope=18,hood=19)
+BONES=dict(face=0,head=1,body=2,left=3,right=4,skirt=5,fringe=6,hair=7,overskirt=8,capelet=9,boots=12,fan=16,handle=17,rope=18,hood=19,handbag=20,umbrella=21)
 # 64 is the fan, which is no part of a recipe's defaults. extra is one more optional piece of an outfit.
 FLAGS=dict(grand=1,hair=2,gloves=4,outer=8,hat=16,veil=32,extra=128)
 # Couture entries read the same mask byte as two three-way selectors and four accessories.

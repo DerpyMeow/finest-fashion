@@ -1,0 +1,51 @@
+{
+ "id": "4-1-31",
+ "name": "Charcoal Jersey Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1505,
+   "faces": 1292
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1505,
+   "faces": 1292
+  }
+ ],
+ "cloths": [
+  {
+   "name": "jersey",
+   "file": "4-1-31_jersey.png",
+   "fabric": ".",
+   "colors": [
+    [0, "jersey", "39393b", "5b5c5f"]
+   ]
+  }
+ ]
+}

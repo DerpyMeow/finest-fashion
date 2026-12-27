@@ -195,7 +195,7 @@ def main():
         for q in a.panels:say(f'  panel {q.name:22} on {BONE_NAMES[q.bone]:9} {len(q.faces):6} quads{"  see-through" if q.alpha else ""}{"  worn "+str(q.when) if q.when else ""}')
         for q in a.cloths:say(f'  cloth {q.name:22} fabric {q.fabric}  {q.pixels.shape[1]} pixels')
     elif c=='new':
-        k=kind_of(w[0]);n=r['next'][k];i=f'{k}-{n}'
+        k=kind_of(w[0]);n=r['next'].setdefault(k,1);i=f'{k}-{n}'
         if any(parse(j)[0]==k and e['name']==w[1] and e['status']!='unintegrated' for j,e in A.items()):stop(f'There is already a {TYPES[k]["type"]} called {w[1]}')
         r['next'][k]=n+1;A[i]=dict(name=w[1],version=0,status='pending',source=TYPES[k]['slot'],form='',presets=[]);folder=place(i,PENDING);(folder/SPARE).mkdir(parents=True);(folder/'reproduce').mkdir()
         write_json(folder/'specific-fittings/fittings.json',dict(asset=i,rules=[],panels=[]));(folder/'reproduce/README.md').write_text(README.format(id=i,name=w[1],status='In work.'),encoding='utf8',newline='\n')

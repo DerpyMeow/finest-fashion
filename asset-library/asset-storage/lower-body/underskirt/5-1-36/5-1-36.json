@@ -1,0 +1,35 @@
+{
+ "id": "5-1-36",
+ "name": "Ivory Promenade Underskirt",
+ "type": "underskirt",
+ "place": "underskirt",
+ "version": 1,
+ "panels": [
+  {
+   "name": "under",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 748,
+   "faces": 640
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cotton",
+   "file": "5-1-36_cotton.png",
+   "fabric": ".",
+   "colors": [
+    [0, "cotton", "ded6c3", "fcf8eb"]
+   ]
+  }
+ ]
+}

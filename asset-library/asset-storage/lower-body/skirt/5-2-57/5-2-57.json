@@ -1,0 +1,43 @@
+{
+ "id": "5-2-57",
+ "name": "Ivory Promenade Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "version": 1,
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 11160,
+   "faces": 9696
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cotton",
+   "file": "5-2-57_cotton.png",
+   "fabric": ".",
+   "colors": [
+    [0, "cotton", "ded6c3", "fcf8eb"]
+   ]
+  },
+  {
+   "name": "trim",
+   "file": "5-2-57_trim.png",
+   "fabric": "s",
+   "colors": [
+    [0, "trim", "7e7d4d", "b0af78"]
+   ]
+  }
+ ]
+}

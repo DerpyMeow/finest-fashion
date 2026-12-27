@@ -1,0 +1,24 @@
+{
+ "outfit": "promenade",
+ "recipe": "outfits/ga1/promenade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "tail",
+   "kind": "promenade",
+   "part": "tail",
+   "bone": "hair",
+   "motion": "organza",
+   "span": [-7.5, 7.5]
+  }
+ ],
+ "materials": {
+  "tulle": {
+   "kind": "organza",
+   "color": "#efe8d8",
+   "opacity": 0.4
+  }
+ },
+ "profiles": {}
+}

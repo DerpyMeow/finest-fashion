@@ -32,6 +32,11 @@ final class Avatar {
     final Gait gait=new Gait();
     /** Her handbag. */
     final Purse purse=new Purse();
+    /** Her umbrella. */
+    final Parasol parasol=new Parasol();
+    /** How much a hand belongs to a bag or an umbrella, and how far it closes round it. */
+    float holds(int i){return Math.max(purse.holds[i],parasol.holds[i]);}
+    float clasps(int i){return Math.max(purse.clasps[i],parasol.clasps[i]);}
     Object last;
     /** Where the palms are and how they are turned, in the space of the figure, for figures that show things in their hands. */
     org.joml.Matrix4f[] palms;

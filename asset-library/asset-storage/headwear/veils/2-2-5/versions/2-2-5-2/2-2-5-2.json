@@ -1,0 +1,34 @@
+{
+ "id": "2-2-5-2",
+ "name": "Ivory Tulle Hat Tail",
+ "type": "veils",
+ "place": "veil",
+ "panels": [
+  {
+   "name": "tail",
+   "bone": "hair",
+   "see_through": true,
+   "motion": {
+    "mass": 0.639999986,
+    "stiffness": 0.189999998,
+    "drag": 0.569999993,
+    "flex": 1.230000019,
+    "flutter": 1.100000024,
+    "start": -7.5,
+    "end": 7.5
+   },
+   "vertices": 4292,
+   "faces": 4032
+  }
+ ],
+ "cloths": [
+  {
+   "name": "tulle",
+   "file": "2-2-5-2_tulle.png",
+   "fabric": "o",
+   "colors": [
+    [0, "tulle", "e2dccc", "fffff9"]
+   ]
+  }
+ ]
+}

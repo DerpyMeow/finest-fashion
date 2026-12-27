@@ -1,0 +1,74 @@
+{
+ "id": "1-3-40-1",
+ "name": "Auburn Smooth Court Coil",
+ "type": "hair",
+ "place": "hair",
+ "panels": [
+  {
+   "name": "crown",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 10442,
+   "faces": 8917
+  },
+  {
+   "name": "coil",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3756,
+   "faces": 3194
+  },
+  {
+   "name": "sidelocks",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -3.0,
+    "end": 1.5
+   },
+   "vertices": 936,
+   "faces": 800
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wineh",
+   "file": "1-3-40-1_wineh.png",
+   "fabric": "h",
+   "colors": [
+    [0, "wineh", "441a15", "682d23"]
+   ]
+  },
+  {
+   "name": "berry",
+   "file": "1-3-40-1_berry.png",
+   "fabric": "h",
+   "colors": [
+    [0, "berry", "52221a", "79392b"]
+   ]
+  }
+ ]
+}

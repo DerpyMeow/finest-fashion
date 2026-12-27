@@ -49,8 +49,8 @@ final class Gait {
     /** Whether there is a wide skirt to carry. Everything else runs with arms that swing. */
     static boolean carries(Look l){return l!=null&&style(l).spread>=.2f;}
     private static Style style(Look l){
-        Style s=style(l.moves());String skirt=l.source("skirt");if(skirt==null&&l.base!=null&&!Couturier.SLENDER.contains(l.moves()))return new Style(s.weight,0,0,s.ruffle,s.train,s.lean,s.stride,s.arms,s.clasp,s.sway,s.hair);
-        if(skirt==null||Couturier.SLENDER.contains(skirt)==Couturier.SLENDER.contains(l.moves()))return s;
+        Style s=style(l.moves());String skirt=l.source("skirt");if(skirt==null&&l.base!=null&&!Couturier.CLOSE.contains(l.moves()))return new Style(s.weight,0,0,s.ruffle,s.train,s.lean,s.stride,s.arms,s.clasp,s.sway,s.hair);
+        if(skirt==null||Couturier.CLOSE.contains(skirt)==Couturier.CLOSE.contains(l.moves()))return s;
         Style k=style(skirt);return new Style(k.weight,k.spread,k.lift,k.ruffle,k.train,s.lean,min(s.stride,k.stride),s.arms,s.clasp,s.sway,s.hair);
     }
 
@@ -89,7 +89,7 @@ final class Gait {
         oldVisor=visor;
         boolean closed=l!=null&&(l.visor==1||l.visor==2&&calm<100);
         visor=max(0,min(1,visor+(closed?.13f:-.11f)));
-        serve();advance(who,l);a.purse.tick(a);a.motion.runway=l!=null&&Atelier.on&&l.sprint==0;
+        serve();advance(who,l);a.parasol.tick(a);a.purse.tick(a);a.motion.runway=l!=null&&Atelier.on&&l.sprint==0;
     }
     private float keepX,keepY,keepZ;
     /** Holds an arm of the model with its small change, for the arm itself and for the thing in its hand. */
@@ -208,7 +208,7 @@ final class Gait {
     private void hand(float w,float x,float y,float z,float out,float behind){sumX+=w*x;sumY+=w*y;sumZ+=w*z;sumP+=w*out;sumB+=w*behind;sumW+=w;}
 
     void sample(Avatar a,float f,float time){
-        f=max(0,min(1,f));this.time=time;part=f;a.purse.sample(a,f);Look l=a.look;Actor who=a.actor;
+        f=max(0,min(1,f));this.time=time;part=f;a.purse.sample(a,f);a.parasol.sample(a,f);Look l=a.look;Actor who=a.actor;
         float[] w=new float[STATES];float all=0;for(int i=0;i<STATES;i++){w[i]=ease(mix(was[i],now[i],f));all+=w[i];}
         float jolt=mix(oldDip,dip,f);
         if(l==null||!Atelier.on||pose==0&&all<=0){still();return;}
@@ -297,13 +297,13 @@ final class Gait {
         for(int i=0;i<2;i++)spread[i]*=s.spread;
         // Nobody holds a skirt that does not reach out. High heels lift the whole figure, so the knees stay as they are.
         if(s.spread<.2f)for(int i=0;i<2;i++)hold2[i]=0;else hold2[0]=hold2[1]=1;
-        lift(a);if(pose==0)a.purse.hands(a,this,f);
+        lift(a);if(pose==0){a.purse.hands(a,this,f);a.parasol.hands(a,this,f);}
         q.rotationYXZ(yawing,pitch,roll);inverse.set(q).conjugate();
         for(int i=0;i<2;i++){
-            pinch[i]=(1-a.purse.holds[i])*hold2[i]*hold[i]*max(run*pc,.25f*bow);at.set(hx[i],hy[i]-HIP,hz[i]);q.transform(at);
+            pinch[i]=(1-a.holds(i))*hold2[i]*hold[i]*max(run*pc,.25f*bow);at.set(hx[i],hy[i]-HIP,hz[i]);q.transform(at);
             gripX[i]=at.x+px;gripY[i]=at.y+HIP+py;gripZ[i]=at.z+pz;
         }
-        if(pose!=0){figure(body);a.purse.hands(a,this,f);lift(a);q.rotationYXZ(yawing,pitch,roll);}
+        if(pose!=0){figure(body);{a.purse.hands(a,this,f);a.parasol.hands(a,this,f);}lift(a);q.rotationYXZ(yawing,pitch,roll);}
     }
     /** How far a hand that holds nothing is closed. */
     final float[] loose=new float[2];

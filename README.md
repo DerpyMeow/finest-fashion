@@ -2,7 +2,7 @@
 
 **A wardrobe of fine gowns for Minecraft Java 1.20.1.**
 
-Finest Fashion turns your player into an elegantly dressed manhwa lady. She keeps the square head of Minecraft and wears everything else a court could wish for: brocade and tulle, trains and bustles, fur, pearls, opera gloves and towering hats. There are twenty-two detailed outfits for five characters, five handbags, a dressing salon with its own stylist where you combine and dye everything, armor that is cut to fit every gown, and wooden mannequins that display your looks.
+Finest Fashion turns your player into an elegantly dressed manhwa lady. She keeps the square head of Minecraft and wears everything else a court could wish for: brocade and tulle, trains and bustles, fur, pearls, opera gloves and towering hats. There are twenty-five detailed outfits for five characters, five handbags, a lace parasol, a dressing salon with its own stylist where you combine and dye everything, armor that is cut to fit every gown, and wooden mannequins that display your looks.
 
 She is no costume on a stiff figure. She walks, runs, turns, crouches, swims, glides and rides with you, and her skirts, sleeves and hair follow. It is best seen in third person (**F5**). In first person your hand wears the matching sleeve, glove or gauntlet.
 
@@ -32,6 +32,14 @@ Every outfit has its own cut, its own cloth, its own jewelry and its own way of 
 | **Nocturne Brocade** | Seraphina | High-necked black satin with silver damask panels and forearms, gathered sleeves, a bustle and a large patterned bow at one side |
 | **Verdant Estate** | Rudbeckia | Green country jacket over a ruffled ivory jabot and pleated skirt, with a laced brown corset and striped hip bows |
 | **Rosewood Mourning** | Isolde | Blue-black silk with antique lace, dark roses and dusty pink sashes, and a wide bonnet lined in rose |
+| **Scarlet Regent** | Seraphina | Ruby velvet court gown with a pleated ivory collar that stands open behind the head, gold-bordered hip drapes over striped panels, petal shoulders, a padded red headdress and black gloves |
+
+### Town and promenade
+
+| Outfit | Character | Look |
+|---|---|---|
+| **Ivory Promenade** | Isolde | Ivory walking dress with a pleated front and full sleeves, a sage brocade corset and swept overskirt, a cascade of ribbons at one hip and a straw hat with flowers and a long veil |
+| **Mayfair Check** | Isolde | A short outfit for town: cropped double-breasted jacket in black and sand check, pleated olive skirt, bare legs or stockings, soft suede ankle boots and long loose curls |
 
 ### Winter
 
@@ -65,7 +73,7 @@ Press **O**. You stand in a tall atelier with arched windows, racks of gowns, a 
 **Making it yours**
 
 - **See what you wear** in five groups: Look, Head, Gown, Extras and Armor. Choose a piece, and its styles, colors and fit open on a page of their own.
-- **Combine** pieces of any outfit: hair, hats, veils, jewelry, bodices, collars, sleeves, every layer of the skirt, drapes, bows, gloves, stoles, fans, shoes, stockings and handbags. Hair, layers and armor are fitted to each other, and a comb or a bow keeps its place on a style it was never made for.
+- **Combine** pieces of any outfit: hair, hats, veils, jewelry, bodices, collars, sleeves, every layer of the skirt, drapes, bows, gloves, stoles, fans, shoes, stockings, handbags and umbrellas. Hair, layers and armor are fitted to each other, and a comb or a bow keeps its place on a style it was never made for.
 - **Dye** a whole family of cloth or a single one, down to highlights in the hair and nails in matte, gloss or pearl.
 - **Move, turn and resize** every piece, or let **Measure to Fit** go over the whole look. Lock a piece and it stays as it is.
 - **Undo and redo** every step. Nothing changes on your player until you press *Wear*. If something hurts you, the salon closes and keeps your draft.
@@ -95,6 +103,14 @@ Five bags from five invented houses:
 No outfit brings one, so a bag is always your own choice. Dye it, set the length of its strap, and carry it in the hand, in the crook of the arm, on the shoulder, across the body or as a clutch, on either side. It sways as she walks and goes along on horseback, in water and in the air.
 
 A hand that holds a real item always comes first, so the bag changes to the other arm. If you like, she swings the bag when you strike with an empty hand. Only the movement changes, never damage or speed.
+
+## Umbrellas
+
+**The Ivory Lace Parasol** has a domed silk canopy on ten ribs, two rows of lace with a ruffled edge, a pale wooden shaft and a ribbon that holds it when it is closed. Canopy, lace, frill, ribbon, handle and metal each take a color of their own.
+
+Carry it open over the shoulder, open above her head, or closed at her side, in either hand or simply in the free one. It leans away from tall hats and wide collars by itself, turns a little as she walks, and folds and opens rib by rib.
+
+Like the handbags it belongs to no outfit, and you find both on the page *Handheld* of the salon. A real item always comes first, then an open fan. A bag moves to the other arm to make room. She puts the parasol away to swim, climb, glide or fight, and takes it out again afterwards. It keeps off neither rain nor sun nor arrows. It is only beautiful.
 
 ## Armor made for the gown
 

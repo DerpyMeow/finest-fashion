@@ -1,0 +1,48 @@
+{
+ "outfit": "city",
+ "recipe": "outfits/ga1/city.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "crown",
+   "kind": "city",
+   "part": "crown",
+   "bone": "head"
+  },
+  {
+   "id": "framing",
+   "kind": "city",
+   "part": "framing",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [-2.6, 6.0]
+  },
+  {
+   "id": "lengths",
+   "kind": "city",
+   "part": "lengths",
+   "bone": "hair",
+   "motion": "loose",
+   "span": [-2.6, 9.0]
+  }
+ ],
+ "materials": {
+  "wine": {
+   "kind": "at_hair",
+   "color": "#33241e",
+   "deep": "#170f0c",
+   "lit": "#6f4f3f"
+  },
+  "berry": {
+   "kind": "at_hair",
+   "color": "#3f2c24",
+   "deep": "#1e1410",
+   "lit": "#86604b"
+  }
+ },
+ "profiles": {
+  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6],
+  "loose": [0.95, 0.155, 0.64, 1, 0.7]
+ }
+}

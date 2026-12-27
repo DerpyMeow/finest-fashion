@@ -1,0 +1,42 @@
+{
+ "id": "mayfaircheck",
+ "title": "Mayfair Check",
+ "character": "Isolde",
+ "person": 4,
+ "mood": "day",
+ "defaults": 42,
+ "hair": ["Loose long curls", "Low promenade knot"],
+ "wears": {
+  "1-1": {
+   "": "1-1-1"
+  },
+  "1-2": {
+   "": "1-2-4"
+  },
+  "1-3": {
+   "style1": "1-3-39",
+   "style0": "1-3-38"
+  },
+  "2-3": {
+   "": "2-3-28"
+  },
+  "3-1": {
+   "": "3-1-34"
+  },
+  "4-1": {
+   "": "4-1-31"
+  },
+  "5-2": {
+   "": "5-2-59"
+  },
+  "9-1": {
+   "": "9-1-33"
+  },
+  "6-2": {
+   "": "6-2-4"
+  }
+ },
+ "adjustments": [],
+ "traits": ["mini", "short"],
+ "notes": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving."
+}

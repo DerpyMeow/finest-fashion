@@ -1,0 +1,65 @@
+{
+ "outfit": "promenade",
+ "recipe": "outfits/ga1/promenade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shoulders",
+   "kind": "promenade",
+   "part": "skin",
+   "bone": "body"
+  },
+  {
+   "id": "bodice",
+   "kind": "promenade",
+   "part": "bodice",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#f7e5dc"
+  },
+  "cotton": {
+   "kind": "at_cloth",
+   "color": "#e8e0cd",
+   "deep": "#a89d86",
+   "lit": "#fdf9ee",
+   "shadow": "#8c826d"
+  },
+  "insertion": {
+   "kind": "nd_lace_vine",
+   "color": "#cdbf9f",
+   "deep": "#93835f",
+   "lit": "#f3ead2",
+   "style": "point"
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b59a6c",
+     "deep": "#64502e",
+     "lit": "#ecd9ae"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2c2a2a",
+     "lit": "#b9b2ac"
+    }
+   ]
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "cotton": "linen"
+ }
+}

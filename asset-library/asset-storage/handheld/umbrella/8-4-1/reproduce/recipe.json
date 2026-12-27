@@ -1,0 +1,83 @@
+{
+ "outfit": "parasol",
+ "recipe": "outfits/ga1/parasol.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "stick",
+   "kind": "parasol",
+   "part": "stick",
+   "bone": "umbrella"
+  },
+  {
+   "id": "open",
+   "kind": "parasol",
+   "part": "open",
+   "bone": "umbrella"
+  },
+  {
+   "id": "closed",
+   "kind": "parasol",
+   "part": "closed",
+   "bone": "umbrella"
+  },
+  {
+   "id": "tie",
+   "kind": "parasol",
+   "part": "tie",
+   "bone": "umbrella"
+  }
+ ],
+ "materials": {
+  "canopy": {
+   "kind": "at_cloth",
+   "color": "#eee8db",
+   "deep": "#b9ae9a",
+   "lit": "#fffdf6",
+   "shadow": "#a0947e"
+  },
+  "lace": {
+   "kind": "nd_lace_vine",
+   "color": "#f8f4ea",
+   "deep": "#cfc6b4",
+   "lit": "#ffffff",
+   "style": "point"
+  },
+  "frill": {
+   "kind": "at_cloth",
+   "color": "#f8f4ea",
+   "deep": "#c4bba8",
+   "lit": "#ffffff",
+   "shadow": "#aea48f"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#efe6d6",
+   "deep": "#b5a78f",
+   "lit": "#fffaf0",
+   "shadow": "#9c8e76"
+  },
+  "handle": {
+   "kind": "at_cloth",
+   "color": "#ddd2b7",
+   "deep": "#a5946f",
+   "lit": "#f6efdc",
+   "shadow": "#8b7a57"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#b8b4ab",
+   "deep": "#6a665e",
+   "lit": "#f4f1ea"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "canopy": "silk",
+  "ribbon": "satin",
+  "handle": "lacquer",
+  "metal": "metal",
+  "frill": "linen"
+ }
+}

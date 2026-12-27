@@ -1,0 +1,61 @@
+{
+ "id": "2-1-22-1",
+ "name": "Scarlet Padded Court Headdress",
+ "type": "hats",
+ "place": "headwear",
+ "panels": [
+  {
+   "name": "headdress",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8961,
+   "faces": 7400
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "2-1-22-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "9c1b28", "cd3e46"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "2-1-22-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [0, "cloths", "88392d", "e0c178"]
+   ]
+  },
+  {
+   "name": "silks",
+   "file": "2-1-22-1_silks.png",
+   "fabric": "s",
+   "colors": [
+    [0, "silks", "9b636b", "fdf9f7"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-22-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c49c49", "edd28e"],
+    [101, "trims_2", "881124", "da707f"],
+    [102, "trims_3", "e7e0d4", "ffffff"],
+    [103, "trims_4", "e7e0d4", "ffffff"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "3-1-33",
+ "name": "Ivory Pin-Tucked Blouse",
+ "type": "bodice",
+ "place": "bodice",
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7311,
+   "faces": 6286
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-33_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "cotton",
+   "file": "3-1-33_cotton.png",
+   "fabric": ".",
+   "colors": [
+    [0, "cotton", "ded6c3", "fcf8eb"]
+   ]
+  },
+  {
+   "name": "insertion",
+   "file": "3-1-33_insertion.png",
+   "fabric": ".",
+   "colors": [
+    [0, "insertion", "bcaf92", "e8dfc6"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-33_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "b59a6c", "e3cfa3"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "2a2828", "8a8581"],
+    [103, "trims_4", "2a2828", "8a8581"]
+   ]
+  }
+ ]
+}

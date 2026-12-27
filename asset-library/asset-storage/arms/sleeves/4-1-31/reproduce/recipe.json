@@ -1,0 +1,35 @@
+{
+ "outfit": "city",
+ "recipe": "outfits/ga1/city.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "left_sleeve",
+   "kind": "city",
+   "part": "tee",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "right_sleeve",
+   "kind": "city",
+   "part": "tee",
+   "bone": "right",
+   "side": -1
+  }
+ ],
+ "materials": {
+  "jersey": {
+   "kind": "at_cloth",
+   "color": "#3c3c3e",
+   "deep": "#232325",
+   "lit": "#5f6063",
+   "shadow": "#19191b"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "jersey": "linen"
+ }
+}

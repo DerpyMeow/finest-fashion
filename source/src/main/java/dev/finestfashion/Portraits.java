@@ -20,7 +20,7 @@ final class Portraits {
     private Portraits(){}
     static final int W=288,H=384,COLUMNS=7,ROWS=5,SIDE=2048,PAGES=4;
     /** Changes whenever pictures of older versions no longer fit. */
-    /** Height of the middle of a handbag on show. */
+    /** Height of the middle of a handbag or an umbrella on show. */
     private static final float BAG=1.0f;
     private static final String EDITION="2.1-1";
     record Cell(int texture,float u0,float v0,float u1,float v1){
@@ -37,7 +37,7 @@ final class Portraits {
     private static final Map<String,String> names=new HashMap<>();
 
     private static String key(Look l){
-        String t=Composer.key(l)+(l.on(Look.FAN)?"f"+l.pose:"")+(Purse.kind(l)==null||l.wood==3?"":"b"+l.carry+l.arm+(int)(l.strap*50+.5f));
+        String t=Composer.key(l)+(l.on(Look.FAN)?"f"+l.pose:"")+(Purse.kind(l)==null||l.wood==3?"":"b"+l.carry+l.arm+(int)(l.strap*50+.5f))+(Parasol.worn(l)?"u"+l.shade+l.grasp:"");
         return names.computeIfAbsent(t,k->{try{var b=MessageDigest.getInstance("SHA-1").digest((EDITION+k).getBytes(StandardCharsets.UTF_8));var s=new StringBuilder();for(int i=0;i<12;i++)s.append(String.format("%02x",b[i]));return s.toString();}catch(Exception e){return Integer.toHexString(k.hashCode());}});
     }
     /** The picture of a look, or null while it is still to be painted. */

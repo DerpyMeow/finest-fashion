@@ -1,0 +1,179 @@
+{
+ "id": "6-2-4",
+ "name": "Black and Sand Checked Jacket",
+ "type": "jacket",
+ "place": "jacket",
+ "version": 1,
+ "panels": [
+  {
+   "name": "shell",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 9831,
+   "faces": 8026
+  },
+  {
+   "name": "collar",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1389,
+   "faces": 1110
+  },
+  {
+   "name": "waistband",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3582,
+   "faces": 2970
+  },
+  {
+   "name": "buttons",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2952,
+   "faces": 2280
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2289,
+   "faces": 1578
+  },
+  {
+   "name": "left_cuff",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1368,
+   "faces": 1118
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2289,
+   "faces": 1578
+  },
+  {
+   "name": "right_cuff",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1368,
+   "faces": 1118
+  }
+ ],
+ "cloths": [
+  {
+   "name": "check",
+   "file": "6-2-4_check.png",
+   "fabric": ".",
+   "colors": [
+    [0, "check", "2c2c28", "c3b48b"]
+   ]
+  },
+  {
+   "name": "edge",
+   "file": "6-2-4_edge.png",
+   "fabric": ".",
+   "colors": [
+    [0, "edge", "22221f", "45453e"]
+   ]
+  },
+  {
+   "name": "rib",
+   "file": "6-2-4_rib.png",
+   "fabric": ".",
+   "colors": [
+    [0, "rib", "282925", "474942"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "6-2-4_lining.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lining", "2d2a29", "514d4a"]
+   ]
+  },
+  {
+   "name": "horn",
+   "file": "6-2-4_horn.png",
+   "fabric": "l",
+   "colors": [
+    [0, "horn", "282521", "958d80"]
+   ]
+  }
+ ]
+}

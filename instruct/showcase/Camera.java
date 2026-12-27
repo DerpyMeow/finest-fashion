@@ -22,6 +22,8 @@ import org.lwjgl.opengl.*;
  * view yaw pitch far high side   where the camera stands
  * size w h           the size that is drawn, twice the size of the picture
  * set Class field value          a setting of the mod
+ * page n piece tab   one of the pages of the salon, with everything on it
+ * act n              what she does, by the numbers in Figure. 10 sits, 11 rides, 12 swims, 13 glides
  * photo name         one picture, shortly after a blink, without a gesture, as raw RGBA from bottom to top
  * film name turn all one turn on the spot in "turn" frames, "all" frames long, sent to ffmpeg at 60 frames a second
  *
@@ -67,6 +69,10 @@ public final class Camera{
    // A whole look as it is saved, in one line.
    case "look"->{m(k("Salon"),"choose",k("Look")).invoke(mc.f_91080_,m(k("Look"),"parse",String.class,boolean.class).invoke(null,String.join(" ",java.util.Arrays.copyOfRange(a,1,a.length)),false));wait=2;dressing=true;}
    case "view"->{var v=f(k("Salon"),"now").get(null);v=f(v.getClass(),"view").get(v);String[] q={"yaw","pitch","far","high","side"};for(int i=0;i<q.length;i++){f(v.getClass(),q[i]).setFloat(v,n(a[i+1]));f(v.getClass(),"a"+q[i]).setFloat(v,n(a[i+1]));}}
+   // A page of the salon with its writing: number of the page, piece, tab. Only to look at the pages, showcase.py does not use it.
+   case "page"->{var sa=mc.f_91080_;if(f(k("Salon"),"photo").getBoolean(sa))m(k("Salon"),"develop").invoke(sa);var o=f(k("Salon"),"now").get(null);f(o.getClass(),"page").setInt(o,(int)n(a[1]));f(o.getClass(),"open").set(o,a.length>2?a[2]:"");f(o.getClass(),"part").set(o,a.length>3?a[3]:"Style");wait=70;}
+   case "act"->{int q=(int)n(a[1]);var av=f(k("Figure"),"avatar").get(figure());var ac=f(av.getClass(),"actor").get(av);String[] w={"riding","mounted","swimming","gliding"};for(int i=0;i<4;i++)f(ac.getClass(),w[i]).setBoolean(ac,q==11&&i<2||q==10&&i==0||q==12&&i==2||q==13&&i==3);
+    m(k("Salon"),"act",int.class).invoke(mc.f_91080_,q>9?0:q);wait=60;}
    case "size"->{var w=mc.m_91268_();f(w.getClass(),"f_85361_").setInt(w,(int)n(a[1]));f(w.getClass(),"f_85362_").setInt(w,(int)n(a[2]));mc.m_5741_();}
    case "set"->{var x=f(k(a[1]),a[2]);if(x.getType()==boolean.class)x.setBoolean(null,a[3].equals("true"));else x.setInt(null,(int)n(a[3]));}
    case "photo"->{age(BLINK+10);wait=6;name=a[1];all=0;}

@@ -1,0 +1,23 @@
+{
+ "outfit": "city",
+ "recipe": "outfits/ga1/city.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "earrings",
+   "kind": "city",
+   "part": "rings",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "buckle": {
+   "kind": "at_plate",
+   "color": "#8f897c",
+   "deep": "#3f3b34",
+   "lit": "#dcd7ca"
+  }
+ },
+ "profiles": {}
+}

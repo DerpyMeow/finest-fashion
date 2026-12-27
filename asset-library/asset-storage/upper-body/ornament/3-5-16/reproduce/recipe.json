@@ -1,0 +1,57 @@
+{
+ "outfit": "promenade",
+ "recipe": "outfits/ga1/promenade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "throat",
+   "kind": "promenade",
+   "part": "throat",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b59a6c",
+     "deep": "#64502e",
+     "lit": "#ecd9ae"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2c2a2a",
+     "lit": "#b9b2ac"
+    }
+   ]
+  },
+  "petals": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_petal",
+     "color": "#f0e6cf",
+     "deep": "#bfae8b",
+     "lit": "#fffaf0",
+     "accent": "#6d7350"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#5c6350",
+     "deep": "#2c3024",
+     "lit": "#8f977c",
+     "accent": "#3c4331"
+    }
+   ]
+  }
+ },
+ "profiles": {}
+}

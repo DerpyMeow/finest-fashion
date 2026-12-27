@@ -23,4 +23,6 @@ A preset is a list of asset IDs. It has no geometry of its own. `P` stands for `
 8. `python instruct/showcase/showcase.py moonlitheiress --presets` takes the six pictures, `P pages` writes the page again.
 9. Update the README of the repository, the history and the build log, then `python source/build.py`.
 
-A preset without gaps wears at least figure, face, hair, bodice, skirt and shoes. If the mod must know something about it, name it as a trait, `P set moonlitheiress traits="gown"`. Possible are `gown` (wide, hands rest on the hips in a run), `coat` (hands in a muff), `column` and `slender` (close skirt) and `short`.
+A preset without gaps wears at least figure, face, hair, bodice, skirt and shoes. If the mod must know something about it, name it as a trait, `P set moonlitheiress traits="gown"`. Possible are `gown` (wide, hands rest on the hips in a run), `coat` (hands in a muff), `column` and `slender` (close skirt), `short`, and `mini` (a skirt above the knee: legs walk freely, no cloth is gathered, she sits without a lap of cloth).
+
+Handbags and umbrellas belong to no preset. They are chosen by the player.

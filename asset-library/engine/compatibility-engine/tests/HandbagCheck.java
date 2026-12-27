@@ -9,9 +9,11 @@ import java.util.*;
  */
 public class HandbagCheck extends KneeCheck {
  static final String[] MOVES={"idle","walk","runway","turning","leap","landing","crouch","climb","ride","saddle","swim","glide"};
- static final String[] GOWNS={"violet","winter","rosempress","couturiere","verdant","reverie","mourning","blossom","accused"};
+ static final String[] GOWNS={"violet","winter","rosempress","couturiere","verdant","reverie","mourning","blossom","accused","scarletregent","mayfaircheck"};
  /** The Minou Bow is small and slips almost under these two wide gowns. 2.1.1 shows the same. It must not get worse. */
  static final Set<String> SMALL=Set.of("couturiere channoir crossbody swim","reverie channoir shoulder saddle");
+ /** Which piece is watched. */
+ int slot(){return Purse.SLOT;}
  void item(boolean main,boolean held){var s=main?p.main:p.off;s.empty=!held;}
  /** What of the bag is seen best from in front, from either side or from behind, square pixels, and how far its middle is from the hips. */
  double[] seen(){
@@ -20,9 +22,9 @@ public class HandbagCheck extends KneeCheck {
    Arrays.fill(leg,99);Arrays.fill(body,99);
    for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null)continue;
     if(view==3){for(int i=2;i<c.mesh.weight.length*6;i+=6)c.data[i]=-c.data[i];}
-    paint(c.slot==Purse.SLOT?leg:body,c,view==3?0:view);
+    paint(c.slot==slot()?leg:body,c,view==3?0:view);
     if(view==3){for(int i=2;i<c.mesh.weight.length*6;i+=6)c.data[i]=-c.data[i];}
-    if(view==0&&c.slot==Purse.SLOT)for(int i=0;i<c.mesh.weight.length;i++){for(int k=0;k<3;k++)m[k]+=c.data[i*6+k]*16;points++;}}
+    if(view==0&&c.slot==slot())for(int i=0;i<c.mesh.weight.length;i++){for(int k=0;k<3;k++)m[k]+=c.data[i*6+k]*16;points++;}}
    int n=0;for(int i=0;i<leg.length;i++)if(leg[i]<body[i])n++;best=Math.max(best,n*CELL*CELL/.75);
   }
   if(points==0)return new double[]{0,99};for(int k=0;k<3;k++)m[k]/=points;far=Math.sqrt(m[0]*m[0]+(m[1]-11)*(m[1]-11)+m[2]*m[2]);
@@ -30,8 +32,8 @@ public class HandbagCheck extends KneeCheck {
  }
  /** The furthest step of any point of the bag between two frames, pixels. */
  float[] last={};double step20(){
-  Loom l=Avatar.at.loom;int n=0;for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh!=null&&c.slot==Purse.SLOT)n+=c.mesh.weight.length*3;}
-  float[] now=new float[n];int o=0;for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh!=null&&c.slot==Purse.SLOT)for(int i=0;i<c.mesh.weight.length;i++)for(int k=0;k<3;k++)now[o++]=c.data[i*6+k]*16;}
+  Loom l=Avatar.at.loom;int n=0;for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh!=null&&c.slot==slot())n+=c.mesh.weight.length*3;}
+  float[] now=new float[n];int o=0;for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh!=null&&c.slot==slot())for(int i=0;i<c.mesh.weight.length;i++)for(int k=0;k<3;k++)now[o++]=c.data[i*6+k]*16;}
   double w=0;if(last.length==n)for(int i=0;i<n;i+=3)w=Math.max(w,Math.sqrt(Math.pow(now[i]-last[i],2)+Math.pow(now[i+1]-last[i+1],2)+Math.pow(now[i+2]-last[i+2],2)));last=now;return w;
  }
  static List<Object> note(){return Avatar.self.purse.note(Avatar.self.look);}
@@ -50,7 +52,7 @@ public class HandbagCheck extends KneeCheck {
   com.mojang.blaze3d.vertex.PoseStack.real=true;
   Atelier.on=true;Setup.layers(new EntityRenderersEvent.AddLayers());d=Events.active.get(EntityRenderersEvent.AddLayers.current);step();
   int share=Integer.getInteger("share",0),of=Integer.getInteger("of",1),n=0,frames=0;double least=99,jump=0;String thin="",where="";var bad=new ArrayList<String>();String only=System.getProperty("look");
-  for(String id:GOWNS)for(var k:Purse.KINDS.values())for(int way:k.ways()){
+  for(String id:GOWNS)if(Catalog.known(id))for(var k:Purse.KINDS.values())for(int way:k.ways()){
    if(n++%of!=share||only!=null&&!only.equals(id))continue;String s=id+" "+k.id()+" "+Look.CARRIES[way];
    Look l=Look.preset(id);l.state=l.state&~(Look.FAN|Look.OUTER);l.edit("handbag").from=k.id();l.carry=way;l.arm=n%3;l.strap=new float[]{1,.7f,1.4f}[n/3%3];l.strike=n%2==0;
    Avatar.self.look=l;Avatar.self.shown=null;Avatar.self.change(true);still();p.f_20883_=0;p.x=p.y=p.z=0;item(true,false);item(false,false);Events.motion.reset(p);Avatar.self.gait.reset();for(int i=0;i<30;i++)step();

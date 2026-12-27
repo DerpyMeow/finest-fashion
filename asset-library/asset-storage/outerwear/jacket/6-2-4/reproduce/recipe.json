@@ -1,0 +1,104 @@
+{
+ "outfit": "city",
+ "recipe": "outfits/ga1/city.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shell",
+   "kind": "city",
+   "part": "jacket",
+   "bone": "body"
+  },
+  {
+   "id": "collar",
+   "kind": "city",
+   "part": "collar",
+   "bone": "body"
+  },
+  {
+   "id": "waistband",
+   "kind": "city",
+   "part": "waistrib",
+   "bone": "body"
+  },
+  {
+   "id": "buttons",
+   "kind": "city",
+   "part": "buttons",
+   "bone": "body"
+  },
+  {
+   "id": "left_sleeve",
+   "kind": "city",
+   "part": "sleeve",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "left_cuff",
+   "kind": "city",
+   "part": "cuff",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "right_sleeve",
+   "kind": "city",
+   "part": "sleeve",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "right_cuff",
+   "kind": "city",
+   "part": "cuff",
+   "bone": "right",
+   "side": -1
+  }
+ ],
+ "materials": {
+  "check": {
+   "kind": "ct_check",
+   "color": "#292925",
+   "deep": "#12120f",
+   "sand": "#a59a77",
+   "beige": "#c0ad87"
+  },
+  "edge": {
+   "kind": "at_cloth",
+   "color": "#232320",
+   "deep": "#121210",
+   "lit": "#4a4a42",
+   "shadow": "#0c0c0a"
+  },
+  "rib": {
+   "kind": "at_cloth",
+   "color": "#2b2c28",
+   "deep": "#111210",
+   "lit": "#4b4d46",
+   "shadow": "#0a0a09"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#2f2c2b",
+   "deep": "#1b1918",
+   "lit": "#56514e",
+   "shadow": "#121010"
+  },
+  "horn": {
+   "kind": "at_cloth",
+   "color": "#26231f",
+   "deep": "#0f0e0c",
+   "lit": "#a39b8d",
+   "shadow": "#070605"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "edge": "linen",
+  "rib": "linen",
+  "lining": "linen",
+  "horn": "lacquer"
+ }
+}

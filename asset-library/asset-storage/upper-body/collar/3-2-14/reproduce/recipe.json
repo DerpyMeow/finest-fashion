@@ -1,0 +1,34 @@
+{
+ "outfit": "promenade",
+ "recipe": "outfits/ga1/promenade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "collar",
+   "kind": "promenade",
+   "part": "collar",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "cotton": {
+   "kind": "at_cloth",
+   "color": "#e8e0cd",
+   "deep": "#a89d86",
+   "lit": "#fdf9ee",
+   "shadow": "#8c826d"
+  },
+  "trim": {
+   "kind": "at_cloth",
+   "color": "#858451",
+   "deep": "#4b4a29",
+   "lit": "#b5b47d",
+   "shadow": "#36351c"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "cotton": "linen"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "outfit": "city",
+ "recipe": "outfits/ga1/city.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "skirt",
+   "kind": "city",
+   "part": "skirt",
+   "bone": "skirt"
+  }
+ ],
+ "materials": {
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#2f2c2b",
+   "deep": "#1b1918",
+   "lit": "#56514e",
+   "shadow": "#121010"
+  },
+  "olive": {
+   "kind": "at_cloth",
+   "color": "#68664d",
+   "deep": "#3a3929",
+   "lit": "#95927a",
+   "shadow": "#28271b"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "lining": "linen",
+  "olive": "linen"
+ }
+}

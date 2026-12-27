@@ -2,45 +2,46 @@
 
 Written by `preset.py pages`. Do not edit it by hand.
 
-403 approved assets, 116 that rest in `unintegrated`, 22 presets.
+440 approved assets, 116 that rest in `unintegrated`, 25 presets.
 
 | Type | Name | Approved | Resting | In work |
 |---|---|---|---|---|
 | 1-1 | character, base model shape | 1 | 1 | 0 |
 | 1-2 | character, face | 5 | 3 | 0 |
-| 1-3 | character, hair | 27 | 10 | 0 |
-| 2-1 | headwear, hats | 18 | 2 | 0 |
-| 2-2 | headwear, veils | 1 | 3 | 0 |
-| 2-3 | headwear, earrings | 18 | 9 | 0 |
-| 3-1 | upper body, bodice | 22 | 10 | 0 |
-| 3-2 | upper body, collar | 9 | 4 | 0 |
-| 3-3 | upper body, necklace | 9 | 4 | 0 |
-| 3-4 | upper body, waist | 7 | 2 | 0 |
-| 3-5 | upper body, ornament | 12 | 3 | 0 |
-| 4-1 | arms, sleeves | 25 | 4 | 0 |
+| 1-3 | character, hair | 30 | 10 | 0 |
+| 2-1 | headwear, hats | 20 | 2 | 0 |
+| 2-2 | headwear, veils | 2 | 3 | 0 |
+| 2-3 | headwear, earrings | 20 | 9 | 0 |
+| 3-1 | upper body, bodice | 25 | 10 | 0 |
+| 3-2 | upper body, collar | 11 | 4 | 0 |
+| 3-3 | upper body, necklace | 10 | 4 | 0 |
+| 3-4 | upper body, waist | 8 | 2 | 0 |
+| 3-5 | upper body, ornament | 13 | 3 | 0 |
+| 4-1 | arms, sleeves | 28 | 4 | 0 |
 | 4-2 | arms, gloves | 16 | 5 | 0 |
-| 5-1 | lower body, underskirt | 35 | 0 | 0 |
-| 5-2 | lower body, skirt | 44 | 12 | 0 |
-| 5-3 | lower body, overskirt | 18 | 9 | 0 |
-| 5-4 | lower body, drapery | 22 | 2 | 0 |
+| 5-1 | lower body, underskirt | 39 | 0 | 0 |
+| 5-2 | lower body, skirt | 49 | 12 | 0 |
+| 5-3 | lower body, overskirt | 20 | 9 | 0 |
+| 5-4 | lower body, drapery | 26 | 2 | 0 |
 | 6-1 | outerwear, stole | 13 | 3 | 0 |
-| 6-2 | outerwear, jacket | 0 | 3 | 0 |
+| 6-2 | outerwear, jacket | 1 | 3 | 0 |
 | 7-1 | decorations, flourish | 26 | 4 | 0 |
 | 7-2 | decorations, bow | 9 | 1 | 0 |
 | 7-3 | decorations, ribbons | 2 | 0 | 0 |
 | 8-1 | handheld, handpiece | 6 | 3 | 0 |
 | 8-2 | handheld, fan | 22 | 9 | 0 |
 | 8-3 | handheld, handbag | 5 | 0 | 0 |
-| 9-1 | finishing, shoes | 22 | 10 | 0 |
+| 8-4 | handheld, umbrella | 1 | 0 | 0 |
+| 9-1 | finishing, shoes | 23 | 10 | 0 |
 | 9-2 | finishing, hosiery | 5 | 0 | 0 |
 | 9-3 | finishing, nails | 4 | 0 | 0 |
-| | **All** | **403** | **116** | **0** |
+| | **All** | **440** | **116** | **0** |
 
 ## 1-1 Base model shape
 
 | ID | Name | Version | Worn by |
 |---|---|---|---|
-| 1-1-1 | Classic Court Figure | 1 | Violet Aristocrat, Crimson Noblewoman, Winter Duchess, Rose Princess, Emerald Heiress, Celestial Duchess, The Accused Duchess, The Crimson Empress, The Rose Couturière, Sapphire Aristocrat, Porcelain Duchess, Rosé Empress, Porcelain Reverie, Midnight Rosarium, Nocturne Brocade, Verdant Estate, Rosewood Mourning, Woodland Heiress, Imperial Burgundy, Winter Sovereign, Sapphire Frost, Winter Blossom |
+| 1-1-1 | Classic Court Figure | 1 | Violet Aristocrat, Crimson Noblewoman, Winter Duchess, Rose Princess, Emerald Heiress, Celestial Duchess, The Accused Duchess, The Crimson Empress, The Rose Couturière, Sapphire Aristocrat, Porcelain Duchess, Rosé Empress, Porcelain Reverie, Midnight Rosarium, Nocturne Brocade, Verdant Estate, Rosewood Mourning, Woodland Heiress, Imperial Burgundy, Winter Sovereign, Sapphire Frost, Winter Blossom, Ivory Promenade, Mayfair Check, Scarlet Regent |
 
 ## 1-2 Face
 
@@ -48,8 +49,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 |---|---|---|---|
 | 1-2-1 | Rudbeckia's Face | 1 | Violet Aristocrat, Crimson Noblewoman, Winter Duchess, Rose Princess, The Rose Couturière, Porcelain Duchess, Porcelain Reverie, Verdant Estate, Woodland Heiress |
 | 1-2-2 | Penelope's Face | 1 | Emerald Heiress, Celestial Duchess, The Accused Duchess, Midnight Rosarium, Imperial Burgundy |
-| 1-2-3 | Seraphina's Face | 1 | The Crimson Empress, Nocturne Brocade, Winter Sovereign |
-| 1-2-4 | Isolde's Face | 1 | Sapphire Aristocrat, Rosewood Mourning, Sapphire Frost |
+| 1-2-3 | Seraphina's Face | 1 | The Crimson Empress, Nocturne Brocade, Winter Sovereign, Scarlet Regent |
+| 1-2-4 | Isolde's Face | 1 | Sapphire Aristocrat, Rosewood Mourning, Sapphire Frost, Ivory Promenade, Mayfair Check |
 | 1-2-5 | Rosalie's Face | 1 | Rosé Empress, Winter Blossom |
 
 ## 1-3 Hair
@@ -80,9 +81,12 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 1-3-22 | Dark Rolled Curls | 1 | Rosewood Mourning, Sapphire Frost |
 | 1-3-23 | Golden Low Braid | 1 | Woodland Heiress |
 | 1-3-24 | Rose-Red Low Updo for a Hat | 1 | Imperial Burgundy |
-| 1-3-25 | Black Low Updo for a Hat | 1 | Winter Sovereign |
+| 1-3-25 | Black Low Updo for a Hat | 1 | Winter Sovereign, Scarlet Regent |
 | 1-3-26 | Pink Low Twist | 1 | Winter Blossom |
 | 1-3-27 | Pink Long Waves under a Bonnet | 1 | Winter Blossom |
+| 1-3-38 | Brown Low Promenade Knot | 1 | Ivory Promenade, Mayfair Check |
+| 1-3-39 | Brown Loose Long Curls | 1 | Ivory Promenade, Mayfair Check |
+| 1-3-40 | Auburn Smooth Court Coil | 1 | Scarlet Regent |
 
 ## 2-1 Hats
 
@@ -106,12 +110,15 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 2-1-16 | Tall Rose-Trimmed Hat | 1 | Winter Sovereign |
 | 2-1-17 | Ivory Fur Frost Hat | 1 | Sapphire Frost |
 | 2-1-18 | Ribboned Rose Bonnet | 1 | Winter Blossom |
+| 2-1-21 | Cream Promenade Hat | 2 | Ivory Promenade |
+| 2-1-22 | Scarlet Padded Court Headdress | 1 | Scarlet Regent |
 
 ## 2-2 Veils
 
 | ID | Name | Version | Worn by |
 |---|---|---|---|
 | 2-2-1 | Blush Rose Veil | 1 | Rose Princess |
+| 2-2-5 | Ivory Tulle Hat Tail | 2 | Ivory Promenade |
 
 ## 2-3 Earrings
 
@@ -123,7 +130,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 2-3-4 | Jet Chandelier Earrings | 1 | The Crimson Empress |
 | 2-3-5 | Rose Crystal Earrings | 1 | The Rose Couturière |
 | 2-3-6 | Sapphire Court Earrings | 1 | Sapphire Aristocrat |
-| 2-3-7 | Porcelain Pearl Earrings | 1 | Porcelain Duchess |
+| 2-3-7 | Porcelain Pearl Earrings | 1 | Porcelain Duchess, Ivory Promenade |
 | 2-3-8 | Rosé Heart Earrings | 1 | Rosé Empress |
 | 2-3-9 | Reverie Pearl Earrings | 1 | Porcelain Reverie |
 | 2-3-10 | Rosarium Garnet Earrings | 1 | Midnight Rosarium |
@@ -135,6 +142,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 2-3-16 | Sovereign Ruby Earrings | 1 | Winter Sovereign |
 | 2-3-17 | Frost Sapphire Earrings | 1 | Sapphire Frost |
 | 2-3-18 | Winter Blossom Pearls | 1 | Winter Blossom |
+| 2-3-28 | Plain Pewter Hoops | 1 | Mayfair Check |
+| 2-3-29 | Gold Leaf and Garnet Drops | 1 | Scarlet Regent |
 
 ## 3-1 Bodice
 
@@ -162,6 +171,9 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-1-20 | Red-Piped Black Coat | 1 | Winter Sovereign |
 | 3-1-21 | Midnight Blue Frost Coat | 1 | Sapphire Frost |
 | 3-1-22 | Dusty Rose Coat | 1 | Winter Blossom |
+| 3-1-33 | Ivory Pin-Tucked Blouse | 1 | Ivory Promenade |
+| 3-1-34 | Charcoal Jersey Top | 1 | Mayfair Check |
+| 3-1-35 | Ruby Velvet Bodice with Ivory Front | 1 | Scarlet Regent |
 
 ## 3-2 Collar
 
@@ -176,6 +188,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-2-7 | Sovereign Fur Collar | 1 | Winter Sovereign |
 | 3-2-8 | Ivory Frost Fur Collar | 1 | Sapphire Frost |
 | 3-2-9 | Cream Fur Blossom Collar | 1 | Winter Blossom |
+| 3-2-14 | Ivory Frilled Standing Collar | 1 | Ivory Promenade |
+| 3-2-15 | Ivory Pleated Fan Collar | 1 | Scarlet Regent |
 
 ## 3-3 Necklace
 
@@ -190,6 +204,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-3-7 | Reverie Pearl Necklace | 1 | Porcelain Reverie |
 | 3-3-8 | Rosarium Garnet Necklace | 1 | Midnight Rosarium |
 | 3-3-9 | Rosewood Cameo Necklace | 1 | Rosewood Mourning |
+| 3-3-14 | Gold Leaf Collar Necklace | 1 | Scarlet Regent |
 
 ## 3-4 Waist
 
@@ -202,6 +217,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-4-5 | Nocturne Silver Belt | 1 | Nocturne Brocade |
 | 3-4-6 | Laced Brown Corset | 1 | Verdant Estate |
 | 3-4-7 | Rosewood Buckled Belt | 1 | Rosewood Mourning |
+| 3-4-10 | Sage Brocade Corset | 1 | Ivory Promenade |
 
 ## 3-5 Ornament
 
@@ -219,6 +235,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-5-10 | Sovereign Brooch | 1 | Winter Sovereign |
 | 3-5-11 | Silver Frost Brooch | 1 | Sapphire Frost |
 | 3-5-12 | Blossom Pearl Brooch | 1 | Winter Blossom |
+| 3-5-16 | Cream Throat Flower and Brooch | 1 | Ivory Promenade |
 
 ## 4-1 Sleeves
 
@@ -249,6 +266,9 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 4-1-23 | Red-Piped Coat Sleeves | 1 | Winter Sovereign |
 | 4-1-24 | Silver-Embroidered Coat Sleeves | 1 | Sapphire Frost |
 | 4-1-25 | Dusty Rose Coat Sleeves | 1 | Winter Blossom |
+| 4-1-30 | Ivory Gathered Blouse Sleeves | 1 | Ivory Promenade |
+| 4-1-31 | Charcoal Jersey Sleeves | 1 | Mayfair Check |
+| 4-1-32 | Ruby Sleeves with Petal Shoulders | 2 | Scarlet Regent |
 
 ## 4-2 Gloves
 
@@ -266,10 +286,10 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 4-2-10 | Brown Estate Gloves | 1 | Verdant Estate |
 | 4-2-11 | Rosewood Lace Gloves | 1 | Rosewood Mourning |
 | 4-2-12 | Woodland Leather Gloves | 1 | Woodland Heiress |
-| 4-2-13 | Black Burgundy Gloves | 1 | Imperial Burgundy |
+| 4-2-13 | Black Burgundy Gloves | 1 | Imperial Burgundy, Scarlet Regent |
 | 4-2-14 | Sovereign Black Gloves | 1 | Winter Sovereign |
 | 4-2-15 | Midnight Frost Gloves | 1 | Sapphire Frost |
-| 4-2-16 | Cream Blossom Gloves | 1 | Winter Blossom |
+| 4-2-16 | Cream Blossom Gloves | 1 | Winter Blossom, Ivory Promenade |
 
 ## 5-1 Underskirt
 
@@ -310,6 +330,10 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-1-33 | Grand Pale Blue Pleated Underskirt | 1 | Sapphire Frost |
 | 5-1-34 | Cream Blossom Underskirt | 1 | Winter Blossom |
 | 5-1-35 | Grand Cream Blossom Underskirt | 1 | Winter Blossom |
+| 5-1-36 | Ivory Promenade Underskirt | 1 | Ivory Promenade |
+| 5-1-37 | Ivory Promenade Underskirt with Sweep | 1 | Ivory Promenade |
+| 5-1-38 | Dark Regent Underskirt | 1 | Scarlet Regent |
+| 5-1-39 | Grand Dark Regent Underskirt | 1 | Scarlet Regent |
 
 ## 5-2 Skirt
 
@@ -359,6 +383,11 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-2-42 | Grand Midnight Blue Coat Skirt | 1 | Sapphire Frost |
 | 5-2-43 | Rounded Dusty Rose Coat Skirt | 1 | Winter Blossom |
 | 5-2-44 | Grand Rounded Dusty Rose Coat Skirt | 1 | Winter Blossom |
+| 5-2-57 | Ivory Promenade Skirt | 1 | Ivory Promenade |
+| 5-2-58 | Ivory Promenade Skirt with Sweep | 1 | Ivory Promenade |
+| 5-2-59 | Olive Pleated Mini Skirt | 1 | Mayfair Check |
+| 5-2-60 | Wine Skirt with Gold Bands | 1 | Scarlet Regent |
+| 5-2-61 | Grand Wine Skirt with Gold Bands | 1 | Scarlet Regent |
 
 ## 5-3 Overskirt
 
@@ -382,6 +411,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-3-16 | Grand Green Country Overskirt | 1 | Verdant Estate |
 | 5-3-17 | Blue-Black Silk Overskirt | 1 | Rosewood Mourning |
 | 5-3-18 | Grand Blue-Black Silk Overskirt | 1 | Rosewood Mourning |
+| 5-3-28 | Ruby Velvet Skirt with Striped Revers | 1 | Scarlet Regent |
+| 5-3-29 | Grand Ruby Velvet Skirt with Striped Revers | 1 | Scarlet Regent |
 
 ## 5-4 Drapery
 
@@ -409,6 +440,10 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-4-20 | Grand Estate Swagged Drapes | 1 | Verdant Estate |
 | 5-4-21 | Draped Velvet Back | 1 | Imperial Burgundy |
 | 5-4-22 | Grand Draped Velvet Back | 1 | Imperial Burgundy |
+| 5-4-25 | Sage Hip Drape | 1 | Ivory Promenade |
+| 5-4-26 | Sage Hip Drape with Sweep | 1 | Ivory Promenade |
+| 5-4-27 | Ruby Hip Drapes with Gold Border | 1 | Scarlet Regent |
+| 5-4-28 | Grand Ruby Hip Drapes with Gold Border | 1 | Scarlet Regent |
 
 ## 6-1 Stole
 
@@ -430,7 +465,9 @@ Written by `preset.py pages`. Do not edit it by hand.
 
 ## 6-2 Jacket
 
-No approved asset. The place is ready for the first one.
+| ID | Name | Version | Worn by |
+|---|---|---|---|
+| 6-2-4 | Black and Sand Checked Jacket | 1 | Mayfair Check |
 
 ## 7-1 Flourish
 
@@ -506,12 +543,12 @@ No approved asset. The place is ready for the first one.
 | 8-2-5 | Emerald Lace Fan | 1 | Emerald Heiress |
 | 8-2-6 | Celestial Mist Fan | 1 | Celestial Duchess |
 | 8-2-7 | Black Ribbed Fan | 1 | The Accused Duchess |
-| 8-2-8 | Lacquered Crimson Fan | 1 | The Crimson Empress |
+| 8-2-8 | Lacquered Crimson Fan | 1 | The Crimson Empress, Scarlet Regent |
 | 8-2-9 | Couture Rose Fan | 1 | The Rose Couturière |
 | 8-2-10 | Sapphire Painted Fan | 1 | Sapphire Aristocrat |
 | 8-2-11 | Porcelain Painted Fan | 1 | Porcelain Duchess |
 | 8-2-12 | Rosé Painted Fan | 1 | Rosé Empress |
-| 8-2-13 | Reverie Lace Fan | 1 | Porcelain Reverie |
+| 8-2-13 | Reverie Lace Fan | 1 | Porcelain Reverie, Ivory Promenade |
 | 8-2-14 | Midnight Rose Fan | 1 | Midnight Rosarium |
 | 8-2-15 | Nocturne Damask Fan | 1 | Nocturne Brocade |
 | 8-2-16 | Verdant Painted Fan | 1 | Verdant Estate |
@@ -532,6 +569,12 @@ No approved asset. The place is ready for the first one.
 | 8-3-4 | The Bouclé Flap | 1 | chosen by the player |
 | 8-3-5 | The Birdkin Jardin | 1 | chosen by the player |
 
+## 8-4 Umbrella
+
+| ID | Name | Version | Worn by |
+|---|---|---|---|
+| 8-4-1 | Ivory Lace Parasol | 1 | chosen by the player |
+
 ## 9-1 Shoes
 
 | ID | Name | Version | Worn by |
@@ -543,7 +586,7 @@ No approved asset. The place is ready for the first one.
 | 9-1-5 | Emerald Heiress Shoes | 1 | Emerald Heiress |
 | 9-1-6 | Midnight Satin Shoes | 1 | Celestial Duchess |
 | 9-1-7 | Black Court Shoes | 1 | The Accused Duchess |
-| 9-1-8 | Crimson Empress Shoes | 1 | The Crimson Empress |
+| 9-1-8 | Crimson Empress Shoes | 1 | The Crimson Empress, Scarlet Regent |
 | 9-1-9 | Blush Couture Slippers | 1 | The Rose Couturière |
 | 9-1-10 | Sapphire Court Shoes | 1 | Sapphire Aristocrat |
 | 9-1-11 | Porcelain Satin Shoes | 1 | Porcelain Duchess |
@@ -551,13 +594,14 @@ No approved asset. The place is ready for the first one.
 | 9-1-13 | Powder Blue Reverie Shoes | 1 | Porcelain Reverie |
 | 9-1-14 | Midnight Teal Shoes | 1 | Midnight Rosarium |
 | 9-1-15 | Black Nocturne Shoes | 1 | Nocturne Brocade |
-| 9-1-16 | Brown Estate Shoes | 1 | Verdant Estate |
+| 9-1-16 | Brown Estate Shoes | 1 | Verdant Estate, Ivory Promenade |
 | 9-1-17 | Rosewood Silk Shoes | 1 | Rosewood Mourning |
 | 9-1-18 | Woodland Leather Boots | 1 | Woodland Heiress |
 | 9-1-19 | Burgundy Velvet Boots | 1 | Imperial Burgundy |
 | 9-1-20 | Sovereign Black Boots | 1 | Winter Sovereign |
 | 9-1-21 | Midnight Frost Boots | 1 | Sapphire Frost |
 | 9-1-22 | Dusty Rose Boots | 1 | Winter Blossom |
+| 9-1-33 | Slouched Brown Suede Boots | 1 | Mayfair Check |
 
 ## 9-2 Hosiery
 

@@ -32,6 +32,8 @@ final class Catalog {
     private static final Map<String,List<Fitting>> fittings=new HashMap<>();
     private static final Map<String,Retired> retired=new HashMap<>();
     private static final Map<String,Set<String>> traits=new HashMap<>();
+    /** Presets put together from assets that have a file for the pieces only they wear. The rest comes from the files of other outfits. */
+    private static final Set<String> partial=new HashSet<>();
     private static List<String[]> rows(String file,int least){
         var out=new ArrayList<String[]>();
         try(var s=Catalog.class.getResourceAsStream("/assets/finest_fashion/wardrobe/"+file)){
@@ -56,7 +58,7 @@ final class Catalog {
             if(s!=null)for(String l:new String(s.readAllBytes(),StandardCharsets.UTF_8).split("\n")){
                 String[] a=l.split(" ");
                 if(a[0].equals("sheet"))entries.put(a[1],e=new Entry());
-                else if(a[0].equals("outfit")){entries.put(a[1],e=new Entry());if(!cards.containsKey(a[1])&&!singles.containsKey(a[1]))cards.put(a[1],new Card(a[1],a[1].equals("obsidian")?3:0,a[1],2,"Style 1","Style 2","court"));}
+                else if(a[0].equals("outfit")){entries.put(a[1],e=new Entry());if(a.length>2)partial.add(a[1]);if(!cards.containsKey(a[1])&&!singles.containsKey(a[1]))cards.put(a[1],new Card(a[1],a[1].equals("obsidian")?3:0,a[1],2,"Style 1","Style 2","court"));}
                 else if(a[0].equals("p"))e.panels.add(new Panel(Integer.parseInt(a[1]),a[2],a[3]));
                 else if(a[0].equals("t")){int n=Integer.parseInt(a[1]);e.cloths.put(n,new Cloth(n,a[2],a[3].charAt(0),Integer.parseInt(a[4],16),Integer.parseInt(a[5],16)));}
             }
@@ -74,14 +76,18 @@ final class Catalog {
     static Card card(String id){Card c=cards.get(id);return c!=null?c:singles.get(id);}
     /** Whether a source brings something for a place, by the library. */
     static boolean has(String source,String slot){return worn.containsKey(source+"/"+slot);}
-    /** A preset that was put together from assets has no meshes of its own. This is where one of its places comes from: null if it wears nothing there, the source itself for all others. */
+    private static boolean brings(String outfit,String slot){
+        if(outfit.equals("violet")||outfit.equals("crimson"))return true;Entry e=entries.get(outfit);if(e==null)return false;if(!partial.contains(outfit))return true;
+        for(var p:e.panels)if(p.slot.equals(slot))return true;return false;
+    }
+    /** Where a place of a preset comes from. One that was put together from assets borrows what it did not bring: null if it wears nothing there, the source itself for all others. */
     static String home(String source,String slot){
-        if(!cards.containsKey(source)||entries.containsKey(source)||source.equals("violet")||source.equals("crimson")||OPTIONS.containsKey(slot))return source;
-        for(var a:worn.getOrDefault(source+"/"+slot,List.of()))for(var b:asset(a.id))if(entries.containsKey(b.outfit)||b.outfit.equals("violet")||b.outfit.equals("crimson"))return b.outfit;
+        if(!cards.containsKey(source)||OPTIONS.containsKey(slot)||brings(source,slot))return source;
+        for(var a:worn.getOrDefault(source+"/"+slot,List.of()))for(var b:asset(a.id))if(brings(b.outfit,slot))return b.outfit;
         return null;
     }
     /** Whether a preset is only a list of assets. */
-    static boolean mixed(String id){return cards.containsKey(id)&&!entries.containsKey(id)&&!id.equals("violet")&&!id.equals("crimson");}
+    static boolean mixed(String id){return cards.containsKey(id)&&(partial.contains(id)||!entries.containsKey(id)&&!id.equals("violet")&&!id.equals("crimson"));}
     /** The assets with this identity, one for each source that wears it. */
     static List<Asset> asset(String id){return assets.getOrDefault(id,List.of());}
     /** The form of a piece that is worn with these switches, or null. */

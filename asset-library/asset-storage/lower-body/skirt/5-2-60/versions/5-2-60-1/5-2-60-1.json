@@ -1,0 +1,61 @@
+{
+ "id": "5-2-60-1",
+ "name": "Wine Skirt with Gold Bands",
+ "type": "skirt",
+ "place": "skirt",
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 5881,
+   "faces": 5200
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-2-60-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [0, "cloths", "88392d", "e0c178"]
+   ]
+  },
+  {
+   "name": "silks",
+   "file": "5-2-60-1_silks.png",
+   "fabric": "s",
+   "colors": [
+    [0, "silks", "9b636b", "fdf9f7"]
+   ]
+  },
+  {
+   "name": "brocade",
+   "file": "5-2-60-1_brocade.png",
+   "fabric": "t",
+   "colors": [
+    [0, "brocade", "e4c881", "fbeebd"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-2-60-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c49c49", "edd28e"],
+    [101, "trims_2", "881124", "da707f"],
+    [102, "trims_3", "e7e0d4", "ffffff"],
+    [103, "trims_4", "e7e0d4", "ffffff"]
+   ]
+  }
+ ]
+}

@@ -25,7 +25,7 @@ Everything anybody wears in Finest Fashion is an asset with its own number: a sk
 | `engine` | `creation-engine` makes assets, `compatibility-engine` tests them, `other-engine` builds the JAR and the presets |
 | `reference-material` | What works, what does not, and the measures |
 | `asset-library-formatting` | The specification, the format and `registry.json`, the book of all IDs |
-| `full-outfit-presets` | One page and six pictures for each of the 22 presets |
+| `full-outfit-presets` | One page and six pictures for each of the 25 presets |
 | `pending` | Work in progress. Never in a release |
 | `asset-development-pipeline` | The way from an idea to the game |
 | `unintegrated` | What rests: the ten outfits of 2.1 with everything that was only theirs, and Obsidian Couture |
