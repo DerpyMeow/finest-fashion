@@ -8,7 +8,7 @@ When pieces come from different outfits, in this order:
 
 1. **Rules of the library** (`specific-fittings`) and adjustments of a preset.
 2. **The sliders of the player.**
-3. **The automatic fit.** From the body outward each layer is let out where the one below would come through: bodice and collar, waist, ornament and necklace, jacket, underskirt, skirt, overskirt, drapery, flourish, bow, stole, ribbons. What lies on a piece that moved goes with it. A hat sits as high as the hair is full. The tails of a bodice go under a foreign skirt. Gloves go into the sleeves of a jacket, armor is measured on what is worn.
+3. **The automatic fit.** From the body outward each layer is let out where the one below would come through: bodice and collar, waist, ornament and necklace, jacket, underskirt, skirt, overskirt, drapery, flourish, bow, stole, ribbons. What lies on a piece that moved goes with it. A hat sits as high as the hair is full, and all the way up on a tower of hair, with its ribbon still under the chin. The tails of a bodice go under a foreign skirt. Gloves go into the sleeves of a jacket, armor is measured on what is worn.
 4. **Measure to Fit**, if the player asks for it, measures every layer once more, also inside.
 
 The specification asks for the automatic fit before the sliders. The owner decided on 26 December 2026 to keep the order as it is, because changing it would move pieces in saved looks. A player who wants a piece to stay exactly where it is locks it.
@@ -67,3 +67,6 @@ The tools cover all of it except what needs an eye: whether it is beautiful.
 * The train of the grand Rose Princess skirt shows a narrow dark red line at the hem, seen from behind. It was the same in 2.1.1 and was left alone, because the 22 outfits were not to change. It needs a new version of 5-2-8 or its underskirt.
 * A full underskirt under a narrower skirt of another outfit can show in patches at the hem, for example that of Verdant Estate under the Crimson Noblewoman's skirt. *Measure to Fit* or a smaller size of the underskirt helps.
 * In a deep crouch layers of different outfits may touch. The body bends there more than the cloth can follow.
+* Combs, clips and pins were made for flat hair. Beside the full styles of 2.5 nine headpieces have fitting rules. The Reverie Flower Pins (2-1-9) belong into long loose hair: on a bob or a pinned-up style the lowest of them hang free at the neck.
+* A hood holds only the front of the Rounded Cloud Afro (1-3-64). Its sides stand outside.
+* A dark full underskirt such as 5-1-39 or 5-1-41 under the Rose Princess skirt shows at the hem while she crouches. It was the same in 2.4.

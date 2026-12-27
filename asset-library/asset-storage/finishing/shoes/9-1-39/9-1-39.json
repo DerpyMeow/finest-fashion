@@ -1,0 +1,68 @@
+{
+ "id": "9-1-39",
+ "name": "Tasselled Saddle Loafers",
+ "type": "shoes",
+ "place": "shoes",
+ "traits": ["flat"],
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2695,
+   "faces": 1963
+  }
+ ],
+ "cloths": [
+  {
+   "name": "leather",
+   "file": "9-1-39_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "5b2d24", "935b4d"]
+   ]
+  },
+  {
+   "name": "strap",
+   "file": "9-1-39_strap.png",
+   "fabric": "l",
+   "colors": [
+    [0, "strap", "47231b", "7c4a3d"]
+   ]
+  },
+  {
+   "name": "tassel",
+   "file": "9-1-39_tassel.png",
+   "fabric": "l",
+   "colors": [
+    [0, "tassel", "6a382b", "a26a5a"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "9-1-39_lining.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lining", "c1a280", "e4caac"]
+   ]
+  },
+  {
+   "name": "sole",
+   "file": "9-1-39_sole.png",
+   "fabric": "l",
+   "colors": [
+    [0, "sole", "28201b", "4f4138"]
+   ]
+  }
+ ]
+}

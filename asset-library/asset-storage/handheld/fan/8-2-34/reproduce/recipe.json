@@ -1,0 +1,58 @@
+{
+ "outfit": "fans",
+ "recipe": "outfits/ga1/fans.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "fans",
+   "part": "vellum",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "fans",
+   "part": "vellum_hold",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "painting": {
+   "kind": "fn_vellum",
+   "color": "#efe2c4",
+   "deep": "#cdb98f",
+   "lit": "#fbf3df",
+   "accent": "#b98f45",
+   "petal": "#a9654f"
+  },
+  "pearlshell": {
+   "kind": "at_cloth",
+   "color": "#e9e6df",
+   "deep": "#b3b3b4",
+   "lit": "#ffffff",
+   "shadow": "#9aa0a6"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#7fa0b8",
+   "deep": "#3b5668",
+   "lit": "#e3f1fa"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "painting": "linen",
+  "pearlshell": "pearl"
+ }
+}

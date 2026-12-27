@@ -1,0 +1,66 @@
+{
+ "id": "9-1-42-1",
+ "name": "Plain Chelsea Boots",
+ "type": "shoes",
+ "place": "shoes",
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3366,
+   "faces": 2792
+  }
+ ],
+ "cloths": [
+  {
+   "name": "leather",
+   "file": "9-1-42-1_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "392820", "705345"]
+   ]
+  },
+  {
+   "name": "elastic",
+   "file": "9-1-42-1_elastic.png",
+   "fabric": ".",
+   "colors": [
+    [0, "elastic", "231e1c", "48403d"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "9-1-42-1_lining.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lining", "9f8467", "c7ad8f"]
+   ]
+  },
+  {
+   "name": "welt",
+   "file": "9-1-42-1_welt.png",
+   "fabric": ".",
+   "colors": [
+    [0, "welt", "876847", "b49571"]
+   ]
+  },
+  {
+   "name": "sole",
+   "file": "9-1-42-1_sole.png",
+   "fabric": "l",
+   "colors": [
+    [0, "sole", "28201b", "4f4138"]
+   ]
+  }
+ ]
+}

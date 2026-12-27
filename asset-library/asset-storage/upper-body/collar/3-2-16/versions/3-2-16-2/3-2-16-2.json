@@ -1,0 +1,67 @@
+{
+ "id": "3-2-16-2",
+ "name": "Royal Fan Collar with Gold Lace",
+ "type": "collar",
+ "place": "collar",
+ "panels": [
+  {
+   "name": "collar",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8123,
+   "faces": 6456
+  }
+ ],
+ "cloths": [
+  {
+   "name": "silks",
+   "file": "3-2-16-2_silks.png",
+   "fabric": "s",
+   "colors": [
+    [100, "silks_1", "e2d6c9", "fef9ef"],
+    [101, "silks_2", "e8dfe9", "fffdfe"],
+    [102, "silks_3", "490e1d", "792234"],
+    [103, "silks_4", "3a0b19", "76283b"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-2-16-2_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "trims_1", "c49c49", "edd28e"],
+    [101, "trims_2", "881124", "da707f"],
+    [102, "trims_3", "e7e0d4", "ffffff"],
+    [103, "trims_4", "bc9953", "ecd394"]
+   ]
+  },
+  {
+   "name": "guipure",
+   "file": "3-2-16-2_guipure.png",
+   "fabric": "m",
+   "colors": [
+    [0, "guipure", "ac8841", "ddbe75"]
+   ]
+  },
+  {
+   "name": "threads",
+   "file": "3-2-16-2_threads.png",
+   "fabric": "mmms",
+   "colors": [
+    [100, "threads_1", "b9954c", "e5c880"],
+    [101, "threads_2", "ba964d", "e5c880"],
+    [102, "threads_3", "5b3621", "d9ba70"],
+    [103, "threads_4", "5f1625", "a83248"]
+   ]
+  }
+ ]
+}

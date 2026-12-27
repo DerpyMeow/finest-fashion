@@ -31,6 +31,11 @@ A recipe 5-2-57 my-recipe.json
 
 The recipe is kept in `reproduce`, so the asset can be made again later. Never change a function that approved assets use, unless `A reproduce all` still says that all are the same again.
 
+Two things a recipe can say beside `pieces` and `materials`:
+
+* `"traits"`: what the game must know of a piece that belongs to no outfit. For shoes `flat`, `heel` (0.8 pixels) or `highheel` (1.2), which chooses the foot inside, and `closed` if no foot is seen in it. Without one of the first three the game takes it for a boot.
+* A face needs its closed eyes as a second cloth `blink`. LoadCheck lets every single face blink.
+
 **With a 3D program.** `A export 5-2-57` writes `asset.obj`, `asset.mtl`, `panels.json` and pictures into the `work` folder. Every object in the OBJ is a panel, every material a cloth. `panels.json` says what OBJ cannot: the bone, the motion, whether a panel is see-through, and with which switches it is worn. `A import 5-2-57` reads the folder back and names the line if something is wrong.
 
 ```

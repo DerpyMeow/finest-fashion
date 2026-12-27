@@ -1,0 +1,24 @@
+{
+ "outfit": "styles",
+ "recipe": "outfits/ga1/styles.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "crown",
+   "kind": "styles",
+   "part": "cornrows_head",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "hair": {
+   "kind": "st_hair",
+   "color": "#3a251c",
+   "deep": "#140a07",
+   "lit": "#8a644e",
+   "style": "rope"
+  }
+ },
+ "profiles": {}
+}

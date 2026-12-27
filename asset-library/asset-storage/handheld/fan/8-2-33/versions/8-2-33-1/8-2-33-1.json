@@ -1,0 +1,98 @@
+{
+ "id": "8-2-33-1",
+ "name": "Two-Tier Pleated Silk Fan",
+ "type": "fan",
+ "place": "fan",
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1853,
+   "faces": 1308
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 632,
+   "faces": 364
+  }
+ ],
+ "cloths": [
+  {
+   "name": "silk",
+   "file": "8-2-33-1_silk.png",
+   "fabric": "t",
+   "colors": [
+    [0, "silk", "8879a6", "c3b6db"]
+   ]
+  },
+  {
+   "name": "under",
+   "file": "8-2-33-1_under.png",
+   "fabric": "t",
+   "colors": [
+    [0, "under", "d1c7e1", "f5effc"]
+   ]
+  },
+  {
+   "name": "braid",
+   "file": "8-2-33-1_braid.png",
+   "fabric": "s",
+   "colors": [
+    [0, "braid", "574777", "8f7eb1"]
+   ]
+  },
+  {
+   "name": "ebony",
+   "file": "8-2-33-1_ebony.png",
+   "fabric": "l",
+   "colors": [
+    [0, "ebony", "221d27", "564e5f"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "8-2-33-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "a290c1", "d7caec"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-33-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-2-33-1_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "8467b7", "cdbaf3"]
+   ]
+  }
+ ]
+}

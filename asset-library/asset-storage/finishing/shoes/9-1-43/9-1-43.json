@@ -1,0 +1,76 @@
+{
+ "id": "9-1-43",
+ "name": "Fur-Cuffed Laced Ankle Boots",
+ "type": "shoes",
+ "place": "shoes",
+ "traits": ["heel", "closed"],
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6969,
+   "faces": 5034
+  }
+ ],
+ "cloths": [
+  {
+   "name": "suede",
+   "file": "9-1-43_suede.png",
+   "fabric": "v",
+   "colors": [
+    [0, "suede", "6a7565", "9da997"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "9-1-43_fur.png",
+   "fabric": "u",
+   "colors": [
+    [0, "fur", "e6dfd3", "fefcf6"]
+   ]
+  },
+  {
+   "name": "tongue",
+   "file": "9-1-43_tongue.png",
+   "fabric": "v",
+   "colors": [
+    [0, "tongue", "4e584a", "7d8877"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "9-1-43_lace.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lace", "d1c1a0", "f2e6cb"]
+   ]
+  },
+  {
+   "name": "sole",
+   "file": "9-1-43_sole.png",
+   "fabric": "l",
+   "colors": [
+    [0, "sole", "28201b", "4f4138"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "9-1-43_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "a98c52", "d4bd86"]
+   ]
+  }
+ ]
+}

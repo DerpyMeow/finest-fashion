@@ -4,7 +4,7 @@ python asset-library/engine/compatibility-engine/look_at.py "rose" "rose skirt=5
   Each text is one look: a preset, then place=preset or place=asset ID, then switches with + or - (grand hair gloves stole headwear jewelry fan extra).
   bag=elbow or bag=elbow,left and parasol=overhead or parasol=closed,right say how a handbag or an umbrella is carried.
   --random 7,42,137   looks of compat.py --random by their numbers, with the --seed it had
-  --views front,back,right,left,quarter,close,behind,under,lap,seat,hip,flank,throat,brim,nape       front, back and close if you name none
+  --views front,back,right,left,quarter,close,behind,under,feet,lap,seat,hip,flank,throat,brim,nape       front, back and close if you name none
   --jar X.jar         instead of engine/build/candidate.jar
   --act 5             what she does meanwhile, by the numbers in Figure.java. 10 sits, 11 rides, 12 swims, 13 glides
   -o sheet.png        instead of reference/showcase/combinations.png, which Git ignores
@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2];sys.path[:0]=[str(ROOT/'instruct/showcase'),str(HERE.parent/'other-engine')]
 import showcase,assetlib
-VIEWS=dict(front='0 4 4.8 1.0 0',back='180 5 4.85 1.0 0',right='-90 4 5.1 1.0 0',left='90 4 5.1 1.0 0',quarter='-35 6 4.9 1.0 0',close='-22 3 1.95 1.55 0',behind='158 6 2.1 1.55 0',under='-20 -6 3.6 .55 0',lap='-28 24 2.4 .75 0',seat='172 6 2.4 .7 0',hip='-90 8 2.4 .7 0',throat='-14 14 1.25 1.36 0',flank='90 8 2.2 .5 0',brim='-20 -14 1.5 1.75 0',nape='150 -10 1.5 1.75 0')
+VIEWS=dict(front='0 4 4.8 1.0 0',back='180 5 4.85 1.0 0',right='-90 4 5.1 1.0 0',left='90 4 5.1 1.0 0',quarter='-35 6 4.9 1.0 0',close='-22 3 1.95 1.55 0',behind='158 6 2.1 1.55 0',under='-20 -6 3.6 .55 0',feet='-35 10 2.0 .32 0',lap='-28 24 2.4 .75 0',seat='172 6 2.4 .7 0',hip='-90 8 2.4 .7 0',throat='-14 14 1.25 1.36 0',flank='90 8 2.2 .5 0',brim='-20 -14 1.5 1.75 0',nape='150 -10 1.5 1.75 0')
 BITS=dict(grand=1,hair=2,gloves=4,stole=8,headwear=16,jewelry=32,fan=64,extra=128)
 def look(text):
     if text.startswith('{'):return text

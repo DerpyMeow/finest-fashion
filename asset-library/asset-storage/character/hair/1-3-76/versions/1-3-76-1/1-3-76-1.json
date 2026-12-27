@@ -1,0 +1,34 @@
+{
+ "id": "1-3-76-1",
+ "name": "Slicked Side-Parted Crop",
+ "type": "hair",
+ "place": "hair",
+ "panels": [
+  {
+   "name": "crown",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6153,
+   "faces": 5137
+  }
+ ],
+ "cloths": [
+  {
+   "name": "hair",
+   "file": "1-3-76-1_hair.png",
+   "fabric": "h",
+   "colors": [
+    [0, "hair", "191719", "3c393d"]
+   ]
+  }
+ ]
+}

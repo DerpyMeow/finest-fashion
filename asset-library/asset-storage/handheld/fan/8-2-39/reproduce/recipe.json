@@ -1,0 +1,44 @@
+{
+ "outfit": "fans",
+ "recipe": "outfits/ga1/fans.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "fans",
+   "part": "scallop",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "fans",
+   "part": "scallop_hold",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "shell": {
+   "kind": "fn_shell",
+   "color": "#f0c9b8",
+   "deep": "#c58a7d",
+   "lit": "#fff4ea",
+   "accent": "#c98a6a",
+   "petal": "#e6a898"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "shell": "pearl"
+ }
+}

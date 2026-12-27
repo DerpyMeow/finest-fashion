@@ -1,0 +1,23 @@
+{
+ "outfit": "styles",
+ "recipe": "outfits/ga1/styles.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "crown",
+   "kind": "styles",
+   "part": "frenchtwist_head",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "hair": {
+   "kind": "st_hair",
+   "color": "#c08a5a",
+   "deep": "#744824",
+   "lit": "#f2cfa3"
+  }
+ },
+ "profiles": {}
+}

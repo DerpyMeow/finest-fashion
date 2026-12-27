@@ -1,0 +1,23 @@
+{
+ "outfit": "styles",
+ "recipe": "outfits/ga1/styles.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "crown",
+   "kind": "styles",
+   "part": "fingerwave_head",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "hair": {
+   "kind": "st_hair",
+   "color": "#3a2320",
+   "deep": "#180c0a",
+   "lit": "#94655c"
+  }
+ },
+ "profiles": {}
+}

@@ -1,0 +1,59 @@
+{
+ "id": "9-1-38-1",
+ "name": "Drawstring Ballet Flats",
+ "type": "shoes",
+ "place": "shoes",
+ "traits": ["flat"],
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2095,
+   "faces": 1660
+  }
+ ],
+ "cloths": [
+  {
+   "name": "leather",
+   "file": "9-1-38-1_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "d4aca1", "f3d6cd"]
+   ]
+  },
+  {
+   "name": "cap",
+   "file": "9-1-38-1_cap.png",
+   "fabric": "s",
+   "colors": [
+    [0, "cap", "864c4f", "ba7c7e"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "9-1-38-1_lining.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lining", "e8dccf", "fef7ef"]
+   ]
+  },
+  {
+   "name": "sole",
+   "file": "9-1-38-1_sole.png",
+   "fabric": "l",
+   "colors": [
+    [0, "sole", "b1885e", "ddb88f"]
+   ]
+  }
+ ]
+}

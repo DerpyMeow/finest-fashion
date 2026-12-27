@@ -1,0 +1,83 @@
+{
+ "id": "8-2-40",
+ "name": "Peacock Court Screen",
+ "type": "fan",
+ "place": "fan",
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 160,
+   "faces": 40
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7084,
+   "faces": 4820
+  }
+ ],
+ "cloths": [
+  {
+   "name": "eye",
+   "file": "8-2-40_eye.png",
+   "fabric": "u",
+   "colors": [
+    [0, "eye", "477950", "bbab5e"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-40_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "enamel",
+   "file": "8-2-40_enamel.png",
+   "fabric": "l",
+   "colors": [
+    [0, "enamel", "1d4c73", "5793c0"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-2-40_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "286aa7", "9cc6ec"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "8-2-40_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4eee4", "fffffc"]
+   ]
+  }
+ ]
+}

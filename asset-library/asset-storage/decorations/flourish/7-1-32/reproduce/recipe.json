@@ -9,7 +9,7 @@
    "part": "roses",
    "kind": "royal",
    "bone": "overskirt",
-   "grand": 1,
+   "grand": 2,
    "motion": "gala",
    "span": [9.8, 23.7]
   }
@@ -36,9 +36,9 @@
     },
     {
      "kind": "nd_ogee_vine",
-     "color": "#caa04d",
-     "petal": "#e0bf72",
-     "lit": "#f7e2a2"
+     "color": "#c49a49",
+     "petal": "#d8b566",
+     "lit": "#ecd394"
     }
    ]
   },
@@ -47,7 +47,7 @@
    "cells": [
     {
      "kind": "at_petal",
-     "color": "#a61e39",
+     "color": "#a01c37",
      "deep": "#4a0815",
      "lit": "#dd5a68",
      "accent": "#a61e39"

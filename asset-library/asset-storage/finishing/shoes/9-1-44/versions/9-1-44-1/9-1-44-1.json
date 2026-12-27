@@ -1,0 +1,74 @@
+{
+ "id": "9-1-44-1",
+ "name": "Turned-Top Riding Boots",
+ "type": "shoes",
+ "place": "shoes",
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3756,
+   "faces": 3008
+  }
+ ],
+ "cloths": [
+  {
+   "name": "leather",
+   "file": "9-1-44-1_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "1f1b1a", "544c4a"]
+   ]
+  },
+  {
+   "name": "cuff",
+   "file": "9-1-44-1_cuff.png",
+   "fabric": "l",
+   "colors": [
+    [0, "cuff", "a16f44", "d1a173"]
+   ]
+  },
+  {
+   "name": "strap",
+   "file": "9-1-44-1_strap.png",
+   "fabric": "l",
+   "colors": [
+    [0, "strap", "292321", "5c5250"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "9-1-44-1_lining.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lining", "866748", "b2916f"]
+   ]
+  },
+  {
+   "name": "sole",
+   "file": "9-1-44-1_sole.png",
+   "fabric": "l",
+   "colors": [
+    [0, "sole", "28201b", "4f4138"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "9-1-44-1_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "b9b7b2", "e8e6e1"]
+   ]
+  }
+ ]
+}

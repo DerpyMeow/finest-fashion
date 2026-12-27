@@ -366,11 +366,12 @@ final class Fit {
         float low=99;for(Part p:hats)for(int j=1;j<p.mesh.v.length;j+=8)low=Math.min(low,p.mesh.v[j]*16);
         if(low>-9.2f)return;
         float a=crown(Composer.hair(hat,1,true,false,0),hats),b=crown(list.stream().filter(p->p.component.equals("hair")).toList(),hats);
-        float lift=Math.max(-1.1f,Math.min(1.4f,b-a));
+        // A hat sinks a little into ordinary hair. On a tower of hair, higher than 2.45, it goes all the way up, but ribbons stay tied below the chin.
+        float d=b-a,lift=Math.max(-1.1f,Math.min(1.4f,d)),more=Math.max(0,Math.min(5.5f,Math.min(d,1.4f+(d-2.45f)*2.05f))-lift);
         if(Math.abs(lift)<.06f)return;
         for(int i=0;i<list.size();i++){
             Part p=list.get(i);if(!p.component.equals("headwear")||p.slot!=1)continue;
-            Mesh m=p.mesh.retile(1);for(int j=1;j<m.v.length;j+=8)m.v[j]-=lift/16;
+            Mesh m=p.mesh.retile(1);for(int j=1;j<m.v.length;j+=8)m.v[j]-=(lift+(more==0?0:more*Math.max(0,Math.min(1,(-1-m.v[j]*16)/5))))/16;
             Part q=new Part(p,m,p.cloth,true);list.set(i,q);
         }
     }

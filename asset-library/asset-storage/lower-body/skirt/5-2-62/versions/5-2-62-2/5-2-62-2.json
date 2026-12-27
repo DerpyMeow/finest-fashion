@@ -1,0 +1,97 @@
+{
+ "id": "5-2-62-2",
+ "name": "Royal Wine Skirt with Jeweled Bands",
+ "type": "skirt",
+ "place": "skirt",
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 7651,
+   "faces": 6100
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-2-62-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "81162c", "b12a40"],
+    [101, "cloths_2", "200f18", "462936"],
+    [102, "cloths_3", "a46343", "ce8e6b"],
+    [103, "cloths_4", "b68f43", "e4c67f"]
+   ]
+  },
+  {
+   "name": "silks",
+   "file": "5-2-62-2_silks.png",
+   "fabric": "s",
+   "colors": [
+    [100, "silks_1", "e2d6c9", "fef9ef"],
+    [101, "silks_2", "e8dfe9", "fffdfe"],
+    [102, "silks_3", "490e1d", "792234"],
+    [103, "silks_4", "3a0b19", "76283b"]
+   ]
+  },
+  {
+   "name": "brocade",
+   "file": "5-2-62-2_brocade.png",
+   "fabric": "t",
+   "colors": [
+    [0, "brocade", "e4c881", "fbeebd"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-2-62-2_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "trims_1", "c49c49", "edd28e"],
+    [101, "trims_2", "881124", "da707f"],
+    [102, "trims_3", "e7e0d4", "ffffff"],
+    [103, "trims_4", "bc9953", "ecd394"]
+   ]
+  },
+  {
+   "name": "guipure",
+   "file": "5-2-62-2_guipure.png",
+   "fabric": "m",
+   "colors": [
+    [0, "guipure", "ac8841", "ddbe75"]
+   ]
+  },
+  {
+   "name": "threads",
+   "file": "5-2-62-2_threads.png",
+   "fabric": "mmms",
+   "colors": [
+    [100, "threads_1", "b9954c", "e5c880"],
+    [101, "threads_2", "ba964d", "e5c880"],
+    [102, "threads_3", "5b3621", "d9ba70"],
+    [103, "threads_4", "5f1625", "a83248"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "5-2-62-2_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petals_1", "941b33", "d14e5e"],
+    [101, "petals_2", "601225", "9b3750"],
+    [102, "petals_3", "e0d2b9", "fffaea"],
+    [103, "petals_4", "af893a", "e8ca7f"]
+   ]
+  }
+ ]
+}

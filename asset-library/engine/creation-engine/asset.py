@@ -130,13 +130,14 @@ def baked(ident,name,spec):
         f.write_text(json.dumps(full),encoding='utf8');spec_=build.load(f);_,data,sheet,parts,_=build.make(f);letters=build.fabrics(f)
     _,ps=read_container(data);sheet=pixels(sheet);mats=list(spec_['materials']);side=4 if len(mats)>4 else 2 if len(mats)>1 else 1;s=sheet.shape[0]//side;out=[];used=set();got=[]
     for p,q in zip(parts,ps):v,t=to_local(q['v'],side);got.append((p.id,q,v,t));used|=set(np.unique(t).tolist())
-    used=sorted(used);cloths=[]
+    # Closed eyes lie on no panel. The mod takes them from the picture when a wearer blinks.
+    used=sorted(used)+[t for t,m in enumerate(mats) if m in('blink','closed_eyes') and t not in used];cloths=[]
     for t in used:
         x,y=t%side,t//side;fabric=''.join(letters[int((y+(b+.5)/2)*8/side)*8+int((x+(a+.5)/2)*8/side)] for b in(0,1) for a in(0,1)) if len(letters)==64 else letters
         cloths.append(cloth_of(mats[t],sheet[y*s:y*s+s,x*s:x*s+s],fabric,'cells' in spec['materials'][mats[t]]))
     seen={}
     for n,q,v,t in got:
-        seen[n]=seen.get(n,0)+1;out.append(Panel(n if seen[n]==1 else f'{n}_{seen[n]}',q['bone'],v,q['f'],np.searchsorted(used,t),q['alpha'],q['motion'],q['effect']))
+        seen[n]=seen.get(n,0)+1;out.append(Panel(n if seen[n]==1 else f'{n}_{seen[n]}',q['bone'],v,q['f'],np.array([used.index(i) for i in np.asarray(t).ravel()]).reshape(np.shape(t)),q['alpha'],q['motion'],q['effect']))
     return Asset(ident,name,out,cloths)
 
 # ---------------------------------------------------------------------- what to look at
@@ -215,6 +216,8 @@ def main():
         if c=='import':a=bring(i,e['name'],Path(w[1]) if len(w)>1 else folder/SPARE)
         else:spec=json.loads(Path(w[1]).read_text(encoding='utf8'));a=baked(i,e['name'],spec);write_json(folder/'reproduce/recipe.json',spec)
         a.facts={k:v for k,v in old.items() if k in('switch','origin','traits','like','next')}
+        # What the mod must know about a piece, such as the height of its heels, may be named in its recipe.
+        if c=='recipe' and 'traits' in spec:a.facts.pop('traits',None);a.facts.update({'traits':spec['traits']} if spec['traits'] else {})
         faults=library_check.shape(a)
         if faults:stop(f'{i} was not changed:\n'+'\n'.join(faults))
         draft(a);say(i,'was read:',len(a.panels),'panels,',sum(len(q.faces) for q in a.panels),'quads')

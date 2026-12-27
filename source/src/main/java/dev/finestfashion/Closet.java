@@ -15,14 +15,14 @@ final class Closet {
     /** The server has the mod and keeps the wardrobe with the world. */
     static boolean linked;
     private static boolean ready,read;private static int wait;
-    private static StringBuilder incoming;
+    private static StringBuilder incoming;private static int sweep;
 
     /** A world was entered or left. */
     static void rejoin(){
         if(wait>0)write();
         wait=0;linked=ready=false;incoming=null;Avatar.others.clear();Avatar.self.wear(null);Avatar.self.look=null;Avatar.self.shown=null;
         if(!read){read=true;Taste.load();}
-        Salon.forget();if(Minecraft.m_91087_().f_91074_==null)return;
+        Salon.forget();Vitrine.clear();Composer.clear();Shade.clear();Dye.clear();Weave.clear();if(Minecraft.m_91087_().f_91074_==null)return;
         trunk=load();news.addAll(trunk.rested);
         // The file is changed once, here, with nothing but its own contents. In a world with the mod the trunk of the server replaces this one.
         if(!trunk.rested.isEmpty()){trunk.rested.clear();if(kept)write();}
@@ -32,7 +32,7 @@ final class Closet {
         if(linked){Look l=trunk.look(trunk.worn);send(Mail.START,0,l==null?"":l.text());}else{ready=true;dress();told();}
     }
     static void tick(){
-        Salon.idle();
+        Salon.idle();if(++sweep%100==0)Weave.sweep();
         if(wait>0&&--wait==0)write();
         for(var it=Avatar.others.entrySet().iterator();it.hasNext();){
             var e=it.next();var w=Minecraft.m_91087_().f_91073_;

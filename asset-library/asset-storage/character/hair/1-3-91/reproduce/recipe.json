@@ -1,0 +1,23 @@
+{
+ "outfit": "styles",
+ "recipe": "outfits/ga1/styles.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "crown",
+   "kind": "styles",
+   "part": "ballet_head",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "hair": {
+   "kind": "st_hair",
+   "color": "#4a3328",
+   "deep": "#22140d",
+   "lit": "#967562"
+  }
+ },
+ "profiles": {}
+}

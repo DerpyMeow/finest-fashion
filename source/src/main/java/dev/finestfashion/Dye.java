@@ -84,24 +84,29 @@ final class Dye {
         return null;
     }
     private static void remove(Slot s){slots.remove(s.key);for(int i=0;i<s.page.cells.length;i++)if(s.page.cells[i]==s)s.page.cells[i]=null;}
+    /** Gives every page back when a world is left. Render thread only. */
+    static synchronized void clear(){
+        for(Page p:pages)if(p.hung)Minecraft.m_91087_().m_91097_().m_118513_(p.sheet.image);
+        pages.clear();slots.clear();
+    }
     static void touch(Collection<Slot> list){long now=System.nanoTime();for(Slot s:list)s.used=now;}
     /** Brings finished cloths to the graphics card. Render thread only. */
-    static void send(Collection<Slot> list){
+    static void send(Collection<Slot> list){send(list,Integer.MAX_VALUE);}
+    /** most: how many cloths may go in this frame. Whether all of them are there. */
+    static boolean send(Collection<Slot> list,int most){
         for(Slot s:list){
             int[][] all=s.pixels;
             if(all==null)continue;
+            if(most--<=0)return false;
             if(!s.page.hung){s.page.hung=true;Minecraft.m_91087_().m_91097_().m_118495_(s.page.sheet.image,s.page);}
             s.page.m_117966_();
             for(int l=0;l<all.length;l++){
-                int w=(int)Math.sqrt(all[l].length);
-                try(NativeImage part=new NativeImage(w,w,false)){
-                    int[] p=all[l];for(int y=0,i=0;y<w;y++)for(int x=0;x<w;x++)part.m_84988_(x,y,p[i++]);
-                    part.m_85040_(l,s.x*CELL>>l,s.y*CELL>>l,false);
-                }
+                int w=(int)Math.sqrt(all[l].length);Weave.upload(l,s.x*CELL>>l,s.y*CELL>>l,w,w,all[l]);
             }
-            s.page.m_117966_();Weave.Cloth.filter(Weave.LEVELS);
+            Weave.Cloth.filter(Weave.LEVELS);
             s.there=true;s.pixels=null;
         }
+        return true;
     }
 
     // ------------------------------------------------------------------ painting

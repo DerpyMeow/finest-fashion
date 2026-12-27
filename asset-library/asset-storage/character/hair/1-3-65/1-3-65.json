@@ -1,0 +1,51 @@
+{
+ "id": "1-3-65",
+ "name": "Winged Mid-Length Sweep",
+ "type": "hair",
+ "place": "hair",
+ "version": 1,
+ "panels": [
+  {
+   "name": "crown",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4889,
+   "faces": 4108
+  },
+  {
+   "name": "lengths",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -2.599999905,
+    "end": 2.799999952
+   },
+   "vertices": 6240,
+   "faces": 5250
+  }
+ ],
+ "cloths": [
+  {
+   "name": "hair",
+   "file": "1-3-65_hair.png",
+   "fabric": "h",
+   "colors": [
+    [0, "hair", "614735", "906f58"]
+   ]
+  }
+ ]
+}

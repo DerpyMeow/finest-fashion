@@ -1,0 +1,58 @@
+{
+ "outfit": "footwear",
+ "recipe": "outfits/ga1/footwear.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shoes",
+   "kind": "footwear",
+   "part": "ribbons",
+   "bone": "boots"
+  }
+ ],
+ "materials": {
+  "satin": {
+   "kind": "at_cloth",
+   "color": "#5a6f8f",
+   "deep": "#303f57",
+   "lit": "#9db1cc",
+   "shadow": "#202b3d"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#7288a8",
+   "deep": "#42546f",
+   "lit": "#b6c6dc",
+   "shadow": "#2f3d53"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#dfe3ea",
+   "deep": "#a7afbd",
+   "lit": "#f8fafc",
+   "shadow": "#868e9d"
+  },
+  "sole": {
+   "kind": "at_cloth",
+   "color": "#cfc6b8",
+   "deep": "#968c7c",
+   "lit": "#ece5da",
+   "shadow": "#766d5f"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#b9d3ee",
+   "deep": "#5b7898",
+   "lit": "#ffffff"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "satin": "satin",
+  "ribbon": "satin",
+  "lining": "silk",
+  "sole": "lacquer"
+ },
+ "traits": ["highheel"]
+}

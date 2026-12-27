@@ -1,0 +1,72 @@
+{
+ "outfit": "footwear",
+ "recipe": "outfits/ga1/footwear.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shoes",
+   "kind": "footwear",
+   "part": "spats",
+   "bone": "boots"
+  }
+ ],
+ "materials": {
+  "gaiter": {
+   "kind": "at_cloth",
+   "color": "#d8cdbb",
+   "deep": "#a29581",
+   "lit": "#f3ecdf",
+   "shadow": "#827663"
+  },
+  "leather": {
+   "kind": "at_cloth",
+   "color": "#2c2422",
+   "deep": "#141010",
+   "lit": "#655753",
+   "shadow": "#0b0808"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#8d7f6e",
+   "deep": "#5f5447",
+   "lit": "#b5a897",
+   "shadow": "#483f35"
+  },
+  "strap": {
+   "kind": "at_cloth",
+   "color": "#3a302c",
+   "deep": "#1c1614",
+   "lit": "#6d5f59",
+   "shadow": "#100c0b"
+  },
+  "stitch": {
+   "kind": "at_cloth",
+   "color": "#c9bca8",
+   "deep": "#8f836f",
+   "lit": "#ece3d4",
+   "shadow": "#716653"
+  },
+  "sole": {
+   "kind": "at_cloth",
+   "color": "#2a211c",
+   "deep": "#14100d",
+   "lit": "#54463c",
+   "shadow": "#0c0907"
+  },
+  "button": {
+   "kind": "pearl",
+   "color": "#4a3f39"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "gaiter": "linen",
+  "leather": "lacquer",
+  "lining": "linen",
+  "strap": "lacquer",
+  "stitch": "linen",
+  "sole": "lacquer"
+ },
+ "traits": ["heel", "closed"]
+}

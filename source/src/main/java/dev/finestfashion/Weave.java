@@ -3,6 +3,7 @@ package dev.finestfashion;
 import java.io.*;
 import java.lang.reflect.*;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BooleanSupplier;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.platform.TextureUtil;
@@ -69,10 +70,41 @@ final class Weave {
     }
 
     // ------------------------------------------------------------------ textures
-    private static final Set<Atelier.Sheet> hung=Collections.newSetFromMap(new IdentityHashMap<>());
+    private static final Set<Atelier.Sheet> hung=Collections.newSetFromMap(new ConcurrentHashMap<>());
+    /** A picture with its smaller copies, ready for the graphics card. */
+    private record Ready(int w,int h,int[][] levels){}
+    static final int AHEAD=6;
+    /** Pictures that were read beside the game and wait to be hung. A few at most, for each takes twenty megabytes. */
+    private static final Map<Atelier.Sheet,Ready> ahead=new LinkedHashMap<>(){@Override protected boolean removeEldestEntry(Map.Entry<Atelier.Sheet,Ready> e){return size()>AHEAD;}};
+    static boolean hangs(Atelier.Sheet s){return s.own||hung.contains(s);}
+    /** Reads a picture before it is needed. For any thread but the one that draws: a large one takes fifty milliseconds. */
+    static void prepare(Atelier.Sheet s){
+        if(hangs(s))return;synchronized(ahead){if(ahead.containsKey(s))return;}
+        try{Ready r=read(s,Minecraft.m_91087_().m_91098_());synchronized(ahead){ahead.put(s,r);}}catch(IOException|RuntimeException e){/* It is read again, and any trouble told, when it is hung. */}
+    }
+    static boolean prepared(Atelier.Sheet s){if(hangs(s))return true;synchronized(ahead){return ahead.containsKey(s);}}
+    private static Ready read(Atelier.Sheet s,ResourceManager from)throws IOException{
+        try(InputStream in=from.m_215595_(s.image);NativeImage image=NativeImage.m_85058_(in)){
+            int w=image.m_84982_(),h=image.m_85084_(),levels=Math.max(0,Math.min(LEVELS,Integer.numberOfTrailingZeros(Math.min(w,h))-3));return new Ready(w,h,smaller(image,w,h,levels,s.sheer));
+        }
+    }
+    /** Sends finished pixels to the picture that is bound. */
+    static void upload(int level,int x,int y,int w,int h,int[] p){Quill.tidy();GL11.glPixelStorei(GL11.GL_UNPACK_ALIGNMENT,4);GL11.glTexSubImage2D(GL11.GL_TEXTURE_2D,level,x,y,w,h,GL11.GL_RGBA,GL11.GL_UNSIGNED_BYTE,p);}
+    /** Pictures take no more room than this, in megabytes, unless all of them are being looked at. */
+    static final int ROOM=512;private static final long UNSEEN=60_000_000_000L;
+    /** Takes down what nobody has seen for a minute once there are too many. On the render thread, now and then. */
+    static void sweep(){
+        long all=0;for(var s:hung)all+=s.room;if(all<(long)ROOM<<20)return;long now=System.nanoTime();
+        for(var s:hung.stream().filter(s->now-s.used>UNSEEN).sorted(Comparator.comparingLong(s->s.used)).toList()){if(all<(long)ROOM*3/4<<20)break;all-=s.room;drop(s);}
+    }
+    private static void drop(Atelier.Sheet s){hung.remove(s);Minecraft.m_91087_().m_91097_().m_118513_(s.image);}
+    /** Everything is given back when a world is left. */
+    static void clear(){for(var s:List.copyOf(hung))drop(s);synchronized(ahead){ahead.clear();}}
+    /** Notes what is hung for a figure that is kept on the graphics card, because it is drawn later without asking for its pictures. */
+    static Set<Atelier.Sheet> tally;
     /** Replaces the plain textures of these sheets. Must run on the render thread. */
     static void hang(Atelier.Sheet s){
-        if(s.own||!hung.add(s))return;
+        s.used=System.nanoTime();if(tally!=null)tally.add(s);if(s.own||!hung.add(s))return;
         Minecraft.m_91087_().m_91097_().m_118495_(s.image,new Cloth(s));
     }
     /** Back to the game's own handling of these images. */
@@ -86,20 +118,10 @@ final class Weave {
         final Atelier.Sheet sheet;
         Cloth(Atelier.Sheet sheet){super(sheet.image);this.sheet=sheet;}
         @Override public void m_6704_(ResourceManager from)throws IOException{
-            NativeImage image;
-            try(InputStream in=from.m_215595_(sheet.image)){image=NativeImage.m_85058_(in);}
-            try(image){
-                int w=image.m_84982_(),h=image.m_85084_(),levels=Math.min(LEVELS,Integer.numberOfTrailingZeros(Math.min(w,h))-3);
-                levels=Math.max(0,levels);
-                int[][] all=smaller(image,w,h,levels,sheet.sheer);
-                TextureUtil.prepareImage(m_117963_(),levels,w,h);
-                for(int l=0;l<=levels;l++)try(NativeImage part=new NativeImage(w>>l,h>>l,false)){
-                    int[] p=all[l];int pw=w>>l;
-                    for(int y=0,i=0;y<h>>l;y++)for(int x=0;x<pw;x++)part.m_84988_(x,y,p[i++]);
-                    part.m_85040_(l,0,0,false);
-                }
-                m_117966_();filter(levels);
-            }
+            Ready r;synchronized(ahead){r=ahead.remove(sheet);}if(r==null)r=read(sheet,from);
+            int levels=r.levels.length-1;TextureUtil.prepareImage(m_117963_(),levels,r.w,r.h);m_117966_();
+            for(int l=0;l<=levels;l++)upload(l,0,0,r.w>>l,r.h>>l,r.levels[l]);
+            sheet.room=r.w*r.h/3*16;filter(levels);
         }
         /** The game asks for hard pixels each time it binds an entity texture. */
         @Override public void m_117960_(boolean blur,boolean mipmap){m_117966_();}

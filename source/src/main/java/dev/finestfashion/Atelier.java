@@ -29,6 +29,8 @@ final class Atelier {
         RenderType wovenSolid,wovenGlass;
         /** The picture is painted while the game runs, there is no file behind it. */
         boolean own;
+        /** When it was last drawn, and how much room it takes on the graphics card. */
+        long used;int room;
         Sheet(ResourceLocation image,String letters){
             this.image=image;
             int side=letters.length()==64?8:letters.length()==16?4:1;

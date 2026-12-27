@@ -1,0 +1,68 @@
+{
+ "id": "9-1-48",
+ "name": "Swansdown Boudoir Mules",
+ "type": "shoes",
+ "place": "shoes",
+ "traits": ["highheel"],
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6003,
+   "faces": 3882
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "9-1-48_satin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "satin", "d19ca4", "f4d0d5"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "9-1-48_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "efe4de", "fffefd"]
+   ]
+  },
+  {
+   "name": "down",
+   "file": "9-1-48_down.png",
+   "fabric": "u",
+   "colors": [
+    [0, "down", "efd8da", "fffcfd"]
+   ]
+  },
+  {
+   "name": "sole",
+   "file": "9-1-48_sole.png",
+   "fabric": "l",
+   "colors": [
+    [0, "sole", "d0bdaa", "f0e2d3"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "9-1-48_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "e7d0d8", "fffdff"]
+   ]
+  }
+ ]
+}

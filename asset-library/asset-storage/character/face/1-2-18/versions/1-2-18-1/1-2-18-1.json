@@ -1,0 +1,42 @@
+{
+ "id": "1-2-18-1",
+ "name": "Mei's Face",
+ "type": "face",
+ "place": "face",
+ "panels": [
+  {
+   "name": "face",
+   "bone": "face",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 609,
+   "faces": 560
+  }
+ ],
+ "cloths": [
+  {
+   "name": "portrait",
+   "file": "1-2-18-1_portrait.png",
+   "fabric": "f",
+   "colors": [
+    [0, "portrait", "edc8ad", "f1d4bb"]
+   ]
+  },
+  {
+   "name": "blink",
+   "file": "1-2-18-1_blink.png",
+   "fabric": "f",
+   "colors": [
+    [0, "blink", "edc8ad", "f1d0b3"]
+   ]
+  }
+ ]
+}

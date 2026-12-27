@@ -1,0 +1,74 @@
+{
+ "outfit": "footwear",
+ "recipe": "outfits/ga1/footwear.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shoes",
+   "kind": "footwear",
+   "part": "cavalier",
+   "bone": "boots"
+  }
+ ],
+ "materials": {
+  "leather": {
+   "kind": "at_cloth",
+   "color": "#7a5436",
+   "deep": "#45301d",
+   "lit": "#b58a66",
+   "shadow": "#2f1f12"
+  },
+  "cuff": {
+   "kind": "at_cloth",
+   "color": "#8d6542",
+   "deep": "#543a24",
+   "lit": "#c69c77",
+   "shadow": "#3b2817"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#4d1f24",
+   "deep": "#2a0f12",
+   "lit": "#7f454b",
+   "shadow": "#1b090b"
+  },
+  "frill": {
+   "kind": "at_cloth",
+   "color": "#f5efe3",
+   "deep": "#c3b8a5",
+   "lit": "#ffffff",
+   "shadow": "#a0947f"
+  },
+  "strap": {
+   "kind": "at_cloth",
+   "color": "#543824",
+   "deep": "#2e1d11",
+   "lit": "#8a6549",
+   "shadow": "#1d120a"
+  },
+  "sole": {
+   "kind": "at_cloth",
+   "color": "#2a211c",
+   "deep": "#14100d",
+   "lit": "#54463c",
+   "shadow": "#0c0907"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#a98c52",
+   "deep": "#5d4a25",
+   "lit": "#dcc790"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "leather": "lacquer",
+  "cuff": "velvet",
+  "lining": "satin",
+  "frill": "linen",
+  "strap": "lacquer",
+  "sole": "lacquer"
+ },
+ "traits": ["heel", "closed"]
+}

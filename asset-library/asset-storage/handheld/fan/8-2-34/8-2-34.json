@@ -1,0 +1,83 @@
+{
+ "id": "8-2-34",
+ "name": "Three-Vignette Vellum Fan",
+ "type": "fan",
+ "place": "fan",
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2934,
+   "faces": 2048
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 794,
+   "faces": 443
+  }
+ ],
+ "cloths": [
+  {
+   "name": "painting",
+   "file": "8-2-34_painting.png",
+   "fabric": ".",
+   "colors": [
+    [0, "painting", "c2bca2", "f1e7cd"]
+   ]
+  },
+  {
+   "name": "pearlshell",
+   "file": "8-2-34_pearlshell.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearlshell", "e1dfd9", "fefdfc"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-34_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-2-34_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "7998af", "c7ddec"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "8-2-34_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4eee4", "fffffc"]
+   ]
+  }
+ ]
+}

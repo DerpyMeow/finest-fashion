@@ -1,0 +1,83 @@
+{
+ "id": "9-1-41-1",
+ "name": "Buttoned Gaiter Boots",
+ "type": "shoes",
+ "place": "shoes",
+ "traits": ["heel", "closed"],
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6596,
+   "faces": 5006
+  }
+ ],
+ "cloths": [
+  {
+   "name": "gaiter",
+   "file": "9-1-41-1_gaiter.png",
+   "fabric": ".",
+   "colors": [
+    [0, "gaiter", "d0c5b3", "f2eadc"]
+   ]
+  },
+  {
+   "name": "leather",
+   "file": "9-1-41-1_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "2b2321", "5e514d"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "9-1-41-1_lining.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lining", "887a6a", "b1a493"]
+   ]
+  },
+  {
+   "name": "strap",
+   "file": "9-1-41-1_strap.png",
+   "fabric": "l",
+   "colors": [
+    [0, "strap", "372e2a", "675a54"]
+   ]
+  },
+  {
+   "name": "stitch",
+   "file": "9-1-41-1_stitch.png",
+   "fabric": ".",
+   "colors": [
+    [0, "stitch", "c1b5a1", "e9e0d0"]
+   ]
+  },
+  {
+   "name": "sole",
+   "file": "9-1-41-1_sole.png",
+   "fabric": "l",
+   "colors": [
+    [0, "sole", "28201b", "4f4138"]
+   ]
+  },
+  {
+   "name": "button",
+   "file": "9-1-41-1_button.png",
+   "fabric": "p",
+   "colors": [
+    [0, "button", "4a3f39", "52453f"]
+   ]
+  }
+ ]
+}

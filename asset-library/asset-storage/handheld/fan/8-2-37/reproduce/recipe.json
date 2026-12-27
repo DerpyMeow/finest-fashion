@@ -1,0 +1,46 @@
+{
+ "outfit": "fans",
+ "recipe": "outfits/ga1/fans.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "fans",
+   "part": "starlit",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "fans",
+   "part": "starlit_hold",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "net": {
+   "kind": "fn_stars_vine",
+   "color": "#2f4468",
+   "deep": "#1a2844",
+   "lit": "#dfe8f5",
+   "accent": "#000000",
+   "petal": "#000000"
+  },
+  "silver": {
+   "kind": "at_plate",
+   "color": "#bfc2c9",
+   "deep": "#666a73",
+   "lit": "#f6f8fb"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#cfe0f6",
+   "deep": "#7389ad",
+   "lit": "#ffffff"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "net": "linen"
+ }
+}

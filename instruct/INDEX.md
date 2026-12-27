@@ -20,6 +20,8 @@ Read [current state](history/current-state.md) first. Choose a task below. Paths
 | Umbrellas and what else a hand holds | [Umbrellas](design/umbrellas.md) |
 | The three outfits of 2.3 | [Promenade, town and court](design/outfits-2.3.md) |
 | Trimming a finished gown: gold lace, embroidery, woven patterns | [The royal finish of Scarlet Regent](design/royal-regent.md) |
+| Single pieces that belong to no outfit: 50 hairstyles, 20 faces, 15 pairs of shoes, 10 fans, 2 umbrellas | [The collection of 2.5](design/collection-2.5.md), [list](../build-log/claude-029-assets.md) |
+| Crashes, frame time and memory | [Atlas and performance](technical/materials-and-performance.md#textures-in-the-running-game) |
 | Generator | [Full schema](technical/AUTHORING.md), [binary format](technical/geometry-and-format.md), [atlas and budget](technical/materials-and-performance.md) |
 | Looks, salon, armor, movement, mannequin, network | [The Grand Atelier](technical/grand-atelier.md) |
 | Body, two figures, hands, close gowns, trains, handbags, stylist, mixing layers, the right side of the salon | [The 2.1 collection](technical/collection-2.1.md). Its ten outfits and the slender figure [rest](../asset-library/unintegrated/README.md) |

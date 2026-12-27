@@ -1,0 +1,33 @@
+{
+ "outfit": "styles",
+ "recipe": "outfits/ga1/styles.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "crown",
+   "kind": "styles",
+   "part": "halo_head",
+   "bone": "head"
+  },
+  {
+   "id": "framing",
+   "kind": "styles",
+   "part": "halo_fringe",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [-2.6, -0.6]
+  }
+ ],
+ "materials": {
+  "hair": {
+   "kind": "st_hair",
+   "color": "#e2c08c",
+   "deep": "#9d7440",
+   "lit": "#fff2d2"
+  }
+ },
+ "profiles": {
+  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6]
+ }
+}

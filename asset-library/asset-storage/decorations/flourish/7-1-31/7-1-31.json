@@ -3,7 +3,7 @@
  "name": "Crimson Roses with Gold Leaves",
  "type": "flourish",
  "place": "flourish",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "roses",
@@ -31,7 +31,7 @@
     [100, "trims_1", "c49c49", "edd28e"],
     [101, "trims_2", "881124", "da707f"],
     [102, "trims_3", "e7e0d4", "ffffff"],
-    [103, "trims_4", "c3a159", "f7e2a2"]
+    [103, "trims_4", "bc9953", "ecd394"]
    ]
   },
   {
@@ -39,7 +39,7 @@
    "file": "7-1-31_petals.png",
    "fabric": ".",
    "colors": [
-    [100, "petals_1", "951b33", "d34e5f"],
+    [100, "petals_1", "941b33", "d14e5e"],
     [101, "petals_2", "601225", "9b3750"],
     [102, "petals_3", "e0d2b9", "fffaea"],
     [103, "petals_4", "af893a", "e8ca7f"]

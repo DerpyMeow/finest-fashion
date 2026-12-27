@@ -1,0 +1,55 @@
+{
+ "outfit": "royal",
+ "recipe": "outfits/ga1/royal.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "under",
+   "kind": "royal",
+   "part": "under",
+   "bone": "skirt",
+   "grand": 0,
+   "motion": "gala",
+   "span": [9.8, 23.7]
+  }
+ ],
+ "materials": {
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#8c182f",
+     "deep": "#43091a",
+     "lit": "#b52c42",
+     "shadow": "#2a0510"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#221019",
+     "deep": "#0f060b",
+     "lit": "#4a2c39",
+     "shadow": "#080306"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#ad6847",
+     "deep": "#643620",
+     "lit": "#cf906e",
+     "shadow": "#452313"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#c09746",
+     "deep": "#6e501d",
+     "lit": "#e6c983",
+     "shadow": "#49340f"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ }
+}

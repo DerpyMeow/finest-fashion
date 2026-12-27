@@ -1,0 +1,42 @@
+{
+ "id": "1-2-17-1",
+ "name": "Elena's Face",
+ "type": "face",
+ "place": "face",
+ "panels": [
+  {
+   "name": "face",
+   "bone": "face",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 609,
+   "faces": 560
+  }
+ ],
+ "cloths": [
+  {
+   "name": "portrait",
+   "file": "1-2-17-1_portrait.png",
+   "fabric": "f",
+   "colors": [
+    [0, "portrait", "ecc5ab", "f0d1b9"]
+   ]
+  },
+  {
+   "name": "blink",
+   "file": "1-2-17-1_blink.png",
+   "fabric": "f",
+   "colors": [
+    [0, "blink", "ecc5ab", "f0cdb1"]
+   ]
+  }
+ ]
+}

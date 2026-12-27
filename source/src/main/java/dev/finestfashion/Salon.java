@@ -47,6 +47,14 @@ final class Salon extends Screen {
     private static final Map<Object,Session> kept=new HashMap<>();
     /** A new world has other mannequins and another wardrobe. */
     static void forget(){now=new Session();kept.clear();figure=null;maid=null;armor=-1;Chamber.close();Portraits.close();}
+    // The salon hides the world completely, yet the game would go on drawing all of it, with a shader pack even twice. So the level is
+    // laid aside from the start of a frame until the screen is drawn. Every few seconds the world is drawn after all: its light and chunks are brought up to date there.
+    private static net.minecraft.client.multiplayer.ClientLevel aside;private static boolean covers;private static long airing;
+    static void curtain(){
+        var mc=Minecraft.m_91087_();long t=System.nanoTime();if(aside!=null||!covers||mc.f_91073_==null||mc.m_91265_()!=null||!(mc.f_91080_ instanceof Salon))return;
+        if(t-airing>4_000_000_000L){airing=t;return;}aside=mc.f_91073_;mc.f_91073_=null;
+    }
+    static void uncurtain(){if(aside!=null){Minecraft.m_91087_().f_91073_=aside;aside=null;}}
     /** The room is given back a minute after it was left. */
     private static int empty=-1;
     static void idle(){if(empty>0&&--empty==0){Chamber.close();maid=null;}}
@@ -91,7 +99,7 @@ final class Salon extends Screen {
         if(p.f_20916_>0||p.m_21224_()){p.m_5661_(Component.m_237115_("finest_fashion.salon.interrupted"),true);m_7379_();}
         else if(now.guest.gone()){p.m_5661_(Component.m_237115_("finest_fashion.salon.gone"),true);m_7379_();}
     }
-    @Override public void m_7861_(){leaving=true;if(photo)develop();if(maid!=null)maid.leave();empty=1200;Taste.save();Portraits.settle();}
+    @Override public void m_7861_(){covers=false;airing=0;leaving=true;if(photo)develop();if(maid!=null)maid.leave();empty=1200;Taste.save();Portraits.settle();}
     @Override public void m_7379_(){f_96541_.m_91152_(null);}
 
     // ------------------------------------------------------------------ the draft
@@ -252,7 +260,7 @@ final class Salon extends Screen {
 
     // ------------------------------------------------------------------ the page
     @Override public void m_88315_(GuiGraphics g,int px,int py,float partial){
-        g.m_280262_();var w=f_96541_.m_91268_();int pw=w.m_85441_(),ph=w.m_85442_();order.clear();tip="";
+        uncurtain();g.m_280262_();var w=f_96541_.m_91268_();int pw=w.m_85441_(),ph=w.m_85442_();order.clear();tip="";
         float k=Math.max(.42f,Math.min(ph/1080f,pw/1660f))*Taste.page;partial=f_96541_.m_91296_();boolean room=Brush.open()&&Chamber.ready();
         float alive=(System.nanoTime()-opened)/1e9f;
         if(room){if(born==0){born=alive;Chamber.set(Taste.light);}Chamber.paint(now.view,figure,maid,partial,Taste.light,Taste.ambience);Portraits.work();Portraits.settle();}
@@ -266,6 +274,7 @@ final class Salon extends Screen {
                 stage();if(born>0&&alive-born<.5f)b.fill(0,0,b.w,b.h,(int)(255*(1-(alive-born)*2))<<24|0x1d120b);
             }
             hint();
+            covers=true;airing=airing==0?System.nanoTime():airing;
         }finally{b.end();press=false;wheel=0;activate="";g.m_280262_();}
     }
     /** Without the chamber the lady still stands on the page. */
@@ -604,7 +613,7 @@ final class Salon extends Screen {
         heading("Portrait",x,y,w);y+=34;var list=new ArrayList<String>();for(String o:Catalog.sources())if(Composer.offers(o,"face"))list.add(o);String who=Composer.portrait(l());
         y+=gallery("face",list,o->sample("face",o),o->o.equals(who),o->Catalog.single(o)?Catalog.card(o).title():Catalog.PEOPLE[Catalog.card(o).person()],o->change("",()->l().edit("face").from=o.equals(l().base)?null:o),"face",x,y,w);
         heading("Expression",x,y,w);y+=34;y+=chips("mood_",new String[]{"Serene","Smile","Stern","Wistful"},i->l().mood==i,i->change("",()->l().mood=i),x,y,w);
-        heading("Complexion",x,y,w);y+=34;var own=Catalog.entry(who).cloths;int skin=0xf6ddd2;for(var c:own.values())if(c.fabric()=='k')skin=c.color();
+        heading("Complexion",x,y,w);y+=34;var own=Catalog.complexion(who);int skin=own==null?0xf6ddd2:own.color();
         y=dye("face",2001,"Eyes",IRIS[Catalog.card(who).person()],x,y,w);y=dye("face",2002,"Lips",0xc4767a,x,y,w);y=dye("face",2003,"Skin, on the whole figure",skin,x,y,w);return y+10;
     }
     /** Outfits that inherit a hairstyle are shown only once. */

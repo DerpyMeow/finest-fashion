@@ -1,0 +1,27 @@
+{
+ "outfit": "faces",
+ "recipe": "outfits/ga1/faces.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "face",
+   "kind": "sapphire",
+   "part": "face",
+   "bone": "face"
+  }
+ ],
+ "materials": {
+  "portrait": {
+   "kind": "at_face",
+   "color": "#f1d0b4",
+   "style": "elena"
+  },
+  "blink": {
+   "kind": "at_blink",
+   "color": "#f1d0b4",
+   "style": "elena"
+  }
+ },
+ "profiles": {}
+}

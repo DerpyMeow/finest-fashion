@@ -1,0 +1,82 @@
+{
+ "id": "8-2-41-1",
+ "name": "Cathedral Window Fan",
+ "type": "fan",
+ "place": "fan",
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7328,
+   "faces": 4694
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1118,
+   "faces": 486
+  }
+ ],
+ "cloths": [
+  {
+   "name": "glass",
+   "file": "8-2-41-1_glass.png",
+   "fabric": "g",
+   "colors": [
+    [0, "glass", "442042", "50776a"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-41-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-2-41-1_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "9b2338", "e796a3"]
+   ]
+  },
+  {
+   "name": "glassstone",
+   "file": "8-2-41-1_glassstone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "glassstone", "2a4b94", "99b2e4"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "8-2-41-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4eee4", "fffffc"]
+   ]
+  }
+ ]
+}

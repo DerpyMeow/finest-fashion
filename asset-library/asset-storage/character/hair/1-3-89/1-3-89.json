@@ -1,0 +1,35 @@
+{
+ "id": "1-3-89",
+ "name": "Cornrows to a Low Knot",
+ "type": "hair",
+ "place": "hair",
+ "version": 1,
+ "panels": [
+  {
+   "name": "crown",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8918,
+   "faces": 7702
+  }
+ ],
+ "cloths": [
+  {
+   "name": "hair",
+   "file": "1-3-89_hair.png",
+   "fabric": "h",
+   "colors": [
+    [0, "hair", "20130e", "573c2e"]
+   ]
+  }
+ ]
+}

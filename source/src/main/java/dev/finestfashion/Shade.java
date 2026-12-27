@@ -19,6 +19,11 @@ final class Shade {
     private static final Map<Set<Mesh>,Future<Map<Mesh,byte[]>>> done=new LinkedHashMap<>(16,.75f,true){
         @Override protected boolean removeEldestEntry(Map.Entry<Set<Mesh>,Future<Map<Mesh,byte[]>>> e){return size()>KEEP;}
     };
+    /** When the shadows of a combination were last waited for. Nobody works on those of a gown that was taken off again. */
+    private static final Map<Set<Mesh>,Long> asked=new ConcurrentHashMap<>();private static final long PATIENCE=700_000_000L;
+    /** Small pictures are drawn once, long before their shadows would be ready, so none are begun for them. */
+    static boolean plain;
+    static void clear(){synchronized(done){done.clear();}asked.clear();}
     /** One worn mesh. Side 0 is the body with head and gown, 1 and 2 are the arms. */
     record Worn(Mesh mesh,int side,boolean sheer){}
 
@@ -38,16 +43,18 @@ final class Shade {
     }
     /** Called once the outfit is collected. Starts or picks up the shadows of this combination. */
     void finish(){
+        if(plain)return;
         if(!now.keySet().equals(shown)){
             Set<Mesh> set=Collections.newSetFromMap(new IdentityHashMap<>());set.addAll(now.keySet());
-            shown=set;
+            if(pending!=null)asked.remove(shown);shown=set;asked.put(set,System.nanoTime());
             List<Worn> list=List.copyOf(now.values());
-            synchronized(done){pending=done.computeIfAbsent(set,s->worker.submit(()->cast(list)));}
-        }
+            synchronized(done){pending=done.computeIfAbsent(set,s->worker.submit(()->{
+                Long last=asked.remove(s);if(last==null||System.nanoTime()-last>PATIENCE){synchronized(done){done.remove(s);}return null;}return cast(list);}));}
+        }else if(pending!=null&&!pending.isDone())asked.replace(shown,System.nanoTime());
         if(pending!=null&&pending.isDone()){
             try{
-                old=new IdentityHashMap<>(current);if(blend<1)old.putAll(mixed);
-                current=pending.get();
+                var got=pending.get();if(got==null){pending=null;shown=Set.of();return;}
+                old=new IdentityHashMap<>(current);if(blend<1)old.putAll(mixed);current=got;
             }catch(InterruptedException|ExecutionException e){current=Map.of();}
             pending=null;since=System.nanoTime();blend=0;mixed.clear();
         }

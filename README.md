@@ -2,7 +2,7 @@
 
 **A wardrobe of fine gowns for Minecraft Java 1.20.1.**
 
-Finest Fashion turns your player into an elegantly dressed manhwa lady. She keeps the square head of Minecraft and wears everything else a court could wish for: brocade and tulle, trains and bustles, fur, pearls, opera gloves and towering hats. There are twenty-five detailed outfits for five characters, five handbags, a lace parasol, a dressing salon with its own stylist where you combine and dye everything, armor that is cut to fit every gown, and wooden mannequins that display your looks.
+Finest Fashion turns your player into an elegantly dressed manhwa lady. She keeps the square head of Minecraft and wears everything else a court could wish for: brocade and tulle, trains and bustles, fur, pearls, opera gloves and towering hats. There are twenty-five detailed outfits for five characters, nearly a hundred single pieces to add to them, five handbags, three umbrellas, a dressing salon with its own stylist where you combine and dye everything, armor that is cut to fit every gown, and wooden mannequins that display your looks.
 
 She is no costume on a stiff figure. She walks, runs, turns, crouches, swims, glides and rides with you, and her skirts, sleeves and hair follow. It is best seen in third person (**F5**). In first person your hand wears the matching sleeve, glove or gauntlet.
 
@@ -32,7 +32,7 @@ Every outfit has its own cut, its own cloth, its own jewelry and its own way of 
 | **Nocturne Brocade** | Seraphina | High-necked black satin with silver damask panels and forearms, gathered sleeves, a bustle and a large patterned bow at one side |
 | **Verdant Estate** | Rudbeckia | Green country jacket over a ruffled ivory jabot and pleated skirt, with a laced brown corset and striped hip bows |
 | **Rosewood Mourning** | Isolde | Blue-black silk with antique lace, dark roses and dusty pink sashes, and a wide bonnet lined in rose |
-| **Scarlet Regent** | Seraphina | Ruby velvet court gown with a woven pattern, gold lace and embroidered lilies along every hem, over striped panels and jeweled gold bands. Crimson roses trail down the skirt, a garnet bow with long tails closes the back, and a pleated ivory collar edged in gold lace stands open behind the head. With petal shoulders, a padded headdress set with garnets, pearls and black gloves |
+| **Scarlet Regent** | Seraphina | Deep maroon velvet court gown with a woven pattern, gold lace and embroidered lilies along every hem, over striped panels, jeweled gold bands and a dark underskirt. The grand skirt ends in a long imperial train. Crimson roses trail down the skirt, a garnet bow with long tails closes the back, and a pleated ivory collar edged in gold lace stands open behind the head. With shoulders in three gold-edged tiers, a padded headdress set with garnets, pearls and black gloves |
 
 ### Town and promenade
 
@@ -54,11 +54,21 @@ Every outfit has its own cut, its own cloth, its own jewelry and its own way of 
 
 Five of the winter coats come with a fur muff to warm her hands in.
 
+## Pieces for every outfit
+
+Ninety-seven more designs belong to no outfit. Find them in the salon and wear them with anything:
+
+- **Fifty hairstyles.** Long centre-parted sheen, siren waves and ringlets, box braids, locs, twists and cornrows, a rounded afro and a high curly puff, bobs, a pixie and finger-waved crops, a ballet bun, a French twist, victory rolls, a Gibson pouf, plaits and halo braids, and a powdered rococo pompadour that carries your hat on top.
+- **Twenty faces**, from Odette and Maeve to Adaeze and Imani, in many skin tones, with their own eyes, brows, lips and temper. The skin of the whole figure follows the face.
+- **Fifteen pairs of shoes**: Louis heels, slingbacks, dance shoes, ribbon-laced sandals, ballet flats, loafers, Mary Janes, swansdown mules, and boots from buttoned gaiters and plain Chelseas to fur cuffs, riding boots and cavalier tops.
+- **Ten fans.** Eight fold and open leaf by leaf: pleated silk, painted vellum, pierced sandalwood, needle lace, starlit net, ostrich plumes, a scallop shell and cathedral glass. A plum blossom moon fan and a peacock screen are carried as they are.
+- **Two umbrellas**, described below.
+
 ## The ladies
 
 Five characters wear the collection: **Rudbeckia** with her golden waves, **Penelope** with her crimson-pink hair and green eyes, black-haired **Seraphina** with a red gaze, dark and cool **Isolde**, and **Rosalie** in pink. Each has a painted face of her own. She blinks, turns her head where you look, and can be serene, smiling, stern or wistful.
 
-Any face goes with any outfit, and hair, eyes, lips, skin and nails take whatever color you like.
+Any face goes with any outfit, also the twenty that belong to nobody yet, and hair, eyes, lips, skin and nails take whatever color you like.
 
 ## The dressing salon
 
@@ -108,9 +118,11 @@ A hand that holds a real item always comes first, so the bag changes to the othe
 
 **The Ivory Lace Parasol** has a domed silk canopy on ten ribs, two rows of lace with a ruffled edge, a pale wooden shaft and a ribbon that holds it when it is closed. Canopy, lace, frill, ribbon, handle and metal each take a color of their own.
 
-Carry it open over the shoulder, open above her head, or closed at her side, in either hand or simply in the free one. It leans away from tall hats and wide collars by itself, turns a little as she walks, and folds and opens rib by rib.
+**The Midnight Pagoda Umbrella** has eight ribs with upturned tips, midnight silk with an embroidered gold border and small drops along the edge. **The Wisteria Oiled-Paper Umbrella** spreads flat on twelve bamboo ribs and is painted with hanging wisteria.
 
-Like the handbags it belongs to no outfit, and you find both on the page *Handheld* of the salon. A real item always comes first, then an open fan. A bag moves to the other arm to make room. She puts the parasol away to swim, climb, glide or fight, and takes it out again afterwards. It keeps off neither rain nor sun nor arrows. It is only beautiful.
+Carry any of them open over the shoulder, open above her head, or closed at her side, in either hand or simply in the free one. It leans away from tall hats and wide collars by itself, turns a little as she walks, and folds and opens rib by rib.
+
+Like the handbags they belong to no outfit, and you find them all on the page *Handheld* of the salon. A real item always comes first, then an open fan. A bag moves to the other arm to make room. She puts her umbrella away to swim, climb, glide or fight, and takes it out again afterwards. It keeps off neither rain nor sun nor arrows. It is only beautiful.
 
 ## Armor made for the gown
 

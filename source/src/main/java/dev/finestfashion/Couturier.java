@@ -22,6 +22,9 @@ final class Couturier {
     static final Map<String,Float> HEELS=new HashMap<>(Map.of("maison",1.2f,"olive",1.2f,"ermine",1.2f,"peony",1.2f,"camellia",.8f,"glacier",1.2f,"gobelin",1.2f,"chapel",1.2f,"swan",.8f,"organza",1.2f));
     /** Boots of armor are flat. */
     static float heel(Look l,Gear g){String s=l.source("shoes");return s==null||g!=null&&g.feet()!=null?0:HEELS.getOrDefault(s,0f);}
+    // Shoes that belong to no outfit say it in their traits.
+    static{for(String s:Catalog.trait("flat",Set.of()))HEELS.put(s,0f);for(String s:Catalog.trait("heel",Set.of()))HEELS.put(s,.8f);for(String s:Catalog.trait("highheel",Set.of()))HEELS.put(s,1.2f);}
     /** Shoes that show the foot. */
-    static final Set<String> OPEN=HEELS.keySet();
+    static final Set<String> OPEN=new HashSet<>(HEELS.keySet());
+    static{OPEN.removeAll(Catalog.trait("closed",Set.of()));}
 }

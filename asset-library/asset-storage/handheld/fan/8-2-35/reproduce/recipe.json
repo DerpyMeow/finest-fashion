@@ -1,0 +1,47 @@
+{
+ "outfit": "fans",
+ "recipe": "outfits/ga1/fans.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "fans",
+   "part": "brise",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "fans",
+   "part": "brise_hold",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "kind": "at_cloth",
+   "color": "#c69a6b",
+   "deep": "#84603a",
+   "lit": "#eccca3",
+   "shadow": "#6a4b2b"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#7d9a83",
+   "deep": "#4a6350",
+   "lit": "#b7cdbb",
+   "shadow": "#364a3b"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "wood": "lacquer",
+  "ribbon": "satin"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "outfit": "styles",
+ "recipe": "outfits/ga1/styles.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "crown",
+   "kind": "styles",
+   "part": "hime_head",
+   "bone": "head"
+  },
+  {
+   "id": "framing",
+   "kind": "styles",
+   "part": "hime_fringe",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [-2.6, -0.6]
+  },
+  {
+   "id": "lengths",
+   "kind": "styles",
+   "part": "hime_hair",
+   "bone": "hair",
+   "motion": "loose",
+   "span": [-2.6, 9.9]
+  }
+ ],
+ "materials": {
+  "hair": {
+   "kind": "st_hair",
+   "color": "#2a2224",
+   "deep": "#120d0f",
+   "lit": "#6a5a5e"
+  }
+ },
+ "profiles": {
+  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6],
+  "loose": [0.95, 0.155, 0.64, 1, 0.7]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "id": "9-1-37-1",
+ "name": "Ribbon-Laced Evening Sandals",
+ "type": "shoes",
+ "place": "shoes",
+ "traits": ["highheel"],
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3879,
+   "faces": 2482
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "9-1-37-1_satin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "satin", "566a89", "96aac5"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "9-1-37-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "6e83a1", "afbfd7"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "9-1-37-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "d7dbe3", "f7f9fc"]
+   ]
+  },
+  {
+   "name": "sole",
+   "file": "9-1-37-1_sole.png",
+   "fabric": "l",
+   "colors": [
+    [0, "sole", "c7beb0", "eae3d7"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "9-1-37-1_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "b0c8e2", "f0faff"]
+   ]
+  }
+ ]
+}

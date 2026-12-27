@@ -1,0 +1,56 @@
+{
+ "outfit": "footwear",
+ "recipe": "outfits/ga1/footwear.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shoes",
+   "kind": "footwear",
+   "part": "laurel",
+   "bone": "boots"
+  }
+ ],
+ "materials": {
+  "leather": {
+   "kind": "at_cloth",
+   "color": "#9c6c42",
+   "deep": "#614023",
+   "lit": "#cd9f74",
+   "shadow": "#472d17"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#d9bd98",
+   "deep": "#a18560",
+   "lit": "#f0dcc0",
+   "shadow": "#7e6746"
+  },
+  "sole": {
+   "kind": "at_cloth",
+   "color": "#b98e63",
+   "deep": "#7a5836",
+   "lit": "#e0bd95",
+   "shadow": "#5b4027"
+  },
+  "leaf": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#5f8f7a",
+   "deep": "#2b4d3f",
+   "lit": "#d5f2e4"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "leather": "lacquer",
+  "lining": "linen",
+  "sole": "lacquer"
+ },
+ "traits": ["flat"]
+}

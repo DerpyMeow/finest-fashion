@@ -49,7 +49,7 @@ final class Vitrine extends EntityRenderer<Mannequin> {
         VertexBuffer mesh(boolean far){return far&&distant!=null?distant:mesh;}
     }
     private static final class Cast {
-        final List<Panel> panels=new ArrayList<>();final Matrix4f[] palms=new Matrix4f[2];Set<Dye.Slot> dyes=Set.of();long used,seen;boolean gone;
+        final List<Panel> panels=new ArrayList<>();final Matrix4f[] palms=new Matrix4f[2];Set<Dye.Slot> dyes=Set.of();final Set<Atelier.Sheet> sheets=new HashSet<>();long used,seen;boolean gone;
         void close(){gone=true;for(Panel p:panels)p.close();panels.clear();}
     }
     private static final Map<String,Cast> casts=new LinkedHashMap<>();
@@ -76,7 +76,7 @@ final class Vitrine extends EntityRenderer<Mannequin> {
         if(k==null||k[0]!=l||k[1]!=s||(Boolean)k[2]!=Taste.glint){k=new Object[]{l,s,Taste.glint,key(l,s)};keys.put(m,k);}
         String key=(String)k[3];Cast c=casts.get(key);
         if(c==null){if(!lost.contains(key)&&!orders.containsKey(key))orders.put(key,new Order(l,s));c=shown.get(m);if(c!=null&&c.gone)c=null;}else shown.put(m,c);
-        if(c!=null&&c.seen!=frame){c.seen=frame;c.used=System.nanoTime();if(!c.dyes.isEmpty())Dye.touch(c.dyes);}
+        if(c!=null&&c.seen!=frame){c.seen=frame;c.used=System.nanoTime();if(!c.dyes.isEmpty())Dye.touch(c.dyes);if(Loom.filtered())for(var h:c.sheets)Weave.hang(h);}
         return c;
     }
     /** Once a frame: tidies up, and dresses at most one figure. */
@@ -153,7 +153,7 @@ final class Vitrine extends EntityRenderer<Mannequin> {
     }
     private static void cast(String key){
         Cast c=new Cast();var table=new Table(c);
-        try{sitter.draw(new PoseStack(),table,0,1);}finally{table.finish();}
+        Weave.tally=c.sheets;try{sitter.draw(new PoseStack(),table,0,1);}finally{table.finish();Weave.tally=null;}
         for(int i=0;i<2;i++)if(sitter.avatar.palms[i]!=null)c.palms[i]=new Matrix4f(sitter.frame).mul(sitter.avatar.palms[i]);
         c.dyes=sitter.avatar.dyes();c.used=System.nanoTime();casts.put(key,c);
         while(casts.size()>64){var old=casts.entrySet().iterator().next();old.getValue().close();casts.remove(old.getKey());}

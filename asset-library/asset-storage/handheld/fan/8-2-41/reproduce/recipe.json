@@ -1,0 +1,56 @@
+{
+ "outfit": "fans",
+ "recipe": "outfits/ga1/fans.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "fans",
+   "part": "cathedral",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "fans",
+   "part": "cathedral_hold",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "glass": {
+   "kind": "fn_glass",
+   "color": "#2c4f9c",
+   "deep": "#4a1a48",
+   "lit": "#f7e3a0",
+   "accent": "#a3243a",
+   "petal": "#2f7f6a"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#a3243a",
+   "deep": "#4d0a16",
+   "lit": "#ffd0d6"
+  },
+  "glassstone": {
+   "kind": "at_gem",
+   "color": "#2c4f9c",
+   "deep": "#10234f",
+   "lit": "#cfe0ff"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "glass": "gem"
+ }
+}

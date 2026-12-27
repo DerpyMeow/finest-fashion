@@ -1,0 +1,584 @@
+{
+ "id": "fans",
+ "recipe": "outfits/ga1/fans.json",
+ "assets": {
+  "moon": {
+   "type": "8-2",
+   "name": "Plum Blossom Moon Fan",
+   "pieces": [
+    {
+     "id": "fan",
+     "kind": "fans",
+     "part": "moon_hold",
+     "bone": "fan"
+    },
+    {
+     "id": "handle",
+     "kind": "fans",
+     "part": "moon",
+     "bone": "handle"
+    }
+   ],
+   "materials": {
+    "painting": {
+     "kind": "fn_moon",
+     "color": "#e9e2cd",
+     "deep": "#b9b294",
+     "lit": "#fbf7e8",
+     "accent": "#4a3327",
+     "petal": "#d98a97"
+    },
+    "silk": {
+     "kind": "at_cloth",
+     "color": "#e6dfc9",
+     "deep": "#b3aa8d",
+     "lit": "#faf6e6",
+     "shadow": "#9a9175"
+    },
+    "lacquer": {
+     "kind": "at_cloth",
+     "color": "#3a1c18",
+     "deep": "#1c0c0a",
+     "lit": "#7c4a40",
+     "shadow": "#120706"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "jade": {
+     "kind": "at_gem",
+     "color": "#6fa287",
+     "deep": "#33604a",
+     "lit": "#d8f0e0"
+    },
+    "tassel": {
+     "kind": "at_cloth",
+     "color": "#6fa287",
+     "deep": "#39604c",
+     "lit": "#a9cfb9",
+     "shadow": "#264637"
+    }
+   },
+   "surfaces": {
+    "painting": "silk",
+    "silk": "silk",
+    "lacquer": "lacquer",
+    "tassel": "satin"
+   }
+  },
+  "tiers": {
+   "type": "8-2",
+   "name": "Two-Tier Pleated Silk Fan",
+   "pieces": [
+    {
+     "id": "fan",
+     "kind": "fans",
+     "part": "tiers",
+     "bone": "fan"
+    },
+    {
+     "id": "handle",
+     "kind": "fans",
+     "part": "tiers_hold",
+     "bone": "handle"
+    }
+   ],
+   "materials": {
+    "silk": {
+     "kind": "at_cloth",
+     "color": "#8f7fae",
+     "deep": "#54476f",
+     "lit": "#c9bde0",
+     "shadow": "#3c3252"
+    },
+    "under": {
+     "kind": "at_cloth",
+     "color": "#d9cfe8",
+     "deep": "#a094b8",
+     "lit": "#f7f2fd",
+     "shadow": "#857a9d"
+    },
+    "braid": {
+     "kind": "at_cloth",
+     "color": "#5b4a7c",
+     "deep": "#33284a",
+     "lit": "#9585b8",
+     "shadow": "#231b35"
+    },
+    "ebony": {
+     "kind": "at_cloth",
+     "color": "#231d28",
+     "deep": "#0f0c12",
+     "lit": "#5d5466",
+     "shadow": "#09070b"
+    },
+    "ribbon": {
+     "kind": "at_cloth",
+     "color": "#a997c9",
+     "deep": "#6b5b8c",
+     "lit": "#dcd0ef",
+     "shadow": "#4d4069"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#8a6cc0",
+     "deep": "#432c70",
+     "lit": "#e6dbff"
+    }
+   },
+   "surfaces": {
+    "silk": "silk",
+    "under": "silk",
+    "braid": "satin",
+    "ebony": "lacquer",
+    "ribbon": "satin"
+   }
+  },
+  "vellum": {
+   "type": "8-2",
+   "name": "Three-Vignette Vellum Fan",
+   "pieces": [
+    {
+     "id": "fan",
+     "kind": "fans",
+     "part": "vellum",
+     "bone": "fan"
+    },
+    {
+     "id": "handle",
+     "kind": "fans",
+     "part": "vellum_hold",
+     "bone": "handle"
+    }
+   ],
+   "materials": {
+    "painting": {
+     "kind": "fn_vellum",
+     "color": "#efe2c4",
+     "deep": "#cdb98f",
+     "lit": "#fbf3df",
+     "accent": "#b98f45",
+     "petal": "#a9654f"
+    },
+    "pearlshell": {
+     "kind": "at_cloth",
+     "color": "#e9e6df",
+     "deep": "#b3b3b4",
+     "lit": "#ffffff",
+     "shadow": "#9aa0a6"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#7fa0b8",
+     "deep": "#3b5668",
+     "lit": "#e3f1fa"
+    },
+    "pearl": {
+     "kind": "pearl",
+     "color": "#f4eee4"
+    }
+   },
+   "surfaces": {
+    "painting": "linen",
+    "pearlshell": "pearl"
+   }
+  },
+  "brise": {
+   "type": "8-2",
+   "name": "Pierced Sandalwood Fan",
+   "pieces": [
+    {
+     "id": "fan",
+     "kind": "fans",
+     "part": "brise",
+     "bone": "fan"
+    },
+    {
+     "id": "handle",
+     "kind": "fans",
+     "part": "brise_hold",
+     "bone": "handle"
+    }
+   ],
+   "materials": {
+    "wood": {
+     "kind": "at_cloth",
+     "color": "#c69a6b",
+     "deep": "#84603a",
+     "lit": "#eccca3",
+     "shadow": "#6a4b2b"
+    },
+    "ribbon": {
+     "kind": "at_cloth",
+     "color": "#7d9a83",
+     "deep": "#4a6350",
+     "lit": "#b7cdbb",
+     "shadow": "#364a3b"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    }
+   },
+   "surfaces": {
+    "wood": "lacquer",
+    "ribbon": "satin"
+   }
+  },
+  "vandyke": {
+   "type": "8-2",
+   "name": "Vandyke Needle Lace Fan",
+   "pieces": [
+    {
+     "id": "fan",
+     "kind": "fans",
+     "part": "vandyke",
+     "bone": "fan"
+    },
+    {
+     "id": "handle",
+     "kind": "fans",
+     "part": "vandyke_hold",
+     "bone": "handle"
+    }
+   ],
+   "materials": {
+    "lace": {
+     "kind": "fn_point_vine",
+     "color": "#2b2730",
+     "deep": "#121015",
+     "lit": "#6d6677",
+     "accent": "#000000",
+     "petal": "#000000"
+    },
+    "ebony": {
+     "kind": "at_cloth",
+     "color": "#1d1a1c",
+     "deep": "#0b0a0b",
+     "lit": "#575055",
+     "shadow": "#060506"
+    },
+    "silver": {
+     "kind": "at_plate",
+     "color": "#bfc2c9",
+     "deep": "#666a73",
+     "lit": "#f6f8fb"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#a62c3e",
+     "deep": "#4f0d18",
+     "lit": "#ffd3d8"
+    },
+    "jet": {
+     "kind": "at_gem",
+     "color": "#2a2830",
+     "deep": "#0a090c",
+     "lit": "#b9b5c6"
+    }
+   },
+   "surfaces": {
+    "lace": "linen",
+    "ebony": "lacquer"
+   }
+  },
+  "starlit": {
+   "type": "8-2",
+   "name": "Starlit Net Fan",
+   "pieces": [
+    {
+     "id": "fan",
+     "kind": "fans",
+     "part": "starlit",
+     "bone": "fan"
+    },
+    {
+     "id": "handle",
+     "kind": "fans",
+     "part": "starlit_hold",
+     "bone": "handle"
+    }
+   ],
+   "materials": {
+    "net": {
+     "kind": "fn_stars_vine",
+     "color": "#2f4468",
+     "deep": "#1a2844",
+     "lit": "#dfe8f5",
+     "accent": "#000000",
+     "petal": "#000000"
+    },
+    "silver": {
+     "kind": "at_plate",
+     "color": "#bfc2c9",
+     "deep": "#666a73",
+     "lit": "#f6f8fb"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#cfe0f6",
+     "deep": "#7389ad",
+     "lit": "#ffffff"
+    }
+   },
+   "surfaces": {
+    "net": "linen"
+   }
+  },
+  "plumes": {
+   "type": "8-2",
+   "name": "Ostrich Plume Fan",
+   "pieces": [
+    {
+     "id": "fan",
+     "kind": "fans",
+     "part": "plumes",
+     "bone": "fan"
+    },
+    {
+     "id": "handle",
+     "kind": "fans",
+     "part": "plumes_hold",
+     "bone": "handle"
+    }
+   ],
+   "materials": {
+    "plume": {
+     "kind": "fn_plume_vine",
+     "color": "#e3c6b6",
+     "deep": "#a07a69",
+     "lit": "#fff6ef",
+     "accent": "#000000",
+     "petal": "#000000"
+    },
+    "down": {
+     "kind": "fn_plume_vine",
+     "color": "#f3e3d8",
+     "deep": "#b89482",
+     "lit": "#ffffff",
+     "accent": "#000000",
+     "petal": "#000000"
+    },
+    "quill": {
+     "kind": "at_cloth",
+     "color": "#d9bfa8",
+     "deep": "#9b8069",
+     "lit": "#f6e6d6"
+    },
+    "shell": {
+     "kind": "at_cloth",
+     "color": "#8a5a2f",
+     "deep": "#3d2412",
+     "lit": "#d29b5c",
+     "shadow": "#281608"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#d98f5c",
+     "deep": "#7d4118",
+     "lit": "#ffe6cc"
+    },
+    "plumecord": {
+     "kind": "at_cloth",
+     "color": "#cfae9b",
+     "deep": "#93705c",
+     "lit": "#f0d9cb"
+    }
+   },
+   "surfaces": {
+    "plume": "fur",
+    "down": "fur",
+    "shell": "lacquer",
+    "plumecord": "satin"
+   }
+  },
+  "scallop": {
+   "type": "8-2",
+   "name": "Scallop Shell Fan",
+   "pieces": [
+    {
+     "id": "fan",
+     "kind": "fans",
+     "part": "scallop",
+     "bone": "fan"
+    },
+    {
+     "id": "handle",
+     "kind": "fans",
+     "part": "scallop_hold",
+     "bone": "handle"
+    }
+   ],
+   "materials": {
+    "shell": {
+     "kind": "fn_shell",
+     "color": "#f0c9b8",
+     "deep": "#c58a7d",
+     "lit": "#fff4ea",
+     "accent": "#c98a6a",
+     "petal": "#e6a898"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "pearl": {
+     "kind": "pearl",
+     "color": "#f4eee4"
+    }
+   },
+   "surfaces": {
+    "shell": "pearl"
+   }
+  },
+  "peacock": {
+   "type": "8-2",
+   "name": "Peacock Court Screen",
+   "pieces": [
+    {
+     "id": "fan",
+     "kind": "fans",
+     "part": "peacock_hold",
+     "bone": "fan"
+    },
+    {
+     "id": "handle",
+     "kind": "fans",
+     "part": "peacock",
+     "bone": "handle"
+    }
+   ],
+   "materials": {
+    "eye": {
+     "kind": "fn_eye_vine",
+     "color": "#2f7a4e",
+     "deep": "#12382b",
+     "lit": "#d9c58a",
+     "accent": "#b7a04a",
+     "petal": "#8a5a2a"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "enamel": {
+     "kind": "at_cloth",
+     "color": "#1d4f78",
+     "deep": "#0c2740",
+     "lit": "#5f9cc9",
+     "shadow": "#081a2c"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#2a6fb0",
+     "deep": "#0d2f57",
+     "lit": "#d6ecff"
+    },
+    "pearl": {
+     "kind": "pearl",
+     "color": "#f4eee4"
+    }
+   },
+   "surfaces": {
+    "eye": "fur",
+    "enamel": "lacquer"
+   }
+  },
+  "cathedral": {
+   "type": "8-2",
+   "name": "Cathedral Window Fan",
+   "pieces": [
+    {
+     "id": "fan",
+     "kind": "fans",
+     "part": "cathedral",
+     "bone": "fan"
+    },
+    {
+     "id": "handle",
+     "kind": "fans",
+     "part": "cathedral_hold",
+     "bone": "handle"
+    }
+   ],
+   "materials": {
+    "glass": {
+     "kind": "fn_glass",
+     "color": "#2c4f9c",
+     "deep": "#4a1a48",
+     "lit": "#f7e3a0",
+     "accent": "#a3243a",
+     "petal": "#2f7f6a"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#a3243a",
+     "deep": "#4d0a16",
+     "lit": "#ffd0d6"
+    },
+    "glassstone": {
+     "kind": "at_gem",
+     "color": "#2c4f9c",
+     "deep": "#10234f",
+     "lit": "#cfe0ff"
+    },
+    "pearl": {
+     "kind": "pearl",
+     "color": "#f4eee4"
+    }
+   },
+   "surfaces": {
+    "glass": "gem"
+   }
+  }
+ },
+ "profiles": {
+  "sidecurl": [
+   0.88,
+   0.214,
+   0.57,
+   0.66,
+   0.6
+  ],
+  "loose": [
+   0.95,
+   0.155,
+   0.64,
+   1,
+   0.7
+  ]
+ }
+}

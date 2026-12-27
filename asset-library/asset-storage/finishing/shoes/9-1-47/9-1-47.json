@@ -1,0 +1,68 @@
+{
+ "id": "9-1-47",
+ "name": "Laurel-Spined Tall Sandals",
+ "type": "shoes",
+ "place": "shoes",
+ "traits": ["flat"],
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5369,
+   "faces": 3424
+  }
+ ],
+ "cloths": [
+  {
+   "name": "leather",
+   "file": "9-1-47_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "95673f", "c8996e"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "9-1-47_lining.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lining", "d1b591", "efdabc"]
+   ]
+  },
+  {
+   "name": "sole",
+   "file": "9-1-47_sole.png",
+   "fabric": "l",
+   "colors": [
+    [0, "sole", "b1885e", "ddb88f"]
+   ]
+  },
+  {
+   "name": "leaf",
+   "file": "9-1-47_leaf.png",
+   "fabric": "m",
+   "colors": [
+    [0, "leaf", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "9-1-47_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "5b8874", "b1d7c5"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "outfit": "fans",
+ "recipe": "outfits/ga1/fans.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "fans",
+   "part": "vandyke",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "fans",
+   "part": "vandyke_hold",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "lace": {
+   "kind": "fn_point_vine",
+   "color": "#2b2730",
+   "deep": "#121015",
+   "lit": "#6d6677",
+   "accent": "#000000",
+   "petal": "#000000"
+  },
+  "ebony": {
+   "kind": "at_cloth",
+   "color": "#1d1a1c",
+   "deep": "#0b0a0b",
+   "lit": "#575055",
+   "shadow": "#060506"
+  },
+  "silver": {
+   "kind": "at_plate",
+   "color": "#bfc2c9",
+   "deep": "#666a73",
+   "lit": "#f6f8fb"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#a62c3e",
+   "deep": "#4f0d18",
+   "lit": "#ffd3d8"
+  },
+  "jet": {
+   "kind": "at_gem",
+   "color": "#2a2830",
+   "deep": "#0a090c",
+   "lit": "#b9b5c6"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "lace": "linen",
+  "ebony": "lacquer"
+ }
+}

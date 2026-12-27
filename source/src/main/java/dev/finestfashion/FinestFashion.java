@@ -25,7 +25,7 @@ public final class FinestFashion {
  public FinestFashion(){
   Mail.open();Mannequin.register();
   // The server list warns players without the mod, because a server with mannequins turns them away. With the mod every server is fine.
-  net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,()->new net.minecraftforge.fml.IExtensionPoint.DisplayTest(()->"2.4.0",(remote,server)->true));
+  net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,()->new net.minecraftforge.fml.IExtensionPoint.DisplayTest(()->"2.5.0",(remote,server)->true));
  }
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
  public static final class Setup {
@@ -106,6 +106,9 @@ public final class FinestFashion {
    if(a!=null && a.dressed() && !e.getEntity().m_20145_() && !e.getEntity().m_5833_())d.hide();
   }
   /** The outfit's own arm replaces the skin arm in first person, map holding included. */
+  /** The world behind the salon is not drawn, see Salon.curtain. */
+  @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST) public static void curtain(TickEvent.RenderTickEvent e){if(e.phase==TickEvent.Phase.START)Salon.curtain();else Salon.uncurtain();}
+  @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.HIGHEST) public static void uncurtain(ScreenEvent.Render.Pre e){Salon.uncurtain();}
   @SubscribeEvent public static void arm(RenderArmEvent e){
    if(!worn||active.isEmpty()||e.getPlayer()!=Minecraft.m_91087_().f_91074_)return;
    Avatar.self.refresh((AbstractClientPlayer)e.getPlayer());

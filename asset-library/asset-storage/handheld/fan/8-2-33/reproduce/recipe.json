@@ -1,0 +1,77 @@
+{
+ "outfit": "fans",
+ "recipe": "outfits/ga1/fans.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "fans",
+   "part": "tiers",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "fans",
+   "part": "tiers_hold",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "silk": {
+   "kind": "at_cloth",
+   "color": "#8f7fae",
+   "deep": "#54476f",
+   "lit": "#c9bde0",
+   "shadow": "#3c3252"
+  },
+  "under": {
+   "kind": "at_cloth",
+   "color": "#d9cfe8",
+   "deep": "#a094b8",
+   "lit": "#f7f2fd",
+   "shadow": "#857a9d"
+  },
+  "braid": {
+   "kind": "at_cloth",
+   "color": "#5b4a7c",
+   "deep": "#33284a",
+   "lit": "#9585b8",
+   "shadow": "#231b35"
+  },
+  "ebony": {
+   "kind": "at_cloth",
+   "color": "#231d28",
+   "deep": "#0f0c12",
+   "lit": "#5d5466",
+   "shadow": "#09070b"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#a997c9",
+   "deep": "#6b5b8c",
+   "lit": "#dcd0ef",
+   "shadow": "#4d4069"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#8a6cc0",
+   "deep": "#432c70",
+   "lit": "#e6dbff"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "silk": "silk",
+  "under": "silk",
+  "braid": "satin",
+  "ebony": "lacquer",
+  "ribbon": "satin"
+ }
+}

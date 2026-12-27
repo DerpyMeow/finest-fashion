@@ -1,0 +1,953 @@
+{
+ "id": "footwear",
+ "recipe": "outfits/ga1/footwear.json",
+ "assets": {
+  "louis": {
+   "type": "9-1",
+   "name": "Louis Heel Court Pumps",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "louis",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "satin": {
+     "kind": "at_cloth",
+     "color": "#7b2f45",
+     "deep": "#451826",
+     "lit": "#b8667b",
+     "shadow": "#2f0f19"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#e9d8c9",
+     "deep": "#b9a08c",
+     "lit": "#fbf1e7",
+     "shadow": "#96806e"
+    },
+    "trim": {
+     "kind": "at_cloth",
+     "color": "#c9a867",
+     "deep": "#8a6b35",
+     "lit": "#efdba9",
+     "shadow": "#694f25"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#b98e63",
+     "deep": "#7a5836",
+     "lit": "#e0bd95",
+     "shadow": "#5b4027"
+    },
+    "metal": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#c9d8e6",
+     "deep": "#6f8296",
+     "lit": "#ffffff"
+    }
+   },
+   "surfaces": {
+    "satin": "satin",
+    "lining": "silk",
+    "trim": "satin",
+    "sole": "lacquer"
+   },
+   "traits": [
+    "highheel"
+   ]
+  },
+  "sling": {
+   "type": "9-1",
+   "name": "Pearl Slingback Kitten Heels",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "sling",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "patent": {
+     "kind": "at_cloth",
+     "color": "#1f1d20",
+     "deep": "#0d0c0e",
+     "lit": "#5c5960",
+     "shadow": "#060607"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#dcc3ae",
+     "deep": "#a98b74",
+     "lit": "#f3e3d4",
+     "shadow": "#8a6f5a"
+    },
+    "bow": {
+     "kind": "at_cloth",
+     "color": "#ede6da",
+     "deep": "#b8ad9b",
+     "lit": "#fffdf7",
+     "shadow": "#978b78"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#2a211c",
+     "deep": "#14100d",
+     "lit": "#54463c",
+     "shadow": "#0c0907"
+    },
+    "metal": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "pearl": {
+     "kind": "pearl",
+     "color": "#f4eee4"
+    }
+   },
+   "surfaces": {
+    "patent": "lacquer",
+    "lining": "silk",
+    "bow": "satin",
+    "sole": "lacquer"
+   },
+   "traits": [
+    "heel"
+   ]
+  },
+  "tstrap": {
+   "type": "9-1",
+   "name": "T-Strap Dance Shoes",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "tstrap",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "leather": {
+     "kind": "at_cloth",
+     "color": "#e6d7bd",
+     "deep": "#ad9a7a",
+     "lit": "#fbf3e2",
+     "shadow": "#8b7a5d"
+    },
+    "accent": {
+     "kind": "at_cloth",
+     "color": "#6b3f2a",
+     "deep": "#3a2015",
+     "lit": "#a87558",
+     "shadow": "#26140d"
+    },
+    "heel": {
+     "kind": "at_cloth",
+     "color": "#54321f",
+     "deep": "#2d190f",
+     "lit": "#8a5d42",
+     "shadow": "#1c0f09"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#cdb299",
+     "deep": "#957a62",
+     "lit": "#e8d5c2",
+     "shadow": "#75604c"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#b98e63",
+     "deep": "#7a5836",
+     "lit": "#e0bd95",
+     "shadow": "#5b4027"
+    },
+    "metal": {
+     "kind": "at_plate",
+     "color": "#a98c52",
+     "deep": "#5d4a25",
+     "lit": "#dcc790"
+    }
+   },
+   "surfaces": {
+    "leather": "lacquer",
+    "accent": "lacquer",
+    "heel": "lacquer",
+    "lining": "linen",
+    "sole": "lacquer"
+   },
+   "traits": [
+    "heel"
+   ]
+  },
+  "ribbons": {
+   "type": "9-1",
+   "name": "Ribbon-Laced Evening Sandals",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "ribbons",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "satin": {
+     "kind": "at_cloth",
+     "color": "#5a6f8f",
+     "deep": "#303f57",
+     "lit": "#9db1cc",
+     "shadow": "#202b3d"
+    },
+    "ribbon": {
+     "kind": "at_cloth",
+     "color": "#7288a8",
+     "deep": "#42546f",
+     "lit": "#b6c6dc",
+     "shadow": "#2f3d53"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#dfe3ea",
+     "deep": "#a7afbd",
+     "lit": "#f8fafc",
+     "shadow": "#868e9d"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#cfc6b8",
+     "deep": "#968c7c",
+     "lit": "#ece5da",
+     "shadow": "#766d5f"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#b9d3ee",
+     "deep": "#5b7898",
+     "lit": "#ffffff"
+    }
+   },
+   "surfaces": {
+    "satin": "satin",
+    "ribbon": "satin",
+    "lining": "silk",
+    "sole": "lacquer"
+   },
+   "traits": [
+    "highheel"
+   ]
+  },
+  "ballet": {
+   "type": "9-1",
+   "name": "Drawstring Ballet Flats",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "ballet",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "leather": {
+     "kind": "at_cloth",
+     "color": "#dcb3a8",
+     "deep": "#a67a70",
+     "lit": "#f4d9d1",
+     "shadow": "#855e55"
+    },
+    "cap": {
+     "kind": "at_cloth",
+     "color": "#8c4f52",
+     "deep": "#562c2f",
+     "lit": "#bf8283",
+     "shadow": "#3e1e20"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#f0e4d8",
+     "deep": "#c0ae9e",
+     "lit": "#fdf7f0",
+     "shadow": "#9d8c7d"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#b98e63",
+     "deep": "#7a5836",
+     "lit": "#e0bd95",
+     "shadow": "#5b4027"
+    }
+   },
+   "surfaces": {
+    "leather": "lacquer",
+    "cap": "satin",
+    "lining": "linen",
+    "sole": "lacquer"
+   },
+   "traits": [
+    "flat"
+   ]
+  },
+  "loafer": {
+   "type": "9-1",
+   "name": "Tasselled Saddle Loafers",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "loafer",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "leather": {
+     "kind": "at_cloth",
+     "color": "#5f2f25",
+     "deep": "#321610",
+     "lit": "#9a6152",
+     "shadow": "#200d09"
+    },
+    "strap": {
+     "kind": "at_cloth",
+     "color": "#4a241c",
+     "deep": "#28110c",
+     "lit": "#824f42",
+     "shadow": "#190a07"
+    },
+    "tassel": {
+     "kind": "at_cloth",
+     "color": "#6f3a2d",
+     "deep": "#3e1d15",
+     "lit": "#a87060",
+     "shadow": "#2a120d"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#c9a987",
+     "deep": "#90734f",
+     "lit": "#e6cdb0",
+     "shadow": "#6f583b"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#2a211c",
+     "deep": "#14100d",
+     "lit": "#54463c",
+     "shadow": "#0c0907"
+    }
+   },
+   "surfaces": {
+    "leather": "lacquer",
+    "strap": "lacquer",
+    "tassel": "lacquer",
+    "lining": "linen",
+    "sole": "lacquer"
+   },
+   "traits": [
+    "flat"
+   ]
+  },
+  "janes": {
+   "type": "9-1",
+   "name": "Double-Strap Mary Janes",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "janes",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "patent": {
+     "kind": "at_cloth",
+     "color": "#262b3e",
+     "deep": "#11141f",
+     "lit": "#69718e",
+     "shadow": "#090b12"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#cfc3b6",
+     "deep": "#978b7e",
+     "lit": "#ece3d9",
+     "shadow": "#766b5f"
+    },
+    "welt": {
+     "kind": "at_cloth",
+     "color": "#c7b18d",
+     "deep": "#8d7853",
+     "lit": "#e8d8bb",
+     "shadow": "#6d5b3d"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#1d1b1c",
+     "deep": "#0d0c0d",
+     "lit": "#444143",
+     "shadow": "#070607"
+    },
+    "stitch": {
+     "kind": "at_cloth",
+     "color": "#8d95b0",
+     "deep": "#565d76",
+     "lit": "#c3c9db",
+     "shadow": "#3f455a"
+    },
+    "metal": {
+     "kind": "at_plate",
+     "color": "#b9b7b2",
+     "deep": "#66645f",
+     "lit": "#f2f0eb"
+    }
+   },
+   "surfaces": {
+    "patent": "lacquer",
+    "lining": "linen",
+    "welt": "linen",
+    "sole": "lacquer",
+    "stitch": "linen"
+   },
+   "traits": [
+    "flat"
+   ]
+  },
+  "spats": {
+   "type": "9-1",
+   "name": "Buttoned Gaiter Boots",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "spats",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "gaiter": {
+     "kind": "at_cloth",
+     "color": "#d8cdbb",
+     "deep": "#a29581",
+     "lit": "#f3ecdf",
+     "shadow": "#827663"
+    },
+    "leather": {
+     "kind": "at_cloth",
+     "color": "#2c2422",
+     "deep": "#141010",
+     "lit": "#655753",
+     "shadow": "#0b0808"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#8d7f6e",
+     "deep": "#5f5447",
+     "lit": "#b5a897",
+     "shadow": "#483f35"
+    },
+    "strap": {
+     "kind": "at_cloth",
+     "color": "#3a302c",
+     "deep": "#1c1614",
+     "lit": "#6d5f59",
+     "shadow": "#100c0b"
+    },
+    "stitch": {
+     "kind": "at_cloth",
+     "color": "#c9bca8",
+     "deep": "#8f836f",
+     "lit": "#ece3d4",
+     "shadow": "#716653"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#2a211c",
+     "deep": "#14100d",
+     "lit": "#54463c",
+     "shadow": "#0c0907"
+    },
+    "button": {
+     "kind": "pearl",
+     "color": "#4a3f39"
+    }
+   },
+   "surfaces": {
+    "gaiter": "linen",
+    "leather": "lacquer",
+    "lining": "linen",
+    "strap": "lacquer",
+    "stitch": "linen",
+    "sole": "lacquer"
+   },
+   "traits": [
+    "heel",
+    "closed"
+   ]
+  },
+  "chelsea": {
+   "type": "9-1",
+   "name": "Plain Chelsea Boots",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "chelsea",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "leather": {
+     "kind": "at_cloth",
+     "color": "#3b2a22",
+     "deep": "#1e140f",
+     "lit": "#77594a",
+     "shadow": "#120c08"
+    },
+    "elastic": {
+     "kind": "at_cloth",
+     "color": "#241f1d",
+     "deep": "#100e0d",
+     "lit": "#4d4541",
+     "shadow": "#090807"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#a58a6c",
+     "deep": "#735d44",
+     "lit": "#cbb193",
+     "shadow": "#574632"
+    },
+    "welt": {
+     "kind": "at_cloth",
+     "color": "#8d6d4a",
+     "deep": "#5a4329",
+     "lit": "#b99a76",
+     "shadow": "#43311d"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#2a211c",
+     "deep": "#14100d",
+     "lit": "#54463c",
+     "shadow": "#0c0907"
+    }
+   },
+   "surfaces": {
+    "leather": "lacquer",
+    "elastic": "linen",
+    "lining": "linen",
+    "welt": "linen",
+    "sole": "lacquer"
+   },
+   "traits": []
+  },
+  "cuffed": {
+   "type": "9-1",
+   "name": "Fur-Cuffed Laced Ankle Boots",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "cuffed",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "suede": {
+     "kind": "at_cloth",
+     "color": "#6f7b6a",
+     "deep": "#3f493c",
+     "lit": "#a3ae9c",
+     "shadow": "#2c342a"
+    },
+    "fur": {
+     "kind": "at_cloth",
+     "color": "#efe8dc",
+     "deep": "#b7ac9b",
+     "lit": "#fffdf8",
+     "shadow": "#968a78"
+    },
+    "tongue": {
+     "kind": "at_cloth",
+     "color": "#525c4e",
+     "deep": "#2d342a",
+     "lit": "#828d7c",
+     "shadow": "#1f241d"
+    },
+    "lace": {
+     "kind": "at_cloth",
+     "color": "#d9c9a8",
+     "deep": "#a08f6c",
+     "lit": "#f3e8cf",
+     "shadow": "#7f7050"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#2a211c",
+     "deep": "#14100d",
+     "lit": "#54463c",
+     "shadow": "#0c0907"
+    },
+    "metal": {
+     "kind": "at_plate",
+     "color": "#a98c52",
+     "deep": "#5d4a25",
+     "lit": "#dcc790"
+    }
+   },
+   "surfaces": {
+    "suede": "velvet",
+    "fur": "fur",
+    "tongue": "velvet",
+    "lace": "linen",
+    "sole": "lacquer"
+   },
+   "traits": [
+    "heel",
+    "closed"
+   ]
+  },
+  "riding": {
+   "type": "9-1",
+   "name": "Turned-Top Riding Boots",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "riding",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "leather": {
+     "kind": "at_cloth",
+     "color": "#1f1b1a",
+     "deep": "#0c0a0a",
+     "lit": "#5b5350",
+     "shadow": "#060505"
+    },
+    "cuff": {
+     "kind": "at_cloth",
+     "color": "#a87447",
+     "deep": "#6c4526",
+     "lit": "#d5a679",
+     "shadow": "#4f3119"
+    },
+    "strap": {
+     "kind": "at_cloth",
+     "color": "#2a2422",
+     "deep": "#120f0e",
+     "lit": "#625856",
+     "shadow": "#0a0808"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#8c6c4c",
+     "deep": "#5b4329",
+     "lit": "#b69674",
+     "shadow": "#44311d"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#2a211c",
+     "deep": "#14100d",
+     "lit": "#54463c",
+     "shadow": "#0c0907"
+    },
+    "metal": {
+     "kind": "at_plate",
+     "color": "#b9b7b2",
+     "deep": "#66645f",
+     "lit": "#f2f0eb"
+    }
+   },
+   "surfaces": {
+    "leather": "lacquer",
+    "cuff": "lacquer",
+    "strap": "lacquer",
+    "lining": "linen",
+    "sole": "lacquer"
+   },
+   "traits": []
+  },
+  "laced": {
+   "type": "9-1",
+   "name": "Scalloped Laced Court Boots",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "laced",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "kid": {
+     "kind": "at_cloth",
+     "color": "#efe7da",
+     "deep": "#b9ad9a",
+     "lit": "#fffdf8",
+     "shadow": "#988b77"
+    },
+    "trim": {
+     "kind": "at_cloth",
+     "color": "#c9a66a",
+     "deep": "#8b6c38",
+     "lit": "#eed8a8",
+     "shadow": "#6a5128"
+    },
+    "lace": {
+     "kind": "at_cloth",
+     "color": "#dcc089",
+     "deep": "#a18450",
+     "lit": "#f5e4bb",
+     "shadow": "#7e6639"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#e6cfc6",
+     "deep": "#b2948a",
+     "lit": "#f8e9e3",
+     "shadow": "#8f746b"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#b98e63",
+     "deep": "#7a5836",
+     "lit": "#e0bd95",
+     "shadow": "#5b4027"
+    },
+    "metal": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    }
+   },
+   "surfaces": {
+    "kid": "lacquer",
+    "trim": "satin",
+    "lace": "satin",
+    "lining": "silk",
+    "sole": "lacquer"
+   },
+   "traits": [
+    "highheel",
+    "closed"
+   ]
+  },
+  "cavalier": {
+   "type": "9-1",
+   "name": "Cavalier Bucket-Top Boots",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "cavalier",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "leather": {
+     "kind": "at_cloth",
+     "color": "#7a5436",
+     "deep": "#45301d",
+     "lit": "#b58a66",
+     "shadow": "#2f1f12"
+    },
+    "cuff": {
+     "kind": "at_cloth",
+     "color": "#8d6542",
+     "deep": "#543a24",
+     "lit": "#c69c77",
+     "shadow": "#3b2817"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#4d1f24",
+     "deep": "#2a0f12",
+     "lit": "#7f454b",
+     "shadow": "#1b090b"
+    },
+    "frill": {
+     "kind": "at_cloth",
+     "color": "#f5efe3",
+     "deep": "#c3b8a5",
+     "lit": "#ffffff",
+     "shadow": "#a0947f"
+    },
+    "strap": {
+     "kind": "at_cloth",
+     "color": "#543824",
+     "deep": "#2e1d11",
+     "lit": "#8a6549",
+     "shadow": "#1d120a"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#2a211c",
+     "deep": "#14100d",
+     "lit": "#54463c",
+     "shadow": "#0c0907"
+    },
+    "metal": {
+     "kind": "at_plate",
+     "color": "#a98c52",
+     "deep": "#5d4a25",
+     "lit": "#dcc790"
+    }
+   },
+   "surfaces": {
+    "leather": "lacquer",
+    "cuff": "velvet",
+    "lining": "satin",
+    "frill": "linen",
+    "strap": "lacquer",
+    "sole": "lacquer"
+   },
+   "traits": [
+    "heel",
+    "closed"
+   ]
+  },
+  "laurel": {
+   "type": "9-1",
+   "name": "Laurel-Spined Tall Sandals",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "laurel",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "leather": {
+     "kind": "at_cloth",
+     "color": "#9c6c42",
+     "deep": "#614023",
+     "lit": "#cd9f74",
+     "shadow": "#472d17"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#d9bd98",
+     "deep": "#a18560",
+     "lit": "#f0dcc0",
+     "shadow": "#7e6746"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#b98e63",
+     "deep": "#7a5836",
+     "lit": "#e0bd95",
+     "shadow": "#5b4027"
+    },
+    "leaf": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#5f8f7a",
+     "deep": "#2b4d3f",
+     "lit": "#d5f2e4"
+    }
+   },
+   "surfaces": {
+    "leather": "lacquer",
+    "lining": "linen",
+    "sole": "lacquer"
+   },
+   "traits": [
+    "flat"
+   ]
+  },
+  "mules": {
+   "type": "9-1",
+   "name": "Swansdown Boudoir Mules",
+   "pieces": [
+    {
+     "id": "shoes",
+     "kind": "footwear",
+     "part": "mules",
+     "bone": "boots"
+    }
+   ],
+   "materials": {
+    "satin": {
+     "kind": "at_cloth",
+     "color": "#d9a3ab",
+     "deep": "#a06a74",
+     "lit": "#f6d5da",
+     "shadow": "#7f4f59"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#f7ece6",
+     "deep": "#cbb8ae",
+     "lit": "#ffffff",
+     "shadow": "#a9968b"
+    },
+    "down": {
+     "kind": "at_cloth",
+     "color": "#f6dfe1",
+     "deep": "#cfa9ae",
+     "lit": "#ffffff",
+     "shadow": "#b08a90"
+    },
+    "sole": {
+     "kind": "at_cloth",
+     "color": "#d8c5b2",
+     "deep": "#a08b77",
+     "lit": "#f1e4d6",
+     "shadow": "#7f6c5a"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#f3dbe4",
+     "deep": "#a97d8e",
+     "lit": "#ffffff"
+    }
+   },
+   "surfaces": {
+    "satin": "satin",
+    "lining": "silk",
+    "down": "fur",
+    "sole": "lacquer"
+   },
+   "traits": [
+    "highheel"
+   ]
+  }
+ },
+ "profiles": {
+  "sidecurl": [
+   0.88,
+   0.214,
+   0.57,
+   0.66,
+   0.6
+  ],
+  "loose": [
+   0.95,
+   0.155,
+   0.64,
+   1,
+   0.7
+  ]
+ }
+}

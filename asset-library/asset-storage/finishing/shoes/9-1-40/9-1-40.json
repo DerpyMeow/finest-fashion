@@ -1,0 +1,76 @@
+{
+ "id": "9-1-40",
+ "name": "Double-Strap Mary Janes",
+ "type": "shoes",
+ "place": "shoes",
+ "traits": ["flat"],
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4535,
+   "faces": 3256
+  }
+ ],
+ "cloths": [
+  {
+   "name": "patent",
+   "file": "9-1-40_patent.png",
+   "fabric": "l",
+   "colors": [
+    [0, "patent", "262a3d", "616985"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "9-1-40_lining.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lining", "c7bbae", "eae1d6"]
+   ]
+  },
+  {
+   "name": "welt",
+   "file": "9-1-40_welt.png",
+   "fabric": ".",
+   "colors": [
+    [0, "welt", "bfaa86", "e5d4b6"]
+   ]
+  },
+  {
+   "name": "sole",
+   "file": "9-1-40_sole.png",
+   "fabric": "l",
+   "colors": [
+    [0, "sole", "1c1a1b", "3f3c3e"]
+   ]
+  },
+  {
+   "name": "stitch",
+   "file": "9-1-40_stitch.png",
+   "fabric": ".",
+   "colors": [
+    [0, "stitch", "878ea9", "bdc4d7"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "9-1-40_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "b9b7b2", "e8e6e1"]
+   ]
+  }
+ ]
+}

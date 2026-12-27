@@ -1,0 +1,58 @@
+{
+ "outfit": "fans",
+ "recipe": "outfits/ga1/fans.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "fans",
+   "part": "peacock_hold",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "fans",
+   "part": "peacock",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "eye": {
+   "kind": "fn_eye_vine",
+   "color": "#2f7a4e",
+   "deep": "#12382b",
+   "lit": "#d9c58a",
+   "accent": "#b7a04a",
+   "petal": "#8a5a2a"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "enamel": {
+   "kind": "at_cloth",
+   "color": "#1d4f78",
+   "deep": "#0c2740",
+   "lit": "#5f9cc9",
+   "shadow": "#081a2c"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#2a6fb0",
+   "deep": "#0d2f57",
+   "lit": "#d6ecff"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "eye": "fur",
+  "enamel": "lacquer"
+ }
+}

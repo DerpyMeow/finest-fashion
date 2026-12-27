@@ -53,6 +53,16 @@ What a person should look at, because no test can judge it. Everything needs a n
 3. **Mayfair Check.** Sit, ride and run in the short skirt, with and without stockings, in armor.
 4. **Two players.** The other sees the parasol, its way of being carried, its hand and its dyes.
 
+## Live tests for 2.5
+
+1. **Long play.** An hour with your own mods and shader pack: change outfits often, open the salon many times, change worlds. Note the time if it ever stops, and keep `latest.log`, the crash report and any `hs_err` file.
+2. **Scarlet Regent.** The long train on stairs, in doorways, on a horse and in water. Look at the stone of the back bow, which must be the one of 2.4.
+3. **New hair.** Afro, high puff and pompadour under every hat and hood. Long styles while turning, swimming and with an umbrella.
+4. **New faces.** With your own skin color, at noon, at night and with shaders: the edge between face and neck, and the blink.
+5. **Shoes.** Tall boots under a short and a wide skirt, on a horse and on a chair. Shoes with armor boots put on and taken off.
+6. **Fans and umbrellas.** Every fan closed, open, before the face and waving. The two rigid fans do not fold. Both umbrellas in all three ways of carrying.
+7. **Old colors.** A dyed Scarlet Regent of 2.3 and of 2.4 keeps its colors.
+
 ## Live tests for 2.4
 
 1. **Scarlet Regent.** Walk, run, sit, ride and glide with the day and the grand skirt, seen from behind: lace, embroidery and woven pattern stay on the folds, bow and roses do not sink in.

@@ -3,7 +3,7 @@
  "name": "Royal Gold Leaf and Pearl Necklace",
  "type": "necklace",
  "place": "necklace",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "necklace",
@@ -31,7 +31,7 @@
     [100, "trims_1", "c49c49", "edd28e"],
     [101, "trims_2", "881124", "da707f"],
     [102, "trims_3", "e7e0d4", "ffffff"],
-    [103, "trims_4", "c3a159", "f7e2a2"]
+    [103, "trims_4", "bc9953", "ecd394"]
    ]
   }
  ]

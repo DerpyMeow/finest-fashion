@@ -1,0 +1,84 @@
+{
+ "id": "9-1-46",
+ "name": "Cavalier Bucket-Top Boots",
+ "type": "shoes",
+ "place": "shoes",
+ "traits": ["heel", "closed"],
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6708,
+   "faces": 5546
+  }
+ ],
+ "cloths": [
+  {
+   "name": "leather",
+   "file": "9-1-46_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "755134", "af8460"]
+   ]
+  },
+  {
+   "name": "cuff",
+   "file": "9-1-46_cuff.png",
+   "fabric": "v",
+   "colors": [
+    [0, "cuff", "876140", "c09671"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "9-1-46_lining.png",
+   "fabric": "s",
+   "colors": [
+    [0, "lining", "491e23", "794046"]
+   ]
+  },
+  {
+   "name": "frill",
+   "file": "9-1-46_frill.png",
+   "fabric": ".",
+   "colors": [
+    [0, "frill", "ece6da", "fffffd"]
+   ]
+  },
+  {
+   "name": "strap",
+   "file": "9-1-46_strap.png",
+   "fabric": "l",
+   "colors": [
+    [0, "strap", "513623", "846045"]
+   ]
+  },
+  {
+   "name": "sole",
+   "file": "9-1-46_sole.png",
+   "fabric": "l",
+   "colors": [
+    [0, "sole", "28201b", "4f4138"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "9-1-46_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "a98c52", "d4bd86"]
+   ]
+  }
+ ]
+}

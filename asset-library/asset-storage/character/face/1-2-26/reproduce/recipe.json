@@ -1,0 +1,27 @@
+{
+ "outfit": "faces",
+ "recipe": "outfits/ga1/faces.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "face",
+   "kind": "sapphire",
+   "part": "face",
+   "bone": "face"
+  }
+ ],
+ "materials": {
+  "portrait": {
+   "kind": "at_face",
+   "color": "#693c27",
+   "style": "zuri"
+  },
+  "blink": {
+   "kind": "at_blink",
+   "color": "#693c27",
+   "style": "zuri"
+  }
+ },
+ "profiles": {}
+}

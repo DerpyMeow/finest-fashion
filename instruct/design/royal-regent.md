@@ -42,3 +42,21 @@ A quarter more than before, and the heaviest gown of the wardrobe. Of the 26,000
 Every cloth of the gown can be dyed by itself: `cloth_of` in `asset.py` now also lists the quarters of a sheet whose four quarters are the same fabric. Before, one dye reached a whole sheet and changed only what matched its main color. The numbers of the cloths moved with this. `Look.recolor` brings the dyes of 2.3 to the right cloth by its name, on this gown and on its plain pieces. Looks saved since 2.4 carry the mark `cloths`, so old numbers are never guessed from the numbers themselves. Another preset that is dressed anew needs the same, or its players lose their colors.
 
 Look at it again after every change: `look_at.py scarletregent "scarletregent +grand" --act 2 --views flank,hip,seat`.
+
+# The refinement of 2.5
+
+The owner wanted the same gown deeper, longer behind and grander at the shoulders, and the stone in the middle of the back bow left exactly as it is. It was compared point by point: its 488 points and its painted picture are the same in 7-2-11 and 7-2-12, and it did not move by more than 0.0005 pixels. Only the cloth of the bow is darker. All pieces keep their IDs and became version 2. Two are new: 5-1-40 and 5-1-41, a dark underskirt for the day and the grand skirt.
+
+| What | In 2.4 | In 2.5 |
+|---|---|---|
+| Red | `#9c1b28` velvet | Maroon `#85162F`, lit `#A91F36`, shadow `#410C1C`, dark cloth `#241019`, gold `#C6A052` |
+| Grand train, furthest point behind | z 21.9 | z 30.4 |
+| Train beyond the hem of the day skirt | 9.1 pixels | 17.6 pixels, 94 percent more |
+| Width and front of the grand skirt | x 14.4 | x 14.6 |
+| Shoulders | Soft petals with a lace edge | Three stiff tiers, each with a gold edge |
+| Headdress | | 9.5 percent wider |
+| Dark cloth | In the stripes | Also between the folds of the train and in the underskirt |
+
+* `regent.py` has a class `Court` for the long train. It is used only for `grand` = 2, so the plain pieces of 2.3 are made as before.
+* The day skirt keeps its cut. Only its colors changed.
+* The cloths of the gown have the same numbers as in 2.4, so dyes in saved looks stay where they were. RestCheck has a look of 2.4 that proves it. A trial preset beside `scarletregent` that wears the same pieces moves them to files of their own with other numbers, and RestCheck fails until it is gone.

@@ -1,0 +1,33 @@
+{
+ "outfit": "styles",
+ "recipe": "outfits/ga1/styles.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "crown",
+   "kind": "styles",
+   "part": "wetback_head",
+   "bone": "head"
+  },
+  {
+   "id": "lengths",
+   "kind": "styles",
+   "part": "wetback_hair",
+   "bone": "hair",
+   "motion": "loose",
+   "span": [-2.6, 11.4]
+  }
+ ],
+ "materials": {
+  "hair": {
+   "kind": "st_hair",
+   "color": "#1f1c22",
+   "deep": "#0a090c",
+   "lit": "#6e6b7a"
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1, 0.7]
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "outfit": "umbrellas",
+ "recipe": "outfits/ga1/umbrellas.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "stick",
+   "kind": "umbrellas",
+   "part": "pagoda_stick",
+   "bone": "umbrella"
+  },
+  {
+   "id": "open",
+   "kind": "umbrellas",
+   "part": "pagoda_open",
+   "bone": "umbrella"
+  },
+  {
+   "id": "closed",
+   "kind": "umbrellas",
+   "part": "pagoda_closed",
+   "bone": "umbrella"
+  },
+  {
+   "id": "tie",
+   "kind": "umbrellas",
+   "part": "pagoda_tie",
+   "bone": "umbrella"
+  }
+ ],
+ "materials": {
+  "silk": {
+   "kind": "at_cloth",
+   "color": "#2c3350",
+   "deep": "#12162a",
+   "lit": "#6a7499",
+   "shadow": "#0a0d1b"
+  },
+  "inner": {
+   "kind": "at_cloth",
+   "color": "#5c4a66",
+   "deep": "#33273b",
+   "lit": "#94809f",
+   "shadow": "#221927"
+  },
+  "band": {
+   "kind": "um_umbrella_band",
+   "color": "#20253d",
+   "deep": "#0f1222",
+   "lit": "#fbeec4",
+   "accent": "#8a6a30",
+   "petal": "#d2ad62"
+  },
+  "band_silk": {
+   "kind": "at_cloth",
+   "color": "#3a4266",
+   "deep": "#1a1f36",
+   "lit": "#7c86ad",
+   "shadow": "#10142a"
+  },
+  "cord": {
+   "kind": "at_cloth",
+   "color": "#c5a25c",
+   "deep": "#7f6330",
+   "lit": "#efdba6",
+   "shadow": "#604a22"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#c2a05a",
+   "deep": "#725525",
+   "lit": "#f0dba2"
+  },
+  "wood": {
+   "kind": "at_cloth",
+   "color": "#33201c",
+   "deep": "#170d0b",
+   "lit": "#775248",
+   "shadow": "#0e0706"
+  },
+  "bead": {
+   "kind": "at_gem",
+   "color": "#28304f",
+   "deep": "#0b0e1d",
+   "lit": "#c3cdf2"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#7187c9",
+   "deep": "#26346b",
+   "lit": "#e9efff"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "silk": "silk",
+  "inner": "silk",
+  "band": "satin",
+  "band_silk": "satin",
+  "cord": "satin",
+  "wood": "lacquer",
+  "metal": "metal"
+ }
+}

@@ -1,6 +1,8 @@
 """Royal finish of the Scarlet Regent: gold lace, metal embroidery, roses, pearls and a bow behind, sewn to the cloth of regent.py.
 
-Nothing here changes a cut. Every trimming asks the finished sheet it lies on for its points, so it follows each fold and moves with it."""
+Every trimming asks the finished sheet it lies on for its points, so it follows each fold and moves with it.
+Version 2 is the imperial form: maroon velvet with deep shadows, dark cloth let into the hollows of the skirt, a train of nearly twice the
+length (grand 2), three broad pointed shoulder layers, and a headdress that stands a little wider."""
 from .tailor import *
 from . import regent as R
 from .regent import G,OPEN,onbod,halfwide,neckline,basesheet,oversheet,reversheet,drapesheets,panel,fan,rolled
@@ -55,13 +57,26 @@ def vine(cover,L,n,seed=0,s=1,sizes=(.80,.55),off=.15):
         yield from flower(c+o*.06,unit(o+.22*e*x+[0,-.10,0]),z,ring,mat,'pearl' if mat=='ivorybud' else 'metal',rng.uniform(0,TAU),seed+i,1,3,3)
         for k in range(2):b=pi*k+rng.uniform(-.5,.5)+.5*s;yield leaf(c-o*.04+(e*cos(b)+d*sin(b))*z*.5,e*cos(b)+d*sin(b),o,(.75+.45*z)*rng.uniform(.85,1.1),'goldleaf',.30)
 
+def deeper(parts,mats=('velvet',),gain=1.5,mid=.60,drop=.07):
+    """More light and shade in the folds of velvet. Its picture runs from shadow to light, so only the place on it changes."""
+    for name,m in parts:
+        if name in mats:v=m.vertices;v[:,4]=np.clip(mid+(v[:,4]-mid)*gain-drop,.03,.97)
+        yield name,m
+def godets(p,grand,lo,hi,top,cols=2,off=.030):
+    """Dark satin let into the deepest hollows between the folds. Each length begins in a point and widens to the hem, like the cloth round it."""
+    n=facing_(p);h=G.land(p,grand);r=int(len(p)*.72);a=degrees_(p,r)%360;L=h[r-3:r+3].mean(0);L=np.convolve(np.pad(L,2,mode='edge'),[.1,.2,.4,.2,.1],'valid')
+    for j in range(cols+3,p.shape[1]-cols-3):
+        if L[j]>L[j-4:j+5].min()+1e-9 or not lo<=a[j]<=hi or max(L[j-4:j+5])-L[j]<.22:continue
+        i=np.arange(int(top*len(p)),len(p)-1);k=np.linspace(0,1,len(i))[:,None];x=j+np.linspace(-1,1,5)[None]*(cols+.4)*(.10+.90*k**.7);j0=np.floor(x).astype(int);f=(x-j0)[...,None];I=i[:,None];q=(p+n*off)[I,j0]*(1-f)+(p+n*off)[I,j0+1]*f;m=n[I,j0]*(1-f)+n[I,j0+1]*f
+        yield 'dark',piece(q,m,np.linspace(.05,.95,5)[None],np.clip(.62-.30*k+.16*abs(np.linspace(-1,1,5)[None]),.05,.95))
+
 # ---------------------------------------------------------------- bodice
 def seam(turn,half,y,off,mat,width,v=(0,1),cols=None):
     """A border that runs down the body. turn and half may change with the height."""
     y=np.asarray(y,float);k=np.linspace(-1,1,3)[:,None];p=onbod(np.broadcast_to(turn,y.shape)[None]+np.broadcast_to(half,y.shape)[None]*k,np.broadcast_to(y,(3,len(y))),off);return trim(p,mat,width,v,outwards(p))
 def bodice():
     """Gold scrolls frame the ivory front and run down the dark side panels and both sides of the back."""
-    yield from R.bodice()
+    yield from deeper(R.bodice(),gain=1.06,mid=.55,drop=.02)
     for s in(-1,1):
         y=np.linspace(3.0,9.75,19);w=np.interp(y,[3,6,9.75],[.021,.020,.014]);yield from seam(s*(halfwide(y)+.013+w),s*w,y,.225,'scroll',3.4)
         y=np.linspace(3.1,9.2,15);k=(y-3.1)/6.4;yield from seam(s*(.205+0*k),s*.030*(1-.25*k),y,.215,'scroll',3.4)
@@ -107,27 +122,29 @@ def necklace():
     c=at(0,2.72,.34);yield from gem(c,[0,-.1,-1],.17,'stone',1.35)
 
 # ---------------------------------------------------------------- arms
-def petalsheets(side):
-    """The petals of regent.petals, to sew on. The numbers are the same."""
-    rows=((.62,4.75,.34,.95,(-.85,0,.85),.66),(.50,3.45,.62,1.75,(-.55,.55),.95),(.40,2.10,.85,2.65,(0,),1.02))
-    for j,(y0,y1,o0,o1,spots,half) in enumerate(rows):
-        for i,m in enumerate(spots):
-            u=np.linspace(-1,1,13)[None];k=np.linspace(0,1,10)[:,None];tip=1-.62*abs(u)**1.35;kk=k*tip;a=pi/2+m+half*u*(1-.10*k);low=y1-.25*abs(m);y=y0+(low-y0)*kk;out=o0+(o1*(1-.16*abs(m))-o0)*kk**1.25+.16*sin(pi*kk)*(1-u*u)+.05*(i%2)
-            c=armat(side,a,np.maximum(y,1.35),out);c[...,1]=y-.42*kk**2*(o1>1)*(1-abs(u))-.05*j;r=np.minimum(1,(.42+1.9*kk));c[...,0]=side*5.95+(c[...,0]-side*5.95)*r;c[...,2]*=r;n=normals(c,False);yield j,c,n*np.sign((n*(c-[side*5.95,3.6,0])).sum())
+PEAKS=np.array([-.98,0.,.98])
+#      tip outwards, front and back, root radius, root height, rise of the tip, fall in front and behind
+TIERS=((4.00,2.95,1.10,-.10,.12,1.75),(4.62,3.20,1.60,.85,.72,1.70),(4.90,3.30,2.00,2.00,1.55,1.65))
+def tiersheet(side,j,cols=33,rows=9):
+    """One layer of the shoulder: a stiff sheet that leaves the crown of the sleeve, stands out over the arm and falls towards front and back. Its edge runs in shallow curves between three points."""
+    X,Z,r0,y0,rise,fall=TIERS[j];u=np.linspace(-1,1,cols)[None];k=np.linspace(0,1,rows)[:,None];a=u*1.52;t=np.abs(u[...,None]-PEAKS*.66).min(-1)/.33;S=np.clip(1-t,0,1)**1.5
+    R=np.hypot(X*cos(a),Z*sin(a))*(.83+.17*S);r=r0+(R-r0)*k;y=y0+rise*k**1.8*cos(a)**2+fall*k**1.25*abs(sin(a))**1.7-(.34+.10*j)*sin(pi*k**1.15)*(1-.45*abs(sin(a)))-.30*k**6*cos(a)**4
+    p=np.stack(np.broadcast_arrays(side*(5.95+r*cos(a)),y,-r*sin(a)*1.0),-1);n=normals(p,False);n=n*np.sign((n*(p-[side*6.6,3.8,0])).sum());return p,n,S
 def petals(side=1):
-    """Each petal keeps its shape and gets a gold lace edge, a worked lily and a stone at the tip. Two short strands of pearls hang between them."""
-    yield from R.petals(side);tips=[]
-    for j,c,n in petalsheets(side):
-        rim=np.concatenate([c[3:,0],c[-1,1:-1],c[3:,-1][::-1]]);rn=np.concatenate([n[3:,0],n[-1,1:-1],n[3:,-1][::-1]]);mid=c[4:8,4:9].mean((0,1));tan=unit(np.gradient(rim,axis=0));out=np.cross(tan,rn);out=out*np.where((out*(rim-mid)).sum(-1,keepdims=True)<0,-1,1);q=np.stack([rim-out*.24,rim-out*.02,rim+out*.20])
-        yield from trim(q+rn*.055,'guipure',1.55,(.12,1),np.broadcast_to(rn,q.shape));b=c[3:10,3:10]+n[3:10,3:10]*.05;yield 'crest',piece(b,n[3:10,3:10],np.linspace(.255,.495,7)[None],np.linspace(.36,1.02,7)[:,None].clip(0,.99))
-        tips.append(c)
-        if j:yield from gem(c[-1,6]+n[-1,6]*.06,n[-1,6],.09 if j<2 else .12)
-    a,b=tips[3],tips[4]
-    for x,y in((a[6,10],b[6,2]),):
-        t=np.linspace(0,1,9)[:,None];q=x*(1-t)+y*t+[side*.10,0,0]+np.array([side*.35,.55,0])*sin(pi*t);yield pearls(q,.24,.075)
+    """Three broad pointed layers of velvet, one above the other, lined in near-black. Each has a gold cord on its edge, lace inside it, ribs to its points and a worked lily."""
+    for j in range(3):
+        p,n,S=tiersheet(side,j);k=np.linspace(0,1,len(p))[:,None];u=np.linspace(-1,1,p.shape[1])[None];yield lit(p,'velvet',.20+.52*k**.8*(.72+.28*S)+.06*cos(pi*u),n=n);q=p-n*(.085*np.minimum(1,.35+k))[...,None];yield lit(q,'dark',.62-.42*k,n=-n)
+        rim=np.concatenate([p[2:,0],p[-1,1:-1],p[2:,-1][::-1]]);rn=np.concatenate([n[2:,0],n[-1,1:-1],n[2:,-1][::-1]]);yield cord_(rim-rn*.04,'metal',.080,5)
+        e=onto(p,(.46,.25,.05),.050,n);yield from trim(e,'guipure',1.55,(.10,.98),np.broadcast_to(n[-1],e.shape))
+        for i in (5,16,27):
+            
+            if i!=16:yield cord_(p[2:,i]+n[2:,i]*.03,'metal',.036,4)
+            tip=p[-1,i];o=unit(n[-1,i]+.25*unit(p[-1,i]-p[-3,i]));yield from gem(tip+n[-1,i]*.05-unit(p[-1,i]-p[-3,i])*.12,o,.115 if i==16 else .085)
+        for c in (16,):w=4;b=p[2:8,c-w:c+w+1]+n[2:8,c-w:c+w+1]*.055;yield 'crest',piece(b,n[2:8,c-w:c+w+1],np.linspace(.255,.495,2*w+1)[None],np.linspace(.34,.99,6)[:,None])
+    a,b=tiersheet(side,2)[0][-1,5],tiersheet(side,2)[0][-1,27];t=np.linspace(0,1,13)[:,None];q=a*(1-t)+b*t;q=np.stack([5.95*side+side*np.interp(t[:,0],[0,.5,1],[1.6,3.3,1.6]),q[:,1]+.95*sin(pi*t[:,0])**.8,q[:,2]],1);yield pearls(q,.24,.075)
 def sleeve(side=1):
     """Bands of embroidery on the upper arm, above the cuff and round its opening."""
-    yield from R.sleeve(side);a=np.linspace(0,TAU,29)-pi/2;ax=(5.95*side,0)
+    yield from deeper(R.sleeve(side),gain=1.3,mid=.58,drop=.04);a=np.linspace(0,TAU,29)-pi/2;ax=(5.95*side,0)
     for y0,y1,o in((5.28,5.98,.215),(7.02,7.56,.225)):
         p=armat(side,a[None],np.array([y0,(y0+y1)/2,y1])[:,None],np.array([o,o+.02,o])[:,None]);yield from trim(p,'orphrey',3.6 if y1<7 else 2.8,(0,1),outwards(p,True,ax))
     b=np.linspace(0,TAU,41)[None]-pi/2;k=np.linspace(0,1,10)[:,None];ph=TAU*7*b/TAU;f=pleat(ph+.6);g=.5+.5*cos(b-pi/2);y=7.6+(1.55+1.75*g**1.6)*k;o=.17+(.62+.50*g)*k**1.7+.12*k*f;p=armat(side,b,y,o);n=outwards(p,True,ax)
@@ -158,11 +175,11 @@ def festoonline(a,grand):
     pins=np.array([20.,52,92,136,180,224,268,308,340]);high=np.array([18.2,18.3,18.5,17.5,17.0,17.5,18.5,18.3,18.2]);a=a%360;i=np.clip(np.searchsorted(pins,a)-1,0,7);t=np.clip((a-pins[i])/(pins[i+1]-pins[i]),0,1);return np.interp(a,pins,high)+1.45*(4*t*(1-t))**.85,pins[1:-1],high[1:-1]
 def overskirt(grand=0):
     """The ruby skirt with a woven court pattern, a broad gold hem all round and a second lace hung in swags above it."""
-    yield from R.overskirt(grand);p=oversheet(grand);n=facing_(p);m=(8,-8)
-    yield from woven(p,'tonal',5.2,.045,[*range(4,len(p)-(6 if grand else 4))],15);yield from border(p,grand,m,rich=.55 if grand else .15)
-    q=p[:,slice(*m)];nn=n[:,slice(*m)];a=degrees_(q,14);y,pins,high=festoonline(a,grand);d=share(q,y);w=1.25;b=onto(q,(d,d-w*.5,d-w),(.10,.13,.14),nn);yield from trim(b,'guipure',3.6,(0,1),np.broadcast_to(nn[14],b.shape));yield cord_(b[0],'metal',.050,3)
+    p=oversheet(grand);yield from deeper(R.overskirt(grand));n=facing_(p);m=(8,-8);h=round((len(p)-1)*.7);yield from godets(p,grand,62,298,.42)
+    yield from woven(p,'tonal',5.2,.050,[*range(4,len(p)-(6 if grand else 4))],h+1);yield from border(p,grand,m,rich=.55 if grand else .15)
+    q=p[:,slice(*m)];nn=n[:,slice(*m)];a=degrees_(q,h);y,pins,high=festoonline(a,grand);d=share(q,y);w=1.25;b=onto(q,(d,d-w*.5,d-w),(.10,.13,.14),nn);yield from trim(b,'guipure',3.6,(0,1),np.broadcast_to(nn[h],b.shape));yield cord_(b[0],'metal',.050,3)
     for x in pins:
-        j=int(np.argmin(abs(a%360-x)));c=b[0,j];o=unit(nn[13,j]+0);e,dn,o=frame(o);yield from spray(c+o*.05,e,dn,o,.62,(-2.5,-1.57,-.64,.5,2.64));yield from gem(c+o*.10,o,.19);yield drop(c+dn*.52+o*.12,.13,'pearl')
+        j=int(np.argmin(abs(a%360-x)));c=b[0,j];o=unit(nn[h-1,j]+0);e,dn,o=frame(o);yield from spray(c+o*.05,e,dn,o,.62,(-2.5,-1.57,-.64,.5,2.64));yield from gem(c+o*.10,o,.19);yield drop(c+dn*.52+o*.12,.13,'pearl')
     for s in(-1,1):q=reversheet(grand,s);yield from border(q[:,2:],grand,(0,None),1.0,.75,0,.10)
 def drapecover(grand,_c={}):
     if grand not in _c:_c[grand]=Cover(G,grand).add(basesheet(grand),oversheet(grand),reversheet(grand,1),reversheet(grand,-1))
@@ -188,7 +205,7 @@ def roses(grand=0):
     for s in(-1,1):
         yield from posy(c,s*33,11.5,s,.98,3+s);yield from posy(c,132 if s>0 else -122,11.7,-s,.92,13+s)
         yield from vine(c,[(s*38,13.0),(s*42,14.9),(s*46,16.6)],5,20+s,s,(.66,.50));yield from vine(c,[(s*50,19.2),(s*53,20.6),(s*58,21.6)],4,24+s,s,(.62,.46))
-        b=180-s*46 if s>0 else 180+58;L=[(b,12.6),(180-s*37,14.6),(180-s*31,16.6),(180-s*33,18.8),(180-s*41,20.8),(180-s*52,22.0)];yield from vine(c,L,14 if grand else 11,30+s,s,(.86,.62))
+        b=180-s*46 if s>0 else 180+58;L=[(b,12.6),(180-s*37,14.6),(180-s*31,16.6),(180-s*33,18.8),(180-s*41,20.8),(180-s*52,22.0)];yield from vine(c,L,(11,14,19)[grand],30+s,s,(.86,.62))
 def bow(grand=0):
     """Dark satin bound in gold: two broad loops, a brooch with a garnet, and two tails that lie on the folds."""
     c=Cover(G,grand);c.h=ground(grand).h.copy();q,e,d,o=c.on(180,10.95,.30,3);o=unit(unit(o*[1,0,1])+[0,-.16,0]);e=unit(e-o*(e@o));d=np.cross(o,e);d=d*np.sign(d[1])
@@ -216,8 +233,12 @@ def bow(grand=0):
 
 # ---------------------------------------------------------------- headdress
 def headdress():
+    """Drawn a little wider at the sides. The crest and all that lies over the brow stay where they were."""
+    for name,m in crowned():
+        v=m.vertices;x=abs(v[:,0]);k=ease((x-1.1)/3.2);v[:,0]*=1+.095*k;v[:,1]-=.22*k*np.clip((-v[:,1]-5.2)/2.5,0,1);yield name,m
+def crowned():
     """The padded roll with gold scrolls worked on its red fields and stones on its bands. A cast crest rises in the dip, and the cap has a border of pearls."""
-    yield from R.headdress();a=np.linspace(0,TAU,29)
+    yield from deeper(R.headdress(),gain=1.3,mid=.58,drop=.04);a=np.linspace(0,TAU,29)
     c=np.stack([np.interp(np.linspace(0,1,161),np.linspace(0,1,161),path(R.ARC,161)[:,i]) for i in range(3)],-1);mid=lambda t:np.array([np.interp(t,np.linspace(0,1,161),c[:,i]) for i in range(3)])
     front=-1 if rolled(.3,-1.57)[2]<rolled(.3,1.57)[2] else 1
     for t0,t1 in((.050,.146),(.242,.332),(.432,.480),(.520,.568),(.668,.758),(.854,.950)):
@@ -240,5 +261,5 @@ def headdress():
     for i in range(-3,5):
         for w in(.12+.86*.16,.12+.86*.5) if i<4 else():
             xx=np.clip(.30*i-(.0 if w>.4 else .15),-.95,.95);v=np.array([np.interp(w,k[:,0],[np.interp(xx,x[0],q[r,:,c_]) for r in range(17)]) for c_ in range(3)]);yield pearl(v+unit(v-[0,-4.6,.3])*.11,.085)
-parts=dict(skin=R.bare_skin,bodice=bodice,insert=insert,closing=closing,collar=collar,necklace=necklace,shoulder=R.shoulder,petals=petals,sleeve=sleeve,skirt=skirt,overskirt=overskirt,drapes=drapes,clasps=clasps,roses=roses,bow=bow,headdress=headdress)
+parts=dict(skin=R.bare_skin,under=R.under,bodice=bodice,insert=insert,closing=closing,collar=collar,necklace=necklace,shoulder=R.shoulder,petals=petals,sleeve=sleeve,skirt=skirt,overskirt=overskirt,drapes=drapes,clasps=clasps,roses=roses,bow=bow,headdress=headdress)
 parts=shared(parts,dict(ruby=('cloths',0),dark=('cloths',1),copper=('cloths',2),gold=('cloths',3),metal=('trims',0),stone=('trims',1),pearl=('trims',2),ivory=('silks',0),pleats=('silks',1),wine=('silks',2),garnet=('silks',3),scroll=('threads',0),crest=('threads',1),orphrey=('threads',2),tonal=('threads',3),rosered=('petals',0),burgundy=('petals',1),ivorybud=('petals',2),goldwork=('trims',3),goldleaf=('petals',3)))

@@ -1,0 +1,75 @@
+{
+ "id": "9-1-45-1",
+ "name": "Scalloped Laced Court Boots",
+ "type": "shoes",
+ "place": "shoes",
+ "traits": ["highheel", "closed"],
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 9062,
+   "faces": 7094
+  }
+ ],
+ "cloths": [
+  {
+   "name": "kid",
+   "file": "9-1-45-1_kid.png",
+   "fabric": "l",
+   "colors": [
+    [0, "kid", "e6ded1", "fefcf6"]
+   ]
+  },
+  {
+   "name": "trim",
+   "file": "9-1-45-1_trim.png",
+   "fabric": "s",
+   "colors": [
+    [0, "trim", "c19f65", "ebd3a1"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "9-1-45-1_lace.png",
+   "fabric": "s",
+   "colors": [
+    [0, "lace", "d3b882", "f4e1b5"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "9-1-45-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "dec6be", "f8e8e1"]
+   ]
+  },
+  {
+   "name": "sole",
+   "file": "9-1-45-1_sole.png",
+   "fabric": "l",
+   "colors": [
+    [0, "sole", "b1885e", "ddb88f"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "9-1-45-1_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "c9a55a", "ecd69a"]
+   ]
+  }
+ ]
+}

@@ -5,7 +5,13 @@ from .atelier import onhead,drawn
 from .penelope import lock
 from .empress import skin as bare_skin,raised
 from .modern import armat,sleeve_,lit,cord_,piece,outwards,spread,neckring
-G=Gown([[9.0,3.25,2.26,2.26],[9.7,3.45,2.40,2.55],[10.4,4.05,2.74,3.35],[11.3,4.95,3.30,4.45],[12.4,6.05,4.00,5.45],[13.8,7.25,4.85,6.40],[15.6,8.45,5.95,7.45],[17.8,9.70,7.10,8.70],[20.2,10.90,8.20,10.05],[22.2,11.80,8.95,11.00],[23.8,12.35,9.40,11.60]],tail=(1.1,9.6),wide=(.45,.2,.4))
+class Court(Gown):
+    """grand 2 is the imperial train of 2.5: as wide as the grand skirt, but it runs out much farther and draws together towards its end."""
+    LONG=18.4
+    def envelope(self,turn,y,grand=0):
+        if grand!=2:return super().envelope(turn,y,grand)
+        p=super().envelope(turn,y,1);a=TAU*np.asarray(turn,float);y=np.asarray(y,float);rear=np.maximum(0,-cos(a));d=np.clip((y-13)/10.7,0,1);p[...,2]+=self.LONG*rear**2.3*(.30*np.clip((y-11.5)/12.2,0,1)**2+.70*d**1.9)-self.tail[1]*rear**1.8*d**1.9;return p
+G=Court([[9.0,3.25,2.26,2.26],[9.7,3.45,2.40,2.55],[10.4,4.05,2.74,3.35],[11.3,4.95,3.30,4.45],[12.4,6.05,4.00,5.45],[13.8,7.25,4.85,6.40],[15.6,8.45,5.95,7.45],[17.8,9.70,7.10,8.70],[20.2,10.90,8.20,10.05],[22.2,11.80,8.95,11.00],[23.8,12.35,9.40,11.60]],tail=(1.1,9.6),wide=(.45,.2,.4))
 
 # ---------------------------------------------------------------- bodice
 def neckline(turn):
@@ -102,8 +108,8 @@ def skirt(grand=0):
 OPEN=(17,31)
 def oversheet(grand,_c={}):
     if grand not in _c:
-        lo=lambda t:OPEN[0]+(OPEN[1]-OPEN[0])*t**.85;p,_=G.fall(lo,lambda t:360-lo(t),9.70,[(30,23.35),(60,23.45),(110,23.55),(180,23.58),(250,23.55),(300,23.45),(330,23.35)],15,.82,.55,187,21,5,grand,(.05,.05),.30,.6,.26,rise=.8)
-        c=Cover(G,grand).add(basesheet(grand));_c[grand]=shift(p,np.maximum(0,c.at(p,3)+.36-G.land(p,grand))*np.linspace(0,1,21)[:,None]**.45)
+        lo=lambda t:OPEN[0]+(OPEN[1]-OPEN[0])*t**.85;p,_=G.fall(lo,lambda t:360-lo(t),9.70,[(30,23.35),(60,23.45),(110,23.55),(180,23.58),(250,23.55),(300,23.45),(330,23.35)],15,.98 if grand==2 else .82,.55,187,25 if grand==2 else 21,5,grand,(.05,.05),.30,.6,.26,rise=.8)
+        c=Cover(G,grand).add(basesheet(grand));_c[grand]=shift(p,np.maximum(0,c.at(p,3)+.36-G.land(p,grand))*np.linspace(0,1,len(p))[:,None]**.45)
     return _c[grand]
 def reversheet(grand,side,_c={}):
     """The front edge folded back over the skirt: a strip that widens to the hem. Its rows run aslant, as the stripes do."""

@@ -17,8 +17,8 @@ Worn by Seraphina. In the mod its id is `scarletregent`.
 | 3-3-15 | Royal Gold Leaf and Pearl Necklace | necklace | every |
 | 4-1-33 | Royal Ruby Sleeves with Lace Petals | sleeves | every |
 | 4-2-13 | Black Burgundy Gloves | gloves | every |
-| 5-1-38 | Dark Regent Underskirt | underskirt | day skirt |
-| 5-1-39 | Grand Dark Regent Underskirt | underskirt | grand skirt |
+| 5-1-40 | Imperial Dark Underskirt | underskirt | day skirt |
+| 5-1-41 | Grand Imperial Dark Underskirt | underskirt | grand skirt |
 | 5-2-62 | Royal Wine Skirt with Jeweled Bands | skirt | day skirt |
 | 5-2-63 | Grand Royal Wine Skirt with Jeweled Bands | skirt | grand skirt |
 | 5-3-30 | Royal Ruby Brocade Skirt with Gold Lace | overskirt | day skirt |

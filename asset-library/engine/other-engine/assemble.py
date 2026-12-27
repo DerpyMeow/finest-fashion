@@ -30,10 +30,16 @@ def presets(pending=False):
     read=lambda f:{p.stem:json.loads(p.read_text(encoding='utf8')) for p in sorted(f.glob('*.json'))}
     d=read(PRESET_DATA);return [d[k] for k in json.loads((OTHERS/'wardrobe-order.json').read_text(encoding='utf8')) if k in d]+(list(read(PENDING_PRESETS).values()) if pending else [])
 def rest(box):return read_files(ASSEMBLY/'rest'/box,box) if (ASSEMBLY/'rest'/box).is_dir() else None
+def at_last(cloths,side):
+    """The mod looks for closed eyes in the last place. A picture without a plan of its own puts them there."""
+    i=next((i for i,c in enumerate(cloths) if c.get('name') in('blink','closed_eyes')),None);last=side*side-1
+    if side==1 or i is None or i==last or any('spare' in c for c in cloths) or len(cloths)>last:return cloths
+    rest=cloths[:i]+cloths[i+1:];return rest+[None]*(last-len(rest))+[cloths[i]]
 def sheet(lib,name,cloths,side=None):
     """The picture of a file, and where each cloth of each asset lies on it. Cloths that differ since a new version get a free place."""
-    side=side or (1 if len(cloths)==1 else 4);at={};tiles=[None]*side*side;facts=[None]*side*side;free=[i for i,c in enumerate(cloths) if 'spare' in c]+list(range(len(cloths),side*side));late=[]
+    side=side or (1 if len(cloths)==1 else 4);cloths=at_last(cloths,side);at={};tiles=[None]*side*side;facts=[None]*side*side;free=[i for i,c in enumerate(cloths) if c is None or 'spare' in c]+list(range(len(cloths),side*side));late=[]
     for i,c in enumerate(cloths):
+        if c is None:continue
         if 'spare' in c:tiles[i]=pixels((ASSEMBLY/'spares'/c['spare']).read_bytes());facts[i]=(c['name'],c.get('fabric','.'),c.get('colors',()));continue
         for ident,n in c['of']:
             x=next((x for x in lib.get(ident).cloths if x.name==n),None)
@@ -41,7 +47,7 @@ def sheet(lib,name,cloths,side=None):
             if tiles[i] is None:tiles[i]=x.pixels;facts[i]=(c['name'],x.fabric,x.colors)
             if x.pixels.shape==tiles[i].shape and np.array_equal(x.pixels,tiles[i]):at[ident,n]=i
             else:late.append((ident,x))
-    for ident in {i for c in cloths for i,_ in c.get('of',())}:
+    for ident in {i for c in cloths if c for i,_ in c.get('of',())}:
         for x in lib.get(ident).cloths:
             if (ident,x.name) not in at and all(q is not x for _,q in late):late.append((ident,x))
     for ident,x in late:

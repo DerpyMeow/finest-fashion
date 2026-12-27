@@ -36,6 +36,8 @@ final class Face {
         float[] c=new float[3],skin=new float[3],to=new float[3],eye=new float[3],lip=new float[3];
         // The complexion as painted: the bridge of the nose, where no portrait has blush.
         int s0=a[(int)(.47f*n)*n+n/2];Dye.lab(Dye.swap(s0)&0xffffff,skin);
+        // On a deep complexion the same shadows lie lower. 1 for every light portrait.
+        float deep=Math.min(1,skin[0]/.78f);
         if(k.skin()>=0)Dye.lab(k.skin(),to);if(k.eyes()>=0)Dye.lab(k.eyes(),eye);if(k.lips()>=0)Dye.lab(k.lips(),lip);
         for(int j=0;j<n;j++)for(int i=0;i<n;i++){
             float x=Math.abs((i+.5f)/n-.5f)*8,y=(j+.5f)/n*8;int o=j*n+i;
@@ -48,7 +50,7 @@ final class Face {
             if(k.eyes()>=0&&inEye>0){
                 // Pupil, lashes and glints stay. Between them the light of the painted iris decides.
                 float iris=inEye*(1-white)*Dye.smooth(.17f,.30f,L)*(1-Dye.smooth(.86f,.95f,L));
-                float skinLike=(1-Dye.smooth(.02f,.05f,(float)Math.hypot(A-skin[1],B-skin[2])))*Dye.smooth(.70f,.80f,L);iris*=1-skinLike;
+                float skinLike=(1-Dye.smooth(.02f,.05f,(float)Math.hypot(A-skin[1],B-skin[2])))*Dye.smooth(.70f*deep,.80f*deep,L);iris*=1-skinLike;
                 float M=Math.max(.16f,Math.min(.96f,eye[0]+(L-.52f)*.85f)),q=.75f+.35f*Dye.smooth(.25f,.65f,L);
                 L+=(M-L)*iris;A+=(eye[1]*q-A)*iris;B+=(eye[2]*q-B)*iris;
             }
@@ -60,7 +62,7 @@ final class Face {
             }
             if(k.skin()>=0){
                 // Whatever is close to the painted complexion follows, blush and shadows included. Eyes, brows and lips stay.
-                float w=(1-inEye*(1-like)*Math.max(white,1-Dye.smooth(.70f,.80f,c[0])))*Dye.smooth(.42f,.66f,c[0])*(1-Math.min(1,inMouth*1.5f)*red*.6f);
+                float w=(1-inEye*(1-like)*Math.max(white,1-Dye.smooth(.70f*deep,.80f*deep,c[0])))*Dye.smooth(.42f*deep,.66f*deep,c[0])*(1-Math.min(1,inMouth*1.5f)*red*.6f);
                 float M=c[0]/skin[0]*to[0];float da=A-skin[1],db=B-skin[2];
                 L+=(M-L)*w;A+=(to[1]+da*.85f-A)*w;B+=(to[2]+db*.85f-B)*w;
             }

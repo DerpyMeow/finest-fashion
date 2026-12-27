@@ -69,6 +69,11 @@ public class RestCheck {
     assert names.equals(Map.of("cloths",0x112233,"trims_1",0x778899,"brocade",0xaabbcc)):names;assert Look.parse(o.text(),true).text().equals(o.text())&&!Composer.pick(o,"skirt").isEmpty():o.text();
     Composer.make(o);
    }
+   // The refined gown of 2.5 must number its cloths as 2.4 did. Looks of 2.4 keep every dye on the cloth they had it on.
+   o=Look.parse("{\"finest_fashion\":1,\"base\":\"scarletregent\",\"cloths\":24,\"components\":{\"skirt\":{\"dye\":{\"125\":\"#010203\",\"13\":\"#040506\",\"137\":\"#070809\",\"159\":\"#0a0b0c\",\"12\":\"#0d0e0f\"}},\"earrings\":{\"dye\":{\"141\":\"#101112\"}},\"bodice\":{\"dye\":{\"5\":\"#131415\"}},\"underskirt\":{\"dye\":{\"125\":\"#161718\"}}}}",true);
+   var kept=new TreeMap<String,Integer>();for(String slot:new String[]{"skirt","earrings","bodice","underskirt"})for(var c:o.piece(slot).dye.entrySet())kept.put(slot+" "+cloths.get(c.getKey()).name(),c.getValue());
+   assert kept.equals(new TreeMap<>(Map.of("skirt cloths_2",0x010203,"skirt brocade",0x040506,"skirt threads_2",0x070809,"skirt petals_4",0x0a0b0c,"skirt guipure",0x0d0e0f,"earrings trims_2",0x101112,"bodice velvet",0x131415,"underskirt cloths_2",0x161718))):kept;
+   assert Look.parse(o.text(),true).text().equals(o.text()):o.text();for(String slot:new String[]{"skirt","bodice","underskirt"}){boolean reached=false;for(var c:Composer.cloths(Composer.pick(o,slot)))reached|=o.piece(slot).dye.containsKey(c.number());assert reached:slot;}
    // What was dyed since then stays where it is.
    o=Look.preset("scarletregent");for(int c:cloths.keySet())o.edit("drapery").dye.put(c,c);while(o.piece("drapery").dye.size()>24)o.piece("drapery").dye.pollLastEntry();assert Look.parse(o.text(),true).text().equals(o.text());
    o=Look.preset("scarletregent");o.edit("skirt").dye.put(6,0x112233);assert o.text().contains("\"cloths\":24")&&Look.parse(o.text(),true).text().equals(o.text())&&!Look.preset("rose").text().contains("cloths");

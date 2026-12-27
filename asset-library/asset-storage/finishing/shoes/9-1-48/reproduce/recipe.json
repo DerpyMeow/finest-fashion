@@ -1,0 +1,58 @@
+{
+ "outfit": "footwear",
+ "recipe": "outfits/ga1/footwear.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shoes",
+   "kind": "footwear",
+   "part": "mules",
+   "bone": "boots"
+  }
+ ],
+ "materials": {
+  "satin": {
+   "kind": "at_cloth",
+   "color": "#d9a3ab",
+   "deep": "#a06a74",
+   "lit": "#f6d5da",
+   "shadow": "#7f4f59"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#f7ece6",
+   "deep": "#cbb8ae",
+   "lit": "#ffffff",
+   "shadow": "#a9968b"
+  },
+  "down": {
+   "kind": "at_cloth",
+   "color": "#f6dfe1",
+   "deep": "#cfa9ae",
+   "lit": "#ffffff",
+   "shadow": "#b08a90"
+  },
+  "sole": {
+   "kind": "at_cloth",
+   "color": "#d8c5b2",
+   "deep": "#a08b77",
+   "lit": "#f1e4d6",
+   "shadow": "#7f6c5a"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#f3dbe4",
+   "deep": "#a97d8e",
+   "lit": "#ffffff"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "satin": "satin",
+  "lining": "silk",
+  "down": "fur",
+  "sole": "lacquer"
+ },
+ "traits": ["highheel"]
+}

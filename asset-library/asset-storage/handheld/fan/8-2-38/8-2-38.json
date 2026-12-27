@@ -1,0 +1,99 @@
+{
+ "id": "8-2-38",
+ "name": "Ostrich Plume Fan",
+ "type": "fan",
+ "place": "fan",
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4746,
+   "faces": 3286
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 737,
+   "faces": 416
+  }
+ ],
+ "cloths": [
+  {
+   "name": "plume",
+   "file": "8-2-38_plume.png",
+   "fabric": "u",
+   "colors": [
+    [0, "plume", "e8cfc1", "fbf0e8"]
+   ]
+  },
+  {
+   "name": "down",
+   "file": "8-2-38_down.png",
+   "fabric": "u",
+   "colors": [
+    [0, "down", "f5e8df", "fdfbfa"]
+   ]
+  },
+  {
+   "name": "quill",
+   "file": "8-2-38_quill.png",
+   "fabric": "s",
+   "colors": [
+    [0, "quill", "d0b7a0", "f4e3d1"]
+   ]
+  },
+  {
+   "name": "shell",
+   "file": "8-2-38_shell.png",
+   "fabric": "l",
+   "colors": [
+    [0, "shell", "81542c", "ca9457"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-38_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-2-38_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "ce8858", "fdcfaa"]
+   ]
+  },
+  {
+   "name": "plumecord",
+   "file": "8-2-38_plumecord.png",
+   "fabric": "s",
+   "colors": [
+    [0, "plumecord", "c7a693", "eed5c6"]
+   ]
+  }
+ ]
+}

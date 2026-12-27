@@ -19,6 +19,8 @@ Every cloth is a material of its own (canopy, lace, frill, ribbon, handle, metal
 
 **Another umbrella needs no Java.** Make the four panels with the bone `umbrella`, approve it, and it stands beside the first in the salon. The mod measures crown, radius and depth from the mesh.
 
+`generators/umbrellas.py` has two more, 8-4-2 Midnight Pagoda Umbrella (eight ribs, upturned tips) and 8-4-3 Wisteria Oiled-Paper Umbrella (twelve bamboo ribs). Each describes one place on its cloth, `cloth(phi, s, shut, off)`, and everything sewn to it uses that. So open and closed have the same points by construction.
+
 ## How it is carried
 
 Saved as the component `umbrella` and `"parasol":{"carry":"shoulder|overhead|closed","hand":"auto|left|right"}` (names as in `Look.SHADES` and `Look.ARMS`). A look without it has none, so older looks need no change.

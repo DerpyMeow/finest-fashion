@@ -1,0 +1,66 @@
+{
+ "outfit": "footwear",
+ "recipe": "outfits/ga1/footwear.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shoes",
+   "kind": "footwear",
+   "part": "cuffed",
+   "bone": "boots"
+  }
+ ],
+ "materials": {
+  "suede": {
+   "kind": "at_cloth",
+   "color": "#6f7b6a",
+   "deep": "#3f493c",
+   "lit": "#a3ae9c",
+   "shadow": "#2c342a"
+  },
+  "fur": {
+   "kind": "at_cloth",
+   "color": "#efe8dc",
+   "deep": "#b7ac9b",
+   "lit": "#fffdf8",
+   "shadow": "#968a78"
+  },
+  "tongue": {
+   "kind": "at_cloth",
+   "color": "#525c4e",
+   "deep": "#2d342a",
+   "lit": "#828d7c",
+   "shadow": "#1f241d"
+  },
+  "lace": {
+   "kind": "at_cloth",
+   "color": "#d9c9a8",
+   "deep": "#a08f6c",
+   "lit": "#f3e8cf",
+   "shadow": "#7f7050"
+  },
+  "sole": {
+   "kind": "at_cloth",
+   "color": "#2a211c",
+   "deep": "#14100d",
+   "lit": "#54463c",
+   "shadow": "#0c0907"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#a98c52",
+   "deep": "#5d4a25",
+   "lit": "#dcc790"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "suede": "velvet",
+  "fur": "fur",
+  "tongue": "velvet",
+  "lace": "linen",
+  "sole": "lacquer"
+ },
+ "traits": ["heel", "closed"]
+}

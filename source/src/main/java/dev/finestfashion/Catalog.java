@@ -105,6 +105,11 @@ final class Catalog {
     /** Sources with a habit named in the library, added to those the mod knows by itself. */
     static Set<String> trait(String name,Set<String> known){var all=new HashSet<>(known);all.addAll(traits.getOrDefault(name,Set.of()));return all;}
     static Entry entry(String id){return entries.getOrDefault(id,new Entry());}
+    /** The complexion that goes with a portrait: the skin it brings, or for one that stands alone the light parts of its picture with closed eyes. null: nothing is known. */
+    static Cloth complexion(String who){
+        Cloth own=null,face=null,shut=null;for(var c:entry(who).cloths.values()){if(c.fabric()=='k')own=c;if(c.fabric()=='f'){if(c.number()<15)face=c;else shut=c;}}
+        return own!=null||face==null||!single(who)?own:new Cloth(face.number(),"skin",'k',shut==null?face.color():shut.light(),face.light());
+    }
     /** Hairstyles that look different, as outfit and style: the same waves are inherited by many outfits. */
     static String fabric(char letter){
         return switch(letter){case 's'->"Satin";case 'v'->"Velvet";case 't'->"Silk";case 'h'->"Hair";case 'm'->"Metal";case 'p'->"Pearl";case 'g'->"Gems";

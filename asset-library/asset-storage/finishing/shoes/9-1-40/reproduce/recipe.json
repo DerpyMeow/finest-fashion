@@ -1,0 +1,66 @@
+{
+ "outfit": "footwear",
+ "recipe": "outfits/ga1/footwear.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shoes",
+   "kind": "footwear",
+   "part": "janes",
+   "bone": "boots"
+  }
+ ],
+ "materials": {
+  "patent": {
+   "kind": "at_cloth",
+   "color": "#262b3e",
+   "deep": "#11141f",
+   "lit": "#69718e",
+   "shadow": "#090b12"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#cfc3b6",
+   "deep": "#978b7e",
+   "lit": "#ece3d9",
+   "shadow": "#766b5f"
+  },
+  "welt": {
+   "kind": "at_cloth",
+   "color": "#c7b18d",
+   "deep": "#8d7853",
+   "lit": "#e8d8bb",
+   "shadow": "#6d5b3d"
+  },
+  "sole": {
+   "kind": "at_cloth",
+   "color": "#1d1b1c",
+   "deep": "#0d0c0d",
+   "lit": "#444143",
+   "shadow": "#070607"
+  },
+  "stitch": {
+   "kind": "at_cloth",
+   "color": "#8d95b0",
+   "deep": "#565d76",
+   "lit": "#c3c9db",
+   "shadow": "#3f455a"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#b9b7b2",
+   "deep": "#66645f",
+   "lit": "#f2f0eb"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "patent": "lacquer",
+  "lining": "linen",
+  "welt": "linen",
+  "sole": "lacquer",
+  "stitch": "linen"
+ },
+ "traits": ["flat"]
+}

@@ -1,0 +1,66 @@
+{
+ "outfit": "footwear",
+ "recipe": "outfits/ga1/footwear.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shoes",
+   "kind": "footwear",
+   "part": "tstrap",
+   "bone": "boots"
+  }
+ ],
+ "materials": {
+  "leather": {
+   "kind": "at_cloth",
+   "color": "#e6d7bd",
+   "deep": "#ad9a7a",
+   "lit": "#fbf3e2",
+   "shadow": "#8b7a5d"
+  },
+  "accent": {
+   "kind": "at_cloth",
+   "color": "#6b3f2a",
+   "deep": "#3a2015",
+   "lit": "#a87558",
+   "shadow": "#26140d"
+  },
+  "heel": {
+   "kind": "at_cloth",
+   "color": "#54321f",
+   "deep": "#2d190f",
+   "lit": "#8a5d42",
+   "shadow": "#1c0f09"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#cdb299",
+   "deep": "#957a62",
+   "lit": "#e8d5c2",
+   "shadow": "#75604c"
+  },
+  "sole": {
+   "kind": "at_cloth",
+   "color": "#b98e63",
+   "deep": "#7a5836",
+   "lit": "#e0bd95",
+   "shadow": "#5b4027"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#a98c52",
+   "deep": "#5d4a25",
+   "lit": "#dcc790"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "leather": "lacquer",
+  "accent": "lacquer",
+  "heel": "lacquer",
+  "lining": "linen",
+  "sole": "lacquer"
+ },
+ "traits": ["heel"]
+}

@@ -1,0 +1,147 @@
+{
+ "id": "8-4-2",
+ "name": "Midnight Pagoda Umbrella",
+ "type": "umbrella",
+ "place": "umbrella",
+ "version": 1,
+ "panels": [
+  {
+   "name": "stick",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1442,
+   "faces": 914
+  },
+  {
+   "name": "open",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 12853,
+   "faces": 6172
+  },
+  {
+   "name": "closed",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 12853,
+   "faces": 6172
+  },
+  {
+   "name": "tie",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 481,
+   "faces": 228
+  }
+ ],
+ "cloths": [
+  {
+   "name": "silk",
+   "file": "8-4-2_silk.png",
+   "fabric": "t",
+   "colors": [
+    [0, "silk", "2b314d", "636d91"]
+   ]
+  },
+  {
+   "name": "inner",
+   "file": "8-4-2_inner.png",
+   "fabric": "t",
+   "colors": [
+    [0, "inner", "584762", "8e7a99"]
+   ]
+  },
+  {
+   "name": "band",
+   "file": "8-4-2_band.png",
+   "fabric": "s",
+   "colors": [
+    [0, "band", "1f243c", "dcbf7f"]
+   ]
+  },
+  {
+   "name": "band_silk",
+   "file": "8-4-2_band_silk.png",
+   "fabric": "s",
+   "colors": [
+    [0, "band_silk", "384062", "757ea5"]
+   ]
+  },
+  {
+   "name": "cord",
+   "file": "8-4-2_cord.png",
+   "fabric": "s",
+   "colors": [
+    [0, "cord", "bc9b59", "ebd59e"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "8-4-2_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "c2a05a", "e9d196"]
+   ]
+  },
+  {
+   "name": "wood",
+   "file": "8-4-2_wood.png",
+   "fabric": "l",
+   "colors": [
+    [0, "wood", "321f1b", "6f4c43"]
+   ]
+  },
+  {
+   "name": "bead",
+   "file": "8-4-2_bead.png",
+   "fabric": "g",
+   "colors": [
+    [0, "bead", "262e4b", "8f99bd"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-4-2_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "6c81bf", "c5d2f6"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "8-2-37-1",
+ "name": "Starlit Net Fan",
+ "type": "fan",
+ "place": "fan",
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 11836,
+   "faces": 3662
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 554,
+   "faces": 252
+  }
+ ],
+ "cloths": [
+  {
+   "name": "net",
+   "file": "8-2-37-1_net.png",
+   "fabric": ".",
+   "colors": [
+    [0, "net", "2f4468", "d6deeb"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "8-2-37-1_silver.png",
+   "fabric": "m",
+   "colors": [
+    [0, "silver", "bfc2c9", "edeff3"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-2-37-1_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "c5d5e9", "f9ffff"]
+   ]
+  }
+ ]
+}

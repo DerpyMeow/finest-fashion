@@ -1,0 +1,76 @@
+{
+ "outfit": "fans",
+ "recipe": "outfits/ga1/fans.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "fans",
+   "part": "plumes",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "fans",
+   "part": "plumes_hold",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "plume": {
+   "kind": "fn_plume_vine",
+   "color": "#e3c6b6",
+   "deep": "#a07a69",
+   "lit": "#fff6ef",
+   "accent": "#000000",
+   "petal": "#000000"
+  },
+  "down": {
+   "kind": "fn_plume_vine",
+   "color": "#f3e3d8",
+   "deep": "#b89482",
+   "lit": "#ffffff",
+   "accent": "#000000",
+   "petal": "#000000"
+  },
+  "quill": {
+   "kind": "at_cloth",
+   "color": "#d9bfa8",
+   "deep": "#9b8069",
+   "lit": "#f6e6d6"
+  },
+  "shell": {
+   "kind": "at_cloth",
+   "color": "#8a5a2f",
+   "deep": "#3d2412",
+   "lit": "#d29b5c",
+   "shadow": "#281608"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#d98f5c",
+   "deep": "#7d4118",
+   "lit": "#ffe6cc"
+  },
+  "plumecord": {
+   "kind": "at_cloth",
+   "color": "#cfae9b",
+   "deep": "#93705c",
+   "lit": "#f0d9cb"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "plume": "fur",
+  "down": "fur",
+  "shell": "lacquer",
+  "plumecord": "satin"
+ }
+}

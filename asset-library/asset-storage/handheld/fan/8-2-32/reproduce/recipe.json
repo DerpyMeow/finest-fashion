@@ -1,0 +1,70 @@
+{
+ "outfit": "fans",
+ "recipe": "outfits/ga1/fans.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "fans",
+   "part": "moon_hold",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "fans",
+   "part": "moon",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "painting": {
+   "kind": "fn_moon",
+   "color": "#e9e2cd",
+   "deep": "#b9b294",
+   "lit": "#fbf7e8",
+   "accent": "#4a3327",
+   "petal": "#d98a97"
+  },
+  "silk": {
+   "kind": "at_cloth",
+   "color": "#e6dfc9",
+   "deep": "#b3aa8d",
+   "lit": "#faf6e6",
+   "shadow": "#9a9175"
+  },
+  "lacquer": {
+   "kind": "at_cloth",
+   "color": "#3a1c18",
+   "deep": "#1c0c0a",
+   "lit": "#7c4a40",
+   "shadow": "#120706"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "jade": {
+   "kind": "at_gem",
+   "color": "#6fa287",
+   "deep": "#33604a",
+   "lit": "#d8f0e0"
+  },
+  "tassel": {
+   "kind": "at_cloth",
+   "color": "#6fa287",
+   "deep": "#39604c",
+   "lit": "#a9cfb9",
+   "shadow": "#264637"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "painting": "silk",
+  "silk": "silk",
+  "lacquer": "lacquer",
+  "tassel": "satin"
+ }
+}

@@ -14,7 +14,26 @@ final class Composer {
     private Composer(){}
     static final class Made {
         final Wardrobe wardrobe;final Set<Dye.Slot> dyes;
-        Made(Wardrobe w,Set<Dye.Slot> d){wardrobe=w;dyes=d;}
+        /** The pictures its cloth is cut from. */
+        final List<Atelier.Sheet> sheets;
+        Made(Wardrobe w,Set<Dye.Slot> d){
+            wardrobe=w;dyes=d;var all=new LinkedHashSet<Atelier.Sheet>();
+            if(w!=null){for(Part[] list:new Part[][]{w.parts,w.purse,w.parasol})if(list!=null)for(Part p:list)all.add(Atelier.sheets.get(p.cloth));all.add(Atelier.sheets.get(w.stoleCloth));}
+            all.removeIf(s->s==null||s.own);sheets=List.copyOf(all);
+        }
+        /** Reads the pictures that are not on the graphics card yet. */
+        Made ready(){if(Loom.filtered()){int n=0;for(var s:sheets)if(!Weave.hangs(s)&&n++<Weave.AHEAD)Weave.prepare(s);}return this;}
+        /** Brings what is ready to the graphics card, one picture a frame. Whether nothing is missing any more. */
+        private boolean hung(boolean wait){
+            if(!Loom.filtered())return true;
+            boolean all=true;
+            for(var s:sheets)if(!Weave.hangs(s)){
+                if(wait)Weave.hang(s);else if(Weave.prepared(s)){Weave.hang(s);return false;}else all=false;
+            }
+            // Only a few wait at a time, so a look cut from many pictures comes back for the rest.
+            if(!all&&(reading==null||reading.isDone()))reading=bench.submit(()->{ready();});return all;
+        }
+        private Future<?> reading;
     }
     private static final ExecutorService bench=Executors.newSingleThreadExecutor(r->{
         Thread t=new Thread(r,"Finest Fashion tailor");t.setDaemon(true);t.setPriority(Thread.MIN_PRIORITY+1);return t;});
@@ -27,24 +46,29 @@ final class Composer {
     private static final long PATIENCE=700_000_000L;
     /** Grows whenever dyed cloth was lost, for example when resources were reloaded. */
     static volatile int age;
-    static void forget(){synchronized(made){made.clear();age++;}}
+    static void forget(){synchronized(made){made.clear();age++;}failed.clear();}
+    /** Lets go of every look when a world is left. */
+    static void clear(){synchronized(made){made.clear();age++;}asked.clear();failed.clear();}
+    /** Looks that could not be made. They are told once and not tried again and again, and whoever wants one keeps what she wears. */
+    private static final Set<String> failed=ConcurrentHashMap.newKeySet();
     /** The parts of a look that decide its cut and color. Names and poses do not. */
     static String key(Look l){Look k=l.copy();k.id="";k.name="";k.idle=k.walk=k.sprint=k.visor=k.pose=k.ride=0;k.carriage=null;k.armor=true;k.carry=k.arm=0;k.strap=1;k.strike=false;k.shade=k.grasp=0;k.state&=~Look.FAN;return l.wood==0?k.text():l.wood==2?"bare":l.wood==3?"bag"+k.text():"wood"+k.text();}
 
     /** The finished clothes, or null while they are being made. Presets come from here as well, because reading one takes a moment. */
     static Made get(Look look,boolean wait){return get(look,Gear.NONE,wait);}
     static Made get(Look look,Gear gear,boolean wait){
-        Future<Made> f;String key=gear.none()?key(look):key(look)+gear;Look copy=look.copy();
+        Future<Made> f;String key=gear.none()?key(look):key(look)+gear;Look copy=look.copy();if(!wait&&failed.contains(key))return null;
         asked.put(key,wait?Long.MAX_VALUE:System.nanoTime());
         synchronized(made){f=made.computeIfAbsent(key,k->bench.submit(()->{
             Long last=asked.remove(k);if(last!=null&&last!=Long.MAX_VALUE&&System.nanoTime()-last>PATIENCE){synchronized(made){made.remove(k);}return null;}
-            return make(copy,gear);}));}
+            return make(copy,gear).ready();}));}
         if(!wait&&!f.isDone())return null;
         try{
-            Made m=f.get();if(!wait)asked.remove(key);if(m==null)return wait?get(look,gear,true):null;Dye.touch(m.dyes);Dye.send(m.dyes);return m;
+            Made m=f.get();if(!wait)asked.remove(key);if(m==null)return wait?get(look,gear,true):null;Dye.touch(m.dyes);if(!Dye.send(m.dyes,wait?Integer.MAX_VALUE:8)||!m.hung(wait))return null;return m;
         }catch(InterruptedException|ExecutionException e){
             synchronized(made){made.remove(key);}
-            throw new IllegalStateException("The look "+look.name+" could not be made",e);
+            if(wait)throw new IllegalStateException("The look "+look.name+" could not be made",e);
+            if(failed.add(key)){System.err.println("Finest Fashion: the look "+look.name+" could not be made, "+(e.getCause()==null?e:e.getCause()));}return null;
         }
     }
     static Made make(Look l){return make(l,Gear.NONE);}
@@ -221,8 +245,7 @@ final class Composer {
         var list=new ArrayList<Part>();var dyes=new HashSet<Dye.Slot>();var origin=new IdentityHashMap<Part,String>();
         Look.Piece face=l.piece("face");String who=portrait(l);
         // One complexion for the whole figure, whoever the bodice was made for.
-        int skin=face!=null&&face.dye.containsKey(2003)?face.dye.get(2003):-1;Catalog.Cloth own=null;
-        for(var c:Catalog.entry(who).cloths.values())if(c.fabric()=='k')own=c;
+        int skin=face!=null&&face.dye.containsKey(2003)?face.dye.get(2003):-1;Catalog.Cloth own=Catalog.complexion(who);
         for(String slot:Look.SLOTS){
             if(l.wood>0&&slot.equals("face")){Part q=Timber.face();list.add(q);origin.put(q,l.base);continue;}
             if(slot.equals("handbag")||slot.equals("umbrella"))continue;

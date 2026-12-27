@@ -1,0 +1,94 @@
+{
+ "outfit": "umbrellas",
+ "recipe": "outfits/ga1/umbrellas.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "stick",
+   "kind": "umbrellas",
+   "part": "paper_stick",
+   "bone": "umbrella"
+  },
+  {
+   "id": "open",
+   "kind": "umbrellas",
+   "part": "paper_open",
+   "bone": "umbrella"
+  },
+  {
+   "id": "closed",
+   "kind": "umbrellas",
+   "part": "paper_closed",
+   "bone": "umbrella"
+  },
+  {
+   "id": "tie",
+   "kind": "umbrellas",
+   "part": "paper_tie",
+   "bone": "umbrella"
+  }
+ ],
+ "materials": {
+  "painting": {
+   "kind": "um_paper",
+   "color": "#eedfbd",
+   "deep": "#c4ab7c",
+   "lit": "#fcf3dc",
+   "accent": "#6b4a78",
+   "petal": "#8268a8"
+  },
+  "paper": {
+   "kind": "at_cloth",
+   "color": "#e8d5ab",
+   "deep": "#b2976a",
+   "lit": "#f8ecd0",
+   "shadow": "#94794f"
+  },
+  "binding": {
+   "kind": "at_cloth",
+   "color": "#5c3f68",
+   "deep": "#32203a",
+   "lit": "#8f6f9c",
+   "shadow": "#241629"
+  },
+  "bamboo": {
+   "kind": "at_cloth",
+   "color": "#c9a468",
+   "deep": "#83622f",
+   "lit": "#ecd39f",
+   "shadow": "#664a22"
+  },
+  "lacquer": {
+   "kind": "at_cloth",
+   "color": "#4b2c56",
+   "deep": "#25132c",
+   "lit": "#8d6a9a",
+   "shadow": "#190c1e"
+  },
+  "thread": {
+   "kind": "at_cloth",
+   "color": "#8a6ca6",
+   "deep": "#503a66",
+   "lit": "#c3abdb",
+   "shadow": "#3b294d"
+  },
+  "cane": {
+   "kind": "at_cloth",
+   "color": "#d8bc86",
+   "deep": "#94753f",
+   "lit": "#f4e2ba",
+   "shadow": "#745a2e"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "painting": "linen",
+  "paper": "linen",
+  "binding": "lacquer",
+  "bamboo": "lacquer",
+  "lacquer": "lacquer",
+  "thread": "satin",
+  "cane": "linen"
+ }
+}

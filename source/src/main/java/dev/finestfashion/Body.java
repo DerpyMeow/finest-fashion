@@ -44,12 +44,13 @@ final class Body {
     private static final Map<String,SoftReference<Kit>> kits=new HashMap<>();
     static Kit kit(String outfit,List<Part> whole){
         synchronized(kits){var r=kits.get(outfit);Kit k=r==null?null:r.get();if(k!=null)return k;}
-        Kit k=new Kit();for(Part p:whole)bared(p,k);
+        Kit k=new Kit();boolean own=Catalog.single(outfit);for(Part p:whole)bared(p,k,own);
         synchronized(kits){kits.put(outfit,new SoftReference<>(k));}
         return k;
     }
-    private static void bared(Part p,Kit k){
-        boolean arm=p.slot==3||p.slot==4,limb=arm&&(p.component.equals("sleeves")||p.component.equals("gloves")),leg=p.slot==12&&p.component.equals("shoes");
+    /** own: a piece that belongs to no outfit. Such shoes were made without legs, so whatever reaches up the leg is part of them. */
+    private static void bared(Part p,Kit k,boolean own){
+        boolean arm=p.slot==3||p.slot==4,limb=arm&&(p.component.equals("sleeves")||p.component.equals("gloves")),leg=!own&&p.slot==12&&p.component.equals("shoes");
         if(p.slot!=1&&p.slot!=2&&!limb&&!leg){k.parts.add(p);return;}
         var s=Composer.sheet(p);Mesh m=p.mesh;float[] v=m.v;int n=m.index.length/4;float cx=p.slot==3?ARM:-ARM;
         var cloth=new Catalog.Cloth[n];float[] high=new float[n];boolean[] hand=new boolean[n];var cover=new HashMap<Catalog.Cloth,Float>();var hose=new HashMap<Catalog.Cloth,Float>();

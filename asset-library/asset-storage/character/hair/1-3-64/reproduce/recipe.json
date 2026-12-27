@@ -1,0 +1,24 @@
+{
+ "outfit": "styles",
+ "recipe": "outfits/ga1/styles.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "crown",
+   "kind": "styles",
+   "part": "roundafro_head",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "hair": {
+   "kind": "st_hair",
+   "color": "#33211a",
+   "deep": "#130a07",
+   "lit": "#765242",
+   "style": "coil"
+  }
+ },
+ "profiles": {}
+}

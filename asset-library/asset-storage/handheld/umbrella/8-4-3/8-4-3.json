@@ -1,0 +1,131 @@
+{
+ "id": "8-4-3",
+ "name": "Wisteria Oiled-Paper Umbrella",
+ "type": "umbrella",
+ "place": "umbrella",
+ "version": 1,
+ "panels": [
+  {
+   "name": "stick",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1501,
+   "faces": 1252
+  },
+  {
+   "name": "open",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3685,
+   "faces": 2772
+  },
+  {
+   "name": "closed",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3685,
+   "faces": 2772
+  },
+  {
+   "name": "tie",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 667,
+   "faces": 476
+  }
+ ],
+ "cloths": [
+  {
+   "name": "painting",
+   "file": "8-4-3_painting.png",
+   "fabric": ".",
+   "colors": [
+    [0, "painting", "ecdcbb", "f3e6c8"]
+   ]
+  },
+  {
+   "name": "paper",
+   "file": "8-4-3_paper.png",
+   "fabric": ".",
+   "colors": [
+    [0, "paper", "dfcca3", "f9ebcc"]
+   ]
+  },
+  {
+   "name": "binding",
+   "file": "8-4-3_binding.png",
+   "fabric": "l",
+   "colors": [
+    [0, "binding", "573c63", "896a96"]
+   ]
+  },
+  {
+   "name": "bamboo",
+   "file": "8-4-3_bamboo.png",
+   "fabric": "l",
+   "colors": [
+    [0, "bamboo", "bf9c62", "e9ce99"]
+   ]
+  },
+  {
+   "name": "lacquer",
+   "file": "8-4-3_lacquer.png",
+   "fabric": "l",
+   "colors": [
+    [0, "lacquer", "482b52", "866392"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-4-3_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "84679e", "bda4d6"]
+   ]
+  },
+  {
+   "name": "cane",
+   "file": "8-4-3_cane.png",
+   "fabric": ".",
+   "colors": [
+    [0, "cane", "ceb27d", "f2dfb4"]
+   ]
+  }
+ ]
+}

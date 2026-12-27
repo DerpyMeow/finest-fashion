@@ -1,0 +1,66 @@
+{
+ "outfit": "footwear",
+ "recipe": "outfits/ga1/footwear.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shoes",
+   "kind": "footwear",
+   "part": "riding",
+   "bone": "boots"
+  }
+ ],
+ "materials": {
+  "leather": {
+   "kind": "at_cloth",
+   "color": "#1f1b1a",
+   "deep": "#0c0a0a",
+   "lit": "#5b5350",
+   "shadow": "#060505"
+  },
+  "cuff": {
+   "kind": "at_cloth",
+   "color": "#a87447",
+   "deep": "#6c4526",
+   "lit": "#d5a679",
+   "shadow": "#4f3119"
+  },
+  "strap": {
+   "kind": "at_cloth",
+   "color": "#2a2422",
+   "deep": "#120f0e",
+   "lit": "#625856",
+   "shadow": "#0a0808"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#8c6c4c",
+   "deep": "#5b4329",
+   "lit": "#b69674",
+   "shadow": "#44311d"
+  },
+  "sole": {
+   "kind": "at_cloth",
+   "color": "#2a211c",
+   "deep": "#14100d",
+   "lit": "#54463c",
+   "shadow": "#0c0907"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#b9b7b2",
+   "deep": "#66645f",
+   "lit": "#f2f0eb"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "leather": "lacquer",
+  "cuff": "lacquer",
+  "strap": "lacquer",
+  "lining": "linen",
+  "sole": "lacquer"
+ },
+ "traits": []
+}

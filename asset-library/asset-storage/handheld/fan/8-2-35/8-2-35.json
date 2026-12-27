@@ -1,0 +1,67 @@
+{
+ "id": "8-2-35",
+ "name": "Pierced Sandalwood Fan",
+ "type": "fan",
+ "place": "fan",
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7728,
+   "faces": 4976
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 663,
+   "faces": 348
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wood",
+   "file": "8-2-35_wood.png",
+   "fabric": "l",
+   "colors": [
+    [0, "wood", "bd9366", "e9c79d"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "8-2-35_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "78947e", "b1c8b5"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-35_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  }
+ ]
+}

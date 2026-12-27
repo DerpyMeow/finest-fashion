@@ -1,5 +1,11 @@
 {
  "asset": "2-1-1",
- "rules": [],
+ "rules": [
+  {
+   "beside": "1-3-62",
+   "move": [0.02, -1.75, 0.04],
+   "why": "It was made for flatter hair and would sink into this style of 2.5"
+  }
+ ],
  "panels": []
 }

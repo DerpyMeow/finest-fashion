@@ -76,6 +76,15 @@ def atlas(materials,res):
         elif spec["kind"].startswith("md_"):
             from .modern import textile
             piece=textile(res=res-8,**spec)
+        elif spec["kind"].startswith("fn_"):
+            from .fans import paint
+            piece=paint(res=res-8,**spec)
+        elif spec["kind"].startswith("um_"):
+            from .umbrellas import paint
+            piece=paint(res=res-8,**spec)
+        elif spec["kind"].startswith("st_"):
+            from .styles import textile
+            piece=textile(res=res-8,**spec)
         elif spec["kind"].startswith("ct_"):
             from .city import textile
             piece=textile(res=res-8,**spec)

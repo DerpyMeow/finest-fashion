@@ -1,0 +1,83 @@
+{
+ "id": "8-2-36",
+ "name": "Vandyke Needle Lace Fan",
+ "type": "fan",
+ "place": "fan",
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3128,
+   "faces": 2332
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2493,
+   "faces": 664
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lace",
+   "file": "8-2-36_lace.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lace", "3a3640", "676171"]
+   ]
+  },
+  {
+   "name": "ebony",
+   "file": "8-2-36_ebony.png",
+   "fabric": "l",
+   "colors": [
+    [0, "ebony", "1d1a1c", "504a4e"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "8-2-36_silver.png",
+   "fabric": "m",
+   "colors": [
+    [0, "silver", "bfc2c9", "edeff3"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-2-36_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "9e2a3b", "e89ba6"]
+   ]
+  },
+  {
+   "name": "jet",
+   "file": "8-2-36_jet.png",
+   "fabric": "g",
+   "colors": [
+    [0, "jet", "28262e", "898694"]
+   ]
+  }
+ ]
+}

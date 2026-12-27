@@ -1,0 +1,91 @@
+{
+ "id": "8-2-32",
+ "name": "Plum Blossom Moon Fan",
+ "type": "fan",
+ "place": "fan",
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 54,
+   "faces": 40
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2163,
+   "faces": 1564
+  }
+ ],
+ "cloths": [
+  {
+   "name": "painting",
+   "file": "8-2-32_painting.png",
+   "fabric": "t",
+   "colors": [
+    [0, "painting", "eae3cf", "faf6e6"]
+   ]
+  },
+  {
+   "name": "silk",
+   "file": "8-2-32_silk.png",
+   "fabric": "t",
+   "colors": [
+    [0, "silk", "ded7c1", "faf5e4"]
+   ]
+  },
+  {
+   "name": "lacquer",
+   "file": "8-2-32_lacquer.png",
+   "fabric": "l",
+   "colors": [
+    [0, "lacquer", "381b17", "75453b"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-32_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "jade",
+   "file": "8-2-32_jade.png",
+   "fabric": "g",
+   "colors": [
+    [0, "jade", "6a9a81", "b9ddc8"]
+   ]
+  },
+  {
+   "name": "tassel",
+   "file": "8-2-32_tassel.png",
+   "fabric": "s",
+   "colors": [
+    [0, "tassel", "699a80", "a3cbb4"]
+   ]
+  }
+ ]
+}

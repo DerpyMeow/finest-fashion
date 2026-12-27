@@ -3,7 +3,7 @@
  "name": "Royal Fan Collar with Gold Lace",
  "type": "collar",
  "place": "collar",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "collar",
@@ -30,8 +30,8 @@
    "colors": [
     [100, "silks_1", "e2d6c9", "fef9ef"],
     [101, "silks_2", "e8dfe9", "fffdfe"],
-    [102, "silks_3", "621221", "94303d"],
-    [103, "silks_4", "450d1c", "8a2f44"]
+    [102, "silks_3", "490e1d", "792234"],
+    [103, "silks_4", "3a0b19", "76283b"]
    ]
   },
   {
@@ -42,7 +42,7 @@
     [100, "trims_1", "c49c49", "edd28e"],
     [101, "trims_2", "881124", "da707f"],
     [102, "trims_3", "e7e0d4", "ffffff"],
-    [103, "trims_4", "c3a159", "f7e2a2"]
+    [103, "trims_4", "bc9953", "ecd394"]
    ]
   },
   {
@@ -50,7 +50,7 @@
    "file": "3-2-16_guipure.png",
    "fabric": "m",
    "colors": [
-    [0, "guipure", "b38e45", "e7c97d"]
+    [0, "guipure", "ac8841", "ddbe75"]
    ]
   },
   {
@@ -58,10 +58,10 @@
    "file": "3-2-16_threads.png",
    "fabric": "mmms",
    "colors": [
-    [100, "threads_1", "bf9b50", "edd085"],
-    [101, "threads_2", "c09c51", "edd085"],
-    [102, "threads_3", "6c3926", "e1c175"],
-    [103, "threads_4", "7d2633", "cf5a55"]
+    [100, "threads_1", "b9954c", "e5c880"],
+    [101, "threads_2", "ba964d", "e5c880"],
+    [102, "threads_3", "5b3621", "d9ba70"],
+    [103, "threads_4", "5f1625", "a83248"]
    ]
   }
  ]

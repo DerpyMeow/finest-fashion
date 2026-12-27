@@ -22,7 +22,7 @@ final class Portraits {
     /** Changes whenever pictures of older versions no longer fit. */
     /** Height of the middle of a handbag or an umbrella on show. */
     private static final float BAG=1.0f;
-    private static final String EDITION="2.1-1";
+    private static final String EDITION="2.5-1";
     record Cell(int texture,float u0,float v0,float u1,float v1){
         /** A part of the picture, from 0 to 1. */
         Cell crop(float a,float b,float c,float d){return new Cell(texture,u0+(u1-u0)*a,v0+(v1-v0)*b,u0+(u1-u0)*c,v0+(v1-v0)*d);}
@@ -94,8 +94,8 @@ final class Portraits {
         float fog0=RenderSystem.getShaderFogStart(),fog1=RenderSystem.getShaderFogEnd();RenderSystem.setShaderFogStart(1e6f);RenderSystem.setShaderFogEnd(2e6f);
         try{
             RenderSystem.setShaderLights(turn.transform(new Vector3f(-.46f,.62f,.63f).normalize()),turn.transform(new Vector3f(.72f,.28f,.50f).normalize()));RenderSystem.setShaderColor(1,1,1,1);
-            var pose=new PoseStack();pose.m_85850_().m_252922_().mul(view);pose.m_85850_().m_252943_().mul(turn);var b=Minecraft.m_91087_().m_91269_().m_110104_();Weave.indoors=true;
-            try{sitter.draw(pose,b,15728880,0);b.m_109911_();}finally{Weave.indoors=false;}
+            var pose=new PoseStack();pose.m_85850_().m_252922_().mul(view);pose.m_85850_().m_252943_().mul(turn);var b=Minecraft.m_91087_().m_91269_().m_110104_();Weave.indoors=Shade.plain=true;
+            try{sitter.draw(pose,b,15728880,0);b.m_109911_();}finally{Weave.indoors=Shade.plain=false;}
         }finally{
             RenderSystem.setShaderFogStart(fog0);RenderSystem.setShaderFogEnd(fog1);RenderSystem.setInverseViewRotationMatrix(back);stack.m_85849_();RenderSystem.applyModelViewMatrix();RenderSystem.restoreProjectionMatrix();Lighting.m_84931_();
         }
