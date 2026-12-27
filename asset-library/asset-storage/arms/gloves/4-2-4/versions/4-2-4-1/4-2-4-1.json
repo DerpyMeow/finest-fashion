@@ -1,0 +1,59 @@
+{
+ "id": "4-2-4-1",
+ "name": "Ivory Court Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "origin": {
+  "outfit": "Sapphire Aristocrat",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "gloves",
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1232,
+   "faces": 1116
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1232,
+   "faces": 1116
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "4-2-4-1_cloths.png",
+   "fabric": "sslm",
+   "colors": [
+    [100, "cloth", "dbd6cb", "faf7ee"],
+    [101, "cloth", "2f5a88", "719cc4"],
+    [102, "leather", "1c324d", "2f4966"],
+    [103, "plate", "e8e4d8", "fcfbf9"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,492 @@
+{
+ "id": "rosarium",
+ "character": "penelope",
+ "hairstyle": "penelope_salon",
+ "tile": 512,
+ "defaults": [
+  "grand",
+  "gloves",
+  "hat",
+  "veil",
+  "hair"
+ ],
+ "replace": [
+  "body",
+  "left",
+  "right",
+  "skirt",
+  "overskirt",
+  "boots",
+  "fan",
+  "handle"
+ ],
+ "profiles": {
+  "loose": [
+   0.95,
+   0.155,
+   0.64,
+   1.0,
+   0.7
+  ],
+  "sidecurl": [
+   0.88,
+   0.214,
+   0.57,
+   0.66,
+   0.6
+  ],
+  "guipure": [
+   0.85,
+   0.21,
+   0.6,
+   0.85,
+   0.55
+  ],
+  "gala": [
+   1.18,
+   0.205,
+   0.6,
+   0.86,
+   0.34
+  ],
+  "ribbonfall": [
+   1.1,
+   0.19,
+   0.62,
+   0.9,
+   0.4
+  ],
+  "heavy": [
+   1.62,
+   0.25,
+   0.66,
+   0.62,
+   0.16
+  ]
+ },
+ "materials": {
+  "velvet": {
+   "kind": "nd_velvet",
+   "color": "#12464f",
+   "deep": "#06222a",
+   "lit": "#3f8790",
+   "shadow": "#031418"
+  },
+  "slate": {
+   "kind": "at_cloth",
+   "color": "#4d6b72",
+   "deep": "#24383f",
+   "lit": "#7b989d",
+   "shadow": "#16252a"
+  },
+  "tonal": {
+   "kind": "at_damask_vine",
+   "color": "#1f626c",
+   "petal": "#195560",
+   "lit": "#3f8c95"
+  },
+  "briar": {
+   "kind": "nd_briar_vine",
+   "color": "#6f1a2c",
+   "deep": "#2c0710",
+   "lit": "#a8455a",
+   "accent": "#46563f"
+  },
+  "lace": {
+   "kind": "nd_lace_vine",
+   "color": "#22222a",
+   "deep": "#0e0e13",
+   "lit": "#55545f",
+   "style": "chantilly"
+  },
+  "fan": {
+   "kind": "at_art_fan",
+   "color": "#173f49",
+   "deep": "#0a2028",
+   "lit": "#4c8791",
+   "accent": "#5a1526",
+   "petal": "#a5485c"
+  },
+  "wrap": {
+   "kind": "at_wrap_vine",
+   "color": "#23222a",
+   "deep": "#0f0e13",
+   "lit": "#5a5966"
+  },
+  "jet": {
+   "kind": "at_cloth",
+   "color": "#1f1f27",
+   "deep": "#0c0c11",
+   "lit": "#50505e",
+   "shadow": "#070709"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_leather",
+     "color": "#1d1c23",
+     "lit": "#5b5964"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#8d6b46",
+     "deep": "#42301d",
+     "lit": "#e0c08f"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#8f1a33",
+     "lit": "#f2a3b0"
+    }
+   ]
+  },
+  "petals": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_petal",
+     "color": "#73182b",
+     "deep": "#2f0610",
+     "lit": "#ad4a5c",
+     "accent": "#4c5d43"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#571327",
+     "deep": "#22040d",
+     "lit": "#8d384f",
+     "accent": "#43523d"
+    }
+   ]
+  }
+ },
+ "pieces": [
+  {
+   "id": "comb",
+   "kind": "rosarium",
+   "part": "comb",
+   "bone": "head",
+   "require": [
+    "hat"
+   ]
+  },
+  {
+   "id": "earrings",
+   "kind": "rosarium",
+   "part": "earrings",
+   "bone": "head",
+   "require": [
+    "veil"
+   ]
+  },
+  {
+   "id": "shoulders",
+   "kind": "rosarium",
+   "part": "skin",
+   "bone": "body"
+  },
+  {
+   "id": "bodice",
+   "kind": "rosarium",
+   "part": "bodice",
+   "bone": "body"
+  },
+  {
+   "id": "posy",
+   "kind": "rosarium",
+   "part": "posy",
+   "bone": "body"
+  },
+  {
+   "id": "necklace",
+   "kind": "rosarium",
+   "part": "necklace",
+   "bone": "body",
+   "require": [
+    "veil"
+   ]
+  },
+  {
+   "id": "left_shoulder",
+   "kind": "rosarium",
+   "part": "shoulder",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "left_bare",
+   "kind": "rosarium",
+   "part": "bare",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "left_sleeve",
+   "kind": "rosarium",
+   "part": "sleeve",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "left_glove",
+   "kind": "rosarium",
+   "part": "glove",
+   "bone": "left",
+   "side": 1,
+   "require": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "right_shoulder",
+   "kind": "rosarium",
+   "part": "shoulder",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "right_bare",
+   "kind": "rosarium",
+   "part": "bare",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "right_sleeve",
+   "kind": "rosarium",
+   "part": "sleeve",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "right_glove",
+   "kind": "rosarium",
+   "part": "glove",
+   "bone": "right",
+   "side": -1,
+   "require": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "under_day",
+   "kind": "rosarium",
+   "part": "under",
+   "bone": "skirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "ruffles_day",
+   "kind": "rosarium",
+   "part": "ruffles",
+   "bone": "skirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "train_day",
+   "kind": "rosarium",
+   "part": "train",
+   "bone": "overskirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "drapes_day",
+   "kind": "rosarium",
+   "part": "drapes",
+   "bone": "overskirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "roses_day",
+   "kind": "rosarium",
+   "part": "roses",
+   "bone": "overskirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "hipknot_day",
+   "kind": "rosarium",
+   "part": "hipknot",
+   "bone": "overskirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "under_grand",
+   "kind": "rosarium",
+   "part": "under",
+   "bone": "skirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "ruffles_grand",
+   "kind": "rosarium",
+   "part": "ruffles",
+   "bone": "skirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "train_grand",
+   "kind": "rosarium",
+   "part": "train",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "drapes_grand",
+   "kind": "rosarium",
+   "part": "drapes",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "roses_grand",
+   "kind": "rosarium",
+   "part": "roses",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "hipknot_grand",
+   "kind": "rosarium",
+   "part": "hipknot",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "stole",
+   "kind": "rosarium",
+   "part": "stole",
+   "bone": "capelet",
+   "motion": "guipure",
+   "span": [
+    0.5,
+    5.5
+   ],
+   "require": [
+    "outer"
+   ]
+  },
+  {
+   "id": "shoes",
+   "kind": "rosarium",
+   "part": "shoes",
+   "bone": "boots"
+  },
+  {
+   "id": "fan",
+   "kind": "rosarium",
+   "part": "fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "rosarium",
+   "part": "handle",
+   "bone": "handle"
+  }
+ ],
+ "budget": 80000,
+ "grid": true
+}

@@ -1,0 +1,81 @@
+{
+ "id": "empress",
+ "name": "Panels of empress that nothing wears any more: skin the figure covers since 2.1, or hair that was replaced",
+ "tiles": [1],
+ "panels": [
+  {
+   "name": "left_shoulder_1",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_shoulder_2",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_bare_3",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "right_bare_4",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "empress_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "feebe1", "fff3e9"]
+   ]
+  }
+ ]
+}

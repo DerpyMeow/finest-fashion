@@ -1,0 +1,87 @@
+{
+ "id": "9-3-4",
+ "name": "Pearl Nails",
+ "type": "nails",
+ "place": "nails",
+ "origin": {
+  "option": "pearl",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "nails_l",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 315,
+   "faces": 240
+  },
+  {
+   "name": "nails_l_hold",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 315,
+   "faces": 240
+  },
+  {
+   "name": "nails_r",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 315,
+   "faces": 240
+  },
+  {
+   "name": "nails_r_hold",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 315,
+   "faces": 240
+  }
+ ],
+ "cloths": [
+  {
+   "name": "pearl",
+   "file": "9-3-4_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [4, "pearl", "e6cfd2", "e6cfd2"]
+   ]
+  }
+ ]
+}

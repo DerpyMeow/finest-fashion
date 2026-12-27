@@ -1,0 +1,50 @@
+{
+ "id": "9-1-10-1",
+ "name": "Sapphire Court Shoes",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "Sapphire Aristocrat",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 895,
+   "faces": 658
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "9-1-10-1_velvet.png",
+   "fabric": "s",
+   "colors": [
+    [4, "velvet", "1a3857", "3c668e"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "9-1-10-1_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "plate", "b8a16d", "ecdcae"],
+    [101, "gem", "dddad4", "ffffff"],
+    [102, "gem", "2a5b8e", "99bcde"],
+    [103, "cloth", "769fcd", "cde0f4"]
+   ]
+  }
+ ]
+}

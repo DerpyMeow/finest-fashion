@@ -1,0 +1,55 @@
+{
+ "id": "3-5-12",
+ "name": "Blossom Pearl Brooch",
+ "type": "ornament",
+ "place": "ornament",
+ "origin": {
+  "outfit": "Winter Blossom",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "version": 1,
+ "panels": [
+  {
+   "name": "brooch",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 326,
+   "faces": 132
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "3-5-12_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "plate", "d2ad82", "f3e0bf"],
+    [101, "gem", "ce7183", "fdc2cd"],
+    [102, "gem", "e6dfd7", "ffffff"],
+    [103, "cloth", "e8dac8", "fffaee"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "3-5-12_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "9b8772", "f6cdd0"],
+    [101, "petal", "aba786", "fef8ee"],
+    [102, "petal", "b1ac8c", "fef9f0"],
+    [103, "petal", "ada888", "fef9ef"]
+   ]
+  }
+ ]
+}

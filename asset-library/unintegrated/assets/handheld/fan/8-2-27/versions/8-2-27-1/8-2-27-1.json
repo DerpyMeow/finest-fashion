@@ -1,0 +1,77 @@
+{
+ "id": "8-2-27-1",
+ "name": "Camellia Tweed Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "The Camellia Tweed",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fan",
+   "file": "8-2-27-1_fan.png",
+   "fabric": ".",
+   "colors": [
+    [6, "fan", "c9cbcd", "fefdfa"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "8-2-27-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "dfdfde", "fcfcfa"],
+    [101, "cloth", "eeece5", "fffffe"],
+    [102, "cloth", "a6c0e2", "ddebfa"],
+    [103, "cloth", "1b181d", "514c56"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-27-1_trims.png",
+   "fabric": "mgll",
+   "colors": [
+    [100, "plate", "cfa85a", "f7e3ac"],
+    [101, "gem", "e7dfd5", "ffffff"],
+    [102, "leather", "846548", "9b7857"],
+    [103, "leather", "161319", "2c2931"]
+   ]
+  }
+ ]
+}

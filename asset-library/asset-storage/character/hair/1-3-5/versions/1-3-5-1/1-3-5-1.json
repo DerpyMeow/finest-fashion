@@ -1,0 +1,103 @@
+{
+ "id": "1-3-5-1",
+ "name": "Rose-Red Waves, Tucked Back",
+ "type": "hair",
+ "place": "hair",
+ "origin": {
+  "outfit": "Emerald Heiress",
+  "form": "style0",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "head",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3475,
+   "faces": 2989
+  },
+  {
+   "name": "bangs",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6218,
+   "faces": 5298
+  },
+  {
+   "name": "wave",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.039999962,
+    "flutter": 0.819999993,
+    "start": -3.150000095,
+    "end": 5.699999809
+   },
+   "vertices": 11444,
+   "faces": 9930
+  },
+  {
+   "name": "tucked",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.709999979,
+    "flutter": 0.699999988,
+    "start": -2.950000048,
+    "end": 2.150000095
+   },
+   "vertices": 2060,
+   "faces": 1772
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "1-3-5-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee8dc", "ffefe3"]
+   ]
+  },
+  {
+   "name": "wine",
+   "file": "1-3-5-1_wine.png",
+   "fabric": "h",
+   "colors": [
+    [2, "wine", "8b2051", "a33663"]
+   ]
+  },
+  {
+   "name": "berry",
+   "file": "1-3-5-1_berry.png",
+   "fabric": "h",
+   "colors": [
+    [3, "berry", "bf2c6c", "d8417f"]
+   ]
+  }
+ ]
+}

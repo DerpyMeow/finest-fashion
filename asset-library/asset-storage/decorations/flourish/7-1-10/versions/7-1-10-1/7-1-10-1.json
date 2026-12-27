@@ -1,0 +1,53 @@
+{
+ "id": "7-1-10-1",
+ "name": "Grand Trailing Flower Garlands",
+ "type": "flourish",
+ "place": "flourish",
+ "origin": {
+  "outfit": "Porcelain Reverie",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "garlands_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 14364,
+   "faces": 7522
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "7-1-10-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "c3c7d1", "eff1f6"],
+    [101, "gem", "e5e1da", "ffffff"],
+    [102, "gem", "789ecc", "c8e0fc"],
+    [103, "gem", "789ecc", "c8e0fc"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "7-1-10-1_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "bbbaa0", "fefbf0"],
+    [101, "petal", "879d9d", "ccdef3"],
+    [102, "petal", "b9aa9d", "fce7e1"],
+    [103, "petal", "b6a99b", "fbe6e0"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "id": "4-2-1-1",
+ "name": "Midnight Opera Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "origin": {
+  "outfit": "Celestial Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "gloves",
+ "panels": [
+  {
+   "name": "left_opera",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4701,
+   "faces": 3656
+  },
+  {
+   "name": "right_opera",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4340,
+   "faces": 3382
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-2-1-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee8dc", "ffefe3"]
+   ]
+  },
+  {
+   "name": "midnight",
+   "file": "4-2-1-1_midnight.png",
+   "fabric": "c",
+   "colors": [
+    [6, "midnight", "141429", "625394"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "4-2-1-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [8, "velvet", "201e3b", "494671"]
+   ]
+  },
+  {
+   "name": "glove",
+   "file": "4-2-1-1_glove.png",
+   "fabric": "v",
+   "colors": [
+    [9, "glove", "2b284a", "3c3a67"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "4-2-1-1_silver.png",
+   "fabric": "m",
+   "colors": [
+    [11, "silver", "b7c1d9", "feffff"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "4-2-1-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [12, "pearl", "fbf7fd", "ffffff"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "4-2-1-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [13, "ribbon", "e0dbe5", "ffffff"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "id": "3-2-9",
+ "name": "Cream Fur Blossom Collar",
+ "type": "collar",
+ "place": "collar",
+ "origin": {
+  "outfit": "Winter Blossom",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "collar",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1562,
+   "faces": 1116
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fur",
+   "file": "3-2-9_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "eee2ce", "f9f1e4"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "3-2-9_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "f0e5d2", "f6edde"]
+   ]
+  }
+ ]
+}

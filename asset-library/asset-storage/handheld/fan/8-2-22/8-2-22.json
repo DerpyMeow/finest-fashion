@@ -1,0 +1,78 @@
+{
+ "id": "8-2-22",
+ "name": "Winter Blossom Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Winter Blossom",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fan",
+   "file": "8-2-22_fan.png",
+   "fabric": ".",
+   "colors": [
+    [8, "fan", "d4c5c0", "fdf4eb"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "8-2-22_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "ddd5c9", "fdf5e7"],
+    [101, "cloth", "e5d5c5", "fef8ed"],
+    [102, "cloth", "854f59", "bb858e"],
+    [103, "cloth", "d4939f", "f7ced2"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-22_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "plate", "d2ad82", "f3e0bf"],
+    [101, "gem", "ce7183", "fdc2cd"],
+    [102, "gem", "e6dfd7", "ffffff"],
+    [103, "cloth", "e8dac8", "fffaee"]
+   ]
+  }
+ ]
+}

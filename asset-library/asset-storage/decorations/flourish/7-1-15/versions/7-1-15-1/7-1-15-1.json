@@ -1,0 +1,42 @@
+{
+ "id": "7-1-15-1",
+ "name": "Dusty Rose Ribbons",
+ "type": "flourish",
+ "place": "flourish",
+ "origin": {
+  "outfit": "Rosewood Mourning",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "ribbons_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 6010,
+   "faces": 4600
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "7-1-15-1_cloths.png",
+   "fabric": "slvv",
+   "colors": [
+    [100, "cloth", "181b24", "444a5b"],
+    [101, "leather", "c0b5ab", "ddd1c6"],
+    [102, "velvet", "212533", "4d576c"],
+    [103, "velvet", "212633", "4d576c"]
+   ]
+  }
+ ]
+}

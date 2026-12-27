@@ -1,0 +1,40 @@
+{
+ "id": "3-4-7",
+ "name": "Rosewood Buckled Belt",
+ "type": "waist",
+ "place": "waist",
+ "origin": {
+  "outfit": "Rosewood Mourning",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "belt",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 405,
+   "faces": 320
+  }
+ ],
+ "cloths": [
+  {
+   "name": "rose",
+   "file": "3-4-7_rose.png",
+   "fabric": "s",
+   "colors": [
+    [5, "rose", "b7858b", "e3bcbf"]
+   ]
+  }
+ ]
+}

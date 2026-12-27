@@ -1,0 +1,114 @@
+{
+ "id": "3-1-21-1",
+ "name": "Midnight Blue Frost Coat",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "Sapphire Frost",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3681,
+   "faces": 3272
+  },
+  {
+   "name": "front",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2022,
+   "faces": 1560
+  },
+  {
+   "name": "back",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 740,
+   "faces": 544
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-21-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "wool",
+   "file": "3-1-21-1_wool.png",
+   "fabric": ".",
+   "colors": [
+    [4, "wool", "1e2f55", "506b9d"]
+   ]
+  },
+  {
+   "name": "embroidery",
+   "file": "3-1-21-1_embroidery.png",
+   "fabric": ".",
+   "colors": [
+    [10, "embroidery", "8898b3", "dce8f8"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-21-1_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "b9c0cc", "eef0f7"],
+    [101, "gem", "3c6ab7", "a5c4f3"],
+    [102, "plate", "b9c0cc", "eef1f7"],
+    [103, "cloth", "a7b3c8", "e5ecf7"]
+   ]
+  }
+ ]
+}

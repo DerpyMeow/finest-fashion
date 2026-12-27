@@ -1,0 +1,64 @@
+{
+ "id": "9-1-5",
+ "name": "Emerald Heiress Shoes",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "Emerald Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 895,
+   "faces": 658
+  }
+ ],
+ "cloths": [
+  {
+   "name": "jade",
+   "file": "9-1-5_jade.png",
+   "fabric": "v",
+   "colors": [
+    [5, "jade", "115851", "31786a"]
+   ]
+  },
+  {
+   "name": "night",
+   "file": "9-1-5_night.png",
+   "fabric": "s",
+   "colors": [
+    [7, "night", "16212e", "222d3c"]
+   ]
+  },
+  {
+   "name": "ink",
+   "file": "9-1-5_ink.png",
+   "fabric": "s",
+   "colors": [
+    [10, "ink", "16121e", "221e2c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "9-1-5_gold.png",
+   "fabric": "m",
+   "colors": [
+    [11, "gold", "c49f5f", "ffe88b"]
+   ]
+  }
+ ]
+}

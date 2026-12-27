@@ -1,0 +1,93 @@
+{
+ "id": "3-1-13-1",
+ "name": "Powder Blue Lace Bodice",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "Porcelain Reverie",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3357,
+   "faces": 2880
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-13-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "fee8de", "ffefe5"]
+   ]
+  },
+  {
+   "name": "satin",
+   "file": "3-1-13-1_satin.png",
+   "fabric": "s",
+   "colors": [
+    [3, "satin", "a9bdd5", "e2ecf7"]
+   ]
+  },
+  {
+   "name": "bodice",
+   "file": "3-1-13-1_bodice.png",
+   "fabric": "t",
+   "colors": [
+    [4, "bodice", "b1c7df", "e2e6ed"]
+   ]
+  },
+  {
+   "name": "laces",
+   "file": "3-1-13-1_laces.png",
+   "fabric": ".",
+   "colors": [
+    [100, "lace", "dbd5c9", "f8f5ec"],
+    [101, "lace", "dbd5c9", "f8f5eb"],
+    [102, "lace", "dad4c8", "f8f5ec"],
+    [103, "lace", "dad4c8", "f8f5eb"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-13-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "c3c7d1", "eff1f6"],
+    [101, "gem", "e5e1da", "ffffff"],
+    [102, "gem", "789ecc", "c8e0fc"],
+    [103, "gem", "789ecc", "c8e0fc"]
+   ]
+  }
+ ]
+}

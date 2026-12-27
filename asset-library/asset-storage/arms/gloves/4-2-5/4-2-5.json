@@ -1,0 +1,76 @@
+{
+ "id": "4-2-5",
+ "name": "Short Black Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "origin": {
+  "outfit": "Porcelain Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "gloves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1742,
+   "faces": 1521
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1742,
+   "faces": 1521
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "4-2-5_satin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "satin", "e1ded5", "fdfbf4"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "4-2-5_lace.png",
+   "fabric": ".",
+   "colors": [
+    [7, "lace", "dad7d1", "fefefe"]
+   ]
+  },
+  {
+   "name": "darks",
+   "file": "4-2-5_darks.png",
+   "fabric": "slmg",
+   "colors": [
+    [100, "cloth", "23232a", "545562"],
+    [101, "leather", "202128", "35363f"],
+    [102, "plate", "55575f", "a9acb4"],
+    [103, "gem", "daca92", "fff5c4"]
+   ]
+  }
+ ]
+}

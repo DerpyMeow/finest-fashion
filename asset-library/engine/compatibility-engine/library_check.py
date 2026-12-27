@@ -1,0 +1,97 @@
+"""Whether the asset library is whole. Takes a few seconds and runs before every build.
+
+python asset-library/engine/compatibility-engine/library_check.py [ID ...]"""
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'other-engine'))
+from assetlib import *
+ROOTS=dict(approved=STORAGE,unintegrated=UNINTEGRATED,pending=PENDING)
+def look(job):
+    """Everything about one asset that can be seen without the others."""
+    ident,entry=job;bad=[];say=lambda *x:bad.append(ident+': '+' '.join(map(str,x)))
+    if entry.get('nothing_stored') or entry['source']=='slender':return bad
+    folder=place(ident,ROOTS[entry['status']])
+    for root in ROOTS.values():
+        if (place(ident,root).is_dir())!=(root==ROOTS[entry['status']]) and not (root==PENDING and entry['status']=='approved'):say('lies in the wrong place, or twice',root.name)
+    if not (folder/f'{ident}.json').is_file():
+        if entry['status']!='pending':say('has no files')
+        return bad
+    for n in('reproduce','specific-fittings/fittings.json')+(('versions',) if entry['status']!='pending' else ()):
+        if not (folder/n).exists():say('misses',n)
+    try:a=load(ident,ROOTS[entry['status']])
+    except Exception as e:say('cannot be read:',e);return bad
+    if a.name!=entry['name']:say('is called',a.name,'in its file and',entry['name'],'in the registry')
+    if not re.fullmatch(r'[a-z0-9][a-z0-9_.]*',' '.join(p.name for p in a.panels).replace(' ','')):say('has a panel with a bad name')
+    bad+=[f'{ident}: {x}' for x in shape(a)]
+    if entry['status']!='pending':
+        # The current files are the newest version, byte for byte apart from the name.
+        v=entry['version'];kept=folder/'versions'/f'{ident}-{v}'
+        have=sorted(int(p.name.rsplit('-',1)[1]) for p in (folder/'versions').iterdir())
+        if have!=list(range(1,v+1)):say('has the versions',have,'and the registry says',v)
+        for f in folder.glob(ident+'*'):
+            if not f.is_file() or f.suffix=='.json':continue
+            g=kept/f.name.replace(ident,f'{ident}-{v}',1)
+            if not g.is_file() or g.read_bytes()!=f.read_bytes():say(f.name,'differs from version',v)
+    rules=json.loads((folder/'specific-fittings/fittings.json').read_text(encoding='utf8')) if (folder/'specific-fittings/fittings.json').is_file() else dict(rules=[])
+    for r in rules['rules']:
+        b=r.get('beside','*')
+        if b!='*' and b not in TYPES and not IDENTITY.fullmatch(b):say('has a fitting beside',b)
+        if any(abs(x)>3 for x in r.get('move',())) or any(not .6<=x<=1.5 for x in r.get('size',())) or any(abs(x)>45 for x in r.get('turn',())):say('has a fitting beyond the limits: move 3, size 0.6 to 1.5, turn 45')
+        if not r.get('why'):say('has a fitting without a reason')
+    return bad
+def shape(a):
+    """What is wrong with the panels and cloths of an asset."""
+    out=[];names={c.name for c in a.cloths}
+    if not a.panels:out.append('has no panels')
+    if len(names)!=len(a.cloths):out.append('has two cloths of one name')
+    if len(a.cloths)>16:out.append(f'has {len(a.cloths)} cloths, sixteen fit into one picture')
+    for c in a.cloths:
+        h,w,k=c.pixels.shape
+        # A cloth that lies alone on its picture may be larger and need not be square.
+        alone=len(a.cloths)==1;most=2048 if alone else 1024
+        if h!=w and not alone or w&(w-1) or h&(h-1) or not 16<=min(w,h)<=max(w,h)<=most or k!=4:out.append(f'cloth {c.name} is {w} by {h}. It must be square, a power of two and at most {most}')
+        if len(c.fabric) not in(1,4) or set(c.fabric)-set('.svthmpgkfuolc'):out.append(f'cloth {c.name} has the unknown fabric {c.fabric}')
+    for p in a.panels:
+        v,f=p.vertices,p.faces;say=lambda x:out.append(f'panel {p.name} {x}')
+        if not len(v) or not len(f):say('is empty');continue
+        if len(v)>65535:say('has more than 65535 vertices');continue
+        if f.max()>=len(v):say('names a vertex that does not exist');continue
+        if not np.isfinite(v).all():say('has a value that is no number');continue
+        if np.abs(v[:,:3]).max()>64:say('reaches further than four blocks. Coordinates are model pixels, 16 to a block')
+        if v[:,3:5].min()<-1e-4 or v[:,3:5].max()>1.0001:say('leaves its cloth. Texture coordinates run from 0 to 1')
+        if abs(np.linalg.norm(v[:,5:],axis=1)-1).max()>.01:say('has normals that are not one long')
+        if p.cloth.max()>=len(a.cloths):say('uses a cloth that does not exist')
+        if (p.cloth[f]!=p.cloth[f[:,:1]]).any():say('has a face on two cloths')
+        m=dict(zip(MOTION,p.motion))
+        if not .25<=m['mass']<=5 or not 0<m['stiffness']/m['mass']<=.75 or not 0<=m['drag']<=.88 or not 0<=m['flex']<=2 or not 0<=m['flutter']<=3 or m['end']<=m['start']:say('has an unsafe motion')
+    return out
+def together():
+    """What only shows between assets, presets and plans."""
+    r=registry();bad=[];A=r['assets'];names={}
+    for i,e in A.items():
+        kind,n,v=parse(i)
+        if v or n>=r['next'][kind]:bad.append(f'{i} is not covered by the counter of its type')
+        if e['status']!='unintegrated' and names.setdefault((kind,e['name']),i)!=i:bad.append(f"{i} and {names[kind,e['name']]} are both called {e['name']}")
+    for root in ROOTS.values():
+        for t,x in TYPES.items():
+            for p in (root/x['folder']).glob('*-*-*') if (root/x['folder']).is_dir() else ():
+                if p.is_dir() and p.name not in A:bad.append(f'{p.name} lies in {root.name}, but the registry does not know it')
+    order_=json.loads((OTHERS/'wardrobe-order.json').read_text(encoding='utf8'));have={p.stem for p in PRESET_DATA.glob('*.json')}
+    if set(order_)!=have:bad.append(f'wardrobe-order.json and preset-data differ: {sorted(set(order_)^have)}')
+    for p in PRESET_DATA.glob('*.json'):
+        d=json.loads(p.read_text(encoding='utf8'))
+        for kind,forms in d['wears'].items():
+            for form,i in forms.items():
+                if i not in A or A[i]['status']!='approved' or parse(i)[0]!=kind:bad.append(f"{d['title']} wears {i} ({form or 'one form'}), which is no approved asset of type {kind}")
+                elif kind!='1-1' and d['title'] not in A[i]['presets']:bad.append(f"{i} does not know that {d['title']} wears it")
+    for x in json.loads((OTHERS/'retired.json').read_text(encoding='utf8')):
+        if x['id'] in have or not x['heirs'] or x['heirs'][0] not in have and not IDENTITY.fullmatch(x['id']):bad.append(f"retired.json: {x['id']} still exists or has no heir")
+    return bad
+def check(only=None,quiet=False):
+    A=registry()['assets'];jobs=[(i,A[i]) for i in (only or A)]
+    with ProcessPoolExecutor(8) as pool:bad=[x for l in pool.map(look,jobs,chunksize=8) for x in l]
+    bad+=together()
+    if bad:raise SystemExit('\n'.join(bad[:60])+f'\n{len(bad)} faults in the asset library')
+    if not quiet:print('The asset library is whole:',len(jobs),'assets',flush=True)
+if __name__=='__main__':check(sys.argv[1:] or None)

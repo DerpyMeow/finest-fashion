@@ -1,0 +1,77 @@
+{
+ "id": "8-2-30-1",
+ "name": "Bridal Lace Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "The Chapel Satin",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fan",
+   "file": "8-2-30-1_fan.png",
+   "fabric": ".",
+   "colors": [
+    [6, "fan", "d6d3d0", "fdfaf4"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "8-2-30-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "e5ded2", "fefcf6"],
+    [101, "cloth", "ece6db", "fffefc"],
+    [102, "cloth", "e8e1d7", "fffefc"],
+    [103, "cloth", "ede6db", "fffffd"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-30-1_trims.png",
+   "fabric": "gmgl",
+   "colors": [
+    [100, "gem", "e7dfd5", "ffffff"],
+    [101, "plate", "c5c8d1", "f5f6f7"],
+    [102, "gem", "d4dce8", "ffffff"],
+    [103, "leather", "846548", "9c7857"]
+   ]
+  }
+ ]
+}

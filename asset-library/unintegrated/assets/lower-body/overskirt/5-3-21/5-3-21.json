@@ -1,0 +1,40 @@
+{
+ "id": "5-3-21",
+ "name": "Grand Frost Chiffon Cascade",
+ "type": "overskirt",
+ "place": "overskirt",
+ "origin": {
+  "outfit": "The Glacier Muse",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "overskirt_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 24.899999619
+   },
+   "vertices": 17825,
+   "faces": 15616
+  }
+ ],
+ "cloths": [
+  {
+   "name": "chiffon",
+   "file": "5-3-21_chiffon.png",
+   "fabric": "s",
+   "colors": [
+    [3, "chiffon", "77a7c3", "cee8f2"]
+   ]
+  }
+ ]
+}

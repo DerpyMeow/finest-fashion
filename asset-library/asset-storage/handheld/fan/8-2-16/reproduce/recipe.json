@@ -1,0 +1,83 @@
+{
+ "outfit": "verdant",
+ "recipe": "outfits/cw1/verdant.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "verdant",
+   "part": "fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "verdant",
+   "part": "handle",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "fan": {
+   "kind": "at_art_fan",
+   "color": "#efe9db",
+   "deep": "#c5bca9",
+   "lit": "#fffcf2",
+   "accent": "#2f6646",
+   "petal": "#d8c68e"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_leather",
+     "color": "#f0ece4",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#6b4526",
+     "deep": "#371f0e",
+     "lit": "#a67a4d",
+     "shadow": "#241308"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#3b7a55",
+     "deep": "#1b4429",
+     "lit": "#8dc09c",
+     "shadow": "#10301b"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b8964e",
+     "deep": "#6b5023",
+     "lit": "#f3e0a6"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2f8f5a",
+     "lit": "#c9f5d6"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f2ede2",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.0, 0.7],
+  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6],
+  "guipure": [0.85, 0.21, 0.6, 0.85, 0.55],
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34],
+  "ribbonfall": [1.1, 0.19, 0.62, 0.9, 0.4],
+  "heavy": [1.62, 0.25, 0.66, 0.62, 0.16]
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "id": "2-1-16",
+ "name": "Tall Rose-Trimmed Hat",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "Winter Sovereign",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "version": 1,
+ "panels": [
+  {
+   "name": "hat",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3680,
+   "faces": 2727
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "2-1-16_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [9, "velvet", "1a191f", "45434c"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "2-1-16_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "18171b", "2a292f"],
+    [101, "cloth", "731020", "b33b4f"],
+    [102, "cloth", "16151a", "3b3a44"],
+    [103, "cloth", "751121", "b53d51"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-16_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "5c5a62", "aaa8b2"],
+    [101, "gem", "991328", "e66c7d"],
+    [102, "plate", "4b4951", "96949e"],
+    [103, "cloth", "751121", "b53d51"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "2-1-16_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "3a2d2a", "bc3e50"],
+    [101, "petal", "382e2a", "bb3d50"],
+    [102, "petal", "3a2e2a", "bd3f51"],
+    [103, "petal", "3a2e2a", "bc3e51"]
+   ]
+  },
+  {
+   "name": "cuts",
+   "file": "2-1-16_cuts.png",
+   "fabric": "u",
+   "colors": [
+    [100, "feather", "1f1e24", "484650"],
+    [101, "feather", "1f1e24", "3c3a43"],
+    [102, "feather", "1f1e24", "484650"],
+    [103, "feather", "1f1e24", "3c3a43"]
+   ]
+  }
+ ]
+}

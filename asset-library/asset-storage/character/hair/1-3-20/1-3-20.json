@@ -1,0 +1,120 @@
+{
+ "id": "1-3-20",
+ "name": "Rose-Red Long Parted Waves",
+ "type": "hair",
+ "place": "hair",
+ "origin": {
+  "outfit": "Midnight Rosarium",
+  "form": "style0",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "crown",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4879,
+   "faces": 4189
+  },
+  {
+   "name": "fringe_soft",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5012,
+   "faces": 4256
+  },
+  {
+   "name": "longwaves",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -2.599999905,
+    "end": 7.400000095
+   },
+   "vertices": 12984,
+   "faces": 11288
+  },
+  {
+   "name": "temple_waves",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -2.599999905,
+    "end": 7.400000095
+   },
+   "vertices": 2520,
+   "faces": 2214
+  },
+  {
+   "name": "facelocks",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -2.599999905,
+    "end": 3.599999905
+   },
+   "vertices": 2152,
+   "faces": 1840
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "1-3-20_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee8dc", "ffefe3"]
+   ]
+  },
+  {
+   "name": "wine",
+   "file": "1-3-20_wine.png",
+   "fabric": "h",
+   "colors": [
+    [2, "wine", "852352", "ad3c74"]
+   ]
+  },
+  {
+   "name": "berry",
+   "file": "1-3-20_berry.png",
+   "fabric": "h",
+   "colors": [
+    [3, "berry", "bb3074", "eb4b9a"]
+   ]
+  }
+ ]
+}

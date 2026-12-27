@@ -1,0 +1,85 @@
+{
+ "id": "8-2-11-1",
+ "name": "Porcelain Painted Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Porcelain Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "aqua",
+   "file": "8-2-11-1_aqua.png",
+   "fabric": "s",
+   "colors": [
+    [1, "aqua", "98c0cf", "d3eaf0"]
+   ]
+  },
+  {
+   "name": "fan",
+   "file": "8-2-11-1_fan.png",
+   "fabric": ".",
+   "colors": [
+    [9, "fan", "d4d5d2", "fdfcf8"]
+   ]
+  },
+  {
+   "name": "darks",
+   "file": "8-2-11-1_darks.png",
+   "fabric": "slmg",
+   "colors": [
+    [100, "cloth", "23232a", "545562"],
+    [101, "leather", "202128", "35363f"],
+    [102, "plate", "55575f", "a9acb4"],
+    [103, "gem", "daca92", "fff5c4"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-11-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "b8c1c2", "f3f5f5"],
+    [101, "gem", "e0ded8", "ffffff"],
+    [102, "gem", "79adc3", "ceecf8"],
+    [103, "gem", "79adc3", "ceecf8"]
+   ]
+  }
+ ]
+}

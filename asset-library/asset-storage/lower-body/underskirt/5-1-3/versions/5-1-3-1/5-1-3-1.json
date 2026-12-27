@@ -1,0 +1,80 @@
+{
+ "id": "5-1-3-1",
+ "name": "Grand Starlit Base Skirt",
+ "type": "underskirt",
+ "place": "underskirt",
+ "origin": {
+  "outfit": "Celestial Duchess",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "base_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.200000048,
+    "stiffness": 0.215000004,
+    "drag": 0.595000029,
+    "flex": 0.879999995,
+    "flutter": 0.430000007,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 4176,
+   "faces": 3696
+  },
+  {
+   "name": "base_grand_stars",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.200000048,
+    "stiffness": 0.215000004,
+    "drag": 0.595000029,
+    "flex": 0.879999995,
+    "flutter": 0.430000007,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 360,
+   "faces": 160,
+   "effect": "twinkle"
+  }
+ ],
+ "cloths": [
+  {
+   "name": "mist",
+   "file": "5-1-3-1_mist.png",
+   "fabric": "o",
+   "colors": [
+    [5, "mist", "312b56", "d9b0ff"]
+   ]
+  },
+  {
+   "name": "midnight",
+   "file": "5-1-3-1_midnight.png",
+   "fabric": "c",
+   "colors": [
+    [6, "midnight", "141429", "625394"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "5-1-3-1_lining.png",
+   "fabric": "s",
+   "colors": [
+    [7, "lining", "b8b3d9", "e8e1ff"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "5-1-3-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [12, "pearl", "fbf7fd", "ffffff"]
+   ]
+  }
+ ]
+}

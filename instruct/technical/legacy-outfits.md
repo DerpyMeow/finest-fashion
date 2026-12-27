@@ -13,4 +13,4 @@ Follow vv1 through vv14. The vv14a, b and c folders record intermediate wrap ite
 ## Safe modernization
 Work on a branch. Use inspect_mesh.py to check counts and bounds, then preserve original UVs, weights and draw order. A newly authored JSON recipe may mimic one garment, but is not an exact recovery of the old construction history. Do a lossless round trip before making fashion changes. For a direct fixed resource edit change source/src/main/resources, and compare every unchanged resource with the previous installed build. The baseline template source remains frozen. Baseline pose regressions may fail on deliberate changes. Review the difference and record it instead of modifying the expected data invisibly.
 
-The shipped vespers.bin and crimson.bin are the VV1.4 meshes plus neck and shoulder closures appended by library/foundation.py. See troubleshooting/body-foundation.md.
+The shipped vespers.bin and crimson.bin are the VV1.4 meshes plus neck and shoulder closures appended by asset-library/engine/creation-engine/foundation.py. See troubleshooting/body-foundation.md.

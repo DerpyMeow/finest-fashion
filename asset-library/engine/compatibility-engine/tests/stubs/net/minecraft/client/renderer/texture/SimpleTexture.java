@@ -1,0 +1,1 @@
+package net.minecraft.client.renderer.texture; public class SimpleTexture extends AbstractTexture{public SimpleTexture(net.minecraft.resources.ResourceLocation l){}public void m_6704_(net.minecraft.server.packs.resources.ResourceManager m)throws java.io.IOException{}}

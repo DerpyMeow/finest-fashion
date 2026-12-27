@@ -1,0 +1,64 @@
+{
+ "id": "9-1-2",
+ "name": "Crimson Court Shoes",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "Crimson Noblewoman",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 527,
+   "faces": 349
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "9-1-2_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [4, "velvet", "471828", "541c30"]
+   ]
+  },
+  {
+   "name": "velvet_dark",
+   "file": "9-1-2_velvet_dark.png",
+   "fabric": "v",
+   "colors": [
+    [5, "velvet_dark", "281a23", "33222c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "9-1-2_gold.png",
+   "fabric": "m",
+   "colors": [
+    [8, "gold", "daaf74", "fdcc87"]
+   ]
+  },
+  {
+   "name": "pearls",
+   "file": "9-1-2_pearls.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearls", "f1ddcc", "ffeddb"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "4-2-6-1",
+ "name": "Ivory Rosé Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "origin": {
+  "outfit": "Rosé Empress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "gloves",
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1232,
+   "faces": 1116
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1232,
+   "faces": 1116
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cuts",
+   "file": "4-2-6-1_cuts.png",
+   "fabric": ".lll",
+   "colors": [
+    [100, "trim", "d7aeb8", "fff0ee"],
+    [101, "leather", "e0dad4", "fffaf4"],
+    [102, "leather", "e0dad4", "fffaf4"],
+    [103, "leather", "e0dad4", "fffaf4"]
+   ]
+  }
+ ]
+}

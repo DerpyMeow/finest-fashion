@@ -1,0 +1,55 @@
+{
+ "id": "7-2-4-1",
+ "name": "Teal Hip Knot",
+ "type": "bow",
+ "place": "bow",
+ "origin": {
+  "outfit": "Midnight Rosarium",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "hipknot_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 1344,
+   "faces": 984
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "7-2-4-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [4, "velvet", "12434c", "3a8089"]
+   ]
+  },
+  {
+   "name": "slate",
+   "file": "7-2-4-1_slate.png",
+   "fabric": "s",
+   "colors": [
+    [5, "slate", "49656c", "769398"]
+   ]
+  },
+  {
+   "name": "jet",
+   "file": "7-2-4-1_jet.png",
+   "fabric": "s",
+   "colors": [
+    [11, "jet", "1e1e26", "4a4a58"]
+   ]
+  }
+ ]
+}

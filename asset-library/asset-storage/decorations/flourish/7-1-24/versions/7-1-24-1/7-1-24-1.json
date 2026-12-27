@@ -1,0 +1,74 @@
+{
+ "id": "7-1-24-1",
+ "name": "Grand Ivory Frost Hem Trimming",
+ "type": "flourish",
+ "place": "flourish",
+ "origin": {
+  "outfit": "Sapphire Frost",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "trimming_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 5759,
+   "faces": 4353
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wool",
+   "file": "7-1-24-1_wool.png",
+   "fabric": ".",
+   "colors": [
+    [4, "wool", "1e2f55", "506b9d"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "7-1-24-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "e1d8c8", "f4eee1"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "7-1-24-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "e5dccc", "efe7da"]
+   ]
+  },
+  {
+   "name": "embroidery",
+   "file": "7-1-24-1_embroidery.png",
+   "fabric": ".",
+   "colors": [
+    [10, "embroidery", "8898b3", "dce8f8"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "7-1-24-1_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "b9c0cc", "eef0f7"],
+    [101, "gem", "3c6ab7", "a5c4f3"],
+    [102, "plate", "b9c0cc", "eef1f7"],
+    [103, "cloth", "a7b3c8", "e5ecf7"]
+   ]
+  }
+ ]
+}

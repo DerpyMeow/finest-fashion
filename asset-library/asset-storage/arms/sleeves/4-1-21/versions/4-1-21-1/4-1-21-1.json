@@ -1,0 +1,143 @@
+{
+ "id": "4-1-21-1",
+ "name": "Fur-Cuffed Olive Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Woodland Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "left_shoulder",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_bare",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1675,
+   "faces": 1328
+  },
+  {
+   "name": "right_shoulder",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_bare",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1675,
+   "faces": 1328
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-21-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "fee8de", "ffefe5"]
+   ]
+  },
+  {
+   "name": "wool",
+   "file": "4-1-21-1_wool.png",
+   "fabric": ".",
+   "colors": [
+    [3, "wool", "5a5631", "918c5a"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "4-1-21-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [4, "fur", "6c4831", "977152"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "4-1-21-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [5, "tuft", "734e36", "8a6649"]
+   ]
+  }
+ ]
+}

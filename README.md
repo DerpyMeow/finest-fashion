@@ -2,7 +2,7 @@
 
 **A wardrobe of fine gowns for Minecraft Java 1.20.1.**
 
-Finest Fashion turns your player into an elegantly dressed manhwa lady. She keeps the square head of Minecraft and wears everything else a court could wish for: brocade and tulle, trains and bustles, fur, pearls, opera gloves and towering hats. There are thirty-two detailed outfits for eight characters, five handbags, a dressing salon with its own stylist where you combine and dye everything, armor that is cut to fit every gown, and wooden mannequins that display your looks.
+Finest Fashion turns your player into an elegantly dressed manhwa lady. She keeps the square head of Minecraft and wears everything else a court could wish for: brocade and tulle, trains and bustles, fur, pearls, opera gloves and towering hats. There are twenty-two detailed outfits for five characters, five handbags, a dressing salon with its own stylist where you combine and dye everything, armor that is cut to fit every gown, and wooden mannequins that display your looks.
 
 She is no costume on a stiff figure. She walks, runs, turns, crouches, swims, glides and rides with you, and her skirts, sleeves and hair follow. It is best seen in third person (**F5**). In first person your hand wears the matching sleeve, glove or gauntlet.
 
@@ -44,36 +44,11 @@ Every outfit has its own cut, its own cloth, its own jewelry and its own way of 
 | **Sapphire Frost** | Isolde | Midnight blue coat with ivory fur, silver embroidery and buttons, over a pale blue pleated skirt |
 | **Winter Blossom** | Rosalie | Dusty rose coat with a rounded, embroidered hem, cream fur, pearl buttons and a ribboned bonnet |
 
-### Couture
-
-| Outfit | Character | Look |
-|---|---|---|
-| **The Maison Ivory** | Vivienne | Cropped ivory tweed jacket with gold braid over a corset top and mini skirt, chain belt and captain's cap |
-| **The Olive Promenade** | Isolde | Olive jacket with embroidered shoulders over a ruffled openwork blouse, strands of pearls and pearl-dotted tights |
-| **The Camellia Tweed** | Amara | Sky blue checked bouclé suit with braided edges, a black bow and a white camellia |
-
-### Evening
-
-| Outfit | Character | Look |
-|---|---|---|
-| **The Ermine Soirée** | Vivienne | Off-shoulder white fur, a corset hung with pearls and a fur skirt with a high slit |
-| **The Peony Satin** | Seraphina | Dusty pink satin mermaid gown with ruched hips, a round train, opera gloves and a pink stole |
-| **The Glacier Muse** | Rudbeckia | Silver lace halter over frost blue stripes, cascades of chiffon, strings of pearls and a blush stole |
-| **The Gobelin Column** | Marcelle | Velvet flowers and crystals on mauve net between two gathered taffeta wings that run into the train |
-
-### Bridal
-
-| Outfit | Character | Look |
-|---|---|---|
-| **The Chapel Satin** | Rudbeckia | Draped satin corset, a beaded lace column, a satin overskirt with a great bow and a tiered veil |
-| **The Swan Vow** | Rosalie | Beaded silver-white tulle with a stole and train of organza petals |
-| **The Organza Vow** | Marcelle | A crystal lace column with white berries under an open organza skirt with a long train |
-
-The brides carry bouquets, and five of the winter coats come with a fur muff to warm her hands in.
+Five of the winter coats come with a fur muff to warm her hands in.
 
 ## The ladies
 
-Eight characters wear the collection: **Rudbeckia** with her golden waves, **Penelope** with her crimson-pink hair and green eyes, black-haired **Seraphina** with a red gaze, dark and cool **Isolde**, **Rosalie** in pink, brunette **Vivienne**, auburn **Amara** and platinum blonde **Marcelle**. Each has a painted face of her own. She blinks, turns her head where you look, and can be serene, smiling, stern or wistful.
+Five characters wear the collection: **Rudbeckia** with her golden waves, **Penelope** with her crimson-pink hair and green eyes, black-haired **Seraphina** with a red gaze, dark and cool **Isolde**, and **Rosalie** in pink. Each has a painted face of her own. She blinks, turns her head where you look, and can be serene, smiling, stern or wistful.
 
 Any face goes with any outfit, and hair, eyes, lips, skin and nails take whatever color you like.
 
@@ -83,14 +58,14 @@ Press **O**. You stand in a tall atelier with arched windows, racks of gowns, a 
 
 **Choosing**
 
-- **Browse** all outfits by picture. Search, filter by court, garden, day, night, winter, couture, evening or bridal, and mark your favorites.
+- **Browse** all outfits by picture. Search, filter by court, garden, day, night or winter, and mark your favorites.
 - **Arrange the rotation**: the two outfit keys go through the outfits and looks you tick, in your order.
 - **Save** as many as 96 looks of your own, or share them with friends as text or a file.
 
 **Making it yours**
 
 - **See what you wear** in five groups: Look, Head, Gown, Extras and Armor. Choose a piece, and its styles, colors and fit open on a page of their own.
-- **Combine** pieces of any outfit: hair, hats, veils, jewelry, jackets, bodices, collars, sleeves, every layer of the skirt, drapes, bows, gloves, stoles, fans, shoes, stockings and handbags. Hair, layers and armor are fitted to each other.
+- **Combine** pieces of any outfit: hair, hats, veils, jewelry, bodices, collars, sleeves, every layer of the skirt, drapes, bows, gloves, stoles, fans, shoes, stockings and handbags. Hair, layers and armor are fitted to each other, and a comb or a bow keeps its place on a style it was never made for.
 - **Dye** a whole family of cloth or a single one, down to highlights in the hair and nails in matte, gloss or pearl.
 - **Move, turn and resize** every piece, or let **Measure to Fit** go over the whole look. Lock a piece and it stays as it is.
 - **Undo and redo** every step. Nothing changes on your player until you press *Wear*. If something hurts you, the salon closes and keeps your draft.
@@ -129,7 +104,7 @@ Every outfit has its own cut and emblem. The visor can stay open, closed, or clo
 
 ## How she moves
 
-- **Walking and running** like a lady on a runway. She gathers a wide gown and lets her arms swing in a narrow one.
+- **Walking and running** like a lady on a runway. She gathers a wide gown as she runs.
 - **At rest** she folds her hands, shifts her weight and looks around. A folding fan can rest, open, hide her face or stir the air.
 - **In a fight** she takes up a guard, and lowers it when the danger is over.
 - **With others** she can curtsy to people near her.
@@ -143,7 +118,7 @@ Skirts, trains, ribbons, veils and long hair sway, trail and settle by themselve
 
 Satin, velvet, fur, lace, tweed, hair, metal and pearls each catch the light in their own way. The Celestial Duchess even wears twinkling stars. No shader pack is needed, and shader packs work.
 
-Under the clothes is a whole figure, one for wide gowns and a slender one for suits and evening dresses, with proper underclothes, feet in real heels, and hands with five fingers that hold what they carry. Stockings come in silk, sheer, net, wool or dotted with pearls.
+Under the clothes is a whole figure, with proper underclothes, feet in real heels, and hands with five fingers that hold what they carry. Stockings come in silk, sheer, net, wool or dotted with pearls.
 
 ## The wooden mannequin
 

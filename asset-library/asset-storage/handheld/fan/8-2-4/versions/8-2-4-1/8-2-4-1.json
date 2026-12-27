@@ -1,0 +1,87 @@
+{
+ "id": "8-2-4-1",
+ "name": "Rose Petal Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Rose Princess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": true,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1920,
+   "faces": 1045
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 612,
+   "faces": 310
+  }
+ ],
+ "cloths": [
+  {
+   "name": "ribbon",
+   "file": "8-2-4-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [4, "ribbon", "df8f8a", "ee9994"]
+   ]
+  },
+  {
+   "name": "petal",
+   "file": "8-2-4-1_petal.png",
+   "fabric": ".",
+   "colors": [
+    [6, "petal", "e69e9d", "fbc9bf"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-4-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [8, "gold", "c1a16f", "ffeca3"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "8-2-4-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearl", "fdf6e9", "ffffff"]
+   ]
+  },
+  {
+   "name": "fan",
+   "file": "8-2-4-1_fan.png",
+   "fabric": ".",
+   "colors": [
+    [15, "fan", "f9ccc9", "fffbeb"]
+   ]
+  }
+ ]
+}

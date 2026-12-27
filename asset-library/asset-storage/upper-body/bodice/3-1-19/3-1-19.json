@@ -1,0 +1,126 @@
+{
+ "id": "3-1-19",
+ "name": "Wine Velvet Coat",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "Imperial Burgundy",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3681,
+   "faces": 3272
+  },
+  {
+   "name": "front",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1391,
+   "faces": 1048
+  },
+  {
+   "name": "back",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 980,
+   "faces": 754
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-19_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee8dc", "ffefe3"]
+   ]
+  },
+  {
+   "name": "wool",
+   "file": "3-1-19_wool.png",
+   "fabric": "v",
+   "colors": [
+    [4, "wool", "521b33", "8d4a68"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "3-1-19_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [9, "velvet", "311224", "65354f"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-19_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "1e191e", "302a31"],
+    [101, "cloth", "815345", "b68673"],
+    [102, "cloth", "1e151c", "483b46"],
+    [103, "cloth", "531b34", "8d4b69"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-19_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "a9803c", "debc76"],
+    [101, "gem", "98233c", "df7d8e"],
+    [102, "plate", "a9803c", "debc77"],
+    [103, "cloth", "1e151c", "483a46"]
+   ]
+  }
+ ]
+}

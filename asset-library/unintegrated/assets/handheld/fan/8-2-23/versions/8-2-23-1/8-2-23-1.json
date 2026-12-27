@@ -1,0 +1,77 @@
+{
+ "id": "8-2-23-1",
+ "name": "Maison Ivory Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "The Maison Ivory",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fan",
+   "file": "8-2-23-1_fan.png",
+   "fabric": ".",
+   "colors": [
+    [7, "fan", "d6cebc", "fdf8ec"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "8-2-23-1_cloths.png",
+   "fabric": "ssll",
+   "colors": [
+    [100, "cloth", "e4dbca", "fef9ee"],
+    [101, "cloth", "ebe4d6", "fffdf5"],
+    [102, "leather", "c9ac72", "e7c787"],
+    [103, "leather", "846548", "9c7857"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-23-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "cfa85a", "f7e3ac"],
+    [101, "gem", "e7dfd5", "ffffff"],
+    [102, "gem", "dcae94", "ffe6d3"],
+    [103, "gem", "872832", "d67f80"]
+   ]
+  }
+ ]
+}

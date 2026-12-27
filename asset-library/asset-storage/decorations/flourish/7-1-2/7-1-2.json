@@ -1,0 +1,56 @@
+{
+ "id": "7-1-2",
+ "name": "Grand Violet Gold-Edged Flounces",
+ "type": "flourish",
+ "place": "flourish",
+ "origin": {
+  "outfit": "Violet Aristocrat",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "violet_flounce",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.189999998,
+    "drag": 0.569999993,
+    "flex": 1.0,
+    "flutter": 0.649999976,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 8850,
+   "faces": 7056
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trim_light",
+   "file": "7-1-2_trim_light.png",
+   "fabric": "t",
+   "colors": [
+    [7, "trim_light", "b89bb2", "dac2d0"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "7-1-2_silver.png",
+   "fabric": "m",
+   "colors": [
+    [8, "silver", "d4ad7c", "fbe9c8"]
+   ]
+  },
+  {
+   "name": "velvet_dark",
+   "file": "7-1-2_velvet_dark.png",
+   "fabric": "v",
+   "colors": [
+    [12, "velvet_dark", "513041", "bf9e78"]
+   ]
+  }
+ ]
+}

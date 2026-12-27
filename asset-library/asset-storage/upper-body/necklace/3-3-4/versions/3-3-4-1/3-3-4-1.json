@@ -1,0 +1,62 @@
+{
+ "id": "3-3-4-1",
+ "name": "Sapphire Ribbon Choker",
+ "type": "necklace",
+ "place": "necklace",
+ "origin": {
+  "outfit": "Sapphire Aristocrat",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "panels": [
+  {
+   "name": "choker",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 828,
+   "faces": 404
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lace",
+   "file": "3-3-4-1_lace.png",
+   "fabric": ".",
+   "colors": [
+    [7, "lace", "d8d4ca", "fefcf5"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-3-4-1_cloths.png",
+   "fabric": "sslm",
+   "colors": [
+    [100, "cloth", "dbd6cb", "faf7ee"],
+    [101, "cloth", "2f5a88", "719cc4"],
+    [102, "leather", "1c324d", "2f4966"],
+    [103, "plate", "e8e4d8", "fcfbf9"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-3-4-1_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "plate", "b8a16d", "ecdcae"],
+    [101, "gem", "dddad4", "ffffff"],
+    [102, "gem", "2a5b8e", "99bcde"],
+    [103, "cloth", "769fcd", "cde0f4"]
+   ]
+  }
+ ]
+}

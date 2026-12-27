@@ -1,0 +1,47 @@
+{
+ "id": "5-2-22-1",
+ "name": "Grand Plain Ivory Long Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Porcelain Duchess",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "skirt_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 5775,
+   "faces": 5260
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "5-2-22-1_satin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "satin", "e1ded5", "fdfbf4"]
+   ]
+  },
+  {
+   "name": "net",
+   "file": "5-2-22-1_net.png",
+   "fabric": "s",
+   "colors": [
+    [8, "net", "ccccc7", "fffffe"]
+   ]
+  }
+ ]
+}

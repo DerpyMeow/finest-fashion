@@ -1,0 +1,70 @@
+{
+ "id": "2-1-19-1",
+ "name": "Captain's Cap",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "The Maison Ivory",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "panels": [
+  {
+   "name": "hat",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5808,
+   "faces": 4478
+  }
+ ],
+ "cloths": [
+  {
+   "name": "tweed",
+   "file": "2-1-19-1_tweed.png",
+   "fabric": ".",
+   "colors": [
+    [4, "tweed", "f1eada", "ffffff"]
+   ]
+  },
+  {
+   "name": "chain",
+   "file": "2-1-19-1_chain.png",
+   "fabric": "m",
+   "colors": [
+    [6, "chain", "a99b80", "faedc7"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "2-1-19-1_cloths.png",
+   "fabric": "ssll",
+   "colors": [
+    [100, "cloth", "e4dbca", "fef9ee"],
+    [101, "cloth", "ebe4d6", "fffdf5"],
+    [102, "leather", "c9ac72", "e7c787"],
+    [103, "leather", "846548", "9c7857"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-19-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "cfa85a", "f7e3ac"],
+    [101, "gem", "e7dfd5", "ffffff"],
+    [102, "gem", "dcae94", "ffe6d3"],
+    [103, "gem", "872832", "d67f80"]
+   ]
+  }
+ ]
+}

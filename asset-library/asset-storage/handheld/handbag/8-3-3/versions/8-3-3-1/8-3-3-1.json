@@ -1,0 +1,103 @@
+{
+ "id": "8-3-3-1",
+ "name": "The Minou Bow",
+ "type": "handbag",
+ "place": "handbag",
+ "origin": {
+  "option": "channoir",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "channoir_body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 6875,
+   "faces": 5785
+  },
+  {
+   "name": "channoir_handle",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 1468,
+   "faces": 1006
+  },
+  {
+   "name": "channoir_strap",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 9369,
+   "faces": 6480
+  }
+ ],
+ "cloths": [
+  {
+   "name": "onyx",
+   "file": "8-3-3-1_onyx.png",
+   "fabric": "l",
+   "colors": [
+    [1, "quilted_leather", "1b1a1d", "2f2e32"]
+   ]
+  },
+  {
+   "name": "metals",
+   "file": "8-3-3-1_metals.png",
+   "fabric": "m",
+   "colors": [
+    [100, "metal", "cda45a", "f7e1ab"],
+    [101, "metal", "aeb0b8", "e8eaf0"],
+    [102, "metal", "d9b565", "f9e9b9"],
+    [103, "chain", "7d7f88", "cfd2da"]
+   ]
+  },
+  {
+   "name": "leathers",
+   "file": "8-3-3-1_leathers.png",
+   "fabric": "l",
+   "colors": [
+    [100, "leather", "211e22", "625f67"],
+    [101, "leather", "e1a1c5", "fad3e7"],
+    [102, "piping", "6b727d", "b2b9c3"],
+    [103, "chain_leather", "3a3c41", "787b84"]
+   ]
+  },
+  {
+   "name": "stones",
+   "file": "8-3-3-1_stones.png",
+   "fabric": "g",
+   "colors": [
+    [100, "crystals", "d8e0eb", "ffffff"],
+    [101, "jet", "28282e", "989aa3"],
+    [102, "crystals", "d986af", "ffcee8"],
+    [103, "blue_stones", "4879c6", "adccf9"]
+   ]
+  }
+ ]
+}

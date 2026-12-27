@@ -1,0 +1,72 @@
+{
+ "outfit": "verdant",
+ "recipe": "outfits/cw1/verdant.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "overskirt_grand",
+   "kind": "verdant",
+   "part": "overskirt",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": ["grand"],
+   "motion": "gala",
+   "span": [9.8, 23.7]
+  }
+ ],
+ "materials": {
+  "green": {
+   "kind": "at_cloth",
+   "color": "#2f6646",
+   "deep": "#14351f",
+   "lit": "#73a884",
+   "shadow": "#0c2414"
+  },
+  "pleats": {
+   "kind": "nd_pinstripe",
+   "color": "#2f6646",
+   "deep": "#12301c",
+   "lit": "#7db08c",
+   "accent": "#a8985c",
+   "count": 14
+  },
+  "band": {
+   "kind": "nd_band",
+   "style": "lattice",
+   "color": "#6b4526",
+   "deep": "#3b2311",
+   "lit": "#94663d",
+   "accent": "#c9a95f"
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b8964e",
+     "deep": "#6b5023",
+     "lit": "#f3e0a6"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2f8f5a",
+     "lit": "#c9f5d6"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f2ede2",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.0, 0.7],
+  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6],
+  "guipure": [0.85, 0.21, 0.6, 0.85, 0.55],
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34],
+  "ribbonfall": [1.1, 0.19, 0.62, 0.9, 0.4],
+  "heavy": [1.62, 0.25, 0.66, 0.62, 0.16]
+ }
+}

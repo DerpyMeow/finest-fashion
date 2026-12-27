@@ -1,0 +1,62 @@
+{
+ "id": "5-2-51",
+ "name": "Sky Blue Bouclé Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "The Camellia Tweed",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.549999952,
+    "stiffness": 0.300000012,
+    "drag": 0.639999986,
+    "flex": 0.400000006,
+    "flutter": 0.119999997,
+    "start": 10.0,
+    "end": 20.0
+   },
+   "vertices": 10548,
+   "faces": 8938
+  }
+ ],
+ "cloths": [
+  {
+   "name": "check",
+   "file": "5-2-51_check.png",
+   "fabric": ".",
+   "colors": [
+    [4, "check", "d9e0e5", "ffffff"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-51_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "dfdfde", "fcfcfa"],
+    [101, "cloth", "eeece5", "fffffe"],
+    [102, "cloth", "a6c0e2", "ddebfa"],
+    [103, "cloth", "1b181d", "514c56"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-2-51_trims.png",
+   "fabric": "mgll",
+   "colors": [
+    [100, "plate", "cfa85a", "f7e3ac"],
+    [101, "gem", "e7dfd5", "ffffff"],
+    [102, "leather", "846548", "9b7857"],
+    [103, "leather", "161319", "2c2931"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "id": "3-1-3",
+ "name": "Slate Blue Winter Bodice",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "Winter Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "court",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4927,
+   "faces": 3586
+  }
+ ],
+ "cloths": [
+  {
+   "name": "brocade",
+   "file": "3-1-3_brocade.png",
+   "fabric": "t",
+   "colors": [
+    [1, "brocade", "6e80a8", "a4b1d1"]
+   ]
+  },
+  {
+   "name": "ivory",
+   "file": "3-1-3_ivory.png",
+   "fabric": ".",
+   "colors": [
+    [2, "ivory", "f7f2ea", "fffffc"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "3-1-3_silver.png",
+   "fabric": "m",
+   "colors": [
+    [5, "silver", "b1b7c7", "fcfeff"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "3-1-3_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [6, "pearl", "f8f7f2", "ffffff"]
+   ]
+  },
+  {
+   "name": "navy",
+   "file": "3-1-3_navy.png",
+   "fabric": "s",
+   "colors": [
+    [7, "navy", "293354", "37436f"]
+   ]
+  },
+  {
+   "name": "ice",
+   "file": "3-1-3_ice.png",
+   "fabric": "g",
+   "colors": [
+    [8, "ice", "6eb1eb", "8addff"]
+   ]
+  },
+  {
+   "name": "skin",
+   "file": "3-1-3_skin.png",
+   "fabric": "k",
+   "colors": [
+    [11, "skin", "fae6de", "ffeee6"]
+   ]
+  }
+ ]
+}

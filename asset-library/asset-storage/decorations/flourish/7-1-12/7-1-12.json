@@ -1,0 +1,54 @@
+{
+ "id": "7-1-12",
+ "name": "Grand Trailing Wine Roses",
+ "type": "flourish",
+ "place": "flourish",
+ "origin": {
+  "outfit": "Midnight Rosarium",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "roses_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 15246,
+   "faces": 8012
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "7-1-12_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "8d6b46", "d2b283"],
+    [101, "gem", "881931", "d77587"],
+    [102, "gem", "881931", "d77587"],
+    [103, "gem", "881931", "d77587"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "7-1-12_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "4f4237", "8b4d51"],
+    [101, "petal", "433832", "555143"],
+    [102, "petal", "443932", "595044"],
+    [103, "petal", "433932", "575144"]
+   ]
+  }
+ ]
+}

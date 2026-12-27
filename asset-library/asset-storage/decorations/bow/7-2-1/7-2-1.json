@@ -1,0 +1,55 @@
+{
+ "id": "7-2-1",
+ "name": "Navy Rear Sash",
+ "type": "bow",
+ "place": "bow",
+ "origin": {
+  "outfit": "Sapphire Aristocrat",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "switch": "extra",
+ "version": 1,
+ "panels": [
+  {
+   "name": "rear_sash_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.100000024,
+    "stiffness": 0.189999998,
+    "drag": 0.620000005,
+    "flex": 0.899999976,
+    "flutter": 0.400000006,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 4579,
+   "faces": 3980
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "7-2-1_cloths.png",
+   "fabric": "sslm",
+   "colors": [
+    [100, "cloth", "dbd6cb", "faf7ee"],
+    [101, "cloth", "2f5a88", "719cc4"],
+    [102, "leather", "1c324d", "2f4966"],
+    [103, "plate", "e8e4d8", "fcfbf9"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "7-2-1_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "plate", "b8a16d", "ecdcae"],
+    [101, "gem", "dddad4", "ffffff"],
+    [102, "gem", "2a5b8e", "99bcde"],
+    [103, "cloth", "769fcd", "cde0f4"]
+   ]
+  }
+ ]
+}

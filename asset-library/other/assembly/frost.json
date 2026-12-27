@@ -1,0 +1,482 @@
+{
+ "box": "frost",
+ "head": {
+  "replace": 201215,
+  "defaults": 62,
+  "style": 0
+ },
+ "cloths": [
+  {
+   "name": "portrait",
+   "of": [
+    ["1-2-4", "portrait"]
+   ]
+  },
+  {
+   "name": "skin",
+   "of": [
+    ["1-3-14", "skin"],
+    ["1-3-22", "skin"],
+    ["3-1-21", "skin"],
+    ["4-1-24", "skin"]
+   ]
+  },
+  {
+   "name": "wine",
+   "of": [
+    ["1-3-14", "wine"],
+    ["1-3-22", "wine"]
+   ]
+  },
+  {
+   "name": "berry",
+   "of": [
+    ["1-3-14", "berry"],
+    ["1-3-22", "berry"]
+   ]
+  },
+  {
+   "name": "wool",
+   "of": [
+    ["3-1-21", "wool"],
+    ["4-1-24", "wool"],
+    ["5-2-41", "wool"],
+    ["5-2-42", "wool"],
+    ["7-1-23", "wool"],
+    ["7-1-24", "wool"]
+   ]
+  },
+  {
+   "name": "fur",
+   "of": [
+    ["2-1-17", "fur"],
+    ["3-2-8", "fur"],
+    ["4-1-24", "fur"],
+    ["7-1-23", "fur"],
+    ["7-1-24", "fur"],
+    ["8-1-5", "fur"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "of": [
+    ["2-1-17", "tuft"],
+    ["3-2-8", "tuft"],
+    ["4-1-24", "tuft"],
+    ["7-1-23", "tuft"],
+    ["7-1-24", "tuft"],
+    ["8-1-5", "tuft"]
+   ]
+  },
+  {
+   "name": "inner",
+   "of": [
+    ["5-1-32", "inner"],
+    ["5-1-33", "inner"]
+   ]
+  },
+  {
+   "name": "fan",
+   "of": [
+    ["8-2-21", "fan"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "of": [
+    ["2-1-17", "velvet"]
+   ]
+  },
+  {
+   "name": "embroidery",
+   "of": [
+    ["3-1-21", "embroidery"],
+    ["4-1-24", "embroidery"],
+    ["5-1-32", "embroidery"],
+    ["5-1-33", "embroidery"],
+    ["7-1-23", "embroidery"],
+    ["7-1-24", "embroidery"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "of": [
+    ["2-1-17", "cloths"],
+    ["4-2-15", "cloths"],
+    ["5-2-41", "cloths"],
+    ["5-2-42", "cloths"],
+    ["8-1-5", "cloths"],
+    ["8-2-21", "cloths"],
+    ["9-1-21", "cloths"]
+   ]
+  },
+  {
+   "name": "trims",
+   "of": [
+    ["2-1-17", "trims"],
+    ["2-3-17", "trims"],
+    ["3-1-21", "trims"],
+    ["3-5-11", "trims"],
+    ["7-1-23", "trims"],
+    ["7-1-24", "trims"],
+    ["8-1-5", "trims"],
+    ["8-2-21", "trims"],
+    ["9-1-21", "trims"]
+   ]
+  },
+  {
+   "name": "petals",
+   "of": [
+    ["2-1-17", "petals"]
+   ]
+  },
+  {
+   "name": "cuts",
+   "of": [
+    ["2-1-17", "cuts"]
+   ]
+  },
+  {
+   "name": "blink",
+   "of": [
+    ["1-2-4", "blink"]
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "of": [
+    ["1-2-4", "face"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "face",
+   "name": "face"
+  },
+  {
+   "of": [
+    ["1-3-14", "bangs"],
+    ["1-3-22", "bangs"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "hair",
+   "name": "bangs"
+  },
+  {
+   "of": [
+    ["1-3-22", "scalp"]
+   ],
+   "on": 2,
+   "off": 0,
+   "place": "hair",
+   "name": "scalp"
+  },
+  {
+   "of": [
+    ["1-3-14", "crown"]
+   ],
+   "on": 0,
+   "off": 2,
+   "place": "hair",
+   "name": "crown"
+  },
+  {
+   "of": [
+    ["1-3-14", "hairline"]
+   ],
+   "on": 0,
+   "off": 2,
+   "place": "hair",
+   "name": "hairline"
+  },
+  {
+   "of": [
+    ["1-3-14", "long_curls"]
+   ],
+   "on": 0,
+   "off": 2,
+   "place": "hair",
+   "name": "long_curls"
+  },
+  {
+   "of": [
+    ["1-3-22", "lowroll"]
+   ],
+   "on": 2,
+   "off": 0,
+   "place": "hair",
+   "name": "lowroll"
+  },
+  {
+   "of": [
+    ["1-3-22", "nape_curls"]
+   ],
+   "on": 2,
+   "off": 0,
+   "place": "hair",
+   "name": "nape_curls"
+  },
+  {
+   "of": [
+    ["1-3-22", "temple_curls"]
+   ],
+   "on": 2,
+   "off": 0,
+   "place": "hair",
+   "name": "temple_curls"
+  },
+  {
+   "of": [
+    ["2-1-17", "hat"]
+   ],
+   "on": 16,
+   "off": 0,
+   "place": "headwear",
+   "name": "hat"
+  },
+  {
+   "of": [
+    ["2-3-17", "earrings"]
+   ],
+   "on": 32,
+   "off": 0,
+   "place": "earrings",
+   "name": "earrings"
+  },
+  {
+   "of": [
+    ["3-1-21", "shoulders"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "bodice",
+   "name": "shoulders"
+  },
+  {
+   "of": [
+    ["3-1-21", "bodice"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "bodice",
+   "name": "bodice"
+  },
+  {
+   "of": [
+    ["3-1-21", "front"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "bodice",
+   "name": "front"
+  },
+  {
+   "of": [
+    ["3-2-8", "collar"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "collar",
+   "name": "collar"
+  },
+  {
+   "of": [
+    ["3-1-21", "back"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "bodice",
+   "name": "back"
+  },
+  {
+   "of": [
+    ["3-5-11", "brooch"]
+   ],
+   "on": 32,
+   "off": 0,
+   "place": "ornament",
+   "name": "brooch"
+  },
+  {
+   "of": [
+    ["4-1-24", "left_shoulder"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "sleeves",
+   "name": "left_shoulder"
+  },
+  {
+   "of": [
+    ["4-1-24", "left_bare"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "sleeves",
+   "name": "left_bare"
+  },
+  {
+   "of": [
+    ["4-1-24", "left_sleeve"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "sleeves",
+   "name": "left_sleeve"
+  },
+  {
+   "of": [
+    ["4-2-15", "left_glove"]
+   ],
+   "on": 4,
+   "off": 0,
+   "place": "gloves",
+   "name": "left_glove"
+  },
+  {
+   "of": [
+    ["4-1-24", "right_shoulder"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "sleeves",
+   "name": "right_shoulder"
+  },
+  {
+   "of": [
+    ["4-1-24", "right_bare"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "sleeves",
+   "name": "right_bare"
+  },
+  {
+   "of": [
+    ["4-1-24", "right_sleeve"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "sleeves",
+   "name": "right_sleeve"
+  },
+  {
+   "of": [
+    ["4-2-15", "right_glove"]
+   ],
+   "on": 4,
+   "off": 0,
+   "place": "gloves",
+   "name": "right_glove"
+  },
+  {
+   "of": [
+    ["5-1-32", "under_day"]
+   ],
+   "on": 0,
+   "off": 1,
+   "place": "underskirt",
+   "name": "under_day"
+  },
+  {
+   "of": [
+    ["5-1-32", "petticoat_day"]
+   ],
+   "on": 0,
+   "off": 1,
+   "place": "underskirt",
+   "name": "petticoat_day"
+  },
+  {
+   "of": [
+    ["5-2-41", "skirt_day"]
+   ],
+   "on": 0,
+   "off": 1,
+   "place": "skirt",
+   "name": "skirt_day"
+  },
+  {
+   "of": [
+    ["7-1-23", "trimming_day"]
+   ],
+   "on": 0,
+   "off": 1,
+   "place": "flourish",
+   "name": "trimming_day"
+  },
+  {
+   "of": [
+    ["5-1-33", "under_grand"]
+   ],
+   "on": 1,
+   "off": 0,
+   "place": "underskirt",
+   "name": "under_grand"
+  },
+  {
+   "of": [
+    ["5-1-33", "petticoat_grand"]
+   ],
+   "on": 1,
+   "off": 0,
+   "place": "underskirt",
+   "name": "petticoat_grand"
+  },
+  {
+   "of": [
+    ["5-2-42", "skirt_grand"]
+   ],
+   "on": 1,
+   "off": 0,
+   "place": "skirt",
+   "name": "skirt_grand"
+  },
+  {
+   "of": [
+    ["7-1-24", "trimming_grand"]
+   ],
+   "on": 1,
+   "off": 0,
+   "place": "flourish",
+   "name": "trimming_grand"
+  },
+  {
+   "of": [
+    ["8-1-5", "muff"]
+   ],
+   "on": 8,
+   "off": 0,
+   "place": "handpiece",
+   "name": "muff"
+  },
+  {
+   "of": [
+    ["9-1-21", "shoes"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "shoes",
+   "name": "shoes"
+  },
+  {
+   "of": [
+    ["8-2-21", "fan"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "fan",
+   "name": "fan"
+  },
+  {
+   "of": [
+    ["8-2-21", "handle"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "fan",
+   "name": "handle"
+  }
+ ]
+}

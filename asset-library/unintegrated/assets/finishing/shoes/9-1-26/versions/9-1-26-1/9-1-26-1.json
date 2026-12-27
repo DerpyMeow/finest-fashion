@@ -1,0 +1,42 @@
+{
+ "id": "9-1-26-1",
+ "name": "Peony Satin Heels",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "The Peony Satin",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1608,
+   "faces": 1344
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "9-1-26-1_cloths.png",
+   "fabric": "sssl",
+   "colors": [
+    [100, "cloth", "db9ea7", "f7d0d5"],
+    [101, "cloth", "e7aeb7", "fde7ea"],
+    [102, "cloth", "e8afb7", "fee6e9"],
+    [103, "leather", "82574e", "996c61"]
+   ]
+  }
+ ]
+}

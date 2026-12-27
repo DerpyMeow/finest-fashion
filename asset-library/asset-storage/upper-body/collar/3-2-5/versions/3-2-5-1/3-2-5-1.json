@@ -1,0 +1,47 @@
+{
+ "id": "3-2-5-1",
+ "name": "Brown Fur Collar",
+ "type": "collar",
+ "place": "collar",
+ "origin": {
+  "outfit": "Woodland Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "collar",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2185,
+   "faces": 1560
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fur",
+   "file": "3-2-5-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [4, "fur", "6c4831", "977152"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "3-2-5-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [5, "tuft", "734e36", "8a6649"]
+   ]
+  }
+ ]
+}

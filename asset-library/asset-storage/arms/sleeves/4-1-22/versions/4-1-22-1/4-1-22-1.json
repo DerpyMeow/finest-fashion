@@ -1,0 +1,154 @@
+{
+ "id": "4-1-22-1",
+ "name": "Wine Velvet Coat Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Imperial Burgundy",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "left_shoulder",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_bare",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2199,
+   "faces": 1720
+  },
+  {
+   "name": "right_shoulder",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_bare",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2199,
+   "faces": 1720
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-22-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee8dc", "ffefe3"]
+   ]
+  },
+  {
+   "name": "wool",
+   "file": "4-1-22-1_wool.png",
+   "fabric": "v",
+   "colors": [
+    [4, "wool", "521b33", "8d4a68"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "4-1-22-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "1e1b1e", "403c44"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "4-1-22-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "232024", "363239"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-22-1_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "a9803c", "debc76"],
+    [101, "gem", "98233c", "df7d8e"],
+    [102, "plate", "a9803c", "debc77"],
+    [103, "cloth", "1e151c", "483a46"]
+   ]
+  }
+ ]
+}

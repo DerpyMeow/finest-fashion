@@ -1,0 +1,107 @@
+{
+ "id": "3-1-18",
+ "name": "Corded Olive Coat",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "Woodland Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2901,
+   "faces": 2672
+  },
+  {
+   "name": "front",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2067,
+   "faces": 1608
+  },
+  {
+   "name": "back",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 612,
+   "faces": 460
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-18_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "fee8de", "ffefe5"]
+   ]
+  },
+  {
+   "name": "wool",
+   "file": "3-1-18_wool.png",
+   "fabric": ".",
+   "colors": [
+    [3, "wool", "5a5631", "918c5a"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-18_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "a07c44", "d7b77e"],
+    [101, "gem", "83461d", "d4955d"],
+    [102, "plate", "94652f", "ce9f5f"],
+    [103, "cloth", "865e2f", "c2955a"]
+   ]
+  }
+ ]
+}

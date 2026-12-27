@@ -1,0 +1,174 @@
+{
+ "id": "4-1-20",
+ "name": "Antique Lace Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Rosewood Mourning",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_shoulder",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_bare",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4103,
+   "faces": 3423
+  },
+  {
+   "name": "right_shoulder",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_bare",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4103,
+   "faces": 3423
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-20_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "ink",
+   "file": "4-1-20_ink.png",
+   "fabric": "s",
+   "colors": [
+    [4, "ink", "232937", "656e84"]
+   ]
+  },
+  {
+   "name": "rose",
+   "file": "4-1-20_rose.png",
+   "fabric": "s",
+   "colors": [
+    [5, "rose", "b7858b", "e3bcbf"]
+   ]
+  },
+  {
+   "name": "point",
+   "file": "4-1-20_point.png",
+   "fabric": ".",
+   "colors": [
+    [7, "point", "9a8875", "c8b6a1"]
+   ]
+  },
+  {
+   "name": "briar",
+   "file": "4-1-20_briar.png",
+   "fabric": ".",
+   "colors": [
+    [8, "briar", "715f5b", "c99299"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "4-1-20_cloths.png",
+   "fabric": "slvv",
+   "colors": [
+    [100, "cloth", "181b24", "444a5b"],
+    [101, "leather", "c0b5ab", "ddd1c6"],
+    [102, "velvet", "212533", "4d576c"],
+    [103, "velvet", "212633", "4d576c"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-20_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "8a7a63", "c7b798"],
+    [101, "gem", "742235", "c87c8a"],
+    [102, "gem", "742235", "c97c8a"],
+    [103, "gem", "742235", "c87c8a"]
+   ]
+  }
+ ]
+}

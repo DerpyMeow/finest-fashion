@@ -1,0 +1,77 @@
+{
+ "id": "8-2-19-1",
+ "name": "Burgundy Brocade Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Imperial Burgundy",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fan",
+   "file": "8-2-19-1_fan.png",
+   "fabric": ".",
+   "colors": [
+    [8, "fan", "59293f", "c3b6b7"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "8-2-19-1_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "1e191e", "302a31"],
+    [101, "cloth", "815345", "b68673"],
+    [102, "cloth", "1e151c", "483b46"],
+    [103, "cloth", "531b34", "8d4b69"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-19-1_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "a9803c", "debc76"],
+    [101, "gem", "98233c", "df7d8e"],
+    [102, "plate", "a9803c", "debc77"],
+    [103, "cloth", "1e151c", "483a46"]
+   ]
+  }
+ ]
+}

@@ -8,32 +8,32 @@
 
 You need
 
-* Python 3.10 or newer, 64 bit, with NumPy 1.26 or 2. NumPy is the only package. `library\setup.bat` puts it into library/.venv.
+* Python 3.10 or newer, 64 bit, with NumPy 1.26 or 2. NumPy is the only package. `asset-library\engine\other-engine\setup.bat` puts it into a .venv beside it.
 * a Java development kit 17. A kit of version 21 works as well, because everything is compiled for Java 17.
 
 From the main folder in PowerShell, one at a time:
 
 ```powershell
-.\library\setup.bat
+.\asset-library\engine\other-engine\setup.bat
 ```
 
 ```powershell
-.\library\.venv\Scripts\python.exe .\source\build.py
+.\asset-library\engine\other-engine\.venv\Scripts\python.exe .\source\build.py
 ```
 
 ```powershell
-.\library\.venv\Scripts\python.exe .\library\wardrobe.py test
+.\asset-library\engine\other-engine\.venv\Scripts\python.exe .\asset-library\engine\other-engine\wardrobe.py test
 ```
 
-The build generates, compiles, runs every check, compares with an installed Forge if there is one and publishes to latest-jar. If anything fails, the JAR in latest-jar stays as it was. `--quick` leaves out the long checks, which a release needs. LookCheck also needs an installed Minecraft 1.20.1. If Java resolves to a runtime without a compiler, set `$env:WARDROBE_JAVA = 'C:\path\to\jdk\bin\java.exe'`. The JAR lands in source/build/libs and latest-jar. No command edits the mods folder.
+The build reads the asset library, compiles, runs every check, compares with an installed Forge if there is one and publishes to latest-jar. If anything fails, the JAR in latest-jar stays as it was. `--quick` leaves out the long checks, which a release needs. LookCheck also needs an installed Minecraft 1.20.1. If Java resolves to a runtime without a compiler, set `$env:WARDROBE_JAVA = 'C:\path\to\jdk\bin\java.exe'`. The JAR lands in source/build/libs and latest-jar. No command edits the mods folder.
 
 ## Where things are
 
 | Folder | Contents |
 |---|---|
-| source/src/main | Active Java and fixed resources, including the first two outfits |
+| source/src/main | Active Java and fixed resources |
 | source/extracted | Frozen copy of the original release. Never compile from it |
-| library | Python generator, outfit recipes and tests |
+| asset-library | Every asset and preset with its history, the generators, tests and tools. Start with its README.md |
 | instruct | Guides. Start with INDEX.md and history/current-state.md |
 | build-log | One entry per build, numbered per agent |
 | latest-jar | The one current JAR, built or downloaded. Not in Git |
@@ -52,11 +52,11 @@ All shipped classes come from the Java files in src/main/java/dev/finestfashion.
 python source/build.py
 ```
 
-1. library/wardrobe.py checks the digest of library/baseline/Rudbeckia-VV1.4-Forge-1.20.1.jar. The generator uses that JAR for template meshes and regression streams. Keep it even though the new packager reads fixed assets directly from src/main/resources.
-2. The default list generates winter, rose, emerald, celestial, accused, empress, couturiere, sapphire, porcelain and rosempress, then the ten CW1 looks (reverie, rosarium, nocturne, verdant, mourning, woodland, burgundy, sovereign, frost, blossom), then compiles the active Java sources against library/tests/api.jar, which only names the parts of the game that the mod uses, and the test sources against working stand-ins in library/tests/stubs. Compilation runs through jdk.compiler. No network or Minecraft installation is used here.
-3. The packager writes resources plus catalog index and generated BIN/PNG pairs. It also writes surfaces.txt, the fabric of every atlas cell. components.txt says which component each piece belongs to. Room, armor metals and wood are made here too. Meshes and pictures are stored in a smaller, lossless form (library/generators/pack.py). Every class of src/main/java is shipped. Generated wardrobe files do not belong in src/main/resources.
-4. A temporary JAR runs through the checks of library/tests. With `--quick` these are WardrobeCheck, ServerCheck and TimberCheck. A release adds one check for each outfit, ArmCheck, LookCheck, HairCheck, GaitCheck, ArmorCheck and AtelierCheck. The archived obsidian recipe adds ObsidianCheck when it is built by path: `python library/wardrobe.py build outfits/av1/obsidian.json -o build/obsidian.jar`. The publisher then validates version and catalog, stages a copy beside latest-jar and replaces Finest-Fashion.jar in one step. Any other JAR in that folder is moved to other/previous-jars, never deleted.
-5. Before publishing, library/forge_check.py compiles the sources against the Forge 47 libraries of the local Minecraft installation, which it only reads, and requires identical classes. It exists because a JAR once passed every offline check and crashed in the game.
+1. asset-library/engine/compatibility-engine/library_check.py looks at every asset: files, versions, limits, registry.
+2. asset-library/engine/other-engine/assemble.py puts the approved assets together. `other/assembly` says for each outfit which panel comes where in its BIN and PNG, so these files are the same as in 2.1.1. It also writes the catalog of the mod: presets, asset IDs, names, heirs of retired pieces and fitting rules. Nothing is generated from recipes here. Only the room, armor metals and wood are painted by the creation engine.
+3. other-engine/wardrobe.py compiles the Java sources against compatibility-engine/tests/api.jar, which only names the parts of the game that the mod uses, and the test sources against working stand-ins in tests/stubs. Compilation runs through jdk.compiler. No network or Minecraft installation is used here. Meshes and pictures are stored in a smaller, lossless form (generators/pack.py).
+4. A temporary JAR runs through the checks in compatibility-engine/tests, several side by side. `--quick` keeps only those that take seconds. `wardrobe.py check NAME --jar X.jar` runs single ones. The publisher then validates version and catalog, stages a copy beside latest-jar and replaces Finest-Fashion.jar in one step. Any other JAR in that folder is moved to other/previous-jars, never deleted.
+5. Before publishing, forge_check.py compiles the sources against the Forge 47 libraries of the local Minecraft installation, which it only reads, and requires identical classes. It exists because a JAR once passed every offline check and crashed in the game.
 6. Install the resulting JAR manually. The extracted tree is an immutable export-day snapshot. It is intentionally not refreshed after builds.
 
 **Optional Gradle bridge.** With a local Gradle supporting the base plugin and tasks.register, run `gradle -p source build` from the root. It delegates to the same Python publisher via assemble → jar. Use `-PffPython=FULL_PATH_TO_PYTHON` if needed. If Gradle stands still before the first task, add `--no-watch-fs`: on one computer it hung while it listed the drives. A wrapper, ForgeGradle dependencies and live client launch are not included. Clean removes source/build, not latest-jar.

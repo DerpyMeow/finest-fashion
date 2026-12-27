@@ -513,7 +513,7 @@ final class Armory {
     }
     /** The upper edge of the cloth in a direction. */
     private static float crest(Fit.Field f,float a){for(float y=.4f;y<9;y+=.3f)if(at(f,a,y)>1.2f)return y;return 9;}
-    private static String source(Look l,String slot){String s=l.source(slot);return s==null?l.base:s;}
+    private static String source(Look l,String slot){String s=l.source(slot);return s==null?l.mould():s;}
 
     // ------------------------------------------------------------------ shoulders, arms and hands
     private static void arms(Look l,List<Part> list,List<Part> made,Gear.Piece metal){

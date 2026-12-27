@@ -1,0 +1,48 @@
+{
+ "id": "9-1-9",
+ "name": "Blush Couture Slippers",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "The Rose Couturière",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "slippers",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 895,
+   "faces": 658
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "9-1-9_satin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "satin", "c298ab", "f7dde4"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "9-1-9_silver.png",
+   "fabric": "m",
+   "colors": [
+    [8, "silver", "bcbbc4", "ffffff"]
+   ]
+  }
+ ]
+}

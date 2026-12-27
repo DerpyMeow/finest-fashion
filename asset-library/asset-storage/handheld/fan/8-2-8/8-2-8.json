@@ -1,0 +1,80 @@
+{
+ "id": "8-2-8",
+ "name": "Lacquered Crimson Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "The Crimson Empress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1158,
+   "faces": 688
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 528,
+   "faces": 178
+  }
+ ],
+ "cloths": [
+  {
+   "name": "comb",
+   "file": "8-2-8_comb.png",
+   "fabric": "l",
+   "colors": [
+    [11, "comb", "781a21", "be323a"]
+   ]
+  },
+  {
+   "name": "lacquer",
+   "file": "8-2-8_lacquer.png",
+   "fabric": "l",
+   "colors": [
+    [12, "lacquer", "161219", "504652"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "8-2-8_metal.png",
+   "fabric": "m",
+   "colors": [
+    [13, "metal", "5a5860", "b4b1c2"]
+   ]
+  },
+  {
+   "name": "leaf",
+   "file": "8-2-8_leaf.png",
+   "fabric": "m",
+   "colors": [
+    [14, "leaf", "5d1721", "912836"]
+   ]
+  }
+ ]
+}

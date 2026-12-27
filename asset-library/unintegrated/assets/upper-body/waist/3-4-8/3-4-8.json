@@ -1,0 +1,43 @@
+{
+ "id": "3-4-8",
+ "name": "Gold Chain Belt",
+ "type": "waist",
+ "place": "waist",
+ "origin": {
+  "outfit": "The Maison Ivory",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "belt_hips",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.549999952,
+    "stiffness": 0.300000012,
+    "drag": 0.639999986,
+    "flex": 0.400000006,
+    "flutter": 0.119999997,
+    "start": 10.0,
+    "end": 20.0
+   },
+   "vertices": 16741,
+   "faces": 12380
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "3-4-8_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "cfa85a", "f7e3ac"],
+    [101, "gem", "e7dfd5", "ffffff"],
+    [102, "gem", "dcae94", "ffe6d3"],
+    [103, "gem", "872832", "d67f80"]
+   ]
+  }
+ ]
+}

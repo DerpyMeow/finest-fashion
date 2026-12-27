@@ -1,0 +1,56 @@
+{
+ "id": "9-1-8",
+ "name": "Crimson Empress Shoes",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "The Crimson Empress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 895,
+   "faces": 658
+  }
+ ],
+ "cloths": [
+  {
+   "name": "glove",
+   "file": "9-1-8_glove.png",
+   "fabric": "v",
+   "colors": [
+    [10, "glove", "1a181d", "403b47"]
+   ]
+  },
+  {
+   "name": "lacquer",
+   "file": "9-1-8_lacquer.png",
+   "fabric": "l",
+   "colors": [
+    [12, "lacquer", "161219", "504652"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "9-1-8_metal.png",
+   "fabric": "m",
+   "colors": [
+    [13, "metal", "5a5860", "b4b1c2"]
+   ]
+  }
+ ]
+}

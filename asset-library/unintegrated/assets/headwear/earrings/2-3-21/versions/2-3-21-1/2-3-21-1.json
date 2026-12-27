@@ -1,0 +1,43 @@
+{
+ "id": "2-3-21-1",
+ "name": "Ermine Pearl Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "The Ermine Soirée",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 378,
+   "faces": 288
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-21-1_trims.png",
+   "fabric": "gmgl",
+   "colors": [
+    [100, "gem", "e7dfd5", "ffffff"],
+    [101, "plate", "c5c8d1", "f5f6f7"],
+    [102, "gem", "d4dce8", "ffffff"],
+    [103, "leather", "846548", "9c7857"]
+   ]
+  }
+ ]
+}

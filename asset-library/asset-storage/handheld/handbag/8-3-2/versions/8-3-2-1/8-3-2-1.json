@@ -1,0 +1,106 @@
+{
+ "id": "8-3-2-1",
+ "name": "The Lagoon Flap",
+ "type": "handbag",
+ "place": "handbag",
+ "origin": {
+  "option": "coquelle",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "coquelle_body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 13503,
+   "faces": 9389
+  },
+  {
+   "name": "coquelle_strap",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 8586,
+   "faces": 6270
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lagoon",
+   "file": "8-3-2-1_lagoon.png",
+   "fabric": "g",
+   "colors": [
+    [3, "beadwork", "2e6172", "f8efd6"]
+   ]
+  },
+  {
+   "name": "lattice",
+   "file": "8-3-2-1_lattice.png",
+   "fabric": "g",
+   "colors": [
+    [4, "crystal_border", "c3786a", "fefbf1"]
+   ]
+  },
+  {
+   "name": "metals",
+   "file": "8-3-2-1_metals.png",
+   "fabric": "m",
+   "colors": [
+    [100, "metal", "cda45a", "f7e1ab"],
+    [101, "metal", "aeb0b8", "e8eaf0"],
+    [102, "metal", "d9b565", "f9e9b9"],
+    [103, "chain", "7d7f88", "cfd2da"]
+   ]
+  },
+  {
+   "name": "leathers",
+   "file": "8-3-2-1_leathers.png",
+   "fabric": "l",
+   "colors": [
+    [100, "leather", "211e22", "625f67"],
+    [101, "leather", "e1a1c5", "fad3e7"],
+    [102, "piping", "6b727d", "b2b9c3"],
+    [103, "chain_leather", "3a3c41", "787b84"]
+   ]
+  },
+  {
+   "name": "beads",
+   "file": "8-3-2-1_beads.png",
+   "fabric": "g",
+   "colors": [
+    [100, "beads", "e38897", "ffd1d9"],
+    [101, "pearls", "e9dec8", "fffffa"],
+    [102, "berries", "bb153c", "f4809a"],
+    [103, "pearls", "f2f0ed", "ffffff"]
+   ]
+  },
+  {
+   "name": "stones",
+   "file": "8-3-2-1_stones.png",
+   "fabric": "g",
+   "colors": [
+    [100, "crystals", "d8e0eb", "ffffff"],
+    [101, "jet", "28282e", "989aa3"],
+    [102, "crystals", "d986af", "ffcee8"],
+    [103, "blue_stones", "4879c6", "adccf9"]
+   ]
+  }
+ ]
+}

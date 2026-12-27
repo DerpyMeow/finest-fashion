@@ -1,0 +1,93 @@
+{
+ "id": "3-1-32-1",
+ "name": "Crystal Lace Bridal Bodice",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "The Organza Vow",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 14231,
+   "faces": 10892
+  },
+  {
+   "name": "skin",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-32-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fde6da", "ffede1"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "3-1-32-1_lace.png",
+   "fabric": ".",
+   "colors": [
+    [4, "lace", "f8f3ec", "fffffe"]
+   ]
+  },
+  {
+   "name": "organza",
+   "file": "3-1-32-1_organza.png",
+   "fabric": "s",
+   "colors": [
+    [5, "organza", "ebe5db", "fffefd"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-32-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "e5ded2", "fefcf6"],
+    [101, "cloth", "e4c3bb", "fbe6df"],
+    [102, "cloth", "e5ddd2", "fefdf9"],
+    [103, "cloth", "ede6db", "fffffd"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-32-1_trims.png",
+   "fabric": "gmgl",
+   "colors": [
+    [100, "gem", "e7dfd5", "ffffff"],
+    [101, "plate", "c5c8d1", "f5f6f7"],
+    [102, "gem", "d4dce8", "ffffff"],
+    [103, "leather", "846548", "9c7857"]
+   ]
+  }
+ ]
+}

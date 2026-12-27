@@ -1,0 +1,71 @@
+{
+ "id": "5-2-10-1",
+ "name": "Grand Emerald Silk Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Emerald Heiress",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "silk_train",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.080000043,
+    "stiffness": 0.184,
+    "drag": 0.629999995,
+    "flex": 0.99000001,
+    "flutter": 0.709999979,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 9240,
+   "faces": 8174
+  }
+ ],
+ "cloths": [
+  {
+   "name": "jade",
+   "file": "5-2-10-1_jade.png",
+   "fabric": "v",
+   "colors": [
+    [5, "jade", "115851", "31786a"]
+   ]
+  },
+  {
+   "name": "pool",
+   "file": "5-2-10-1_pool.png",
+   "fabric": "v",
+   "colors": [
+    [6, "pool", "0f393d", "32645d"]
+   ]
+  },
+  {
+   "name": "milk",
+   "file": "5-2-10-1_milk.png",
+   "fabric": "s",
+   "colors": [
+    [8, "milk", "efe5ce", "fffffa"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "5-2-10-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [11, "gold", "c49f5f", "ffe88b"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "5-2-10-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [13, "pearl", "fdfbf4", "ffffff"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "8-2-15-1",
+ "name": "Nocturne Damask Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Nocturne Brocade",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "8-2-15-1_satin.png",
+   "fabric": "s",
+   "colors": [
+    [4, "satin", "262732", "727589"]
+   ]
+  },
+  {
+   "name": "fan",
+   "file": "8-2-15-1_fan.png",
+   "fabric": ".",
+   "colors": [
+    [7, "fan", "41424c", "cacace"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-15-1_trims.png",
+   "fabric": "mg..",
+   "colors": [
+    [100, "plate", "8c8d97", "d6d7de"],
+    [101, "gem", "14141a", "6d6e7e"],
+    [102, "petal", "252a2c", "50505e"],
+    [103, "petal", "252a2c", "50505d"]
+   ]
+  }
+ ]
+}

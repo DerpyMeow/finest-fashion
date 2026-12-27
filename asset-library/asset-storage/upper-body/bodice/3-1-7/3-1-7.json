@@ -1,0 +1,64 @@
+{
+ "id": "3-1-7",
+ "name": "Ivory Mourning Blouse",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "The Accused Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "blouse",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5993,
+   "faces": 5022
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-7_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee8dc", "ffefe3"]
+   ]
+  },
+  {
+   "name": "blouse",
+   "file": "3-1-7_blouse.png",
+   "fabric": ".",
+   "colors": [
+    [6, "blouse", "1f1f26", "2a2a34"]
+   ]
+  },
+  {
+   "name": "crepe",
+   "file": "3-1-7_crepe.png",
+   "fabric": ".",
+   "colors": [
+    [7, "crepe", "1a1a20", "2e2e3a"]
+   ]
+  },
+  {
+   "name": "ivory",
+   "file": "3-1-7_ivory.png",
+   "fabric": ".",
+   "colors": [
+    [9, "ivory", "d5d0cd", "e5e0dc"]
+   ]
+  }
+ ]
+}

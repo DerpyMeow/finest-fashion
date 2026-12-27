@@ -7,15 +7,15 @@ final class Couturier {
     // All of these may be asked about nothing at all, when a piece is not worn.
     private Couturier(){}
     /** Close skirts and short ones: no gathered linen, tights instead of stockings, and legs that carry the cloth. */
-    static final Set<String> SLENDER=new HashSet<>(List.of("maison","olive","ermine","peony","camellia","glacier","gobelin","chapel","swan","organza"));
+    static final Set<String> SLENDER=Catalog.trait("slender",Set.of("maison","olive","ermine","peony","camellia","glacier","gobelin","chapel","swan","organza"));
     /** Color of the sheer tights an outfit is shown with. */
     static final Map<String,Integer> HOSE=new HashMap<>(Map.of("maison",0xe6bc9c,"olive",0x6a4a3e,"camellia",0xb98a68,"ermine",0xe6c4ae));
     /** Outfits whose tights carry small pearls. */
     static final Set<String> PEARLED=new HashSet<>(List.of("olive"));
     /** Hems above the knee, and slits. The linen below stays short there. */
-    static final Set<String> SHORT=new HashSet<>(List.of("maison","olive","camellia","ermine","organza"));
+    static final Set<String> SHORT=Catalog.trait("short",Set.of("maison","olive","camellia","ermine","organza"));
     /** Close skirts that reach the floor. */
-    static final Set<String> COLUMNS=new HashSet<>(List.of("ermine","peony","glacier","gobelin","chapel","swan","organza"));
+    static final Set<String> COLUMNS=Catalog.trait("column",Set.of("ermine","peony","glacier","gobelin","chapel","swan","organza"));
     /** Height of the heels an outfit has, in pixels of the model. */
     static final Map<String,Float> HEELS=new HashMap<>(Map.of("maison",1.2f,"olive",1.2f,"ermine",1.2f,"peony",1.2f,"camellia",.8f,"glacier",1.2f,"gobelin",1.2f,"chapel",1.2f,"swan",.8f,"organza",1.2f));
     /** Boots of armor are flat. */

@@ -1,0 +1,80 @@
+{
+ "id": "5-3-4",
+ "name": "Grand Crimson Velvet Overskirt",
+ "type": "overskirt",
+ "place": "overskirt",
+ "origin": {
+  "outfit": "Crimson Noblewoman",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "overskirt_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.19,
+    "drag": 0.57,
+    "flex": 1.0,
+    "flutter": 0.65,
+    "start": 9.6,
+    "end": 23.4
+   },
+   "vertices": 6484,
+   "faces": 5158
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "5-3-4_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [4, "velvet", "471828", "541c30"]
+   ]
+  },
+  {
+   "name": "trim_light",
+   "file": "5-3-4_trim_light.png",
+   "fabric": "t",
+   "colors": [
+    [7, "trim_light", "632037", "782942"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "5-3-4_gold.png",
+   "fabric": "m",
+   "colors": [
+    [8, "gold", "daaf74", "fdcc87"]
+   ]
+  },
+  {
+   "name": "pearls",
+   "file": "5-3-4_pearls.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearls", "f1ddcc", "ffeddb"]
+   ]
+  },
+  {
+   "name": "silk",
+   "file": "5-3-4_silk.png",
+   "fabric": "s",
+   "colors": [
+    [11, "silk", "8e2c48", "ba7074"]
+   ]
+  },
+  {
+   "name": "silk_dark",
+   "file": "5-3-4_silk_dark.png",
+   "fabric": "s",
+   "colors": [
+    [12, "silk_dark", "892742", "9e2d4c"]
+   ]
+  }
+ ]
+}

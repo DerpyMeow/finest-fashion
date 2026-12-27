@@ -1,0 +1,56 @@
+{
+ "id": "5-3-17",
+ "name": "Blue-Black Silk Overskirt",
+ "type": "overskirt",
+ "place": "overskirt",
+ "origin": {
+  "outfit": "Rosewood Mourning",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "overskirt_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 8884,
+   "faces": 7928
+  }
+ ],
+ "cloths": [
+  {
+   "name": "ink",
+   "file": "5-3-17_ink.png",
+   "fabric": "s",
+   "colors": [
+    [4, "ink", "232937", "656e84"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "5-3-17_lace.png",
+   "fabric": ".",
+   "colors": [
+    [6, "lace", "988673", "cab8a2"]
+   ]
+  },
+  {
+   "name": "point",
+   "file": "5-3-17_point.png",
+   "fabric": ".",
+   "colors": [
+    [7, "point", "9a8875", "c8b6a1"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "2-3-13-1",
+ "name": "Rosewood Jet Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "Rosewood Mourning",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 832,
+   "faces": 328
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-13-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "8a7a63", "c7b798"],
+    [101, "gem", "742235", "c87c8a"],
+    [102, "gem", "742235", "c97c8a"],
+    [103, "gem", "742235", "c87c8a"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "3-5-8",
+ "name": "Woodland Brooch",
+ "type": "ornament",
+ "place": "ornament",
+ "origin": {
+  "outfit": "Woodland Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "version": 1,
+ "panels": [
+  {
+   "name": "brooch",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 326,
+   "faces": 132
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "3-5-8_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "a07c44", "d7b77e"],
+    [101, "gem", "83461d", "d4955d"],
+    [102, "plate", "94652f", "ce9f5f"],
+    [103, "cloth", "865e2f", "c2955a"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "3-5-8_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "60552d", "cb9f68"],
+    [101, "petal", "5e542d", "cb9e67"],
+    [102, "petal", "61552e", "cca069"],
+    [103, "petal", "5f552d", "cc9f69"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "8-2-2",
+ "name": "Crimson Folding Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Crimson Noblewoman",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2260,
+   "faces": 1010
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 176,
+   "faces": 119
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "8-2-2_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [4, "velvet", "471828", "541c30"]
+   ]
+  },
+  {
+   "name": "velvet_dark",
+   "file": "8-2-2_velvet_dark.png",
+   "fabric": "v",
+   "colors": [
+    [5, "velvet_dark", "281a23", "33222c"]
+   ]
+  },
+  {
+   "name": "trim",
+   "file": "8-2-2_trim.png",
+   "fabric": "t",
+   "colors": [
+    [6, "trim", "68142e", "dbb18d"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-2_gold.png",
+   "fabric": "m",
+   "colors": [
+    [8, "gold", "daaf74", "fdcc87"]
+   ]
+  },
+  {
+   "name": "pearls",
+   "file": "8-2-2_pearls.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearls", "f1ddcc", "ffeddb"]
+   ]
+  },
+  {
+   "name": "gems",
+   "file": "8-2-2_gems.png",
+   "fabric": "g",
+   "colors": [
+    [10, "gems", "aa1739", "c11a41"]
+   ]
+  }
+ ]
+}

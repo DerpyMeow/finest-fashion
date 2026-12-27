@@ -1,0 +1,54 @@
+{
+ "id": "9-1-21",
+ "name": "Midnight Frost Boots",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "Sapphire Frost",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 895,
+   "faces": 658
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "9-1-21_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "233458", "384b72"],
+    [101, "cloth", "839cc1", "bed0e7"],
+    [102, "cloth", "18223d", "3e4f7a"],
+    [103, "cloth", "5a78a5", "9cb6d9"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "9-1-21_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "b9c0cc", "eef0f7"],
+    [101, "gem", "3c6ab7", "a5c4f3"],
+    [102, "plate", "b9c0cc", "eef1f7"],
+    [103, "cloth", "a7b3c8", "e5ecf7"]
+   ]
+  }
+ ]
+}

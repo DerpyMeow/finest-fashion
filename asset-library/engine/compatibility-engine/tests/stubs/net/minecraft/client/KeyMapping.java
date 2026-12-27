@@ -1,0 +1,1 @@
+package net.minecraft.client; public class KeyMapping{public int clicks;public KeyMapping(String s,int i,String c){}public boolean m_90859_(){if(clicks>0){clicks--;return true;}return false;}public boolean down;public boolean m_90857_(){return down;}}

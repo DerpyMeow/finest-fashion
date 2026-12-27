@@ -1,0 +1,158 @@
+{
+ "id": "4-1-13",
+ "name": "Elbow Lace Court Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Sapphire Aristocrat",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_shoulder",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_bare",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2917,
+   "faces": 2209
+  },
+  {
+   "name": "right_shoulder",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_bare",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2917,
+   "faces": 2209
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-13_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "4-1-13_velvet.png",
+   "fabric": "s",
+   "colors": [
+    [4, "velvet", "1a3857", "3c668e"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "4-1-13_lace.png",
+   "fabric": ".",
+   "colors": [
+    [7, "lace", "d8d4ca", "fefcf5"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "4-1-13_cloths.png",
+   "fabric": "sslm",
+   "colors": [
+    [100, "cloth", "dbd6cb", "faf7ee"],
+    [101, "cloth", "2f5a88", "719cc4"],
+    [102, "leather", "1c324d", "2f4966"],
+    [103, "plate", "e8e4d8", "fcfbf9"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-13_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "plate", "b8a16d", "ecdcae"],
+    [101, "gem", "dddad4", "ffffff"],
+    [102, "gem", "2a5b8e", "99bcde"],
+    [103, "cloth", "769fcd", "cde0f4"]
+   ]
+  }
+ ]
+}

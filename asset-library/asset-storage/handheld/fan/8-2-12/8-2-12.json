@@ -1,0 +1,75 @@
+{
+ "id": "8-2-12",
+ "name": "Rosé Painted Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Rosé Empress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "blush",
+   "file": "8-2-12_blush.png",
+   "fabric": "s",
+   "colors": [
+    [5, "blush", "e2bbc3", "fbe3e7"]
+   ]
+  },
+  {
+   "name": "fan",
+   "file": "8-2-12_fan.png",
+   "fabric": ".",
+   "colors": [
+    [9, "fan", "dbd1d0", "fefaf7"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-12_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "plate", "c58f9f", "eecdd4"],
+    [101, "plate", "c7b5a2", "f6e9d3"],
+    [102, "gem", "e5dad7", "ffffff"],
+    [103, "gem", "cb7990", "fbceda"]
+   ]
+  }
+ ]
+}

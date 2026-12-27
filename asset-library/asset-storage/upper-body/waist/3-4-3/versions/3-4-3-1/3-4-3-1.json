@@ -1,0 +1,55 @@
+{
+ "id": "3-4-3-1",
+ "name": "Pinstripe Waistcoat",
+ "type": "waist",
+ "place": "waist",
+ "origin": {
+  "outfit": "The Accused Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "waistcoat",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7988,
+   "faces": 6697
+  }
+ ],
+ "cloths": [
+  {
+   "name": "stripe",
+   "file": "3-4-3-1_stripe.png",
+   "fabric": ".",
+   "colors": [
+    [5, "stripe", "303038", "767482"]
+   ]
+  },
+  {
+   "name": "crepe",
+   "file": "3-4-3-1_crepe.png",
+   "fabric": ".",
+   "colors": [
+    [7, "crepe", "1a1a20", "2e2e3a"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "3-4-3-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [13, "gold", "b59b66", "fde395"]
+   ]
+  }
+ ]
+}

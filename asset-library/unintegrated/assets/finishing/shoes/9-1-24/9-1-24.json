@@ -1,0 +1,43 @@
+{
+ "id": "9-1-24",
+ "name": "Promenade Heels",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "The Olive Promenade",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1608,
+   "faces": 1344
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "9-1-24_cloths.png",
+   "fabric": "sssl",
+   "colors": [
+    [100, "cloth", "494627", "6f6c45"],
+    [101, "cloth", "ddccaa", "faeed4"],
+    [102, "cloth", "39381e", "716d46"],
+    [103, "leather", "65462e", "79563a"]
+   ]
+  }
+ ]
+}

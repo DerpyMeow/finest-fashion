@@ -1,0 +1,53 @@
+{
+ "id": "5-3-25-1",
+ "name": "Grand Organza Petal Train",
+ "type": "overskirt",
+ "place": "overskirt",
+ "origin": {
+  "outfit": "The Swan Vow",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "train_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 24.899999619
+   },
+   "vertices": 22665,
+   "faces": 13344
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-3-25-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "e5ded2", "fefcf6"],
+    [101, "cloth", "ece6db", "fffefc"],
+    [102, "cloth", "e8e1d7", "fffefc"],
+    [103, "cloth", "ede6db", "fffffd"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "5-3-25-1_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "e9e0d4", "fffffe"],
+    [101, "petal", "e5dbcc", "fffef7"],
+    [102, "petal", "516547", "9db288"],
+    [103, "petal", "607548", "a8bc89"]
+   ]
+  }
+ ]
+}

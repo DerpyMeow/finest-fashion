@@ -1,0 +1,492 @@
+{
+ "id": "sapphire",
+ "character": "isolde",
+ "tile": 512,
+ "defaults": [
+  "grand",
+  "hair",
+  "gloves",
+  "hat",
+  "veil",
+  "extra"
+ ],
+ "replace": [
+  "body",
+  "left",
+  "right",
+  "skirt",
+  "overskirt",
+  "boots",
+  "fan",
+  "handle"
+ ],
+ "profiles": {
+  "guipure": [
+   0.85,
+   0.21,
+   0.6,
+   0.85,
+   0.55
+  ],
+  "gala": [
+   1.18,
+   0.205,
+   0.6,
+   0.86,
+   0.34
+  ],
+  "ribbonfall": [
+   1.1,
+   0.19,
+   0.62,
+   0.9,
+   0.4
+  ]
+ },
+ "materials": {
+  "velvet": {
+   "kind": "at_cloth",
+   "color": "#1b3a5a",
+   "deep": "#0f2136",
+   "lit": "#416c95",
+   "shadow": "#0a1522"
+  },
+  "ivory": {
+   "kind": "at_art_bodice",
+   "color": "#e9e5da",
+   "deep": "#b3aca1",
+   "lit": "#fbf8f0",
+   "accent": "#b8a16d"
+  },
+  "panel": {
+   "kind": "at_art_panel_vine",
+   "color": "#cfc8bb",
+   "deep": "#9a9284",
+   "lit": "#ffffff",
+   "accent": "#b8a16d",
+   "petal": "#f7f3ea"
+  },
+  "lace": {
+   "kind": "at_lace_vine",
+   "color": "#f1ece1",
+   "deep": "#bdb5a8",
+   "lit": "#fffdf6"
+  },
+  "tonal": {
+   "kind": "at_damask_vine",
+   "color": "#3b638a",
+   "petal": "#31577d",
+   "lit": "#6c93b6"
+  },
+  "fan": {
+   "kind": "at_art_fan",
+   "color": "#efeade",
+   "deep": "#cbc4b6",
+   "lit": "#fffdf4",
+   "accent": "#244b70",
+   "petal": "#d2bd88"
+  },
+  "wrap": {
+   "kind": "at_wrap_vine",
+   "color": "#eee8dc",
+   "deep": "#b7aea0",
+   "lit": "#fffcf4"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#e6e1d5",
+     "deep": "#a8a196",
+     "lit": "#fbf8f0",
+     "shadow": "#8a847c"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#315f8f",
+     "deep": "#17335a",
+     "lit": "#7ba5cc",
+     "shadow": "#10233e"
+    },
+    {
+     "kind": "at_leather",
+     "color": "#1d3450",
+     "lit": "#5f82a5"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#e8e4d8",
+     "deep": "#a9a59a",
+     "lit": "#ffffff"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b8a16d",
+     "deep": "#6f5a30",
+     "lit": "#f6e7bb"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#e9e6df",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2c5f95",
+     "lit": "#cfe6fa"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#7ba5d3",
+     "deep": "#3a679d",
+     "lit": "#d5e6f7",
+     "shadow": "#274d7b"
+    }
+   ]
+  },
+  "cuts": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_feather_vine",
+     "color": "#f6f3ec",
+     "deep": "#cfccc6",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_trim_vine",
+     "color": "#c0a970",
+     "petal": "#efe6cd",
+     "lit": "#fff6da"
+    }
+   ]
+  },
+  "petals": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_petal",
+     "color": "#efeae0",
+     "deep": "#b9b3a6",
+     "lit": "#ffffff",
+     "accent": "#8f9c86"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#3a6796",
+     "deep": "#17335a",
+     "lit": "#86aed2",
+     "accent": "#456a72"
+    }
+   ]
+  }
+ },
+ "pieces": [
+  {
+   "id": "hat",
+   "kind": "sapphire",
+   "part": "hat",
+   "bone": "head",
+   "require": [
+    "hat"
+   ]
+  },
+  {
+   "id": "earrings",
+   "kind": "sapphire",
+   "part": "earrings",
+   "bone": "head",
+   "require": [
+    "veil"
+   ]
+  },
+  {
+   "id": "shoulders",
+   "kind": "sapphire",
+   "part": "skin",
+   "bone": "body"
+  },
+  {
+   "id": "bodice",
+   "kind": "sapphire",
+   "part": "bodice",
+   "bone": "body"
+  },
+  {
+   "id": "collar",
+   "kind": "sapphire",
+   "part": "collar",
+   "bone": "body"
+  },
+  {
+   "id": "choker",
+   "kind": "sapphire",
+   "part": "choker",
+   "bone": "body",
+   "require": [
+    "veil"
+   ]
+  },
+  {
+   "id": "sash",
+   "kind": "sapphire",
+   "part": "sash",
+   "bone": "body"
+  },
+  {
+   "id": "left_shoulder",
+   "kind": "sapphire",
+   "part": "shoulder",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "left_bare",
+   "kind": "sapphire",
+   "part": "bare",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "left_sleeve",
+   "kind": "sapphire",
+   "part": "sleeve",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "left_glove",
+   "kind": "sapphire",
+   "part": "glove",
+   "bone": "left",
+   "side": 1,
+   "require": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "right_shoulder",
+   "kind": "sapphire",
+   "part": "shoulder",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "right_bare",
+   "kind": "sapphire",
+   "part": "bare",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "right_sleeve",
+   "kind": "sapphire",
+   "part": "sleeve",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "right_glove",
+   "kind": "sapphire",
+   "part": "glove",
+   "bone": "right",
+   "side": -1,
+   "require": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "under_day",
+   "kind": "sapphire",
+   "part": "under",
+   "bone": "skirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "front_day",
+   "kind": "sapphire",
+   "part": "front",
+   "bone": "skirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "overskirt_day",
+   "kind": "sapphire",
+   "part": "overskirt",
+   "bone": "overskirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "basque_day",
+   "kind": "sapphire",
+   "part": "basque",
+   "bone": "overskirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "under_grand",
+   "kind": "sapphire",
+   "part": "under",
+   "bone": "skirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "front_grand",
+   "kind": "sapphire",
+   "part": "front",
+   "bone": "skirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "overskirt_grand",
+   "kind": "sapphire",
+   "part": "overskirt",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "basque_grand",
+   "kind": "sapphire",
+   "part": "basque",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "gala",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "rear_sash_day",
+   "kind": "sapphire",
+   "part": "rear_sash",
+   "bone": "overskirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "require": [
+    "extra"
+   ],
+   "motion": "ribbonfall",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "rear_sash_grand",
+   "kind": "sapphire",
+   "part": "rear_sash",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand",
+    "extra"
+   ],
+   "motion": "ribbonfall",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "stole",
+   "kind": "sapphire",
+   "part": "stole",
+   "bone": "capelet",
+   "motion": "guipure",
+   "span": [
+    0.5,
+    5.5
+   ],
+   "require": [
+    "outer"
+   ]
+  },
+  {
+   "id": "shoes",
+   "kind": "sapphire",
+   "part": "shoes",
+   "bone": "boots"
+  },
+  {
+   "id": "fan",
+   "kind": "sapphire",
+   "part": "fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "sapphire",
+   "part": "handle",
+   "bone": "handle"
+  }
+ ],
+ "budget": 80000
+}

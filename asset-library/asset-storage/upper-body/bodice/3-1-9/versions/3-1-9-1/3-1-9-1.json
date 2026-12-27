@@ -1,0 +1,87 @@
+{
+ "id": "3-1-9-1",
+ "name": "Jeweled Blush Corset",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "The Rose Couturière",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "corset",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7476,
+   "faces": 5314
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "3-1-9-1_satin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "satin", "c298ab", "f7dde4"]
+   ]
+  },
+  {
+   "name": "corset",
+   "file": "3-1-9-1_corset.png",
+   "fabric": "s",
+   "colors": [
+    [1, "corset", "d3a6b3", "e9e4e8"]
+   ]
+  },
+  {
+   "name": "skin",
+   "file": "3-1-9-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [3, "skin", "fee8de", "ffefe5"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "3-1-9-1_silver.png",
+   "fabric": "m",
+   "colors": [
+    [8, "silver", "bcbbc4", "ffffff"]
+   ]
+  },
+  {
+   "name": "crystal",
+   "file": "3-1-9-1_crystal.png",
+   "fabric": "g",
+   "colors": [
+    [9, "crystal", "d7d6e4", "ffffff"]
+   ]
+  }
+ ]
+}

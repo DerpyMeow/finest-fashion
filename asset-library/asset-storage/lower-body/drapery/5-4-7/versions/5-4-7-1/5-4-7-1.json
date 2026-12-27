@@ -1,0 +1,79 @@
+{
+ "id": "5-4-7-1",
+ "name": "Silver-Embroidered Side Drape",
+ "type": "drapery",
+ "place": "drapery",
+ "origin": {
+  "outfit": "The Rose Couturière",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "drapery_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.379999995,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 4858,
+   "faces": 4539
+  },
+  {
+   "name": "bustle_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.379999995,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 11434,
+   "faces": 7853
+  }
+ ],
+ "cloths": [
+  {
+   "name": "silver",
+   "file": "5-4-7-1_silver.png",
+   "fabric": "m",
+   "colors": [
+    [8, "silver", "bcbbc4", "ffffff"]
+   ]
+  },
+  {
+   "name": "crystal",
+   "file": "5-4-7-1_crystal.png",
+   "fabric": "g",
+   "colors": [
+    [9, "crystal", "d7d6e4", "ffffff"]
+   ]
+  },
+  {
+   "name": "cloth",
+   "file": "5-4-7-1_cloth.png",
+   "fabric": "s",
+   "colors": [
+    [12, "cloth", "c995a4", "f8d8de"]
+   ]
+  },
+  {
+   "name": "vine",
+   "file": "5-4-7-1_vine.png",
+   "fabric": "m",
+   "colors": [
+    [13, "vine", "bcb8c1", "f6f4f9"]
+   ]
+  }
+ ]
+}

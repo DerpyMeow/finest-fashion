@@ -1,0 +1,52 @@
+{
+ "id": "6-1-13",
+ "name": "Antique Lace Stole",
+ "type": "stole",
+ "place": "stole",
+ "origin": {
+  "outfit": "Rosewood Mourning",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "version": 1,
+ "panels": [
+  {
+   "name": "stole",
+   "bone": "capelet",
+   "see_through": false,
+   "motion": {
+    "mass": 0.850000024,
+    "stiffness": 0.209999993,
+    "drag": 0.600000024,
+    "flex": 0.850000024,
+    "flutter": 0.550000012,
+    "start": 0.5,
+    "end": 5.5
+   },
+   "vertices": 2092,
+   "faces": 1752
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wrap",
+   "file": "6-1-13_wrap.png",
+   "fabric": ".",
+   "colors": [
+    [10, "wrap", "948270", "d6c6b1"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "6-1-13_cloths.png",
+   "fabric": "slvv",
+   "colors": [
+    [100, "cloth", "181b24", "444a5b"],
+    [101, "leather", "c0b5ab", "ddd1c6"],
+    [102, "velvet", "212533", "4d576c"],
+    [103, "velvet", "212633", "4d576c"]
+   ]
+  }
+ ]
+}

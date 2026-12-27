@@ -1,0 +1,88 @@
+{
+ "id": "2-1-1-1",
+ "name": "Slate Winter Bonnet",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "Winter Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "panels": [
+  {
+   "name": "bonnet",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 16084,
+   "faces": 11746
+  }
+ ],
+ "cloths": [
+  {
+   "name": "brocade",
+   "file": "2-1-1-1_brocade.png",
+   "fabric": "t",
+   "colors": [
+    [1, "brocade", "6e80a8", "a4b1d1"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "2-1-1-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [3, "fur", "f4f1ea", "fffef9"]
+   ]
+  },
+  {
+   "name": "deep",
+   "file": "2-1-1-1_deep.png",
+   "fabric": "v",
+   "colors": [
+    [4, "deep", "2c3755", "3b4a72"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "2-1-1-1_silver.png",
+   "fabric": "m",
+   "colors": [
+    [5, "silver", "b1b7c7", "fcfeff"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "2-1-1-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [6, "pearl", "f8f7f2", "ffffff"]
+   ]
+  },
+  {
+   "name": "navy",
+   "file": "2-1-1-1_navy.png",
+   "fabric": "s",
+   "colors": [
+    [7, "navy", "293354", "37436f"]
+   ]
+  },
+  {
+   "name": "ice",
+   "file": "2-1-1-1_ice.png",
+   "fabric": "g",
+   "colors": [
+    [8, "ice", "6eb1eb", "8addff"]
+   ]
+  }
+ ]
+}

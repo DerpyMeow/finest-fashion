@@ -1,0 +1,72 @@
+{
+ "id": "9-1-1",
+ "name": "Violet Court Shoes",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "Violet Aristocrat",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 527,
+   "faces": 349
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lining",
+   "file": "9-1-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [4, "lining", "513047", "6d4c54"]
+   ]
+  },
+  {
+   "name": "trim",
+   "file": "9-1-1_trim.png",
+   "fabric": "t",
+   "colors": [
+    [6, "trim", "f7e3cf", "fff3e4"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "9-1-1_silver.png",
+   "fabric": "m",
+   "colors": [
+    [8, "silver", "d4ad7c", "fbe9c8"]
+   ]
+  },
+  {
+   "name": "pearls",
+   "file": "9-1-1_pearls.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearls", "eed7c1", "fffbef"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "9-1-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [11, "velvet", "493437", "b49770"]
+   ]
+  }
+ ]
+}

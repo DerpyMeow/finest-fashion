@@ -59,19 +59,19 @@ final class Mail {
         switch(m.kind){
             case START->{
                 // The first visit to this world: the wardrobe the player brings along.
-                if(book.find(id)==null){var t=book.trunk(id);Look l=Look.parse(m.text,true);if(l!=null){if(l.custom())t.save(l);else t.adjust(l);t.worn=Trunk.key(l);}book.m_77762_();}
-                send(p,id,TRUNK,0,book.trunk(id));announce(p,book.trunk(id));
+                if(book.find(id)==null){var t=book.trunk(id);var n=new Look.Notes();Look l=Look.parse(m.text,true,n);if(l!=null)t.wear(l,n);book.m_77762_();}
+                send(p,id,TRUNK,0,book.trunk(id));if(!book.trunk(id).rested.isEmpty()){book.trunk(id).rested.clear();book.m_77762_();}announce(p,book.trunk(id));
                 // Now the player's side is ready for the others as well. Anything sent earlier would be lost while the world loads.
                 for(var q:p.f_8924_.m_6846_().m_11314_()){var o=book.find(q.m_20148_());if(q!=p&&o!=null&&!o.worn.isEmpty())line.send(PacketDistributor.PLAYER.with(()->p),new Down(WORN,q.m_20148_(),0,worn(o)));}
             }
             case WEAR->{
                 var t=book.trunk(id);
                 if(m.text.isEmpty())t.worn="";
-                else{Look l=Look.parse(m.text,true);if(l==null)return;if(l.custom()){if(!t.save(l))return;}else t.adjust(l);t.worn=Trunk.key(l);}
+                else{var n=new Look.Notes();Look l=Look.parse(m.text,true,n);if(l==null||!t.wear(l,n))return;}
                 book.m_77762_();announce(p,t);
             }
             case SAVE->{Look l=Look.parse(m.text,true);if(l!=null&&l.custom()){book.trunk(id).save(l);book.m_77762_();}}
-            case ADJUST->{Look l=Look.parse(m.text,true);if(l!=null&&!l.custom()){book.trunk(id).adjust(l);book.m_77762_();}}
+            case ADJUST->{var n=new Look.Notes();Look l=Look.parse(m.text,true,n);if(l!=null&&!l.custom()&&n.base==null){book.trunk(id).adjust(l);book.m_77762_();}}
             case DELETE->{if(m.text.matches("[a-z0-9]{4,24}")){var t=book.trunk(id);t.delete(m.text);book.m_77762_();}}
             case LISTS->{if(book.trunk(id).lists(m.text))book.m_77762_();}
             case GESTURE->{if(m.number>=0&&m.number<16&&!p.m_5833_())line.send(PacketDistributor.TRACKING_ENTITY.with(()->p),new Down(MOVE,id,m.number,""));}

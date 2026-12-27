@@ -1,0 +1,111 @@
+{
+ "id": "4-1-1-1",
+ "name": "Lilac Puffed Court Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Violet Aristocrat",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "left",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2647,
+   "faces": 1743
+  },
+  {
+   "name": "right",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2647,
+   "faces": 1743
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-1-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fbe0d1", "ffe9db"]
+   ]
+  },
+  {
+   "name": "trim",
+   "file": "4-1-1-1_trim.png",
+   "fabric": "t",
+   "colors": [
+    [6, "trim", "f7e3cf", "fff3e4"]
+   ]
+  },
+  {
+   "name": "trim_light",
+   "file": "4-1-1-1_trim_light.png",
+   "fabric": "t",
+   "colors": [
+    [7, "trim_light", "b89bb2", "dac2d0"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "4-1-1-1_silver.png",
+   "fabric": "m",
+   "colors": [
+    [8, "silver", "d4ad7c", "fbe9c8"]
+   ]
+  },
+  {
+   "name": "pearls",
+   "file": "4-1-1-1_pearls.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearls", "eed7c1", "fffbef"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "4-1-1-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [11, "velvet", "493437", "b49770"]
+   ]
+  },
+  {
+   "name": "skirt",
+   "file": "4-1-1-1_skirt.png",
+   "fabric": "t",
+   "colors": [
+    [13, "skirt", "bca2b6", "faeddd"]
+   ]
+  },
+  {
+   "name": "skirt_light",
+   "file": "4-1-1-1_skirt_light.png",
+   "fabric": "t",
+   "colors": [
+    [14, "skirt_light", "cfa062", "eec983"]
+   ]
+  }
+ ]
+}

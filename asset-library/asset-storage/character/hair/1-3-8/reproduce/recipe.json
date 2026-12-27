@@ -1,0 +1,66 @@
+{
+ "outfit": "accused",
+ "recipe": "outfits/pv3/accused.json",
+ "character": "penelope",
+ "tile": 512,
+ "grid": false,
+ "pieces": [
+  {
+   "id": "crown",
+   "kind": "accused",
+   "part": "crown",
+   "bone": "head"
+  },
+  {
+   "id": "fringe_soft",
+   "kind": "accused",
+   "part": "fringe",
+   "bone": "head"
+  },
+  {
+   "id": "longwaves",
+   "kind": "accused",
+   "part": "waves",
+   "bone": "hair",
+   "motion": "loose",
+   "span": [-2.6, 7.4]
+  },
+  {
+   "id": "temple_waves",
+   "kind": "accused",
+   "part": "temples",
+   "bone": "hair",
+   "motion": "loose",
+   "span": [-2.6, 7.4]
+  },
+  {
+   "id": "facelocks",
+   "kind": "accused",
+   "part": "cheeks",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [-2.6, 3.6],
+   "require": ["hair"]
+  }
+ ],
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#ffe8dc"
+  },
+  "wine": {
+   "kind": "ac_hair",
+   "color": "#82204f"
+  },
+  "berry": {
+   "kind": "ac_hair",
+   "color": "#b82d71"
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.04, 0.82],
+  "sidecurl": [0.88, 0.214, 0.57, 0.71, 0.7],
+  "pleats": [1.12, 0.205, 0.6, 0.94, 0.5],
+  "foundation": [1.2, 0.215, 0.595, 0.88, 0.43]
+ }
+}

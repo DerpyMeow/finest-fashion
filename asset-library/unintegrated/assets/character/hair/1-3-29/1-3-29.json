@@ -1,0 +1,104 @@
+{
+ "id": "1-3-29",
+ "name": "Brunette Curled Bob",
+ "type": "hair",
+ "place": "hair",
+ "origin": {
+  "outfit": "The Maison Ivory",
+  "form": "style0",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "crown_b",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3346,
+   "faces": 2781
+  },
+  {
+   "name": "sweep_b",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4494,
+   "faces": 3868
+  },
+  {
+   "name": "curls_b",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -2.599999905,
+    "end": 3.0
+   },
+   "vertices": 5616,
+   "faces": 4800
+  },
+  {
+   "name": "sides_b",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -2.599999905,
+    "end": 2.400000095
+   },
+   "vertices": 2016,
+   "faces": 1728
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "1-3-29_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fae0d2", "ffe8da"]
+   ]
+  },
+  {
+   "name": "wine",
+   "file": "1-3-29_wine.png",
+   "fabric": "h",
+   "colors": [
+    [2, "wine", "2c1b14", "462c22"]
+   ]
+  },
+  {
+   "name": "berry",
+   "file": "1-3-29_berry.png",
+   "fabric": "h",
+   "colors": [
+    [3, "berry", "40281e", "614132"]
+   ]
+  }
+ ]
+}

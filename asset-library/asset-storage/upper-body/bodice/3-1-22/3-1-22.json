@@ -1,0 +1,118 @@
+{
+ "id": "3-1-22",
+ "name": "Dusty Rose Coat",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "Winter Blossom",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2901,
+   "faces": 2672
+  },
+  {
+   "name": "front",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1762,
+   "faces": 1368
+  },
+  {
+   "name": "back",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1539,
+   "faces": 1228
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-22_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee9df", "fff1e7"]
+   ]
+  },
+  {
+   "name": "wool",
+   "file": "3-1-22_wool.png",
+   "fabric": ".",
+   "colors": [
+    [4, "wool", "b67a82", "e5b6ba"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-22_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "ddd5c9", "fdf5e7"],
+    [101, "cloth", "e5d5c5", "fef8ed"],
+    [102, "cloth", "854f59", "bb858e"],
+    [103, "cloth", "d4939f", "f7ced2"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-22_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "plate", "d2ad82", "f3e0bf"],
+    [101, "gem", "ce7183", "fdc2cd"],
+    [102, "gem", "e6dfd7", "ffffff"],
+    [103, "cloth", "e8dac8", "fffaee"]
+   ]
+  }
+ ]
+}

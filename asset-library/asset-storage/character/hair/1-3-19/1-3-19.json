@@ -1,0 +1,120 @@
+{
+ "id": "1-3-19",
+ "name": "Rose-Red Swept Updo",
+ "type": "hair",
+ "place": "hair",
+ "origin": {
+  "outfit": "Midnight Rosarium",
+  "form": "style1",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "twist",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 10412,
+   "faces": 9371
+  },
+  {
+   "name": "chignon",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3882,
+   "faces": 3392
+  },
+  {
+   "name": "sweep",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8732,
+   "faces": 7756
+  },
+  {
+   "name": "temples",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -2.599999905,
+    "end": 3.299999952
+   },
+   "vertices": 2240,
+   "faces": 1922
+  },
+  {
+   "name": "nape",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -2.359999895,
+    "end": 2.74000001
+   },
+   "vertices": 1246,
+   "faces": 1064
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "1-3-19_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee8dc", "ffefe3"]
+   ]
+  },
+  {
+   "name": "wine",
+   "file": "1-3-19_wine.png",
+   "fabric": "h",
+   "colors": [
+    [2, "wine", "852352", "ad3c74"]
+   ]
+  },
+  {
+   "name": "berry",
+   "file": "1-3-19_berry.png",
+   "fabric": "h",
+   "colors": [
+    [3, "berry", "bb3074", "eb4b9a"]
+   ]
+  }
+ ]
+}

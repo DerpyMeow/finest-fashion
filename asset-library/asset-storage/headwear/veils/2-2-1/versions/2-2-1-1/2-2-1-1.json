@@ -1,0 +1,72 @@
+{
+ "id": "2-2-1-1",
+ "name": "Blush Rose Veil",
+ "type": "veils",
+ "place": "veil",
+ "origin": {
+  "outfit": "Rose Princess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "panels": [
+  {
+   "name": "veil",
+   "bone": "hair",
+   "see_through": true,
+   "motion": {
+    "mass": 0.74000001,
+    "stiffness": 0.147,
+    "drag": 0.649999976,
+    "flex": 1.019999981,
+    "flutter": 0.839999974,
+    "start": -3.0,
+    "end": 9.199999809
+   },
+   "vertices": 2001,
+   "faces": 1904
+  },
+  {
+   "name": "veil_2",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.74000001,
+    "stiffness": 0.147,
+    "drag": 0.649999976,
+    "flex": 1.019999981,
+    "flutter": 0.839999974,
+    "start": -3.0,
+    "end": 9.199999809
+   },
+   "vertices": 2267,
+   "faces": 1652
+  }
+ ],
+ "cloths": [
+  {
+   "name": "gold",
+   "file": "2-2-1-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [8, "gold", "c1a16f", "ffeca3"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "2-2-1-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearl", "fdf6e9", "ffffff"]
+   ]
+  },
+  {
+   "name": "veil",
+   "file": "2-2-1-1_veil.png",
+   "fabric": "o",
+   "colors": [
+    [14, "veil", "fde9dc", "fffffa"]
+   ]
+  }
+ ]
+}

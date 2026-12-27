@@ -1,0 +1,44 @@
+{
+ "id": "2-3-10",
+ "name": "Rosarium Garnet Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "Midnight Rosarium",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "version": 1,
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 628,
+   "faces": 228
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-10_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "8d6b46", "d2b283"],
+    [101, "gem", "881931", "d77587"],
+    [102, "gem", "881931", "d77587"],
+    [103, "gem", "881931", "d77587"]
+   ]
+  }
+ ]
+}

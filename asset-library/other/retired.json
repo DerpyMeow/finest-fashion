@@ -1,0 +1,12 @@
+[
+ {"id": "maison", "title": "The Maison Ivory", "heirs": ["accused", "sapphire"]},
+ {"id": "olive", "title": "The Olive Promenade", "heirs": ["mourning", "verdant"]},
+ {"id": "ermine", "title": "The Ermine Soirée", "heirs": ["empress", "sapphire"]},
+ {"id": "peony", "title": "The Peony Satin", "heirs": ["nocturne", "mourning"]},
+ {"id": "camellia", "title": "The Camellia Tweed", "heirs": ["verdant"]},
+ {"id": "glacier", "title": "The Glacier Muse", "heirs": ["reverie"]},
+ {"id": "gobelin", "title": "The Gobelin Column", "heirs": ["rosarium"]},
+ {"id": "chapel", "title": "The Chapel Satin", "heirs": ["porcelain", "reverie", "blossom", "rose"]},
+ {"id": "swan", "title": "The Swan Vow", "heirs": ["rosempress", "reverie", "blossom", "rose"]},
+ {"id": "organza", "title": "The Organza Vow", "heirs": ["porcelain", "sapphire", "reverie", "blossom", "rose"]}
+]

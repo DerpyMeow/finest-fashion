@@ -1,0 +1,102 @@
+{
+ "outfit": "olive",
+ "recipe": "../../unintegrated/creation-engine/outfits/ad1/olive.json",
+ "character": "isolde_low",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "suits",
+   "part": "olive_fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "suits",
+   "part": "olive_handle",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "fan": {
+   "kind": "at_art_fan",
+   "color": "#5d5933",
+   "deep": "#38361d",
+   "lit": "#908b5e",
+   "accent": "#cfa85a",
+   "petal": "#ecdcbd"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#4d4a29",
+     "deep": "#2c2a15",
+     "lit": "#75714a",
+     "shadow": "#201e0e"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#e6d5b4",
+     "deep": "#b59c74",
+     "lit": "#fbf0d8",
+     "shadow": "#a0875f"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#3b391f",
+     "deep": "#1c1b0d",
+     "lit": "#77734a",
+     "shadow": "#131208"
+    },
+    {
+     "kind": "at_leather",
+     "color": "#6b4a30",
+     "lit": "#a57c58"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#cfa85a",
+     "deep": "#6d4d1e",
+     "lit": "#ffeebc"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ebe0",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#d9b978",
+     "deep": "#8d6a32",
+     "lit": "#fff0c4",
+     "accent": "#a8854a"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#b08d4e",
+     "deep": "#6b4f22",
+     "lit": "#e6c98a",
+     "accent": "#8f6f38"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.0, 0.7],
+  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6],
+  "guipure": [0.85, 0.21, 0.6, 0.85, 0.55],
+  "close": [1.55, 0.3, 0.64, 0.4, 0.12],
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34],
+  "ribbonfall": [1.1, 0.19, 0.62, 0.9, 0.4],
+  "heavy": [1.62, 0.25, 0.66, 0.62, 0.16],
+  "veil": [0.55, 0.1, 0.66, 1.2, 0.9]
+ }
+}

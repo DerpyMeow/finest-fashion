@@ -1,0 +1,85 @@
+{
+ "outfit": "camellia",
+ "recipe": "../../unintegrated/creation-engine/outfits/ad1/camellia.json",
+ "character": "amara",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "left_glove",
+   "kind": "suits",
+   "part": "camellia_glove",
+   "bone": "left",
+   "side": 1,
+   "require": ["gloves"]
+  },
+  {
+   "id": "right_glove",
+   "kind": "suits",
+   "part": "camellia_glove",
+   "bone": "right",
+   "side": -1,
+   "require": ["gloves"]
+  }
+ ],
+ "materials": {
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#cfa85a",
+     "deep": "#6d4d1e",
+     "lit": "#ffeebc"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ebe0",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_leather",
+     "color": "#8d6b4c",
+     "lit": "#c9a27c"
+    },
+    {
+     "kind": "at_leather",
+     "color": "#17141a",
+     "lit": "#625d6b"
+    }
+   ]
+  },
+  "leathers": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_leather",
+     "color": "#f6f2ea",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_leather",
+     "color": "#f1ebdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#fbf7ee",
+     "deep": "#cfc6b8",
+     "lit": "#ffffff",
+     "accent": "#e8e0d0"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.0, 0.7],
+  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6],
+  "guipure": [0.85, 0.21, 0.6, 0.85, 0.55],
+  "close": [1.55, 0.3, 0.64, 0.4, 0.12],
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34],
+  "ribbonfall": [1.1, 0.19, 0.62, 0.9, 0.4],
+  "heavy": [1.62, 0.25, 0.66, 0.62, 0.16],
+  "veil": [0.55, 0.1, 0.66, 1.2, 0.9]
+ }
+}

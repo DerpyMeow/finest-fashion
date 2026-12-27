@@ -1,0 +1,53 @@
+{
+ "id": "9-1-28-1",
+ "name": "Glacier Heels",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "The Glacier Muse",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1608,
+   "faces": 1344
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "9-1-28-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "93b8cb", "cee6f0"],
+    [101, "cloth", "c6dbde", "f3fcfb"],
+    [102, "cloth", "dedfe2", "fdfdfe"],
+    [103, "cloth", "a3c5d7", "e4f4fa"]
+   ]
+  },
+  {
+   "name": "leathers",
+   "file": "9-1-28-1_leathers.png",
+   "fabric": "l",
+   "colors": [
+    [100, "leather", "697884", "81919d"],
+    [101, "leather", "697884", "81919d"],
+    [102, "leather", "697884", "81919d"],
+    [103, "leather", "697884", "81919d"]
+   ]
+  }
+ ]
+}

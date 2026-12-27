@@ -1,0 +1,49 @@
+{
+ "outfit": "rosempress",
+ "recipe": "outfits/to1/rosempress.json",
+ "character": "rosalie",
+ "tile": 512,
+ "grid": false,
+ "pieces": [
+  {
+   "id": "left_glove",
+   "kind": "rosempress",
+   "part": "glove",
+   "bone": "left",
+   "side": 1,
+   "require": ["gloves"]
+  },
+  {
+   "id": "right_glove",
+   "kind": "rosempress",
+   "part": "glove",
+   "bone": "right",
+   "side": -1,
+   "require": ["gloves"]
+  }
+ ],
+ "materials": {
+  "cuts": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_trim_vine",
+     "color": "#c58f9f",
+     "petal": "#ecc9d0",
+     "lit": "#fff0ee"
+    },
+    {
+     "kind": "at_leather",
+     "color": "#f3ebe5",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.0, 0.7],
+  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6],
+  "guipure": [0.85, 0.21, 0.6, 0.85, 0.55],
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ }
+}

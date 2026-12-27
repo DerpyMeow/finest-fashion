@@ -1,0 +1,103 @@
+{
+ "id": "1-3-28-1",
+ "name": "Brunette Loose Waves",
+ "type": "hair",
+ "place": "hair",
+ "origin": {
+  "outfit": "The Maison Ivory",
+  "form": "style1",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "crown",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3346,
+   "faces": 2781
+  },
+  {
+   "name": "sweep",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4774,
+   "faces": 4111
+  },
+  {
+   "name": "waves",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -2.599999905,
+    "end": 9.800000191
+   },
+   "vertices": 9072,
+   "faces": 7872
+  },
+  {
+   "name": "facelocks",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -2.599999905,
+    "end": 5.5
+   },
+   "vertices": 2160,
+   "faces": 1872
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "1-3-28-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fae0d2", "ffe8da"]
+   ]
+  },
+  {
+   "name": "wine",
+   "file": "1-3-28-1_wine.png",
+   "fabric": "h",
+   "colors": [
+    [2, "wine", "2c1b14", "462c22"]
+   ]
+  },
+  {
+   "name": "berry",
+   "file": "1-3-28-1_berry.png",
+   "fabric": "h",
+   "colors": [
+    [3, "berry", "40281e", "614132"]
+   ]
+  }
+ ]
+}

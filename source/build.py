@@ -7,9 +7,10 @@ from pathlib import Path
 import hashlib, os, subprocess, sys, shutil, zipfile, tempfile
 here=Path(__file__).resolve().parent
 root=here.parent
-VERSION='2.1.1'
+VERSION='2.2.0'
 NAME='Finest-Fashion.jar'
-IDS=b'winter rose emerald celestial accused empress couturiere sapphire porcelain rosempress reverie rosarium nocturne verdant mourning woodland burgundy sovereign frost blossom maison olive ermine peony camellia glacier gobelin chapel swan organza'.split()
+# The first presets with a file of their own. New ones come after them, and none of these may move.
+IDS=b'winter rose emerald celestial accused empress couturiere sapphire porcelain rosempress reverie rosarium nocturne verdant mourning woodland burgundy sovereign frost blossom'.split()
 
 def aside(latest):
     """Two copies in a mods folder would stop the game, so latest-jar holds one. Others are moved, never deleted."""
@@ -24,11 +25,11 @@ def build(quick=False):
     output=here/f'build/libs/Finest-Fashion-{VERSION}-Forge-1.20.1.jar'
     latest=root/'latest-jar'
     latest.mkdir(exist_ok=True)
-    subprocess.run([sys.executable,'-u',str(root/'library/wardrobe.py'),'build','-o',str(output),*(['--quick'] if quick else [])],cwd=root/'library',check=True)
+    subprocess.run([sys.executable,'-u',str(root/'asset-library/engine/other-engine/wardrobe.py'),'build','-o',str(output),*(['--quick'] if quick else [])],cwd=root,check=True)
     with zipfile.ZipFile(output) as jar:
         if jar.testzip() or f'version="{VERSION}"'.encode() not in jar.read('META-INF/mods.toml'):raise ValueError('Broken mod or version')
-        if jar.read('assets/finest_fashion/wardrobe/index.txt').splitlines()!=IDS:raise ValueError('Catalog missing or reordered')
-    sys.path.insert(0,str(root/'library'))
+        if jar.read('assets/finest_fashion/wardrobe/index.txt').splitlines()[:len(IDS)]!=IDS:raise ValueError('Catalog missing or reordered')
+    sys.path.insert(0,str(root/'asset-library/engine/compatibility-engine'))
     import forge_check
     count=forge_check.check(output)
     print('Not compared with Forge, because no Minecraft 1.20.1 with Forge 47 was found on this computer.' if count is None else f'All {count} outside references and all classes match Forge',flush=True)

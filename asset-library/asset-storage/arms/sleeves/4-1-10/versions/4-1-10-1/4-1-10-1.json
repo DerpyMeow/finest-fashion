@@ -1,0 +1,95 @@
+{
+ "id": "4-1-10-1",
+ "name": "Jeweled Midnight Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Celestial Duchess",
+  "form": "bare",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "left_skin",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3737,
+   "faces": 2856
+  },
+  {
+   "name": "right_skin",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3376,
+   "faces": 2582
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-10-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee8dc", "ffefe3"]
+   ]
+  },
+  {
+   "name": "midnight",
+   "file": "4-1-10-1_midnight.png",
+   "fabric": "c",
+   "colors": [
+    [6, "midnight", "141429", "625394"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "4-1-10-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [8, "velvet", "201e3b", "494671"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "4-1-10-1_silver.png",
+   "fabric": "m",
+   "colors": [
+    [11, "silver", "b7c1d9", "feffff"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "4-1-10-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [12, "pearl", "fbf7fd", "ffffff"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "4-1-10-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [13, "ribbon", "e0dbe5", "ffffff"]
+   ]
+  }
+ ]
+}

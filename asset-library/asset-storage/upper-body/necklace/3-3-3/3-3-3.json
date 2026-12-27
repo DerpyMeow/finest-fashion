@@ -1,0 +1,49 @@
+{
+ "id": "3-3-3",
+ "name": "Blush Crystal Necklace",
+ "type": "necklace",
+ "place": "necklace",
+ "origin": {
+  "outfit": "The Rose Couturière",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "version": 1,
+ "panels": [
+  {
+   "name": "necklace",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1318,
+   "faces": 766
+  }
+ ],
+ "cloths": [
+  {
+   "name": "silver",
+   "file": "3-3-3_silver.png",
+   "fabric": "m",
+   "colors": [
+    [8, "silver", "bcbbc4", "ffffff"]
+   ]
+  },
+  {
+   "name": "crystal",
+   "file": "3-3-3_crystal.png",
+   "fabric": "g",
+   "colors": [
+    [9, "crystal", "d7d6e4", "ffffff"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "id": "4-1-15-1",
+ "name": "Rosé Off-Shoulder Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Rosé Empress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "left_shoulder",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_bare",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3869,
+   "faces": 2966
+  },
+  {
+   "name": "right_shoulder",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_bare",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3869,
+   "faces": 2966
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-15-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee9df", "fff1e7"]
+   ]
+  },
+  {
+   "name": "satin",
+   "file": "4-1-15-1_satin.png",
+   "fabric": "s",
+   "colors": [
+    [4, "satin", "e9e0db", "fffcf8"]
+   ]
+  },
+  {
+   "name": "blush",
+   "file": "4-1-15-1_blush.png",
+   "fabric": "s",
+   "colors": [
+    [5, "blush", "e2bbc3", "fbe3e7"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-15-1_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "plate", "c58f9f", "eecdd4"],
+    [101, "plate", "c7b5a2", "f6e9d3"],
+    [102, "gem", "e5dad7", "ffffff"],
+    [103, "gem", "cb7990", "fbceda"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "4-1-15-1_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "ab978f", "f2ced6"],
+    [101, "petal", "c4b2aa", "fdfaf8"],
+    [102, "petal", "c7b5ad", "fefbf9"],
+    [103, "petal", "c4b3aa", "fdfaf9"]
+   ]
+  }
+ ]
+}

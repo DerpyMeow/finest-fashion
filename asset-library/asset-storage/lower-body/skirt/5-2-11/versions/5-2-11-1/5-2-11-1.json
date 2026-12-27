@@ -1,0 +1,72 @@
+{
+ "id": "5-2-11-1",
+ "name": "Night Sky Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Celestial Duchess",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "middle",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 0.980000019,
+    "stiffness": 0.187999994,
+    "drag": 0.610000014,
+    "flex": 0.980000019,
+    "flutter": 0.629999995,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 4476,
+   "faces": 3936
+  },
+  {
+   "name": "middle_stars",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 0.980000019,
+    "stiffness": 0.187999994,
+    "drag": 0.610000014,
+    "flex": 0.980000019,
+    "flutter": 0.629999995,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 324,
+   "faces": 144,
+   "effect": "twinkle"
+  }
+ ],
+ "cloths": [
+  {
+   "name": "midnight",
+   "file": "5-2-11-1_midnight.png",
+   "fabric": "c",
+   "colors": [
+    [6, "midnight", "141429", "625394"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "5-2-11-1_lining.png",
+   "fabric": "s",
+   "colors": [
+    [7, "lining", "b8b3d9", "e8e1ff"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "5-2-11-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [12, "pearl", "fbf7fd", "ffffff"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "id": "4-1-16",
+ "name": "Powder Blue Lace Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Porcelain Reverie",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_shoulder",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_bare",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2126,
+   "faces": 1527
+  },
+  {
+   "name": "right_shoulder",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_bare",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2126,
+   "faces": 1527
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-16_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "fee8de", "ffefe5"]
+   ]
+  },
+  {
+   "name": "satin",
+   "file": "4-1-16_satin.png",
+   "fabric": "s",
+   "colors": [
+    [3, "satin", "a9bdd5", "e2ecf7"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "4-1-16_lace.png",
+   "fabric": ".",
+   "colors": [
+    [5, "lace", "dbd5c9", "f9f6ec"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "4-1-16_cloths.png",
+   "fabric": "slss",
+   "colors": [
+    [100, "cloth", "dfdbdb", "fbf8f5"],
+    [101, "leather", "ddd8d2", "fdf8f1"],
+    [102, "cloth", "e6cdca", "fcede9"],
+    [103, "cloth", "e6cdca", "fcede9"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-16_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "c3c7d1", "eff1f6"],
+    [101, "gem", "e5e1da", "ffffff"],
+    [102, "gem", "789ecc", "c8e0fc"],
+    [103, "gem", "789ecc", "c8e0fc"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "4-1-16_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "bbbaa0", "fefbf0"],
+    [101, "petal", "879d9d", "ccdef3"],
+    [102, "petal", "b9aa9d", "fce7e1"],
+    [103, "petal", "b6a99b", "fbe6e0"]
+   ]
+  }
+ ]
+}

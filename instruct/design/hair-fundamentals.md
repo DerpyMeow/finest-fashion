@@ -4,7 +4,7 @@ Start with three silhouettes. Draw the hairline and the amount of forehead to pr
 
 ## Making a lock
 
-Read penelope.lock in library/generators. The first input is a sequence of 3D control points in pixels. The second is a width envelope sampled along the length. The loop spans both sides of the spine, so nominal full width is twice the local width parameter. path() interpolates those points. The first direction is the lock's broad axis. The code projects it out of the tangent, normalizes it and carries it forward. The narrow axis is a cross product. The final angle ramps smoothly with twist.
+Read penelope.lock in asset-library/engine/creation-engine/generators. The first input is a sequence of 3D control points in pixels. The second is a width envelope sampled along the length. The loop spans both sides of the spine, so nominal full width is twice the local width parameter. path() interpolates those points. The first direction is the lock's broad axis. The code projects it out of the tangent, normalizes it and carries it forward. The narrow axis is a cross product. The final angle ramps smoothly with twist.
 
 * Choose an initial axis clearly different from the tangent. Otherwise the projection collapses. Leave a nonzero tip, even when it should visually disappear. Place the first two controls beneath the neighboring lock and run them along the same tangent.
 * Use different widths for the main body, separating lock and flyaway. Vary the path first. Reducing every width produces stringy, identical curls. Use a flatter cross-section for forehead sweeps and rounder profiles where light hits both edges.

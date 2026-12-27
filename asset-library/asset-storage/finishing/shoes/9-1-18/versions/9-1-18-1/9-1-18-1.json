@@ -1,0 +1,53 @@
+{
+ "id": "9-1-18-1",
+ "name": "Woodland Leather Boots",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "Woodland Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 895,
+   "faces": 658
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "9-1-18-1_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "644630", "795940"],
+    [101, "cloth", "865935", "bd8f64"],
+    [102, "cloth", "322118", "5a4233"],
+    [103, "cloth", "755735", "af8d65"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "9-1-18-1_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "a07c44", "d7b77e"],
+    [101, "gem", "83461d", "d4955d"],
+    [102, "plate", "94652f", "ce9f5f"],
+    [103, "cloth", "865e2f", "c2955a"]
+   ]
+  }
+ ]
+}

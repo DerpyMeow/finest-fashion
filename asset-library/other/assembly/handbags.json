@@ -1,0 +1,229 @@
+{
+ "box": "handbags",
+ "head": {
+  "replace": 0,
+  "defaults": 0,
+  "style": 0
+ },
+ "cloths": [
+  {
+   "name": "burgundy",
+   "of": [
+    ["8-3-1", "burgundy"]
+   ]
+  },
+  {
+   "name": "onyx",
+   "of": [
+    ["8-3-3", "onyx"]
+   ]
+  },
+  {
+   "name": "boucle",
+   "of": [
+    ["8-3-4", "boucle"]
+   ]
+  },
+  {
+   "name": "lagoon",
+   "of": [
+    ["8-3-2", "lagoon"]
+   ]
+  },
+  {
+   "name": "lattice",
+   "of": [
+    ["8-3-2", "lattice"]
+   ]
+  },
+  {
+   "name": "garden",
+   "of": [
+    ["8-3-5", "garden"]
+   ]
+  },
+  {
+   "name": "crystal",
+   "of": [
+    ["8-3-5", "crystal"]
+   ]
+  },
+  {
+   "name": "wine",
+   "of": [
+    ["8-3-1", "wine"]
+   ]
+  },
+  {
+   "name": "metals",
+   "of": [
+    ["8-3-1", "metals"],
+    ["8-3-2", "metals"],
+    ["8-3-3", "metals"],
+    ["8-3-4", "metals"],
+    ["8-3-5", "metals"]
+   ]
+  },
+  {
+   "name": "leathers",
+   "of": [
+    ["8-3-2", "leathers"],
+    ["8-3-3", "leathers"],
+    ["8-3-5", "leathers"]
+   ]
+  },
+  {
+   "name": "linings",
+   "of": [
+    ["8-3-1", "linings"],
+    ["8-3-4", "linings"],
+    ["8-3-5", "linings"]
+   ]
+  },
+  {
+   "name": "beads",
+   "of": [
+    ["8-3-2", "beads"],
+    ["8-3-5", "beads"]
+   ]
+  },
+  {
+   "name": "stones",
+   "of": [
+    ["8-3-1", "stones"],
+    ["8-3-2", "stones"],
+    ["8-3-3", "stones"],
+    ["8-3-4", "stones"],
+    ["8-3-5", "stones"]
+   ]
+  },
+  {
+   "name": "spare_13",
+   "spare": "handbags_spare_13.png",
+   "fabric": ".",
+   "colors": []
+  },
+  {
+   "name": "spare_14",
+   "spare": "handbags_spare_14.png",
+   "fabric": ".",
+   "colors": []
+  },
+  {
+   "name": "spare_15",
+   "spare": "handbags_spare_15.png",
+   "fabric": ".",
+   "colors": []
+  }
+ ],
+ "panels": [
+  {
+   "of": [
+    ["8-3-1", "chandelle_body"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "handbag",
+   "name": "chandelle_body"
+  },
+  {
+   "of": [
+    ["8-3-1", "chandelle_strap"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "handbag",
+   "name": "chandelle_strap"
+  },
+  {
+   "of": [
+    ["8-3-2", "coquelle_body"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "handbag",
+   "name": "coquelle_body"
+  },
+  {
+   "of": [
+    ["8-3-2", "coquelle_strap"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "handbag",
+   "name": "coquelle_strap"
+  },
+  {
+   "of": [
+    ["8-3-3", "channoir_body"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "handbag",
+   "name": "channoir_body"
+  },
+  {
+   "of": [
+    ["8-3-3", "channoir_handle"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "handbag",
+   "name": "channoir_handle"
+  },
+  {
+   "of": [
+    ["8-3-3", "channoir_strap"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "handbag",
+   "name": "channoir_strap"
+  },
+  {
+   "of": [
+    ["8-3-4", "chenille_body"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "handbag",
+   "name": "chenille_body"
+  },
+  {
+   "of": [
+    ["8-3-4", "chenille_strap"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "handbag",
+   "name": "chenille_strap"
+  },
+  {
+   "of": [
+    ["8-3-5", "birdkin_body"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "handbag",
+   "name": "birdkin_body"
+  },
+  {
+   "of": [
+    ["8-3-5", "birdkin_handle"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "handbag",
+   "name": "birdkin_handle"
+  },
+  {
+   "of": [
+    ["8-3-5", "birdkin_charm"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "handbag",
+   "name": "birdkin_charm"
+  }
+ ]
+}

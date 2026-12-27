@@ -1,0 +1,40 @@
+{
+ "id": "5-1-5",
+ "name": "Grand Black Lace Petticoat",
+ "type": "underskirt",
+ "place": "underskirt",
+ "origin": {
+  "outfit": "The Accused Duchess",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "petticoat_long",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.200000048,
+    "stiffness": 0.215000004,
+    "drag": 0.595000029,
+    "flex": 0.879999995,
+    "flutter": 0.430000007,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 1095,
+   "faces": 1008
+  }
+ ],
+ "cloths": [
+  {
+   "name": "crepe",
+   "file": "5-1-5_crepe.png",
+   "fabric": ".",
+   "colors": [
+    [7, "crepe", "1a1a20", "2e2e3a"]
+   ]
+  }
+ ]
+}

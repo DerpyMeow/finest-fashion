@@ -1,0 +1,50 @@
+{
+ "id": "5-2-50-1",
+ "name": "Grand Ruched Mermaid Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "The Peony Satin",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "skirt_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.549999952,
+    "stiffness": 0.300000012,
+    "drag": 0.639999986,
+    "flex": 0.400000006,
+    "flutter": 0.119999997,
+    "start": 9.800000191,
+    "end": 24.899999619
+   },
+   "vertices": 22820,
+   "faces": 21354
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "5-2-50-1_satin.png",
+   "fabric": "s",
+   "colors": [
+    [4, "satin", "e7abb4", "fef2f4"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-50-1_cloths.png",
+   "fabric": "sssl",
+   "colors": [
+    [100, "cloth", "db9ea7", "f7d0d5"],
+    [101, "cloth", "e7aeb7", "fde7ea"],
+    [102, "cloth", "e8afb7", "fee6e9"],
+    [103, "leather", "82574e", "996c61"]
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Couture gowns and winter coats (CW1)
 
-Ten looks added in claude-019. They share `library/generators/tailor.py`, which builds on `atelier.py`, and the textiles in `needle.py`. Each gown has its own module (`reverie`, `rosarium`, `nocturne`, `verdant`, `mourning`). The five coats live in `winterwear.py` and are chosen with `first=<outfit id>`. Recipes are in `library/outfits/cw1`.
+Ten looks added in claude-019. They share `asset-library/engine/creation-engine/generators/tailor.py`, which builds on `atelier.py`, and the textiles in `needle.py`. Each gown has its own module (`reverie`, `rosarium`, `nocturne`, `verdant`, `mourning`). The five coats live in `winterwear.py` and are chosen with `first=<outfit id>`. Recipes are in `asset-library/engine/creation-engine/outfits/cw1`.
 
 ## Laying cloth on cloth
 

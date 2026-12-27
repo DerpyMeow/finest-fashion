@@ -1,0 +1,86 @@
+{
+ "id": "9-2-2-1",
+ "name": "Sheer Tights",
+ "type": "hosiery",
+ "place": "hosiery",
+ "origin": {
+  "option": "sheer",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "tights",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 1716,
+   "faces": 1632
+  },
+  {
+   "name": "stocking_foot",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 660,
+   "faces": 608
+  },
+  {
+   "name": "stocking_foot_mid",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 660,
+   "faces": 608
+  },
+  {
+   "name": "stocking_foot_high",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 660,
+   "faces": 608
+  }
+ ],
+ "cloths": [
+  {
+   "name": "sheer",
+   "file": "9-2-2-1_sheer.png",
+   "fabric": "t",
+   "colors": [
+    [6, "sheer", "d8b8a4", "d8b8a4"]
+   ]
+  }
+ ]
+}

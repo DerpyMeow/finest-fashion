@@ -1,0 +1,1 @@
+package net.minecraft.client.renderer.entity; public class LivingEntityRenderer<T,M extends net.minecraft.client.model.EntityModel<T>> implements RenderLayerParent<T,M>{public M model;public M m_7200_(){return model;}public boolean m_115326_(net.minecraft.client.renderer.entity.layers.RenderLayer l){return true;}}

@@ -1,9 +1,9 @@
 # Before calling a release complete
 
-- [ ] Validate the affected recipe. Check masks, normals, material names, UV bounds, index limits and quad count. Check that no garment replacement disappears on the opposite switch setting.
-- [ ] Run source/build.py. For shared infrastructure run library/wardrobe.py test as well. See other/validation for the original results. Use library/component_index.py --golden only for the original four generated looks where exact equality is expected.
+- [ ] `asset.py check` and `compat.py` for every changed asset, `library_check.py` for the whole library, `preset.py check`. Look at every reported combination with `look_at.py`. Check that no garment replacement disappears on the opposite switch setting.
+- [ ] Run source/build.py. For shared infrastructure run asset-library/engine/other-engine/wardrobe.py test as well. See other/validation for the original results. Use asset-library/engine/creation-engine/component_index.py --golden only for the original four generated looks where exact equality is expected.
 - [ ] Inspect changed JAR entries. Compare panels, material tiles and flag values as needed. Check that fixtures such as net/minecraft classes never ship. Verify one current installable JAR in latest-jar.
-- [ ] In Minecraft go through all thirty-two outfits with J and back with K, and take the outfit off in the salon. For each affected outfit inspect front, side, back, rear three-quarter, crown and underside. Use identical camera settings before and after.
+- [ ] In Minecraft go through all twenty-two outfits with J and back with K, and take the outfit off in the salon. For each affected outfit inspect front, side, back, rear three-quarter, crown and underside. Use identical camera settings before and after.
 - [ ] Check idle, walk, stationary twist, sprint, stop, crouch, ride, jump and rapid yaw. Check feet below lifted hem, arm pivots, hair over both shoulders and hand contact. Test a held item on either side, using an item and returning to empty hands.
 - [ ] The letters G, H, U, N, Y, I, V, B and Z in this list are the switches of older versions. Since 2.0 they are in the salon: skirt, hairstyle, gloves, outerwear or muff, headwear, jewelry or veil, fan, fan pose, rear sash. Try each where supported. Repeat with outerwear, both skirt lengths and crouching. Check hair roots with all headwear off.
 - [ ] Compare default lighting and the user's shader setup. Note any F5 frame time spikes. No offline fixture can certify a live shader or a visual clearance.
@@ -35,12 +35,13 @@ What a person should look at, because no test can judge it. Everything needs a n
 7. **Together.** Two players with the mod on one server: each sees the other, also after one leaves and comes back. One can't change the mannequin of the other while it is locked.
 8. **Shader pack.** Repeat 3, 4 and 6 with your own pack.
 
-## Live tests for 2.1
+## Live tests for 2.1 and 2.2
 
 1. **Horse and chair.** Each wide gown side saddle and astride, on a chair and in a boat, from the hip, from behind and from above. No legs through cloth, no underskirt at the waist, bows the right way up. Repeat with iron leggings and with a handbag.
-2. **Water and air.** Swim and glide with Glacier, Peony, Swan and Organza. The train streams behind her with its right side outside.
-3. **Handbags.** All five in both hands, on the elbow and on the shoulder, short and long strap. Take a sword, a fan and a bouquet. Try the swing with an empty hand.
+2. **Water and air.** Swim and glide with Celestial, Rosé Empress and Porcelain Reverie. The train streams behind her with its right side outside.
+3. **Handbags.** All five in both hands, on the elbow and on the shoulder, short and long strap. Take a sword and a fan. Try the swing with an empty hand.
 4. **Fitting.** Mix a skirt, a coat and hair from three outfits. Press *Measure to Fit*, lock one piece, press it again, reset it.
 5. **Stylist.** Change pieces quickly while Odette is on her way. Send her away in the settings and call her back.
 6. **Body.** Every outfit with the darkest and the lightest skin, all covers off one after another: neck, hands, back, feet.
 7. **Crowd.** Twenty mannequins in different gowns, with and without shaders. Watch the frame time and leave the game open for a while.
+8. **Old saves.** Start 2.2 with a wardrobe that wears one of the ten resting outfits. The heir is worn, the notice appears once, and `wardrobe-before-2.2.json` lies beside the file. Do the same on a server.

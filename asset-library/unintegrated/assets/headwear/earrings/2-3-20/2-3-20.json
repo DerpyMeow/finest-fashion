@@ -1,0 +1,44 @@
+{
+ "id": "2-3-20",
+ "name": "Promenade Pearl Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "The Olive Promenade",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "version": 1,
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 252,
+   "faces": 192
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-20_trims.png",
+   "fabric": "mg..",
+   "colors": [
+    [100, "plate", "cfa85a", "f7e3ac"],
+    [101, "gem", "e7dfd5", "ffffff"],
+    [102, "petal", "a7854b", "f8e5b5"],
+    [103, "petal", "8a6b36", "dbbc7d"]
+   ]
+  }
+ ]
+}

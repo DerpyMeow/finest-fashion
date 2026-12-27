@@ -1,0 +1,1 @@
+package net.minecraft.client.renderer.entity.player; public class PlayerRenderer extends net.minecraft.client.renderer.entity.LivingEntityRenderer<net.minecraft.client.player.AbstractClientPlayer,net.minecraft.client.model.PlayerModel<net.minecraft.client.player.AbstractClientPlayer>>{public PlayerRenderer(){model=new net.minecraft.client.model.PlayerModel<>();}}

@@ -1,0 +1,104 @@
+{
+ "id": "1-3-14",
+ "name": "Dark Long Curls",
+ "type": "hair",
+ "place": "hair",
+ "origin": {
+  "outfit": "Sapphire Aristocrat",
+  "form": "style0",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "bangs",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4626,
+   "faces": 4014
+  },
+  {
+   "name": "crown",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4786,
+   "faces": 4053
+  },
+  {
+   "name": "hairline",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1658,
+   "faces": 1433
+  },
+  {
+   "name": "long_curls",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -2.599999905,
+    "end": 8.5
+   },
+   "vertices": 9088,
+   "faces": 8024
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "1-3-14_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "wine",
+   "file": "1-3-14_wine.png",
+   "fabric": "h",
+   "colors": [
+    [2, "wine", "1a1920", "2d2c36"]
+   ]
+  },
+  {
+   "name": "berry",
+   "file": "1-3-14_berry.png",
+   "fabric": "h",
+   "colors": [
+    [3, "berry", "28262f", "42424e"]
+   ]
+  }
+ ]
+}

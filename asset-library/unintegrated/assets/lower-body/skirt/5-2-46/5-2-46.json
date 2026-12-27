@@ -1,0 +1,51 @@
+{
+ "id": "5-2-46",
+ "name": "Olive Promenade Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "The Olive Promenade",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.549999952,
+    "stiffness": 0.300000012,
+    "drag": 0.639999986,
+    "flex": 0.400000006,
+    "flutter": 0.119999997,
+    "start": 10.0,
+    "end": 20.0
+   },
+   "vertices": 8483,
+   "faces": 7620
+  }
+ ],
+ "cloths": [
+  {
+   "name": "twill",
+   "file": "5-2-46_twill.png",
+   "fabric": "s",
+   "colors": [
+    [4, "twill", "54502d", "857f53"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-46_cloths.png",
+   "fabric": "sssl",
+   "colors": [
+    [100, "cloth", "494627", "6f6c45"],
+    [101, "cloth", "ddccaa", "faeed4"],
+    [102, "cloth", "39381e", "716d46"],
+    [103, "leather", "65462e", "79563a"]
+   ]
+  }
+ ]
+}

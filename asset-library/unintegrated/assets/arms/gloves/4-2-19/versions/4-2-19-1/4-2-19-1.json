@@ -1,0 +1,70 @@
+{
+ "id": "4-2-19-1",
+ "name": "Camellia Short Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "origin": {
+  "outfit": "The Camellia Tweed",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "gloves",
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 928,
+   "faces": 794
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 928,
+   "faces": 794
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "4-2-19-1_trims.png",
+   "fabric": "mgll",
+   "colors": [
+    [100, "plate", "cfa85a", "f7e3ac"],
+    [101, "gem", "e7dfd5", "ffffff"],
+    [102, "leather", "846548", "9b7857"],
+    [103, "leather", "161319", "2c2931"]
+   ]
+  },
+  {
+   "name": "leathers",
+   "file": "4-2-19-1_leathers.png",
+   "fabric": "ll..",
+   "colors": [
+    [100, "leather", "e3e0d9", "fffff9"],
+    [101, "leather", "dfdacf", "fefaee"],
+    [102, "petal", "e0d9cc", "fffffd"],
+    [103, "petal", "e0d9cb", "fffffc"]
+   ]
+  }
+ ]
+}

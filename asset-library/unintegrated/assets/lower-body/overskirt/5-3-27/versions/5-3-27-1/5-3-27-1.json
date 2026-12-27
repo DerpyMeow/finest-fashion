@@ -1,0 +1,50 @@
+{
+ "id": "5-3-27-1",
+ "name": "Grand Open Organza Skirt",
+ "type": "overskirt",
+ "place": "overskirt",
+ "origin": {
+  "outfit": "The Organza Vow",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "overskirt_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 24.899999619
+   },
+   "vertices": 9461,
+   "faces": 8884
+  }
+ ],
+ "cloths": [
+  {
+   "name": "organza",
+   "file": "5-3-27-1_organza.png",
+   "fabric": "s",
+   "colors": [
+    [5, "organza", "ebe5db", "fffefd"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-3-27-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "e5ded2", "fefcf6"],
+    [101, "cloth", "e4c3bb", "fbe6df"],
+    [102, "cloth", "e5ddd2", "fefdf9"],
+    [103, "cloth", "ede6db", "fffffd"]
+   ]
+  }
+ ]
+}

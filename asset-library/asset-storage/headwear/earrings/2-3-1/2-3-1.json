@@ -1,0 +1,56 @@
+{
+ "id": "2-3-1",
+ "name": "Amethyst Court Drops",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "Violet Aristocrat",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 668,
+   "faces": 438
+  }
+ ],
+ "cloths": [
+  {
+   "name": "gold",
+   "file": "2-3-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [8, "gold", "daaf74", "fdcc87"]
+   ]
+  },
+  {
+   "name": "pearls",
+   "file": "2-3-1_pearls.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearls", "f1ddcc", "ffeddb"]
+   ]
+  },
+  {
+   "name": "gems",
+   "file": "2-3-1_gems.png",
+   "fabric": "g",
+   "colors": [
+    [10, "gems", "aa1739", "c11a41"]
+   ]
+  }
+ ]
+}

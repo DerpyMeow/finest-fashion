@@ -1,0 +1,50 @@
+{
+ "id": "3-1-24-1",
+ "name": "Ruffled Openwork Blouse",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "The Olive Promenade",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "blouse",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5493,
+   "faces": 4312
+  }
+ ],
+ "cloths": [
+  {
+   "name": "eyelet",
+   "file": "3-1-24-1_eyelet.png",
+   "fabric": ".",
+   "colors": [
+    [5, "eyelet", "e3d3b5", "f6ebd4"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-24-1_cloths.png",
+   "fabric": "sssl",
+   "colors": [
+    [100, "cloth", "494627", "6f6c45"],
+    [101, "cloth", "ddccaa", "faeed4"],
+    [102, "cloth", "39381e", "716d46"],
+    [103, "leather", "65462e", "79563a"]
+   ]
+  }
+ ]
+}

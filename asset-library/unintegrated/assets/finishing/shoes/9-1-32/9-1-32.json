@@ -1,0 +1,54 @@
+{
+ "id": "9-1-32",
+ "name": "Organza Bridal Heels",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "The Organza Vow",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1608,
+   "faces": 1344
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "9-1-32_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "e5ded2", "fefcf6"],
+    [101, "cloth", "e4c3bb", "fbe6df"],
+    [102, "cloth", "e5ddd2", "fefdf9"],
+    [103, "cloth", "ede6db", "fffffd"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "9-1-32_trims.png",
+   "fabric": "gmgl",
+   "colors": [
+    [100, "gem", "e7dfd5", "ffffff"],
+    [101, "plate", "c5c8d1", "f5f6f7"],
+    [102, "gem", "d4dce8", "ffffff"],
+    [103, "leather", "846548", "9c7857"]
+   ]
+  }
+ ]
+}

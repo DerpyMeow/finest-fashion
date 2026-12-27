@@ -1,0 +1,65 @@
+{
+ "id": "3-5-15",
+ "name": "Gobelin Posy",
+ "type": "ornament",
+ "place": "ornament",
+ "origin": {
+  "outfit": "The Gobelin Column",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "posy",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6041,
+   "faces": 2791
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "3-5-15_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "cfa85a", "f7e3ac"],
+    [101, "gem", "d4e2e4", "ffffff"],
+    [102, "gem", "831e42", "d47697"],
+    [103, "gem", "831e42", "d47697"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "3-5-15_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "582f5f", "7d4e86"],
+    [101, "petal", "7d2840", "ac4763"],
+    [102, "petal", "315b65", "538590"],
+    [103, "petal", "be8482", "f2d0c9"]
+   ]
+  },
+  {
+   "name": "leaves",
+   "file": "3-5-15_leaves.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "8b6f3e", "e1c890"],
+    [101, "petal", "8a6f3d", "e0c790"],
+    [102, "petal", "8c703f", "e2c992"],
+    [103, "petal", "8b703e", "e1c891"]
+   ]
+  }
+ ]
+}

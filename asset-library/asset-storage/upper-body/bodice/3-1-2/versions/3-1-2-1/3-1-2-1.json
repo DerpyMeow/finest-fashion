@@ -1,0 +1,135 @@
+{
+ "id": "3-1-2-1",
+ "name": "Crimson Velvet Court Bodice",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "Crimson Noblewoman",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 13954,
+   "faces": 9243
+  },
+  {
+   "name": "crimson_back",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.189999998,
+    "drag": 0.569999993,
+    "flex": 1.0,
+    "flutter": 0.649999976,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 2484,
+   "faces": 1834
+  },
+  {
+   "name": "crimson_seams",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.189999998,
+    "drag": 0.569999993,
+    "flex": 1.0,
+    "flutter": 0.649999976,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 3066,
+   "faces": 1959
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-2-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fbe0d1", "ffe9db"]
+   ]
+  },
+  {
+   "name": "satin",
+   "file": "3-1-2-1_satin.png",
+   "fabric": "s",
+   "colors": [
+    [2, "satin", "77223d", "ba7278"]
+   ]
+  },
+  {
+   "name": "satin_light",
+   "file": "3-1-2-1_satin_light.png",
+   "fabric": "s",
+   "colors": [
+    [3, "satin_light", "662035", "802b43"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "3-1-2-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [4, "velvet", "471828", "541c30"]
+   ]
+  },
+  {
+   "name": "velvet_dark",
+   "file": "3-1-2-1_velvet_dark.png",
+   "fabric": "v",
+   "colors": [
+    [5, "velvet_dark", "281a23", "33222c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "3-1-2-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [8, "gold", "daaf74", "fdcc87"]
+   ]
+  },
+  {
+   "name": "pearls",
+   "file": "3-1-2-1_pearls.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearls", "f1ddcc", "ffeddb"]
+   ]
+  },
+  {
+   "name": "gems",
+   "file": "3-1-2-1_gems.png",
+   "fabric": "g",
+   "colors": [
+    [10, "gems", "aa1739", "c11a41"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "3-1-2-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [14, "lining", "3d202c", "62363c"]
+   ]
+  }
+ ]
+}

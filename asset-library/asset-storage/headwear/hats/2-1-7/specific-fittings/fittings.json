@@ -1,0 +1,14 @@
+{
+ "asset": "2-1-7",
+ "rules": [],
+ "panels": [
+  {
+   "panel": "clip_waves",
+   "with": ["first hairstyle"]
+  },
+  {
+   "panel": "clip_updo",
+   "without": ["first hairstyle"]
+  }
+ ]
+}

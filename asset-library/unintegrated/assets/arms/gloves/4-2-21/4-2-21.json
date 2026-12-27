@@ -1,0 +1,79 @@
+{
+ "id": "4-2-21",
+ "name": "Chapel Bridal Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "origin": {
+  "outfit": "The Chapel Satin",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "gloves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2074,
+   "faces": 1514
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2074,
+   "faces": 1514
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lace",
+   "file": "4-2-21_lace.png",
+   "fabric": ".",
+   "colors": [
+    [4, "lace", "f8f3ec", "fffffe"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "4-2-21_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "e5ded2", "fefcf6"],
+    [101, "cloth", "ece6db", "fffefc"],
+    [102, "cloth", "e8e1d7", "fffefc"],
+    [103, "cloth", "ede6db", "fffffd"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-2-21_trims.png",
+   "fabric": "gmgl",
+   "colors": [
+    [100, "gem", "e7dfd5", "ffffff"],
+    [101, "plate", "c5c8d1", "f5f6f7"],
+    [102, "gem", "d4dce8", "ffffff"],
+    [103, "leather", "846548", "9c7857"]
+   ]
+  }
+ ]
+}

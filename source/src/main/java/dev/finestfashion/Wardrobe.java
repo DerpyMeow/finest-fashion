@@ -16,10 +16,11 @@ final class Wardrobe {
     static final int GRAND=1, HAIR=2, GLOVES=4, OUTER=8, HAT=16, VEIL=32, FAN=64;
     /** One more optional piece, such as the sash of the Sapphire Aristocrat. */
     static final int EXTRA=128;
-    /** Wide gowns that share their hand poses and the way long hair clears the bustle. */
-    static final Set<String> GOWNS=Set.of("sapphire","porcelain","rosempress","reverie","rosarium","nocturne","verdant","mourning",
-            "maison","olive","ermine","peony","camellia","glacier","gobelin","chapel","swan","organza"),
-        COATS=Set.of("woodland","burgundy","sovereign","frost","blossom"),
+    /** Outfits that rest in asset-library/unintegrated keep their habits here and in Couturier, so they can come back. New ones name theirs in the library.
+     * Wide gowns that share their hand poses and the way long hair clears the bustle. */
+    static final Set<String> GOWNS=Catalog.trait("gown",Set.of("sapphire","porcelain","rosempress","reverie","rosarium","nocturne","verdant","mourning",
+            "maison","olive","ermine","peony","camellia","glacier","gobelin","chapel","swan","organza")),
+        COATS=Catalog.trait("coat",Set.of("woodland","burgundy","sovereign","frost","blossom")),
         /** Rudbeckia wears a style made for the outfit, and her long waves when the hair switch is off. */
         STYLED=Set.of("reverie","verdant","woodland","glacier","chapel");
     static final Events.Press hat=new Events.Press();

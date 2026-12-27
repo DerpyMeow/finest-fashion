@@ -1,0 +1,78 @@
+{
+ "id": "8-2-21",
+ "name": "Sapphire Frost Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Sapphire Frost",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fan",
+   "file": "8-2-21_fan.png",
+   "fabric": ".",
+   "colors": [
+    [8, "fan", "bec3cb", "f1f3f9"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "8-2-21_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "233458", "384b72"],
+    [101, "cloth", "839cc1", "bed0e7"],
+    [102, "cloth", "18223d", "3e4f7a"],
+    [103, "cloth", "5a78a5", "9cb6d9"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-21_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "b9c0cc", "eef0f7"],
+    [101, "gem", "3c6ab7", "a5c4f3"],
+    [102, "plate", "b9c0cc", "eef1f7"],
+    [103, "cloth", "a7b3c8", "e5ecf7"]
+   ]
+  }
+ ]
+}

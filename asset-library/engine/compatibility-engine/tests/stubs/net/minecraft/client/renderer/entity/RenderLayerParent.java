@@ -1,0 +1,1 @@
+package net.minecraft.client.renderer.entity; public interface RenderLayerParent<T,M extends net.minecraft.client.model.EntityModel<T>>{M m_7200_();}

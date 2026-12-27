@@ -4,7 +4,7 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
-/** Names and facts about every preset, for both sides. The components come from library/components.py. */
+/** Names and facts about every preset and asset, for both sides. All of it comes from asset-library, put together by assemble.py. */
 final class Catalog {
     private Catalog(){}
     /** @param hair labels of the two hairstyles, the first worn while the hair switch is on. */
@@ -21,56 +21,83 @@ final class Catalog {
     static final class Entry {final List<Panel> panels=new ArrayList<>();final Map<Integer,Cloth> cloths=new TreeMap<>();}
     private static final Map<String,Card> cards=new LinkedHashMap<>();
     private static final Map<String,Entry> entries=new HashMap<>();
-    private static void card(String id,int person,String title,int defaults,String on,String off,String mood){cards.put(id,new Card(id,person,title,defaults,on,off,mood));}
+    /** An asset of the library where a preset wears it. form: day or grand, bare or gloved, style1 or style0. Only the identity stays for ever, so saved looks name it. */
+    record Asset(String id,String outfit,String slot,String form,String name){}
+    /** A change of place and size that an asset needs beside another asset, a type of assets or in one preset. */
+    record Fitting(String beside,float[] move,float[] size,float[] turn){}
+    /** An outfit or asset that rests, and who takes its place, best first. */
+    record Retired(String id,String title,List<String> heirs){}
+    private static final Map<String,List<Asset>> assets=new LinkedHashMap<>(),worn=new HashMap<>();
+    private static final Map<String,Card> singles=new LinkedHashMap<>();
+    private static final Map<String,List<Fitting>> fittings=new HashMap<>();
+    private static final Map<String,Retired> retired=new HashMap<>();
+    private static final Map<String,Set<String>> traits=new HashMap<>();
+    private static List<String[]> rows(String file,int least){
+        var out=new ArrayList<String[]>();
+        try(var s=Catalog.class.getResourceAsStream("/assets/finest_fashion/wardrobe/"+file)){
+            if(s!=null)for(String l:new String(s.readAllBytes(),StandardCharsets.UTF_8).split("\n")){String[] a=l.split("\\|",-1);if(a.length>=least)out.add(a);}
+        }catch(IOException x){throw new UncheckedIOException(x);}
+        return out;
+    }
+    private static float[] three(String s){String[] a=s.split(" ");return new float[]{Float.parseFloat(a[0]),Float.parseFloat(a[1]),Float.parseFloat(a[2])};}
+    private static void traits(String[] a,int at){String id=a[at==7?0:1];if(a.length>at)for(String t:a[at].split(" "))if(!t.isEmpty())traits.computeIfAbsent(t,k->new HashSet<>()).add(id);}
     static{
-        card("violet",0,"Violet Aristocrat",0,"Long curls","Smooth waves","court");
-        card("crimson",0,"Crimson Noblewoman",6,"Long curls","Smooth waves","court");
-        card("winter",0,"Winter Duchess",30,"Winter waves","Smooth waves","winter");
-        card("rose",0,"Rose Princess",34,"Flaxen waves","Smooth waves","garden");
-        card("emerald",1,"Emerald Heiress",2,"Loose at the front","Tucked back","court");
-        card("celestial",1,"Celestial Duchess",54,"Loose temples","Pinned back","night");
-        card("accused",1,"The Accused Duchess",2,"Loose at the front","Tucked back","day");
-        card("empress",2,"The Crimson Empress",55,"Lacquered updo","Long dark hair","court");
-        card("couturiere",0,"The Rose Couturière",27,"Curls under a hat","Long curls","garden");
-        card("sapphire",4,"Sapphire Aristocrat",183,"Court curls","Long curls","court");
-        card("porcelain",0,"Porcelain Duchess",55,"Long curls","Blossom updo","court");
-        card("rosempress",5,"Rosé Empress",51,"Side tail","Long waves","court");
-        card("reverie",0,"Porcelain Reverie",55,"Pinned curls","Long curls","garden");
-        card("rosarium",1,"Midnight Rosarium",55,"Swept up","Long waves","night");
-        card("nocturne",2,"Nocturne Brocade",55,"Dark updo","Long dark hair","night");
-        card("verdant",0,"Verdant Estate",55,"Soft waves","Long curls","day");
-        card("mourning",4,"Rosewood Mourning",55,"Rolled curls","Long curls","night");
-        card("woodland",0,"Woodland Heiress",62,"Low braid","Long curls","winter");
-        card("burgundy",1,"Imperial Burgundy",62,"Swept up","Long waves","winter");
-        card("sovereign",2,"Winter Sovereign",62,"Dark updo","Long dark hair","winter");
-        card("frost",4,"Sapphire Frost",62,"Rolled curls","Long curls","winter");
-        card("blossom",5,"Winter Blossom",62,"Low twist","Long waves","winter");
-        card("maison",6,"The Maison Ivory",58,"Loose waves","Curled bob","couture");
-        card("olive",4,"The Olive Promenade",42,"Low knot","Long curls","couture");
-        card("ermine",6,"The Ermine Soirée",39,"Curled bob","Loose waves","evening");
-        card("peony",2,"The Peony Satin",47,"Curls piled high","Long dark hair","evening");
-        card("camellia",7,"The Camellia Tweed",46,"Flipped bob","Low knot","couture");
-        card("glacier",0,"The Glacier Muse",47,"Low knot","Long curls","evening");
-        card("gobelin",8,"The Gobelin Column",35,"Set waves","Flipped bob","evening");
-        card("chapel",0,"The Chapel Satin",55,"Long and straight","Long curls","bridal");
-        card("swan",5,"The Swan Vow",171,"Soft low roll","Long waves","bridal");
-        card("organza",8,"The Organza Vow",51,"Flipped bob","Set waves","bridal");
+        // Presets in the order of the wardrobe: id|person|title|switches|hair on|hair off|mood|traits
+        for(String[] a:rows("presets.txt",7)){cards.put(a[0],new Card(a[0],Integer.parseInt(a[1]),a[2],Integer.parseInt(a[3]),a[4],a[5],a[6]));traits(a,7);}
+        // What every preset wears, and assets that belong to none: identity|outfit|place|form|name|traits
+        for(String[] a:rows("assets.txt",5)){
+            var one=new Asset(a[0],a[1],a[2],a[3],a[4]);assets.computeIfAbsent(a[0],k->new ArrayList<>()).add(one);worn.computeIfAbsent(a[1]+"/"+a[2],k->new ArrayList<>()).add(one);
+            if(!cards.containsKey(a[1])&&!OPTIONS.containsKey(a[2]))singles.put(a[1],new Card(a[1],0,a[4],2,a[4],a[4],""));traits(a,5);
+        }
+        for(String[] a:rows("fittings.txt",5))fittings.computeIfAbsent(a[0],k->new ArrayList<>()).add(new Fitting(a[1],three(a[2]),three(a[3]),three(a[4])));
+        for(String[] a:rows("retired.txt",3))retired.put(a[0],new Retired(a[0],a[1],List.of(a[2].split(" "))));
         try(var s=Catalog.class.getResourceAsStream("/assets/finest_fashion/wardrobe/components.txt")){
             Entry e=null;
             if(s!=null)for(String l:new String(s.readAllBytes(),StandardCharsets.UTF_8).split("\n")){
                 String[] a=l.split(" ");
                 if(a[0].equals("sheet"))entries.put(a[1],e=new Entry());
-                else if(a[0].equals("outfit")){entries.put(a[1],e=new Entry());if(!cards.containsKey(a[1]))card(a[1],a[1].equals("obsidian")?3:0,a[1],2,"Style 1","Style 2","court");}
+                else if(a[0].equals("outfit")){entries.put(a[1],e=new Entry());if(!cards.containsKey(a[1])&&!singles.containsKey(a[1]))cards.put(a[1],new Card(a[1],a[1].equals("obsidian")?3:0,a[1],2,"Style 1","Style 2","court"));}
                 else if(a[0].equals("p"))e.panels.add(new Panel(Integer.parseInt(a[1]),a[2],a[3]));
                 else if(a[0].equals("t")){int n=Integer.parseInt(a[1]);e.cloths.put(n,new Cloth(n,a[2],a[3].charAt(0),Integer.parseInt(a[4],16),Integer.parseInt(a[5],16)));}
             }
             // A build with fewer recipes offers fewer looks.
-            if(s!=null)cards.keySet().removeIf(k->!entries.containsKey(k)&&!k.equals("violet")&&!k.equals("crimson"));
+            if(s!=null)cards.keySet().removeIf(k->mixed(k)&&worn.keySet().stream().filter(w->w.startsWith(k+"/")).anyMatch(w->home(k,w.substring(k.length()+1))==null));
         }catch(IOException x){throw new UncheckedIOException(x);}
     }
     static List<String> ids(){return List.copyOf(cards.keySet());}
     static boolean known(String id){return id!=null&&cards.containsKey(id);}
-    static Card card(String id){return cards.get(id);}
+    /** Whether pieces can be taken from here: a preset, or an asset that is worn by none. */
+    static boolean source(String id){return known(id)||id!=null&&singles.containsKey(id);}
+    static boolean single(String id){return singles.containsKey(id);}
+    /** Every preset, then every single asset. */
+    static List<String> sources(){var all=new ArrayList<>(cards.keySet());all.addAll(singles.keySet());return all;}
+    static Card card(String id){Card c=cards.get(id);return c!=null?c:singles.get(id);}
+    /** Whether a source brings something for a place, by the library. */
+    static boolean has(String source,String slot){return worn.containsKey(source+"/"+slot);}
+    /** A preset that was put together from assets has no meshes of its own. This is where one of its places comes from: null if it wears nothing there, the source itself for all others. */
+    static String home(String source,String slot){
+        if(!cards.containsKey(source)||entries.containsKey(source)||source.equals("violet")||source.equals("crimson")||OPTIONS.containsKey(slot))return source;
+        for(var a:worn.getOrDefault(source+"/"+slot,List.of()))for(var b:asset(a.id))if(entries.containsKey(b.outfit)||b.outfit.equals("violet")||b.outfit.equals("crimson"))return b.outfit;
+        return null;
+    }
+    /** Whether a preset is only a list of assets. */
+    static boolean mixed(String id){return cards.containsKey(id)&&!entries.containsKey(id)&&!id.equals("violet")&&!id.equals("crimson");}
+    /** The assets with this identity, one for each source that wears it. */
+    static List<Asset> asset(String id){return assets.getOrDefault(id,List.of());}
+    /** The form of a piece that is worn with these switches, or null. */
+    static Asset asset(String source,String slot,boolean grand,boolean gloved,int style){
+        search:for(var a:worn.getOrDefault(source+"/"+slot,List.of())){
+            for(String f:a.form.split("_"))if(f.equals("day")&&grand||f.equals("grand")&&!grand||f.equals("bare")&&gloved||f.equals("gloved")&&!gloved||f.startsWith("style")&&!f.equals("style"+style))continue search;
+            return a;
+        }
+        return null;
+    }
+    static List<Fitting> fittings(String asset){return fittings.getOrDefault(asset,List.of());}
+    static Retired retired(String id){return id==null?null:retired.get(id);}
+    /** Who brings a place for an outfit that rests. null: nothing like it is left. */
+    static String heir(Retired r,String slot){for(String o:r.heirs)if(source(o)&&has(o,slot))return o;return null;}
+    /** Sources with a habit named in the library, added to those the mod knows by itself. */
+    static Set<String> trait(String name,Set<String> known){var all=new HashSet<>(known);all.addAll(traits.getOrDefault(name,Set.of()));return all;}
     static Entry entry(String id){return entries.getOrDefault(id,new Entry());}
     /** Hairstyles that look different, as outfit and style: the same waves are inherited by many outfits. */
     static String fabric(char letter){

@@ -1,0 +1,56 @@
+{
+ "id": "5-1-1",
+ "name": "Ivory Lace Underskirt",
+ "type": "underskirt",
+ "place": "underskirt",
+ "origin": {
+  "outfit": "Emerald Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "under",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.25,
+    "stiffness": 0.182999998,
+    "drag": 0.610000014,
+    "flex": 0.879999995,
+    "flutter": 0.430000007,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 5244,
+   "faces": 4448
+  }
+ ],
+ "cloths": [
+  {
+   "name": "pool",
+   "file": "5-1-1_pool.png",
+   "fabric": "v",
+   "colors": [
+    [6, "pool", "0f393d", "32645d"]
+   ]
+  },
+  {
+   "name": "night",
+   "file": "5-1-1_night.png",
+   "fabric": "s",
+   "colors": [
+    [7, "night", "16212e", "222d3c"]
+   ]
+  },
+  {
+   "name": "ink",
+   "file": "5-1-1_ink.png",
+   "fabric": "s",
+   "colors": [
+    [10, "ink", "16121e", "221e2c"]
+   ]
+  }
+ ]
+}

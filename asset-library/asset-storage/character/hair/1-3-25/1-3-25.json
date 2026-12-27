@@ -1,0 +1,104 @@
+{
+ "id": "1-3-25",
+ "name": "Black Low Updo for a Hat",
+ "type": "hair",
+ "place": "hair",
+ "origin": {
+  "outfit": "Winter Sovereign",
+  "form": "style1",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "fringe",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4500,
+   "faces": 3892
+  },
+  {
+   "name": "low_cap",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4786,
+   "faces": 4053
+  },
+  {
+   "name": "low_back",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2546,
+   "faces": 2187
+  },
+  {
+   "name": "low_lowroll",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3600,
+   "faces": 3068
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "1-3-25_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "feebe1", "fff3e9"]
+   ]
+  },
+  {
+   "name": "wine",
+   "file": "1-3-25_wine.png",
+   "fabric": "h",
+   "colors": [
+    [2, "wine", "141219", "312d3a"]
+   ]
+  },
+  {
+   "name": "berry",
+   "file": "1-3-25_berry.png",
+   "fabric": "h",
+   "colors": [
+    [3, "berry", "211d26", "3f3949"]
+   ]
+  }
+ ]
+}

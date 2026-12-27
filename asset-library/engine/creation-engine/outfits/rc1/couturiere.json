@@ -1,0 +1,418 @@
+{
+ "id": "couturiere",
+ "tile": 512,
+ "defaults": [
+  "grand",
+  "hair",
+  "outer",
+  "hat"
+ ],
+ "replace": [
+  "body",
+  "left",
+  "right",
+  "skirt",
+  "overskirt",
+  "boots",
+  "fan",
+  "handle"
+ ],
+ "profiles": {
+  "couture": [
+   1.18,
+   0.205,
+   0.6,
+   0.86,
+   0.38
+  ],
+  "sidecurl": [
+   0.88,
+   0.214,
+   0.57,
+   0.66,
+   0.6
+  ],
+  "loose": [
+   0.95,
+   0.155,
+   0.64,
+   1.0,
+   0.7
+  ]
+ },
+ "materials": {
+  "satin": {
+   "kind": "rc_satin",
+   "color": "#ddb6c4"
+  },
+  "corset": {
+   "kind": "rc_corset",
+   "color": "#e0bac7"
+  },
+  "organza": {
+   "kind": "rc_tulle",
+   "color": "#e2bfcb"
+  },
+  "skin": {
+   "kind": "skin",
+   "color": "#ffe8de"
+  },
+  "flax": {
+   "kind": "rc_hair",
+   "color": "#f3dcae"
+  },
+  "honey": {
+   "kind": "rc_hair",
+   "color": "#e2c08c"
+  },
+  "straw": {
+   "kind": "rc_straw",
+   "color": "#f2ebdf"
+  },
+  "bloom": {
+   "kind": "rc_bloom",
+   "color": "#a3aa97"
+  },
+  "silver": {
+   "kind": "rc_silver",
+   "color": "#d3d2dc"
+  },
+  "crystal": {
+   "kind": "rc_crystal",
+   "color": "#d9d8e6"
+  },
+  "fan": {
+   "kind": "rc_fan",
+   "color": "#f8dae2"
+  },
+  "lace": {
+   "kind": "rc_glove",
+   "color": "#f7ece6"
+  },
+  "cloth": {
+   "kind": "rc_cloth",
+   "color": "#cf95a7"
+  },
+  "vine": {
+   "kind": "rc_vine",
+   "color": "#a9a7b3"
+  }
+ },
+ "pieces": [
+  {
+   "id": "knot",
+   "kind": "couturiere",
+   "part": "knot",
+   "bone": "head",
+   "require": [
+    "hat"
+   ]
+  },
+  {
+   "id": "sweep",
+   "kind": "couturiere",
+   "part": "sweep",
+   "bone": "head",
+   "require": [
+    "hat"
+   ]
+  },
+  {
+   "id": "curls",
+   "kind": "couturiere",
+   "part": "curls",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [
+    -2.6,
+    3.3
+   ],
+   "require": [
+    "hat"
+   ]
+  },
+  {
+   "id": "wisps",
+   "kind": "couturiere",
+   "part": "wisps",
+   "bone": "hair",
+   "motion": "loose",
+   "span": [
+    -2.36,
+    2.74
+   ],
+   "require": [
+    "hat"
+   ]
+  },
+  {
+   "id": "millinery",
+   "kind": "couturiere",
+   "part": "hat",
+   "bone": "head",
+   "require": [
+    "hat"
+   ]
+  },
+  {
+   "id": "earrings",
+   "kind": "couturiere",
+   "part": "earrings",
+   "bone": "head",
+   "require": [
+    "outer"
+   ]
+  },
+  {
+   "id": "shoulders",
+   "kind": "couturiere",
+   "part": "shoulders",
+   "bone": "body"
+  },
+  {
+   "id": "corset",
+   "kind": "couturiere",
+   "part": "corset",
+   "bone": "body"
+  },
+  {
+   "id": "necklace",
+   "kind": "couturiere",
+   "part": "necklace",
+   "bone": "body",
+   "require": [
+    "veil"
+   ]
+  },
+  {
+   "id": "left_shoulder",
+   "kind": "couturiere",
+   "part": "shoulder",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "left_arm",
+   "kind": "couturiere",
+   "part": "bare",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "left_sleeve",
+   "kind": "couturiere",
+   "part": "sleeve",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "left_glove",
+   "kind": "couturiere",
+   "part": "glove",
+   "bone": "left",
+   "side": 1,
+   "require": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "right_shoulder",
+   "kind": "couturiere",
+   "part": "shoulder",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "right_arm",
+   "kind": "couturiere",
+   "part": "bare",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "right_sleeve",
+   "kind": "couturiere",
+   "part": "sleeve",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "right_glove",
+   "kind": "couturiere",
+   "part": "glove",
+   "bone": "right",
+   "side": -1,
+   "require": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "under_day",
+   "kind": "couturiere",
+   "part": "under",
+   "bone": "skirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "couture",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "peplum_day",
+   "kind": "couturiere",
+   "part": "peplum",
+   "bone": "overskirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "couture",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "drapery_day",
+   "kind": "couturiere",
+   "part": "drapery",
+   "bone": "overskirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "couture",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "bustle_day",
+   "kind": "couturiere",
+   "part": "bustle",
+   "bone": "overskirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "couture",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "tiers_day",
+   "kind": "couturiere",
+   "part": "tiers",
+   "bone": "overskirt",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "couture",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "under_grand",
+   "kind": "couturiere",
+   "part": "under",
+   "bone": "skirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "couture",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "peplum_grand",
+   "kind": "couturiere",
+   "part": "peplum",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "couture",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "drapery_grand",
+   "kind": "couturiere",
+   "part": "drapery",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "couture",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "bustle_grand",
+   "kind": "couturiere",
+   "part": "bustle",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "couture",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "tiers_grand",
+   "kind": "couturiere",
+   "part": "tiers",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "couture",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "slippers",
+   "kind": "couturiere",
+   "part": "slippers",
+   "bone": "boots"
+  },
+  {
+   "id": "fan",
+   "kind": "couturiere",
+   "part": "fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "couturiere",
+   "part": "handle",
+   "bone": "handle"
+  }
+ ]
+}

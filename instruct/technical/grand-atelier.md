@@ -12,7 +12,7 @@ How the systems of 2.0 fit together and what to change where. Drawing, light and
  "sprint":"gathered","expression":"smile"}
 ```
 
-* Component slots are in `Look.SLOTS`. `library/components.py` sorts every recipe piece into one of them while baking, and stops the build if it can't.
+* Component slots are in `Look.SLOTS`. `asset-library/engine/creation-engine/components.py` sorts every recipe piece into one of them while baking, and stops the build if it can't.
 * `Look.parse` is also the guard. It limits length, values and names, ignores unknown fields, and never runs anything. Raise `Look.VERSION` when the meaning of a field changes, and keep reading the old one.
 * `Trunk` is one player's wardrobe (worn, own looks, adjusted presets, rotation, favorites). `Closet` holds it on the player's side, `Chronicle` with the world. Both can restore the other.
 * `Composer` builds the meshes of a changed look from parts of several outfits. `Dye` recolours atlas tiles. `Fit` keeps hair, mixed layers and armor clear of each other. All of this happens away from the frame, once per change.
@@ -25,7 +25,7 @@ Another player farther away than 5, 10 or 20 blocks (by quality) gets fewer new 
 
 ## Armor
 
-`Gear` reads what is really worn and never changes it. `Armory` shapes the plates round the gown, from the measured bodice, sleeves, skirt and boots. `armor/styles.json` is the cut of each outfit: helmet, visor, crest, chest, shoulders, cuffs, skirt plates, boots, accent and motif. `library/generators/armory.py` draws the materials and trims. Unknown materials use netherite. Elytra and block heads are left to the game.
+`Gear` reads what is really worn and never changes it. `Armory` shapes the plates round the gown, from the measured bodice, sleeves, skirt and boots. `armor/styles.json` is the cut of each outfit: helmet, visor, crest, chest, shoulders, cuffs, skirt plates, boots, accent and motif. `asset-library/engine/creation-engine/generators/armory.py` draws the materials and trims. Unknown materials use netherite. Elytra and block heads are left to the game.
 
 ## Movement
 
@@ -38,7 +38,7 @@ Another player farther away than 5, 10 or 20 blocks (by quality) gets fewer new 
 
 ## Salon
 
-`Salon` is the page and the draft. `Chamber` is the room, with light baked by `library/generators/salon.py`. `Portraits` makes the small pictures once and keeps them in the game folder. `Quill` draws letters with a serif font of the computer. Controls are functions that draw and answer in one call, so a control can't exist without doing something. Every edit goes through the draft and its history. `Vitrine.Stand` is the same salon with a mannequin as its guest.
+`Salon` is the page and the draft. `Chamber` is the room, with light baked by `asset-library/engine/creation-engine/generators/salon.py`. `Portraits` makes the small pictures once and keeps them in the game folder. `Quill` draws letters with a serif font of the computer. Controls are functions that draw and answer in one call, so a control can't exist without doing something. Every edit goes through the draft and its history. `Vitrine.Stand` is the same salon with a mannequin as its guest.
 
 ## Mannequin
 
@@ -57,4 +57,4 @@ Besides the steps in [new-outfit](../workflow/new-outfit.md), add rules in `comp
 
 ## Editing with readable names
 
-`python library/names.py readable` writes the sources with official names to library/build/readable. Edit there, then `python library/names.py srg` checks them and writes them back. `python library/names.py api` refreshes tests/api.jar after the mod uses a new part of the game. All three need an installed Forge 1.20.1. A normal build doesn't.
+`python asset-library/engine/other-engine/names.py readable` writes the sources with official names to asset-library/engine/build/readable. Edit there, then `python asset-library/engine/other-engine/names.py srg` checks them and writes them back. `python asset-library/engine/other-engine/names.py api` refreshes tests/api.jar after the mod uses a new part of the game. All three need an installed Forge 1.20.1. A normal build doesn't.

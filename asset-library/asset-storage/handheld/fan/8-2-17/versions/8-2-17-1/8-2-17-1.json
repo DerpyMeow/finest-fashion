@@ -1,0 +1,74 @@
+{
+ "id": "8-2-17-1",
+ "name": "Antique Lace Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Rosewood Mourning",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "rose",
+   "file": "8-2-17-1_rose.png",
+   "fabric": "s",
+   "colors": [
+    [5, "rose", "b7858b", "e3bcbf"]
+   ]
+  },
+  {
+   "name": "fan",
+   "file": "8-2-17-1_fan.png",
+   "fabric": ".",
+   "colors": [
+    [9, "fan", "835961", "cebec1"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-17-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "8a7a63", "c7b798"],
+    [101, "gem", "742235", "c87c8a"],
+    [102, "gem", "742235", "c97c8a"],
+    [103, "gem", "742235", "c87c8a"]
+   ]
+  }
+ ]
+}

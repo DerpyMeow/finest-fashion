@@ -1,0 +1,71 @@
+{
+ "id": "9-1-4-1",
+ "name": "Blush Satin Slippers",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "Rose Princess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "slippers",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1189,
+   "faces": 848
+  }
+ ],
+ "cloths": [
+  {
+   "name": "silk",
+   "file": "9-1-4-1_silk.png",
+   "fabric": "s",
+   "colors": [
+    [2, "silk", "fff1e9", "fffef9"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "9-1-4-1_lining.png",
+   "fabric": "s",
+   "colors": [
+    [5, "lining", "c97776", "d6807f"]
+   ]
+  },
+  {
+   "name": "petal",
+   "file": "9-1-4-1_petal.png",
+   "fabric": ".",
+   "colors": [
+    [6, "petal", "e69e9d", "fbc9bf"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "9-1-4-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [8, "gold", "c1a16f", "ffeca3"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "9-1-4-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearl", "fdf6e9", "ffffff"]
+   ]
+  }
+ ]
+}

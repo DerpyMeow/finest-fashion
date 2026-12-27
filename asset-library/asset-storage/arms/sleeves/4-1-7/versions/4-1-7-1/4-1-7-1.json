@@ -1,0 +1,127 @@
+{
+ "id": "4-1-7-1",
+ "name": "Blush Petal Sleeves with Gloves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Rose Princess",
+  "form": "gloved",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "left_gloved",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6678,
+   "faces": 5516
+  },
+  {
+   "name": "right_gloved",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6678,
+   "faces": 5516
+  }
+ ],
+ "cloths": [
+  {
+   "name": "blush",
+   "file": "4-1-7-1_blush.png",
+   "fabric": "t",
+   "colors": [
+    [0, "blush", "f7d0ca", "fee9e0"]
+   ]
+  },
+  {
+   "name": "ivory",
+   "file": "4-1-7-1_ivory.png",
+   "fabric": "t",
+   "colors": [
+    [1, "ivory", "fff7e9", "fffffd"]
+   ]
+  },
+  {
+   "name": "silk",
+   "file": "4-1-7-1_silk.png",
+   "fabric": "s",
+   "colors": [
+    [2, "silk", "fff1e9", "fffef9"]
+   ]
+  },
+  {
+   "name": "corset",
+   "file": "4-1-7-1_corset.png",
+   "fabric": "t",
+   "colors": [
+    [3, "corset", "f3d6cf", "fef5e9"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "4-1-7-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [4, "ribbon", "df8f8a", "ee9994"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "4-1-7-1_lining.png",
+   "fabric": "s",
+   "colors": [
+    [5, "lining", "c97776", "d6807f"]
+   ]
+  },
+  {
+   "name": "petal",
+   "file": "4-1-7-1_petal.png",
+   "fabric": ".",
+   "colors": [
+    [6, "petal", "e69e9d", "fbc9bf"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "4-1-7-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [8, "gold", "c1a16f", "ffeca3"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "4-1-7-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearl", "fdf6e9", "ffffff"]
+   ]
+  },
+  {
+   "name": "skin",
+   "file": "4-1-7-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [11, "skin", "fee8de", "ffefe5"]
+   ]
+  }
+ ]
+}

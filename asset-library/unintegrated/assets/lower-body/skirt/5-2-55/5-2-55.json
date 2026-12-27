@@ -1,0 +1,62 @@
+{
+ "id": "5-2-55",
+ "name": "Silver-White Beaded Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "The Swan Vow",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "skirt_day",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.549999952,
+    "stiffness": 0.300000012,
+    "drag": 0.639999986,
+    "flex": 0.400000006,
+    "flutter": 0.119999997,
+    "start": 9.800000191,
+    "end": 24.899999619
+   },
+   "vertices": 25521,
+   "faces": 16525
+  }
+ ],
+ "cloths": [
+  {
+   "name": "baroque",
+   "file": "5-2-55_baroque.png",
+   "fabric": "s",
+   "colors": [
+    [4, "baroque", "ede6da", "faf7f0"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-55_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "e5ded2", "fefcf6"],
+    [101, "cloth", "ece6db", "fffefc"],
+    [102, "cloth", "e8e1d7", "fffefc"],
+    [103, "cloth", "ede6db", "fffffd"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-2-55_trims.png",
+   "fabric": "gmgl",
+   "colors": [
+    [100, "gem", "e7dfd5", "ffffff"],
+    [101, "plate", "c5c8d1", "f5f6f7"],
+    [102, "gem", "d4dce8", "ffffff"],
+    [103, "leather", "846548", "9c7857"]
+   ]
+  }
+ ]
+}

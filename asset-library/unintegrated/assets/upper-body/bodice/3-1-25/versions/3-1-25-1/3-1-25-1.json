@@ -1,0 +1,85 @@
+{
+ "id": "3-1-25-1",
+ "name": "Pearl-Hung White Corset",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "The Ermine Soirée",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 19548,
+   "faces": 13565
+  },
+  {
+   "name": "skin",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-25-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fae0d2", "ffe8da"]
+   ]
+  },
+  {
+   "name": "net",
+   "file": "3-1-25-1_net.png",
+   "fabric": "g",
+   "colors": [
+    [6, "net", "e6dfd1", "fdfcfb"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-25-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "e9e0d1", "fffdf5"],
+    [101, "cloth", "e5cab8", "fce9db"],
+    [102, "cloth", "eae3d6", "fffefc"],
+    [103, "cloth", "ece5d8", "fffffc"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-25-1_trims.png",
+   "fabric": "gmgl",
+   "colors": [
+    [100, "gem", "e7dfd5", "ffffff"],
+    [101, "plate", "c5c8d1", "f5f6f7"],
+    [102, "gem", "d4dce8", "ffffff"],
+    [103, "leather", "846548", "9c7857"]
+   ]
+  }
+ ]
+}

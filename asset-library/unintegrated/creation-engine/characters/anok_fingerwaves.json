@@ -1,0 +1,7 @@
+{
+ "materials":{"wave":{"kind":"an_wave","color":"#22150f"}},
+ "pieces":[
+  {"id":"fingerwaves","kind":"anok","part":"fingerwaves","bone":"head"},
+  {"id":"babyhairs","kind":"anok","part":"babyhairs","bone":"head"}
+ ]
+}

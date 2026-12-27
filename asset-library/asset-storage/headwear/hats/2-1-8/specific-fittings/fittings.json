@@ -1,0 +1,14 @@
+{
+ "asset": "2-1-8",
+ "rules": [],
+ "panels": [
+  {
+   "panel": "bow_tail",
+   "with": ["first hairstyle"]
+  },
+  {
+   "panel": "bow_loose",
+   "without": ["first hairstyle"]
+  }
+ ]
+}

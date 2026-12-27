@@ -1,0 +1,348 @@
+{
+ "id": "camellia",
+ "character": "amara",
+ "tile": 512,
+ "defaults": [
+  "hair",
+  "gloves",
+  "outer",
+  "veil"
+ ],
+ "replace": [
+  "body",
+  "left",
+  "right",
+  "skirt",
+  "overskirt",
+  "boots",
+  "fan",
+  "handle"
+ ],
+ "profiles": {
+  "loose": [
+   0.95,
+   0.155,
+   0.64,
+   1.0,
+   0.7
+  ],
+  "sidecurl": [
+   0.88,
+   0.214,
+   0.57,
+   0.66,
+   0.6
+  ],
+  "guipure": [
+   0.85,
+   0.21,
+   0.6,
+   0.85,
+   0.55
+  ],
+  "close": [
+   1.55,
+   0.3,
+   0.64,
+   0.4,
+   0.12
+  ],
+  "gala": [
+   1.18,
+   0.205,
+   0.6,
+   0.86,
+   0.34
+  ],
+  "ribbonfall": [
+   1.1,
+   0.19,
+   0.62,
+   0.9,
+   0.4
+  ],
+  "heavy": [
+   1.62,
+   0.25,
+   0.66,
+   0.62,
+   0.16
+  ],
+  "veil": [
+   0.55,
+   0.1,
+   0.66,
+   1.2,
+   0.9
+  ]
+ },
+ "materials": {
+  "check": {
+   "kind": "md_tweed",
+   "style": "check",
+   "color": "#fbfaf5",
+   "deep": "#93a7c6",
+   "lit": "#ffffff",
+   "accent": "#6fa6e0",
+   "petal": "#eec3d0",
+   "count": 24
+  },
+  "knit": {
+   "kind": "md_knit",
+   "color": "#fbf8f1",
+   "deep": "#cbc4b8"
+  },
+  "fan": {
+   "kind": "at_art_fan",
+   "color": "#f7f5ee",
+   "deep": "#cfd3dc",
+   "lit": "#ffffff",
+   "accent": "#16141a",
+   "petal": "#8db9ea"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#e9e8e6",
+     "deep": "#b0b2ba",
+     "lit": "#fdfdfb",
+     "shadow": "#9a9ca6"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#f8f5ee",
+     "deep": "#c9c5bb",
+     "lit": "#ffffff",
+     "shadow": "#b5b0a5"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#a9c4e6",
+     "deep": "#7d9cc6",
+     "lit": "#e2eefb",
+     "shadow": "#6d8bb4"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#1b181d",
+     "deep": "#060507",
+     "lit": "#57525c",
+     "shadow": "#020202"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#cfa85a",
+     "deep": "#6d4d1e",
+     "lit": "#ffeebc"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ebe0",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_leather",
+     "color": "#8d6b4c",
+     "lit": "#c9a27c"
+    },
+    {
+     "kind": "at_leather",
+     "color": "#17141a",
+     "lit": "#625d6b"
+    }
+   ]
+  },
+  "leathers": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_leather",
+     "color": "#f6f2ea",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_leather",
+     "color": "#f1ebdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#fbf7ee",
+     "deep": "#cfc6b8",
+     "lit": "#ffffff",
+     "accent": "#e8e0d0"
+    }
+   ]
+  },
+  "spare0": {
+   "kind": "at_cloth",
+   "color": "#808080",
+   "deep": "#404040",
+   "lit": "#c0c0c0",
+   "shadow": "#303030"
+  },
+  "spare1": {
+   "kind": "at_cloth",
+   "color": "#808080",
+   "deep": "#404040",
+   "lit": "#c0c0c0",
+   "shadow": "#303030"
+  },
+  "spare2": {
+   "kind": "at_cloth",
+   "color": "#808080",
+   "deep": "#404040",
+   "lit": "#c0c0c0",
+   "shadow": "#303030"
+  },
+  "spare3": {
+   "kind": "at_cloth",
+   "color": "#808080",
+   "deep": "#404040",
+   "lit": "#c0c0c0",
+   "shadow": "#303030"
+  },
+  "spare4": {
+   "kind": "at_cloth",
+   "color": "#808080",
+   "deep": "#404040",
+   "lit": "#c0c0c0",
+   "shadow": "#303030"
+  }
+ },
+ "pieces": [
+  {
+   "id": "bodice",
+   "kind": "suits",
+   "part": "camellia_top",
+   "bone": "body"
+  },
+  {
+   "id": "ribbons",
+   "kind": "suits",
+   "part": "camellia_bow",
+   "bone": "body"
+  },
+  {
+   "id": "jacket",
+   "kind": "suits",
+   "part": "camellia_jacket",
+   "bone": "body",
+   "require": [
+    "outer"
+   ]
+  },
+  {
+   "id": "left_jacket",
+   "kind": "suits",
+   "part": "camellia_sleeve",
+   "bone": "left",
+   "side": 1,
+   "require": [
+    "outer"
+   ]
+  },
+  {
+   "id": "right_jacket",
+   "kind": "suits",
+   "part": "camellia_sleeve",
+   "bone": "right",
+   "side": -1,
+   "require": [
+    "outer"
+   ]
+  },
+  {
+   "id": "left_bare",
+   "kind": "suits",
+   "part": "arm",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "right_bare",
+   "kind": "suits",
+   "part": "arm",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "left_glove",
+   "kind": "suits",
+   "part": "camellia_glove",
+   "bone": "left",
+   "side": 1,
+   "require": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "right_glove",
+   "kind": "suits",
+   "part": "camellia_glove",
+   "bone": "right",
+   "side": -1,
+   "require": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "skirt",
+   "kind": "suits",
+   "part": "camellia_skirt",
+   "bone": "skirt",
+   "motion": "close",
+   "span": [
+    10.0,
+    20.0
+   ]
+  },
+  {
+   "id": "belt_hips",
+   "kind": "suits",
+   "part": "camellia_belt",
+   "bone": "skirt",
+   "motion": "close",
+   "span": [
+    10.0,
+    20.0
+   ]
+  },
+  {
+   "id": "earrings",
+   "kind": "suits",
+   "part": "camellia_earrings",
+   "bone": "head",
+   "require": [
+    "veil"
+   ]
+  },
+  {
+   "id": "shoes",
+   "kind": "suits",
+   "part": "camellia_shoes",
+   "bone": "boots"
+  },
+  {
+   "id": "fan",
+   "kind": "suits",
+   "part": "camellia_fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "suits",
+   "part": "camellia_handle",
+   "bone": "handle"
+  }
+ ],
+ "budget": 84000,
+ "grid": true
+}

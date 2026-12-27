@@ -1,0 +1,64 @@
+{
+ "id": "5-1-22",
+ "name": "Pleated Ivory Estate Front",
+ "type": "underskirt",
+ "place": "underskirt",
+ "origin": {
+  "outfit": "Verdant Estate",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "under_day",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 748,
+   "faces": 640
+  },
+  {
+   "name": "front_day",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 3370,
+   "faces": 2930
+  }
+ ],
+ "cloths": [
+  {
+   "name": "white",
+   "file": "5-1-22_white.png",
+   "fabric": "s",
+   "colors": [
+    [4, "white", "ded9cf", "fcf9f1"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "5-1-22_lace.png",
+   "fabric": ".",
+   "colors": [
+    [10, "lace", "d6cfc1", "f9f3e9"]
+   ]
+  }
+ ]
+}

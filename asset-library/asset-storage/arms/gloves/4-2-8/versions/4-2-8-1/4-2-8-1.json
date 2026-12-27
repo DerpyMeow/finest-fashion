@@ -1,0 +1,67 @@
+{
+ "id": "4-2-8-1",
+ "name": "Black Rosarium Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "origin": {
+  "outfit": "Midnight Rosarium",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "gloves",
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1084,
+   "faces": 936
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1084,
+   "faces": 936
+  }
+ ],
+ "cloths": [
+  {
+   "name": "jet",
+   "file": "4-2-8-1_jet.png",
+   "fabric": "s",
+   "colors": [
+    [11, "jet", "1e1e26", "4a4a58"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "4-2-8-1_cloths.png",
+   "fabric": "l",
+   "colors": [
+    [100, "leather", "1c1b22", "2e2d35"],
+    [101, "leather", "1c1b22", "2e2d35"],
+    [102, "leather", "1c1b22", "2e2d35"],
+    [103, "leather", "1c1b22", "2e2d35"]
+   ]
+  }
+ ]
+}

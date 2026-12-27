@@ -1,0 +1,1 @@
+package net.minecraft.client.renderer; public class ShaderInstance{public ShaderInstance(net.minecraft.server.packs.resources.ResourceProvider p,net.minecraft.resources.ResourceLocation l,com.mojang.blaze3d.vertex.VertexFormat f)throws java.io.IOException{}}

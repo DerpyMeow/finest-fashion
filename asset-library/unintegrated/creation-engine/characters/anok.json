@@ -1,0 +1,23 @@
+{
+ "replace":["face","head","fringe","hair"],
+ "hair":["scalp","wave","curl"],
+ "profiles":{},
+ "materials":{
+   "portrait":{"kind":"an_face","color":"#69402c"},
+   "skin":{"kind":"an_skin","color":"#69402c"},
+   "scalp":{"kind":"an_scalp","color":"#120b09"},
+   "wave":{"kind":"an_wave","color":"#22150f"},
+   "curl":{"kind":"an_curl","color":"#1f130e"},
+   "blink":{"kind":"an_blink","color":"#69402c"}
+ },
+ "pieces":[
+  {"id":"face","kind":"anok","part":"face","bone":"face"},
+  {"id":"head","kind":"anok","part":"head","bone":"head"},
+  {"id":"neck","kind":"anok","part":"neck","bone":"body"},
+  {"id":"throat","kind":"anok","part":"neck","section":"throat","bone":"hood"},
+  {"id":"left_shoulder","kind":"anok","part":"shoulder","bone":"left","side":1},
+  {"id":"right_shoulder","kind":"anok","part":"shoulder","bone":"right","side":-1},
+  {"id":"left_bare","kind":"anok","part":"forearm","bone":"left","side":1,"exclude":["gloves"]},
+  {"id":"right_bare","kind":"anok","part":"forearm","bone":"right","side":-1,"exclude":["gloves"]}
+ ]
+}

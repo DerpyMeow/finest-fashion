@@ -1,0 +1,72 @@
+{
+ "id": "8-1-1-1",
+ "name": "Trial Rope and Wrist Wraps",
+ "type": "handpiece",
+ "place": "handpiece",
+ "origin": {
+  "outfit": "The Accused Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "panels": [
+  {
+   "name": "left_wrap",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 791,
+   "faces": 672
+  },
+  {
+   "name": "right_wrap",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 791,
+   "faces": 672
+  },
+  {
+   "name": "rope",
+   "bone": "rope",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 260,
+   "faces": 216
+  }
+ ],
+ "cloths": [
+  {
+   "name": "rope",
+   "file": "8-1-1-1_rope.png",
+   "fabric": ".",
+   "colors": [
+    [12, "rope", "6f4c54", "976873"]
+   ]
+  }
+ ]
+}

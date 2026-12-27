@@ -1,0 +1,154 @@
+{
+ "id": "4-1-23-1",
+ "name": "Red-Piped Coat Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Winter Sovereign",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "left_shoulder",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_bare",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2249,
+   "faces": 1808
+  },
+  {
+   "name": "right_shoulder",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_bare",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2255,
+   "faces": 1808
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-23-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "feebe1", "fff3e9"]
+   ]
+  },
+  {
+   "name": "wool",
+   "file": "4-1-23-1_wool.png",
+   "fabric": ".",
+   "colors": [
+    [4, "wool", "222128", "565563"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "4-1-23-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "18171b", "38373f"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "4-1-23-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "1d1b20", "2f2d34"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "4-1-23-1_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "18171b", "2a292f"],
+    [101, "cloth", "731020", "b33b4f"],
+    [102, "cloth", "16151a", "3b3a44"],
+    [103, "cloth", "751121", "b53d51"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "3-5-13-1",
+ "name": "Promenade Posy",
+ "type": "ornament",
+ "place": "ornament",
+ "origin": {
+  "outfit": "The Olive Promenade",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "posy",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1602,
+   "faces": 1318
+  }
+ ],
+ "cloths": [
+  {
+   "name": "chiffon",
+   "file": "3-5-13-1_chiffon.png",
+   "fabric": "s",
+   "colors": [
+    [6, "chiffon", "e8dac0", "fef9eb"]
+   ]
+  }
+ ]
+}

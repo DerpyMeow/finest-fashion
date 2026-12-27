@@ -1,0 +1,51 @@
+{
+ "outfit": "winter",
+ "recipe": "outfits/vv2/winter.json",
+ "tile": 512,
+ "grid": false,
+ "pieces": [
+  {
+   "id": "court",
+   "kind": "winter",
+   "part": "bodice",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "brocade": {
+   "kind": "vv_damask",
+   "color": "#697aa2",
+   "accent": "#b0bbd5"
+  },
+  "ivory": {
+   "kind": "vv_snow",
+   "color": "#fbf6ee",
+   "accent": "#c9c6c3"
+  },
+  "silver": {
+   "kind": "silver",
+   "color": "#c2c9da"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f8f7f2"
+  },
+  "navy": {
+   "kind": "satin",
+   "color": "#2c3659"
+  },
+  "ice": {
+   "kind": "gem",
+   "color": "#65a2d8"
+  },
+  "skin": {
+   "kind": "skin",
+   "color": "#fbe7df"
+  }
+ },
+ "profiles": {
+  "snow": [1.34, 0.185, 0.6, 0.9, 0.41],
+  "mantle": [1.44, 0.19, 0.61, 0.53, 0.39],
+  "locks": [0.95, 0.207, 0.63, 0.88, 0.69]
+ }
+}

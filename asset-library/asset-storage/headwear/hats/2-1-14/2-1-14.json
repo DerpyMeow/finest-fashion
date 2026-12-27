@@ -1,0 +1,81 @@
+{
+ "id": "2-1-14",
+ "name": "Brown Fur Cap",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "Woodland Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "hat",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4068,
+   "faces": 2849
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fur",
+   "file": "2-1-14_fur.png",
+   "fabric": "u",
+   "colors": [
+    [4, "fur", "6c4831", "977152"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "2-1-14_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [5, "tuft", "734e36", "8a6649"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "2-1-14_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "644630", "795940"],
+    [101, "cloth", "865935", "bd8f64"],
+    [102, "cloth", "322118", "5a4233"],
+    [103, "cloth", "755735", "af8d65"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-14_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "a07c44", "d7b77e"],
+    [101, "gem", "83461d", "d4955d"],
+    [102, "plate", "94652f", "ce9f5f"],
+    [103, "cloth", "865e2f", "c2955a"]
+   ]
+  },
+  {
+   "name": "cuts",
+   "file": "2-1-14_cuts.png",
+   "fabric": "u",
+   "colors": [
+    [100, "feather", "845e37", "bb9261"],
+    [101, "feather", "845e37", "ac8355"],
+    [102, "feather", "845e37", "bb9261"],
+    [103, "feather", "845e37", "ac8354"]
+   ]
+  }
+ ]
+}

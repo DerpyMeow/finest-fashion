@@ -1,0 +1,158 @@
+{
+ "id": "4-1-18",
+ "name": "Gathered Damask Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Nocturne Brocade",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_shoulder",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_bare",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3361,
+   "faces": 2854
+  },
+  {
+   "name": "right_shoulder",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_bare",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3361,
+   "faces": 2854
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-18_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "feebe1", "fff3e9"]
+   ]
+  },
+  {
+   "name": "satin",
+   "file": "4-1-18_satin.png",
+   "fabric": "s",
+   "colors": [
+    [4, "satin", "262732", "727589"]
+   ]
+  },
+  {
+   "name": "damask",
+   "file": "4-1-18_damask.png",
+   "fabric": "t",
+   "colors": [
+    [5, "damask", "393940", "adadb6"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "4-1-18_cloths.png",
+   "fabric": "lv.u",
+   "colors": [
+    [100, "leather", "1a1a20", "2c2c34"],
+    [101, "velvet", "18181e", "3f3f48"],
+    [102, "lace", "202027", "575762"],
+    [103, "feather", "23232a", "3e3e48"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-18_trims.png",
+   "fabric": "mg..",
+   "colors": [
+    [100, "plate", "8c8d97", "d6d7de"],
+    [101, "gem", "14141a", "6d6e7e"],
+    [102, "petal", "252a2c", "50505e"],
+    [103, "petal", "252a2c", "50505d"]
+   ]
+  }
+ ]
+}

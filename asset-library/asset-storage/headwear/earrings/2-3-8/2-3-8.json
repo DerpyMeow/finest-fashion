@@ -1,0 +1,55 @@
+{
+ "id": "2-3-8",
+ "name": "Rosé Heart Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "Rosé Empress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "version": 1,
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 588,
+   "faces": 278
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-8_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "plate", "c58f9f", "eecdd4"],
+    [101, "plate", "c7b5a2", "f6e9d3"],
+    [102, "gem", "e5dad7", "ffffff"],
+    [103, "gem", "cb7990", "fbceda"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "2-3-8_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "ab978f", "f2ced6"],
+    [101, "petal", "c4b2aa", "fdfaf8"],
+    [102, "petal", "c7b5ad", "fefbf9"],
+    [103, "petal", "c4b3aa", "fdfaf9"]
+   ]
+  }
+ ]
+}

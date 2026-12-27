@@ -1,0 +1,61 @@
+{
+ "id": "3-2-4-1",
+ "name": "Antique Lace Collar",
+ "type": "collar",
+ "place": "collar",
+ "origin": {
+  "outfit": "Rosewood Mourning",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "collar",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1692,
+   "faces": 1304
+  }
+ ],
+ "cloths": [
+  {
+   "name": "point",
+   "file": "3-2-4-1_point.png",
+   "fabric": ".",
+   "colors": [
+    [7, "point", "9a8875", "c8b6a1"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-2-4-1_cloths.png",
+   "fabric": "slvv",
+   "colors": [
+    [100, "cloth", "181b24", "444a5b"],
+    [101, "leather", "c0b5ab", "ddd1c6"],
+    [102, "velvet", "212533", "4d576c"],
+    [103, "velvet", "212633", "4d576c"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-2-4-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "8a7a63", "c7b798"],
+    [101, "gem", "742235", "c87c8a"],
+    [102, "gem", "742235", "c97c8a"],
+    [103, "gem", "742235", "c87c8a"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "4-2-12",
+ "name": "Woodland Leather Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "origin": {
+  "outfit": "Woodland Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "gloves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 623,
+   "faces": 556
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 623,
+   "faces": 556
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "4-2-12_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "644630", "795940"],
+    [101, "cloth", "865935", "bd8f64"],
+    [102, "cloth", "322118", "5a4233"],
+    [103, "cloth", "755735", "af8d65"]
+   ]
+  }
+ ]
+}

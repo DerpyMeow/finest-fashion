@@ -1,0 +1,128 @@
+{
+ "outfit": "blossom",
+ "recipe": "outfits/cw1/blossom.json",
+ "character": "rosalie_winter",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "bonnet_ties",
+   "kind": "winterwear",
+   "part": "ties",
+   "bone": "head",
+   "first": "blossom",
+   "require": ["hat"]
+  },
+  {
+   "id": "hat",
+   "kind": "winterwear",
+   "part": "hat",
+   "bone": "head",
+   "first": "blossom",
+   "require": ["hat"]
+  }
+ ],
+ "materials": {
+  "wool": {
+   "kind": "nd_wool",
+   "color": "#bf8088",
+   "deep": "#7c4852",
+   "lit": "#e8bcc0",
+   "shadow": "#643842"
+  },
+  "fur": {
+   "kind": "nd_fur",
+   "color": "#efe3cf",
+   "deep": "#b8a488",
+   "lit": "#fffaf0"
+  },
+  "tuft": {
+   "kind": "nd_tuft_vine",
+   "color": "#efe3cf",
+   "deep": "#b8a488",
+   "lit": "#fffaf0"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_leather",
+     "color": "#efe6d8",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#efe0cf",
+     "deep": "#b7a08d",
+     "lit": "#fffaf0"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#8b525c",
+     "deep": "#4d2a32",
+     "lit": "#c08a93"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#dd9aa5",
+     "deep": "#99586a",
+     "lit": "#f8d3d6"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#d2ad82",
+     "deep": "#8b6642",
+     "lit": "#faeacb"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#d9768a",
+     "lit": "#ffe1e6"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f2ebe2",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#f0e2d0",
+     "deep": "#b8a48e",
+     "lit": "#fffaf0"
+    }
+   ]
+  },
+  "petals": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_petal",
+     "color": "#e3a0aa",
+     "deep": "#a95f70",
+     "lit": "#fbdadb",
+     "accent": "#8a9468"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#f4e8da",
+     "deep": "#cbb39d",
+     "lit": "#fffcf4",
+     "accent": "#8a9468"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.0, 0.7],
+  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6],
+  "guipure": [0.85, 0.21, 0.6, 0.85, 0.55],
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34],
+  "ribbonfall": [1.1, 0.19, 0.62, 0.9, 0.4],
+  "heavy": [1.62, 0.25, 0.66, 0.62, 0.16]
+ }
+}

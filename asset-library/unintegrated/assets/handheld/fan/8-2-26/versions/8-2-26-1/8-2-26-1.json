@@ -1,0 +1,77 @@
+{
+ "id": "8-2-26-1",
+ "name": "Peony Satin Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "The Peony Satin",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fan",
+   "file": "8-2-26-1_fan.png",
+   "fabric": ".",
+   "colors": [
+    [8, "fan", "d8bec3", "f8e2e6"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "8-2-26-1_cloths.png",
+   "fabric": "sssl",
+   "colors": [
+    [100, "cloth", "db9ea7", "f7d0d5"],
+    [101, "cloth", "e7aeb7", "fde7ea"],
+    [102, "cloth", "e8afb7", "fee6e9"],
+    [103, "leather", "82574e", "996c61"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-26-1_trims.png",
+   "fabric": "gmgg",
+   "colors": [
+    [100, "gem", "e7dfd5", "ffffff"],
+    [101, "plate", "c5c8d1", "f5f6f7"],
+    [102, "gem", "e5d7de", "ffffff"],
+    [103, "gem", "e5d7de", "ffffff"]
+   ]
+  }
+ ]
+}

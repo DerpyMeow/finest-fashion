@@ -1,0 +1,38 @@
+{
+ "outfit": "rose",
+ "recipe": "outfits/vv3/rose.json",
+ "tile": 512,
+ "grid": false,
+ "pieces": [
+  {
+   "id": "sash",
+   "kind": "rose",
+   "part": "sash",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "blush": {
+   "kind": "rose_skirt",
+   "color": "#f1cbc6"
+  },
+  "ribbon": {
+   "kind": "rose_silk",
+   "color": "#de8f8a"
+  },
+  "lining": {
+   "kind": "rose_silk",
+   "color": "#c87776"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#fff6e9"
+  }
+ },
+ "profiles": {
+  "taffeta": [1.12, 0.19, 0.63, 0.97, 0.61],
+  "tulle": [0.74, 0.147, 0.65, 1.02, 0.84],
+  "ringlets": [0.95, 0.204, 0.58, 0.88, 0.68],
+  "streamers": [0.83, 0.235, 0.55, 0.89, 0.69]
+ }
+}

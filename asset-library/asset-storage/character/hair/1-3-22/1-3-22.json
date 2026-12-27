@@ -1,0 +1,120 @@
+{
+ "id": "1-3-22",
+ "name": "Dark Rolled Curls",
+ "type": "hair",
+ "place": "hair",
+ "origin": {
+  "outfit": "Rosewood Mourning",
+  "form": "style1",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "bangs",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4626,
+   "faces": 4014
+  },
+  {
+   "name": "scalp",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 11009,
+   "faces": 9505
+  },
+  {
+   "name": "lowroll",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3276,
+   "faces": 2796
+  },
+  {
+   "name": "nape_curls",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -2.400000095,
+    "end": 3.200000048
+   },
+   "vertices": 1100,
+   "faces": 960
+  },
+  {
+   "name": "temple_curls",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -2.599999905,
+    "end": 2.599999905
+   },
+   "vertices": 704,
+   "faces": 620
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "1-3-22_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "wine",
+   "file": "1-3-22_wine.png",
+   "fabric": "h",
+   "colors": [
+    [2, "wine", "1a1920", "2d2c36"]
+   ]
+  },
+  {
+   "name": "berry",
+   "file": "1-3-22_berry.png",
+   "fabric": "h",
+   "colors": [
+    [3, "berry", "28262f", "42424e"]
+   ]
+  }
+ ]
+}

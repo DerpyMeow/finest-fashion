@@ -1,0 +1,105 @@
+{
+ "id": "2-1-18-1",
+ "name": "Ribboned Rose Bonnet",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "Winter Blossom",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "panels": [
+  {
+   "name": "bonnet_ties",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 975,
+   "faces": 724
+  },
+  {
+   "name": "hat",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6700,
+   "faces": 5175
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wool",
+   "file": "2-1-18-1_wool.png",
+   "fabric": ".",
+   "colors": [
+    [4, "wool", "b67a82", "e5b6ba"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "2-1-18-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "eee2ce", "f9f1e4"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "2-1-18-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "f0e5d2", "f6edde"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "2-1-18-1_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "ddd5c9", "fdf5e7"],
+    [101, "cloth", "e5d5c5", "fef8ed"],
+    [102, "cloth", "854f59", "bb858e"],
+    [103, "cloth", "d4939f", "f7ced2"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-18-1_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "plate", "d2ad82", "f3e0bf"],
+    [101, "gem", "ce7183", "fdc2cd"],
+    [102, "gem", "e6dfd7", "ffffff"],
+    [103, "cloth", "e8dac8", "fffaee"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "2-1-18-1_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "9b8772", "f6cdd0"],
+    [101, "petal", "aba786", "fef8ee"],
+    [102, "petal", "b1ac8c", "fef9f0"],
+    [103, "petal", "ada888", "fef9ef"]
+   ]
+  }
+ ]
+}

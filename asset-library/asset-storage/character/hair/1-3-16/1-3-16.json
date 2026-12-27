@@ -1,0 +1,120 @@
+{
+ "id": "1-3-16",
+ "name": "Pink Side Ponytail",
+ "type": "hair",
+ "place": "hair",
+ "origin": {
+  "outfit": "Rosé Empress",
+  "form": "style1",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "bangs",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4332,
+   "faces": 3732
+  },
+  {
+   "name": "framing",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -3.200000048,
+    "end": 3.200000048
+   },
+   "vertices": 1836,
+   "faces": 1584
+  },
+  {
+   "name": "heart",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 468,
+   "faces": 400
+  },
+  {
+   "name": "gathered",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 9719,
+   "faces": 8315
+  },
+  {
+   "name": "tail",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -6.5,
+    "end": 11.5
+   },
+   "vertices": 3680,
+   "faces": 3240
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "1-3-16_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee9df", "fff1e7"]
+   ]
+  },
+  {
+   "name": "wine",
+   "file": "1-3-16_wine.png",
+   "fabric": "h",
+   "colors": [
+    [2, "wine", "da9db1", "ebb9c9"]
+   ]
+  },
+  {
+   "name": "berry",
+   "file": "1-3-16_berry.png",
+   "fabric": "h",
+   "colors": [
+    [3, "berry", "eab6c6", "f6d1db"]
+   ]
+  }
+ ]
+}

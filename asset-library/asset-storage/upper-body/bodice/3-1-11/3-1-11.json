@@ -1,0 +1,99 @@
+{
+ "id": "3-1-11",
+ "name": "Ivory Brocade Corset",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "Porcelain Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7504,
+   "faces": 5970
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "3-1-11_satin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "satin", "e1ded5", "fdfbf4"]
+   ]
+  },
+  {
+   "name": "aqua",
+   "file": "3-1-11_aqua.png",
+   "fabric": "s",
+   "colors": [
+    [1, "aqua", "98c0cf", "d3eaf0"]
+   ]
+  },
+  {
+   "name": "brocade",
+   "file": "3-1-11_brocade.png",
+   "fabric": "t",
+   "colors": [
+    [3, "brocade", "f5f1e8", "fcf9f1"]
+   ]
+  },
+  {
+   "name": "skin",
+   "file": "3-1-11_skin.png",
+   "fabric": "k",
+   "colors": [
+    [4, "skin", "fee8de", "ffefe5"]
+   ]
+  },
+  {
+   "name": "net",
+   "file": "3-1-11_net.png",
+   "fabric": "s",
+   "colors": [
+    [8, "net", "ccccc7", "fffffe"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-11_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "b8c1c2", "f3f5f5"],
+    [101, "gem", "e0ded8", "ffffff"],
+    [102, "gem", "79adc3", "ceecf8"],
+    [103, "gem", "79adc3", "ceecf8"]
+   ]
+  }
+ ]
+}

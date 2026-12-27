@@ -1,0 +1,101 @@
+{
+ "id": "3-1-29-1",
+ "name": "Velvet Flower Bodice",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "The Gobelin Column",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 11614,
+   "faces": 8829
+  },
+  {
+   "name": "skin",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "straps",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 14050,
+   "faces": 7506
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-29-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fde6da", "ffede1"]
+   ]
+  },
+  {
+   "name": "flora",
+   "file": "3-1-29-1_flora.png",
+   "fabric": ".",
+   "colors": [
+    [4, "flora", "8f7074", "d7b7a5"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-29-1_cloths.png",
+   "fabric": "sssl",
+   "colors": [
+    [100, "cloth", "824b61", "b67c90"],
+    [101, "cloth", "a57689", "d6adbc"],
+    [102, "cloth", "9b5c75", "d69fb2"],
+    [103, "leather", "55373c", "68454b"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-29-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "cfa85a", "f7e3ac"],
+    [101, "gem", "d4e2e4", "ffffff"],
+    [102, "gem", "831e42", "d47697"],
+    [103, "gem", "831e42", "d47697"]
+   ]
+  }
+ ]
+}

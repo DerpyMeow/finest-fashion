@@ -1,0 +1,48 @@
+{
+ "id": "3-2-8",
+ "name": "Ivory Frost Fur Collar",
+ "type": "collar",
+ "place": "collar",
+ "origin": {
+  "outfit": "Sapphire Frost",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "collar",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 919,
+   "faces": 671
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fur",
+   "file": "3-2-8_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "e1d8c8", "f4eee1"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "3-2-8_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "e5dccc", "efe7da"]
+   ]
+  }
+ ]
+}

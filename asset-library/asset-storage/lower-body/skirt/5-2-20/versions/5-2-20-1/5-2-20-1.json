@@ -1,0 +1,80 @@
+{
+ "id": "5-2-20-1",
+ "name": "Grand Open Navy Court Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Sapphire Aristocrat",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "overskirt_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 10462,
+   "faces": 8148
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "5-2-20-1_velvet.png",
+   "fabric": "s",
+   "colors": [
+    [4, "velvet", "1a3857", "3c668e"]
+   ]
+  },
+  {
+   "name": "tonal",
+   "file": "5-2-20-1_tonal.png",
+   "fabric": "s",
+   "colors": [
+    [8, "tonal", "355b7f", "6c93b6"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-2-20-1_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "plate", "b8a16d", "ecdcae"],
+    [101, "gem", "dddad4", "ffffff"],
+    [102, "gem", "2a5b8e", "99bcde"],
+    [103, "cloth", "769fcd", "cde0f4"]
+   ]
+  },
+  {
+   "name": "cuts",
+   "file": "5-2-20-1_cuts.png",
+   "fabric": "u...",
+   "colors": [
+    [100, "feather", "f0ede7", "fbfaf8"],
+    [101, "trim", "d8c89e", "fff6da"],
+    [102, "trim", "d8c89e", "fff6da"],
+    [103, "trim", "d8c89e", "fff6da"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "5-2-20-1_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "abae9e", "fdfbf9"],
+    [101, "petal", "3c5f6f", "749dc4"],
+    [102, "petal", "3c6070", "77a0c6"],
+    [103, "petal", "3c6070", "769fc5"]
+   ]
+  }
+ ]
+}

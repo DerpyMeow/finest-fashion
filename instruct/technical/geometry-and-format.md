@@ -1,6 +1,6 @@
 # Reading geometry and building an asset
 
-All coordinates in a recipe are model pixels. Y increases down. Negative Z is forward. Positive X is the wearer's left. One block is 16 pixels. See library/presets/anchors.json. A named anchor gives a slot and origin. A bone explicitly specified on the piece can override the slot. build.make applies positive resize, yaw about Y, then anchor plus offset. Normals use the inverse scale before rotation and normalization. Do not apply the anchor twice to absolute coordinates.
+All coordinates in a recipe are model pixels. Y increases down. Negative Z is forward. Positive X is the wearer's left. One block is 16 pixels. See asset-library/engine/creation-engine/presets/anchors.json. A named anchor gives a slot and origin. A bone explicitly specified on the piece can override the slot. build.make applies positive resize, yaw about Y, then anchor plus offset. Normals use the inverse scale before rotation and normalization. Do not apply the anchor twice to absolute coordinates.
 
 ## From controls to quads
 
@@ -14,7 +14,7 @@ Mesh.vertices stores X Y Z U V Nx Ny Nz. Mesh.faces stores four vertex indices p
 
 ## RW01 layout
 
-All multibyte numbers are big-endian. library/generators/build.py writes and Wardrobe.java reads this exact layout.
+All multibyte numbers are big-endian. asset-library/engine/creation-engine/generators/build.py writes and Wardrobe.java reads this exact layout.
 
 | Block | Fields |
 |---|---|
@@ -26,4 +26,4 @@ All multibyte numbers are big-endian. library/generators/build.py writes and War
 
 The first three coordinates are divided by 16 before writing. UVs already point inside the packed atlas. Bits 0–5 select slot, 64 marks a streamer, 128 marks twinkle. Flag masks are a separate namespace. They use grand 1, hair 2, gloves 4, outer 8, hat 16 and veil 32. Runtime FAN 64 is independent. Style 2 uses its own eight-bit mask, described in design/couture-construction.md. Build masks for it only through `controls: couture`. A required bit must be on and an excluded bit off. Replacement bits use 1 shifted left by the slot index.
 
-Vespers and Crimson predate this header. Vespers uses 16 mesh blocks in ordinal order. Crimson uses 21 blocks in the explicit order from Mesh.wardrobe. Both carry a special post-index block of three float32 weights per vertex on their wrap, indices 11 and 18 respectively. Use library/inspect_mesh.py for exact parsing. Never splice a RW01 header into these formats.
+Vespers and Crimson predate this header. Vespers uses 16 mesh blocks in ordinal order. Crimson uses 21 blocks in the explicit order from Mesh.wardrobe. Both carry a special post-index block of three float32 weights per vertex on their wrap, indices 11 and 18 respectively. Use asset-library/engine/creation-engine/inspect_mesh.py for exact parsing. Never splice a RW01 header into these formats.

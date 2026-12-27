@@ -1,0 +1,72 @@
+{
+ "id": "5-2-6",
+ "name": "Grand Slate Blue Bell Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Winter Duchess",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "train",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.340000033,
+    "stiffness": 0.185000002,
+    "drag": 0.600000024,
+    "flex": 0.899999976,
+    "flutter": 0.409999996,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 9937,
+   "faces": 8816
+  }
+ ],
+ "cloths": [
+  {
+   "name": "scroll",
+   "file": "5-2-6_scroll.png",
+   "fabric": ".",
+   "colors": [
+    [0, "scroll", "7d8cb2", "aab4cf"]
+   ]
+  },
+  {
+   "name": "ivory",
+   "file": "5-2-6_ivory.png",
+   "fabric": ".",
+   "colors": [
+    [2, "ivory", "f7f2ea", "fffffc"]
+   ]
+  },
+  {
+   "name": "deep",
+   "file": "5-2-6_deep.png",
+   "fabric": "v",
+   "colors": [
+    [4, "deep", "2c3755", "3b4a72"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "5-2-6_silver.png",
+   "fabric": "m",
+   "colors": [
+    [5, "silver", "b1b7c7", "fcfeff"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "5-2-6_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [6, "pearl", "f8f7f2", "ffffff"]
+   ]
+  }
+ ]
+}

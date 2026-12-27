@@ -1,0 +1,60 @@
+{
+ "id": "4-2-17",
+ "name": "Ermine Evening Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "origin": {
+  "outfit": "The Ermine Soirée",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "gloves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 797,
+   "faces": 696
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 797,
+   "faces": 696
+  }
+ ],
+ "cloths": [
+  {
+   "name": "leathers",
+   "file": "4-2-17_leathers.png",
+   "fabric": "l",
+   "colors": [
+    [100, "leather", "e5e0d9", "fffff9"],
+    [101, "leather", "e5e0d9", "fffff9"],
+    [102, "leather", "e5e0d9", "fffff9"],
+    [103, "leather", "e5e0d9", "fffff9"]
+   ]
+  }
+ ]
+}

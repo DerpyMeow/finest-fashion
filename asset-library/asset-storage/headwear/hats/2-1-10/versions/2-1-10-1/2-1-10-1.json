@@ -1,0 +1,62 @@
+{
+ "id": "2-1-10-1",
+ "name": "Wine Rose Comb",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "Midnight Rosarium",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "panels": [
+  {
+   "name": "comb",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1923,
+   "faces": 1020
+  }
+ ],
+ "cloths": [
+  {
+   "name": "jet",
+   "file": "2-1-10-1_jet.png",
+   "fabric": "s",
+   "colors": [
+    [11, "jet", "1e1e26", "4a4a58"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-10-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "8d6b46", "d2b283"],
+    [101, "gem", "881931", "d77587"],
+    [102, "gem", "881931", "d77587"],
+    [103, "gem", "881931", "d77587"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "2-1-10-1_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "4f4237", "8b4d51"],
+    [101, "petal", "433832", "555143"],
+    [102, "petal", "443932", "595044"],
+    [103, "petal", "433932", "575144"]
+   ]
+  }
+ ]
+}

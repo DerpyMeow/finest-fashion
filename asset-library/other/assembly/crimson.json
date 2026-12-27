@@ -1,0 +1,119 @@
+{
+ "box": "crimson",
+ "meshes": [
+  {
+   "slot": 2,
+   "of": [
+    ["3-1-2", "bodice"]
+   ]
+  },
+  {
+   "slot": 3,
+   "of": [
+    ["4-1-3", "left_gloved"]
+   ]
+  },
+  {
+   "slot": 4,
+   "of": [
+    ["4-1-3", "right_gloved"]
+   ]
+  },
+  {
+   "slot": 5,
+   "of": [
+    ["5-2-3", "skirt"]
+   ]
+  },
+  {
+   "slot": 8,
+   "of": [
+    ["5-3-3", "overskirt"]
+   ]
+  },
+  {
+   "slot": 12,
+   "of": [
+    ["9-1-2", "shoes"]
+   ]
+  },
+  {
+   "slot": 1,
+   "rest": "legacy_1"
+  },
+  {
+   "slot": 6,
+   "rest": "legacy_6"
+  },
+  {
+   "slot": 7,
+   "rest": "legacy_7"
+  },
+  {
+   "slot": 9,
+   "of": [
+    ["4-1-2", "left"]
+   ]
+  },
+  {
+   "slot": 10,
+   "of": [
+    ["4-1-2", "right"]
+   ]
+  },
+  {
+   "slot": 13,
+   "of": [
+    ["5-2-4", "skirt_grand"]
+   ]
+  },
+  {
+   "slot": 14,
+   "of": [
+    ["5-3-4", "overskirt_grand"]
+   ]
+  },
+  {
+   "slot": 15,
+   "of": [
+    ["2-3-1", "earrings"]
+   ]
+  },
+  {
+   "slot": 16,
+   "of": [
+    ["8-2-2", "fan"]
+   ]
+  },
+  {
+   "slot": 17,
+   "of": [
+    ["8-2-2", "handle"]
+   ]
+  },
+  {
+   "slot": 18,
+   "of": [
+    ["6-1-2", "stole"]
+   ]
+  },
+  {
+   "slot": 19,
+   "rest": "legacy_19"
+  },
+  {
+   "slot": 20,
+   "rest": "legacy_20"
+  },
+  {
+   "slot": 21,
+   "rest": "legacy_21"
+  },
+  {
+   "slot": 22,
+   "of": [
+    ["2-3-1", "earrings"]
+   ]
+  }
+ ]
+}

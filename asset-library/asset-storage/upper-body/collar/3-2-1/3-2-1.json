@@ -1,0 +1,48 @@
+{
+ "id": "3-2-1",
+ "name": "Ruffled Ivory Jabot",
+ "type": "collar",
+ "place": "collar",
+ "origin": {
+  "outfit": "The Accused Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "jabot",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2993,
+   "faces": 2664
+  }
+ ],
+ "cloths": [
+  {
+   "name": "crepe",
+   "file": "3-2-1_crepe.png",
+   "fabric": ".",
+   "colors": [
+    [7, "crepe", "1a1a20", "2e2e3a"]
+   ]
+  },
+  {
+   "name": "ruffle",
+   "file": "3-2-1_ruffle.png",
+   "fabric": ".",
+   "colors": [
+    [8, "ruffle", "8b8991", "a5a3ac"]
+   ]
+  }
+ ]
+}

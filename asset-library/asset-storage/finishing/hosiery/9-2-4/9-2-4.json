@@ -1,0 +1,87 @@
+{
+ "id": "9-2-4",
+ "name": "Wool Stockings",
+ "type": "hosiery",
+ "place": "hosiery",
+ "origin": {
+  "option": "wool",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "stocking",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 1716,
+   "faces": 1632
+  },
+  {
+   "name": "stocking_foot",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 660,
+   "faces": 608
+  },
+  {
+   "name": "stocking_foot_mid",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 660,
+   "faces": 608
+  },
+  {
+   "name": "stocking_foot_high",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 660,
+   "faces": 608
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wool",
+   "file": "9-2-4_wool.png",
+   "fabric": ".",
+   "colors": [
+    [11, "wool", "6d5b58", "6d5b58"]
+   ]
+  }
+ ]
+}

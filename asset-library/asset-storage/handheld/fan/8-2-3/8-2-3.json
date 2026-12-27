@@ -1,0 +1,88 @@
+{
+ "id": "8-2-3",
+ "name": "Snow Scroll Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Winter Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "folding_fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1920,
+   "faces": 1045
+  },
+  {
+   "name": "fan_grip",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 318,
+   "faces": 120
+  }
+ ],
+ "cloths": [
+  {
+   "name": "ivory",
+   "file": "8-2-3_ivory.png",
+   "fabric": ".",
+   "colors": [
+    [2, "ivory", "f7f2ea", "fffffc"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "8-2-3_silver.png",
+   "fabric": "m",
+   "colors": [
+    [5, "silver", "b1b7c7", "fcfeff"]
+   ]
+  },
+  {
+   "name": "navy",
+   "file": "8-2-3_navy.png",
+   "fabric": "s",
+   "colors": [
+    [7, "navy", "293354", "37436f"]
+   ]
+  },
+  {
+   "name": "ice",
+   "file": "8-2-3_ice.png",
+   "fabric": "g",
+   "colors": [
+    [8, "ice", "6eb1eb", "8addff"]
+   ]
+  },
+  {
+   "name": "fan",
+   "file": "8-2-3_fan.png",
+   "fabric": ".",
+   "colors": [
+    [12, "fan", "8193b9", "edf3fd"]
+   ]
+  }
+ ]
+}

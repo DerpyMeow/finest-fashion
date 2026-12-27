@@ -1,0 +1,78 @@
+{
+ "id": "8-2-28",
+ "name": "Glacier Muse Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "The Glacier Muse",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fan",
+   "file": "8-2-28_fan.png",
+   "fabric": ".",
+   "colors": [
+    [8, "fan", "b6c7d1", "e2ebf1"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "8-2-28_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "93b8cb", "cee6f0"],
+    [101, "cloth", "c6dbde", "f3fcfb"],
+    [102, "cloth", "dedfe2", "fdfdfe"],
+    [103, "cloth", "a3c5d7", "e4f4fa"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-28_trims.png",
+   "fabric": "gmgg",
+   "colors": [
+    [100, "gem", "e2e4e9", "ffffff"],
+    [101, "plate", "c5c8d1", "f5f6f7"],
+    [102, "gem", "d4dce8", "ffffff"],
+    [103, "gem", "1e3c80", "6a90dc"]
+   ]
+  }
+ ]
+}

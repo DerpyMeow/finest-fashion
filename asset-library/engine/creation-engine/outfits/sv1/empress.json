@@ -1,0 +1,253 @@
+{
+ "id": "empress",
+ "character": "seraphina",
+ "tile": 512,
+ "fur_grip": true,
+ "defaults": [
+  "grand",
+  "gloves",
+  "hair",
+  "hat",
+  "veil"
+ ],
+ "replace": [
+  "body",
+  "left",
+  "right",
+  "skirt",
+  "overskirt",
+  "boots",
+  "fan",
+  "handle"
+ ],
+ "profiles": {
+  "cascade": [
+   1.12,
+   0.2,
+   0.6,
+   0.9,
+   0.4
+  ]
+ },
+ "materials": {
+  "flouncea": {
+   "kind": "sv_flounce",
+   "color": "#781d27",
+   "step": 0
+  },
+  "flounceb": {
+   "kind": "sv_flounce",
+   "color": "#781d27",
+   "step": 1
+  },
+  "flouncec": {
+   "kind": "sv_flounce",
+   "color": "#781d27",
+   "step": 2
+  },
+  "flounced": {
+   "kind": "sv_flounce",
+   "color": "#781d27",
+   "step": 3
+  },
+  "wrap": {
+   "kind": "sv_wrap",
+   "color": "#8f2530"
+  },
+  "deep": {
+   "kind": "sv_deep",
+   "color": "#45131c"
+  },
+  "glove": {
+   "kind": "sv_glove",
+   "color": "#1b191e"
+  },
+  "comb": {
+   "kind": "sv_comb",
+   "color": "#7a1b22"
+  },
+  "lacquer": {
+   "kind": "sv_lacquer",
+   "color": "#17131a"
+  },
+  "metal": {
+   "kind": "sv_metal",
+   "color": "#6d6b74"
+  },
+  "leaf": {
+   "kind": "sv_leaf",
+   "color": "#6a1a25"
+  }
+ },
+ "pieces": [
+  {
+   "id": "skin",
+   "kind": "empress",
+   "part": "skin",
+   "bone": "body"
+  },
+  {
+   "id": "bodice",
+   "kind": "empress",
+   "part": "bodice",
+   "bone": "body"
+  },
+  {
+   "id": "necklace",
+   "kind": "empress",
+   "part": "necklace",
+   "bone": "body",
+   "require": [
+    "veil"
+   ]
+  },
+  {
+   "id": "earrings",
+   "kind": "empress",
+   "part": "earrings",
+   "bone": "head",
+   "require": [
+    "hair"
+   ]
+  },
+  {
+   "id": "left_shoulder",
+   "kind": "empress",
+   "part": "shoulder",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "right_shoulder",
+   "kind": "empress",
+   "part": "shoulder",
+   "bone": "right",
+   "side": -1
+  },
+  {
+   "id": "left_bare",
+   "kind": "empress",
+   "part": "bare",
+   "bone": "left",
+   "side": 1,
+   "exclude": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "right_bare",
+   "kind": "empress",
+   "part": "bare",
+   "bone": "right",
+   "side": -1,
+   "exclude": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "left_glove",
+   "kind": "empress",
+   "part": "glove",
+   "bone": "left",
+   "side": 1,
+   "require": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "right_glove",
+   "kind": "empress",
+   "part": "glove",
+   "bone": "right",
+   "side": -1,
+   "require": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "lining_day",
+   "kind": "empress",
+   "part": "lining",
+   "bone": "skirt",
+   "exclude": [
+    "grand"
+   ],
+   "motion": "cascade",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "gown_day",
+   "kind": "empress",
+   "part": "gown",
+   "bone": "overskirt",
+   "exclude": [
+    "grand"
+   ],
+   "motion": "cascade",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "lining_grand",
+   "kind": "empress",
+   "part": "lining",
+   "bone": "skirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "cascade",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "gown_grand",
+   "kind": "empress",
+   "part": "gown",
+   "bone": "overskirt",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "cascade",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "headpiece",
+   "kind": "empress",
+   "part": "headpiece",
+   "bone": "head",
+   "require": [
+    "hat"
+   ]
+  },
+  {
+   "id": "shoes",
+   "kind": "empress",
+   "part": "shoes",
+   "bone": "boots"
+  },
+  {
+   "id": "fan",
+   "kind": "empress",
+   "part": "fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "empress",
+   "part": "handle",
+   "bone": "handle"
+  }
+ ]
+}

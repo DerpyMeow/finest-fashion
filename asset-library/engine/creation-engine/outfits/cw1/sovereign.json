@@ -1,0 +1,494 @@
+{
+ "id": "sovereign",
+ "character": "seraphina_low",
+ "tile": 512,
+ "defaults": [
+  "gloves",
+  "hat",
+  "veil",
+  "outer",
+  "hair"
+ ],
+ "replace": [
+  "body",
+  "left",
+  "right",
+  "skirt",
+  "overskirt",
+  "boots",
+  "fan",
+  "handle"
+ ],
+ "profiles": {
+  "loose": [
+   0.95,
+   0.155,
+   0.64,
+   1.0,
+   0.7
+  ],
+  "sidecurl": [
+   0.88,
+   0.214,
+   0.57,
+   0.66,
+   0.6
+  ],
+  "guipure": [
+   0.85,
+   0.21,
+   0.6,
+   0.85,
+   0.55
+  ],
+  "gala": [
+   1.18,
+   0.205,
+   0.6,
+   0.86,
+   0.34
+  ],
+  "ribbonfall": [
+   1.1,
+   0.19,
+   0.62,
+   0.9,
+   0.4
+  ],
+  "heavy": [
+   1.62,
+   0.25,
+   0.66,
+   0.62,
+   0.16
+  ]
+ },
+ "materials": {
+  "wool": {
+   "kind": "nd_wool",
+   "color": "#23222a",
+   "deep": "#0a0a0e",
+   "lit": "#5d5c6a",
+   "shadow": "#060608"
+  },
+  "fur": {
+   "kind": "nd_fur",
+   "color": "#17161a",
+   "deep": "#050506",
+   "lit": "#4c4a54"
+  },
+  "tuft": {
+   "kind": "nd_tuft_vine",
+   "color": "#17161a",
+   "deep": "#050506",
+   "lit": "#4c4a54"
+  },
+  "inner": {
+   "kind": "at_cloth",
+   "color": "#22202a",
+   "deep": "#0a090d",
+   "lit": "#5e5a6c",
+   "shadow": "#060508"
+  },
+  "fan": {
+   "kind": "at_art_fan",
+   "color": "#1c1a20",
+   "deep": "#0a090c",
+   "lit": "#4d4955",
+   "accent": "#6e1020",
+   "petal": "#9b2a3a"
+  },
+  "velvet": {
+   "kind": "nd_velvet",
+   "color": "#1b1a20",
+   "deep": "#08080a",
+   "lit": "#4a4852",
+   "shadow": "#050506"
+  },
+  "embroidery": {
+   "kind": "nd_briar_vine",
+   "color": "#7e1626",
+   "deep": "#38070f",
+   "lit": "#b5485a",
+   "accent": "#4b4a55"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_leather",
+     "color": "#19181c",
+     "lit": "#565460"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#7c1022",
+     "deep": "#38040d",
+     "lit": "#bb4256",
+     "shadow": "#270208"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#16151a",
+     "deep": "#060608",
+     "lit": "#403e49"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#7c1022",
+     "deep": "#38040d",
+     "lit": "#bb4256"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#5c5a62",
+     "deep": "#201f25",
+     "lit": "#b9b7c2"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#a1142a",
+     "lit": "#ff9aa6"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#4b4951",
+     "deep": "#1a191d",
+     "lit": "#a4a2ad"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#7c1022",
+     "deep": "#38040d",
+     "lit": "#bb4256"
+    }
+   ]
+  },
+  "petals": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_petal",
+     "color": "#8c1428",
+     "deep": "#3c0510",
+     "lit": "#c94a5c",
+     "accent": "#2f3a30"
+    }
+   ]
+  },
+  "cuts": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_feather_vine",
+     "color": "#1e1d23",
+     "deep": "#08080a",
+     "lit": "#5a5864"
+    }
+   ]
+  }
+ },
+ "pieces": [
+  {
+   "id": "hat",
+   "kind": "winterwear",
+   "part": "hat",
+   "bone": "head",
+   "first": "sovereign",
+   "require": [
+    "hat"
+   ]
+  },
+  {
+   "id": "earrings",
+   "kind": "winterwear",
+   "part": "earrings",
+   "bone": "head",
+   "first": "sovereign",
+   "require": [
+    "veil"
+   ]
+  },
+  {
+   "id": "shoulders",
+   "kind": "winterwear",
+   "part": "skin",
+   "bone": "body",
+   "first": "sovereign"
+  },
+  {
+   "id": "bodice",
+   "kind": "winterwear",
+   "part": "bodice",
+   "bone": "body",
+   "first": "sovereign"
+  },
+  {
+   "id": "front",
+   "kind": "winterwear",
+   "part": "front",
+   "bone": "body",
+   "first": "sovereign"
+  },
+  {
+   "id": "collar",
+   "kind": "winterwear",
+   "part": "collar",
+   "bone": "body",
+   "first": "sovereign"
+  },
+  {
+   "id": "back",
+   "kind": "winterwear",
+   "part": "back",
+   "bone": "body",
+   "first": "sovereign"
+  },
+  {
+   "id": "brooch",
+   "kind": "winterwear",
+   "part": "brooch",
+   "bone": "body",
+   "first": "sovereign",
+   "require": [
+    "veil"
+   ]
+  },
+  {
+   "id": "left_shoulder",
+   "kind": "winterwear",
+   "part": "shoulder",
+   "bone": "left",
+   "first": "sovereign",
+   "side": 1
+  },
+  {
+   "id": "left_bare",
+   "kind": "winterwear",
+   "part": "bare",
+   "bone": "left",
+   "first": "sovereign",
+   "side": 1
+  },
+  {
+   "id": "left_sleeve",
+   "kind": "winterwear",
+   "part": "sleeve",
+   "bone": "left",
+   "first": "sovereign",
+   "side": 1
+  },
+  {
+   "id": "left_glove",
+   "kind": "winterwear",
+   "part": "glove",
+   "bone": "left",
+   "first": "sovereign",
+   "side": 1,
+   "require": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "right_shoulder",
+   "kind": "winterwear",
+   "part": "shoulder",
+   "bone": "right",
+   "first": "sovereign",
+   "side": -1
+  },
+  {
+   "id": "right_bare",
+   "kind": "winterwear",
+   "part": "bare",
+   "bone": "right",
+   "first": "sovereign",
+   "side": -1
+  },
+  {
+   "id": "right_sleeve",
+   "kind": "winterwear",
+   "part": "sleeve",
+   "bone": "right",
+   "first": "sovereign",
+   "side": -1
+  },
+  {
+   "id": "right_glove",
+   "kind": "winterwear",
+   "part": "glove",
+   "bone": "right",
+   "first": "sovereign",
+   "side": -1,
+   "require": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "under_day",
+   "kind": "winterwear",
+   "part": "under",
+   "bone": "skirt",
+   "first": "sovereign",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "heavy",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "petticoat_day",
+   "kind": "winterwear",
+   "part": "petticoat",
+   "bone": "skirt",
+   "first": "sovereign",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "heavy",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "skirt_day",
+   "kind": "winterwear",
+   "part": "skirt",
+   "bone": "overskirt",
+   "first": "sovereign",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "heavy",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "trimming_day",
+   "kind": "winterwear",
+   "part": "trimming",
+   "bone": "overskirt",
+   "first": "sovereign",
+   "grand": 0,
+   "exclude": [
+    "grand"
+   ],
+   "motion": "heavy",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "under_grand",
+   "kind": "winterwear",
+   "part": "under",
+   "bone": "skirt",
+   "first": "sovereign",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "heavy",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "petticoat_grand",
+   "kind": "winterwear",
+   "part": "petticoat",
+   "bone": "skirt",
+   "first": "sovereign",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "heavy",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "skirt_grand",
+   "kind": "winterwear",
+   "part": "skirt",
+   "bone": "overskirt",
+   "first": "sovereign",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "heavy",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "trimming_grand",
+   "kind": "winterwear",
+   "part": "trimming",
+   "bone": "overskirt",
+   "first": "sovereign",
+   "grand": 1,
+   "require": [
+    "grand"
+   ],
+   "motion": "heavy",
+   "span": [
+    9.8,
+    23.7
+   ]
+  },
+  {
+   "id": "muff",
+   "kind": "winterwear",
+   "part": "muff",
+   "bone": "rope",
+   "first": "sovereign",
+   "require": [
+    "outer"
+   ]
+  },
+  {
+   "id": "shoes",
+   "kind": "winterwear",
+   "part": "shoes",
+   "bone": "boots",
+   "first": "sovereign"
+  },
+  {
+   "id": "fan",
+   "kind": "winterwear",
+   "part": "fan",
+   "bone": "fan",
+   "first": "sovereign"
+  },
+  {
+   "id": "handle",
+   "kind": "winterwear",
+   "part": "handle",
+   "bone": "handle",
+   "first": "sovereign"
+  }
+ ],
+ "budget": 80000,
+ "grid": true
+}

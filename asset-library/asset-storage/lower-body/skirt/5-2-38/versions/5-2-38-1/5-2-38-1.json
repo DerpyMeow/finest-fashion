@@ -1,0 +1,50 @@
+{
+ "id": "5-2-38-1",
+ "name": "Grand Wine Velvet Coat Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Imperial Burgundy",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "skirt_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 4171,
+   "faces": 3708
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wool",
+   "file": "5-2-38-1_wool.png",
+   "fabric": "v",
+   "colors": [
+    [4, "wool", "521b33", "8d4a68"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-38-1_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "1e191e", "302a31"],
+    [101, "cloth", "815345", "b68673"],
+    [102, "cloth", "1e151c", "483b46"],
+    [103, "cloth", "531b34", "8d4b69"]
+   ]
+  }
+ ]
+}

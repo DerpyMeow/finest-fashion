@@ -1,0 +1,321 @@
+{
+ "violet": {
+  "file": "vespers.png",
+  "cloths": [
+   {
+    "name": "face",
+    "of": [
+     ["1-2-1", "face"]
+    ]
+   },
+   {
+    "name": "skin",
+    "of": [
+     ["1-3-2", "skin"],
+     ["3-1-1", "skin"],
+     ["4-1-1", "skin"]
+    ]
+   },
+   {
+    "name": "hair",
+    "of": [
+     ["1-3-2", "hair"]
+    ]
+   },
+   {
+    "name": "hair_light",
+    "of": [
+     ["1-3-2", "hair_light"]
+    ]
+   },
+   {
+    "name": "lining",
+    "of": [
+     ["3-1-1", "lining"],
+     ["5-2-1", "lining"],
+     ["5-2-2", "lining"],
+     ["5-3-1", "lining"],
+     ["9-1-1", "lining"]
+    ]
+   },
+   {
+    "name": "lining_light",
+    "of": [
+     ["5-2-1", "lining_light"],
+     ["5-2-2", "lining_light"],
+     ["5-3-1", "lining_light"]
+    ]
+   },
+   {
+    "name": "trim",
+    "of": [
+     ["3-1-1", "trim"],
+     ["4-1-1", "trim"],
+     ["9-1-1", "trim"]
+    ]
+   },
+   {
+    "name": "trim_light",
+    "of": [
+     ["3-1-1", "trim_light"],
+     ["4-1-1", "trim_light"],
+     ["7-1-1", "trim_light"],
+     ["7-1-2", "trim_light"]
+    ]
+   },
+   {
+    "name": "silver",
+    "of": [
+     ["1-3-2", "silver"],
+     ["3-1-1", "silver"],
+     ["4-1-1", "silver"],
+     ["5-2-1", "silver"],
+     ["5-2-2", "silver"],
+     ["5-3-1", "silver"],
+     ["7-1-1", "silver"],
+     ["7-1-2", "silver"],
+     ["8-2-1", "silver"],
+     ["9-1-1", "silver"]
+    ]
+   },
+   {
+    "name": "pearls",
+    "of": [
+     ["1-3-2", "pearls"],
+     ["3-1-1", "pearls"],
+     ["4-1-1", "pearls"],
+     ["5-2-1", "pearls"],
+     ["5-2-2", "pearls"],
+     ["8-2-1", "pearls"],
+     ["9-1-1", "pearls"]
+    ]
+   },
+   {
+    "name": "gems",
+    "of": [
+     ["1-3-2", "gems"],
+     ["3-1-1", "gems"],
+     ["5-2-1", "gems"],
+     ["5-2-2", "gems"],
+     ["8-2-1", "gems"]
+    ]
+   },
+   {
+    "name": "velvet",
+    "of": [
+     ["3-1-1", "velvet"],
+     ["4-1-1", "velvet"],
+     ["5-2-1", "velvet"],
+     ["5-2-2", "velvet"],
+     ["9-1-1", "velvet"]
+    ]
+   },
+   {
+    "name": "velvet_dark",
+    "of": [
+     ["5-2-1", "velvet_dark"],
+     ["5-2-2", "velvet_dark"],
+     ["7-1-1", "velvet_dark"],
+     ["7-1-2", "velvet_dark"],
+     ["8-2-1", "velvet_dark"]
+    ]
+   },
+   {
+    "name": "skirt",
+    "of": [
+     ["4-1-1", "skirt"],
+     ["8-2-1", "skirt"]
+    ]
+   },
+   {
+    "name": "skirt_light",
+    "of": [
+     ["1-3-2", "skirt_light"],
+     ["4-1-1", "skirt_light"],
+     ["8-2-1", "skirt_light"]
+    ]
+   },
+   {
+    "name": "closed_eyes",
+    "of": [
+     ["1-2-1", "closed_eyes"]
+    ]
+   }
+  ]
+ },
+ "crimson": {
+  "file": "crimson.png",
+  "cloths": [
+   {
+    "name": "fur",
+    "of": [
+     ["6-1-2", "fur"]
+    ]
+   },
+   {
+    "name": "skin",
+    "of": [
+     ["3-1-2", "skin"],
+     ["4-1-2", "skin"],
+     ["4-1-3", "skin"]
+    ]
+   },
+   {
+    "name": "satin",
+    "of": [
+     ["3-1-2", "satin"],
+     ["7-1-3", "satin"],
+     ["7-1-4", "satin"]
+    ]
+   },
+   {
+    "name": "satin_light",
+    "of": [
+     ["3-1-2", "satin_light"]
+    ]
+   },
+   {
+    "name": "velvet",
+    "of": [
+     ["3-1-2", "velvet"],
+     ["4-1-2", "velvet"],
+     ["4-1-3", "velvet"],
+     ["5-2-3", "velvet"],
+     ["5-2-4", "velvet"],
+     ["5-3-3", "velvet"],
+     ["5-3-4", "velvet"],
+     ["7-1-3", "velvet"],
+     ["7-1-4", "velvet"],
+     ["8-2-2", "velvet"],
+     ["9-1-2", "velvet"]
+    ]
+   },
+   {
+    "name": "velvet_dark",
+    "of": [
+     ["3-1-2", "velvet_dark"],
+     ["4-1-3", "velvet_dark"],
+     ["8-2-2", "velvet_dark"],
+     ["9-1-2", "velvet_dark"]
+    ]
+   },
+   {
+    "name": "trim",
+    "of": [
+     ["8-2-2", "trim"]
+    ]
+   },
+   {
+    "name": "trim_light",
+    "of": [
+     ["5-3-3", "trim_light"],
+     ["5-3-4", "trim_light"]
+    ]
+   },
+   {
+    "name": "gold",
+    "of": [
+     ["2-3-1", "gold"],
+     ["3-1-2", "gold"],
+     ["4-1-3", "gold"],
+     ["5-3-3", "gold"],
+     ["5-3-4", "gold"],
+     ["7-1-3", "gold"],
+     ["7-1-4", "gold"],
+     ["8-2-2", "gold"],
+     ["9-1-2", "gold"]
+    ]
+   },
+   {
+    "name": "pearls",
+    "of": [
+     ["2-3-1", "pearls"],
+     ["3-1-2", "pearls"],
+     ["4-1-3", "pearls"],
+     ["5-3-3", "pearls"],
+     ["5-3-4", "pearls"],
+     ["8-2-2", "pearls"],
+     ["9-1-2", "pearls"]
+    ]
+   },
+   {
+    "name": "gems",
+    "of": [
+     ["2-3-1", "gems"],
+     ["3-1-2", "gems"],
+     ["4-1-3", "gems"],
+     ["8-2-2", "gems"]
+    ]
+   },
+   {
+    "name": "silk",
+    "of": [
+     ["5-3-3", "silk"],
+     ["5-3-4", "silk"]
+    ]
+   },
+   {
+    "name": "silk_dark",
+    "of": [
+     ["5-3-3", "silk_dark"],
+     ["5-3-4", "silk_dark"]
+    ]
+   },
+   {
+    "name": "brocade",
+    "of": [
+     ["4-1-2", "brocade"],
+     ["4-1-3", "brocade"]
+    ]
+   },
+   {
+    "name": "lining",
+    "of": [
+     ["3-1-2", "lining"],
+     ["4-1-3", "lining"]
+    ]
+   },
+   {
+    "name": "ribbon",
+    "of": [
+     ["5-2-3", "ribbon"],
+     ["5-2-4", "ribbon"]
+    ]
+   }
+  ]
+ },
+ "grand": {
+  "file": "grand.png",
+  "cloths": [
+   {
+    "name": "satin",
+    "of": [
+     ["5-3-2", "satin"],
+     ["5-4-1", "satin"]
+    ]
+   }
+  ]
+ },
+ "aubergine": {
+  "file": "aubergine.png",
+  "cloths": [
+   {
+    "name": "lace",
+    "of": [
+     ["6-1-1", "lace"]
+    ]
+   }
+  ]
+ },
+ "fur": {
+  "file": "noir_fur.png",
+  "cloths": [
+   {
+    "name": "fur",
+    "of": [
+     ["6-1-5", "fur"]
+    ]
+   }
+  ]
+ }
+}

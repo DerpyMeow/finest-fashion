@@ -1,0 +1,51 @@
+{
+ "id": "5-3-8",
+ "name": "Navy Gold-Trimmed Basque",
+ "type": "overskirt",
+ "place": "overskirt",
+ "origin": {
+  "outfit": "Sapphire Aristocrat",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "basque_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 1869,
+   "faces": 1670
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "5-3-8_velvet.png",
+   "fabric": "s",
+   "colors": [
+    [4, "velvet", "1a3857", "3c668e"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-8_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "plate", "b8a16d", "ecdcae"],
+    [101, "gem", "dddad4", "ffffff"],
+    [102, "gem", "2a5b8e", "99bcde"],
+    [103, "cloth", "769fcd", "cde0f4"]
+   ]
+  }
+ ]
+}

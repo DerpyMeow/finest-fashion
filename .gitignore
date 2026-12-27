@@ -6,7 +6,8 @@
 /source/build/
 /source/run/
 /source/runs/
-/library/build/
+/asset-library/old-library/build/
+/asset-library/engine/build/
 # Finished JARs come from the GitHub releases or source/build.py and are never committed
 /latest-jar/
 /other/previous-jars/
@@ -29,5 +30,6 @@ Thumbs.db
 .env.*
 *.key
 *.pem
-# The frozen snapshot .class files, library/baseline JAR, library/tests/api.jar and recipe OBJ are needed for a build.
+# The JAR in creation-engine/baseline, tests/api.jar and the OBJ of the examples, all in asset-library/engine, are needed for a build.
+# old-library and source/extracted keep their own copies as they were.
 other/ChatGPT-History.pdf

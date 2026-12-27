@@ -1,0 +1,39 @@
+{
+ "id": "3-5-3-1",
+ "name": "Black Collar Bow",
+ "type": "ornament",
+ "place": "ornament",
+ "origin": {
+  "outfit": "The Accused Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "bow",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 968,
+   "faces": 744
+  }
+ ],
+ "cloths": [
+  {
+   "name": "ribbon",
+   "file": "3-5-3-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [10, "ribbon", "a08083", "b48f94"]
+   ]
+  }
+ ]
+}

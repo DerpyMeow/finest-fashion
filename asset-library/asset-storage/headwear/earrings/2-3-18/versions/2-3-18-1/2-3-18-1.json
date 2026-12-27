@@ -1,0 +1,43 @@
+{
+ "id": "2-3-18-1",
+ "name": "Winter Blossom Pearls",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "Winter Blossom",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 580,
+   "faces": 198
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-18-1_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "plate", "d2ad82", "f3e0bf"],
+    [101, "gem", "ce7183", "fdc2cd"],
+    [102, "gem", "e6dfd7", "ffffff"],
+    [103, "cloth", "e8dac8", "fffaee"]
+   ]
+  }
+ ]
+}

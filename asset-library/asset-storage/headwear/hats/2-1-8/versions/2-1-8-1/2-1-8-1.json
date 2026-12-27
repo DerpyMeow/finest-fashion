@@ -1,0 +1,92 @@
+{
+ "id": "2-1-8-1",
+ "name": "Rose Ponytail Bow",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "Rosé Empress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "panels": [
+  {
+   "name": "bow_tail",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2827,
+   "faces": 2004,
+   "worn": {
+    "with": ["first hairstyle"]
+   }
+  },
+  {
+   "name": "bow_loose",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2827,
+   "faces": 2004,
+   "worn": {
+    "without": ["first hairstyle"]
+   }
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "2-1-8-1_satin.png",
+   "fabric": "s",
+   "colors": [
+    [4, "satin", "e9e0db", "fffcf8"]
+   ]
+  },
+  {
+   "name": "blush",
+   "file": "2-1-8-1_blush.png",
+   "fabric": "s",
+   "colors": [
+    [5, "blush", "e2bbc3", "fbe3e7"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-8-1_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "plate", "c58f9f", "eecdd4"],
+    [101, "plate", "c7b5a2", "f6e9d3"],
+    [102, "gem", "e5dad7", "ffffff"],
+    [103, "gem", "cb7990", "fbceda"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "2-1-8-1_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "ab978f", "f2ced6"],
+    [101, "petal", "c4b2aa", "fdfaf8"],
+    [102, "petal", "c7b5ad", "fefbf9"],
+    [103, "petal", "c4b3aa", "fdfaf9"]
+   ]
+  }
+ ]
+}

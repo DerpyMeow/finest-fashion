@@ -1,0 +1,40 @@
+{
+ "asset": "2-1-11",
+ "rules": [
+  {
+   "beside": "1-3-1",
+   "move": [0.4, -0.3, -0.12],
+   "why": "The comb was made for hair that is pinned up. In this hairstyle it would lie under the hair"
+  },
+  {
+   "beside": "1-3-3",
+   "move": [0.4, -0.3, -0.12],
+   "why": "The comb was made for hair that is pinned up. In this hairstyle it would lie under the hair"
+  },
+  {
+   "beside": "1-3-16",
+   "move": [0.4, -0.3, -0.12],
+   "why": "The comb was made for hair that is pinned up. In this hairstyle it would lie under the hair"
+  },
+  {
+   "beside": "1-3-18",
+   "move": [0.4, -0.3, -0.12],
+   "why": "The comb was made for hair that is pinned up. In this hairstyle it would lie under the hair"
+  },
+  {
+   "beside": "1-3-21",
+   "move": [0.4, -0.3, -0.12],
+   "why": "The comb was made for hair that is pinned up. In this hairstyle it would lie under the hair"
+  }
+ ],
+ "panels": [
+  {
+   "panel": "comb_up",
+   "with": ["first hairstyle"]
+  },
+  {
+   "panel": "comb_down",
+   "without": ["first hairstyle"]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "4-2-14",
+ "name": "Sovereign Black Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "origin": {
+  "outfit": "Winter Sovereign",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "gloves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 623,
+   "faces": 556
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 623,
+   "faces": 556
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "4-2-14_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "18171b", "2a292f"],
+    [101, "cloth", "731020", "b33b4f"],
+    [102, "cloth", "16151a", "3b3a44"],
+    [103, "cloth", "751121", "b53d51"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "id": "3-1-8-1",
+ "name": "Strapless Crimson Bodice",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "The Crimson Empress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "skin",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8009,
+   "faces": 6820
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-8-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "feebe1", "fff3e9"]
+   ]
+  },
+  {
+   "name": "wrap",
+   "file": "3-1-8-1_wrap.png",
+   "fabric": "s",
+   "colors": [
+    [8, "wrap", "7b2029", "a82d3a"]
+   ]
+  },
+  {
+   "name": "deep",
+   "file": "3-1-8-1_deep.png",
+   "fabric": "t",
+   "colors": [
+    [9, "deep", "1d0c12", "41121b"]
+   ]
+  }
+ ]
+}

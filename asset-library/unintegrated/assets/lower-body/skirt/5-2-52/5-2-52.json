@@ -1,0 +1,54 @@
+{
+ "id": "5-2-52",
+ "name": "Frost Blue Striped Column",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "The Glacier Muse",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "skirt_day",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.549999952,
+    "stiffness": 0.300000012,
+    "drag": 0.639999986,
+    "flex": 0.400000006,
+    "flutter": 0.119999997,
+    "start": 9.800000191,
+    "end": 24.899999619
+   },
+   "vertices": 10646,
+   "faces": 7552
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-2-52_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "93b8cb", "cee6f0"],
+    [101, "cloth", "c6dbde", "f3fcfb"],
+    [102, "cloth", "dedfe2", "fdfdfe"],
+    [103, "cloth", "a3c5d7", "e4f4fa"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-2-52_trims.png",
+   "fabric": "gmgg",
+   "colors": [
+    [100, "gem", "e2e4e9", "ffffff"],
+    [101, "plate", "c5c8d1", "f5f6f7"],
+    [102, "gem", "d4dce8", "ffffff"],
+    [103, "gem", "1e3c80", "6a90dc"]
+   ]
+  }
+ ]
+}

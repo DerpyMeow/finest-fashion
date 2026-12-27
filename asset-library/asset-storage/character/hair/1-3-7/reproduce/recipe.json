@@ -1,0 +1,67 @@
+{
+ "outfit": "celestial",
+ "recipe": "outfits/pv2/celestial.json",
+ "character": "penelope",
+ "tile": 512,
+ "grid": false,
+ "pieces": [
+  {
+   "id": "twist",
+   "kind": "celestial",
+   "part": "scalp",
+   "bone": "head"
+  },
+  {
+   "id": "chignon",
+   "kind": "celestial",
+   "part": "bun",
+   "bone": "head"
+  },
+  {
+   "id": "sweep",
+   "kind": "celestial",
+   "part": "bangs",
+   "bone": "head"
+  },
+  {
+   "id": "pinned",
+   "kind": "celestial",
+   "part": "curls",
+   "pinned": true,
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [-2.6, 3.3],
+   "exclude": ["hair"]
+  },
+  {
+   "id": "nape",
+   "kind": "celestial",
+   "part": "wisps",
+   "bone": "hair",
+   "motion": "loose",
+   "span": [-2.36, 2.74]
+  }
+ ],
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#ffe8dc"
+  },
+  "wine": {
+   "kind": "sky_brush",
+   "color": "#902053"
+  },
+  "berry": {
+   "kind": "sky_brush",
+   "color": "#c72c70"
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.04, 0.82],
+  "sidecurl": [0.88, 0.214, 0.57, 0.71, 0.7],
+  "foundation": [1.2, 0.215, 0.595, 0.88, 0.43],
+  "flounce": [0.98, 0.188, 0.61, 0.98, 0.63],
+  "silkfall": [0.97, 0.163, 0.64, 1.05, 0.86],
+  "curl": [0.93, 0.144, 0.65, 1.08, 0.95]
+ }
+}

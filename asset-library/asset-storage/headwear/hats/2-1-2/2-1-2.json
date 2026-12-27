@@ -1,0 +1,72 @@
+{
+ "id": "2-1-2",
+ "name": "Rosebud Hair Spray",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "Rose Princess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "spray",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6380,
+   "faces": 4266
+  }
+ ],
+ "cloths": [
+  {
+   "name": "petal",
+   "file": "2-1-2_petal.png",
+   "fabric": ".",
+   "colors": [
+    [6, "petal", "e69e9d", "fbc9bf"]
+   ]
+  },
+  {
+   "name": "leaf",
+   "file": "2-1-2_leaf.png",
+   "fabric": ".",
+   "colors": [
+    [7, "leaf", "edd4c5", "fff6e1"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "2-1-2_gold.png",
+   "fabric": "m",
+   "colors": [
+    [8, "gold", "c1a16f", "ffeca3"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "2-1-2_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearl", "fdf6e9", "ffffff"]
+   ]
+  },
+  {
+   "name": "honey",
+   "file": "2-1-2_honey.png",
+   "fabric": "h",
+   "colors": [
+    [13, "honey", "d9b583", "eecd9a"]
+   ]
+  }
+ ]
+}

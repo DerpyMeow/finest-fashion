@@ -1,0 +1,56 @@
+{
+ "id": "5-3-1",
+ "name": "Lilac Embroidered Overskirt",
+ "type": "overskirt",
+ "place": "overskirt",
+ "origin": {
+  "outfit": "Violet Aristocrat",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "overskirt",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.19,
+    "drag": 0.57,
+    "flex": 1.0,
+    "flutter": 0.65,
+    "start": 9.6,
+    "end": 23.4
+   },
+   "vertices": 2468,
+   "faces": 1744
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lining",
+   "file": "5-3-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [4, "lining", "513047", "6d4c54"]
+   ]
+  },
+  {
+   "name": "lining_light",
+   "file": "5-3-1_lining_light.png",
+   "fabric": "t",
+   "colors": [
+    [5, "lining_light", "73564a", "886b57"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "5-3-1_silver.png",
+   "fabric": "m",
+   "colors": [
+    [8, "silver", "d4ad7c", "fbe9c8"]
+   ]
+  }
+ ]
+}

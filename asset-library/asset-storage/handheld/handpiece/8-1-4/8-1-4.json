@@ -1,0 +1,71 @@
+{
+ "id": "8-1-4",
+ "name": "Sovereign Fur Muff",
+ "type": "handpiece",
+ "place": "handpiece",
+ "origin": {
+  "outfit": "Winter Sovereign",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "version": 1,
+ "panels": [
+  {
+   "name": "muff",
+   "bone": "rope",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2646,
+   "faces": 1818
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fur",
+   "file": "8-1-4_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "18171b", "38373f"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "8-1-4_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "1d1b20", "2f2d34"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "8-1-4_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "18171b", "2a292f"],
+    [101, "cloth", "731020", "b33b4f"],
+    [102, "cloth", "16151a", "3b3a44"],
+    [103, "cloth", "751121", "b53d51"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-1-4_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "5c5a62", "aaa8b2"],
+    [101, "gem", "991328", "e66c7d"],
+    [102, "plate", "4b4951", "96949e"],
+    [103, "cloth", "751121", "b53d51"]
+   ]
+  }
+ ]
+}

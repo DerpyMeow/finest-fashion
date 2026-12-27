@@ -1,0 +1,49 @@
+{
+ "id": "peony",
+ "name": "Panels of peony that nothing wears any more: skin the figure covers since 2.1, or hair that was replaced",
+ "tiles": [1],
+ "panels": [
+  {
+   "name": "left_bare_1",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1113,
+   "faces": 952
+  },
+  {
+   "name": "right_bare_2",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1113,
+   "faces": 952
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "peony_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "feebe1", "fff3e9"]
+   ]
+  }
+ ]
+}

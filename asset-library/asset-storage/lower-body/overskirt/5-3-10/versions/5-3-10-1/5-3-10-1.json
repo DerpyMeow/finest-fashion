@@ -1,0 +1,47 @@
+{
+ "id": "5-3-10-1",
+ "name": "Grand Uneven Ivory Lace Tiers",
+ "type": "overskirt",
+ "place": "overskirt",
+ "origin": {
+  "outfit": "Porcelain Reverie",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "tiers_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 7466,
+   "faces": 6120
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "5-3-10-1_satin.png",
+   "fabric": "s",
+   "colors": [
+    [3, "satin", "a9bdd5", "e2ecf7"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "5-3-10-1_lace.png",
+   "fabric": ".",
+   "colors": [
+    [5, "lace", "dbd5c9", "f9f6ec"]
+   ]
+  }
+ ]
+}

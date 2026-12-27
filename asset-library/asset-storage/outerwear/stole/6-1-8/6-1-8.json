@@ -1,0 +1,52 @@
+{
+ "id": "6-1-8",
+ "name": "Blush Ballroom Stole",
+ "type": "stole",
+ "place": "stole",
+ "origin": {
+  "outfit": "Rosé Empress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "version": 1,
+ "panels": [
+  {
+   "name": "stole",
+   "bone": "capelet",
+   "see_through": false,
+   "motion": {
+    "mass": 0.850000024,
+    "stiffness": 0.209999993,
+    "drag": 0.600000024,
+    "flex": 0.850000024,
+    "flutter": 0.550000012,
+    "start": 0.5,
+    "end": 5.5
+   },
+   "vertices": 2092,
+   "faces": 1752
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wrap",
+   "file": "6-1-8_wrap.png",
+   "fabric": ".",
+   "colors": [
+    [10, "wrap", "d9cbc9", "fffaf7"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "6-1-8_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "plate", "c58f9f", "eecdd4"],
+    [101, "plate", "c7b5a2", "f6e9d3"],
+    [102, "gem", "e5dad7", "ffffff"],
+    [103, "gem", "cb7990", "fbceda"]
+   ]
+  }
+ ]
+}

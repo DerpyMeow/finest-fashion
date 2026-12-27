@@ -1,0 +1,42 @@
+{
+ "id": "9-1-29-1",
+ "name": "Gobelin Heels",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "The Gobelin Column",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1608,
+   "faces": 1344
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "9-1-29-1_cloths.png",
+   "fabric": "sssl",
+   "colors": [
+    [100, "cloth", "824b61", "b67c90"],
+    [101, "cloth", "a57689", "d6adbc"],
+    [102, "cloth", "9b5c75", "d69fb2"],
+    [103, "leather", "55373c", "68454b"]
+   ]
+  }
+ ]
+}

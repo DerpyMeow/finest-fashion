@@ -1,0 +1,113 @@
+{
+ "id": "chapel",
+ "name": "Panels of chapel that nothing wears any more: skin the figure covers since 2.1, or hair that was replaced",
+ "tiles": [0, 1, 2],
+ "panels": [
+  {
+   "name": "crown_b_1",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 12463,
+   "faces": 10706
+  },
+  {
+   "name": "coil_b_2",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2412,
+   "faces": 2060
+  },
+  {
+   "name": "framing_b_3",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -2.599999905,
+    "end": 3.299999952
+   },
+   "vertices": 480,
+   "faces": 406
+  },
+  {
+   "name": "left_bare_4",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1113,
+   "faces": 952
+  },
+  {
+   "name": "right_bare_5",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1113,
+   "faces": 952
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "chapel_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "fee8de", "ffefe5"]
+   ]
+  },
+  {
+   "name": "flax",
+   "file": "chapel_flax.png",
+   "fabric": "h",
+   "colors": [
+    [1, "flax", "e5c99c", "feeabd"]
+   ]
+  },
+  {
+   "name": "honey",
+   "file": "chapel_honey.png",
+   "fabric": "h",
+   "colors": [
+    [2, "honey", "d9b583", "eecd9a"]
+   ]
+  }
+ ]
+}

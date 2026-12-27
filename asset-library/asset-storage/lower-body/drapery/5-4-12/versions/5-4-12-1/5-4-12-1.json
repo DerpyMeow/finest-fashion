@@ -1,0 +1,58 @@
+{
+ "id": "5-4-12-1",
+ "name": "Grand Rosé Ballroom Swags",
+ "type": "drapery",
+ "place": "drapery",
+ "origin": {
+  "outfit": "Rosé Empress",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "swags_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 6407,
+   "faces": 5720
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "5-4-12-1_satin.png",
+   "fabric": "s",
+   "colors": [
+    [4, "satin", "e9e0db", "fffcf8"]
+   ]
+  },
+  {
+   "name": "blush",
+   "file": "5-4-12-1_blush.png",
+   "fabric": "s",
+   "colors": [
+    [5, "blush", "e2bbc3", "fbe3e7"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-4-12-1_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "plate", "c58f9f", "eecdd4"],
+    [101, "plate", "c7b5a2", "f6e9d3"],
+    [102, "gem", "e5dad7", "ffffff"],
+    [103, "gem", "cb7990", "fbceda"]
+   ]
+  }
+ ]
+}

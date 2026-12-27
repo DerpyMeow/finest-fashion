@@ -23,11 +23,13 @@ final class Closet {
         wait=0;linked=ready=false;incoming=null;Avatar.others.clear();Avatar.self.wear(null);Avatar.self.look=null;Avatar.self.shown=null;
         if(!read){read=true;Taste.load();}
         Salon.forget();if(Minecraft.m_91087_().f_91074_==null)return;
-        trunk=load();
+        trunk=load();news.addAll(trunk.rested);
+        // The file is changed once, here, with nothing but its own contents. In a world with the mod the trunk of the server replaces this one.
+        if(!trunk.rested.isEmpty()){trunk.rested.clear();if(kept)write();}
         var line=Minecraft.m_91087_().m_91403_();
         linked=line!=null&&Mail.line!=null&&Mail.line.isRemotePresent(line.m_104910_());
         // Until the server answers, nothing is changed. Without the mod on the server the file is all there is.
-        if(linked){Look l=trunk.look(trunk.worn);send(Mail.START,0,l==null?"":l.text());}else{ready=true;dress();}
+        if(linked){Look l=trunk.look(trunk.worn);send(Mail.START,0,l==null?"":l.text());}else{ready=true;dress();told();}
     }
     static void tick(){
         Salon.idle();
@@ -45,7 +47,7 @@ final class Closet {
                 if(incoming==null)incoming=new StringBuilder();
                 if(incoming.length()<Trunk.TEXT)incoming.append(m.text());
                 if(m.number()>0)return;
-                Trunk t=Trunk.parse(incoming.toString());incoming=null;if(t!=null){trunk=t;ready=true;dress();}
+                Trunk t=Trunk.parse(incoming.toString());incoming=null;if(t!=null){trunk=t;ready=true;dress();told();}
             }
             case Mail.WORN->{
                 var me=Minecraft.m_91087_().f_91074_;if(me!=null&&m.who().equals(me.m_20148_()))return;
@@ -55,6 +57,14 @@ final class Closet {
             case Mail.MOVE->{var a=Avatar.others.get(m.who());if(a!=null)a.gait.play(m.number());}
             default->{}
         }
+    }
+
+    /** Outfits that rest since the last visit, and whether the wardrobe of before was put aside. */
+    private static final Set<String> news=new TreeSet<>();private static boolean kept;
+    /** Says once that outfits rest and what is worn instead. */
+    private static void told(){
+        news.addAll(trunk.rested);trunk.rested.clear();if(news.isEmpty())return;
+        int n=news.size();Notice.show(worn(),n==1?news.iterator().next()+" rests for now":n+" outfits rest for now","Other pieces take their place");news.clear();
     }
 
     // ------------------------------------------------------------------ what the player does
@@ -92,7 +102,10 @@ final class Closet {
         try{
             Path now=f.resolve("wardrobe.json");
             if(Files.isRegularFile(now)&&Files.size(now)<=4L*Trunk.TEXT){
-                Trunk t=Trunk.parse(Files.readString(now));if(t!=null)return t;
+                Trunk t=Trunk.parse(Files.readString(now));
+                // Pieces are about to be replaced for good. The file as it was stays beside the new one.
+                if(t!=null&&!t.rested.isEmpty()){Path old=f.resolve("wardrobe-before-2.2.json");try{if(!Files.exists(old))Files.copy(now,old);kept=true;}catch(IOException e){kept=false;}}
+                if(t!=null)return t;
                 // Never write over something that could not be read.
                 Files.move(now,f.resolve("wardrobe-unreadable-"+System.currentTimeMillis()+".json"));
             }

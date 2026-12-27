@@ -1,0 +1,97 @@
+{
+ "id": "7-1-8",
+ "name": "Grand Rosé Hip Bows and Emblem",
+ "type": "flourish",
+ "place": "flourish",
+ "origin": {
+  "outfit": "Rosé Empress",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "bows_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 9720,
+   "faces": 7560
+  },
+  {
+   "name": "emblem_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 4041,
+   "faces": 2592
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "7-1-8_satin.png",
+   "fabric": "s",
+   "colors": [
+    [4, "satin", "e9e0db", "fffcf8"]
+   ]
+  },
+  {
+   "name": "blush",
+   "file": "7-1-8_blush.png",
+   "fabric": "s",
+   "colors": [
+    [5, "blush", "e2bbc3", "fbe3e7"]
+   ]
+  },
+  {
+   "name": "cuts",
+   "file": "7-1-8_cuts.png",
+   "fabric": ".lll",
+   "colors": [
+    [100, "trim", "d7aeb8", "fff0ee"],
+    [101, "leather", "e0dad4", "fffaf4"],
+    [102, "leather", "e0dad4", "fffaf4"],
+    [103, "leather", "e0dad4", "fffaf4"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "7-1-8_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "plate", "c58f9f", "eecdd4"],
+    [101, "plate", "c7b5a2", "f6e9d3"],
+    [102, "gem", "e5dad7", "ffffff"],
+    [103, "gem", "cb7990", "fbceda"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "7-1-8_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "ab978f", "f2ced6"],
+    [101, "petal", "c4b2aa", "fdfaf8"],
+    [102, "petal", "c7b5ad", "fefbf9"],
+    [103, "petal", "c4b3aa", "fdfaf9"]
+   ]
+  }
+ ]
+}

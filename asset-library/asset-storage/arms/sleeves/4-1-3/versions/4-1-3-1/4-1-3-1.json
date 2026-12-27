@@ -1,0 +1,111 @@
+{
+ "id": "4-1-3-1",
+ "name": "Crimson Court Sleeves with Gloves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Crimson Noblewoman",
+  "form": "gloved",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "left_gloved",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2546,
+   "faces": 1789
+  },
+  {
+   "name": "right_gloved",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2546,
+   "faces": 1789
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-3-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fbe0d1", "ffe9db"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "4-1-3-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [4, "velvet", "471828", "541c30"]
+   ]
+  },
+  {
+   "name": "velvet_dark",
+   "file": "4-1-3-1_velvet_dark.png",
+   "fabric": "v",
+   "colors": [
+    [5, "velvet_dark", "281a23", "33222c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "4-1-3-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [8, "gold", "daaf74", "fdcc87"]
+   ]
+  },
+  {
+   "name": "pearls",
+   "file": "4-1-3-1_pearls.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearls", "f1ddcc", "ffeddb"]
+   ]
+  },
+  {
+   "name": "gems",
+   "file": "4-1-3-1_gems.png",
+   "fabric": "g",
+   "colors": [
+    [10, "gems", "aa1739", "c11a41"]
+   ]
+  },
+  {
+   "name": "brocade",
+   "file": "4-1-3-1_brocade.png",
+   "fabric": "s",
+   "colors": [
+    [13, "brocade", "7b233d", "8f2b48"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "4-1-3-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [14, "lining", "3d202c", "62363c"]
+   ]
+  }
+ ]
+}

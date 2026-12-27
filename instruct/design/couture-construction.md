@@ -1,6 +1,6 @@
 # Couture construction • Obsidian Couture
 
-How Obsidian Couture is built since the AV2 reconstruction, for reuse in later AV looks. Geometry is in library/generators/anok.py and obsidian.py. Motion is in source/src/main/java/dev/finestfashion/Couture.java. Units are model pixels, +Y down, -Z forward. ObsidianCheck protects the states, anchors and trains.
+How Obsidian Couture is built since the AV2 reconstruction, for reuse in later AV looks. Geometry is in asset-library/unintegrated/creation-engine/generators/anok.py and obsidian.py. Motion is in source/src/main/java/dev/finestfashion/Couture.java. Units are model pixels, +Y down, -Z forward. ObsidianCheck protects the states, anchors and trains.
 
 ## Reference inventory
 

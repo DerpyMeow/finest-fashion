@@ -1,0 +1,100 @@
+{
+ "id": "2-1-17-1",
+ "name": "Ivory Fur Frost Hat",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "Sapphire Frost",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "panels": [
+  {
+   "name": "hat",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3440,
+   "faces": 2395
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fur",
+   "file": "2-1-17-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "e1d8c8", "f4eee1"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "2-1-17-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "e5dccc", "efe7da"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "2-1-17-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [9, "velvet", "1b2a4f", "476093"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "2-1-17-1_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "233458", "384b72"],
+    [101, "cloth", "839cc1", "bed0e7"],
+    [102, "cloth", "18223d", "3e4f7a"],
+    [103, "cloth", "5a78a5", "9cb6d9"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-17-1_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "b9c0cc", "eef0f7"],
+    [101, "gem", "3c6ab7", "a5c4f3"],
+    [102, "plate", "b9c0cc", "eef1f7"],
+    [103, "cloth", "a7b3c8", "e5ecf7"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "2-1-17-1_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "50667b", "8caada"],
+    [101, "petal", "8192a0", "f5f8fc"],
+    [102, "petal", "8898a7", "f6fafd"],
+    [103, "petal", "8293a1", "f6f9fd"]
+   ]
+  },
+  {
+   "name": "cuts",
+   "file": "2-1-17-1_cuts.png",
+   "fabric": "u",
+   "colors": [
+    [100, "feather", "dddad3", "f6f5f2"],
+    [101, "feather", "dddad3", "f0eeea"],
+    [102, "feather", "dedad3", "f6f5f3"],
+    [103, "feather", "dddad3", "f0eeea"]
+   ]
+  }
+ ]
+}

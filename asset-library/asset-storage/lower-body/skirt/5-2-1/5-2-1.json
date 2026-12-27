@@ -1,0 +1,88 @@
+{
+ "id": "5-2-1",
+ "name": "Violet Panelled Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Violet Aristocrat",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.19,
+    "drag": 0.57,
+    "flex": 1.0,
+    "flutter": 0.65,
+    "start": 9.6,
+    "end": 23.4
+   },
+   "vertices": 4417,
+   "faces": 2830
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lining",
+   "file": "5-2-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [4, "lining", "513047", "6d4c54"]
+   ]
+  },
+  {
+   "name": "lining_light",
+   "file": "5-2-1_lining_light.png",
+   "fabric": "t",
+   "colors": [
+    [5, "lining_light", "73564a", "886b57"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "5-2-1_silver.png",
+   "fabric": "m",
+   "colors": [
+    [8, "silver", "d4ad7c", "fbe9c8"]
+   ]
+  },
+  {
+   "name": "pearls",
+   "file": "5-2-1_pearls.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearls", "eed7c1", "fffbef"]
+   ]
+  },
+  {
+   "name": "gems",
+   "file": "5-2-1_gems.png",
+   "fabric": "g",
+   "colors": [
+    [10, "gems", "455e7f", "9dabba"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "5-2-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [11, "velvet", "493437", "b49770"]
+   ]
+  },
+  {
+   "name": "velvet_dark",
+   "file": "5-2-1_velvet_dark.png",
+   "fabric": "v",
+   "colors": [
+    [12, "velvet_dark", "513041", "bf9e78"]
+   ]
+  }
+ ]
+}

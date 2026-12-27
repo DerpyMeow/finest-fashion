@@ -1,0 +1,84 @@
+{
+ "outfit": "mourning",
+ "recipe": "outfits/cw1/mourning.json",
+ "character": "isolde_low",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "skirt_grand",
+   "kind": "mourning",
+   "part": "skirt",
+   "bone": "skirt",
+   "grand": 1,
+   "require": ["grand"],
+   "motion": "gala",
+   "span": [9.8, 23.7]
+  },
+  {
+   "id": "panel_grand",
+   "kind": "mourning",
+   "part": "panel",
+   "bone": "skirt",
+   "grand": 1,
+   "require": ["grand"],
+   "motion": "gala",
+   "span": [9.8, 23.7]
+  }
+ ],
+ "materials": {
+  "ink": {
+   "kind": "at_cloth",
+   "color": "#242a38",
+   "deep": "#0c0f17",
+   "lit": "#6d778e",
+   "shadow": "#07090e"
+  },
+  "point": {
+   "kind": "nd_lace_vine",
+   "color": "#a8947f",
+   "deep": "#6a5646",
+   "lit": "#d3c1ab",
+   "style": "point"
+  },
+  "briar": {
+   "kind": "nd_briar_vine",
+   "color": "#a2656f",
+   "deep": "#4c2630",
+   "lit": "#cf9aa0",
+   "accent": "#6f6a60"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#191c26",
+     "deep": "#08090d",
+     "lit": "#4b5263",
+     "shadow": "#050609"
+    },
+    {
+     "kind": "at_leather",
+     "color": "#cfc3b8",
+     "lit": "#f2eae2"
+    },
+    {
+     "kind": "nd_velvet",
+     "color": "#222735",
+     "deep": "#0a0c13",
+     "lit": "#525c72",
+     "shadow": "#06070b"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.0, 0.7],
+  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6],
+  "guipure": [0.85, 0.21, 0.6, 0.85, 0.55],
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34],
+  "ribbonfall": [1.1, 0.19, 0.62, 0.9, 0.4],
+  "heavy": [1.62, 0.25, 0.66, 0.62, 0.16]
+ }
+}

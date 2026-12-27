@@ -1,0 +1,65 @@
+{
+ "id": "2-1-5",
+ "name": "Flowered Straw Hat",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "The Rose Couturière",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "version": 1,
+ "panels": [
+  {
+   "name": "millinery",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5237,
+   "faces": 3746
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "2-1-5_satin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "satin", "c298ab", "f7dde4"]
+   ]
+  },
+  {
+   "name": "straw",
+   "file": "2-1-5_straw.png",
+   "fabric": ".",
+   "colors": [
+    [6, "straw", "ede6db", "fffff8"]
+   ]
+  },
+  {
+   "name": "bloom",
+   "file": "2-1-5_bloom.png",
+   "fabric": ".",
+   "colors": [
+    [7, "bloom", "b8a19e", "fcebea"]
+   ]
+  },
+  {
+   "name": "crystal",
+   "file": "2-1-5_crystal.png",
+   "fabric": "g",
+   "colors": [
+    [9, "crystal", "d7d6e4", "ffffff"]
+   ]
+  }
+ ]
+}

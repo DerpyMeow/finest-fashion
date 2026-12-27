@@ -1,0 +1,60 @@
+{
+ "id": "4-2-18",
+ "name": "Peony Opera Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "origin": {
+  "outfit": "The Peony Satin",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "gloves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2334,
+   "faces": 2152
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2334,
+   "faces": 2152
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "4-2-18_cloths.png",
+   "fabric": "sssl",
+   "colors": [
+    [100, "cloth", "db9ea7", "f7d0d5"],
+    [101, "cloth", "e7aeb7", "fde7ea"],
+    [102, "cloth", "e8afb7", "fee6e9"],
+    [103, "leather", "82574e", "996c61"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,320 @@
+{
+ "box": "rose",
+ "head": {
+  "replace": 201212,
+  "defaults": 34,
+  "style": 0
+ },
+ "cloths": [
+  {
+   "name": "blush",
+   "of": [
+    ["3-1-4", "blush"],
+    ["3-4-1", "blush"],
+    ["4-1-6", "blush"],
+    ["4-1-7", "blush"],
+    ["5-2-7", "blush"],
+    ["5-2-8", "blush"]
+   ]
+  },
+  {
+   "name": "ivory",
+   "of": [
+    ["4-1-7", "ivory"],
+    ["5-2-7", "ivory"],
+    ["5-2-8", "ivory"]
+   ]
+  },
+  {
+   "name": "silk",
+   "of": [
+    ["3-1-4", "silk"],
+    ["4-1-6", "silk"],
+    ["4-1-7", "silk"],
+    ["5-2-7", "silk"],
+    ["5-2-8", "silk"],
+    ["9-1-4", "silk"]
+   ]
+  },
+  {
+   "name": "corset",
+   "of": [
+    ["3-1-4", "corset"],
+    ["4-1-6", "corset"],
+    ["4-1-7", "corset"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "of": [
+    ["3-1-4", "ribbon"],
+    ["3-4-1", "ribbon"],
+    ["4-1-6", "ribbon"],
+    ["4-1-7", "ribbon"],
+    ["5-2-7", "ribbon"],
+    ["5-2-8", "ribbon"],
+    ["5-4-2", "ribbon"],
+    ["8-2-4", "ribbon"]
+   ]
+  },
+  {
+   "name": "lining",
+   "of": [
+    ["3-4-1", "lining"],
+    ["4-1-6", "lining"],
+    ["4-1-7", "lining"],
+    ["5-2-7", "lining"],
+    ["5-2-8", "lining"],
+    ["5-4-2", "lining"],
+    ["9-1-4", "lining"]
+   ]
+  },
+  {
+   "name": "petal",
+   "of": [
+    ["2-1-2", "petal"],
+    ["3-1-4", "petal"],
+    ["4-1-7", "petal"],
+    ["8-2-4", "petal"],
+    ["9-1-4", "petal"]
+   ]
+  },
+  {
+   "name": "leaf",
+   "of": [
+    ["2-1-2", "leaf"]
+   ]
+  },
+  {
+   "name": "gold",
+   "of": [
+    ["2-1-2", "gold"],
+    ["2-2-1", "gold"],
+    ["3-1-4", "gold"],
+    ["4-1-6", "gold"],
+    ["4-1-7", "gold"],
+    ["5-4-2", "gold"],
+    ["8-2-4", "gold"],
+    ["9-1-4", "gold"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "of": [
+    ["2-1-2", "pearl"],
+    ["2-2-1", "pearl"],
+    ["3-1-4", "pearl"],
+    ["3-4-1", "pearl"],
+    ["4-1-6", "pearl"],
+    ["4-1-7", "pearl"],
+    ["5-2-7", "pearl"],
+    ["5-2-8", "pearl"],
+    ["8-2-4", "pearl"],
+    ["9-1-4", "pearl"]
+   ]
+  },
+  {
+   "name": "gem",
+   "of": [
+    ["3-1-4", "gem"]
+   ]
+  },
+  {
+   "name": "skin",
+   "of": [
+    ["3-1-4", "skin"],
+    ["4-1-6", "skin"],
+    ["4-1-7", "skin"]
+   ]
+  },
+  {
+   "name": "flax",
+   "of": [
+    ["1-3-1", "flax"]
+   ]
+  },
+  {
+   "name": "honey",
+   "of": [
+    ["1-3-1", "honey"],
+    ["2-1-2", "honey"]
+   ]
+  },
+  {
+   "name": "veil",
+   "of": [
+    ["2-2-1", "veil"]
+   ]
+  },
+  {
+   "name": "fan",
+   "of": [
+    ["8-2-4", "fan"]
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "of": [
+    ["3-1-4", "bodice"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "bodice",
+   "name": "bodice"
+  },
+  {
+   "of": [
+    ["3-4-1", "sash"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "waist",
+   "name": "sash"
+  },
+  {
+   "of": [
+    ["5-2-7", "classic"]
+   ],
+   "on": 0,
+   "off": 1,
+   "place": "skirt",
+   "name": "classic"
+  },
+  {
+   "of": [
+    ["5-2-8", "grand"]
+   ],
+   "on": 1,
+   "off": 0,
+   "place": "skirt",
+   "name": "grand"
+  },
+  {
+   "of": [
+    ["5-4-2", "tails"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "drapery",
+   "name": "tails"
+  },
+  {
+   "of": [
+    ["4-1-6", "left"]
+   ],
+   "on": 0,
+   "off": 4,
+   "place": "sleeves",
+   "name": "left"
+  },
+  {
+   "of": [
+    ["4-1-6", "right"]
+   ],
+   "on": 0,
+   "off": 4,
+   "place": "sleeves",
+   "name": "right"
+  },
+  {
+   "of": [
+    ["4-1-7", "left_gloved"]
+   ],
+   "on": 4,
+   "off": 0,
+   "place": "sleeves",
+   "name": "left_gloved"
+  },
+  {
+   "of": [
+    ["4-1-7", "right_gloved"]
+   ],
+   "on": 4,
+   "off": 0,
+   "place": "sleeves",
+   "name": "right_gloved"
+  },
+  {
+   "of": [
+    ["9-1-4", "slippers"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "shoes",
+   "name": "slippers"
+  },
+  {
+   "of": [
+    ["1-3-1", "fringe"]
+   ],
+   "on": 2,
+   "off": 0,
+   "place": "hair",
+   "name": "fringe"
+  },
+  {
+   "of": [
+    ["1-3-1", "curl"]
+   ],
+   "on": 2,
+   "off": 0,
+   "place": "hair",
+   "name": "curl"
+  },
+  {
+   "of": [
+    ["1-3-1", "waves"]
+   ],
+   "on": 2,
+   "off": 0,
+   "place": "hair",
+   "name": "waves"
+  },
+  {
+   "of": [
+    ["2-1-2", "spray"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "headwear",
+   "name": "spray"
+  },
+  {
+   "of": [
+    ["2-2-1", "veil"]
+   ],
+   "on": 32,
+   "off": 0,
+   "place": "veil",
+   "name": "veil"
+  },
+  {
+   "of": [
+    ["2-2-1", "veil_2"]
+   ],
+   "on": 32,
+   "off": 0,
+   "place": "veil",
+   "name": "veil"
+  },
+  {
+   "of": [
+    ["8-2-4", "fan"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "fan",
+   "name": "fan"
+  },
+  {
+   "of": [
+    ["8-2-4", "handle"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "fan",
+   "name": "handle"
+  }
+ ]
+}

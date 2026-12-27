@@ -1,0 +1,44 @@
+{
+ "id": "2-3-22",
+ "name": "Peony Crystal Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "The Peony Satin",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "version": 1,
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3670,
+   "faces": 1408
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-22_trims.png",
+   "fabric": "gmgg",
+   "colors": [
+    [100, "gem", "e7dfd5", "ffffff"],
+    [101, "plate", "c5c8d1", "f5f6f7"],
+    [102, "gem", "e5d7de", "ffffff"],
+    [103, "gem", "e5d7de", "ffffff"]
+   ]
+  }
+ ]
+}

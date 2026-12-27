@@ -1,0 +1,95 @@
+{
+ "id": "8-2-1-1",
+ "name": "Violet Folding Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Violet Aristocrat",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1190,
+   "faces": 445
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 176,
+   "faces": 119
+  }
+ ],
+ "cloths": [
+  {
+   "name": "silver",
+   "file": "8-2-1-1_silver.png",
+   "fabric": "m",
+   "colors": [
+    [8, "silver", "d4ad7c", "fbe9c8"]
+   ]
+  },
+  {
+   "name": "pearls",
+   "file": "8-2-1-1_pearls.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearls", "eed7c1", "fffbef"]
+   ]
+  },
+  {
+   "name": "gems",
+   "file": "8-2-1-1_gems.png",
+   "fabric": "g",
+   "colors": [
+    [10, "gems", "455e7f", "9dabba"]
+   ]
+  },
+  {
+   "name": "velvet_dark",
+   "file": "8-2-1-1_velvet_dark.png",
+   "fabric": "v",
+   "colors": [
+    [12, "velvet_dark", "513041", "bf9e78"]
+   ]
+  },
+  {
+   "name": "skirt",
+   "file": "8-2-1-1_skirt.png",
+   "fabric": "t",
+   "colors": [
+    [13, "skirt", "bca2b6", "faeddd"]
+   ]
+  },
+  {
+   "name": "skirt_light",
+   "file": "8-2-1-1_skirt_light.png",
+   "fabric": "t",
+   "colors": [
+    [14, "skirt_light", "cfa062", "eec983"]
+   ]
+  }
+ ]
+}

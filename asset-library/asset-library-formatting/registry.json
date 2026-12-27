@@ -1,0 +1,4187 @@
+{
+ "note": "Every identity that was ever given. An identity is never given twice. next: the number the next asset of a type gets.",
+ "next": {
+  "1-1": 3,
+  "1-2": 9,
+  "1-3": 38,
+  "2-1": 21,
+  "2-2": 5,
+  "2-3": 28,
+  "3-1": 33,
+  "3-2": 14,
+  "3-3": 14,
+  "3-4": 10,
+  "3-5": 16,
+  "4-1": 30,
+  "4-2": 22,
+  "5-1": 36,
+  "5-2": 57,
+  "5-3": 28,
+  "5-4": 25,
+  "6-1": 17,
+  "6-2": 4,
+  "7-1": 31,
+  "7-2": 11,
+  "7-3": 3,
+  "8-1": 10,
+  "8-2": 32,
+  "8-3": 6,
+  "9-1": 33,
+  "9-2": 6,
+  "9-3": 5
+ },
+ "assets": {
+  "1-1-1": {
+   "name": "Classic Court Figure",
+   "version": 1,
+   "status": "approved",
+   "source": "body",
+   "form": "figure",
+   "presets": ["Violet Aristocrat", "Crimson Noblewoman", "Winter Duchess", "Rose Princess", "Emerald Heiress", "Celestial Duchess", "The Accused Duchess", "The Crimson Empress", "The Rose Couturière", "Sapphire Aristocrat", "Porcelain Duchess", "Rosé Empress", "Porcelain Reverie", "Midnight Rosarium", "Nocturne Brocade", "Verdant Estate", "Rosewood Mourning", "Woodland Heiress", "Imperial Burgundy", "Winter Sovereign", "Sapphire Frost", "Winter Blossom"]
+  },
+  "1-1-2": {
+   "name": "Slender Figure",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "slender",
+   "form": "",
+   "presets": []
+  },
+  "1-2-1": {
+   "name": "Rudbeckia's Face",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "",
+   "presets": ["Violet Aristocrat", "Crimson Noblewoman", "Winter Duchess", "Rose Princess", "The Rose Couturière", "Porcelain Duchess", "Porcelain Reverie", "Verdant Estate", "Woodland Heiress"]
+  },
+  "1-2-2": {
+   "name": "Penelope's Face",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "",
+   "presets": ["Emerald Heiress", "Celestial Duchess", "The Accused Duchess", "Midnight Rosarium", "Imperial Burgundy"]
+  },
+  "1-2-3": {
+   "name": "Seraphina's Face",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "",
+   "presets": ["The Crimson Empress", "Nocturne Brocade", "Winter Sovereign"]
+  },
+  "1-2-4": {
+   "name": "Isolde's Face",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "",
+   "presets": ["Sapphire Aristocrat", "Rosewood Mourning", "Sapphire Frost"]
+  },
+  "1-2-5": {
+   "name": "Rosalie's Face",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "",
+   "presets": ["Rosé Empress", "Winter Blossom"]
+  },
+  "1-2-6": {
+   "name": "Vivienne's Face",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "maison",
+   "form": "",
+   "presets": ["The Maison Ivory", "The Ermine Soirée"]
+  },
+  "1-2-7": {
+   "name": "Amara's Face",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "camellia",
+   "form": "",
+   "presets": ["The Camellia Tweed"]
+  },
+  "1-2-8": {
+   "name": "Marcelle's Face",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "gobelin",
+   "form": "",
+   "presets": ["The Gobelin Column", "The Organza Vow"]
+  },
+  "1-3-1": {
+   "name": "Golden Long Curls",
+   "version": 1,
+   "status": "approved",
+   "source": "rose",
+   "form": "style1",
+   "presets": ["Violet Aristocrat", "Crimson Noblewoman", "Rose Princess", "The Rose Couturière", "Porcelain Duchess", "Porcelain Reverie", "Verdant Estate", "Woodland Heiress"]
+  },
+  "1-3-2": {
+   "name": "Golden Smooth Waves",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "style0",
+   "presets": ["Violet Aristocrat", "Crimson Noblewoman", "Winter Duchess", "Rose Princess"]
+  },
+  "1-3-3": {
+   "name": "Golden Winter Waves",
+   "version": 1,
+   "status": "approved",
+   "source": "winter",
+   "form": "style1",
+   "presets": ["Winter Duchess"]
+  },
+  "1-3-4": {
+   "name": "Rose-Red Waves, Loose at the Front",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "style1",
+   "presets": ["Emerald Heiress"]
+  },
+  "1-3-5": {
+   "name": "Rose-Red Waves, Tucked Back",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "style0",
+   "presets": ["Emerald Heiress"]
+  },
+  "1-3-6": {
+   "name": "Rose-Red Chignon, Loose Temples",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "style1",
+   "presets": ["Celestial Duchess"]
+  },
+  "1-3-7": {
+   "name": "Rose-Red Chignon, Pinned Back",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "style0",
+   "presets": ["Celestial Duchess"]
+  },
+  "1-3-8": {
+   "name": "Rose-Red Long Waves, Loose at the Front",
+   "version": 1,
+   "status": "approved",
+   "source": "accused",
+   "form": "style1",
+   "presets": ["The Accused Duchess"]
+  },
+  "1-3-9": {
+   "name": "Rose-Red Long Waves, Tucked Back",
+   "version": 1,
+   "status": "approved",
+   "source": "accused",
+   "form": "style0",
+   "presets": ["The Accused Duchess"]
+  },
+  "1-3-10": {
+   "name": "Black Lacquered Updo",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "style1",
+   "presets": ["The Crimson Empress", "Nocturne Brocade"]
+  },
+  "1-3-11": {
+   "name": "Black Long Hair",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "style0",
+   "presets": ["The Crimson Empress", "Nocturne Brocade", "Winter Sovereign"]
+  },
+  "1-3-12": {
+   "name": "Golden Curls under a Hat",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "style1",
+   "presets": ["The Rose Couturière"]
+  },
+  "1-3-13": {
+   "name": "Dark Court Curls",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "style1",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "1-3-14": {
+   "name": "Dark Long Curls",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "style0",
+   "presets": ["Sapphire Aristocrat", "Rosewood Mourning", "Sapphire Frost"]
+  },
+  "1-3-15": {
+   "name": "Golden Blossom Updo",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "style0",
+   "presets": ["Porcelain Duchess"]
+  },
+  "1-3-16": {
+   "name": "Pink Side Ponytail",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "style1",
+   "presets": ["Rosé Empress"]
+  },
+  "1-3-17": {
+   "name": "Pink Long Waves",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "style0",
+   "presets": ["Rosé Empress"]
+  },
+  "1-3-18": {
+   "name": "Golden Pinned Curls",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "style1",
+   "presets": ["Porcelain Reverie"]
+  },
+  "1-3-19": {
+   "name": "Rose-Red Swept Updo",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "style1",
+   "presets": ["Midnight Rosarium"]
+  },
+  "1-3-20": {
+   "name": "Rose-Red Long Parted Waves",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "style0",
+   "presets": ["Midnight Rosarium", "Imperial Burgundy"]
+  },
+  "1-3-21": {
+   "name": "Golden Soft Waves",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "style1",
+   "presets": ["Verdant Estate"]
+  },
+  "1-3-22": {
+   "name": "Dark Rolled Curls",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "style1",
+   "presets": ["Rosewood Mourning", "Sapphire Frost"]
+  },
+  "1-3-23": {
+   "name": "Golden Low Braid",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "style1",
+   "presets": ["Woodland Heiress"]
+  },
+  "1-3-24": {
+   "name": "Rose-Red Low Updo for a Hat",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "style1",
+   "presets": ["Imperial Burgundy"]
+  },
+  "1-3-25": {
+   "name": "Black Low Updo for a Hat",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "style1",
+   "presets": ["Winter Sovereign"]
+  },
+  "1-3-26": {
+   "name": "Pink Low Twist",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "style1",
+   "presets": ["Winter Blossom"]
+  },
+  "1-3-27": {
+   "name": "Pink Long Waves under a Bonnet",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "style0",
+   "presets": ["Winter Blossom"]
+  },
+  "1-3-28": {
+   "name": "Brunette Loose Waves",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "maison",
+   "form": "style1",
+   "presets": ["The Maison Ivory", "The Ermine Soirée"]
+  },
+  "1-3-29": {
+   "name": "Brunette Curled Bob",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "maison",
+   "form": "style0",
+   "presets": ["The Maison Ivory", "The Ermine Soirée"]
+  },
+  "1-3-30": {
+   "name": "Auburn Flipped Bob",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "camellia",
+   "form": "style1",
+   "presets": ["The Camellia Tweed"]
+  },
+  "1-3-31": {
+   "name": "Auburn Low Knot",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "camellia",
+   "form": "style0",
+   "presets": ["The Camellia Tweed"]
+  },
+  "1-3-32": {
+   "name": "Golden Low Knot",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "glacier",
+   "form": "style1",
+   "presets": ["The Glacier Muse"]
+  },
+  "1-3-33": {
+   "name": "Platinum Set Waves",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "gobelin",
+   "form": "style1",
+   "presets": ["The Gobelin Column"]
+  },
+  "1-3-34": {
+   "name": "Platinum Flipped Bob",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "gobelin",
+   "form": "style0",
+   "presets": ["The Gobelin Column", "The Organza Vow"]
+  },
+  "1-3-35": {
+   "name": "Golden Straight Lengths",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "chapel",
+   "form": "style1",
+   "presets": ["The Chapel Satin"]
+  },
+  "1-3-36": {
+   "name": "Pink Soft Low Roll",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "swan",
+   "form": "style1",
+   "presets": ["The Swan Vow"]
+  },
+  "1-3-37": {
+   "name": "Platinum Flipped Bob, Bridal",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "organza",
+   "form": "style1",
+   "presets": ["The Organza Vow"]
+  },
+  "2-1-1": {
+   "name": "Slate Winter Bonnet",
+   "version": 1,
+   "status": "approved",
+   "source": "winter",
+   "form": "",
+   "presets": ["Winter Duchess"]
+  },
+  "2-1-2": {
+   "name": "Rosebud Hair Spray",
+   "version": 1,
+   "status": "approved",
+   "source": "rose",
+   "form": "",
+   "presets": ["Rose Princess"]
+  },
+  "2-1-3": {
+   "name": "Jeweled Moon Comb",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "",
+   "presets": ["Celestial Duchess"]
+  },
+  "2-1-4": {
+   "name": "Lacquered Crimson Headpiece",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "",
+   "presets": ["The Crimson Empress"]
+  },
+  "2-1-5": {
+   "name": "Flowered Straw Hat",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "",
+   "presets": ["The Rose Couturière"]
+  },
+  "2-1-6": {
+   "name": "Plumed Navy Hat",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "2-1-7": {
+   "name": "Black Flower Clip",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "",
+   "presets": ["Porcelain Duchess"]
+  },
+  "2-1-8": {
+   "name": "Rose Ponytail Bow",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "",
+   "presets": ["Rosé Empress"]
+  },
+  "2-1-9": {
+   "name": "Reverie Flower Pins",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "",
+   "presets": ["Porcelain Reverie"]
+  },
+  "2-1-10": {
+   "name": "Wine Rose Comb",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "",
+   "presets": ["Midnight Rosarium"]
+  },
+  "2-1-11": {
+   "name": "Silver Nocturne Comb",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "",
+   "presets": ["Nocturne Brocade"]
+  },
+  "2-1-12": {
+   "name": "Estate Garden Flower",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "",
+   "presets": ["Verdant Estate"]
+  },
+  "2-1-13": {
+   "name": "Rose-Lined Wide Bonnet",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "",
+   "presets": ["Rosewood Mourning"]
+  },
+  "2-1-14": {
+   "name": "Brown Fur Cap",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "",
+   "presets": ["Woodland Heiress"]
+  },
+  "2-1-15": {
+   "name": "Burgundy Velvet Hat",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "",
+   "presets": ["Imperial Burgundy"]
+  },
+  "2-1-16": {
+   "name": "Tall Rose-Trimmed Hat",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "",
+   "presets": ["Winter Sovereign"]
+  },
+  "2-1-17": {
+   "name": "Ivory Fur Frost Hat",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "",
+   "presets": ["Sapphire Frost"]
+  },
+  "2-1-18": {
+   "name": "Ribboned Rose Bonnet",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "",
+   "presets": ["Winter Blossom"]
+  },
+  "2-1-19": {
+   "name": "Captain's Cap",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "maison",
+   "form": "",
+   "presets": ["The Maison Ivory"]
+  },
+  "2-1-20": {
+   "name": "White Berry Headband",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "organza",
+   "form": "",
+   "presets": ["The Organza Vow"]
+  },
+  "2-2-1": {
+   "name": "Blush Rose Veil",
+   "version": 1,
+   "status": "approved",
+   "source": "rose",
+   "form": "",
+   "presets": ["Rose Princess"]
+  },
+  "2-2-2": {
+   "name": "Tiered Chapel Veil",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "chapel",
+   "form": "",
+   "presets": ["The Chapel Satin"]
+  },
+  "2-2-3": {
+   "name": "Swan Bridal Veil",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "swan",
+   "form": "",
+   "presets": ["The Swan Vow"]
+  },
+  "2-2-4": {
+   "name": "Organza Bridal Veil",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "organza",
+   "form": "",
+   "presets": ["The Organza Vow"]
+  },
+  "2-3-1": {
+   "name": "Amethyst Court Drops",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "",
+   "presets": ["Violet Aristocrat", "Crimson Noblewoman"]
+  },
+  "2-3-2": {
+   "name": "Emerald Drops",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "",
+   "presets": ["Emerald Heiress"]
+  },
+  "2-3-3": {
+   "name": "Starlight Drops",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "",
+   "presets": ["Celestial Duchess"]
+  },
+  "2-3-4": {
+   "name": "Jet Chandelier Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "",
+   "presets": ["The Crimson Empress"]
+  },
+  "2-3-5": {
+   "name": "Rose Crystal Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "",
+   "presets": ["The Rose Couturière"]
+  },
+  "2-3-6": {
+   "name": "Sapphire Court Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "2-3-7": {
+   "name": "Porcelain Pearl Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "",
+   "presets": ["Porcelain Duchess"]
+  },
+  "2-3-8": {
+   "name": "Rosé Heart Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "",
+   "presets": ["Rosé Empress"]
+  },
+  "2-3-9": {
+   "name": "Reverie Pearl Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "",
+   "presets": ["Porcelain Reverie"]
+  },
+  "2-3-10": {
+   "name": "Rosarium Garnet Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "",
+   "presets": ["Midnight Rosarium"]
+  },
+  "2-3-11": {
+   "name": "Nocturne Silver Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "",
+   "presets": ["Nocturne Brocade"]
+  },
+  "2-3-12": {
+   "name": "Estate Gold Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "",
+   "presets": ["Verdant Estate"]
+  },
+  "2-3-13": {
+   "name": "Rosewood Jet Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "",
+   "presets": ["Rosewood Mourning"]
+  },
+  "2-3-14": {
+   "name": "Woodland Amber Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "",
+   "presets": ["Woodland Heiress"]
+  },
+  "2-3-15": {
+   "name": "Burgundy Garnet Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "",
+   "presets": ["Imperial Burgundy"]
+  },
+  "2-3-16": {
+   "name": "Sovereign Ruby Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "",
+   "presets": ["Winter Sovereign"]
+  },
+  "2-3-17": {
+   "name": "Frost Sapphire Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "",
+   "presets": ["Sapphire Frost"]
+  },
+  "2-3-18": {
+   "name": "Winter Blossom Pearls",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "",
+   "presets": ["Winter Blossom"]
+  },
+  "2-3-19": {
+   "name": "Maison Pearl Earrings",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "maison",
+   "form": "",
+   "presets": ["The Maison Ivory"]
+  },
+  "2-3-20": {
+   "name": "Promenade Pearl Earrings",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "olive",
+   "form": "",
+   "presets": ["The Olive Promenade"]
+  },
+  "2-3-21": {
+   "name": "Ermine Pearl Earrings",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "ermine",
+   "form": "",
+   "presets": ["The Ermine Soirée"]
+  },
+  "2-3-22": {
+   "name": "Peony Crystal Earrings",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "peony",
+   "form": "",
+   "presets": ["The Peony Satin"]
+  },
+  "2-3-23": {
+   "name": "Camellia Pearl Earrings",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "camellia",
+   "form": "",
+   "presets": ["The Camellia Tweed"]
+  },
+  "2-3-24": {
+   "name": "Glacier Drop Earrings",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "glacier",
+   "form": "",
+   "presets": ["The Glacier Muse"]
+  },
+  "2-3-25": {
+   "name": "Gobelin Crystal Earrings",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "gobelin",
+   "form": "",
+   "presets": ["The Gobelin Column"]
+  },
+  "2-3-26": {
+   "name": "Chapel Pearl Earrings",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "chapel",
+   "form": "",
+   "presets": ["The Chapel Satin"]
+  },
+  "2-3-27": {
+   "name": "Bridal Pearl Drops",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "swan",
+   "form": "",
+   "presets": ["The Swan Vow", "The Organza Vow"]
+  },
+  "3-1-1": {
+   "name": "Violet Laced Court Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "",
+   "presets": ["Violet Aristocrat"]
+  },
+  "3-1-2": {
+   "name": "Crimson Velvet Court Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "crimson",
+   "form": "",
+   "presets": ["Crimson Noblewoman"]
+  },
+  "3-1-3": {
+   "name": "Slate Blue Winter Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "winter",
+   "form": "",
+   "presets": ["Winter Duchess"]
+  },
+  "3-1-4": {
+   "name": "Blush Rose Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "rose",
+   "form": "",
+   "presets": ["Rose Princess"]
+  },
+  "3-1-5": {
+   "name": "Cream Ruffled Blouse",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "",
+   "presets": ["Emerald Heiress"]
+  },
+  "3-1-6": {
+   "name": "Midnight Star Corset",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "",
+   "presets": ["Celestial Duchess"]
+  },
+  "3-1-7": {
+   "name": "Ivory Mourning Blouse",
+   "version": 1,
+   "status": "approved",
+   "source": "accused",
+   "form": "",
+   "presets": ["The Accused Duchess"]
+  },
+  "3-1-8": {
+   "name": "Strapless Crimson Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "",
+   "presets": ["The Crimson Empress"]
+  },
+  "3-1-9": {
+   "name": "Jeweled Blush Corset",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "",
+   "presets": ["The Rose Couturière"]
+  },
+  "3-1-10": {
+   "name": "Navy Court Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "3-1-11": {
+   "name": "Ivory Brocade Corset",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "",
+   "presets": ["Porcelain Duchess"]
+  },
+  "3-1-12": {
+   "name": "Ivory Heart-Emblem Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "",
+   "presets": ["Rosé Empress"]
+  },
+  "3-1-13": {
+   "name": "Powder Blue Lace Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "",
+   "presets": ["Porcelain Reverie"]
+  },
+  "3-1-14": {
+   "name": "Deep Teal Corset",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "",
+   "presets": ["Midnight Rosarium"]
+  },
+  "3-1-15": {
+   "name": "High-Necked Black Satin Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "",
+   "presets": ["Nocturne Brocade"]
+  },
+  "3-1-16": {
+   "name": "Green Country Jacket Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "",
+   "presets": ["Verdant Estate"]
+  },
+  "3-1-17": {
+   "name": "Blue-Black Silk Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "",
+   "presets": ["Rosewood Mourning"]
+  },
+  "3-1-18": {
+   "name": "Corded Olive Coat",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "",
+   "presets": ["Woodland Heiress"]
+  },
+  "3-1-19": {
+   "name": "Wine Velvet Coat",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "",
+   "presets": ["Imperial Burgundy"]
+  },
+  "3-1-20": {
+   "name": "Red-Piped Black Coat",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "",
+   "presets": ["Winter Sovereign"]
+  },
+  "3-1-21": {
+   "name": "Midnight Blue Frost Coat",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "",
+   "presets": ["Sapphire Frost"]
+  },
+  "3-1-22": {
+   "name": "Dusty Rose Coat",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "",
+   "presets": ["Winter Blossom"]
+  },
+  "3-1-23": {
+   "name": "Ivory Corset Top",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "maison",
+   "form": "",
+   "presets": ["The Maison Ivory"]
+  },
+  "3-1-24": {
+   "name": "Ruffled Openwork Blouse",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "olive",
+   "form": "",
+   "presets": ["The Olive Promenade"]
+  },
+  "3-1-25": {
+   "name": "Pearl-Hung White Corset",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "ermine",
+   "form": "",
+   "presets": ["The Ermine Soirée"]
+  },
+  "3-1-26": {
+   "name": "Dusty Pink Satin Bodice",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "peony",
+   "form": "",
+   "presets": ["The Peony Satin"]
+  },
+  "3-1-27": {
+   "name": "Camellia Knit Top",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "camellia",
+   "form": "",
+   "presets": ["The Camellia Tweed"]
+  },
+  "3-1-28": {
+   "name": "Silver Lace Halter",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "glacier",
+   "form": "",
+   "presets": ["The Glacier Muse"]
+  },
+  "3-1-29": {
+   "name": "Velvet Flower Bodice",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "gobelin",
+   "form": "",
+   "presets": ["The Gobelin Column"]
+  },
+  "3-1-30": {
+   "name": "Draped Satin Corset",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "chapel",
+   "form": "",
+   "presets": ["The Chapel Satin"]
+  },
+  "3-1-31": {
+   "name": "Beaded Tulle Bodice",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "swan",
+   "form": "",
+   "presets": ["The Swan Vow"]
+  },
+  "3-1-32": {
+   "name": "Crystal Lace Bridal Bodice",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "organza",
+   "form": "",
+   "presets": ["The Organza Vow"]
+  },
+  "3-2-1": {
+   "name": "Ruffled Ivory Jabot",
+   "version": 1,
+   "status": "approved",
+   "source": "accused",
+   "form": "",
+   "presets": ["The Accused Duchess"]
+  },
+  "3-2-2": {
+   "name": "Ivory Lace Court Collar",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "3-2-3": {
+   "name": "Ruffled Estate Jabot",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "",
+   "presets": ["Verdant Estate"]
+  },
+  "3-2-4": {
+   "name": "Antique Lace Collar",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "",
+   "presets": ["Rosewood Mourning"]
+  },
+  "3-2-5": {
+   "name": "Brown Fur Collar",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "",
+   "presets": ["Woodland Heiress"]
+  },
+  "3-2-6": {
+   "name": "Pointed Black Fur Lapels",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "",
+   "presets": ["Imperial Burgundy"]
+  },
+  "3-2-7": {
+   "name": "Sovereign Fur Collar",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "",
+   "presets": ["Winter Sovereign"]
+  },
+  "3-2-8": {
+   "name": "Ivory Frost Fur Collar",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "",
+   "presets": ["Sapphire Frost"]
+  },
+  "3-2-9": {
+   "name": "Cream Fur Blossom Collar",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "",
+   "presets": ["Winter Blossom"]
+  },
+  "3-2-10": {
+   "name": "Promenade Blouse Collar",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "olive",
+   "form": "",
+   "presets": ["The Olive Promenade"]
+  },
+  "3-2-11": {
+   "name": "Ermine Pearl Collar",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "ermine",
+   "form": "",
+   "presets": ["The Ermine Soirée"]
+  },
+  "3-2-12": {
+   "name": "Peony Net Collar",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "peony",
+   "form": "",
+   "presets": ["The Peony Satin"]
+  },
+  "3-2-13": {
+   "name": "Crystal Net Collar",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "organza",
+   "form": "",
+   "presets": ["The Organza Vow"]
+  },
+  "3-3-1": {
+   "name": "Celestial Pendant",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "",
+   "presets": ["Celestial Duchess"]
+  },
+  "3-3-2": {
+   "name": "Jet Tiered Necklace",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "",
+   "presets": ["The Crimson Empress"]
+  },
+  "3-3-3": {
+   "name": "Blush Crystal Necklace",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "",
+   "presets": ["The Rose Couturière"]
+  },
+  "3-3-4": {
+   "name": "Sapphire Ribbon Choker",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "3-3-5": {
+   "name": "Black Ribbon Choker",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "",
+   "presets": ["Porcelain Duchess"]
+  },
+  "3-3-6": {
+   "name": "Rosé Heart Necklace",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "",
+   "presets": ["Rosé Empress"]
+  },
+  "3-3-7": {
+   "name": "Reverie Pearl Necklace",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "",
+   "presets": ["Porcelain Reverie"]
+  },
+  "3-3-8": {
+   "name": "Rosarium Garnet Necklace",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "",
+   "presets": ["Midnight Rosarium"]
+  },
+  "3-3-9": {
+   "name": "Rosewood Cameo Necklace",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "",
+   "presets": ["Rosewood Mourning"]
+  },
+  "3-3-10": {
+   "name": "Maison Chain Necklace",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "maison",
+   "form": "",
+   "presets": ["The Maison Ivory"]
+  },
+  "3-3-11": {
+   "name": "Promenade Pearl Strands",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "olive",
+   "form": "",
+   "presets": ["The Olive Promenade"]
+  },
+  "3-3-12": {
+   "name": "Ermine Pearl Necklace",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "ermine",
+   "form": "",
+   "presets": ["The Ermine Soirée"]
+  },
+  "3-3-13": {
+   "name": "Glacier Pearl Necklace",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "glacier",
+   "form": "",
+   "presets": ["The Glacier Muse"]
+  },
+  "3-4-1": {
+   "name": "Ivory Rose Sash",
+   "version": 1,
+   "status": "approved",
+   "source": "rose",
+   "form": "",
+   "presets": ["Rose Princess"]
+  },
+  "3-4-2": {
+   "name": "Dark Laced Waistband",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "",
+   "presets": ["Emerald Heiress"]
+  },
+  "3-4-3": {
+   "name": "Pinstripe Waistcoat",
+   "version": 1,
+   "status": "approved",
+   "source": "accused",
+   "form": "",
+   "presets": ["The Accused Duchess"]
+  },
+  "3-4-4": {
+   "name": "Navy Satin Sash",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "3-4-5": {
+   "name": "Nocturne Silver Belt",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "",
+   "presets": ["Nocturne Brocade"]
+  },
+  "3-4-6": {
+   "name": "Laced Brown Corset",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "",
+   "presets": ["Verdant Estate"]
+  },
+  "3-4-7": {
+   "name": "Rosewood Buckled Belt",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "",
+   "presets": ["Rosewood Mourning"]
+  },
+  "3-4-8": {
+   "name": "Gold Chain Belt",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "maison",
+   "form": "",
+   "presets": ["The Maison Ivory"]
+  },
+  "3-4-9": {
+   "name": "Camellia Chain Belt",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "camellia",
+   "form": "",
+   "presets": ["The Camellia Tweed"]
+  },
+  "3-5-1": {
+   "name": "Emerald Shoulder Ribbons",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "",
+   "presets": ["Emerald Heiress"]
+  },
+  "3-5-2": {
+   "name": "Starfire Pearls",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "",
+   "presets": ["Celestial Duchess"]
+  },
+  "3-5-3": {
+   "name": "Black Collar Bow",
+   "version": 1,
+   "status": "approved",
+   "source": "accused",
+   "form": "",
+   "presets": ["The Accused Duchess"]
+  },
+  "3-5-4": {
+   "name": "Reverie Bodice Posy",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "",
+   "presets": ["Porcelain Reverie"]
+  },
+  "3-5-5": {
+   "name": "Wine Rose Posy",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "",
+   "presets": ["Midnight Rosarium"]
+  },
+  "3-5-6": {
+   "name": "Nocturne Brooch",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "",
+   "presets": ["Nocturne Brocade"]
+  },
+  "3-5-7": {
+   "name": "Estate Cameo Brooch",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "",
+   "presets": ["Verdant Estate"]
+  },
+  "3-5-8": {
+   "name": "Woodland Brooch",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "",
+   "presets": ["Woodland Heiress"]
+  },
+  "3-5-9": {
+   "name": "Burgundy Brooch",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "",
+   "presets": ["Imperial Burgundy"]
+  },
+  "3-5-10": {
+   "name": "Sovereign Brooch",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "",
+   "presets": ["Winter Sovereign"]
+  },
+  "3-5-11": {
+   "name": "Silver Frost Brooch",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "",
+   "presets": ["Sapphire Frost"]
+  },
+  "3-5-12": {
+   "name": "Blossom Pearl Brooch",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "",
+   "presets": ["Winter Blossom"]
+  },
+  "3-5-13": {
+   "name": "Promenade Posy",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "olive",
+   "form": "",
+   "presets": ["The Olive Promenade"]
+  },
+  "3-5-14": {
+   "name": "Black Bow and White Camellia",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "camellia",
+   "form": "",
+   "presets": ["The Camellia Tweed"]
+  },
+  "3-5-15": {
+   "name": "Gobelin Posy",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "gobelin",
+   "form": "",
+   "presets": ["The Gobelin Column"]
+  },
+  "4-1-1": {
+   "name": "Lilac Puffed Court Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "",
+   "presets": ["Violet Aristocrat"]
+  },
+  "4-1-2": {
+   "name": "Crimson Court Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "crimson",
+   "form": "bare",
+   "presets": ["Crimson Noblewoman"]
+  },
+  "4-1-3": {
+   "name": "Crimson Court Sleeves with Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "crimson",
+   "form": "gloved",
+   "presets": ["Crimson Noblewoman"]
+  },
+  "4-1-4": {
+   "name": "Slate Blue Winter Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "winter",
+   "form": "bare",
+   "presets": ["Winter Duchess"]
+  },
+  "4-1-5": {
+   "name": "Slate Blue Winter Sleeves with Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "winter",
+   "form": "gloved",
+   "presets": ["Winter Duchess"]
+  },
+  "4-1-6": {
+   "name": "Blush Petal Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "rose",
+   "form": "bare",
+   "presets": ["Rose Princess"]
+  },
+  "4-1-7": {
+   "name": "Blush Petal Sleeves with Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "rose",
+   "form": "gloved",
+   "presets": ["Rose Princess"]
+  },
+  "4-1-8": {
+   "name": "Cream Short Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "bare",
+   "presets": ["Emerald Heiress"]
+  },
+  "4-1-9": {
+   "name": "Cream Short Sleeves with Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "gloved",
+   "presets": ["Emerald Heiress"]
+  },
+  "4-1-10": {
+   "name": "Jeweled Midnight Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "bare",
+   "presets": ["Celestial Duchess"]
+  },
+  "4-1-11": {
+   "name": "Full Blouse Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "accused",
+   "form": "",
+   "presets": ["The Accused Duchess"]
+  },
+  "4-1-12": {
+   "name": "Puffed Taffeta Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "",
+   "presets": ["The Rose Couturière"]
+  },
+  "4-1-13": {
+   "name": "Elbow Lace Court Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "4-1-14": {
+   "name": "Powder Blue Puffed Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "",
+   "presets": ["Porcelain Duchess"]
+  },
+  "4-1-15": {
+   "name": "Rosé Off-Shoulder Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "",
+   "presets": ["Rosé Empress"]
+  },
+  "4-1-16": {
+   "name": "Powder Blue Lace Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "",
+   "presets": ["Porcelain Reverie"]
+  },
+  "4-1-17": {
+   "name": "Teal Draped Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "",
+   "presets": ["Midnight Rosarium"]
+  },
+  "4-1-18": {
+   "name": "Gathered Damask Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "",
+   "presets": ["Nocturne Brocade"]
+  },
+  "4-1-19": {
+   "name": "Green Country Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "",
+   "presets": ["Verdant Estate"]
+  },
+  "4-1-20": {
+   "name": "Antique Lace Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "",
+   "presets": ["Rosewood Mourning"]
+  },
+  "4-1-21": {
+   "name": "Fur-Cuffed Olive Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "",
+   "presets": ["Woodland Heiress"]
+  },
+  "4-1-22": {
+   "name": "Wine Velvet Coat Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "",
+   "presets": ["Imperial Burgundy"]
+  },
+  "4-1-23": {
+   "name": "Red-Piped Coat Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "",
+   "presets": ["Winter Sovereign"]
+  },
+  "4-1-24": {
+   "name": "Silver-Embroidered Coat Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "",
+   "presets": ["Sapphire Frost"]
+  },
+  "4-1-25": {
+   "name": "Dusty Rose Coat Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "",
+   "presets": ["Winter Blossom"]
+  },
+  "4-1-26": {
+   "name": "Openwork Blouse Sleeves",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "olive",
+   "form": "",
+   "presets": ["The Olive Promenade"]
+  },
+  "4-1-27": {
+   "name": "Off-Shoulder White Fur",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "ermine",
+   "form": "",
+   "presets": ["The Ermine Soirée"]
+  },
+  "4-1-28": {
+   "name": "Swan Petal Sleeves",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "swan",
+   "form": "",
+   "presets": ["The Swan Vow"]
+  },
+  "4-1-29": {
+   "name": "Crystal Lace Sleeve",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "organza",
+   "form": "",
+   "presets": ["The Organza Vow"]
+  },
+  "4-2-1": {
+   "name": "Midnight Opera Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "",
+   "presets": ["Celestial Duchess"]
+  },
+  "4-2-2": {
+   "name": "Black Velvet Opera Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "",
+   "presets": ["The Crimson Empress"]
+  },
+  "4-2-3": {
+   "name": "Sheer Blush Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "",
+   "presets": ["The Rose Couturière"]
+  },
+  "4-2-4": {
+   "name": "Ivory Court Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "4-2-5": {
+   "name": "Short Black Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "",
+   "presets": ["Porcelain Duchess"]
+  },
+  "4-2-6": {
+   "name": "Ivory Rosé Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "",
+   "presets": ["Rosé Empress"]
+  },
+  "4-2-7": {
+   "name": "Reverie Lace Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "",
+   "presets": ["Porcelain Reverie"]
+  },
+  "4-2-8": {
+   "name": "Black Rosarium Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "",
+   "presets": ["Midnight Rosarium"]
+  },
+  "4-2-9": {
+   "name": "Nocturne Satin Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "",
+   "presets": ["Nocturne Brocade"]
+  },
+  "4-2-10": {
+   "name": "Brown Estate Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "",
+   "presets": ["Verdant Estate"]
+  },
+  "4-2-11": {
+   "name": "Rosewood Lace Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "",
+   "presets": ["Rosewood Mourning"]
+  },
+  "4-2-12": {
+   "name": "Woodland Leather Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "",
+   "presets": ["Woodland Heiress"]
+  },
+  "4-2-13": {
+   "name": "Black Burgundy Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "",
+   "presets": ["Imperial Burgundy"]
+  },
+  "4-2-14": {
+   "name": "Sovereign Black Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "",
+   "presets": ["Winter Sovereign"]
+  },
+  "4-2-15": {
+   "name": "Midnight Frost Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "",
+   "presets": ["Sapphire Frost"]
+  },
+  "4-2-16": {
+   "name": "Cream Blossom Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "",
+   "presets": ["Winter Blossom"]
+  },
+  "4-2-17": {
+   "name": "Ermine Evening Gloves",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "ermine",
+   "form": "",
+   "presets": ["The Ermine Soirée"]
+  },
+  "4-2-18": {
+   "name": "Peony Opera Gloves",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "peony",
+   "form": "",
+   "presets": ["The Peony Satin"]
+  },
+  "4-2-19": {
+   "name": "Camellia Short Gloves",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "camellia",
+   "form": "",
+   "presets": ["The Camellia Tweed"]
+  },
+  "4-2-20": {
+   "name": "Glacier Lace Gloves",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "glacier",
+   "form": "",
+   "presets": ["The Glacier Muse"]
+  },
+  "4-2-21": {
+   "name": "Chapel Bridal Gloves",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "chapel",
+   "form": "",
+   "presets": ["The Chapel Satin"]
+  },
+  "5-1-1": {
+   "name": "Ivory Lace Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "",
+   "presets": ["Emerald Heiress"]
+  },
+  "5-1-2": {
+   "name": "Starlit Base Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "day",
+   "presets": ["Celestial Duchess"]
+  },
+  "5-1-3": {
+   "name": "Grand Starlit Base Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "grand",
+   "presets": ["Celestial Duchess"]
+  },
+  "5-1-4": {
+   "name": "Black Lace Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "accused",
+   "form": "day",
+   "presets": ["The Accused Duchess"]
+  },
+  "5-1-5": {
+   "name": "Grand Black Lace Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "accused",
+   "form": "grand",
+   "presets": ["The Accused Duchess"]
+  },
+  "5-1-6": {
+   "name": "Near-Black Gown Lining",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "day",
+   "presets": ["The Crimson Empress"]
+  },
+  "5-1-7": {
+   "name": "Grand Near-Black Gown Lining",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "grand",
+   "presets": ["The Crimson Empress"]
+  },
+  "5-1-8": {
+   "name": "Couture Taffeta Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "day",
+   "presets": ["The Rose Couturière"]
+  },
+  "5-1-9": {
+   "name": "Grand Couture Taffeta Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "grand",
+   "presets": ["The Rose Couturière"]
+  },
+  "5-1-10": {
+   "name": "Embroidered Ivory Front",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "day",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "5-1-11": {
+   "name": "Grand Embroidered Ivory Front",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "grand",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "5-1-12": {
+   "name": "Ivory Porcelain Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "day",
+   "presets": ["Porcelain Duchess"]
+  },
+  "5-1-13": {
+   "name": "Grand Ivory Porcelain Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "grand",
+   "presets": ["Porcelain Duchess"]
+  },
+  "5-1-14": {
+   "name": "Rosé Embroidered Front",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "day",
+   "presets": ["Rosé Empress"]
+  },
+  "5-1-15": {
+   "name": "Grand Rosé Embroidered Front",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "grand",
+   "presets": ["Rosé Empress"]
+  },
+  "5-1-16": {
+   "name": "Reverie Lace Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "day",
+   "presets": ["Porcelain Reverie"]
+  },
+  "5-1-17": {
+   "name": "Grand Reverie Lace Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "grand",
+   "presets": ["Porcelain Reverie"]
+  },
+  "5-1-18": {
+   "name": "Rosarium Black Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "day",
+   "presets": ["Midnight Rosarium"]
+  },
+  "5-1-19": {
+   "name": "Grand Rosarium Black Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "grand",
+   "presets": ["Midnight Rosarium"]
+  },
+  "5-1-20": {
+   "name": "Nocturne Black Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "day",
+   "presets": ["Nocturne Brocade"]
+  },
+  "5-1-21": {
+   "name": "Grand Nocturne Black Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "grand",
+   "presets": ["Nocturne Brocade"]
+  },
+  "5-1-22": {
+   "name": "Pleated Ivory Estate Front",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "day",
+   "presets": ["Verdant Estate"]
+  },
+  "5-1-23": {
+   "name": "Grand Pleated Ivory Estate Front",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "grand",
+   "presets": ["Verdant Estate"]
+  },
+  "5-1-24": {
+   "name": "Antique Lace Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "day",
+   "presets": ["Rosewood Mourning"]
+  },
+  "5-1-25": {
+   "name": "Grand Antique Lace Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "grand",
+   "presets": ["Rosewood Mourning"]
+  },
+  "5-1-26": {
+   "name": "Pinstriped Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "day",
+   "presets": ["Woodland Heiress"]
+  },
+  "5-1-27": {
+   "name": "Grand Pinstriped Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "grand",
+   "presets": ["Woodland Heiress"]
+  },
+  "5-1-28": {
+   "name": "Patterned Burgundy Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "day",
+   "presets": ["Imperial Burgundy"]
+  },
+  "5-1-29": {
+   "name": "Grand Patterned Burgundy Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "grand",
+   "presets": ["Imperial Burgundy"]
+  },
+  "5-1-30": {
+   "name": "Sovereign Dark Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "day",
+   "presets": ["Winter Sovereign"]
+  },
+  "5-1-31": {
+   "name": "Grand Sovereign Dark Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "grand",
+   "presets": ["Winter Sovereign"]
+  },
+  "5-1-32": {
+   "name": "Pale Blue Pleated Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "day",
+   "presets": ["Sapphire Frost"]
+  },
+  "5-1-33": {
+   "name": "Grand Pale Blue Pleated Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "grand",
+   "presets": ["Sapphire Frost"]
+  },
+  "5-1-34": {
+   "name": "Cream Blossom Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "day",
+   "presets": ["Winter Blossom"]
+  },
+  "5-1-35": {
+   "name": "Grand Cream Blossom Underskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "grand",
+   "presets": ["Winter Blossom"]
+  },
+  "5-2-1": {
+   "name": "Violet Panelled Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "day",
+   "presets": ["Violet Aristocrat"]
+  },
+  "5-2-2": {
+   "name": "Grand Violet Panelled Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "grand",
+   "presets": ["Violet Aristocrat"]
+  },
+  "5-2-3": {
+   "name": "Crimson Satin Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "crimson",
+   "form": "day",
+   "presets": ["Crimson Noblewoman"]
+  },
+  "5-2-4": {
+   "name": "Grand Crimson Satin Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "crimson",
+   "form": "grand",
+   "presets": ["Crimson Noblewoman"]
+  },
+  "5-2-5": {
+   "name": "Slate Blue Bell Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "winter",
+   "form": "day",
+   "presets": ["Winter Duchess"]
+  },
+  "5-2-6": {
+   "name": "Grand Slate Blue Bell Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "winter",
+   "form": "grand",
+   "presets": ["Winter Duchess"]
+  },
+  "5-2-7": {
+   "name": "Blush and Ivory Rose Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "rose",
+   "form": "day",
+   "presets": ["Rose Princess"]
+  },
+  "5-2-8": {
+   "name": "Grand Blush and Ivory Rose Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "rose",
+   "form": "grand",
+   "presets": ["Rose Princess"]
+  },
+  "5-2-9": {
+   "name": "Emerald Silk Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "day",
+   "presets": ["Emerald Heiress"]
+  },
+  "5-2-10": {
+   "name": "Grand Emerald Silk Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "grand",
+   "presets": ["Emerald Heiress"]
+  },
+  "5-2-11": {
+   "name": "Night Sky Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "day",
+   "presets": ["Celestial Duchess"]
+  },
+  "5-2-12": {
+   "name": "Grand Night Sky Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "grand",
+   "presets": ["Celestial Duchess"]
+  },
+  "5-2-13": {
+   "name": "Black Pleated Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "accused",
+   "form": "day",
+   "presets": ["The Accused Duchess"]
+  },
+  "5-2-14": {
+   "name": "Grand Black Pleated Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "accused",
+   "form": "grand",
+   "presets": ["The Accused Duchess"]
+  },
+  "5-2-15": {
+   "name": "Layered Crimson Gown",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "day",
+   "presets": ["The Crimson Empress"]
+  },
+  "5-2-16": {
+   "name": "Grand Layered Crimson Gown",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "grand",
+   "presets": ["The Crimson Empress"]
+  },
+  "5-2-17": {
+   "name": "Tiered Organza Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "day",
+   "presets": ["The Rose Couturière"]
+  },
+  "5-2-18": {
+   "name": "Grand Tiered Organza Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "grand",
+   "presets": ["The Rose Couturière"]
+  },
+  "5-2-19": {
+   "name": "Open Navy Court Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "day",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "5-2-20": {
+   "name": "Grand Open Navy Court Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "grand",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "5-2-21": {
+   "name": "Plain Ivory Long Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "day",
+   "presets": ["Porcelain Duchess"]
+  },
+  "5-2-22": {
+   "name": "Grand Plain Ivory Long Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "grand",
+   "presets": ["Porcelain Duchess"]
+  },
+  "5-2-23": {
+   "name": "Pink-Lined Ball Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "day",
+   "presets": ["Rosé Empress"]
+  },
+  "5-2-24": {
+   "name": "Grand Pink-Lined Ball Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "grand",
+   "presets": ["Rosé Empress"]
+  },
+  "5-2-25": {
+   "name": "Powder Blue Satin Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "day",
+   "presets": ["Porcelain Reverie"]
+  },
+  "5-2-26": {
+   "name": "Grand Powder Blue Satin Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "grand",
+   "presets": ["Porcelain Reverie"]
+  },
+  "5-2-27": {
+   "name": "Black Ruffled Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "day",
+   "presets": ["Midnight Rosarium"]
+  },
+  "5-2-28": {
+   "name": "Grand Black Ruffled Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "grand",
+   "presets": ["Midnight Rosarium"]
+  },
+  "5-2-29": {
+   "name": "Pleated Damask Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "day",
+   "presets": ["Nocturne Brocade"]
+  },
+  "5-2-30": {
+   "name": "Grand Pleated Damask Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "grand",
+   "presets": ["Nocturne Brocade"]
+  },
+  "5-2-31": {
+   "name": "Verdant Estate Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "day",
+   "presets": ["Verdant Estate"]
+  },
+  "5-2-32": {
+   "name": "Grand Verdant Estate Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "grand",
+   "presets": ["Verdant Estate"]
+  },
+  "5-2-33": {
+   "name": "Blue-Black Panelled Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "day",
+   "presets": ["Rosewood Mourning"]
+  },
+  "5-2-34": {
+   "name": "Grand Blue-Black Panelled Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "grand",
+   "presets": ["Rosewood Mourning"]
+  },
+  "5-2-35": {
+   "name": "Olive Wool Coat Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "day",
+   "presets": ["Woodland Heiress"]
+  },
+  "5-2-36": {
+   "name": "Grand Olive Wool Coat Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "grand",
+   "presets": ["Woodland Heiress"]
+  },
+  "5-2-37": {
+   "name": "Wine Velvet Coat Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "day",
+   "presets": ["Imperial Burgundy"]
+  },
+  "5-2-38": {
+   "name": "Grand Wine Velvet Coat Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "grand",
+   "presets": ["Imperial Burgundy"]
+  },
+  "5-2-39": {
+   "name": "Crimson-Lined Coat Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "day",
+   "presets": ["Winter Sovereign"]
+  },
+  "5-2-40": {
+   "name": "Grand Crimson-Lined Coat Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "grand",
+   "presets": ["Winter Sovereign"]
+  },
+  "5-2-41": {
+   "name": "Midnight Blue Coat Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "day",
+   "presets": ["Sapphire Frost"]
+  },
+  "5-2-42": {
+   "name": "Grand Midnight Blue Coat Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "grand",
+   "presets": ["Sapphire Frost"]
+  },
+  "5-2-43": {
+   "name": "Rounded Dusty Rose Coat Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "day",
+   "presets": ["Winter Blossom"]
+  },
+  "5-2-44": {
+   "name": "Grand Rounded Dusty Rose Coat Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "grand",
+   "presets": ["Winter Blossom"]
+  },
+  "5-2-45": {
+   "name": "Ivory Tweed Mini Skirt",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "maison",
+   "form": "",
+   "presets": ["The Maison Ivory"]
+  },
+  "5-2-46": {
+   "name": "Olive Promenade Skirt",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "olive",
+   "form": "",
+   "presets": ["The Olive Promenade"]
+  },
+  "5-2-47": {
+   "name": "High-Slit Fur Skirt",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "ermine",
+   "form": "day",
+   "presets": ["The Ermine Soirée"]
+  },
+  "5-2-48": {
+   "name": "Grand High-Slit Fur Skirt",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "ermine",
+   "form": "grand",
+   "presets": ["The Ermine Soirée"]
+  },
+  "5-2-49": {
+   "name": "Ruched Mermaid Skirt",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "peony",
+   "form": "day",
+   "presets": ["The Peony Satin"]
+  },
+  "5-2-50": {
+   "name": "Grand Ruched Mermaid Skirt",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "peony",
+   "form": "grand",
+   "presets": ["The Peony Satin"]
+  },
+  "5-2-51": {
+   "name": "Sky Blue Bouclé Skirt",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "camellia",
+   "form": "",
+   "presets": ["The Camellia Tweed"]
+  },
+  "5-2-52": {
+   "name": "Frost Blue Striped Column",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "glacier",
+   "form": "day",
+   "presets": ["The Glacier Muse"]
+  },
+  "5-2-53": {
+   "name": "Mauve Net Column",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "gobelin",
+   "form": "day",
+   "presets": ["The Gobelin Column"]
+  },
+  "5-2-54": {
+   "name": "Beaded Lace Column",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "chapel",
+   "form": "day",
+   "presets": ["The Chapel Satin"]
+  },
+  "5-2-55": {
+   "name": "Silver-White Beaded Skirt",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "swan",
+   "form": "day",
+   "presets": ["The Swan Vow"]
+  },
+  "5-2-56": {
+   "name": "Crystal Lace Column",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "organza",
+   "form": "day",
+   "presets": ["The Organza Vow"]
+  },
+  "5-3-1": {
+   "name": "Lilac Embroidered Overskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "day",
+   "presets": ["Violet Aristocrat"]
+  },
+  "5-3-2": {
+   "name": "Grand Lilac Embroidered Overskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "grand",
+   "presets": ["Violet Aristocrat"]
+  },
+  "5-3-3": {
+   "name": "Crimson Velvet Overskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "crimson",
+   "form": "day",
+   "presets": ["Crimson Noblewoman"]
+  },
+  "5-3-4": {
+   "name": "Grand Crimson Velvet Overskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "crimson",
+   "form": "grand",
+   "presets": ["Crimson Noblewoman"]
+  },
+  "5-3-5": {
+   "name": "Night Sky Mantle",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "day",
+   "presets": ["Celestial Duchess"]
+  },
+  "5-3-6": {
+   "name": "Grand Night Sky Mantle",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "grand",
+   "presets": ["Celestial Duchess"]
+  },
+  "5-3-7": {
+   "name": "Silver Vine Peplum",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "day",
+   "presets": ["The Rose Couturière"]
+  },
+  "5-3-8": {
+   "name": "Navy Gold-Trimmed Basque",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "day",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "5-3-9": {
+   "name": "Uneven Ivory Lace Tiers",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "day",
+   "presets": ["Porcelain Reverie"]
+  },
+  "5-3-10": {
+   "name": "Grand Uneven Ivory Lace Tiers",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "grand",
+   "presets": ["Porcelain Reverie"]
+  },
+  "5-3-11": {
+   "name": "Deep Teal Train",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "day",
+   "presets": ["Midnight Rosarium"]
+  },
+  "5-3-12": {
+   "name": "Grand Deep Teal Train",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "grand",
+   "presets": ["Midnight Rosarium"]
+  },
+  "5-3-13": {
+   "name": "Nocturne Flounces and Train",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "day",
+   "presets": ["Nocturne Brocade"]
+  },
+  "5-3-14": {
+   "name": "Grand Nocturne Flounces and Train",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "grand",
+   "presets": ["Nocturne Brocade"]
+  },
+  "5-3-15": {
+   "name": "Green Country Overskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "day",
+   "presets": ["Verdant Estate"]
+  },
+  "5-3-16": {
+   "name": "Grand Green Country Overskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "grand",
+   "presets": ["Verdant Estate"]
+  },
+  "5-3-17": {
+   "name": "Blue-Black Silk Overskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "day",
+   "presets": ["Rosewood Mourning"]
+  },
+  "5-3-18": {
+   "name": "Grand Blue-Black Silk Overskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "grand",
+   "presets": ["Rosewood Mourning"]
+  },
+  "5-3-19": {
+   "name": "Olive Peplum",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "olive",
+   "form": "",
+   "presets": ["The Olive Promenade"]
+  },
+  "5-3-20": {
+   "name": "Frost Chiffon Cascade",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "glacier",
+   "form": "day",
+   "presets": ["The Glacier Muse"]
+  },
+  "5-3-21": {
+   "name": "Grand Frost Chiffon Cascade",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "glacier",
+   "form": "grand",
+   "presets": ["The Glacier Muse"]
+  },
+  "5-3-22": {
+   "name": "Chapel Satin Overskirt",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "chapel",
+   "form": "day",
+   "presets": ["The Chapel Satin"]
+  },
+  "5-3-23": {
+   "name": "Grand Chapel Satin Overskirt",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "chapel",
+   "form": "grand",
+   "presets": ["The Chapel Satin"]
+  },
+  "5-3-24": {
+   "name": "Organza Petal Train",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "swan",
+   "form": "day",
+   "presets": ["The Swan Vow"]
+  },
+  "5-3-25": {
+   "name": "Grand Organza Petal Train",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "swan",
+   "form": "grand",
+   "presets": ["The Swan Vow"]
+  },
+  "5-3-26": {
+   "name": "Open Organza Skirt",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "organza",
+   "form": "day",
+   "presets": ["The Organza Vow"]
+  },
+  "5-3-27": {
+   "name": "Grand Open Organza Skirt",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "organza",
+   "form": "grand",
+   "presets": ["The Organza Vow"]
+  },
+  "5-4-1": {
+   "name": "Violet Satin Back Drape",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "grand",
+   "presets": ["Violet Aristocrat"]
+  },
+  "5-4-2": {
+   "name": "Rose Sash Tails",
+   "version": 1,
+   "status": "approved",
+   "source": "rose",
+   "form": "",
+   "presets": ["Rose Princess"]
+  },
+  "5-4-3": {
+   "name": "Emerald Cascade",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "day",
+   "presets": ["Emerald Heiress"]
+  },
+  "5-4-4": {
+   "name": "Grand Emerald Cascade",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "grand",
+   "presets": ["Emerald Heiress"]
+  },
+  "5-4-5": {
+   "name": "Falling Star Drapes",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "day",
+   "presets": ["Celestial Duchess"]
+  },
+  "5-4-6": {
+   "name": "Grand Falling Star Drapes",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "grand",
+   "presets": ["Celestial Duchess"]
+  },
+  "5-4-7": {
+   "name": "Silver-Embroidered Side Drape",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "day",
+   "presets": ["The Rose Couturière"]
+  },
+  "5-4-8": {
+   "name": "Grand Silver-Embroidered Side Drape",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "grand",
+   "presets": ["The Rose Couturière"]
+  },
+  "5-4-9": {
+   "name": "Powder Blue Hip Drapes",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "day",
+   "presets": ["Porcelain Duchess"]
+  },
+  "5-4-10": {
+   "name": "Grand Powder Blue Hip Drapes",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "grand",
+   "presets": ["Porcelain Duchess"]
+  },
+  "5-4-11": {
+   "name": "Rosé Ballroom Swags",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "day",
+   "presets": ["Rosé Empress"]
+  },
+  "5-4-12": {
+   "name": "Grand Rosé Ballroom Swags",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "grand",
+   "presets": ["Rosé Empress"]
+  },
+  "5-4-13": {
+   "name": "Powder Blue Bustle",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "day",
+   "presets": ["Porcelain Reverie"]
+  },
+  "5-4-14": {
+   "name": "Grand Powder Blue Bustle",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "grand",
+   "presets": ["Porcelain Reverie"]
+  },
+  "5-4-15": {
+   "name": "Slanting Teal Drapes",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "day",
+   "presets": ["Midnight Rosarium"]
+  },
+  "5-4-16": {
+   "name": "Grand Slanting Teal Drapes",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "grand",
+   "presets": ["Midnight Rosarium"]
+  },
+  "5-4-17": {
+   "name": "Nocturne Satin Bustle",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "day",
+   "presets": ["Nocturne Brocade"]
+  },
+  "5-4-18": {
+   "name": "Grand Nocturne Satin Bustle",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "grand",
+   "presets": ["Nocturne Brocade"]
+  },
+  "5-4-19": {
+   "name": "Estate Swagged Drapes",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "day",
+   "presets": ["Verdant Estate"]
+  },
+  "5-4-20": {
+   "name": "Grand Estate Swagged Drapes",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "grand",
+   "presets": ["Verdant Estate"]
+  },
+  "5-4-21": {
+   "name": "Draped Velvet Back",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "day",
+   "presets": ["Imperial Burgundy"]
+  },
+  "5-4-22": {
+   "name": "Grand Draped Velvet Back",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "grand",
+   "presets": ["Imperial Burgundy"]
+  },
+  "5-4-23": {
+   "name": "Gathered Taffeta Wings",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "gobelin",
+   "form": "day",
+   "presets": ["The Gobelin Column"]
+  },
+  "5-4-24": {
+   "name": "Grand Gathered Taffeta Wings",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "gobelin",
+   "form": "grand",
+   "presets": ["The Gobelin Column"]
+  },
+  "6-1-1": {
+   "name": "Aubergine Lace Stole",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "",
+   "presets": ["Violet Aristocrat"]
+  },
+  "6-1-2": {
+   "name": "Crimson Fur Stole",
+   "version": 1,
+   "status": "approved",
+   "source": "crimson",
+   "form": "",
+   "presets": ["Crimson Noblewoman"]
+  },
+  "6-1-3": {
+   "name": "Fur-Trimmed Shoulder Cape",
+   "version": 1,
+   "status": "approved",
+   "source": "winter",
+   "form": "",
+   "presets": ["Winter Duchess"]
+  },
+  "6-1-4": {
+   "name": "Emerald Capelet",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "",
+   "presets": ["Emerald Heiress"]
+  },
+  "6-1-5": {
+   "name": "Black Fur Stole",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "",
+   "presets": ["The Crimson Empress"]
+  },
+  "6-1-6": {
+   "name": "Ivory and Navy Court Stole",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "6-1-7": {
+   "name": "Powder Blue Porcelain Stole",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "",
+   "presets": ["Porcelain Duchess"]
+  },
+  "6-1-8": {
+   "name": "Blush Ballroom Stole",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "",
+   "presets": ["Rosé Empress"]
+  },
+  "6-1-9": {
+   "name": "Reverie Lace Stole",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "",
+   "presets": ["Porcelain Reverie"]
+  },
+  "6-1-10": {
+   "name": "Black Rosarium Stole",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "",
+   "presets": ["Midnight Rosarium"]
+  },
+  "6-1-11": {
+   "name": "Silver Damask Stole",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "",
+   "presets": ["Nocturne Brocade"]
+  },
+  "6-1-12": {
+   "name": "Verdant Estate Stole",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "",
+   "presets": ["Verdant Estate"]
+  },
+  "6-1-13": {
+   "name": "Antique Lace Stole",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "",
+   "presets": ["Rosewood Mourning"]
+  },
+  "6-1-14": {
+   "name": "Pink Peony Stole",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "peony",
+   "form": "",
+   "presets": ["The Peony Satin"]
+  },
+  "6-1-15": {
+   "name": "Blush Glacier Stole",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "glacier",
+   "form": "",
+   "presets": ["The Glacier Muse"]
+  },
+  "6-1-16": {
+   "name": "Organza Petal Stole",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "swan",
+   "form": "",
+   "presets": ["The Swan Vow"]
+  },
+  "6-2-1": {
+   "name": "Cropped Ivory Tweed Jacket",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "maison",
+   "form": "",
+   "presets": ["The Maison Ivory"]
+  },
+  "6-2-2": {
+   "name": "Embroidered Olive Jacket",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "olive",
+   "form": "",
+   "presets": ["The Olive Promenade"]
+  },
+  "6-2-3": {
+   "name": "Sky Blue Bouclé Jacket",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "camellia",
+   "form": "",
+   "presets": ["The Camellia Tweed"]
+  },
+  "7-1-1": {
+   "name": "Violet Gold-Edged Flounces",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "day",
+   "presets": ["Violet Aristocrat"]
+  },
+  "7-1-2": {
+   "name": "Grand Violet Gold-Edged Flounces",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "grand",
+   "presets": ["Violet Aristocrat"]
+  },
+  "7-1-3": {
+   "name": "Crimson Swagged Flounces",
+   "version": 1,
+   "status": "approved",
+   "source": "crimson",
+   "form": "day",
+   "presets": ["Crimson Noblewoman"]
+  },
+  "7-1-4": {
+   "name": "Grand Crimson Swagged Flounces",
+   "version": 1,
+   "status": "approved",
+   "source": "crimson",
+   "form": "grand",
+   "presets": ["Crimson Noblewoman"]
+  },
+  "7-1-5": {
+   "name": "White Flower Bouquets",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "day",
+   "presets": ["Porcelain Duchess"]
+  },
+  "7-1-6": {
+   "name": "Grand White Flower Bouquets",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "grand",
+   "presets": ["Porcelain Duchess"]
+  },
+  "7-1-7": {
+   "name": "Rosé Hip Bows and Emblem",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "day",
+   "presets": ["Rosé Empress"]
+  },
+  "7-1-8": {
+   "name": "Grand Rosé Hip Bows and Emblem",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "grand",
+   "presets": ["Rosé Empress"]
+  },
+  "7-1-9": {
+   "name": "Trailing Flower Garlands",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "day",
+   "presets": ["Porcelain Reverie"]
+  },
+  "7-1-10": {
+   "name": "Grand Trailing Flower Garlands",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "grand",
+   "presets": ["Porcelain Reverie"]
+  },
+  "7-1-11": {
+   "name": "Trailing Wine Roses",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "day",
+   "presets": ["Midnight Rosarium"]
+  },
+  "7-1-12": {
+   "name": "Grand Trailing Wine Roses",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "grand",
+   "presets": ["Midnight Rosarium"]
+  },
+  "7-1-13": {
+   "name": "Striped Hip Bows",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "day",
+   "presets": ["Verdant Estate"]
+  },
+  "7-1-14": {
+   "name": "Grand Striped Hip Bows",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "grand",
+   "presets": ["Verdant Estate"]
+  },
+  "7-1-15": {
+   "name": "Dusty Rose Ribbons",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "day",
+   "presets": ["Rosewood Mourning"]
+  },
+  "7-1-16": {
+   "name": "Grand Dusty Rose Ribbons",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "grand",
+   "presets": ["Rosewood Mourning"]
+  },
+  "7-1-17": {
+   "name": "Brown Fur Hem Trimming",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "day",
+   "presets": ["Woodland Heiress"]
+  },
+  "7-1-18": {
+   "name": "Grand Brown Fur Hem Trimming",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "grand",
+   "presets": ["Woodland Heiress"]
+  },
+  "7-1-19": {
+   "name": "Black Fur Hem Trimming",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "day",
+   "presets": ["Imperial Burgundy"]
+  },
+  "7-1-20": {
+   "name": "Grand Black Fur Hem Trimming",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "grand",
+   "presets": ["Imperial Burgundy"]
+  },
+  "7-1-21": {
+   "name": "Sovereign Hem Trimming",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "day",
+   "presets": ["Winter Sovereign"]
+  },
+  "7-1-22": {
+   "name": "Grand Sovereign Hem Trimming",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "grand",
+   "presets": ["Winter Sovereign"]
+  },
+  "7-1-23": {
+   "name": "Ivory Frost Hem Trimming",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "day",
+   "presets": ["Sapphire Frost"]
+  },
+  "7-1-24": {
+   "name": "Grand Ivory Frost Hem Trimming",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "grand",
+   "presets": ["Sapphire Frost"]
+  },
+  "7-1-25": {
+   "name": "Cream Fur Hem Trimming",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "day",
+   "presets": ["Winter Blossom"]
+  },
+  "7-1-26": {
+   "name": "Grand Cream Fur Hem Trimming",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "grand",
+   "presets": ["Winter Blossom"]
+  },
+  "7-1-27": {
+   "name": "Glacier Pearl Strings",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "glacier",
+   "form": "day",
+   "presets": ["The Glacier Muse"]
+  },
+  "7-1-28": {
+   "name": "Gobelin Velvet Flowers",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "gobelin",
+   "form": "day",
+   "presets": ["The Gobelin Column"]
+  },
+  "7-1-29": {
+   "name": "White Berry Trimming",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "organza",
+   "form": "day",
+   "presets": ["The Organza Vow"]
+  },
+  "7-1-30": {
+   "name": "Grand White Berry Trimming",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "organza",
+   "form": "grand",
+   "presets": ["The Organza Vow"]
+  },
+  "7-2-1": {
+   "name": "Navy Rear Sash",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "day",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "7-2-2": {
+   "name": "Grand Navy Rear Sash",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "grand",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "7-2-3": {
+   "name": "Powder Blue Hip Bow",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "day",
+   "presets": ["Porcelain Reverie"]
+  },
+  "7-2-4": {
+   "name": "Teal Hip Knot",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "day",
+   "presets": ["Midnight Rosarium"]
+  },
+  "7-2-5": {
+   "name": "Grand Teal Hip Knot",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "grand",
+   "presets": ["Midnight Rosarium"]
+  },
+  "7-2-6": {
+   "name": "Patterned Side Bow",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "day",
+   "presets": ["Nocturne Brocade"]
+  },
+  "7-2-7": {
+   "name": "Grand Patterned Side Bow",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "grand",
+   "presets": ["Nocturne Brocade"]
+  },
+  "7-2-8": {
+   "name": "Dusty Pink Sash Bow",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "day",
+   "presets": ["Rosewood Mourning"]
+  },
+  "7-2-9": {
+   "name": "Grand Dusty Pink Sash Bow",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "grand",
+   "presets": ["Rosewood Mourning"]
+  },
+  "7-2-10": {
+   "name": "Great Bridal Bow",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "chapel",
+   "form": "day",
+   "presets": ["The Chapel Satin"]
+  },
+  "7-3-1": {
+   "name": "Emerald Sleeve Streamers",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "",
+   "presets": ["Emerald Heiress"]
+  },
+  "7-3-2": {
+   "name": "Midnight Streamers",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "",
+   "presets": ["Celestial Duchess"]
+  },
+  "8-1-1": {
+   "name": "Trial Rope and Wrist Wraps",
+   "version": 1,
+   "status": "approved",
+   "source": "accused",
+   "form": "",
+   "presets": ["The Accused Duchess"]
+  },
+  "8-1-2": {
+   "name": "Brown Fur Muff",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "",
+   "presets": ["Woodland Heiress"]
+  },
+  "8-1-3": {
+   "name": "Black Fur Muff",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "",
+   "presets": ["Imperial Burgundy"]
+  },
+  "8-1-4": {
+   "name": "Sovereign Fur Muff",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "",
+   "presets": ["Winter Sovereign"]
+  },
+  "8-1-5": {
+   "name": "Ivory Fur Muff",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "",
+   "presets": ["Sapphire Frost"]
+  },
+  "8-1-6": {
+   "name": "Cream Fur Muff",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "",
+   "presets": ["Winter Blossom"]
+  },
+  "8-1-7": {
+   "name": "Chapel Bridal Bouquet",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "chapel",
+   "form": "",
+   "presets": ["The Chapel Satin"]
+  },
+  "8-1-8": {
+   "name": "Swan Bridal Bouquet",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "swan",
+   "form": "",
+   "presets": ["The Swan Vow"]
+  },
+  "8-1-9": {
+   "name": "White Berry Bouquet",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "organza",
+   "form": "",
+   "presets": ["The Organza Vow"]
+  },
+  "8-2-1": {
+   "name": "Violet Folding Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "",
+   "presets": ["Violet Aristocrat"]
+  },
+  "8-2-2": {
+   "name": "Crimson Folding Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "crimson",
+   "form": "",
+   "presets": ["Crimson Noblewoman"]
+  },
+  "8-2-3": {
+   "name": "Snow Scroll Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "winter",
+   "form": "",
+   "presets": ["Winter Duchess"]
+  },
+  "8-2-4": {
+   "name": "Rose Petal Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "rose",
+   "form": "",
+   "presets": ["Rose Princess"]
+  },
+  "8-2-5": {
+   "name": "Emerald Lace Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "",
+   "presets": ["Emerald Heiress"]
+  },
+  "8-2-6": {
+   "name": "Celestial Mist Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "",
+   "presets": ["Celestial Duchess"]
+  },
+  "8-2-7": {
+   "name": "Black Ribbed Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "accused",
+   "form": "",
+   "presets": ["The Accused Duchess"]
+  },
+  "8-2-8": {
+   "name": "Lacquered Crimson Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "",
+   "presets": ["The Crimson Empress"]
+  },
+  "8-2-9": {
+   "name": "Couture Rose Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "",
+   "presets": ["The Rose Couturière"]
+  },
+  "8-2-10": {
+   "name": "Sapphire Painted Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "8-2-11": {
+   "name": "Porcelain Painted Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "",
+   "presets": ["Porcelain Duchess"]
+  },
+  "8-2-12": {
+   "name": "Rosé Painted Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "",
+   "presets": ["Rosé Empress"]
+  },
+  "8-2-13": {
+   "name": "Reverie Lace Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "",
+   "presets": ["Porcelain Reverie"]
+  },
+  "8-2-14": {
+   "name": "Midnight Rose Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "",
+   "presets": ["Midnight Rosarium"]
+  },
+  "8-2-15": {
+   "name": "Nocturne Damask Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "",
+   "presets": ["Nocturne Brocade"]
+  },
+  "8-2-16": {
+   "name": "Verdant Painted Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "",
+   "presets": ["Verdant Estate"]
+  },
+  "8-2-17": {
+   "name": "Antique Lace Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "",
+   "presets": ["Rosewood Mourning"]
+  },
+  "8-2-18": {
+   "name": "Woodland Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "",
+   "presets": ["Woodland Heiress"]
+  },
+  "8-2-19": {
+   "name": "Burgundy Brocade Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "",
+   "presets": ["Imperial Burgundy"]
+  },
+  "8-2-20": {
+   "name": "Sovereign Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "",
+   "presets": ["Winter Sovereign"]
+  },
+  "8-2-21": {
+   "name": "Sapphire Frost Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "",
+   "presets": ["Sapphire Frost"]
+  },
+  "8-2-22": {
+   "name": "Winter Blossom Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "",
+   "presets": ["Winter Blossom"]
+  },
+  "8-2-23": {
+   "name": "Maison Ivory Fan",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "maison",
+   "form": "",
+   "presets": ["The Maison Ivory"]
+  },
+  "8-2-24": {
+   "name": "Olive Promenade Fan",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "olive",
+   "form": "",
+   "presets": ["The Olive Promenade"]
+  },
+  "8-2-25": {
+   "name": "Ermine Evening Fan",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "ermine",
+   "form": "",
+   "presets": ["The Ermine Soirée"]
+  },
+  "8-2-26": {
+   "name": "Peony Satin Fan",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "peony",
+   "form": "",
+   "presets": ["The Peony Satin"]
+  },
+  "8-2-27": {
+   "name": "Camellia Tweed Fan",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "camellia",
+   "form": "",
+   "presets": ["The Camellia Tweed"]
+  },
+  "8-2-28": {
+   "name": "Glacier Muse Fan",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "glacier",
+   "form": "",
+   "presets": ["The Glacier Muse"]
+  },
+  "8-2-29": {
+   "name": "Gobelin Fan",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "gobelin",
+   "form": "",
+   "presets": ["The Gobelin Column"]
+  },
+  "8-2-30": {
+   "name": "Bridal Lace Fan",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "chapel",
+   "form": "",
+   "presets": ["The Chapel Satin", "The Swan Vow"]
+  },
+  "8-2-31": {
+   "name": "Organza Vow Fan",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "organza",
+   "form": "",
+   "presets": ["The Organza Vow"]
+  },
+  "8-3-1": {
+   "name": "The Vesper Flap",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "chandelle",
+   "presets": []
+  },
+  "8-3-2": {
+   "name": "The Lagoon Flap",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "coquelle",
+   "presets": []
+  },
+  "8-3-3": {
+   "name": "The Minou Bow",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "channoir",
+   "presets": []
+  },
+  "8-3-4": {
+   "name": "The Bouclé Flap",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "chenille",
+   "presets": []
+  },
+  "8-3-5": {
+   "name": "The Birdkin Jardin",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "birdkin",
+   "presets": []
+  },
+  "9-1-1": {
+   "name": "Violet Court Shoes",
+   "version": 1,
+   "status": "approved",
+   "source": "violet",
+   "form": "",
+   "presets": ["Violet Aristocrat"]
+  },
+  "9-1-2": {
+   "name": "Crimson Court Shoes",
+   "version": 1,
+   "status": "approved",
+   "source": "crimson",
+   "form": "",
+   "presets": ["Crimson Noblewoman"]
+  },
+  "9-1-3": {
+   "name": "Laced Winter Boots",
+   "version": 1,
+   "status": "approved",
+   "source": "winter",
+   "form": "",
+   "presets": ["Winter Duchess"]
+  },
+  "9-1-4": {
+   "name": "Blush Satin Slippers",
+   "version": 1,
+   "status": "approved",
+   "source": "rose",
+   "form": "",
+   "presets": ["Rose Princess"]
+  },
+  "9-1-5": {
+   "name": "Emerald Heiress Shoes",
+   "version": 1,
+   "status": "approved",
+   "source": "emerald",
+   "form": "",
+   "presets": ["Emerald Heiress"]
+  },
+  "9-1-6": {
+   "name": "Midnight Satin Shoes",
+   "version": 1,
+   "status": "approved",
+   "source": "celestial",
+   "form": "",
+   "presets": ["Celestial Duchess"]
+  },
+  "9-1-7": {
+   "name": "Black Court Shoes",
+   "version": 1,
+   "status": "approved",
+   "source": "accused",
+   "form": "",
+   "presets": ["The Accused Duchess"]
+  },
+  "9-1-8": {
+   "name": "Crimson Empress Shoes",
+   "version": 1,
+   "status": "approved",
+   "source": "empress",
+   "form": "",
+   "presets": ["The Crimson Empress"]
+  },
+  "9-1-9": {
+   "name": "Blush Couture Slippers",
+   "version": 1,
+   "status": "approved",
+   "source": "couturiere",
+   "form": "",
+   "presets": ["The Rose Couturière"]
+  },
+  "9-1-10": {
+   "name": "Sapphire Court Shoes",
+   "version": 1,
+   "status": "approved",
+   "source": "sapphire",
+   "form": "",
+   "presets": ["Sapphire Aristocrat"]
+  },
+  "9-1-11": {
+   "name": "Porcelain Satin Shoes",
+   "version": 1,
+   "status": "approved",
+   "source": "porcelain",
+   "form": "",
+   "presets": ["Porcelain Duchess"]
+  },
+  "9-1-12": {
+   "name": "Rosé Ballroom Shoes",
+   "version": 1,
+   "status": "approved",
+   "source": "rosempress",
+   "form": "",
+   "presets": ["Rosé Empress"]
+  },
+  "9-1-13": {
+   "name": "Powder Blue Reverie Shoes",
+   "version": 1,
+   "status": "approved",
+   "source": "reverie",
+   "form": "",
+   "presets": ["Porcelain Reverie"]
+  },
+  "9-1-14": {
+   "name": "Midnight Teal Shoes",
+   "version": 1,
+   "status": "approved",
+   "source": "rosarium",
+   "form": "",
+   "presets": ["Midnight Rosarium"]
+  },
+  "9-1-15": {
+   "name": "Black Nocturne Shoes",
+   "version": 1,
+   "status": "approved",
+   "source": "nocturne",
+   "form": "",
+   "presets": ["Nocturne Brocade"]
+  },
+  "9-1-16": {
+   "name": "Brown Estate Shoes",
+   "version": 1,
+   "status": "approved",
+   "source": "verdant",
+   "form": "",
+   "presets": ["Verdant Estate"]
+  },
+  "9-1-17": {
+   "name": "Rosewood Silk Shoes",
+   "version": 1,
+   "status": "approved",
+   "source": "mourning",
+   "form": "",
+   "presets": ["Rosewood Mourning"]
+  },
+  "9-1-18": {
+   "name": "Woodland Leather Boots",
+   "version": 1,
+   "status": "approved",
+   "source": "woodland",
+   "form": "",
+   "presets": ["Woodland Heiress"]
+  },
+  "9-1-19": {
+   "name": "Burgundy Velvet Boots",
+   "version": 1,
+   "status": "approved",
+   "source": "burgundy",
+   "form": "",
+   "presets": ["Imperial Burgundy"]
+  },
+  "9-1-20": {
+   "name": "Sovereign Black Boots",
+   "version": 1,
+   "status": "approved",
+   "source": "sovereign",
+   "form": "",
+   "presets": ["Winter Sovereign"]
+  },
+  "9-1-21": {
+   "name": "Midnight Frost Boots",
+   "version": 1,
+   "status": "approved",
+   "source": "frost",
+   "form": "",
+   "presets": ["Sapphire Frost"]
+  },
+  "9-1-22": {
+   "name": "Dusty Rose Boots",
+   "version": 1,
+   "status": "approved",
+   "source": "blossom",
+   "form": "",
+   "presets": ["Winter Blossom"]
+  },
+  "9-1-23": {
+   "name": "Maison Pumps",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "maison",
+   "form": "",
+   "presets": ["The Maison Ivory"]
+  },
+  "9-1-24": {
+   "name": "Promenade Heels",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "olive",
+   "form": "",
+   "presets": ["The Olive Promenade"]
+  },
+  "9-1-25": {
+   "name": "Ermine Evening Heels",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "ermine",
+   "form": "",
+   "presets": ["The Ermine Soirée"]
+  },
+  "9-1-26": {
+   "name": "Peony Satin Heels",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "peony",
+   "form": "",
+   "presets": ["The Peony Satin"]
+  },
+  "9-1-27": {
+   "name": "Camellia Cap-Toe Heels",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "camellia",
+   "form": "",
+   "presets": ["The Camellia Tweed"]
+  },
+  "9-1-28": {
+   "name": "Glacier Heels",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "glacier",
+   "form": "",
+   "presets": ["The Glacier Muse"]
+  },
+  "9-1-29": {
+   "name": "Gobelin Heels",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "gobelin",
+   "form": "",
+   "presets": ["The Gobelin Column"]
+  },
+  "9-1-30": {
+   "name": "Chapel Satin Heels",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "chapel",
+   "form": "",
+   "presets": ["The Chapel Satin"]
+  },
+  "9-1-31": {
+   "name": "Swan Bridal Heels",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "swan",
+   "form": "",
+   "presets": ["The Swan Vow"]
+  },
+  "9-1-32": {
+   "name": "Organza Bridal Heels",
+   "version": 1,
+   "status": "unintegrated",
+   "source": "organza",
+   "form": "",
+   "presets": ["The Organza Vow"]
+  },
+  "9-2-1": {
+   "name": "Silk Stockings",
+   "version": 1,
+   "status": "approved",
+   "source": "hosiery",
+   "form": "silk",
+   "presets": []
+  },
+  "9-2-2": {
+   "name": "Sheer Tights",
+   "version": 1,
+   "status": "approved",
+   "source": "hosiery",
+   "form": "sheer",
+   "presets": []
+  },
+  "9-2-3": {
+   "name": "Fishnet Stockings",
+   "version": 1,
+   "status": "approved",
+   "source": "hosiery",
+   "form": "net",
+   "presets": []
+  },
+  "9-2-4": {
+   "name": "Wool Stockings",
+   "version": 1,
+   "status": "approved",
+   "source": "hosiery",
+   "form": "wool",
+   "presets": []
+  },
+  "9-2-5": {
+   "name": "Pearl-Dotted Tights",
+   "version": 1,
+   "status": "approved",
+   "source": "hosiery",
+   "form": "pearl",
+   "presets": []
+  },
+  "9-3-1": {
+   "name": "Natural Nails",
+   "version": 1,
+   "status": "approved",
+   "source": "nails",
+   "form": "natural",
+   "presets": []
+  },
+  "9-3-2": {
+   "name": "Matte Nails",
+   "version": 1,
+   "status": "approved",
+   "source": "nails",
+   "form": "matte",
+   "presets": []
+  },
+  "9-3-3": {
+   "name": "Glossy Nails",
+   "version": 1,
+   "status": "approved",
+   "source": "nails",
+   "form": "gloss",
+   "presets": []
+  },
+  "9-3-4": {
+   "name": "Pearl Nails",
+   "version": 1,
+   "status": "approved",
+   "source": "nails",
+   "form": "pearl",
+   "presets": []
+  }
+ }
+}

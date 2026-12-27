@@ -1,0 +1,79 @@
+{
+ "id": "5-2-7-1",
+ "name": "Blush and Ivory Rose Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Rose Princess",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "classic",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.120000005,
+    "stiffness": 0.189999998,
+    "drag": 0.629999995,
+    "flex": 0.970000029,
+    "flutter": 0.610000014,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 11088,
+   "faces": 9248
+  }
+ ],
+ "cloths": [
+  {
+   "name": "blush",
+   "file": "5-2-7-1_blush.png",
+   "fabric": "t",
+   "colors": [
+    [0, "blush", "f7d0ca", "fee9e0"]
+   ]
+  },
+  {
+   "name": "ivory",
+   "file": "5-2-7-1_ivory.png",
+   "fabric": "t",
+   "colors": [
+    [1, "ivory", "fff7e9", "fffffd"]
+   ]
+  },
+  {
+   "name": "silk",
+   "file": "5-2-7-1_silk.png",
+   "fabric": "s",
+   "colors": [
+    [2, "silk", "fff1e9", "fffef9"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "5-2-7-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [4, "ribbon", "df8f8a", "ee9994"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "5-2-7-1_lining.png",
+   "fabric": "s",
+   "colors": [
+    [5, "lining", "c97776", "d6807f"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "5-2-7-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearl", "fdf6e9", "ffffff"]
+   ]
+  }
+ ]
+}

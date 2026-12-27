@@ -1,0 +1,60 @@
+{
+ "id": "4-2-11",
+ "name": "Rosewood Lace Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "origin": {
+  "outfit": "Rosewood Mourning",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "gloves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 623,
+   "faces": 556
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 623,
+   "faces": 556
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "4-2-11_cloths.png",
+   "fabric": "slvv",
+   "colors": [
+    [100, "cloth", "181b24", "444a5b"],
+    [101, "leather", "c0b5ab", "ddd1c6"],
+    [102, "velvet", "212533", "4d576c"],
+    [103, "velvet", "212633", "4d576c"]
+   ]
+  }
+ ]
+}

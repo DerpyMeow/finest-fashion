@@ -1,0 +1,54 @@
+{
+ "id": "3-5-14",
+ "name": "Black Bow and White Camellia",
+ "type": "ornament",
+ "place": "ornament",
+ "origin": {
+  "outfit": "The Camellia Tweed",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "ribbons",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2059,
+   "faces": 1570
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "3-5-14_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "dfdfde", "fcfcfa"],
+    [101, "cloth", "eeece5", "fffffe"],
+    [102, "cloth", "a6c0e2", "ddebfa"],
+    [103, "cloth", "1b181d", "514c56"]
+   ]
+  },
+  {
+   "name": "leathers",
+   "file": "3-5-14_leathers.png",
+   "fabric": "ll..",
+   "colors": [
+    [100, "leather", "e3e0d9", "fffff9"],
+    [101, "leather", "dfdacf", "fefaee"],
+    [102, "petal", "e0d9cc", "fffffd"],
+    [103, "petal", "e0d9cb", "fffffc"]
+   ]
+  }
+ ]
+}

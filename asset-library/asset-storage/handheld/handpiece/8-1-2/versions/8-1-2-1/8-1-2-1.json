@@ -1,0 +1,59 @@
+{
+ "id": "8-1-2-1",
+ "name": "Brown Fur Muff",
+ "type": "handpiece",
+ "place": "handpiece",
+ "origin": {
+  "outfit": "Woodland Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "panels": [
+  {
+   "name": "muff",
+   "bone": "rope",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2289,
+   "faces": 1588
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fur",
+   "file": "8-1-2-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [4, "fur", "6c4831", "977152"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "8-1-2-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [5, "tuft", "734e36", "8a6649"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "8-1-2-1_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "644630", "795940"],
+    [101, "cloth", "865935", "bd8f64"],
+    [102, "cloth", "322118", "5a4233"],
+    [103, "cloth", "755735", "af8d65"]
+   ]
+  }
+ ]
+}

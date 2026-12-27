@@ -1,0 +1,60 @@
+{
+ "id": "6-1-15",
+ "name": "Blush Glacier Stole",
+ "type": "stole",
+ "place": "stole",
+ "origin": {
+  "outfit": "The Glacier Muse",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "version": 1,
+ "panels": [
+  {
+   "name": "stole",
+   "bone": "capelet",
+   "see_through": false,
+   "motion": {
+    "mass": 0.850000024,
+    "stiffness": 0.209999993,
+    "drag": 0.600000024,
+    "flex": 0.850000024,
+    "flutter": 0.550000012,
+    "start": 0.5,
+    "end": 5.5
+   },
+   "vertices": 6270,
+   "faces": 4182
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fur",
+   "file": "6-1-15_fur.png",
+   "fabric": "u",
+   "colors": [
+    [6, "fur", "f4e3e4", "fbf4f5"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "6-1-15_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [7, "tuft", "f6e6e7", "f9eff0"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "6-1-15_trims.png",
+   "fabric": "gmgg",
+   "colors": [
+    [100, "gem", "e2e4e9", "ffffff"],
+    [101, "plate", "c5c8d1", "f5f6f7"],
+    [102, "gem", "d4dce8", "ffffff"],
+    [103, "gem", "1e3c80", "6a90dc"]
+   ]
+  }
+ ]
+}

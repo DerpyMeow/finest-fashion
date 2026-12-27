@@ -1,0 +1,39 @@
+{
+ "id": "5-1-8-1",
+ "name": "Couture Taffeta Underskirt",
+ "type": "underskirt",
+ "place": "underskirt",
+ "origin": {
+  "outfit": "The Rose Couturière",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "under_day",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.379999995,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 748,
+   "faces": 640
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloth",
+   "file": "5-1-8-1_cloth.png",
+   "fabric": "s",
+   "colors": [
+    [12, "cloth", "c995a4", "f8d8de"]
+   ]
+  }
+ ]
+}

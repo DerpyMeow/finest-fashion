@@ -1,0 +1,78 @@
+{
+ "id": "8-2-20",
+ "name": "Sovereign Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Winter Sovereign",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fan",
+   "file": "8-2-20_fan.png",
+   "fabric": ".",
+   "colors": [
+    [8, "fan", "3a232d", "c1b4b8"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "8-2-20_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "18171b", "2a292f"],
+    [101, "cloth", "731020", "b33b4f"],
+    [102, "cloth", "16151a", "3b3a44"],
+    [103, "cloth", "751121", "b53d51"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-20_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "5c5a62", "aaa8b2"],
+    [101, "gem", "991328", "e66c7d"],
+    [102, "plate", "4b4951", "96949e"],
+    [103, "cloth", "751121", "b53d51"]
+   ]
+  }
+ ]
+}

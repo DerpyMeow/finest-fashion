@@ -1,0 +1,51 @@
+{
+ "id": "6-1-12-1",
+ "name": "Verdant Estate Stole",
+ "type": "stole",
+ "place": "stole",
+ "origin": {
+  "outfit": "Verdant Estate",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "panels": [
+  {
+   "name": "stole",
+   "bone": "capelet",
+   "see_through": false,
+   "motion": {
+    "mass": 0.850000024,
+    "stiffness": 0.209999993,
+    "drag": 0.600000024,
+    "flex": 0.850000024,
+    "flutter": 0.550000012,
+    "start": 0.5,
+    "end": 5.5
+   },
+   "vertices": 2092,
+   "faces": 1752
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wrap",
+   "file": "6-1-12-1_wrap.png",
+   "fabric": ".",
+   "colors": [
+    [12, "wrap", "d2cbbd", "fffaf0"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "6-1-12-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "b8964e", "e9d498"],
+    [101, "gem", "2d8856", "96d9af"],
+    [102, "gem", "e6e1d7", "ffffff"],
+    [103, "gem", "e6e1d7", "ffffff"]
+   ]
+  }
+ ]
+}

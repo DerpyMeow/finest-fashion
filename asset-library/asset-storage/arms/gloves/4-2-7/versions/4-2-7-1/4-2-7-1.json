@@ -1,0 +1,70 @@
+{
+ "id": "4-2-7-1",
+ "name": "Reverie Lace Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "origin": {
+  "outfit": "Porcelain Reverie",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "gloves",
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1139,
+   "faces": 966
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1139,
+   "faces": 966
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "4-2-7-1_cloths.png",
+   "fabric": "slss",
+   "colors": [
+    [100, "cloth", "dfdbdb", "fbf8f5"],
+    [101, "leather", "ddd8d2", "fdf8f1"],
+    [102, "cloth", "e6cdca", "fcede9"],
+    [103, "cloth", "e6cdca", "fcede9"]
+   ]
+  },
+  {
+   "name": "laces",
+   "file": "4-2-7-1_laces.png",
+   "fabric": ".",
+   "colors": [
+    [100, "lace", "dbd5c9", "f8f5ec"],
+    [101, "lace", "dbd5c9", "f8f5eb"],
+    [102, "lace", "dad4c8", "f8f5ec"],
+    [103, "lace", "dad4c8", "f8f5eb"]
+   ]
+  }
+ ]
+}

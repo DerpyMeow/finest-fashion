@@ -1,0 +1,56 @@
+{
+ "id": "2-3-3",
+ "name": "Starlight Drops",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "Celestial Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "drops",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 848,
+   "faces": 484
+  }
+ ],
+ "cloths": [
+  {
+   "name": "rose",
+   "file": "2-3-3_rose.png",
+   "fabric": "g",
+   "colors": [
+    [10, "rose", "d38db6", "fef6ff"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "2-3-3_silver.png",
+   "fabric": "m",
+   "colors": [
+    [11, "silver", "b7c1d9", "feffff"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "2-3-3_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [12, "pearl", "fbf7fd", "ffffff"]
+   ]
+  }
+ ]
+}

@@ -70,7 +70,18 @@ public final class Look {
     boolean on(int bit){return (state&bit)!=0;}
     Look copy(){Look l=parse(text(),true);l.wood=wood;return l;}
     /** Outfit that supplies a component, or null if it is left off. */
-    String source(String slot){Piece p=pieces.get(slot);return p==null||p.from==null?base:p.from.equals(NONE)?null:p.from;}
+    String source(String slot){Piece p=pieces.get(slot);return p==null||p.from==null?Catalog.home(base,slot):p.from.equals(NONE)?null:Catalog.home(p.from,slot);}
+    /** The outfit whose skin and seams serve where nothing is worn. */
+    String mould(){return Catalog.mixed(base)?"violet":base;}
+    /** Whether a place is as the preset has it. */
+    boolean own(String slot){Piece p=pieces.get(slot);return p==null||p.from==null;}
+
+    /** The asset of the library that is worn in a place now, or null. */
+    Catalog.Asset asset(String slot){
+        String from=source(slot);if(from==null)return null;Piece p=pieces.get(slot);
+        int style=p!=null&&p.style>=0?p.style:p!=null&&p.from!=null?1:on(from.equals("empress")||from.equals("couturiere")?HAT:HAIR)?1:0;
+        return Catalog.asset(from,slot,on(GRAND),on(GLOVES),style);
+    }
 
     // ------------------------------------------------------------------ text form
     private static float round(float v){return Math.round(v*100)/100f;}
@@ -89,7 +100,7 @@ public final class Look {
         pieces.forEach((k,p)->{
             if(p.plain())return;
             var q=new JsonObject();
-            if(p.from!=null)q.addProperty("from",p.from);if(p.style>=0)q.addProperty("style",p.style);
+            if(p.from!=null){q.addProperty("from",p.from);var a=asset(k);if(a!=null)q.addProperty("asset",a.id());}if(p.style>=0)q.addProperty("style",p.style);
             if(!p.dye.isEmpty()){var d=new JsonObject();p.dye.forEach((c,v)->d.addProperty(c.toString(),String.format("#%06x",v)));q.add("dye",d);}
             if(p.x!=0||p.y!=0||p.z!=0){var a=new JsonArray();a.add(round(p.x));a.add(round(p.y));a.add(round(p.z));q.add("move",a);}
             if(p.size!=1)q.addProperty("size",round(p.size));
@@ -105,7 +116,13 @@ public final class Look {
     String text(){return json().toString();}
 
     /** What a reader had to leave out. The salon tells the player. */
-    static final class Notes extends ArrayList<String>{}
+    static final class Notes extends ArrayList<String>{
+        /** The outfit the text was based on, if it could not be used. */
+        String base;
+        /** Titles of outfits and pieces that rest and were replaced. */
+        final Set<String> rested=new TreeSet<>();
+        void rest(Catalog.Retired r){if(rested.add(r.title()))add(r.title()+" rests for now, another piece takes its place");}
+    }
     static Look parse(String text,boolean keepId){return parse(text,keepId,new Notes());}
     /**
      * Reads a look from anywhere. Every value is checked and limited. Unknown outfits or components are left out and noted,
@@ -123,19 +140,33 @@ public final class Look {
             if(version>VERSION)notes.add("Made with a newer version of Finest Fashion");
             Look l=new Look();
             l.base=word(o,"base","");
-            if(!Catalog.known(l.base)){if(!l.base.isEmpty())notes.add("Unknown outfit "+l.base);l.base=Catalog.ids().get(0);}
+            var rest=Catalog.retired(l.base);
+            if(!Catalog.known(l.base)){
+                notes.base=l.base;
+                if(rest!=null){notes.rest(rest);l.base=rest.heirs().get(0);}
+                else{if(!l.base.isEmpty())notes.add("Unknown outfit "+l.base);l.base=Catalog.ids().get(0);}
+            }else rest=null;
             if(keepId){String id=word(o,"id","");if(id.matches("[a-z0-9]{4,24}"))l.id=id;}
-            l.name=clean(string(o,"name",Catalog.card(l.base).title()),32);
+            l.name=clean(string(o,"name",Catalog.card(l.base).title()),32);if(rest!=null&&l.name.equals(clean(rest.title(),32)))l.name=Catalog.card(l.base).title();
             l.state=number(o,"switches",Catalog.card(l.base).defaults(),0,255);l.pose=number(o,"fan_pose",0,0,3);
-            l.idle=choice(o,"idle",IDLES);l.walk=choice(o,"walk",WALKS);l.sprint=choice(o,"sprint",SPRINTS);l.mood=choice(o,"expression",MOODS);l.ride=choice(o,"ride",RIDES);String like=word(o,"carriage",null);if(like!=null&&Catalog.known(like)&&!like.equals(l.base))l.carriage=like;
+            // The switches of another gown mean other pieces. How wide the skirt is and the open fan stay.
+            if(rest!=null)l.state=Catalog.card(l.base).defaults()&~(GRAND|FAN)|l.state&(GRAND|FAN);
+            l.idle=choice(o,"idle",IDLES);l.walk=choice(o,"walk",WALKS);l.sprint=choice(o,"sprint",SPRINTS);l.mood=choice(o,"expression",MOODS);l.ride=choice(o,"ride",RIDES);String like=word(o,"carriage",null);if(Catalog.retired(like)!=null)like=Catalog.retired(like).heirs().get(0);if(like!=null&&Catalog.known(like)&&!like.equals(l.base))l.carriage=like;
             l.armor=!o.has("armor")||!o.get("armor").isJsonPrimitive()||o.get("armor").getAsBoolean();l.visor=choice(o,"visor",VISORS);l.measured=yes(o,"measured");
             if(o.has("bag")&&o.get("bag").isJsonObject()){var b=o.getAsJsonObject("bag");l.carry=choice(b,"carry",CARRIES);l.arm=choice(b,"arm",ARMS);l.strike=yes(b,"strike");if(b.has("strap")&&b.get("strap").isJsonPrimitive())l.strap=limit(b.get("strap").getAsFloat(),.7f,1.4f,1);}
             if(o.has("components")&&o.get("components").isJsonObject())for(var c:o.getAsJsonObject("components").entrySet()){
                 if(!SLOT.contains(c.getKey())||!c.getValue().isJsonObject()){notes.add("Unknown component "+clean(c.getKey(),24));continue;}
                 var q=c.getValue().getAsJsonObject();Piece p=new Piece();
-                String from=word(q,"from",null);
+                String slot=c.getKey(),from=word(q,"from",null),own=string(q,"asset","");boolean option=Catalog.OPTIONS.containsKey(slot),swapped=rest!=null&&from==null&&!option;
+                // The identity of an asset stays, even if another outfit brings it one day.
+                var at=Catalog.asset(own);Catalog.Retired gone=null;
+                if(from!=null&&!from.equals(NONE)){
+                    if(!at.isEmpty()&&at.get(0).slot().equals(slot)){String f=from;if(at.stream().noneMatch(a->a.outfit().equals(f)))from=at.get(0).outfit();}
+                    else if(!option)gone=Catalog.retired(own)!=null?Catalog.retired(own):Catalog.retired(from);
+                }
+                if(gone!=null){notes.rest(gone);from=Catalog.heir(gone,slot);swapped=true;if(from==null)continue;}
                 if(from!=null){
-                    if(from.equals(NONE)||Catalog.known(from)&&!Catalog.OPTIONS.containsKey(c.getKey())||Catalog.OPTIONS.getOrDefault(c.getKey(),List.of()).contains(from))p.from=from.equals(l.base)?null:from;
+                    if(from.equals(NONE)||Catalog.source(from)&&(Catalog.known(from)||Catalog.has(from,slot))&&!Catalog.OPTIONS.containsKey(c.getKey())||Catalog.OPTIONS.getOrDefault(c.getKey(),List.of()).contains(from))p.from=from.equals(l.base)?null:from;
                     else notes.add("Unknown outfit "+from+" for "+c.getKey());
                 }
                 p.style=number(q,"style",-1,-1,1);
@@ -152,6 +183,8 @@ public final class Look {
                 if(q.has("turn")&&q.get("turn").isJsonArray()&&q.getAsJsonArray("turn").size()==3){
                     var a=q.getAsJsonArray("turn");p.pitch=limit(a.get(0).getAsFloat(),-45,45,0);p.yaw=limit(a.get(1).getAsFloat(),-45,45,0);p.roll=limit(a.get(2).getAsFloat(),-45,45,0);}
                 p.locked=yes(q,"locked");
+                // Colors and measures belonged to the piece that rests. Those of the face are hers.
+                if(swapped){p.unplace();p.locked=false;if(slot.equals("face"))p.dye.headMap(2000).clear();else p.dye.clear();}
                 if(!p.plain())l.pieces.put(c.getKey(),p);
             }
             return l;

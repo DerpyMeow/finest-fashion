@@ -1,0 +1,3 @@
+package net.minecraftforge.client.event; public class EntityRenderersEvent{public static class AddLayers{
+ public static net.minecraft.client.renderer.entity.player.PlayerRenderer current=new net.minecraft.client.renderer.entity.player.PlayerRenderer();
+ public java.util.Set<String> getSkins(){return java.util.Set.of("default","slim");} public net.minecraft.client.renderer.entity.LivingEntityRenderer getSkin(String s){return current;}}}

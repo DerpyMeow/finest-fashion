@@ -1,0 +1,48 @@
+{
+ "id": "6-1-14-1",
+ "name": "Pink Peony Stole",
+ "type": "stole",
+ "place": "stole",
+ "origin": {
+  "outfit": "The Peony Satin",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "panels": [
+  {
+   "name": "stole",
+   "bone": "capelet",
+   "see_through": false,
+   "motion": {
+    "mass": 0.850000024,
+    "stiffness": 0.209999993,
+    "drag": 0.600000024,
+    "flex": 0.850000024,
+    "flutter": 0.550000012,
+    "start": 0.5,
+    "end": 5.5
+   },
+   "vertices": 1983,
+   "faces": 1479
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fur",
+   "file": "6-1-14-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "f2c3cc", "fadce3"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "6-1-14-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "f4c7d0", "f8d5dc"]
+   ]
+  }
+ ]
+}

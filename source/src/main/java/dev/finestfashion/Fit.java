@@ -171,6 +171,8 @@ final class Fit {
         if(all.size()>1||l.measured){
             tuck(out,origin,list);
             var below=new ArrayList<Part>();
+            // How far each outfit was let out so far. What lies on a piece that moves goes with it, or its own drapes and bows would sink into it.
+            var carried=new HashMap<String,Field>();
             for(var layer:LAYERS){
                 var mine=new ArrayList<Integer>();
                 for(int i=0;i<out.size();i++)if(round(out.get(i))&&layer.contains(out.get(i).component)&&!locked(l,out.get(i)))mine.add(i);
@@ -188,7 +190,10 @@ final class Fit {
                     // Near the floor a train runs away from the body, and distances from it say nothing. There the measure from above its bend goes on.
                     int bend=(int)((21.6f+3)/.3f)*120;for(int i=bend+120;i<push.a.length;i++)push.a[i]=push.a[bend+i%120];
                     push.grow(2);push.cover(9);
-                    for(int i:mine){Part p=out.get(i);Part q=new Part(p,pushed(p.mesh,push,layer.contains("jacket")),p.cloth,true);q.component=p.component;moved.put(q,origin.containsKey(p)?origin.get(p):moved.get(p));out.set(i,q);}
+                    var mixed=new HashMap<String,Field>();
+                    for(String o:own){Field f=push,c=carried.get(o);if(c!=null){f=new Field(120,110,-3,.3f);f.join(push);f.join(c);}mixed.put(o,f);}
+                    carried.putAll(mixed);
+                    for(int i:mine){Part p=out.get(i);Part q=new Part(p,pushed(p.mesh,mixed.get(from(p,origin,list)),layer.contains("jacket")),p.cloth,true);q.component=p.component;moved.put(q,origin.containsKey(p)?origin.get(p):moved.get(p));out.set(i,q);}
                 }
                 for(Part p:out)if(round(p)&&layer.contains(p.component))below.add(p);
             }

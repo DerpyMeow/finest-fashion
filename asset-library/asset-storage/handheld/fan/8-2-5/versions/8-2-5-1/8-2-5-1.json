@@ -1,0 +1,87 @@
+{
+ "id": "8-2-5-1",
+ "name": "Emerald Lace Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Emerald Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": true,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1920,
+   "faces": 1045
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 432,
+   "faces": 152
+  }
+ ],
+ "cloths": [
+  {
+   "name": "jade",
+   "file": "8-2-5-1_jade.png",
+   "fabric": "v",
+   "colors": [
+    [5, "jade", "115851", "31786a"]
+   ]
+  },
+  {
+   "name": "ink",
+   "file": "8-2-5-1_ink.png",
+   "fabric": "s",
+   "colors": [
+    [10, "ink", "16121e", "221e2c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-5-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [11, "gold", "c49f5f", "ffe88b"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "8-2-5-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [13, "pearl", "fdfbf4", "ffffff"]
+   ]
+  },
+  {
+   "name": "fan",
+   "file": "8-2-5-1_fan.png",
+   "fabric": ".",
+   "colors": [
+    [14, "fan", "2e6a57", "fbf9e1"]
+   ]
+  }
+ ]
+}

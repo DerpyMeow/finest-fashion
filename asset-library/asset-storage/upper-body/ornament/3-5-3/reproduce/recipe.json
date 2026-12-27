@@ -1,0 +1,27 @@
+{
+ "outfit": "accused",
+ "recipe": "outfits/pv3/accused.json",
+ "character": "penelope",
+ "tile": 512,
+ "grid": false,
+ "pieces": [
+  {
+   "id": "bow",
+   "kind": "accused",
+   "part": "bow",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "ribbon": {
+   "kind": "ac_ribbon",
+   "color": "#a78589"
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.04, 0.82],
+  "sidecurl": [0.88, 0.214, 0.57, 0.71, 0.7],
+  "pleats": [1.12, 0.205, 0.6, 0.94, 0.5],
+  "foundation": [1.2, 0.215, 0.595, 0.88, 0.43]
+ }
+}

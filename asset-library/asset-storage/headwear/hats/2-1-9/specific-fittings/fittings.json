@@ -1,0 +1,14 @@
+{
+ "asset": "2-1-9",
+ "rules": [],
+ "panels": [
+  {
+   "panel": "pins_up",
+   "with": ["first hairstyle"]
+  },
+  {
+   "panel": "pins_down",
+   "without": ["first hairstyle"]
+  }
+ ]
+}

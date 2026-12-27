@@ -1,0 +1,11 @@
+{
+ "id":"pin",
+ "notes":"Small overlay and native grip interaction test. Uses the same tested fur wrap and deliberately leaves the original body in place.",
+ "defaults":["hair","gloves","outer"],"fur_grip":true,
+ "materials":{"metal":{"kind":"silver","color":"#d7d6da"},"stone":{"kind":"gem","color":"#247d83"}},
+ "pieces":[
+  {"id":"bar","kind":"brooch","material":"metal","anchor":"collar","size":[0.85,0.44,0.16]},
+  {"id":"jewel","kind":"gem","material":"stone","anchor":"collar","size":[0.53,0.41,0.17],"offset":[0,0,-0.16]},
+  {"id":"strap","kind":"obj","file":"tab.obj","material":"metal","anchor":"collar","exclude":["hat"]}
+ ]
+}

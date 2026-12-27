@@ -1,0 +1,82 @@
+{
+ "id": "3-1-14-1",
+ "name": "Deep Teal Corset",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "Midnight Rosarium",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3705,
+   "faces": 3182
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-14-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee8dc", "ffefe3"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "3-1-14-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [4, "velvet", "12434c", "3a8089"]
+   ]
+  },
+  {
+   "name": "briar",
+   "file": "3-1-14-1_briar.png",
+   "fabric": ".",
+   "colors": [
+    [7, "briar", "4e3632", "954552"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-14-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "8d6b46", "d2b283"],
+    [101, "gem", "881931", "d77587"],
+    [102, "gem", "881931", "d77587"],
+    [103, "gem", "881931", "d77587"]
+   ]
+  }
+ ]
+}

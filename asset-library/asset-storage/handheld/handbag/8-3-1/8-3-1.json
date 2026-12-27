@@ -1,0 +1,96 @@
+{
+ "id": "8-3-1",
+ "name": "The Vesper Flap",
+ "type": "handbag",
+ "place": "handbag",
+ "origin": {
+  "option": "chandelle",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "chandelle_body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 6416,
+   "faces": 5206
+  },
+  {
+   "name": "chandelle_strap",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 9042,
+   "faces": 6600
+  }
+ ],
+ "cloths": [
+  {
+   "name": "burgundy",
+   "file": "8-3-1_burgundy.png",
+   "fabric": "l",
+   "colors": [
+    [0, "quilted_leather", "5f121e", "6d1c28"]
+   ]
+  },
+  {
+   "name": "wine",
+   "file": "8-3-1_wine.png",
+   "fabric": "l",
+   "colors": [
+    [7, "leather", "641521", "a34a54"]
+   ]
+  },
+  {
+   "name": "metals",
+   "file": "8-3-1_metals.png",
+   "fabric": "m",
+   "colors": [
+    [100, "metal", "cda45a", "f7e1ab"],
+    [101, "metal", "aeb0b8", "e8eaf0"],
+    [102, "metal", "d9b565", "f9e9b9"],
+    [103, "chain", "7d7f88", "cfd2da"]
+   ]
+  },
+  {
+   "name": "linings",
+   "file": "8-3-1_linings.png",
+   "fabric": "l",
+   "colors": [
+    [100, "lining", "73222e", "af5963"],
+    [101, "trim", "e5d6b4", "fef9e5"],
+    [102, "chain_leather", "bf9a4d", "fae4aa"],
+    [103, "lining", "997c73", "cdb3a9"]
+   ]
+  },
+  {
+   "name": "stones",
+   "file": "8-3-1_stones.png",
+   "fabric": "g",
+   "colors": [
+    [100, "crystals", "d8e0eb", "ffffff"],
+    [101, "jet", "28282e", "989aa3"],
+    [102, "crystals", "d986af", "ffcee8"],
+    [103, "blue_stones", "4879c6", "adccf9"]
+   ]
+  }
+ ]
+}

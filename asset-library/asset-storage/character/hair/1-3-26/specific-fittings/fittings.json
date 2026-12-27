@@ -1,0 +1,14 @@
+{
+ "asset": "1-3-26",
+ "rules": [],
+ "panels": [
+  {
+   "panel": "heart",
+   "without": ["headwear"]
+  },
+  {
+   "panel": "low_back",
+   "without": ["headwear"]
+  }
+ ]
+}

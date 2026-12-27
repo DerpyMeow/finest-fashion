@@ -1,0 +1,39 @@
+{
+ "id": "5-2-17-1",
+ "name": "Tiered Organza Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "The Rose Couturière",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "tiers_day",
+   "bone": "overskirt",
+   "see_through": true,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.379999995,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 3360,
+   "faces": 2400
+  }
+ ],
+ "cloths": [
+  {
+   "name": "organza",
+   "file": "5-2-17-1_organza.png",
+   "fabric": "o",
+   "colors": [
+    [2, "organza", "cd99a9", "e8c8d3"]
+   ]
+  }
+ ]
+}

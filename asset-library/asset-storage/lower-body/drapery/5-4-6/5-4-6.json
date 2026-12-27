@@ -1,0 +1,56 @@
+{
+ "id": "5-4-6",
+ "name": "Grand Falling Star Drapes",
+ "type": "drapery",
+ "place": "drapery",
+ "origin": {
+  "outfit": "Celestial Duchess",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "falls_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 0.930000007,
+    "stiffness": 0.143999994,
+    "drag": 0.649999976,
+    "flex": 1.080000043,
+    "flutter": 0.949999988,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 4092,
+   "faces": 3584
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cosmos",
+   "file": "5-4-6_cosmos.png",
+   "fabric": "c",
+   "colors": [
+    [4, "cosmos", "21264b", "7f84e2"]
+   ]
+  },
+  {
+   "name": "midnight",
+   "file": "5-4-6_midnight.png",
+   "fabric": "c",
+   "colors": [
+    [6, "midnight", "141429", "625394"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "5-4-6_lining.png",
+   "fabric": "s",
+   "colors": [
+    [7, "lining", "b8b3d9", "e8e1ff"]
+   ]
+  }
+ ]
+}

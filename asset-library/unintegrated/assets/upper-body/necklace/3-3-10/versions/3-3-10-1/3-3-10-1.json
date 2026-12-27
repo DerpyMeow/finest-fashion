@@ -1,0 +1,43 @@
+{
+ "id": "3-3-10-1",
+ "name": "Maison Chain Necklace",
+ "type": "necklace",
+ "place": "necklace",
+ "origin": {
+  "outfit": "The Maison Ivory",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "panels": [
+  {
+   "name": "necklace",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7256,
+   "faces": 4964
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "3-3-10-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "cfa85a", "f7e3ac"],
+    [101, "gem", "e7dfd5", "ffffff"],
+    [102, "gem", "dcae94", "ffe6d3"],
+    [103, "gem", "872832", "d67f80"]
+   ]
+  }
+ ]
+}

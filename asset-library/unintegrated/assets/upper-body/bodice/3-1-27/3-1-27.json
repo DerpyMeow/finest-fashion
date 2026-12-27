@@ -1,0 +1,51 @@
+{
+ "id": "3-1-27",
+ "name": "Camellia Knit Top",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "The Camellia Tweed",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6358,
+   "faces": 5114
+  }
+ ],
+ "cloths": [
+  {
+   "name": "knit",
+   "file": "3-1-27_knit.png",
+   "fabric": ".",
+   "colors": [
+    [5, "knit", "f3efe8", "fffdf6"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-27_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "dfdfde", "fcfcfa"],
+    [101, "cloth", "eeece5", "fffffe"],
+    [102, "cloth", "a6c0e2", "ddebfa"],
+    [103, "cloth", "1b181d", "514c56"]
+   ]
+  }
+ ]
+}

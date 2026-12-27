@@ -1,0 +1,43 @@
+{
+ "id": "7-1-29",
+ "name": "White Berry Trimming",
+ "type": "flourish",
+ "place": "flourish",
+ "origin": {
+  "outfit": "The Organza Vow",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "trimming_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 24.899999619
+   },
+   "vertices": 12712,
+   "faces": 8135
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "7-1-29_trims.png",
+   "fabric": "gmgl",
+   "colors": [
+    [100, "gem", "e7dfd5", "ffffff"],
+    [101, "plate", "c5c8d1", "f5f6f7"],
+    [102, "gem", "d4dce8", "ffffff"],
+    [103, "leather", "846548", "9c7857"]
+   ]
+  }
+ ]
+}

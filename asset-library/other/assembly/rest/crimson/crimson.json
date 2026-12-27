@@ -1,0 +1,129 @@
+{
+ "id": "crimson",
+ "name": "Panels of crimson that nothing wears any more: skin the figure covers since 2.1, or hair that was replaced",
+ "tiles": [1, 2, 3],
+ "panels": [
+  {
+   "name": "legacy_1",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 9368,
+   "faces": 6742
+  },
+  {
+   "name": "legacy_6",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 720,
+   "faces": 528
+  },
+  {
+   "name": "legacy_7",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5164,
+   "faces": 3888
+  },
+  {
+   "name": "legacy_19",
+   "bone": "hood",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7664,
+   "faces": 5462
+  },
+  {
+   "name": "legacy_20",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 720,
+   "faces": 528
+  },
+  {
+   "name": "legacy_21",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5164,
+   "faces": 3888
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "crimson_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fbe0d1", "ffe9db"]
+   ]
+  },
+  {
+   "name": "satin",
+   "file": "crimson_satin.png",
+   "fabric": "s",
+   "colors": [
+    [2, "satin", "77223d", "ba7278"]
+   ]
+  },
+  {
+   "name": "satin_light",
+   "file": "crimson_satin_light.png",
+   "fabric": "s",
+   "colors": [
+    [3, "satin_light", "662035", "802b43"]
+   ]
+  }
+ ]
+}

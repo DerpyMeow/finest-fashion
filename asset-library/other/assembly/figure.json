@@ -1,0 +1,408 @@
+{
+ "box": "figure",
+ "head": {
+  "replace": 0,
+  "defaults": 0,
+  "style": 0
+ },
+ "cloths": [
+  {
+   "name": "skin",
+   "of": [
+    ["1-1-1", "skin"]
+   ]
+  },
+  {
+   "name": "scalp",
+   "of": [
+    ["1-1-1", "scalp"]
+   ]
+  },
+  {
+   "name": "nail",
+   "of": [
+    ["9-3-2", "nail"]
+   ]
+  },
+  {
+   "name": "gloss",
+   "of": [
+    ["9-3-1", "gloss"],
+    ["9-3-3", "gloss"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "of": [
+    ["9-2-5", "pearl"],
+    ["9-3-4", "pearl"]
+   ]
+  },
+  {
+   "name": "silk",
+   "of": [
+    ["9-2-1", "silk"]
+   ]
+  },
+  {
+   "name": "sheer",
+   "of": [
+    ["9-2-2", "sheer"],
+    ["9-2-5", "sheer"]
+   ]
+  },
+  {
+   "name": "linen",
+   "of": [
+    ["1-1-1", "linen"]
+   ]
+  },
+  {
+   "name": "lace",
+   "of": [
+    ["1-1-1", "lace"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "of": [
+    ["1-1-1", "ribbon"]
+   ]
+  },
+  {
+   "name": "fishnet",
+   "of": [
+    ["9-2-3", "fishnet"]
+   ]
+  },
+  {
+   "name": "wool",
+   "of": [
+    ["9-2-4", "wool"]
+   ]
+  },
+  {
+   "name": "spare_12",
+   "spare": "figure_spare_12.png",
+   "fabric": ".",
+   "colors": []
+  },
+  {
+   "name": "spare_13",
+   "spare": "figure_spare_13.png",
+   "fabric": ".",
+   "colors": []
+  },
+  {
+   "name": "spare_14",
+   "spare": "figure_spare_14.png",
+   "fabric": ".",
+   "colors": []
+  },
+  {
+   "name": "spare_15",
+   "spare": "figure_spare_15.png",
+   "fabric": ".",
+   "colors": []
+  }
+ ],
+ "panels": [
+  {
+   "of": [
+    ["1-1-1", "head"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "head"
+  },
+  {
+   "of": [
+    ["1-1-1", "scalp"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "scalp"
+  },
+  {
+   "of": [
+    ["1-1-1", "torso"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "torso"
+  },
+  {
+   "of": [
+    ["1-1-1", "chemise"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "chemise"
+  },
+  {
+   "of": [
+    ["1-1-1", "arm_l"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "arm_l"
+  },
+  {
+   "of": [
+    ["1-1-1", "hand_l"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "hand_l"
+  },
+  {
+   "of": [
+    ["9-3-1", "nails_l"],
+    ["9-3-2", "nails_l"],
+    ["9-3-3", "nails_l"],
+    ["9-3-4", "nails_l"]
+   ],
+   "tile": 2,
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "nails_l"
+  },
+  {
+   "of": [
+    ["1-1-1", "hand_l_hold"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "hand_l_hold"
+  },
+  {
+   "of": [
+    ["9-3-1", "nails_l_hold"],
+    ["9-3-2", "nails_l_hold"],
+    ["9-3-3", "nails_l_hold"],
+    ["9-3-4", "nails_l_hold"]
+   ],
+   "tile": 2,
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "nails_l_hold"
+  },
+  {
+   "of": [
+    ["1-1-1", "fist_l"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "fist_l"
+  },
+  {
+   "of": [
+    ["1-1-1", "arm_r"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "arm_r"
+  },
+  {
+   "of": [
+    ["1-1-1", "hand_r"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "hand_r"
+  },
+  {
+   "of": [
+    ["9-3-1", "nails_r"],
+    ["9-3-2", "nails_r"],
+    ["9-3-3", "nails_r"],
+    ["9-3-4", "nails_r"]
+   ],
+   "tile": 2,
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "nails_r"
+  },
+  {
+   "of": [
+    ["1-1-1", "hand_r_hold"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "hand_r_hold"
+  },
+  {
+   "of": [
+    ["9-3-1", "nails_r_hold"],
+    ["9-3-2", "nails_r_hold"],
+    ["9-3-3", "nails_r_hold"],
+    ["9-3-4", "nails_r_hold"]
+   ],
+   "tile": 2,
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "nails_r_hold"
+  },
+  {
+   "of": [
+    ["1-1-1", "fist_r"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "fist_r"
+  },
+  {
+   "of": [
+    ["1-1-1", "plate"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "plate"
+  },
+  {
+   "of": [
+    ["1-1-1", "leg"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "leg"
+  },
+  {
+   "of": [
+    ["1-1-1", "foot"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "foot"
+  },
+  {
+   "of": [
+    ["9-2-1", "stocking"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "stocking"
+  },
+  {
+   "of": [
+    ["9-2-1", "stocking_foot"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "stocking_foot"
+  },
+  {
+   "of": [
+    ["9-2-2", "tights"],
+    ["9-2-5", "tights"]
+   ],
+   "tile": 5,
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "tights"
+  },
+  {
+   "of": [
+    ["1-1-1", "drawers"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "drawers"
+  },
+  {
+   "of": [
+    ["1-1-1", "briefs"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "briefs"
+  },
+  {
+   "of": [
+    ["1-1-1", "shorts"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "shorts"
+  },
+  {
+   "of": [
+    ["1-1-1", "longshorts"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "longshorts"
+  },
+  {
+   "of": [
+    ["1-1-1", "foot_mid"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "foot_mid"
+  },
+  {
+   "of": [
+    ["9-2-1", "stocking_foot_mid"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "stocking_foot_mid"
+  },
+  {
+   "of": [
+    ["1-1-1", "foot_high"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "foot_high"
+  },
+  {
+   "of": [
+    ["9-2-1", "stocking_foot_high"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "stocking_foot_high"
+  },
+  {
+   "of": [
+    ["9-2-5", "studs"]
+   ],
+   "on": 0,
+   "off": 0,
+   "place": "body",
+   "name": "studs"
+  }
+ ]
+}

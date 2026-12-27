@@ -1,0 +1,151 @@
+{
+ "id": "4-1-25-1",
+ "name": "Dusty Rose Coat Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Winter Blossom",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "left_shoulder",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_bare",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2640,
+   "faces": 2258
+  },
+  {
+   "name": "right_shoulder",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_bare",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2640,
+   "faces": 2258
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-25-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee9df", "fff1e7"]
+   ]
+  },
+  {
+   "name": "wool",
+   "file": "4-1-25-1_wool.png",
+   "fabric": ".",
+   "colors": [
+    [4, "wool", "b67a82", "e5b6ba"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "4-1-25-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "eee2ce", "f9f1e4"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "4-1-25-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "f0e5d2", "f6edde"]
+   ]
+  },
+  {
+   "name": "embroidery",
+   "file": "4-1-25-1_embroidery.png",
+   "fabric": ".",
+   "colors": [
+    [10, "embroidery", "9b9174", "fff8f3"]
+   ]
+  }
+ ]
+}

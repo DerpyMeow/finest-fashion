@@ -1,0 +1,37 @@
+{
+ "outfit": "emerald",
+ "recipe": "outfits/pe1/emerald.json",
+ "character": "penelope",
+ "tile": 512,
+ "grid": false,
+ "pieces": [
+  {
+   "id": "ribbons",
+   "kind": "emerald",
+   "part": "ribbons",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "night": {
+   "kind": "em_satin",
+   "color": "#172330"
+  },
+  "ink": {
+   "kind": "em_satin",
+   "color": "#17131f"
+  },
+  "gold": {
+   "kind": "gold",
+   "color": "#d7ae68"
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.04, 0.82],
+  "sidecurl": [0.88, 0.214, 0.57, 0.71, 0.7],
+  "guipure": [0.85, 0.21, 0.6, 0.85, 0.7],
+  "petticoat": [1.25, 0.183, 0.61, 0.88, 0.43],
+  "brocade": [1.08, 0.184, 0.63, 0.99, 0.71],
+  "flounce": [1.06, 0.151, 0.645, 1.12, 0.79]
+ }
+}

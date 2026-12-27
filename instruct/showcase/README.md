@@ -5,14 +5,16 @@ The way pictures of Finest Fashion are made for the owner and for promotion. The
 **The rule:** every preview of a new or changed outfit, and all promotional material, is made with this command. Plain screenshots of a figure on grass are not shown to the owner. They are fine for looking for a fault while working.
 
 ```
-python instruct/showcase/showcase.py swan                       one outfit: four photos and its turn as a film
-python instruct/showcase/showcase.py swan organza --name brides several outfits, one film
-python instruct/showcase/showcase.py original                   the first 22 outfits
+python instruct/showcase/showcase.py rose                       one outfit: four photos and its turn as a film
+python instruct/showcase/showcase.py rose winter --name garden   several outfits, one film
 python instruct/showcase/showcase.py all --no-film              photos only (or --no-photos)
-python instruct/showcase/showcase.py swan --jar some.jar        a candidate that is not in latest-jar yet
+python instruct/showcase/showcase.py rose --jar some.jar        a candidate that is not in latest-jar yet
+python instruct/showcase/showcase.py rose --presets             the six pictures for the asset library
 ```
 
 One outfit takes about 40 seconds, two take 50. Results are in `reference/showcase/<name>`, which Git ignores: `photos/09_the-rose-couturiere_1-front.png` and `Finest-Fashion_<name>_360.mp4`.
+
+With `--presets` the pictures go to `asset-library/full-outfit-presets/outfit-preset-pictures/<name>`: front, right, back, left, three-quarter and close-up, as JPEG, because these are in Git. All 22 outfits take a minute and a half. To look at one asset on another outfit use `asset-library/engine/compatibility-engine/look_at.py`. It uses the same stage without labels.
 
 ## What the owner wants to see
 
@@ -42,7 +44,7 @@ One outfit takes about 40 seconds, two take 50. Results are in `reference/showca
 | `Label.java` | Captions on photos and film. |
 | `Film.java` | Joins the turns, with dissolves and captions, in several parts at once. |
 
-Names and characters come from the cards in `Catalog.java`, so a new outfit is known as soon as it has a card.
+Names and characters come from the presets of the asset library, so a new preset is known as soon as it exists.
 
 It needs Windows, Minecraft 1.20.1 with Forge 47.4.0 installed, a JDK 17, and an ffmpeg with libopenh264. Krita brings one, which is found by itself. The game runs hidden in a temporary folder with a world of its own. The owner's game, worlds and mods are only read.
 

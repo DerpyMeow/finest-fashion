@@ -1,0 +1,39 @@
+{
+ "id": "5-1-7-1",
+ "name": "Grand Near-Black Gown Lining",
+ "type": "underskirt",
+ "place": "underskirt",
+ "origin": {
+  "outfit": "The Crimson Empress",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "lining_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.120000005,
+    "stiffness": 0.200000003,
+    "drag": 0.600000024,
+    "flex": 0.899999976,
+    "flutter": 0.400000006,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 1241,
+   "faces": 1152
+  }
+ ],
+ "cloths": [
+  {
+   "name": "deep",
+   "file": "5-1-7-1_deep.png",
+   "fabric": "t",
+   "colors": [
+    [9, "deep", "1d0c12", "41121b"]
+   ]
+  }
+ ]
+}

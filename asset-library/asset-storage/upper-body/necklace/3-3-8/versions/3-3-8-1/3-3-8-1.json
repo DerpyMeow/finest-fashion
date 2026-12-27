@@ -1,0 +1,51 @@
+{
+ "id": "3-3-8-1",
+ "name": "Rosarium Garnet Necklace",
+ "type": "necklace",
+ "place": "necklace",
+ "origin": {
+  "outfit": "Midnight Rosarium",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "panels": [
+  {
+   "name": "necklace",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1256,
+   "faces": 720
+  }
+ ],
+ "cloths": [
+  {
+   "name": "jet",
+   "file": "3-3-8-1_jet.png",
+   "fabric": "s",
+   "colors": [
+    [11, "jet", "1e1e26", "4a4a58"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-3-8-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "8d6b46", "d2b283"],
+    [101, "gem", "881931", "d77587"],
+    [102, "gem", "881931", "d77587"],
+    [103, "gem", "881931", "d77587"]
+   ]
+  }
+ ]
+}

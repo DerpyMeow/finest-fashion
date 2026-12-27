@@ -1,0 +1,50 @@
+{
+ "outfit": "empress",
+ "recipe": "outfits/sv1/empress.json",
+ "character": "seraphina",
+ "tile": 512,
+ "grid": false,
+ "pieces": [
+  {
+   "id": "fringe",
+   "kind": "empress",
+   "part": "fringe",
+   "bone": "head"
+  },
+  {
+   "id": "updo",
+   "kind": "empress",
+   "part": "updo",
+   "bone": "head",
+   "require": ["hat"]
+  },
+  {
+   "id": "tendrils",
+   "kind": "empress",
+   "part": "tendrils",
+   "bone": "fringe",
+   "motion": "sidecurl",
+   "span": [-2.9, 1.4],
+   "require": ["hat"]
+  }
+ ],
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#ffebe1"
+  },
+  "wine": {
+   "kind": "sv_hair",
+   "color": "#131118"
+  },
+  "berry": {
+   "kind": "sv_hair",
+   "color": "#201c25"
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.0, 0.7],
+  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6],
+  "cascade": [1.12, 0.2, 0.6, 0.9, 0.4]
+ }
+}

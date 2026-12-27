@@ -1,0 +1,51 @@
+{
+ "id": "5-2-43",
+ "name": "Rounded Dusty Rose Coat Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Winter Blossom",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "skirt_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 3611,
+   "faces": 3276
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wool",
+   "file": "5-2-43_wool.png",
+   "fabric": ".",
+   "colors": [
+    [4, "wool", "b67a82", "e5b6ba"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-43_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "ddd5c9", "fdf5e7"],
+    [101, "cloth", "e5d5c5", "fef8ed"],
+    [102, "cloth", "854f59", "bb858e"],
+    [103, "cloth", "d4939f", "f7ced2"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+package net.minecraftforge.event; public class TickEvent {public enum Phase{START,END} public Phase phase=Phase.END;public static class ClientTickEvent extends TickEvent{}}

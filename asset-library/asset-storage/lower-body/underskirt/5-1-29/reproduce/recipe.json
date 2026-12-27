@@ -1,0 +1,75 @@
+{
+ "outfit": "burgundy",
+ "recipe": "outfits/cw1/burgundy.json",
+ "character": "penelope",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "under_grand",
+   "kind": "winterwear",
+   "part": "under",
+   "bone": "skirt",
+   "first": "burgundy",
+   "grand": 1,
+   "require": ["grand"],
+   "motion": "heavy",
+   "span": [9.8, 23.7]
+  },
+  {
+   "id": "petticoat_grand",
+   "kind": "winterwear",
+   "part": "petticoat",
+   "bone": "skirt",
+   "first": "burgundy",
+   "grand": 1,
+   "require": ["grand"],
+   "motion": "heavy",
+   "span": [9.8, 23.7]
+  }
+ ],
+ "materials": {
+  "inner": {
+   "kind": "nd_damask",
+   "color": "#2a1220",
+   "petal": "#7d5560",
+   "lit": "#b58f8a"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_leather",
+     "color": "#1f1a1f",
+     "lit": "#5e5560"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#8a5a4a",
+     "deep": "#4a2a22",
+     "lit": "#bd8d7a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#1f161d",
+     "deep": "#0b0609",
+     "lit": "#4d3f4b"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#571c36",
+     "deep": "#250814",
+     "lit": "#93506e"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.0, 0.7],
+  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6],
+  "guipure": [0.85, 0.21, 0.6, 0.85, 0.55],
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34],
+  "ribbonfall": [1.1, 0.19, 0.62, 0.9, 0.4],
+  "heavy": [1.62, 0.25, 0.66, 0.62, 0.16]
+ }
+}

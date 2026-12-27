@@ -1,0 +1,49 @@
+{
+ "id": "7-3-2",
+ "name": "Midnight Streamers",
+ "type": "ribbons",
+ "place": "ribbons",
+ "origin": {
+  "outfit": "Celestial Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "streamers",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 0.779999971,
+    "stiffness": 0.150000006,
+    "drag": 0.660000026,
+    "flex": 1.279999971,
+    "flutter": 1.470000029,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 450,
+   "faces": 336,
+   "effect": "streamer"
+  }
+ ],
+ "cloths": [
+  {
+   "name": "pearl",
+   "file": "7-3-2_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [12, "pearl", "fbf7fd", "ffffff"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "7-3-2_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [13, "ribbon", "e0dbe5", "ffffff"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "id": "3-2-3",
+ "name": "Ruffled Estate Jabot",
+ "type": "collar",
+ "place": "collar",
+ "origin": {
+  "outfit": "Verdant Estate",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "jabot",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3990,
+   "faces": 3184
+  }
+ ],
+ "cloths": [
+  {
+   "name": "white",
+   "file": "3-2-3_white.png",
+   "fabric": "s",
+   "colors": [
+    [4, "white", "ded9cf", "fcf9f1"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "3-2-3_lace.png",
+   "fabric": ".",
+   "colors": [
+    [10, "lace", "d6cfc1", "f9f3e9"]
+   ]
+  }
+ ]
+}

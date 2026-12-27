@@ -1,0 +1,36 @@
+{
+ "outfit": "rose",
+ "recipe": "outfits/vv3/rose.json",
+ "tile": 512,
+ "grid": false,
+ "pieces": [
+  {
+   "id": "tails",
+   "kind": "rose",
+   "part": "tails",
+   "bone": "overskirt",
+   "motion": "streamers",
+   "span": [9.8, 20.5]
+  }
+ ],
+ "materials": {
+  "ribbon": {
+   "kind": "rose_silk",
+   "color": "#de8f8a"
+  },
+  "lining": {
+   "kind": "rose_silk",
+   "color": "#c87776"
+  },
+  "gold": {
+   "kind": "gold",
+   "color": "#d4b17a"
+  }
+ },
+ "profiles": {
+  "taffeta": [1.12, 0.19, 0.63, 0.97, 0.61],
+  "tulle": [0.74, 0.147, 0.65, 1.02, 0.84],
+  "ringlets": [0.95, 0.204, 0.58, 0.88, 0.68],
+  "streamers": [0.83, 0.235, 0.55, 0.89, 0.69]
+ }
+}

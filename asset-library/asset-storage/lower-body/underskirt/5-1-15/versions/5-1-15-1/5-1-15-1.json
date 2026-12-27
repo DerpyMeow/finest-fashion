@@ -1,0 +1,63 @@
+{
+ "id": "5-1-15-1",
+ "name": "Grand Rosé Embroidered Front",
+ "type": "underskirt",
+ "place": "underskirt",
+ "origin": {
+  "outfit": "Rosé Empress",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "under_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 748,
+   "faces": 640
+  },
+  {
+   "name": "front_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 2591,
+   "faces": 2352
+  }
+ ],
+ "cloths": [
+  {
+   "name": "blush",
+   "file": "5-1-15-1_blush.png",
+   "fabric": "s",
+   "colors": [
+    [5, "blush", "e2bbc3", "fbe3e7"]
+   ]
+  },
+  {
+   "name": "vine",
+   "file": "5-1-15-1_vine.png",
+   "fabric": "s",
+   "colors": [
+    [7, "vine", "cdacb4", "fff3f1"]
+   ]
+  }
+ ]
+}

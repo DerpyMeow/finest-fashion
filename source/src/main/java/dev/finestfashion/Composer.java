@@ -56,7 +56,7 @@ final class Composer {
         if(l.wood==3)return bagged(l);
         if(l.wood==1)return compose(l,gear);
         // The one outfit with controls of its own is shown as it was made.
-        if(!l.altered()&&gear.none()&&!classic.contains(l.base)&&Wardrobe.source(l.base).couture)return new Made(Wardrobe.source(l.base),Set.of());
+        if(!l.altered()&&gear.none()&&!classic.contains(l.base)&&!Catalog.mixed(l.base)&&Wardrobe.source(l.base).couture)return new Made(Wardrobe.source(l.base),Set.of());
         return compose(l,gear);
     }
 
@@ -112,7 +112,7 @@ final class Composer {
         if(p!=null&&p.style>=0)return p.style;
         String from=l.source("hair");
         if(from==null)return 1;
-        if(!from.equals(l.base))return 1;
+        if(!from.equals(l.base)&&!l.own("hair"))return 1;
         return l.on(paired(from)?Look.HAT:Look.HAIR)?1:0;
     }
     /** The hair of an outfit in one of its two styles. */
@@ -131,7 +131,7 @@ final class Composer {
     }
     /** Whose face a look shows: outfits of Rudbeckia use the portrait of the violet look. */
     static String portrait(Look l){
-        String from=l.source("face");if(from==null)from=l.base;
+        String from=l.source("face");if(from==null)from=l.mould();
         for(Part p:parts(from))if(p.slot==0)return from;
         return "violet";
     }
@@ -140,7 +140,7 @@ final class Composer {
         String from=l.source(slot);
         if(slot.equals("handbag"))return Purse.kind(l)==null?List.of():Purse.parts(from);
         if(from==null||Catalog.OPTIONS.containsKey(slot))return List.of();
-        boolean own=from.equals(l.base),hat=l.source("headwear")!=null&&(l.on(Look.HAT)||l.piece("headwear")!=null&&l.piece("headwear").from!=null);
+        boolean own=from.equals(l.base)||l.own(slot),hat=l.source("headwear")!=null&&(l.on(Look.HAT)||l.piece("headwear")!=null&&l.piece("headwear").from!=null);
         if(slot.equals("face")){var list=new ArrayList<Part>();for(Part p:parts(portrait(l)))if(p.slot==0)list.add(p);return list;}
         if(slot.equals("hair"))return hair(from,style(l),hat,from.equals("winter")&&"winter".equals(l.source("stole"))&&l.on(Look.OUTER),l.state);
         int state=l.state;
@@ -155,6 +155,7 @@ final class Composer {
     }
     /** Whether an outfit has anything to offer for a component, apart from the switches. */
     static boolean offers(String outfit,String slot){
+        if(Catalog.single(outfit)||Catalog.mixed(outfit))return Catalog.has(outfit,slot);
         if(slot.equals("stole")&&(outfit.equals("violet")||outfit.equals("crimson")||outfit.equals("empress")))return true;
         if(slot.equals("earrings")&&outfit.equals("violet"))return true;
         if(slot.equals("face"))return !Set.of("crimson","winter","rose","couturiere","porcelain","reverie","verdant","woodland","glacier","chapel").contains(outfit);
@@ -218,9 +219,11 @@ final class Composer {
             if(slot.equals("handbag"))continue;
             Look.Piece change=l.piece(slot);var chosen=pick(l,slot);
             if(chosen.isEmpty())continue;
-            float[] middle=change!=null&&change.placed()?middle(chosen):null;
+            float[] middle=change!=null&&change.placed()?middle(chosen):null;var rules=rules(l,slot);
             for(Part p:chosen){
                 var s=sheet(p);Mesh m=p.mesh;
+                // What the library knows about these two pieces comes first, then the hand of the player, then the automatic fit.
+                for(var r:rules)m=moved(m,p.slot,r.middle,r.change);
                 if(middle!=null)m=moved(m,p.slot,middle,change);
                 var groups=l.wood==0&&!dyed(change,slot,skin,own,who,l,p)?Map.<Catalog.Cloth,Mesh>of():split(m,s);
                 if(groups.isEmpty()){Part q=new Part(p,m,p.cloth,true);list.add(q);origin.put(q,slot.equals("face")?who:l.source(slot));continue;}
@@ -261,6 +264,19 @@ final class Composer {
         if(slot.equals("face"))return change!=null&&!change.dye.isEmpty()||l.mood>0;
         return change!=null&&!change.dye.isEmpty();
     }
+    private record Rule(float[] middle,Look.Piece change){}
+    /** Changes of place and size the library asks for: beside everything (*), an asset, a type of assets, or in one preset. */
+    private static List<Rule> rules(Look l,String slot){
+        var own=l.asset(slot);if(own==null)return List.of();
+        var out=new ArrayList<Rule>();
+        for(var f:Catalog.fittings(own.id())){
+            if(!f.beside().equals("*")&&!f.beside().equals("preset "+l.base)&&Arrays.stream(Look.SLOTS).filter(s->!s.equals(slot)).map(s->beside(l,s)).noneMatch(a->a!=null&&(a.equals(f.beside())||a.startsWith(f.beside()+"-")&&f.beside().indexOf('-')==f.beside().lastIndexOf('-'))))continue;
+            var c=new Look.Piece();c.x=f.move()[0];c.y=f.move()[1];c.z=f.move()[2];c.wide=f.size()[0];c.high=f.size()[1];c.deep=f.size()[2];c.pitch=f.turn()[0];c.yaw=f.turn()[1];c.roll=f.turn()[2];
+            out.add(new Rule(middle(pick(l,slot)),c));
+        }
+        return out;
+    }
+    private static String beside(Look l,String slot){var a=l.asset(slot);return a==null||!Catalog.OPTIONS.containsKey(slot)&&pick(l,slot).isEmpty()?null:a.id();}
     private static int value(Look.Piece p,int k){return p==null?-1:p.dye.getOrDefault(k,-1);}
     static int distance(int a,int b){return Math.abs((a>>16&255)-(b>>16&255))+Math.abs((a>>8&255)-(b>>8&255))+Math.abs((a&255)-(b&255));}
     private static void blink(Part q,Atelier.Sheet s,Catalog.Cloth open,Dye.Key key,Set<Dye.Slot> dyes){

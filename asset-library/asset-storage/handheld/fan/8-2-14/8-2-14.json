@@ -1,0 +1,83 @@
+{
+ "id": "8-2-14",
+ "name": "Midnight Rose Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Midnight Rosarium",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "slate",
+   "file": "8-2-14_slate.png",
+   "fabric": "s",
+   "colors": [
+    [5, "slate", "49656c", "769398"]
+   ]
+  },
+  {
+   "name": "fan",
+   "file": "8-2-14_fan.png",
+   "fabric": ".",
+   "colors": [
+    [9, "fan", "2d4e58", "bfbbbe"]
+   ]
+  },
+  {
+   "name": "jet",
+   "file": "8-2-14_jet.png",
+   "fabric": "s",
+   "colors": [
+    [11, "jet", "1e1e26", "4a4a58"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-14_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "8d6b46", "d2b283"],
+    [101, "gem", "881931", "d77587"],
+    [102, "gem", "881931", "d77587"],
+    [103, "gem", "881931", "d77587"]
+   ]
+  }
+ ]
+}

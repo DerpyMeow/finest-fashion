@@ -1,0 +1,41 @@
+{
+ "id": "6-1-1",
+ "name": "Aubergine Lace Stole",
+ "type": "stole",
+ "place": "stole",
+ "origin": {
+  "outfit": "Violet Aristocrat",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "version": 1,
+ "panels": [
+  {
+   "name": "stole",
+   "bone": "capelet",
+   "see_through": true,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.19,
+    "drag": 0.57,
+    "flex": 1.0,
+    "flutter": 0.65,
+    "start": 9.6,
+    "end": 23.4
+   },
+   "vertices": 1831,
+   "faces": 1536
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lace",
+   "file": "6-1-1_lace.png",
+   "fabric": "o",
+   "colors": [
+    [99, "lace", "2c1935", "6b4966"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "id": "1-3-37-1",
+ "name": "Platinum Flipped Bob, Bridal",
+ "type": "hair",
+ "place": "hair",
+ "origin": {
+  "outfit": "The Organza Vow",
+  "form": "style1",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "twist",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8308,
+   "faces": 7515
+  },
+  {
+   "name": "lowroll",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3600,
+   "faces": 3068
+  },
+  {
+   "name": "sweep",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6000,
+   "faces": 5305
+  },
+  {
+   "name": "temples",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -2.599999905,
+    "end": 3.299999952
+   },
+   "vertices": 2240,
+   "faces": 1922
+  },
+  {
+   "name": "nape",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -2.359999895,
+    "end": 2.74000001
+   },
+   "vertices": 1246,
+   "faces": 1064
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "1-3-37-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fde6da", "ffede1"]
+   ]
+  },
+  {
+   "name": "wine",
+   "file": "1-3-37-1_wine.png",
+   "fabric": "h",
+   "colors": [
+    [2, "wine", "cfbb96", "e8d8b7"]
+   ]
+  },
+  {
+   "name": "berry",
+   "file": "1-3-37-1_berry.png",
+   "fabric": "h",
+   "colors": [
+    [3, "berry", "e1d1b0", "f5e9cf"]
+   ]
+  }
+ ]
+}

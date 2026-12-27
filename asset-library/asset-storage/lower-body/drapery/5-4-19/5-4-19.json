@@ -1,0 +1,40 @@
+{
+ "id": "5-4-19",
+ "name": "Estate Swagged Drapes",
+ "type": "drapery",
+ "place": "drapery",
+ "origin": {
+  "outfit": "Verdant Estate",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "swagged_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 1708,
+   "faces": 1620
+  }
+ ],
+ "cloths": [
+  {
+   "name": "white",
+   "file": "5-4-19_white.png",
+   "fabric": "s",
+   "colors": [
+    [4, "white", "ded9cf", "fcf9f1"]
+   ]
+  }
+ ]
+}

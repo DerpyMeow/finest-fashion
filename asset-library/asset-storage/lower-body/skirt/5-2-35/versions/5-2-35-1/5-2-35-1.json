@@ -1,0 +1,50 @@
+{
+ "id": "5-2-35-1",
+ "name": "Olive Wool Coat Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Woodland Heiress",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "skirt_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 3611,
+   "faces": 3276
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wool",
+   "file": "5-2-35-1_wool.png",
+   "fabric": ".",
+   "colors": [
+    [3, "wool", "5a5631", "918c5a"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-35-1_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "644630", "795940"],
+    [101, "cloth", "865935", "bd8f64"],
+    [102, "cloth", "322118", "5a4233"],
+    [103, "cloth", "755735", "af8d65"]
+   ]
+  }
+ ]
+}

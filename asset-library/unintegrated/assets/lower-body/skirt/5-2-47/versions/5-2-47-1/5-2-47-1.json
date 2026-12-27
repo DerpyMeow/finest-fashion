@@ -1,0 +1,58 @@
+{
+ "id": "5-2-47-1",
+ "name": "High-Slit Fur Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "The Ermine Soirée",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "skirt_day",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.549999952,
+    "stiffness": 0.300000012,
+    "drag": 0.639999986,
+    "flex": 0.400000006,
+    "flutter": 0.119999997,
+    "start": 9.800000191,
+    "end": 24.899999619
+   },
+   "vertices": 21866,
+   "faces": 17130
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fur",
+   "file": "5-2-47-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [4, "fur", "f3ede4", "faf8f4"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "5-2-47-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [5, "tuft", "f5f0e7", "f8f5f0"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-47-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "e9e0d1", "fffdf5"],
+    [101, "cloth", "e5cab8", "fce9db"],
+    [102, "cloth", "eae3d6", "fffefc"],
+    [103, "cloth", "ece5d8", "fffffc"]
+   ]
+  }
+ ]
+}

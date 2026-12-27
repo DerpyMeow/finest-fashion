@@ -1,0 +1,83 @@
+{
+ "id": "7-1-26",
+ "name": "Grand Cream Fur Hem Trimming",
+ "type": "flourish",
+ "place": "flourish",
+ "origin": {
+  "outfit": "Winter Blossom",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "trimming_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 7273,
+   "faces": 5566
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wool",
+   "file": "7-1-26_wool.png",
+   "fabric": ".",
+   "colors": [
+    [4, "wool", "b67a82", "e5b6ba"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "7-1-26_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "eee2ce", "f9f1e4"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "7-1-26_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "f0e5d2", "f6edde"]
+   ]
+  },
+  {
+   "name": "inner",
+   "file": "7-1-26_inner.png",
+   "fabric": "s",
+   "colors": [
+    [7, "inner", "e6dac8", "fefaee"]
+   ]
+  },
+  {
+   "name": "embroidery",
+   "file": "7-1-26_embroidery.png",
+   "fabric": ".",
+   "colors": [
+    [10, "embroidery", "9b9174", "fff8f3"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "7-1-26_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "plate", "d2ad82", "f3e0bf"],
+    [101, "gem", "ce7183", "fdc2cd"],
+    [102, "gem", "e6dfd7", "ffffff"],
+    [103, "cloth", "e8dac8", "fffaee"]
+   ]
+  }
+ ]
+}

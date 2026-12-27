@@ -1,0 +1,48 @@
+{
+ "id": "1-2-7",
+ "name": "Amara's Face",
+ "type": "face",
+ "place": "face",
+ "origin": {
+  "outfit": "The Camellia Tweed",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "face",
+   "bone": "face",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 609,
+   "faces": 560
+  }
+ ],
+ "cloths": [
+  {
+   "name": "portrait",
+   "file": "1-2-7_portrait.png",
+   "fabric": "f",
+   "colors": [
+    [0, "portrait", "d59d7d", "dcaf94"]
+   ]
+  },
+  {
+   "name": "blink",
+   "file": "1-2-7_blink.png",
+   "fabric": "f",
+   "colors": [
+    [15, "blink", "d59c7c", "d9a382"]
+   ]
+  }
+ ]
+}

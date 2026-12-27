@@ -1,0 +1,67 @@
+{
+ "id": "5-3-16",
+ "name": "Grand Green Country Overskirt",
+ "type": "overskirt",
+ "place": "overskirt",
+ "origin": {
+  "outfit": "Verdant Estate",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "overskirt_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 11705,
+   "faces": 9712
+  }
+ ],
+ "cloths": [
+  {
+   "name": "green",
+   "file": "5-3-16_green.png",
+   "fabric": "s",
+   "colors": [
+    [3, "green", "2e6143", "6ba17d"]
+   ]
+  },
+  {
+   "name": "pleats",
+   "file": "5-3-16_pleats.png",
+   "fabric": "s",
+   "colors": [
+    [6, "pleats", "3d6848", "b7ae6e"]
+   ]
+  },
+  {
+   "name": "band",
+   "file": "5-3-16_band.png",
+   "fabric": ".",
+   "colors": [
+    [8, "band", "7f5832", "cead61"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-16_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "b8964e", "e9d498"],
+    [101, "gem", "2d8856", "96d9af"],
+    [102, "gem", "e6e1d7", "ffffff"],
+    [103, "gem", "e6e1d7", "ffffff"]
+   ]
+  }
+ ]
+}

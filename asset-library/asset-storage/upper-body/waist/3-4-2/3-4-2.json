@@ -1,0 +1,64 @@
+{
+ "id": "3-4-2",
+ "name": "Dark Laced Waistband",
+ "type": "waist",
+ "place": "waist",
+ "origin": {
+  "outfit": "Emerald Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "waist",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2251,
+   "faces": 1846
+  }
+ ],
+ "cloths": [
+  {
+   "name": "night",
+   "file": "3-4-2_night.png",
+   "fabric": "s",
+   "colors": [
+    [7, "night", "16212e", "222d3c"]
+   ]
+  },
+  {
+   "name": "ink",
+   "file": "3-4-2_ink.png",
+   "fabric": "s",
+   "colors": [
+    [10, "ink", "16121e", "221e2c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "3-4-2_gold.png",
+   "fabric": "m",
+   "colors": [
+    [11, "gold", "c49f5f", "ffe88b"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "3-4-2_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [13, "pearl", "fdfbf4", "ffffff"]
+   ]
+  }
+ ]
+}

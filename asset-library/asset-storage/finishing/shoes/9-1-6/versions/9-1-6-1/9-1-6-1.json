@@ -1,0 +1,63 @@
+{
+ "id": "9-1-6-1",
+ "name": "Midnight Satin Shoes",
+ "type": "shoes",
+ "place": "shoes",
+ "origin": {
+  "outfit": "Celestial Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "shoes",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 895,
+   "faces": 658
+  }
+ ],
+ "cloths": [
+  {
+   "name": "midnight",
+   "file": "9-1-6-1_midnight.png",
+   "fabric": "c",
+   "colors": [
+    [6, "midnight", "141429", "625394"]
+   ]
+  },
+  {
+   "name": "glove",
+   "file": "9-1-6-1_glove.png",
+   "fabric": "v",
+   "colors": [
+    [9, "glove", "2b284a", "3c3a67"]
+   ]
+  },
+  {
+   "name": "rose",
+   "file": "9-1-6-1_rose.png",
+   "fabric": "g",
+   "colors": [
+    [10, "rose", "d38db6", "fef6ff"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "9-1-6-1_silver.png",
+   "fabric": "m",
+   "colors": [
+    [11, "silver", "b7c1d9", "feffff"]
+   ]
+  }
+ ]
+}

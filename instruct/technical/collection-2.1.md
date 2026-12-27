@@ -47,7 +47,7 @@ Wide gowns are bent by `giveWay` and `drape` in FinestFashion.java. Close gowns 
 
 `modern.py` is the workroom of the collection: `Sheath`, `Profile` and `Trained` surfaces, `cloth()` for weaves at true size, `hang`, `gathered`, `drape_`, `ruffled`, `openwork`, `pumps`, `knotbow`, `wirebow`, pearls, chains, veils and bouquets. `suits.py`, `soiree.py` and `bridal.py` are the outfits. `finish.py` is dressmaker's work for every outfit, `renewal.py` sews new pieces onto the two oldest gowns.
 
-The recipes in `outfits/ad1` are written by `library/collection.py`. Change them there. A recipe with a character holds 11 materials, one without holds 16. The budget is 80,000 quads for the worst state.
+The recipes in `outfits/ad1` are written by `asset-library/unintegrated/creation-engine/collection.py`. Change them there. A recipe with a character holds 11 materials, one without holds 16. The budget is 80,000 quads for the worst state.
 
 * What lies under another layer has to lie lower than the hollows of that layer, not only lower than its crests.
 * Folds have steep sides. `Gown.lined` runs the lining behind the lowest fold near by.
@@ -94,11 +94,11 @@ The recipes in `outfits/ad1` are written by `library/collection.py`. Change them
 
 ## The frozen reference
 
-`python library/wardrobe.py test` draws 55 poses of the first two gowns with the old JAR and with today's code. Every corner has to be the same to the last bit, apart from one run as long as both shoes, because 2.1 stands and walks anew, and since 2.1.1 the fan and the fingers that close round it. A hundredth of a pixel counts as the same place, because the turning wrist rounds the last digit differently. In a crouch the old JAR had no shoes at all. A change that touches anything else in these poses is a mistake.
+`python asset-library/engine/other-engine/wardrobe.py test` draws 55 poses of the first two gowns with the old JAR and with today's code. Every corner has to be the same to the last bit, apart from one run as long as both shoes, because 2.1 stands and walks anew, and since 2.1.1 the fan and the fingers that close round it. A hundredth of a pixel counts as the same place, because the turning wrist rounds the last digit differently. In a crouch the old JAR had no shoes at all. A change that touches anything else in these poses is a mistake.
 
 ## Speed
 
-* Java compiles no method of more than 8000 bytes of bytecode. Such a method stays interpreted, about ten times slower, without any message. `Dress.pose` had grown to 8775 bytes and one gown took 30 ms a frame. `library/bytecode.py` looks at all methods in every build and stops it above 7500. `python library/bytecode.py some.jar` lists the longest.
+* Java compiles no method of more than 8000 bytes of bytecode. Such a method stays interpreted, about ten times slower, without any message. `Dress.pose` had grown to 8775 bytes and one gown took 30 ms a frame. `asset-library/engine/compatibility-engine/bytecode.py` looks at all methods in every build and stops it above 7500. `python asset-library/engine/compatibility-engine/bytecode.py some.jar` lists the longest.
 * Panels are bent on several cores, each by its own copy of `Dress` from `hand`. Anything a panel writes to while it bends has to be cloned there. An array that two of them share shows as long grey splinters that change from frame to frame. Long cloth is cut into parts of about 1800 points (`PIECE`), otherwise all wait for the largest panel.
 * On a horse or a chair the direction of the cloth comes from three evaluations of `drape`, not five.
 * Measure with a quiet machine. The first seconds after a change of outfit are slower.

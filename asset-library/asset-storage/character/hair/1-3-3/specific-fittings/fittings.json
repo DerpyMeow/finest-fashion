@@ -1,0 +1,18 @@
+{
+ "asset": "1-3-3",
+ "rules": [],
+ "panels": [
+  {
+   "panel": "crown",
+   "without": ["headwear"]
+  },
+  {
+   "panel": "cape_waves",
+   "with": ["stole"]
+  },
+  {
+   "panel": "indoor_waves",
+   "without": ["stole"]
+  }
+ ]
+}

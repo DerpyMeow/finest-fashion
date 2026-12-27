@@ -1,0 +1,55 @@
+{
+ "id": "5-4-2-1",
+ "name": "Rose Sash Tails",
+ "type": "drapery",
+ "place": "drapery",
+ "origin": {
+  "outfit": "Rose Princess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "tails",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 0.829999983,
+    "stiffness": 0.234999999,
+    "drag": 0.550000012,
+    "flex": 0.889999986,
+    "flutter": 0.689999998,
+    "start": 9.800000191,
+    "end": 20.5
+   },
+   "vertices": 1460,
+   "faces": 1200
+  }
+ ],
+ "cloths": [
+  {
+   "name": "ribbon",
+   "file": "5-4-2-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [4, "ribbon", "df8f8a", "ee9994"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "5-4-2-1_lining.png",
+   "fabric": "s",
+   "colors": [
+    [5, "lining", "c97776", "d6807f"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "5-4-2-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [8, "gold", "c1a16f", "ffeca3"]
+   ]
+  }
+ ]
+}

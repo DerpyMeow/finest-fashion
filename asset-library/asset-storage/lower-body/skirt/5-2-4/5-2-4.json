@@ -1,0 +1,48 @@
+{
+ "id": "5-2-4",
+ "name": "Grand Crimson Satin Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Crimson Noblewoman",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "skirt_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.19,
+    "drag": 0.57,
+    "flex": 1.0,
+    "flutter": 0.65,
+    "start": 9.6,
+    "end": 23.4
+   },
+   "vertices": 4536,
+   "faces": 3744
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "5-2-4_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [4, "velvet", "471828", "541c30"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "5-2-4_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [15, "ribbon", "7a243f", "9f425b"]
+   ]
+  }
+ ]
+}

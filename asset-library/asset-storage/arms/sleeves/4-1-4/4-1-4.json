@@ -1,0 +1,88 @@
+{
+ "id": "4-1-4",
+ "name": "Slate Blue Winter Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Winter Duchess",
+  "form": "bare",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "bare_left",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2443,
+   "faces": 1864
+  },
+  {
+   "name": "bare_right",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2443,
+   "faces": 1864
+  }
+ ],
+ "cloths": [
+  {
+   "name": "brocade",
+   "file": "4-1-4_brocade.png",
+   "fabric": "t",
+   "colors": [
+    [1, "brocade", "6e80a8", "a4b1d1"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "4-1-4_fur.png",
+   "fabric": "u",
+   "colors": [
+    [3, "fur", "f4f1ea", "fffef9"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "4-1-4_silver.png",
+   "fabric": "m",
+   "colors": [
+    [5, "silver", "b1b7c7", "fcfeff"]
+   ]
+  },
+  {
+   "name": "navy",
+   "file": "4-1-4_navy.png",
+   "fabric": "s",
+   "colors": [
+    [7, "navy", "293354", "37436f"]
+   ]
+  },
+  {
+   "name": "skin",
+   "file": "4-1-4_skin.png",
+   "fabric": "k",
+   "colors": [
+    [11, "skin", "fae6de", "ffeee6"]
+   ]
+  }
+ ]
+}

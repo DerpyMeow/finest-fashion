@@ -1,0 +1,48 @@
+{
+ "id": "3-2-7",
+ "name": "Sovereign Fur Collar",
+ "type": "collar",
+ "place": "collar",
+ "origin": {
+  "outfit": "Winter Sovereign",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "collar",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1872,
+   "faces": 1356
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fur",
+   "file": "3-2-7_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "18171b", "38373f"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "3-2-7_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "1d1b20", "2f2d34"]
+   ]
+  }
+ ]
+}

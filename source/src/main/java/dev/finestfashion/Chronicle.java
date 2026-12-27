@@ -16,7 +16,7 @@ final class Chronicle extends SavedData {
         var c=new Chronicle();var all=t.m_128469_("players");
         for(String k:all.m_128431_())try{
             UUID id=UUID.fromString(k);var p=all.m_128469_(k);var b=new StringBuilder();for(int i=0;i<p.m_128451_("parts");i++)b.append(p.m_128461_("t"+i));
-            Trunk trunk=Trunk.parse(b.toString());if(trunk==null)c.foreign.put(id,b.toString());else c.trunks.put(id,trunk);
+            Trunk trunk=Trunk.parse(b.toString());if(trunk==null)c.foreign.put(id,b.toString());else{c.trunks.put(id,trunk);if(!trunk.rested.isEmpty())c.m_77762_();}
         }catch(IllegalArgumentException e){/* No player. */}
         return c;
     }

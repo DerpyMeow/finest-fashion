@@ -182,7 +182,7 @@ final class Body {
     static boolean hosed(Look l){var h=l.piece("hosiery");String kind=h==null||h.from==null?null:h.from,gown=l.source("skirt");return !Look.NONE.equals(kind)&&(kind!=null||!plain(gown)||Couturier.HOSE.containsKey(gown));}
     /** Dark gowns came with dark legs, bright ones with bright legs. The color of the old pair decides. */
     static int hose(Look l){
-        String from=l.source("shoes");if(from==null)from=l.base;var c=kit(from,Composer.whole(from)).hose;
+        String from=l.source("shoes");if(from==null)from=l.mould();var c=kit(from,Composer.whole(from)).hose;
         if(c==null||"lm".indexOf(c.fabric())>=0)return dark(c)?0x2b2426:0xf1e8dc;
         int r=c.color()>>16&255,g=c.color()>>8&255,b=c.color()&255;return max(r,max(g,b))<120?mix(c.color(),0x1c181b,.45f):mix(c.color(),0xf6efe6,.72f);
     }

@@ -1,0 +1,73 @@
+{
+ "id": "6-1-4",
+ "name": "Emerald Capelet",
+ "type": "stole",
+ "place": "stole",
+ "origin": {
+  "outfit": "Emerald Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "version": 1,
+ "panels": [
+  {
+   "name": "capelet",
+   "bone": "capelet",
+   "see_through": true,
+   "motion": {
+    "mass": 0.850000024,
+    "stiffness": 0.209999993,
+    "drag": 0.600000024,
+    "flex": 0.850000024,
+    "flutter": 0.699999988,
+    "start": 0.5,
+    "end": 4.699999809
+   },
+   "vertices": 3200,
+   "faces": 2880
+  },
+  {
+   "name": "capelet_2",
+   "bone": "capelet",
+   "see_through": false,
+   "motion": {
+    "mass": 0.850000024,
+    "stiffness": 0.209999993,
+    "drag": 0.600000024,
+    "flex": 0.850000024,
+    "flutter": 0.699999988,
+    "start": 0.5,
+    "end": 4.699999809
+   },
+   "vertices": 2285,
+   "faces": 1826
+  }
+ ],
+ "cloths": [
+  {
+   "name": "shawl",
+   "file": "6-1-4_shawl.png",
+   "fabric": "t",
+   "colors": [
+    [4, "shawl", "e7ddd5", "f8f0e7"]
+   ]
+  },
+  {
+   "name": "milk",
+   "file": "6-1-4_milk.png",
+   "fabric": "s",
+   "colors": [
+    [8, "milk", "efe5ce", "fffffa"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "6-1-4_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [13, "pearl", "fdfbf4", "ffffff"]
+   ]
+  }
+ ]
+}

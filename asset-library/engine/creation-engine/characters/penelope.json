@@ -1,0 +1,19 @@
+{
+ "replace":["face","head","fringe","hair"],
+ "profiles":{"loose":[0.95,0.155,0.64,1.04,0.82],"sidecurl":[0.88,0.214,0.57,0.71,0.7]},
+ "materials":{
+   "portrait":{"kind":"pe_face","color":"#ffebdc"},
+   "skin":{"kind":"skin","color":"#ffe8dc"},
+   "wine":{"kind":"pe_hair","color":"#902053"},
+   "berry":{"kind":"pe_hair","color":"#c72c70"},
+   "blink":{"kind":"pe_blink","color":"#ffebdc"}
+ },
+ "pieces":[
+  {"id":"face","kind":"penelope","part":"face","bone":"face"},
+  {"id":"head","kind":"penelope","part":"head","bone":"head"},
+  {"id":"bangs","kind":"penelope","part":"bangs","bone":"head"},
+  {"id":"wave","kind":"penelope","part":"wave","bone":"hair","motion":"loose","span":[-3.15,5.7]},
+  {"id":"front","kind":"penelope","part":"front","bone":"fringe","motion":"sidecurl","span":[-2.95,2.15],"require":["hair"]},
+  {"id":"tucked","kind":"penelope","part":"front","short":true,"bone":"fringe","motion":"sidecurl","span":[-2.95,2.15],"exclude":["hair"]}
+ ]
+}

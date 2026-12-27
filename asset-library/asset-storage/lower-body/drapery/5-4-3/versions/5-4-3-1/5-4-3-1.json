@@ -1,0 +1,55 @@
+{
+ "id": "5-4-3-1",
+ "name": "Emerald Cascade",
+ "type": "drapery",
+ "place": "drapery",
+ "origin": {
+  "outfit": "Emerald Heiress",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "cascade",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.059999943,
+    "stiffness": 0.150999993,
+    "drag": 0.644999981,
+    "flex": 1.120000005,
+    "flutter": 0.790000021,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 23616,
+   "faces": 19428
+  }
+ ],
+ "cloths": [
+  {
+   "name": "night",
+   "file": "5-4-3-1_night.png",
+   "fabric": "s",
+   "colors": [
+    [7, "night", "16212e", "222d3c"]
+   ]
+  },
+  {
+   "name": "ink",
+   "file": "5-4-3-1_ink.png",
+   "fabric": "s",
+   "colors": [
+    [10, "ink", "16121e", "221e2c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "5-4-3-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [11, "gold", "c49f5f", "ffe88b"]
+   ]
+  }
+ ]
+}

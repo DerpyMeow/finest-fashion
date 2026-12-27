@@ -1,0 +1,152 @@
+{
+ "id": "4-1-12",
+ "name": "Puffed Taffeta Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "The Rose Couturière",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_shoulder",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_arm",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4535,
+   "faces": 4196
+  },
+  {
+   "name": "right_shoulder",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_arm",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4535,
+   "faces": 4196
+  }
+ ],
+ "cloths": [
+  {
+   "name": "corset",
+   "file": "4-1-12_corset.png",
+   "fabric": "s",
+   "colors": [
+    [1, "corset", "d3a6b3", "e9e4e8"]
+   ]
+  },
+  {
+   "name": "skin",
+   "file": "4-1-12_skin.png",
+   "fabric": "k",
+   "colors": [
+    [3, "skin", "fee8de", "ffefe5"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "4-1-12_silver.png",
+   "fabric": "m",
+   "colors": [
+    [8, "silver", "bcbbc4", "ffffff"]
+   ]
+  },
+  {
+   "name": "cloth",
+   "file": "4-1-12_cloth.png",
+   "fabric": "s",
+   "colors": [
+    [12, "cloth", "c995a4", "f8d8de"]
+   ]
+  },
+  {
+   "name": "vine",
+   "file": "4-1-12_vine.png",
+   "fabric": "m",
+   "colors": [
+    [13, "vine", "bcb8c1", "f6f4f9"]
+   ]
+  }
+ ]
+}

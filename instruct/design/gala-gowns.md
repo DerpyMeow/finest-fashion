@@ -1,6 +1,6 @@
 # Gala gowns (TO1)
 
-Three gowns share one workroom, `library/generators/atelier.py`. No earlier outfit imports it, so it may change without old look comparisons. `sapphire.py`, `porcelain.py` and `rosempress.py` own the garments, `faces.py` the two new portraits, `gala.py` the painted panels.
+Three gowns share one workroom, `asset-library/engine/creation-engine/generators/atelier.py`. No earlier outfit imports it, so it may change without old look comparisons. `sapphire.py`, `porcelain.py` and `rosempress.py` own the garments, `faces.py` the two new portraits, `gala.py` the painted panels.
 
 * `Gown(rows, tail, wide, slim)` is a skirt shape. `rows` give half width, front and back depth by height. All layers go through `surface`, so they move together. `land` measures how far a point lies outside the bare gown.
 * `Gown.fall` hangs a gathered length with unequal folds. `lo` and `hi` may be functions of the share fallen, which gives an opening that widens, or a panel that starts narrow at a bow knot. Raise `rise` when another drape lies on top, or fold crests poke through its lower edge.

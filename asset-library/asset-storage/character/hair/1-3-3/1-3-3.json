@@ -1,0 +1,121 @@
+{
+ "id": "1-3-3",
+ "name": "Golden Winter Waves",
+ "type": "hair",
+ "place": "hair",
+ "origin": {
+  "outfit": "Winter Duchess",
+  "form": "style1",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "parting",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8354,
+   "faces": 7183
+  },
+  {
+   "name": "crown",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1440,
+   "faces": 1197,
+   "worn": {
+    "without": ["headwear"]
+   }
+  },
+  {
+   "name": "forelocks",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.899999976,
+    "stiffness": 0.200000003,
+    "drag": 0.610000014,
+    "flex": 0.829999983,
+    "flutter": 0.75,
+    "start": -2.5,
+    "end": 2.400000095
+   },
+   "vertices": 1296,
+   "faces": 1120
+  },
+  {
+   "name": "cape_waves",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.207000002,
+    "drag": 0.629999995,
+    "flex": 0.879999995,
+    "flutter": 0.689999998,
+    "start": -4.300000191,
+    "end": 5.800000191
+   },
+   "vertices": 7672,
+   "faces": 6669,
+   "worn": {
+    "with": ["stole"]
+   }
+  },
+  {
+   "name": "indoor_waves",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.207000002,
+    "drag": 0.629999995,
+    "flex": 0.879999995,
+    "flutter": 0.689999998,
+    "start": -4.300000191,
+    "end": 5.800000191
+   },
+   "vertices": 5202,
+   "faces": 4480,
+   "worn": {
+    "without": ["stole"]
+   }
+  }
+ ],
+ "cloths": [
+  {
+   "name": "flax",
+   "file": "1-3-3_flax.png",
+   "fabric": "h",
+   "colors": [
+    [9, "flax", "e5c99c", "feeabd"]
+   ]
+  },
+  {
+   "name": "honey",
+   "file": "1-3-3_honey.png",
+   "fabric": "h",
+   "colors": [
+    [10, "honey", "d9b583", "eecd9a"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "id": "3-1-1-1",
+ "name": "Violet Laced Court Bodice",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "Violet Aristocrat",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3693,
+   "faces": 2407
+  },
+  {
+   "name": "violet_back",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.189999998,
+    "drag": 0.569999993,
+    "flex": 1.0,
+    "flutter": 0.649999976,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 2658,
+   "faces": 1958
+  },
+  {
+   "name": "violet_front",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.189999998,
+    "drag": 0.569999993,
+    "flex": 1.0,
+    "flutter": 0.649999976,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 982,
+   "faces": 716
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-1-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fbe0d1", "ffe9db"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "3-1-1-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [4, "lining", "513047", "6d4c54"]
+   ]
+  },
+  {
+   "name": "trim",
+   "file": "3-1-1-1_trim.png",
+   "fabric": "t",
+   "colors": [
+    [6, "trim", "f7e3cf", "fff3e4"]
+   ]
+  },
+  {
+   "name": "trim_light",
+   "file": "3-1-1-1_trim_light.png",
+   "fabric": "t",
+   "colors": [
+    [7, "trim_light", "b89bb2", "dac2d0"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "3-1-1-1_silver.png",
+   "fabric": "m",
+   "colors": [
+    [8, "silver", "d4ad7c", "fbe9c8"]
+   ]
+  },
+  {
+   "name": "pearls",
+   "file": "3-1-1-1_pearls.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearls", "eed7c1", "fffbef"]
+   ]
+  },
+  {
+   "name": "gems",
+   "file": "3-1-1-1_gems.png",
+   "fabric": "g",
+   "colors": [
+    [10, "gems", "455e7f", "9dabba"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "3-1-1-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [11, "velvet", "493437", "b49770"]
+   ]
+  }
+ ]
+}

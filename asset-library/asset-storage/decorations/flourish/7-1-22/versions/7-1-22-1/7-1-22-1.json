@@ -1,0 +1,85 @@
+{
+ "id": "7-1-22-1",
+ "name": "Grand Sovereign Hem Trimming",
+ "type": "flourish",
+ "place": "flourish",
+ "origin": {
+  "outfit": "Winter Sovereign",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "trimming_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 6143,
+   "faces": 4636
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wool",
+   "file": "7-1-22-1_wool.png",
+   "fabric": ".",
+   "colors": [
+    [4, "wool", "222128", "565563"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "7-1-22-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "18171b", "38373f"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "7-1-22-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "1d1b20", "2f2d34"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "7-1-22-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [9, "velvet", "1a191f", "45434c"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "7-1-22-1_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "18171b", "2a292f"],
+    [101, "cloth", "731020", "b33b4f"],
+    [102, "cloth", "16151a", "3b3a44"],
+    [103, "cloth", "751121", "b53d51"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "7-1-22-1_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "5c5a62", "aaa8b2"],
+    [101, "gem", "991328", "e66c7d"],
+    [102, "plate", "4b4951", "96949e"],
+    [103, "cloth", "751121", "b53d51"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": "7-1-6-1",
+ "name": "Grand White Flower Bouquets",
+ "type": "flourish",
+ "place": "flourish",
+ "origin": {
+  "outfit": "Porcelain Duchess",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "flowers_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 6102,
+   "faces": 3308
+  }
+ ],
+ "cloths": [
+  {
+   "name": "petals",
+   "file": "7-1-6-1_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "b8bfab", "fdfdfa"],
+    [101, "petal", "26282f", "4e4e5a"],
+    [102, "petal", "27292f", "4f4f5c"],
+    [103, "petal", "27292f", "4f4f5c"]
+   ]
+  },
+  {
+   "name": "darks",
+   "file": "7-1-6-1_darks.png",
+   "fabric": "slmg",
+   "colors": [
+    [100, "cloth", "23232a", "545562"],
+    [101, "leather", "202128", "35363f"],
+    [102, "plate", "55575f", "a9acb4"],
+    [103, "gem", "daca92", "fff5c4"]
+   ]
+  }
+ ]
+}

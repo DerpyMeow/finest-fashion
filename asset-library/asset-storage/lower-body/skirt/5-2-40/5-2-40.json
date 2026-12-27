@@ -1,0 +1,51 @@
+{
+ "id": "5-2-40",
+ "name": "Grand Crimson-Lined Coat Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Winter Sovereign",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "skirt_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 4211,
+   "faces": 3740
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wool",
+   "file": "5-2-40_wool.png",
+   "fabric": ".",
+   "colors": [
+    [4, "wool", "222128", "565563"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-40_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "18171b", "2a292f"],
+    [101, "cloth", "731020", "b33b4f"],
+    [102, "cloth", "16151a", "3b3a44"],
+    [103, "cloth", "751121", "b53d51"]
+   ]
+  }
+ ]
+}

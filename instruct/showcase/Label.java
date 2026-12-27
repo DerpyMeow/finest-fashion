@@ -8,7 +8,7 @@ import javax.imageio.ImageIO;
 
 /**
  * Label.java list.txt : writes names on photos and draws the captions of the film. Every line has tabs between
- * photo, raw file, width, height, out.png, title, person, view, count      or
+ * photo, raw file, width, height, out.png or out.jpg, title, person, view, count      or
  * card, out.png, width, height, title, person, count
  */
 public class Label{
@@ -26,10 +26,13 @@ public class Label{
   text(g,shape(g,person,font(0,32*k),e+132*k,H-48*k,false),GOLD);text(g,shape(g,right,font(0,40*k),W-e,H-104*k,true),CREAM);
   if(!count.isBlank())text(g,shape(g,count,font(0,30*k),W-e,H-48*k,true),GOLD);g.dispose();
  }
+ /** The pictures of the asset library lie in Git, so they are JPEG files of high quality. */
+ static void jpeg(BufferedImage b,String file)throws java.io.IOException{var w=ImageIO.getImageWritersByFormatName("jpeg").next();var q=w.getDefaultWriteParam();q.setCompressionMode(javax.imageio.ImageWriteParam.MODE_EXPLICIT);q.setCompressionQuality(.92f);
+  Files.deleteIfExists(Path.of(file));try(var o=ImageIO.createImageOutputStream(Path.of(file).toFile())){w.setOutput(o);w.write(null,new javax.imageio.IIOImage(b,null,null),q);}w.dispose();}
  static void one(String l){try{String[] a=l.split("\t",-1);int W=Integer.parseInt(a[2]),H=Integer.parseInt(a[3]);
   if(a[0].equals("photo")){byte[] p=Files.readAllBytes(Path.of(a[1]));var b=new BufferedImage(W,H,BufferedImage.TYPE_INT_RGB);int[] q=new int[W*H];
    for(int y=0;y<H;y++)for(int x=0;x<W;x++){int i=((H-1-y)*W+x)*4;q[y*W+x]=(p[i]&255)<<16|(p[i+1]&255)<<8|p[i+2]&255;}
-   b.setRGB(0,0,W,H,q,0,W);caption(b,W/1728f,a[5],a[6],a[7],a[8],205);ImageIO.write(b,"png",Path.of(a[4]).toFile());}
+   b.setRGB(0,0,W,H,q,0,W);caption(b,W/1728f,a[5],a[6],a[7],a[8],205);if(a[4].endsWith(".jpg"))jpeg(b,a[4]);else ImageIO.write(b,"png",Path.of(a[4]).toFile());}
   else{var b=new BufferedImage(W,H,BufferedImage.TYPE_INT_ARGB);caption(b,.82f*W/1920,a[4],a[5],"Finest Fashion",a[6],190);ImageIO.write(b,"png",Path.of(a[1]).toFile());}
  }catch(Exception e){throw new RuntimeException(l,e);}}
  public static void main(String[] a)throws Exception{ImageIO.setUseCache(false);Files.readAllLines(Path.of(a[0]),StandardCharsets.UTF_8).parallelStream().filter(l->!l.isBlank()).forEach(Label::one);}

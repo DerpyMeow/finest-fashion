@@ -1,0 +1,55 @@
+{
+ "id": "3-3-7",
+ "name": "Reverie Pearl Necklace",
+ "type": "necklace",
+ "place": "necklace",
+ "origin": {
+  "outfit": "Porcelain Reverie",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "version": 1,
+ "panels": [
+  {
+   "name": "necklace",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1356,
+   "faces": 839
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "3-3-7_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "c3c7d1", "eff1f6"],
+    [101, "gem", "e5e1da", "ffffff"],
+    [102, "gem", "789ecc", "c8e0fc"],
+    [103, "gem", "789ecc", "c8e0fc"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "3-3-7_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "bbbaa0", "fefbf0"],
+    [101, "petal", "879d9d", "ccdef3"],
+    [102, "petal", "b9aa9d", "fce7e1"],
+    [103, "petal", "b6a99b", "fbe6e0"]
+   ]
+  }
+ ]
+}

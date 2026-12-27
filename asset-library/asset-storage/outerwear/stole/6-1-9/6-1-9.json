@@ -1,0 +1,52 @@
+{
+ "id": "6-1-9",
+ "name": "Reverie Lace Stole",
+ "type": "stole",
+ "place": "stole",
+ "origin": {
+  "outfit": "Porcelain Reverie",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "version": 1,
+ "panels": [
+  {
+   "name": "stole",
+   "bone": "capelet",
+   "see_through": false,
+   "motion": {
+    "mass": 0.850000024,
+    "stiffness": 0.209999993,
+    "drag": 0.600000024,
+    "flex": 0.850000024,
+    "flutter": 0.550000012,
+    "start": 0.5,
+    "end": 5.5
+   },
+   "vertices": 2092,
+   "faces": 1752
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wrap",
+   "file": "6-1-9_wrap.png",
+   "fabric": ".",
+   "colors": [
+    [6, "wrap", "d5cfc6", "fffdf6"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "6-1-9_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "c3c7d1", "eff1f6"],
+    [101, "gem", "e5e1da", "ffffff"],
+    [102, "gem", "789ecc", "c8e0fc"],
+    [103, "gem", "789ecc", "c8e0fc"]
+   ]
+  }
+ ]
+}

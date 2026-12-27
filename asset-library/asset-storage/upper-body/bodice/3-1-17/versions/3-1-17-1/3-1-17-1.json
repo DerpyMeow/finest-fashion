@@ -1,0 +1,82 @@
+{
+ "id": "3-1-17-1",
+ "name": "Blue-Black Silk Bodice",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "Rosewood Mourning",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4436,
+   "faces": 3772
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-17-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "ink",
+   "file": "3-1-17-1_ink.png",
+   "fabric": "s",
+   "colors": [
+    [4, "ink", "232937", "656e84"]
+   ]
+  },
+  {
+   "name": "briar",
+   "file": "3-1-17-1_briar.png",
+   "fabric": ".",
+   "colors": [
+    [8, "briar", "715f5b", "c99299"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-17-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "8a7a63", "c7b798"],
+    [101, "gem", "742235", "c87c8a"],
+    [102, "gem", "742235", "c97c8a"],
+    [103, "gem", "742235", "c87c8a"]
+   ]
+  }
+ ]
+}

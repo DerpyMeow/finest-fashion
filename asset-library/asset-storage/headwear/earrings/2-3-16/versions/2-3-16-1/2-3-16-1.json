@@ -1,0 +1,43 @@
+{
+ "id": "2-3-16-1",
+ "name": "Sovereign Ruby Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "Winter Sovereign",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 580,
+   "faces": 198
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-16-1_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "5c5a62", "aaa8b2"],
+    [101, "gem", "991328", "e66c7d"],
+    [102, "plate", "4b4951", "96949e"],
+    [103, "cloth", "751121", "b53d51"]
+   ]
+  }
+ ]
+}

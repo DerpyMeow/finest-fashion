@@ -1,0 +1,43 @@
+{
+ "outfit": "celestial",
+ "recipe": "outfits/pv2/celestial.json",
+ "character": "penelope",
+ "tile": 512,
+ "grid": false,
+ "pieces": [
+  {
+   "id": "falls",
+   "kind": "celestial",
+   "part": "skirt",
+   "bone": "overskirt",
+   "tier": 3,
+   "train": 0,
+   "effect": "none",
+   "stars": false,
+   "motion": "curl",
+   "exclude": ["grand"]
+  }
+ ],
+ "materials": {
+  "cosmos": {
+   "kind": "sky_cosmos",
+   "color": "#121426"
+  },
+  "midnight": {
+   "kind": "sky_midnight",
+   "color": "#10101f"
+  },
+  "lining": {
+   "kind": "sky_lining",
+   "color": "#b6b4dd"
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.04, 0.82],
+  "sidecurl": [0.88, 0.214, 0.57, 0.71, 0.7],
+  "foundation": [1.2, 0.215, 0.595, 0.88, 0.43],
+  "flounce": [0.98, 0.188, 0.61, 0.98, 0.63],
+  "silkfall": [0.97, 0.163, 0.64, 1.05, 0.86],
+  "curl": [0.93, 0.144, 0.65, 1.08, 0.95]
+ }
+}

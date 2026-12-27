@@ -1,0 +1,114 @@
+{
+ "id": "4-1-27-1",
+ "name": "Off-Shoulder White Fur",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "The Ermine Soirée",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2340,
+   "faces": 1638
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2337,
+   "faces": 1638
+  },
+  {
+   "name": "left_bare",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1113,
+   "faces": 952
+  },
+  {
+   "name": "right_bare",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1113,
+   "faces": 952
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-27-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fae0d2", "ffe8da"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "4-1-27-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [4, "fur", "f3ede4", "faf8f4"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "4-1-27-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [5, "tuft", "f5f0e7", "f8f5f0"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "4-1-27-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "e9e0d1", "fffdf5"],
+    [101, "cloth", "e5cab8", "fce9db"],
+    [102, "cloth", "eae3d6", "fffefc"],
+    [103, "cloth", "ece5d8", "fffffc"]
+   ]
+  }
+ ]
+}

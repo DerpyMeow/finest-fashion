@@ -1,0 +1,48 @@
+{
+ "outfit": "woodland",
+ "recipe": "outfits/cw1/woodland.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "under_day",
+   "kind": "winterwear",
+   "part": "under",
+   "bone": "skirt",
+   "first": "woodland",
+   "grand": 0,
+   "exclude": ["grand"],
+   "motion": "heavy",
+   "span": [9.8, 23.7]
+  },
+  {
+   "id": "petticoat_day",
+   "kind": "winterwear",
+   "part": "petticoat",
+   "bone": "skirt",
+   "first": "woodland",
+   "grand": 0,
+   "exclude": ["grand"],
+   "motion": "heavy",
+   "span": [9.8, 23.7]
+  }
+ ],
+ "materials": {
+  "inner": {
+   "kind": "nd_pinstripe",
+   "color": "#b98352",
+   "deep": "#6f4526",
+   "lit": "#e0b288",
+   "accent": "#6b4428",
+   "count": 22
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.0, 0.7],
+  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6],
+  "guipure": [0.85, 0.21, 0.6, 0.85, 0.55],
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34],
+  "ribbonfall": [1.1, 0.19, 0.62, 0.9, 0.4],
+  "heavy": [1.62, 0.25, 0.66, 0.62, 0.16]
+ }
+}

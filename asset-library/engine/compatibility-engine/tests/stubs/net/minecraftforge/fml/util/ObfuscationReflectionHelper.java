@@ -1,0 +1,1 @@
+package net.minecraftforge.fml.util; @SuppressWarnings("unchecked") public class ObfuscationReflectionHelper {public static <T,E> T getPrivateValue(Class<? super E> c,E o,String n){return (T)new java.util.ArrayList<Object>();}}

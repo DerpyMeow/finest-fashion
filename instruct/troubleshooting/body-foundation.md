@@ -6,4 +6,4 @@ core.seal(mesh, columns, height, rings) closes the open first ring of a lathe wi
 
 All six outfits now have closed necks. The shoulder pinholes on Celestial, Rose, Winter and Crimson are closed too. Violet and Emerald shoulders were already covered. Call seal on the neck and any open shoulder in new outfits.
 
-Violet and Crimson are fixed meshes. library/foundation.py appends their closures to the frozen VV1.4 meshes and writes vespers.bin and crimson.bin into source/src/main/resources. Do not edit those two files by hand. Rerun the script after changing seal. wardrobe.py checks that every frozen vertex and face is still in place, and compares motion using the frozen meshes themselves.
+Violet and Crimson are fixed meshes. asset-library/engine/creation-engine/foundation.py appends their closures to the frozen VV1.4 meshes and writes vespers.bin and crimson.bin into source/src/main/resources. Do not edit those two files by hand. Rerun the script after changing seal. wardrobe.py checks that every frozen vertex and face is still in place, and compares motion using the frozen meshes themselves.

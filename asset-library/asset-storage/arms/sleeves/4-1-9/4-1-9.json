@@ -1,0 +1,96 @@
+{
+ "id": "4-1-9",
+ "name": "Cream Short Sleeves with Gloves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Emerald Heiress",
+  "form": "gloved",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "satin_l",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3681,
+   "faces": 3009
+  },
+  {
+   "name": "satin_r",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3681,
+   "faces": 3009
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-9_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee8dc", "ffefe3"]
+   ]
+  },
+  {
+   "name": "milk",
+   "file": "4-1-9_milk.png",
+   "fabric": "s",
+   "colors": [
+    [8, "milk", "efe5ce", "fffffa"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "4-1-9_lace.png",
+   "fabric": ".",
+   "colors": [
+    [9, "lace", "f0e6dd", "fffef6"]
+   ]
+  },
+  {
+   "name": "ink",
+   "file": "4-1-9_ink.png",
+   "fabric": "s",
+   "colors": [
+    [10, "ink", "16121e", "221e2c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "4-1-9_gold.png",
+   "fabric": "m",
+   "colors": [
+    [11, "gold", "c49f5f", "ffe88b"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "4-1-9_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [13, "pearl", "fdfbf4", "ffffff"]
+   ]
+  }
+ ]
+}

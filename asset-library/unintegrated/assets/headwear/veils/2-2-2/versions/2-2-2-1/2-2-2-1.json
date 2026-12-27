@@ -1,0 +1,78 @@
+{
+ "id": "2-2-2-1",
+ "name": "Tiered Chapel Veil",
+ "type": "veils",
+ "place": "veil",
+ "origin": {
+  "outfit": "The Chapel Satin",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "panels": [
+  {
+   "name": "veil",
+   "bone": "hair",
+   "see_through": true,
+   "motion": {
+    "mass": 0.550000012,
+    "stiffness": 0.100000001,
+    "drag": 0.660000026,
+    "flex": 1.200000048,
+    "flutter": 0.899999976,
+    "start": -7.5,
+    "end": 10.5
+   },
+   "vertices": 3234,
+   "faces": 3040
+  },
+  {
+   "name": "veil_2",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.550000012,
+    "stiffness": 0.100000001,
+    "drag": 0.660000026,
+    "flex": 1.200000048,
+    "flutter": 0.899999976,
+    "start": -7.5,
+    "end": 10.5
+   },
+   "vertices": 1645,
+   "faces": 1240
+  }
+ ],
+ "cloths": [
+  {
+   "name": "tulle",
+   "file": "2-2-2-1_tulle.png",
+   "fabric": "o",
+   "colors": [
+    [5, "tulle", "fdeade", "fffffc"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "2-2-2-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "e5ded2", "fefcf6"],
+    [101, "cloth", "ece6db", "fffefc"],
+    [102, "cloth", "e8e1d7", "fffefc"],
+    [103, "cloth", "ede6db", "fffffd"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-2-2-1_trims.png",
+   "fabric": "gmgl",
+   "colors": [
+    [100, "gem", "e7dfd5", "ffffff"],
+    [101, "plate", "c5c8d1", "f5f6f7"],
+    [102, "gem", "d4dce8", "ffffff"],
+    [103, "leather", "846548", "9c7857"]
+   ]
+  }
+ ]
+}

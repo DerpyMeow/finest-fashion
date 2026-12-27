@@ -1,0 +1,79 @@
+{
+ "id": "1-3-1-1",
+ "name": "Golden Long Curls",
+ "type": "hair",
+ "place": "hair",
+ "origin": {
+  "outfit": "Rose Princess",
+  "form": "style1",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "fringe",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 11714,
+   "faces": 10039
+  },
+  {
+   "name": "curl",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.203999996,
+    "drag": 0.579999983,
+    "flex": 0.879999995,
+    "flutter": 0.680000007,
+    "start": -3.200000048,
+    "end": 2.799999952
+   },
+   "vertices": 1296,
+   "faces": 1120
+  },
+  {
+   "name": "waves",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.203999996,
+    "drag": 0.579999983,
+    "flex": 0.879999995,
+    "flutter": 0.680000007,
+    "start": -3.799999952,
+    "end": 6.400000095
+   },
+   "vertices": 5202,
+   "faces": 4480
+  }
+ ],
+ "cloths": [
+  {
+   "name": "flax",
+   "file": "1-3-1-1_flax.png",
+   "fabric": "h",
+   "colors": [
+    [12, "flax", "e5c99c", "feeabd"]
+   ]
+  },
+  {
+   "name": "honey",
+   "file": "1-3-1-1_honey.png",
+   "fabric": "h",
+   "colors": [
+    [13, "honey", "d9b583", "eecd9a"]
+   ]
+  }
+ ]
+}

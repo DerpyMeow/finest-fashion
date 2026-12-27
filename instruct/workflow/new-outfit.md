@@ -1,12 +1,20 @@
-# From panels to a seventh entry
+# A new outfit
 
-1. Review reference/latest. Record the chapter, front, back, sleeves, jewelry, garment closure and motion evidence. For missing views propose the least conspicuous construction. Label confirmed, inferred and optional details. Ask only questions that change the result. During planning stop here.
-2. On approval reserve the agent's next log. Pick the closest implementation by silhouette and movement. Copy its JSON to a new folder under library/outfits. Use a unique lowercase ID. For a new Penelope look preserve her portrait and choose whether to use court. Leave off the character field for the native Rudbeckia foundation.
-3. Test the copy using wardrobe.py validate. Use existing pattern kinds for simple shapes. For custom pieces, add a Python module with generators yielding (material_name, Mesh) pairs and a parts table. Add a matching branch in generators/build.py make. Register a new material family in materials.atlas only when the existing finishes are insufficient. Keep the original module unchanged. Shared components require old look comparisons.
-4. Draft the base garment with coverage underneath, both length variants, sleeves and boots. Fit hair, then jewelry and accessories. Use complementary require and exclude for replaceable slots. Test all masks. On original H off the native hair can return. For Penelope, follow the profile's exclusive pieces instead. Inspect atlas placement before adding decorative pieces.
-5. From library, run `python wardrobe.py export outfits/your_id/look.json -o build/inspect`. Check the isolated objects, UV and silhouette. The exporter supplies geometry to inspect, not animated skinning. For an in-game candidate include all four existing recipe paths in the same order and append your file. Explicit paths replace the default list.
-6. For a permanent addition extend the default list in wardrobe.py, the inspection name list if needed and the tests. Confirm source/build.py still validates the original prefix. Add a dedicated test and launch it in the production branch of main. Reuse the existing scenario classes for simultaneous toggles. Confirm J wraps to Violet. Update README, component_index ledgers and notes. Raise `Mail.VERSION`, so that no older server replaces the new look. A new entry should not be checked against a frozen file that predates it.
-7. Make the preview for the owner with `python instruct/showcase/showcase.py your_id`, with `--jar` for a candidate. It gives four labeled photos and a 360 film in reference/showcase. Do not send plain screenshots. See [Showcase](../showcase/README.md).
-8. Run the cumulative publisher. Compare with the previous approved artifact. Report controls, results, uncertainty and any remaining live tests. Once approved archive the reference images in a named directory. Preserve original filenames or record a mapping.
+An outfit is a preset made of assets. The way from the reference to the game is described in the asset library:
 
-For refinement limit the scope to the affected pieces. If a user asks to fix bangs, protect all unrelated panel bytes and tile pixels. A changed PNG checksum alone cannot tell which atlas cells changed.
+* [Asset pipeline](../../asset-library/asset-development-pipeline/asset-pipeline.md): one garment, face, hairstyle or accessory
+* [Preset pipeline](../../asset-library/asset-development-pipeline/preset-pipeline.md): the whole outfit
+* [Handoff for ChatGPT](../../asset-library/asset-development-pipeline/handoff-for-chatgpt.md) and the [specification](../../asset-library/asset-development-pipeline/specification-template.md)
+
+What experience adds:
+
+1. Review reference/latest. Record chapter, front, back, sleeves, jewelry, closing and movement. Where a view is missing propose the least conspicuous construction. Label what is seen, inferred and optional. While planning stop here.
+2. Reserve a log when the work is approved.
+3. Begin with the body of the garment: full coverage below, both lengths, sleeves, shoes. Then hair, then jewelry and accessories.
+4. Choose a face and hair by ID. The portraits are shared, so do not change one for a new outfit.
+5. Shared generators serve all outfits. Give a function a parameter whose default is the old behavior, and run `asset.py reproduce all`.
+6. The preview for the owner is made with [the showcase](../showcase/README.md), never with plain screenshots.
+7. Raise `Mail.VERSION` only if the form of the messages between client and server changes. An older version shows a base it doesn't know as the first outfit.
+8. A test should not compare a new outfit with a frozen file that is older than it.
+
+To refine an outfit, open only the assets concerned with `asset.py edit`. Everything else stays byte for byte the same.

@@ -1,0 +1,43 @@
+{
+ "id": "2-3-23-1",
+ "name": "Camellia Pearl Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "The Camellia Tweed",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2070,
+   "faces": 1490
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-23-1_trims.png",
+   "fabric": "mgll",
+   "colors": [
+    [100, "plate", "cfa85a", "f7e3ac"],
+    [101, "gem", "e7dfd5", "ffffff"],
+    [102, "leather", "846548", "9b7857"],
+    [103, "leather", "161319", "2c2931"]
+   ]
+  }
+ ]
+}

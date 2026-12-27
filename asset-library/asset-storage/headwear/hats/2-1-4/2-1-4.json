@@ -1,0 +1,57 @@
+{
+ "id": "2-1-4",
+ "name": "Lacquered Crimson Headpiece",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "The Crimson Empress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "version": 1,
+ "panels": [
+  {
+   "name": "headpiece",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4216,
+   "faces": 3584
+  }
+ ],
+ "cloths": [
+  {
+   "name": "comb",
+   "file": "2-1-4_comb.png",
+   "fabric": "l",
+   "colors": [
+    [11, "comb", "781a21", "be323a"]
+   ]
+  },
+  {
+   "name": "lacquer",
+   "file": "2-1-4_lacquer.png",
+   "fabric": "l",
+   "colors": [
+    [12, "lacquer", "161219", "504652"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "2-1-4_metal.png",
+   "fabric": "m",
+   "colors": [
+    [13, "metal", "5a5860", "b4b1c2"]
+   ]
+  }
+ ]
+}

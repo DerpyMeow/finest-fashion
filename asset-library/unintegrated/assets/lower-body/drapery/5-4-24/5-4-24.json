@@ -1,0 +1,62 @@
+{
+ "id": "5-4-24",
+ "name": "Grand Gathered Taffeta Wings",
+ "type": "drapery",
+ "place": "drapery",
+ "origin": {
+  "outfit": "The Gobelin Column",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "drapery_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 24.899999619
+   },
+   "vertices": 30511,
+   "faces": 28164
+  }
+ ],
+ "cloths": [
+  {
+   "name": "taffeta",
+   "file": "5-4-24_taffeta.png",
+   "fabric": "s",
+   "colors": [
+    [5, "taffeta", "985872", "dfa9bb"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-4-24_cloths.png",
+   "fabric": "sssl",
+   "colors": [
+    [100, "cloth", "824b61", "b67c90"],
+    [101, "cloth", "a57689", "d6adbc"],
+    [102, "cloth", "9b5c75", "d69fb2"],
+    [103, "leather", "55373c", "68454b"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-4-24_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "cfa85a", "f7e3ac"],
+    [101, "gem", "d4e2e4", "ffffff"],
+    [102, "gem", "831e42", "d47697"],
+    [103, "gem", "831e42", "d47697"]
+   ]
+  }
+ ]
+}

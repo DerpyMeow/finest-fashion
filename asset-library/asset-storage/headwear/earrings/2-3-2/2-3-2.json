@@ -1,0 +1,56 @@
+{
+ "id": "2-3-2",
+ "name": "Emerald Drops",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "Emerald Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 554
+  }
+ ],
+ "cloths": [
+  {
+   "name": "jade",
+   "file": "2-3-2_jade.png",
+   "fabric": "v",
+   "colors": [
+    [5, "jade", "115851", "31786a"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "2-3-2_gold.png",
+   "fabric": "m",
+   "colors": [
+    [11, "gold", "c49f5f", "ffe88b"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "2-3-2_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [13, "pearl", "fdfbf4", "ffffff"]
+   ]
+  }
+ ]
+}

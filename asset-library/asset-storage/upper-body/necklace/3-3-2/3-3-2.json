@@ -1,0 +1,41 @@
+{
+ "id": "3-3-2",
+ "name": "Jet Tiered Necklace",
+ "type": "necklace",
+ "place": "necklace",
+ "origin": {
+  "outfit": "The Crimson Empress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "version": 1,
+ "panels": [
+  {
+   "name": "necklace",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4583,
+   "faces": 2752
+  }
+ ],
+ "cloths": [
+  {
+   "name": "metal",
+   "file": "3-3-2_metal.png",
+   "fabric": "m",
+   "colors": [
+    [13, "metal", "5a5860", "b4b1c2"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "5-2-14-1",
+ "name": "Grand Black Pleated Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "The Accused Duchess",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "skirt_long",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.120000005,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.939999998,
+    "flutter": 0.5,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 6536,
+   "faces": 5880
+  }
+ ],
+ "cloths": [
+  {
+   "name": "silk",
+   "file": "5-2-14-1_silk.png",
+   "fabric": "t",
+   "colors": [
+    [4, "silk", "14141a", "25242e"]
+   ]
+  },
+  {
+   "name": "crepe",
+   "file": "5-2-14-1_crepe.png",
+   "fabric": ".",
+   "colors": [
+    [7, "crepe", "1a1a20", "2e2e3a"]
+   ]
+  }
+ ]
+}

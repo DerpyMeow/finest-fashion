@@ -1,0 +1,63 @@
+{
+ "id": "3-3-5",
+ "name": "Black Ribbon Choker",
+ "type": "necklace",
+ "place": "necklace",
+ "origin": {
+  "outfit": "Porcelain Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "version": 1,
+ "panels": [
+  {
+   "name": "choker",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 899,
+   "faces": 548
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lace",
+   "file": "3-3-5_lace.png",
+   "fabric": ".",
+   "colors": [
+    [7, "lace", "dad7d1", "fefefe"]
+   ]
+  },
+  {
+   "name": "darks",
+   "file": "3-3-5_darks.png",
+   "fabric": "slmg",
+   "colors": [
+    [100, "cloth", "23232a", "545562"],
+    [101, "leather", "202128", "35363f"],
+    [102, "plate", "55575f", "a9acb4"],
+    [103, "gem", "daca92", "fff5c4"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-3-5_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "b8c1c2", "f3f5f5"],
+    [101, "gem", "e0ded8", "ffffff"],
+    [102, "gem", "79adc3", "ceecf8"],
+    [103, "gem", "79adc3", "ceecf8"]
+   ]
+  }
+ ]
+}

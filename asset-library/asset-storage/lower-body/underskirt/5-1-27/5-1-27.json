@@ -1,0 +1,56 @@
+{
+ "id": "5-1-27",
+ "name": "Grand Pinstriped Underskirt",
+ "type": "underskirt",
+ "place": "underskirt",
+ "origin": {
+  "outfit": "Woodland Heiress",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "under_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 748,
+   "faces": 640
+  },
+  {
+   "name": "petticoat_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 2050,
+   "faces": 1836
+  }
+ ],
+ "cloths": [
+  {
+   "name": "inner",
+   "file": "5-1-27_inner.png",
+   "fabric": "s",
+   "colors": [
+    [6, "inner", "9e6c43", "dbac81"]
+   ]
+  }
+ ]
+}

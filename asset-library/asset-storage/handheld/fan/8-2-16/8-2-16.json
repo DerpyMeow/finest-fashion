@@ -1,0 +1,78 @@
+{
+ "id": "8-2-16",
+ "name": "Verdant Painted Fan",
+ "type": "fan",
+ "place": "fan",
+ "origin": {
+  "outfit": "Verdant Estate",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 872,
+   "faces": 529
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 156
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fan",
+   "file": "8-2-16_fan.png",
+   "fabric": ".",
+   "colors": [
+    [11, "fan", "cdc8b9", "fbf6eb"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "8-2-16_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "dedad4", "fefbf3"],
+    [101, "cloth", "644023", "9e7347"],
+    [102, "cloth", "3a7652", "85ba95"],
+    [103, "cloth", "3a7652", "85ba95"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "8-2-16_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "b8964e", "e9d498"],
+    [101, "gem", "2d8856", "96d9af"],
+    [102, "gem", "e6e1d7", "ffffff"],
+    [103, "gem", "e6e1d7", "ffffff"]
+   ]
+  }
+ ]
+}

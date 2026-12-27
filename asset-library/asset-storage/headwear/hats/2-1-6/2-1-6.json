@@ -1,0 +1,93 @@
+{
+ "id": "2-1-6",
+ "name": "Plumed Navy Hat",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "Sapphire Aristocrat",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "version": 1,
+ "panels": [
+  {
+   "name": "hat",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7885,
+   "faces": 5628
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "2-1-6_velvet.png",
+   "fabric": "s",
+   "colors": [
+    [4, "velvet", "1a3857", "3c668e"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "2-1-6_lace.png",
+   "fabric": ".",
+   "colors": [
+    [7, "lace", "d8d4ca", "fefcf5"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "2-1-6_cloths.png",
+   "fabric": "sslm",
+   "colors": [
+    [100, "cloth", "dbd6cb", "faf7ee"],
+    [101, "cloth", "2f5a88", "719cc4"],
+    [102, "leather", "1c324d", "2f4966"],
+    [103, "plate", "e8e4d8", "fcfbf9"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-6_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "plate", "b8a16d", "ecdcae"],
+    [101, "gem", "dddad4", "ffffff"],
+    [102, "gem", "2a5b8e", "99bcde"],
+    [103, "cloth", "769fcd", "cde0f4"]
+   ]
+  },
+  {
+   "name": "cuts",
+   "file": "2-1-6_cuts.png",
+   "fabric": "u...",
+   "colors": [
+    [100, "feather", "f0ede7", "fbfaf8"],
+    [101, "trim", "d8c89e", "fff6da"],
+    [102, "trim", "d8c89e", "fff6da"],
+    [103, "trim", "d8c89e", "fff6da"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "2-1-6_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "abae9e", "fdfbf9"],
+    [101, "petal", "3c5f6f", "749dc4"],
+    [102, "petal", "3c6070", "77a0c6"],
+    [103, "petal", "3c6070", "769fc5"]
+   ]
+  }
+ ]
+}

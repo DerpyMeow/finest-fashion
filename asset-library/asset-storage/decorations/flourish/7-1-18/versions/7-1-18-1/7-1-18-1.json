@@ -1,0 +1,66 @@
+{
+ "id": "7-1-18-1",
+ "name": "Grand Brown Fur Hem Trimming",
+ "type": "flourish",
+ "place": "flourish",
+ "origin": {
+  "outfit": "Woodland Heiress",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "trimming_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 7879,
+   "faces": 5937
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wool",
+   "file": "7-1-18-1_wool.png",
+   "fabric": ".",
+   "colors": [
+    [3, "wool", "5a5631", "918c5a"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "7-1-18-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [4, "fur", "6c4831", "977152"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "7-1-18-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [5, "tuft", "734e36", "8a6649"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "7-1-18-1_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "a07c44", "d7b77e"],
+    [101, "gem", "83461d", "d4955d"],
+    [102, "plate", "94652f", "ce9f5f"],
+    [103, "cloth", "865e2f", "c2955a"]
+   ]
+  }
+ ]
+}

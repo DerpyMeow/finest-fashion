@@ -1,0 +1,57 @@
+{
+ "id": "4-2-3",
+ "name": "Sheer Blush Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "origin": {
+  "outfit": "The Rose Couturière",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "gloves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": true,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 565,
+   "faces": 500
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": true,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 565,
+   "faces": 500
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lace",
+   "file": "4-2-3_lace.png",
+   "fabric": "o",
+   "colors": [
+    [11, "lace", "e8ded9", "f6f1ee"]
+   ]
+  }
+ ]
+}

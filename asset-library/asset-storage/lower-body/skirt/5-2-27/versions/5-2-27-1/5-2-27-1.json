@@ -1,0 +1,47 @@
+{
+ "id": "5-2-27-1",
+ "name": "Black Ruffled Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Midnight Rosarium",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "ruffles_day",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 3836,
+   "faces": 3215
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lace",
+   "file": "5-2-27-1_lace.png",
+   "fabric": ".",
+   "colors": [
+    [8, "lace", "1f1f26", "4c4b56"]
+   ]
+  },
+  {
+   "name": "jet",
+   "file": "5-2-27-1_jet.png",
+   "fabric": "s",
+   "colors": [
+    [11, "jet", "1e1e26", "4a4a58"]
+   ]
+  }
+ ]
+}

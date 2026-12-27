@@ -1,0 +1,151 @@
+{
+ "id": "4-1-24-1",
+ "name": "Silver-Embroidered Coat Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Sapphire Frost",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "left_shoulder",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_bare",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1951,
+   "faces": 1548
+  },
+  {
+   "name": "right_shoulder",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_bare",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 507,
+   "faces": 444
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1951,
+   "faces": 1548
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-24-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "wool",
+   "file": "4-1-24-1_wool.png",
+   "fabric": ".",
+   "colors": [
+    [4, "wool", "1e2f55", "506b9d"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "4-1-24-1_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "e1d8c8", "f4eee1"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "4-1-24-1_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "e5dccc", "efe7da"]
+   ]
+  },
+  {
+   "name": "embroidery",
+   "file": "4-1-24-1_embroidery.png",
+   "fabric": ".",
+   "colors": [
+    [10, "embroidery", "8898b3", "dce8f8"]
+   ]
+  }
+ ]
+}

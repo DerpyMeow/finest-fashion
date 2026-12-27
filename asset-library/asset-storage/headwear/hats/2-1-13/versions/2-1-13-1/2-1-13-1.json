@@ -1,0 +1,89 @@
+{
+ "id": "2-1-13-1",
+ "name": "Rose-Lined Wide Bonnet",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "Rosewood Mourning",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "panels": [
+  {
+   "name": "bonnet",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6421,
+   "faces": 4770
+  },
+  {
+   "name": "bonnet_ties",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -3.5,
+    "end": 7.5
+   },
+   "vertices": 960,
+   "faces": 736
+  }
+ ],
+ "cloths": [
+  {
+   "name": "rose",
+   "file": "2-1-13-1_rose.png",
+   "fabric": "s",
+   "colors": [
+    [5, "rose", "b7858b", "e3bcbf"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "2-1-13-1_cloths.png",
+   "fabric": "slvv",
+   "colors": [
+    [100, "cloth", "181b24", "444a5b"],
+    [101, "leather", "c0b5ab", "ddd1c6"],
+    [102, "velvet", "212533", "4d576c"],
+    [103, "velvet", "212633", "4d576c"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-13-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "8a7a63", "c7b798"],
+    [101, "gem", "742235", "c87c8a"],
+    [102, "gem", "742235", "c97c8a"],
+    [103, "gem", "742235", "c87c8a"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "2-1-13-1_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "5c4850", "ddb2b5"],
+    [101, "petal", "372f38", "a26a75"],
+    [102, "petal", "3a3039", "a46c76"],
+    [103, "petal", "372f38", "a46b76"]
+   ]
+  }
+ ]
+}

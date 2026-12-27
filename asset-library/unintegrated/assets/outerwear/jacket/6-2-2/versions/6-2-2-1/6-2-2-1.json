@@ -1,0 +1,102 @@
+{
+ "id": "6-2-2-1",
+ "name": "Embroidered Olive Jacket",
+ "type": "jacket",
+ "place": "jacket",
+ "origin": {
+  "outfit": "The Olive Promenade",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "panels": [
+  {
+   "name": "jacket",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 14076,
+   "faces": 10936
+  },
+  {
+   "name": "left_jacket",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4942,
+   "faces": 3476
+  },
+  {
+   "name": "right_jacket",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4942,
+   "faces": 3476
+  }
+ ],
+ "cloths": [
+  {
+   "name": "twill",
+   "file": "6-2-2-1_twill.png",
+   "fabric": "s",
+   "colors": [
+    [4, "twill", "54502d", "857f53"]
+   ]
+  },
+  {
+   "name": "chiffon",
+   "file": "6-2-2-1_chiffon.png",
+   "fabric": "s",
+   "colors": [
+    [6, "chiffon", "e8dac0", "fef9eb"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "6-2-2-1_cloths.png",
+   "fabric": "sssl",
+   "colors": [
+    [100, "cloth", "494627", "6f6c45"],
+    [101, "cloth", "ddccaa", "faeed4"],
+    [102, "cloth", "39381e", "716d46"],
+    [103, "leather", "65462e", "79563a"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "6-2-2-1_trims.png",
+   "fabric": "mg..",
+   "colors": [
+    [100, "plate", "cfa85a", "f7e3ac"],
+    [101, "gem", "e7dfd5", "ffffff"],
+    [102, "petal", "a7854b", "f8e5b5"],
+    [103, "petal", "8a6b36", "dbbc7d"]
+   ]
+  }
+ ]
+}

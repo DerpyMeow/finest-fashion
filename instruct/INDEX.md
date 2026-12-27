@@ -6,8 +6,9 @@ Read [current state](history/current-state.md) first. Choose a task below. Paths
 |---|---|
 | First local build | [First session](workflow/first-session.md), [build ownership](../source/README.md) |
 | Understand why a choice was made | [Design history](history/ideation-and-decisions.md), [preferences](history/preferences.md), [excerpts](../other/conversation-archive/selection.md) |
+| Make an asset or preset, IDs, versions, fitting rules | [Asset library](../asset-library/README.md), [pipelines](../asset-library/asset-development-pipeline/asset-pipeline.md), [handoff for ChatGPT](../asset-library/asset-development-pipeline/handoff-for-chatgpt.md) |
 | Plan a look | [Style](design/aristocratic-style.md), [reference map](../reference/README.md), [new entry](workflow/new-outfit.md) |
-| Locate code or a mesh | [Workbench](../library/README.md), [piece inventory](../library/geometry/README.md), [functions](../library/geometry/functions.md) |
+| Locate code or a mesh | [Inventory of assets](../asset-library/INVENTORY.md), [pieces of the recipes](../asset-library/reference-material/asset-creation/geometry/README.md), [functions](../asset-library/reference-material/asset-creation/geometry/functions.md) |
 | First two looks | [Legacy assets](technical/legacy-outfits.md), [history vault](../other/legacy/README.md) |
 | Gown | [Cut](design/gown-silhouettes.md), [layering](design/fabric-layering.md), [bodice and sleeves](design/bodice-and-sleeves.md) |
 | Layered flounces | [Banked flounces](design/gown-silhouettes.md#banked-flounces) |
@@ -18,7 +19,7 @@ Read [current state](history/current-state.md) first. Choose a task below. Paths
 | Accessories | [Folding fan](design/fans.md), [fur and stoles](design/fur-and-stoles.md), [headwear, jewelry and ribbons](design/headwear-jewelry-and-ribbons.md), [lace](design/lace-and-transparency.md) |
 | Generator | [Full schema](technical/AUTHORING.md), [binary format](technical/geometry-and-format.md), [atlas and budget](technical/materials-and-performance.md) |
 | Looks, salon, armor, movement, mannequin, network | [The Grand Atelier](technical/grand-atelier.md) |
-| Body, two figures, hands, close gowns, trains, handbags, stylist, mixing layers, the right side of the salon | [The 2.1 collection](technical/collection-2.1.md) |
+| Body, two figures, hands, close gowns, trains, handbags, stylist, mixing layers, the right side of the salon | [The 2.1 collection](technical/collection-2.1.md). Its ten outfits and the slender figure [rest](../asset-library/unintegrated/README.md) |
 | Drawing, fabric lighting, shadows, speed | [Atelier rendering](technical/atelier-rendering.md) |
 | Installing, the download file, servers | [Installation](workflow/installation.md) |
 | Previews of outfits, promotional photos and films | [Showcase](showcase/README.md) |

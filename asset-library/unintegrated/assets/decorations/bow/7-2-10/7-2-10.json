@@ -1,0 +1,51 @@
+{
+ "id": "7-2-10",
+ "name": "Great Bridal Bow",
+ "type": "bow",
+ "place": "bow",
+ "origin": {
+  "outfit": "The Chapel Satin",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "hipbow_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 24.899999619
+   },
+   "vertices": 3086,
+   "faces": 2680
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "7-2-10_satin.png",
+   "fabric": "s",
+   "colors": [
+    [3, "satin", "e1dacd", "fffefe"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "7-2-10_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "e5ded2", "fefcf6"],
+    [101, "cloth", "ece6db", "fffefc"],
+    [102, "cloth", "e8e1d7", "fffefc"],
+    [103, "cloth", "ede6db", "fffffd"]
+   ]
+  }
+ ]
+}

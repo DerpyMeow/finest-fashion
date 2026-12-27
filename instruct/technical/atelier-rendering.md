@@ -16,7 +16,7 @@ The drawing path since 6.2, developed under the name Atelier. Outfits, meshes, a
 | File | Task |
 |---|---|
 | Atelier.java | The switch, and per texture the fabric of its 64 cells |
-| library/generators/surfaces.py | Material kind to fabric letter. The packager writes `wardrobe/surfaces.txt` |
+| asset-library/engine/creation-engine/generators/surfaces.py | Material kind to fabric letter. The packager writes `wardrobe/surfaces.txt` |
 | Weave.java, `shaders/core/fabric.*` | Texture filtering and fabric lighting |
 | Shade.java | Contact shadows from the meshes worn together |
 
@@ -42,4 +42,4 @@ The drawing path since 6.2, developed under the name Atelier. Outfits, meshes, a
 ## Checks
 
 * `AtelierCheck` draws every outfit after the first two in both paths, shared out over four runs, and requires the same corners, order, normals and texture positions. All older checks describe Classic and start with the property above.
-* `library/forge_check.py` compiles against the installed Forge and requires every class of the JAR to be byte-identical. source/build.py runs it before publishing. Stand-ins in tests/stubs must therefore have the exact signatures, `final` flags and constant values of the originals. Without the game's libraries it says so and compares nothing.
+* `asset-library/engine/compatibility-engine/forge_check.py` compiles against the installed Forge and requires every class of the JAR to be byte-identical. source/build.py runs it before publishing. Stand-ins in tests/stubs must therefore have the exact signatures, `final` flags and constant values of the originals. Without the game's libraries it says so and compares nothing.

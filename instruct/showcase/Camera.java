@@ -64,6 +64,8 @@ public final class Camera{
   if(l.isEmpty())return;String[] a=l.split(" +");
   switch(a[0]){
    case "pick"->{m(k("Salon"),"choose",k("Look")).invoke(mc.f_91080_,m(k("Look"),"preset",String.class).invoke(null,a[1]));wait=2;dressing=true;}
+   // A whole look as it is saved, in one line.
+   case "look"->{m(k("Salon"),"choose",k("Look")).invoke(mc.f_91080_,m(k("Look"),"parse",String.class,boolean.class).invoke(null,String.join(" ",java.util.Arrays.copyOfRange(a,1,a.length)),false));wait=2;dressing=true;}
    case "view"->{var v=f(k("Salon"),"now").get(null);v=f(v.getClass(),"view").get(v);String[] q={"yaw","pitch","far","high","side"};for(int i=0;i<q.length;i++){f(v.getClass(),q[i]).setFloat(v,n(a[i+1]));f(v.getClass(),"a"+q[i]).setFloat(v,n(a[i+1]));}}
    case "size"->{var w=mc.m_91268_();f(w.getClass(),"f_85361_").setInt(w,(int)n(a[1]));f(w.getClass(),"f_85362_").setInt(w,(int)n(a[2]));mc.m_5741_();}
    case "set"->{var x=f(k(a[1]),a[2]);if(x.getType()==boolean.class)x.setBoolean(null,a[3].equals("true"));else x.setInt(null,(int)n(a[3]));}

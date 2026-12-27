@@ -1,0 +1,47 @@
+{
+ "id": "1-2-1-1",
+ "name": "Rudbeckia's Face",
+ "type": "face",
+ "place": "face",
+ "origin": {
+  "outfit": "Violet Aristocrat",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "face",
+   "bone": "face",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 63,
+   "faces": 48
+  }
+ ],
+ "cloths": [
+  {
+   "name": "face",
+   "file": "1-2-1-1_face.png",
+   "fabric": "f",
+   "colors": [
+    [0, "face", "f9ddd1", "ffede3"]
+   ]
+  },
+  {
+   "name": "closed_eyes",
+   "file": "1-2-1-1_closed_eyes.png",
+   "fabric": "f",
+   "colors": [
+    [15, "closed_eyes", "f9ddd1", "ffede2"]
+   ]
+  }
+ ]
+}

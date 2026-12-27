@@ -1,0 +1,94 @@
+{
+ "id": "6-2-3-1",
+ "name": "Sky Blue Bouclé Jacket",
+ "type": "jacket",
+ "place": "jacket",
+ "origin": {
+  "outfit": "The Camellia Tweed",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "panels": [
+  {
+   "name": "jacket",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 17842,
+   "faces": 14458
+  },
+  {
+   "name": "left_jacket",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2168,
+   "faces": 1534
+  },
+  {
+   "name": "right_jacket",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2168,
+   "faces": 1534
+  }
+ ],
+ "cloths": [
+  {
+   "name": "check",
+   "file": "6-2-3-1_check.png",
+   "fabric": ".",
+   "colors": [
+    [4, "check", "d9e0e5", "ffffff"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "6-2-3-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloth", "dfdfde", "fcfcfa"],
+    [101, "cloth", "eeece5", "fffffe"],
+    [102, "cloth", "a6c0e2", "ddebfa"],
+    [103, "cloth", "1b181d", "514c56"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "6-2-3-1_trims.png",
+   "fabric": "mgll",
+   "colors": [
+    [100, "plate", "cfa85a", "f7e3ac"],
+    [101, "gem", "e7dfd5", "ffffff"],
+    [102, "leather", "846548", "9b7857"],
+    [103, "leather", "161319", "2c2931"]
+   ]
+  }
+ ]
+}

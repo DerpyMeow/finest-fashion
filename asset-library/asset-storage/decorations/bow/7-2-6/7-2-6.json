@@ -1,0 +1,70 @@
+{
+ "id": "7-2-6",
+ "name": "Patterned Side Bow",
+ "type": "bow",
+ "place": "bow",
+ "origin": {
+  "outfit": "Nocturne Brocade",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "bow_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.100000024,
+    "stiffness": 0.189999998,
+    "drag": 0.620000005,
+    "flex": 0.899999976,
+    "flutter": 0.400000006,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 3359,
+   "faces": 2828
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "7-2-6_satin.png",
+   "fabric": "s",
+   "colors": [
+    [4, "satin", "262732", "727589"]
+   ]
+  },
+  {
+   "name": "damask",
+   "file": "7-2-6_damask.png",
+   "fabric": "t",
+   "colors": [
+    [5, "damask", "393940", "adadb6"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "7-2-6_cloths.png",
+   "fabric": "lv.u",
+   "colors": [
+    [100, "leather", "1a1a20", "2c2c34"],
+    [101, "velvet", "18181e", "3f3f48"],
+    [102, "lace", "202027", "575762"],
+    [103, "feather", "23232a", "3e3e48"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "7-2-6_trims.png",
+   "fabric": "mg..",
+   "colors": [
+    [100, "plate", "8c8d97", "d6d7de"],
+    [101, "gem", "14141a", "6d6e7e"],
+    [102, "petal", "252a2c", "50505e"],
+    [103, "petal", "252a2c", "50505d"]
+   ]
+  }
+ ]
+}

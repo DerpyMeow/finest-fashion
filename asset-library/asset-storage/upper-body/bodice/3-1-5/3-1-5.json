@@ -1,0 +1,96 @@
+{
+ "id": "3-1-5",
+ "name": "Cream Ruffled Blouse",
+ "type": "bodice",
+ "place": "bodice",
+ "origin": {
+  "outfit": "Emerald Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "blouse",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 12658,
+   "faces": 10286
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-5_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fee8dc", "ffefe3"]
+   ]
+  },
+  {
+   "name": "night",
+   "file": "3-1-5_night.png",
+   "fabric": "s",
+   "colors": [
+    [7, "night", "16212e", "222d3c"]
+   ]
+  },
+  {
+   "name": "milk",
+   "file": "3-1-5_milk.png",
+   "fabric": "s",
+   "colors": [
+    [8, "milk", "efe5ce", "fffffa"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "3-1-5_lace.png",
+   "fabric": ".",
+   "colors": [
+    [9, "lace", "f0e6dd", "fffef6"]
+   ]
+  },
+  {
+   "name": "ink",
+   "file": "3-1-5_ink.png",
+   "fabric": "s",
+   "colors": [
+    [10, "ink", "16121e", "221e2c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "3-1-5_gold.png",
+   "fabric": "m",
+   "colors": [
+    [11, "gold", "c49f5f", "ffe88b"]
+   ]
+  },
+  {
+   "name": "lacing",
+   "file": "3-1-5_lacing.png",
+   "fabric": "s",
+   "colors": [
+    [12, "lacing", "ba577a", "f573a1"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "3-1-5_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [13, "pearl", "fdfbf4", "ffffff"]
+   ]
+  }
+ ]
+}

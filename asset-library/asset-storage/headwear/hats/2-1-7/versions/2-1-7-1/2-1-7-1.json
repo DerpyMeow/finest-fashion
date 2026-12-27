@@ -1,0 +1,87 @@
+{
+ "id": "2-1-7-1",
+ "name": "Black Flower Clip",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "Porcelain Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "panels": [
+  {
+   "name": "clip_waves",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2777,
+   "faces": 1842,
+   "worn": {
+    "with": ["first hairstyle"]
+   }
+  },
+  {
+   "name": "clip_updo",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2777,
+   "faces": 1842,
+   "worn": {
+    "without": ["first hairstyle"]
+   }
+  }
+ ],
+ "cloths": [
+  {
+   "name": "petals",
+   "file": "2-1-7-1_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "b8bfab", "fdfdfa"],
+    [101, "petal", "26282f", "4e4e5a"],
+    [102, "petal", "27292f", "4f4f5c"],
+    [103, "petal", "27292f", "4f4f5c"]
+   ]
+  },
+  {
+   "name": "darks",
+   "file": "2-1-7-1_darks.png",
+   "fabric": "slmg",
+   "colors": [
+    [100, "cloth", "23232a", "545562"],
+    [101, "leather", "202128", "35363f"],
+    [102, "plate", "55575f", "a9acb4"],
+    [103, "gem", "daca92", "fff5c4"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-7-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "b8c1c2", "f3f5f5"],
+    [101, "gem", "e0ded8", "ffffff"],
+    [102, "gem", "79adc3", "ceecf8"],
+    [103, "gem", "79adc3", "ceecf8"]
+   ]
+  }
+ ]
+}

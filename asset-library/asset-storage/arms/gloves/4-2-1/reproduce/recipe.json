@@ -1,0 +1,65 @@
+{
+ "outfit": "celestial",
+ "recipe": "outfits/pv2/celestial.json",
+ "character": "penelope",
+ "tile": 512,
+ "grid": false,
+ "pieces": [
+  {
+   "id": "left_opera",
+   "kind": "celestial",
+   "part": "arm",
+   "bone": "left",
+   "side": 1,
+   "glove": true,
+   "require": ["gloves"]
+  },
+  {
+   "id": "right_opera",
+   "kind": "celestial",
+   "part": "arm",
+   "bone": "right",
+   "side": -1,
+   "glove": true,
+   "require": ["gloves"]
+  }
+ ],
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#ffe8dc"
+  },
+  "midnight": {
+   "kind": "sky_midnight",
+   "color": "#10101f"
+  },
+  "velvet": {
+   "kind": "sky_velvet",
+   "color": "#16152c"
+  },
+  "glove": {
+   "kind": "sky_glove",
+   "color": "#282545"
+  },
+  "silver": {
+   "kind": "silver",
+   "color": "#c8d3ee"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#fcf7ff"
+  },
+  "ribbon": {
+   "kind": "satin",
+   "color": "#ede7f2"
+  }
+ },
+ "profiles": {
+  "loose": [0.95, 0.155, 0.64, 1.04, 0.82],
+  "sidecurl": [0.88, 0.214, 0.57, 0.71, 0.7],
+  "foundation": [1.2, 0.215, 0.595, 0.88, 0.43],
+  "flounce": [0.98, 0.188, 0.61, 0.98, 0.63],
+  "silkfall": [0.97, 0.163, 0.64, 1.05, 0.86],
+  "curl": [0.93, 0.144, 0.65, 1.08, 0.95]
+ }
+}

@@ -1,0 +1,44 @@
+"""Pictures of any combination in the salon of the real game, on one sheet. compat.py says where to look, this shows it.
+
+python asset-library/engine/compatibility-engine/look_at.py "rose" "rose skirt=5-2-20 headwear=celestial +grand" "winter +fan -stole"
+  Each text is one look: a preset, then place=preset or place=asset ID, then switches with + or - (grand hair gloves stole headwear jewelry fan extra).
+  --random 7,42,137   looks of compat.py --random by their numbers, with the --seed it had
+  --views front,back,right,left,quarter,close,under       front, back and close if you name none
+  --jar X.jar         instead of engine/build/candidate.jar
+  -o sheet.png        instead of reference/showcase/combinations.png, which Git ignores
+  --saved wardrobe.json   starts the game with this saved wardrobe, wears what it says and prints what became of it
+One row for each look, one column for each view. Needs Minecraft 1.20.1 with Forge 47 on this computer. Takes about a minute."""
+import argparse,json,sys,tempfile
+from pathlib import Path
+import numpy as np
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2];sys.path[:0]=[str(ROOT/'instruct/showcase'),str(HERE.parent/'other-engine')]
+import showcase,assetlib
+VIEWS=dict(front='0 4 4.8 1.0 0',back='180 5 4.85 1.0 0',right='-90 4 5.1 1.0 0',left='90 4 5.1 1.0 0',quarter='-35 6 4.9 1.0 0',close='-22 3 1.95 1.55 0',behind='158 6 2.1 1.55 0',under='-20 -6 3.6 .55 0')
+BITS=dict(grand=1,hair=2,gloves=4,stole=8,headwear=16,jewelry=32,fan=64,extra=128)
+def look(text):
+    if text.startswith('{'):return text
+    base,*rest=text.split();import assemble;state=next(p['defaults'] for p in assemble.presets(True) if p['id']==base);parts={}
+    for x in rest:
+        if x[0] in '+-':state=state|BITS[x[1:]] if x[0]=='+' else state&~BITS[x[1:]]
+        else:k,v=x.split('=');parts[k]={'from':'asset','asset':v} if v[0].isdigit() else {'from':v}
+    return json.dumps(dict(finest_fashion=1,base=base,switches=state,components=parts))
+def main():
+    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('looks',nargs='*');p.add_argument('--random',default='');p.add_argument('--seed',type=int,default=1);p.add_argument('--views',default='front,back,close');p.add_argument('--jar',type=Path,default=assetlib.LIBRARY/'engine/build/candidate.jar');p.add_argument('--saved',type=Path);p.add_argument('-o','--output',type=Path,default=ROOT/'reference/showcase/combinations.png');p.add_argument('--scale',type=int,default=4);o=p.parse_args();views=o.views.split(',')
+    looks=[look(t) for t in o.looks]
+    if o.random:
+        import compat;wanted={int(x) for x in o.random.split(',')};text=compat.texts(o.jar.resolve(),max(wanted)+1,o.seed);looks+=[text[i] for i in sorted(wanted)]
+    if not looks and not o.saved:p.error('Name a look')
+    with tempfile.TemporaryDirectory(prefix='showcase',ignore_cleanup_errors=True) as t:
+        work=Path(t);cam=showcase.camera(work);W,H=(x//o.scale*2 for x in showcase.PHOTO);lines=['set Taste ambience true',f'size {W*2} {H*2}']
+        if o.saved:lines+=[x for v in views for x in(f'view {VIEWS[v]}',f'photo saved_{v}')]
+        for i,l in enumerate(looks):lines+=[f'look {l}']+[x for v in views for x in(f'view {VIEWS[v]}',f'photo {i}_{v}')]
+        game,run=showcase.start(work,0,o.jar.resolve(),cam,lines+['exit'],None,o.saved)
+        try:
+            if run.wait(240+30*len(looks)) or 'SHOWCASE DONE' not in (game/'log.txt').read_text(errors='replace'):sys.exit('The game stopped:\n'+'\n'.join((game/'log.txt').read_text(errors='replace').splitlines()[-25:]))
+        finally:
+            if run.poll() is None:run.kill();run.wait()
+        rows=[[np.frombuffer((game/f'shots/{i}_{v}.rgba').read_bytes(),'u1').reshape(H,W,4)[::-1,:,:3][:H//2*2,:W//2*2].reshape(H//2,2,W//2,2,3).mean((1,3)).astype('u1') for v in views] for i in [*(['saved'] if o.saved else []),*range(len(looks))]]
+        a=np.concatenate([np.concatenate(r,1) for r in rows]);o.output.parent.mkdir(parents=True,exist_ok=True);o.output.write_bytes(assetlib.png(np.dstack((a,np.full(a.shape[:2],255,'u1')))));print(o.output)
+        if o.saved:
+            for f in (game/'config').rglob('wardrobe*.json'):print(f.name,f.read_text(encoding='utf8')[:1500])
+if __name__=='__main__':main()

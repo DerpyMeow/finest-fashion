@@ -1,0 +1,65 @@
+{
+ "id": "2-1-12-1",
+ "name": "Estate Garden Flower",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "Verdant Estate",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "panels": [
+  {
+   "name": "flower",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1801,
+   "faces": 1090
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "2-1-12-1_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "dedad4", "fefbf3"],
+    [101, "cloth", "644023", "9e7347"],
+    [102, "cloth", "3a7652", "85ba95"],
+    [103, "cloth", "3a7652", "85ba95"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-12-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "plate", "b8964e", "e9d498"],
+    [101, "gem", "2d8856", "96d9af"],
+    [102, "gem", "e6e1d7", "ffffff"],
+    [103, "gem", "e6e1d7", "ffffff"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "2-1-12-1_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petal", "8f9f7e", "fdfaef"],
+    [101, "petal", "889b79", "fdfaef"],
+    [102, "petal", "8e9f7e", "fefbf0"],
+    [103, "petal", "899c79", "fdfaef"]
+   ]
+  }
+ ]
+}

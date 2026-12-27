@@ -1,0 +1,115 @@
+{
+ "id": "1-3-23",
+ "name": "Golden Low Braid",
+ "type": "hair",
+ "place": "hair",
+ "origin": {
+  "outfit": "Woodland Heiress",
+  "form": "style1",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "crown_blonde",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 12463,
+   "faces": 10706
+  },
+  {
+   "name": "coil",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2412,
+   "faces": 2060
+  },
+  {
+   "name": "framing",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -2.599999905,
+    "end": 3.299999952
+   },
+   "vertices": 480,
+   "faces": 406
+  },
+  {
+   "name": "plait",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -2.599999905,
+    "end": 9.0
+   },
+   "vertices": 1674,
+   "faces": 1415
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "1-3-23_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "fee8de", "ffefe5"]
+   ]
+  },
+  {
+   "name": "flax",
+   "file": "1-3-23_flax.png",
+   "fabric": "h",
+   "colors": [
+    [1, "flax", "e5c99c", "feeabd"]
+   ]
+  },
+  {
+   "name": "honey",
+   "file": "1-3-23_honey.png",
+   "fabric": "h",
+   "colors": [
+    [2, "honey", "d9b583", "eecd9a"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "1-3-23_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "a07c44", "d7b77e"],
+    [101, "gem", "83461d", "d4955d"],
+    [102, "plate", "94652f", "ce9f5f"],
+    [103, "cloth", "865e2f", "c2955a"]
+   ]
+  }
+ ]
+}

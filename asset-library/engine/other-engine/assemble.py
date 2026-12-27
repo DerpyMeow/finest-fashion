@@ -1,0 +1,213 @@
+"""Puts the files of the mod together from the asset library.
+
+The mod reads one mesh file and one picture for each outfit, as it always did. A plan in other/assembly says which panel of which asset
+goes where, so the newest version of every asset is used without touching a preset. An asset that is in no preset gets a file of its own.
+
+python asset-library/engine/other-engine/assemble.py            says what would go into the JAR
+python asset-library/engine/other-engine/assemble.py compare X  compares the result with the wardrobe of a released JAR"""
+import sys,zipfile
+from concurrent.futures import ThreadPoolExecutor
+from assetlib import *
+from generators.materials import encoded
+ASSEMBLY=OTHERS/'assembly';W='assets/finest_fashion/wardrobe/';T='assets/finest_fashion/'
+class Library:
+    """pending: also what is in work, to look at it in the game. Such a JAR is never released."""
+    def __init__(self,pending=False):
+        self.registry=registry();self.assets=self.registry['assets'];self._got={};self.pending=set()
+        if pending:
+            self.pending={i for i in self.assets if (place(i,PENDING)/(i+'.json')).is_file()}
+            for i in self.pending:self.assets[i]['status']='approved'
+    def get(self,ident):
+        if ident not in self._got:self._got[ident]=load(ident,PENDING if ident in self.pending else None)
+        return self._got[ident]
+    def warm(self,idents):
+        with ThreadPoolExecutor(8) as pool:list(pool.map(self.get,idents))
+    def live(self):return [k for k,v in self.assets.items() if v['status']=='approved']
+def plan(name):return json.loads((ASSEMBLY/(name+'.json')).read_text(encoding='utf8'))
+PENDING_PRESETS=LIBRARY/'pending/pending-outfit-presets'
+def presets(pending=False):
+    """Every preset in the order of the wardrobe. Those in work come last."""
+    read=lambda f:{p.stem:json.loads(p.read_text(encoding='utf8')) for p in sorted(f.glob('*.json'))}
+    d=read(PRESET_DATA);return [d[k] for k in json.loads((OTHERS/'wardrobe-order.json').read_text(encoding='utf8')) if k in d]+(list(read(PENDING_PRESETS).values()) if pending else [])
+def rest(box):return read_files(ASSEMBLY/'rest'/box,box) if (ASSEMBLY/'rest'/box).is_dir() else None
+def sheet(lib,name,cloths,side=None):
+    """The picture of a file, and where each cloth of each asset lies on it. Cloths that differ since a new version get a free place."""
+    side=side or (1 if len(cloths)==1 else 4);at={};tiles=[None]*side*side;facts=[None]*side*side;free=[i for i,c in enumerate(cloths) if 'spare' in c]+list(range(len(cloths),side*side));late=[]
+    for i,c in enumerate(cloths):
+        if 'spare' in c:tiles[i]=pixels((ASSEMBLY/'spares'/c['spare']).read_bytes());facts[i]=(c['name'],c.get('fabric','.'),c.get('colors',()));continue
+        for ident,n in c['of']:
+            x=next((x for x in lib.get(ident).cloths if x.name==n),None)
+            if x is None:continue
+            if tiles[i] is None:tiles[i]=x.pixels;facts[i]=(c['name'],x.fabric,x.colors)
+            if x.pixels.shape==tiles[i].shape and np.array_equal(x.pixels,tiles[i]):at[ident,n]=i
+            else:late.append((ident,x))
+    for ident in {i for c in cloths for i,_ in c.get('of',())}:
+        for x in lib.get(ident).cloths:
+            if (ident,x.name) not in at and all(q is not x for _,q in late):late.append((ident,x))
+    for ident,x in late:
+        same=next((i for i,t in enumerate(tiles) if t is not None and t.shape==x.pixels.shape and np.array_equal(t,x.pixels) and i not in free),None)
+        if same is None:
+            if not free:raise ValueError(f'{name}: the new cloth {x.name} of {ident} finds no place. A file holds sixteen cloths, see KNOWN-LIMITS in reference-material/other')
+            same=free.pop(0);tiles[same]=x.pixels;facts[same]=(x.name,x.fabric,x.colors)
+        at[ident,x.name]=same
+    if side==1:return tiles[0],side,at,facts
+    size=max(t.shape[0] for t in tiles if t is not None);full=np.zeros((side*size,side*size,4),'u1')
+    for i,t in enumerate(tiles):
+        if t is None:continue
+        if t.shape[0]!=size:t=np.repeat(np.repeat(t,size//t.shape[0],0),size//t.shape[0],1)
+        full[i//side*size:(i//side+1)*size,i%side*size:(i%side+1)*size]=t
+    return full,side,at,facts
+def panel(lib,ident,name):
+    a=lib.get(ident);p=next((p for p in a.panels if p.name==name),None);return a,p
+def placed(a,ident,p,side,at,scale=None):
+    t=np.array([at[ident,c.name] if (ident,c.name) in at else 0 for c in a.cloths])[p.cloth];return to_atlas(p.vertices,t,side)
+def letters(facts,side):
+    if side==1:return facts[0][1]
+    g=[['.']*8 for _ in range(8)]
+    for i,f in enumerate(facts):
+        if f:
+            for q in range(4):g[i//4*2+q//2][i%4*2+q%2]=(f[1]*4 if len(f[1])==1 else f[1])[q]
+    return ''.join(''.join(r) for r in g)
+def swatches(facts,whole=False):
+    out=[]
+    for i,f in enumerate(facts):
+        if f:
+            for n,name,a,b in f[2]:out.append('t %d %s %s %s %s'%(99 if whole else 4*i+n if n>=100 else i,name,(f[1]*4 if len(f[1])==1 else f[1])[n-100 if n>=100 else 0],a,b))
+    return out
+def shared(lib,x,what):
+    """The panel of an entry. Forms that share a panel must bring the same one."""
+    first=None
+    for ident,n in x['of']:
+        a,p=panel(lib,ident,n)
+        if p is None:continue
+        if first is None:first=(a,ident,p)
+        elif p.vertices.shape!=first[2].vertices.shape or np.abs(p.vertices-first[2].vertices).max()>2e-3:raise ValueError(f'{what}: {ident} and {first[1]} share the panel {n}, but it differs now. Give both forms their new version together, or give the panel another name in one of them')
+    return first
+def box(lib,name):
+    """Mesh file, picture, letters and listing of one outfit, of the figure or of the bags."""
+    p=plan(name);full,side,at,facts=sheet(lib,name,p['cloths']);left=rest(name);out=[];lines=[('sheet ' if name in('figure','handbags') else 'outfit ')+name];known=set()
+    def put(x,v,q):
+        out.append(dict(bone=q.bone,effect=q.effect,on=x['on'],off=x['off'],alpha=q.alpha,motion=q.motion,v=v,f=q.faces));lines.append(f"p {len(out)-1} {x['place']} {x['name']}")
+    forms={}
+    for x in p['panels']:
+        if 'rest' in x:
+            q=next(q for q in left.panels if q.name==x['rest']);put(x,to_atlas(q.vertices,np.array(left.facts['tiles'])[q.cloth],side),q);continue
+        got=shared(lib,x,name)
+        for h in x['of']:known.add(tuple(h));forms.setdefault(h[0],[]).append(x)
+        if got:a,ident,q=got;put(x,to_atlas(q.vertices,np.full(len(q.vertices),x['tile']),side) if 'tile' in x else placed(a,ident,q,side,at),q)
+    # A new version may have more panels than the first one. They are worn like the rest of the asset.
+    for ident,xs in forms.items():
+        for q in lib.get(ident).panels:
+            if (ident,q.name) in known or lib.assets[ident]['source'] in('hosiery','nails'):continue
+            on=off=255
+            for x in xs:on&=x['on'];off&=x['off']
+            more=bits(q.when);on|=more[0];off|=more[1]
+            put(dict(on=on,off=off,place=xs[0]['place'],name=q.name),placed(lib.get(ident),ident,q,side,at),q)
+    return write_container(p['head'],out),full,letters(facts,side),lines+swatches(facts)
+def old(lib,name):
+    """The mesh file of the two oldest gowns."""
+    out=[];left=rest(name)
+    for x in plan(name)['meshes']:
+        if 'rest' in x:q=next(q for q in left.panels if q.name==x['rest']);v=to_atlas(q.vertices,np.array(left.facts['tiles'])[q.cloth],4)
+        else:
+            a,ident,q=shared(lib,x,name);key={'2-3-1':'crimson'}.get(ident,None)
+            v=to_atlas(q.vertices,lib.seat(ident)[q.cloth],lib.side(ident))
+        tail=b'' if q.extra is None else q.extra.astype('>f4').tobytes();out.append(struct.pack('>ii',len(v),len(q.faces))+v.tobytes()+q.faces.astype('>u2').tobytes()+tail)
+    return b''.join(out)
+def bits(when):
+    on=off=0;name={'stole':8,'headwear':16,'jewelry':32,'extra':128,'gloves':4,'first hairstyle':2,'grand':1}
+    for k in when.get('with',[]):on|=name[k]
+    for k in when.get('without',[]):off|=name[k]
+    return on,off
+def single(lib,ident):
+    """A file for an asset that belongs to no outfit file."""
+    a=lib.get(ident);key=key_of(ident)
+    if len(a.cloths)>16:raise ValueError(f'{ident} has {len(a.cloths)} cloths, sixteen fit')
+    # The mod knows pictures of one cloth and of sixteen places. More than one always takes sixteen.
+    full,side,at,facts=sheet(lib,key,[dict(name=c.name,of=[[ident,c.name]]) for c in a.cloths],4);slot=TYPES[a.kind]['slot'];out=[];lines=['outfit '+key]
+    for p in a.panels:
+        on,off=bits(p.when);out.append(dict(bone=p.bone,effect=p.effect,on=on,off=off,alpha=p.alpha,motion=p.motion,v=placed(a,ident,p,side,at),f=p.faces));lines.append(f'p {len(out)-1} {slot} {p.name}')
+    return write_container(dict(replace=0,defaults=2,style=0),out),full,letters(facts,side),lines+swatches(facts)
+def key_of(ident):return 'a'+ident.replace('-','_')
+def build(lib=None,only=None,pending=False):
+    """name in the JAR -> bytes, with meshes still unpacked, and the contents by outfit for the racks of the salon.
+    only: the outfits to put in. An empty one leaves what all outfits share."""
+    lib=lib or Library(pending);pics=plan('pictures');order_=presets(pending);files={};letters_=[];lines=[];content={}
+    lib.warm(lib.live());flat={}
+    for key,p in pics.items():
+        full,side,at,facts=sheet(lib,key,p['cloths']);flat[key]=(full,side,at,facts);files[T+'textures/'+p['file']]=full
+        lines+=[('sheet ' if side==1 else 'outfit ')+key]+swatches(facts,side==1)
+    seat={}
+    for key,(_,side,at,_) in flat.items():
+        for (ident,n),t in at.items():seat.setdefault(ident,{})[n]=(t,side)
+    lib.seat=lambda i:np.array([seat[i][c.name][0] for c in lib.get(i).cloths]);lib.side=lambda i:next(iter(seat[i].values()))[1]
+    for n in('vespers','crimson'):files[f'{T}{n}.bin']=old(lib,n)
+    ids=[p['id'] for p in order_ if p['id'] not in('violet','crimson') and (ASSEMBLY/(p['id']+'.json')).is_file() and (only is None or p['id'] in only)];used=set()
+    with ThreadPoolExecutor(6) as pool:made=dict(zip(ids+['figure','handbags'],pool.map(lambda n:box(lib,n),ids+['figure','handbags'])))
+    for n in ids:
+        data,full,l,li=made[n];files[W+n+'.bin']=data;files[W+n+'.png']=full;letters_.append(f'{l} {n}');lines+=li;content[n]=(data,full)
+    # Mixed presets have no plan. What only they wear lies in files of its own.
+    planned={*ids,'renewal','vespers','crimson','figure','handbags'};plans=[json.loads(f.read_text(encoding='utf8')) for f in ASSEMBLY.glob('*.json') if f.stem in planned];inside={h[0] for d in plans for x in d.get('panels',[])+d.get('meshes',[]) for h in x.get('of',())}|{i for p in order_ if p['id'] in planned or p['id'] in('violet','crimson') for f in p['wears'].values() for i in f.values() if i not in lib.pending}
+    alone=[k for k in lib.live() if k not in inside and lib.assets[k]['source'] not in('hosiery','nails','handbag','body')]
+    if only is not None:alone=[]
+    for ident in alone:
+        data,full,l,li=single(lib,ident);n=key_of(ident);files[W+n+'.bin']=data;files[W+n+'.png']=full;letters_.append(f'{l} {n}');lines+=li
+    for n in('figure','handbags'):data,full,l,li=made[n];files[W+n+'.bin']=data;files[W+n+'.png']=full;letters_.append(f'{l} {n}');lines+=li
+    r=plan('renewal');out=[];li=['sheet renewal']
+    for x in r['panels']:
+        a,ident,q=shared(lib,x,'renewal');out.append(dict(bone=q.bone,effect=q.effect,on=x['on'],off=x['off'],alpha=q.alpha,motion=q.motion,v=to_atlas(q.vertices,lib.seat(ident)[q.cloth],4),f=q.faces));li.append(f"p {len(out)-1} {x['place']} {x['name']}")
+    files[W+'renewal.bin']=write_container(r['head'],out);lines+=li
+    files[W+'index.txt']=''.join(n+'\n' for n in ids).encode();files[W+'surfaces.txt']=''.join(l+'\n' for l in letters_).encode();files[W+'components.txt']=('\n'.join(lines)+'\n').encode()
+    files[W+'presets.txt']=''.join('|'.join([p['id'],str(p['person']),p['title'],str(p['defaults']),*p['hair'],p['mood'],' '.join(p.get('traits',[]))])+'\n' for p in order_).encode()
+    rows=[]
+    for p in order_:
+        for kind,forms in sorted(p['wears'].items(),key=lambda x:order(x[0])):
+            for form,ident in forms.items():rows.append(f"{ident}|{p['id']}|{TYPES[kind]['slot']}|{form}|{lib.assets[ident]['name']}")
+    for k,v in lib.assets.items():
+        if v['status']=='approved' and v['source'] in('hosiery','nails','handbag'):rows.append(f"{k}|{v['form']}|{v['source']}||{v['name']}")
+    for ident in alone:rows.append(f"{ident}|{key_of(ident)}|{TYPES[parse(ident)[0]]['slot']}||{lib.assets[ident]['name']}|{' '.join(lib.get(ident).facts.get('traits',[]))}")
+    files[W+'assets.txt']=('\n'.join(rows)+'\n').encode();files[W+'fittings.txt']=fittings(lib,order_);files[W+'retired.txt']=''.join('|'.join((r['id'],r['title'],' '.join(r['heirs'])))+'\n' for r in json.loads((OTHERS/'retired.json').read_text(encoding='utf8'))).encode()
+    return files,content
+def fittings(lib,order_=()):
+    """One line for each rule: asset | other | move | size | turn. The other is an asset, a type or an outfit."""
+    out=[]
+    def line(ident,r):return '|'.join([ident,r.get('beside','*'),*(' '.join('%g'%v for v in r.get(k,d)) for k,d in(('move',(0,0,0)),('size',(1,1,1)),('turn',(0,0,0))))])
+    for ident in lib.live():
+        f=(place(ident,PENDING) if ident in lib.pending else home(ident))/'specific-fittings/fittings.json'
+        if f.is_file():out+=[line(ident,r) for r in json.loads(f.read_text(encoding='utf8'))['rules']]
+    for p in order_:out+=[line(r['asset'],dict(r,beside='preset '+p['id'])) for r in p['adjustments']]
+    return ''.join(l+'\n' for l in out).encode()
+def listed(a,c):
+    """Lines that are new or gone, without those of the outfits that were set aside."""
+    gone={p.stem for p in (LIBRARY/'unintegrated/preset-data').glob('*.json')};keep=[];on=True
+    for l in a:
+        w=l.split()
+        if w and w[0] in('outfit','sheet'):on=w[1] not in gone
+        if w and on and w[-1] not in gone:keep.append(l)
+    A,C=set(a),set(c);return ['new '+l for l in c if l not in A]+['gone '+l for l in keep if l not in C]
+def compare(jar):
+    """Every mesh, picture and list of the approved outfits against a released JAR."""
+    z=zipfile.ZipFile(jar);files,_=build();wrong=[];exact=0
+    for n,b in files.items():
+        if n.endswith(('presets.txt','assets.txt','fittings.txt','retired.txt')):continue
+        o=z.read(n)
+        if n.endswith('.bin'):
+            o=pack.unmesh(o) if o[:4]==b'RW02' else o
+            if o==b:exact+=1;continue
+            if n.startswith(W):
+                (h,a),(k,c)=read_container(o),read_container(b);d=[max(np.abs(x['v']-y['v']).max() if x['v'].shape==y['v'].shape else 9,0 if np.array_equal(x['f'],y['f']) and all(x[i]==y[i] for i in('bone','effect','on','off','alpha','motion')) else 9) for x,y in zip(a,c)];wrong.append((n,h==k,len(a)==len(c),float(max(d)),sum(x>0 for x in d)))
+            else:wrong.append((n,'differs'))
+        elif n.endswith('.png'):
+            p=pack.pixels(o)[1];p=p if p.shape[2]==4 else np.dstack((p,np.full(p.shape[:2],255,'u1')))
+            if np.array_equal(p,b):exact+=1
+            else:wrong.append((n,'picture',p.shape,b.shape,int((p!=b).any(2).sum()) if p.shape==b.shape else -1))
+        else:
+            a,c=[x.decode().splitlines() for x in(o,b)];miss=listed(a,c)
+            if miss:wrong.append((n,len(miss),miss[:6]))
+            else:exact+=1
+    return exact,wrong
+if __name__=='__main__':
+    if sys.argv[1:2]==['compare']:
+        e,w=compare(sys.argv[2]);print(e,'files the same');[print('differs',*x) for x in w]
+    else:
+        f,_=build();print(len(f),'files')

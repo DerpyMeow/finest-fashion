@@ -1,28 +1,29 @@
 """Labeled photos and a 360 film of outfits, taken in the salon of the real game.
 
-python instruct/showcase/showcase.py swan                 a preview of one outfit: four photos and a film
-python instruct/showcase/showcase.py original             the first 22 outfits, photos and one film of all
-python instruct/showcase/showcase.py all --no-film        photos of everything
-python instruct/showcase/showcase.py swan organza --jar library/build/candidate.jar --name brides
+python instruct/showcase/showcase.py rose                 a preview of one outfit: four photos and a film
+python instruct/showcase/showcase.py all                  photos and one film of every preset
+python instruct/showcase/showcase.py rose winter --jar asset-library/engine/build/candidate.jar --name garden
+python instruct/showcase/showcase.py all --presets        six pictures of every preset for the asset library, without a film
 
-Results go to reference/showcase/<name>, which Git ignores. Read instruct/showcase/README.md first.
+Results go to reference/showcase/<name>, which Git ignores. With --presets they go to asset-library/full-outfit-presets/outfit-preset-pictures. Read instruct/showcase/README.md first.
 """
 from pathlib import Path
 import argparse, glob, json, os, re, shutil, subprocess, sys, tempfile, time, unicodedata, zipfile
 here=Path(__file__).resolve().parent;root=here.parents[1]
-sys.path.insert(0,str(root/'library'))
+sys.path[:0]=[str(root/'asset-library/engine/compatibility-engine'),str(root/'asset-library/engine/other-engine')]
 FORGE='1.20.1-forge-47.4.0'
 PHOTO=(1728,2160);FILM=(1920,1080)
 TURN,MIX=270,24                    # frames of one turn (4.5 s at 60 a second) and of a dissolve
 # name, then yaw pitch distance height side. Yaw 0 is the front.
 VIEWS=[('Front','0 4 4.8 1.0 0'),('Side','90 4 5.1 1.0 0'),('Back','180 5 4.85 1.0 0'),('Close-up','-22 3 1.95 1.55 0')]
+# The preset pictures of the asset library.
+ANGLES=[('Front','0 4 4.8 1.0 0'),('Right','-90 4 5.1 1.0 0'),('Back','180 5 4.85 1.0 0'),('Left','90 4 5.1 1.0 0'),('Three-quarter','-35 6 4.9 1.0 0'),('Close-up','-22 3 1.95 1.55 0')]
 STAGE='0 4 4.6 1.06 0'
 
 def catalog():
     """Ids, titles and characters in the order of the wardrobe."""
-    s=(root/'source/src/main/java/dev/finestfashion/Catalog.java').read_text(encoding='utf8')
-    people=re.findall(r'"([^"]+)"',re.search(r'PEOPLE=\{([^}]*)\}',s)[1])
-    return {i:(t,people[int(p)]) for i,p,t in re.findall(r'card\("(\w+)",(\d+),"([^"]+)"',s)}
+    import assemble
+    return {p['id']:(p['title'],p['character']) for p in assemble.presets(True)}
 def slug(s):return re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFD',s).encode('ascii','ignore').decode().lower()).strip('-')
 def java(version,tool):
     for p in sorted(glob.glob(f'C:/Program Files/*/jdk-{version}*/bin/{tool}.exe'),reverse=True):return p
@@ -64,11 +65,12 @@ pauseOnLostFocus:false
 skipMultiplayerWarning:true
 soundCategory_master:0.0
 '''
-def start(work,number,jar,cam,lines,ff):
+def start(work,number,jar,cam,lines,ff,saved=None):
     """One isolated game in a folder of its own. The player's own game, worlds and mods are only read, never touched."""
     M=Path(os.environ['APPDATA'])/'.minecraft';game=work/f'game{number}';(game/'mods').mkdir(parents=True);(game/'config').mkdir()
     shutil.copy(jar,game/'mods/Finest-Fashion.jar');shutil.copy(cam,game/'mods')
-    (game/'config/fml.toml').write_text('earlyWindowControl = false\nversionCheck = false\n');(game/'options.txt').write_text(OPTIONS);(game/'script.txt').write_text('\n'.join(lines)+'\n')
+    (game/'config/fml.toml').write_text('earlyWindowControl = false\nversionCheck = false\n');(game/'options.txt').write_text(OPTIONS);(game/'script.txt').write_text('\n'.join(lines)+'\n',encoding='utf8')
+    if saved:(game/'config/finest_fashion').mkdir();shutil.copy(saved,game/'config/finest_fashion/wardrobe.json')
     load=lambda n:json.loads((M/f'versions/{n}/{n}.json').read_text(encoding='utf8'));f=load(FORGE);v=load('1.20.1');cp=[];seen=set()
     for d in f['libraries']+v['libraries']:
         ok=True
@@ -83,11 +85,11 @@ def start(work,number,jar,cam,lines,ff):
     return game,subprocess.Popen(cmd,cwd=game,stdout=open(game/'log.txt','w'),stderr=subprocess.STDOUT,env=dict(os.environ,SHOWCASE_FFMPEG=ff or ''))
 def main():
     cards=catalog();a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('outfits',nargs='+',help='ids, or: all, original (the first 22)');a.add_argument('--jar',default=root/'latest-jar/Finest-Fashion.jar',type=Path)
+    a.add_argument('outfits',nargs='+',help='ids, or: all');a.add_argument('--jar',default=root/'latest-jar/Finest-Fashion.jar',type=Path)
     a.add_argument('--name',help='folder and file name of the result');a.add_argument('--no-film',action='store_true');a.add_argument('--no-photos',action='store_true')
-    a.add_argument('--games',type=int,default=2,help='games at the same time, about 3.5 GB of graphics memory each');o=a.parse_args()
+    a.add_argument('--presets',action='store_true',help='six pictures for the asset library');a.add_argument('--games',type=int,default=2,help='games at the same time, about 3.5 GB of graphics memory each');o=a.parse_args();o.no_film|=o.presets;VIEWS=ANGLES if o.presets else globals()['VIEWS']
     ids=[]
-    for x in o.outfits:ids+=list(cards) if x=='all' else list(cards)[:22] if x=='original' else [x]
+    for x in o.outfits:ids+=list(cards) if x=='all' else [x]
     ids=list(dict.fromkeys(ids));bad=[i for i in ids if i not in cards]
     if bad:sys.exit(f'Unknown: {", ".join(bad)}. Known: {", ".join(cards)}')
     if not o.jar.is_file():sys.exit(f'{o.jar} is missing. Build it or give another with --jar.')
@@ -109,16 +111,18 @@ def main():
             for _,p in runs:
                 if p.poll() is None:p.kill();p.wait()
         shot=lambda f:next(q for q in (g/'shots'/f for g,_ in runs) if q.exists())
-        rows=[];(out/'photos').mkdir(parents=True,exist_ok=True)
+        rows=[];(work if o.presets else out/'photos').mkdir(parents=True,exist_ok=True);shelf=root/'asset-library/full-outfit-presets/outfit-preset-pictures'
         for n,i in enumerate(ids):
             title,who=cards[i]
-            if not o.no_photos:rows+=['\t'.join(['photo',str(shot(f'{i}_{k+1}.rgba')),*map(str,PHOTO),str(out/'photos'/f'{n+1:02d}_{slug(title)}_{k+1}-{v.lower()}.png'),title,who,v,count(n)]) for k,(v,_) in enumerate(VIEWS)]
+            if not o.no_photos:rows+=['\t'.join(['photo',str(shot(f'{i}_{k+1}.rgba')),*map(str,PHOTO),str(shelf/title/f'{title} {k+1} {v}.jpg' if o.presets else out/'photos'/f'{n+1:02d}_{slug(title)}_{k+1}-{v.lower()}.png'),title,who,v,count(n)]) for k,(v,_) in enumerate(VIEWS)]
             if ff:rows.append('\t'.join(['card',str(work/f'{i}.png'),*map(str,FILM),title,who,count(n)]))
         (work/'list.txt').write_text('\n'.join(rows)+'\n',encoding='utf8')
+        if o.presets:
+            for i in ids:(shelf/cards[i][0]).mkdir(parents=True,exist_ok=True)
         subprocess.run([java(17,'java'),'-Xmx8g','-Djava.util.concurrent.ForkJoinPool.common.parallelism=7',str(here/'Label.java'),str(work/'list.txt')],check=True)
         if ff:
             film=out/f'Finest-Fashion_{name}_360.mp4';new=work/'film.mp4'
             subprocess.run([java(17,'java'),str(here/'Film.java'),ff,str(new),str(TURN),str(MIX),'Finest Fashion, '+(cards[ids[0]][0] if len(ids)==1 else f'{len(ids)} outfits'),*(x for i in ids for x in (str(shot(f'{i}.mp4')),str(work/f'{i}.png')))],check=True);shutil.move(new,film)
-        if not any((out/'photos').iterdir()):(out/'photos').rmdir()
-    print(f'{len(ids)} outfits in {time.time()-began:.0f} s:',out)
+        if not o.presets and not any((out/'photos').iterdir()):(out/'photos').rmdir()
+    print(f'{len(ids)} outfits in {time.time()-began:.0f} s:',shelf if o.presets else out)
 if __name__=='__main__':main()

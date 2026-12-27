@@ -1,0 +1,72 @@
+{
+ "id": "5-3-11",
+ "name": "Deep Teal Train",
+ "type": "overskirt",
+ "place": "overskirt",
+ "origin": {
+  "outfit": "Midnight Rosarium",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "train_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 6952,
+   "faces": 6070
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "5-3-11_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [4, "velvet", "12434c", "3a8089"]
+   ]
+  },
+  {
+   "name": "tonal",
+   "file": "5-3-11_tonal.png",
+   "fabric": "s",
+   "colors": [
+    [6, "tonal", "1c5963", "3f8c95"]
+   ]
+  },
+  {
+   "name": "briar",
+   "file": "5-3-11_briar.png",
+   "fabric": ".",
+   "colors": [
+    [7, "briar", "4e3632", "954552"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "5-3-11_lace.png",
+   "fabric": ".",
+   "colors": [
+    [8, "lace", "1f1f26", "4c4b56"]
+   ]
+  },
+  {
+   "name": "jet",
+   "file": "5-3-11_jet.png",
+   "fabric": "s",
+   "colors": [
+    [11, "jet", "1e1e26", "4a4a58"]
+   ]
+  }
+ ]
+}

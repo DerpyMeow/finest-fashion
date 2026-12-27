@@ -1,0 +1,49 @@
+{
+ "id": "2-1-3",
+ "name": "Jeweled Moon Comb",
+ "type": "hats",
+ "place": "headwear",
+ "origin": {
+  "outfit": "Celestial Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "hat",
+ "version": 1,
+ "panels": [
+  {
+   "name": "comb",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1919,
+   "faces": 984
+  }
+ ],
+ "cloths": [
+  {
+   "name": "silver",
+   "file": "2-1-3_silver.png",
+   "fabric": "m",
+   "colors": [
+    [11, "silver", "b7c1d9", "feffff"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "2-1-3_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [12, "pearl", "fbf7fd", "ffffff"]
+   ]
+  }
+ ]
+}

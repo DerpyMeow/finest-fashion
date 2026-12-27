@@ -1,0 +1,41 @@
+{
+ "id": "6-1-5",
+ "name": "Black Fur Stole",
+ "type": "stole",
+ "place": "stole",
+ "origin": {
+  "outfit": "The Crimson Empress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "version": 1,
+ "panels": [
+  {
+   "name": "stole",
+   "bone": "capelet",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.19,
+    "drag": 0.57,
+    "flex": 1.0,
+    "flutter": 0.65,
+    "start": 9.6,
+    "end": 23.4
+   },
+   "vertices": 10917,
+   "faces": 7884
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fur",
+   "file": "6-1-5_fur.png",
+   "fabric": "u",
+   "colors": [
+    [99, "fur", "1a1a1b", "272729"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+package net.minecraftforge.client.event; public class RenderLivingEvent<T,M>{public static class Pre<T,M> extends RenderLivingEvent<T,M>{}public static class Post<T,M> extends RenderLivingEvent<T,M>{}
+ public net.minecraft.client.renderer.entity.LivingEntityRenderer getRenderer(){return EntityRenderersEvent.AddLayers.current;}
+ public net.minecraft.world.entity.LivingEntity getEntity(){return net.minecraft.client.Minecraft.m_91087_().f_91074_;}}

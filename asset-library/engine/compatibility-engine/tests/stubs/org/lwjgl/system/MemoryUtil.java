@@ -1,0 +1,1 @@
+package org.lwjgl.system; public final class MemoryUtil{static Error no(){return new AssertionError("Raw memory is only for the game");}public static long memAddress0(java.nio.Buffer b){throw no();}public static void memPutLong(long p,long v){throw no();}public static void memPutInt(long p,int v){throw no();}public static int memGetInt(long p){throw no();}}

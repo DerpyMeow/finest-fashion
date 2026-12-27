@@ -1,0 +1,78 @@
+{
+ "id": "7-1-19",
+ "name": "Black Fur Hem Trimming",
+ "type": "flourish",
+ "place": "flourish",
+ "origin": {
+  "outfit": "Imperial Burgundy",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "version": 1,
+ "panels": [
+  {
+   "name": "trimming_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 4107,
+   "faces": 2956
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wool",
+   "file": "7-1-19_wool.png",
+   "fabric": "v",
+   "colors": [
+    [4, "wool", "521b33", "8d4a68"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "7-1-19_fur.png",
+   "fabric": "u",
+   "colors": [
+    [5, "fur", "1e1b1e", "403c44"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "7-1-19_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [6, "tuft", "232024", "363239"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "7-1-19_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "leather", "1e191e", "302a31"],
+    [101, "cloth", "815345", "b68673"],
+    [102, "cloth", "1e151c", "483b46"],
+    [103, "cloth", "531b34", "8d4b69"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "7-1-19_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "plate", "a9803c", "debc76"],
+    [101, "gem", "98233c", "df7d8e"],
+    [102, "plate", "a9803c", "debc77"],
+    [103, "cloth", "1e151c", "483a46"]
+   ]
+  }
+ ]
+}
