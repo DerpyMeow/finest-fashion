@@ -51,6 +51,17 @@ def briar(res,w,h,seed,plan,leafy=1.):
         (a,b,r),(c,d,_)=plan[i],plan[i+1]
         if abs(a-c)<w*.45:stem.stroke([[a,b],[(a+c)/2+.25*(d-b),(b+d)/2-.25*(c-a)+.3],[c,d]],[.05,.07,.05]);m=((a+c)/2,(b+d)/2+.2);stem.scroll(*m,1.2+i,1.1,(-1)**i*1.2,.045,3)
     return petal,rose,leaf,tone,stem.silver
+def lily(t,x,y,z,up=1):
+    """A heraldic lily of our own: three petals, a clasp and a foot. up=1: its tip points to y = 0."""
+    s=-up*z;t.stroke([[x,y+.42*s*-1],[x,y+.05*s],[x,y+.62*s],[x,y+1.0*s]],[.07*z,.17*z,.15*z,.02*z])
+    for d in(-1,1):t.stroke([[x+d*.05*z,y-.05*s],[x+d*.20*z,y+.42*s],[x+d*.52*z,y+.66*s],[x+d*.70*z,y+.40*s],[x+d*.54*z,y+.24*s]],[.05*z,.10*z,.13*z,.10*z,.05*z]);t.stroke([[x+d*.05*z,y-.12*s],[x+d*.26*z,y-.34*s],[x+d*.40*z,y-.26*s]],[.05*z,.07*z,.04*z])
+    t.stroke([[x-.24*z,y-.08*s],[x+.24*z,y-.08*s]],[.055*z,.055*z]);t.dot(x,y+.35*s,.07*z,'light')
+def relief(motif,on,out,color,deep,lit,light,grain):
+    """Metal thread with a lit and a shaded side, so flat lace looks raised."""
+    soft=motif
+    for _ in range(3):soft=(soft*2+sum(np.roll(soft,q,(0,1)) for q in((1,0),(-1,0),(0,1),(0,-1))))/6
+    side=np.roll(soft,(2,2),(0,1))-np.roll(soft,(-2,-2),(0,1));res=len(motif);y,x=np.mgrid[:res,:res]/res;twist=.5+.5*cos(TAU*(62*x+62*y));img=rgb(color)*(.86+.12*twist+.03*grain)[...,None]
+    img=img+(rgb(lit)-img)*np.clip(-1.15*side+.30*light,0,.9)[...,None];img=img+(rgb(deep)-img)*np.clip(1.15*side+.50*(motif<.40),0,.85)[...,None];return out(img,np.where(on,255,0))
 def textile(kind,color='#ffffff',res=504,deep='#404040',lit='#ffffff',shadow=None,accent='#ffffff',petal='#ffffff',style='',seed=0,count=12):
     y,x=np.mgrid[:res,:res]/res;X=x*TAU;Y=y*TAU;c=rgb(color);rng,grain=grainy(res,910+seed+sum(map(ord,kind)))
     def out(img,alpha=255):return np.dstack((img,np.broadcast_to(np.asarray(alpha,float),x.shape))).clip(0,255).astype('uint8')
@@ -126,5 +137,57 @@ def textile(kind,color='#ffffff',res=504,deep='#404040',lit='#ffffff',shadow=Non
         t=Thread(res,12.,6.,3)
         for k,o in enumerate((0,.55,1.1)):t.stroke([[-.5,1+o],[3,1+o],[3.01,1+o],[4.2,2.6+o*.7],[4.21,2.6+o*.7],[7.8,2.6+o*.7],[7.81,2.6+o*.7],[9,1+o],[9.01,1+o],[12.5,1+o]],[.11]*10)
         return cutout(t,color,petal,lit,.2)
+    if kind=='nd_guipure_vine':
+        # Heavy metal lace. y runs from the sewn edge to the scallops. Three scallops to a repeat, a lily in each and a rosette between them.
+        W,H=12.,4.5;t=Thread(res,W,H,17+seed);u=x*W;v=y*H;low=lambda q:3.10+1.18*np.clip(1-abs((q%4)/2-1)**2.1,0,1)**.62
+        for k in range(-1,4):
+            c0=4*k+2;lily(t,c0,2.98,1.42)
+            for d in(-1,1):
+                t.scroll(c0+d*.32,3.45,(-.35 if d>0 else pi+.35),1.75,-d*1.05,.135,3);t.scroll(c0+d*2.0,.80,(pi/2+d*.75),1.55,-d*1.0,.110,3);t.stroke([[c0+d*.18,2.55],[c0+d*.85,2.15],[c0+d*1.45,2.35]],[.09,.10,.07])
+            t.flower(4*k,1.92,.60,.3,6);t.dot(4*k,1.92,.17,'light');t.dot(c0,.88,.20,'silver');t.dot(4*k,2.92,.15,'silver')
+        edge=low(u);cord=bell(v-edge+.16,.115)+bell(v-edge+.52,.05)+bell(v-.16,.13)+.9*bell(v-.52,.055);pic=np.clip(1.3-np.hypot(((u*1.5)%1-.5)/1.5,v-edge-.03)/.13,0,1);motif=np.clip(np.maximum.reduce([t.silver,.95*(t.rose>.4),cord,pic*(v>edge-.1)]),0,1)
+        bars=np.maximum(abs(cos(TAU*(9*x+7*y))),abs(cos(TAU*(9*x-7*y))));on=((motif>.40)|((bars>.955)&(v<edge)&(v>.2)))&(v<edge+.17);return relief(motif,on,out,color,deep,lit,t.light,grain)
+    if kind=='nd_scroll_vine':
+        # A wavy stem with a scroll in every bend, for seams, sleeves and rolls. Two waves to a repeat.
+        W,H=12.,4.;t=Thread(res,W,H,23+seed);q=np.linspace(-1,13,57);t.stroke(np.c_[q,2+.82*sin(TAU*q/6)],[.115]*2)
+        for k in range(-1,6):
+            f=1 if k%2 else -1;c0=1.5+3*k;t.flower(c0,2+f*.10,.58,.3+.5*pi*(f<0),5);t.dot(c0,2+f*.10,.17,'light')
+            for d in(-1,1):t.scroll(c0+d*1.05,2-f*.10,(pi/2 if f>0 else -pi/2)+d*f*-.25,1.75,-d*f*1.75,.10,2)
+            for a,l in((-.55,.80),(0,1.0),(.55,.80)):t.leaf(c0+.25*sin(a),2-f*(.88+.06*cos(a)),-f*pi/2+a,l)
+            t.dot(c0+1.5,2+f*1.15,.14,'silver');t.dot(c0+1.5,2-f*1.15,.14,'silver')
+        motif=np.clip(np.maximum(t.silver,.95*(t.rose>.4)),0,1);return relief(motif,motif>.40,out,color,deep,lit,t.light,grain)
+    if kind=='nd_crest_vine':
+        # Lilies and palmettes that grow from a border into plain cloth. y = 0 is the border.
+        W,H=12.,6.;t=Thread(res,W,H,29+seed)
+        for k in range(-1,5):
+            c0=1.5+3*k
+            if k%2:
+                t.stroke([[c0,-.1],[c0,1.2],[c0,3.1]],[.12,.10,.08]);lily(t,c0,4.15,1.75,-1)
+                for d in(-1,1):t.scroll(c0,.55,(pi/2-d*.75),2.6,-d*1.35,.115,4);t.leaf(c0+d*.12,2.0,pi/2-d*.8,.95)
+            else:
+                t.stroke([[c0,-.1],[c0,1.4]],[.11,.08]);t.flower(c0,1.75,.62,.2,6);t.dot(c0,1.75,.18,'light')
+                for a in(-.75,0,.75):t.leaf(c0+.45*sin(a),1.95+.45*cos(a),pi/2-a,.95)
+                for d in(-1,1):t.scroll(c0+d*.1,.35,(pi/2-d*1.05),1.7,-d*1.2,.095,3)
+                t.dot(c0,3.35,.12,'silver');t.dot(c0,3.8,.08,'silver')
+        motif=np.clip(np.maximum(t.silver,.95*(t.rose>.4)),0,1);return relief(motif[::-1],motif[::-1]>.40,out,color,deep,lit,t.light[::-1],grain[::-1])[::-1]
+    if kind=='nd_orphrey':
+        # An embroidered band between two cords: scrolls and rosettes in metal thread on dark satin.
+        W,H=12.,2.3;t=Thread(res,W,H,31+seed)
+        for k in range(-1,5):
+            c0=3*k;t.flower(c0,1.15,.60,.0,6);t.dot(c0,1.15,.18,'light');lily(t,c0+1.5,1.15,.72,1 if k%2 else -1)
+            for d in(-1,1):t.scroll(c0+d*.62,1.15,(-.95 if d>0 else pi+.95),1.15,d*1.75,.10,1);t.scroll(c0+d*.62,1.15,(.95 if d>0 else pi-.95),1.15,-d*1.75,.10,1)
+        v=y*H;cord=bell(v-.15,.11)+bell(v-H+.15,.11);motif=np.clip(np.maximum.reduce([t.silver,.95*(t.rose>.4),cord]),0,1);ground=rgb(accent)*(.94+.08*cos(TAU*70*(x+y))+.03*grain)[...,None]
+        im=relief(motif,motif>.40,out,color,deep,lit,t.light,grain)[...,:3].astype(float);rim=np.clip(np.roll(motif,(3,2),(0,1))-motif,0,1);g=ground*(1-.45*rim)[...,None];return out(np.where((motif>.40)[...,None],im,g))
+    if kind=='nd_ogee_vine':
+        # Woven court pattern: lilies in pointed frames of leaves, half a step apart. Closed in both directions.
+        W=H=13.;t=Thread(res,W,H,37+seed)
+        for i in range(-1,3):
+            for j in range(-1,5):
+                cx=6.5*i+3.25*(j%2);cy=3.25*j
+                lily(t,cx,cy+.40,1.38)
+                for d in(-1,1):
+                    q=np.linspace(0,1,9);t.stroke(np.c_[cx+d*(3.25*(q-.17*sin(TAU*q)))/1.0*1.0,cy-3.25+0*q+3.25*q+.0][1:-1],[.06,.095,.06]);t.leaf(cx+d*1.35,cy-2.05,(.9 if d>0 else pi-.9),.95);t.leaf(cx+d*2.1,cy-1.1,(.2 if d>0 else pi-.2),.75)
+                t.dot(cx,cy-2.45,.20,'silver');t.dot(cx,cy+1.75,.10,'silver')
+        return cutout(t,color,petal,lit,.18)
     raise ValueError('Unknown cloth '+kind)
 def rgbhex(v):return '#%02x%02x%02x'%tuple(int(np.clip(q,0,255)) for q in v)

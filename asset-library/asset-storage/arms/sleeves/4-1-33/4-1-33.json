@@ -1,0 +1,156 @@
+{
+ "id": "4-1-33",
+ "name": "Royal Ruby Sleeves with Lace Petals",
+ "type": "sleeves",
+ "place": "sleeves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_shoulder",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_petals",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3979,
+   "faces": 2899
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2914,
+   "faces": 2192
+  },
+  {
+   "name": "right_shoulder",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_petals",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3979,
+   "faces": 2899
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2914,
+   "faces": 2192
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "4-1-33_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "9c1b28", "cd3e46"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "4-1-33_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "a51e2b", "d84b54"],
+    [101, "cloths_2", "221822", "483747"],
+    [102, "cloths_3", "a46343", "ce8e6b"],
+    [103, "cloths_4", "ba9547", "edd28d"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-33_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "trims_1", "c49c49", "edd28e"],
+    [101, "trims_2", "881124", "da707f"],
+    [102, "trims_3", "e7e0d4", "ffffff"],
+    [103, "trims_4", "c3a159", "f7e2a2"]
+   ]
+  },
+  {
+   "name": "guipure",
+   "file": "4-1-33_guipure.png",
+   "fabric": "m",
+   "colors": [
+    [0, "guipure", "b38e45", "e7c97d"]
+   ]
+  },
+  {
+   "name": "threads",
+   "file": "4-1-33_threads.png",
+   "fabric": "mmms",
+   "colors": [
+    [100, "threads_1", "bf9b50", "edd085"],
+    [101, "threads_2", "c09c51", "edd085"],
+    [102, "threads_3", "6c3926", "e1c175"],
+    [103, "threads_4", "7d2633", "cf5a55"]
+   ]
+  }
+ ]
+}

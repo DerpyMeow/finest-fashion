@@ -2,31 +2,31 @@
 
 Written by `preset.py pages`. Do not edit it by hand.
 
-440 approved assets, 116 that rest in `unintegrated`, 25 presets.
+455 approved assets, 116 that rest in `unintegrated`, 25 presets.
 
 | Type | Name | Approved | Resting | In work |
 |---|---|---|---|---|
 | 1-1 | character, base model shape | 1 | 1 | 0 |
 | 1-2 | character, face | 5 | 3 | 0 |
 | 1-3 | character, hair | 30 | 10 | 0 |
-| 2-1 | headwear, hats | 20 | 2 | 0 |
+| 2-1 | headwear, hats | 21 | 2 | 0 |
 | 2-2 | headwear, veils | 2 | 3 | 0 |
 | 2-3 | headwear, earrings | 20 | 9 | 0 |
-| 3-1 | upper body, bodice | 25 | 10 | 0 |
-| 3-2 | upper body, collar | 11 | 4 | 0 |
-| 3-3 | upper body, necklace | 10 | 4 | 0 |
+| 3-1 | upper body, bodice | 26 | 10 | 0 |
+| 3-2 | upper body, collar | 12 | 4 | 0 |
+| 3-3 | upper body, necklace | 11 | 4 | 0 |
 | 3-4 | upper body, waist | 8 | 2 | 0 |
 | 3-5 | upper body, ornament | 13 | 3 | 0 |
-| 4-1 | arms, sleeves | 28 | 4 | 0 |
+| 4-1 | arms, sleeves | 29 | 4 | 0 |
 | 4-2 | arms, gloves | 16 | 5 | 0 |
 | 5-1 | lower body, underskirt | 39 | 0 | 0 |
-| 5-2 | lower body, skirt | 49 | 12 | 0 |
-| 5-3 | lower body, overskirt | 20 | 9 | 0 |
-| 5-4 | lower body, drapery | 26 | 2 | 0 |
+| 5-2 | lower body, skirt | 51 | 12 | 0 |
+| 5-3 | lower body, overskirt | 22 | 9 | 0 |
+| 5-4 | lower body, drapery | 28 | 2 | 0 |
 | 6-1 | outerwear, stole | 13 | 3 | 0 |
 | 6-2 | outerwear, jacket | 1 | 3 | 0 |
-| 7-1 | decorations, flourish | 26 | 4 | 0 |
-| 7-2 | decorations, bow | 9 | 1 | 0 |
+| 7-1 | decorations, flourish | 28 | 4 | 0 |
+| 7-2 | decorations, bow | 11 | 1 | 0 |
 | 7-3 | decorations, ribbons | 2 | 0 | 0 |
 | 8-1 | handheld, handpiece | 6 | 3 | 0 |
 | 8-2 | handheld, fan | 22 | 9 | 0 |
@@ -35,7 +35,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 9-1 | finishing, shoes | 23 | 10 | 0 |
 | 9-2 | finishing, hosiery | 5 | 0 | 0 |
 | 9-3 | finishing, nails | 4 | 0 | 0 |
-| | **All** | **440** | **116** | **0** |
+| | **All** | **455** | **116** | **0** |
 
 ## 1-1 Base model shape
 
@@ -111,7 +111,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 2-1-17 | Ivory Fur Frost Hat | 1 | Sapphire Frost |
 | 2-1-18 | Ribboned Rose Bonnet | 1 | Winter Blossom |
 | 2-1-21 | Cream Promenade Hat | 2 | Ivory Promenade |
-| 2-1-22 | Scarlet Padded Court Headdress | 1 | Scarlet Regent |
+| 2-1-22 | Scarlet Padded Court Headdress | 1 | chosen by the player |
+| 2-1-23 | Royal Scarlet Court Headdress | 1 | Scarlet Regent |
 
 ## 2-2 Veils
 
@@ -173,7 +174,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-1-22 | Dusty Rose Coat | 1 | Winter Blossom |
 | 3-1-33 | Ivory Pin-Tucked Blouse | 1 | Ivory Promenade |
 | 3-1-34 | Charcoal Jersey Top | 1 | Mayfair Check |
-| 3-1-35 | Ruby Velvet Bodice with Ivory Front | 1 | Scarlet Regent |
+| 3-1-35 | Ruby Velvet Bodice with Ivory Front | 1 | chosen by the player |
+| 3-1-36 | Royal Ruby Bodice with Gold Scrolls | 1 | Scarlet Regent |
 
 ## 3-2 Collar
 
@@ -189,7 +191,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-2-8 | Ivory Frost Fur Collar | 1 | Sapphire Frost |
 | 3-2-9 | Cream Fur Blossom Collar | 1 | Winter Blossom |
 | 3-2-14 | Ivory Frilled Standing Collar | 1 | Ivory Promenade |
-| 3-2-15 | Ivory Pleated Fan Collar | 1 | Scarlet Regent |
+| 3-2-15 | Ivory Pleated Fan Collar | 1 | chosen by the player |
+| 3-2-16 | Royal Fan Collar with Gold Lace | 1 | Scarlet Regent |
 
 ## 3-3 Necklace
 
@@ -204,7 +207,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-3-7 | Reverie Pearl Necklace | 1 | Porcelain Reverie |
 | 3-3-8 | Rosarium Garnet Necklace | 1 | Midnight Rosarium |
 | 3-3-9 | Rosewood Cameo Necklace | 1 | Rosewood Mourning |
-| 3-3-14 | Gold Leaf Collar Necklace | 1 | Scarlet Regent |
+| 3-3-14 | Gold Leaf Collar Necklace | 1 | chosen by the player |
+| 3-3-15 | Royal Gold Leaf and Pearl Necklace | 1 | Scarlet Regent |
 
 ## 3-4 Waist
 
@@ -268,7 +272,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 4-1-25 | Dusty Rose Coat Sleeves | 1 | Winter Blossom |
 | 4-1-30 | Ivory Gathered Blouse Sleeves | 1 | Ivory Promenade |
 | 4-1-31 | Charcoal Jersey Sleeves | 1 | Mayfair Check |
-| 4-1-32 | Ruby Sleeves with Petal Shoulders | 2 | Scarlet Regent |
+| 4-1-32 | Ruby Sleeves with Petal Shoulders | 2 | chosen by the player |
+| 4-1-33 | Royal Ruby Sleeves with Lace Petals | 1 | Scarlet Regent |
 
 ## 4-2 Gloves
 
@@ -386,8 +391,10 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-2-57 | Ivory Promenade Skirt | 1 | Ivory Promenade |
 | 5-2-58 | Ivory Promenade Skirt with Sweep | 1 | Ivory Promenade |
 | 5-2-59 | Olive Pleated Mini Skirt | 1 | Mayfair Check |
-| 5-2-60 | Wine Skirt with Gold Bands | 1 | Scarlet Regent |
-| 5-2-61 | Grand Wine Skirt with Gold Bands | 1 | Scarlet Regent |
+| 5-2-60 | Wine Skirt with Gold Bands | 1 | chosen by the player |
+| 5-2-61 | Grand Wine Skirt with Gold Bands | 1 | chosen by the player |
+| 5-2-62 | Royal Wine Skirt with Jeweled Bands | 1 | Scarlet Regent |
+| 5-2-63 | Grand Royal Wine Skirt with Jeweled Bands | 1 | Scarlet Regent |
 
 ## 5-3 Overskirt
 
@@ -411,8 +418,10 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-3-16 | Grand Green Country Overskirt | 1 | Verdant Estate |
 | 5-3-17 | Blue-Black Silk Overskirt | 1 | Rosewood Mourning |
 | 5-3-18 | Grand Blue-Black Silk Overskirt | 1 | Rosewood Mourning |
-| 5-3-28 | Ruby Velvet Skirt with Striped Revers | 1 | Scarlet Regent |
-| 5-3-29 | Grand Ruby Velvet Skirt with Striped Revers | 1 | Scarlet Regent |
+| 5-3-28 | Ruby Velvet Skirt with Striped Revers | 1 | chosen by the player |
+| 5-3-29 | Grand Ruby Velvet Skirt with Striped Revers | 1 | chosen by the player |
+| 5-3-30 | Royal Ruby Brocade Skirt with Gold Lace | 1 | Scarlet Regent |
+| 5-3-31 | Grand Royal Ruby Brocade Skirt with Gold Lace | 1 | Scarlet Regent |
 
 ## 5-4 Drapery
 
@@ -442,8 +451,10 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-4-22 | Grand Draped Velvet Back | 1 | Imperial Burgundy |
 | 5-4-25 | Sage Hip Drape | 1 | Ivory Promenade |
 | 5-4-26 | Sage Hip Drape with Sweep | 1 | Ivory Promenade |
-| 5-4-27 | Ruby Hip Drapes with Gold Border | 1 | Scarlet Regent |
-| 5-4-28 | Grand Ruby Hip Drapes with Gold Border | 1 | Scarlet Regent |
+| 5-4-27 | Ruby Hip Drapes with Gold Border | 1 | chosen by the player |
+| 5-4-28 | Grand Ruby Hip Drapes with Gold Border | 1 | chosen by the player |
+| 5-4-29 | Royal Hip Drapes with Gold Lace | 1 | Scarlet Regent |
+| 5-4-30 | Grand Royal Hip Drapes with Gold Lace | 1 | Scarlet Regent |
 
 ## 6-1 Stole
 
@@ -499,6 +510,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 7-1-24 | Grand Ivory Frost Hem Trimming | 1 | Sapphire Frost |
 | 7-1-25 | Cream Fur Hem Trimming | 1 | Winter Blossom |
 | 7-1-26 | Grand Cream Fur Hem Trimming | 1 | Winter Blossom |
+| 7-1-31 | Crimson Roses with Gold Leaves | 1 | Scarlet Regent |
+| 7-1-32 | Grand Crimson Roses with Gold Leaves | 1 | Scarlet Regent |
 
 ## 7-2 Bow
 
@@ -513,6 +526,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 7-2-7 | Grand Patterned Side Bow | 1 | Nocturne Brocade |
 | 7-2-8 | Dusty Pink Sash Bow | 1 | Rosewood Mourning |
 | 7-2-9 | Grand Dusty Pink Sash Bow | 1 | Rosewood Mourning |
+| 7-2-11 | Garnet Court Bow with Gold Binding | 1 | Scarlet Regent |
+| 7-2-12 | Grand Garnet Court Bow with Gold Binding | 1 | Scarlet Regent |
 
 ## 7-3 Ribbons
 

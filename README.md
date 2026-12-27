@@ -32,7 +32,7 @@ Every outfit has its own cut, its own cloth, its own jewelry and its own way of 
 | **Nocturne Brocade** | Seraphina | High-necked black satin with silver damask panels and forearms, gathered sleeves, a bustle and a large patterned bow at one side |
 | **Verdant Estate** | Rudbeckia | Green country jacket over a ruffled ivory jabot and pleated skirt, with a laced brown corset and striped hip bows |
 | **Rosewood Mourning** | Isolde | Blue-black silk with antique lace, dark roses and dusty pink sashes, and a wide bonnet lined in rose |
-| **Scarlet Regent** | Seraphina | Ruby velvet court gown with a pleated ivory collar that stands open behind the head, gold-bordered hip drapes over striped panels, petal shoulders, a padded red headdress and black gloves |
+| **Scarlet Regent** | Seraphina | Ruby velvet court gown with a woven pattern, gold lace and embroidered lilies along every hem, over striped panels and jeweled gold bands. Crimson roses trail down the skirt, a garnet bow with long tails closes the back, and a pleated ivory collar edged in gold lace stands open behind the head. With petal shoulders, a padded headdress set with garnets, pearls and black gloves |
 
 ### Town and promenade
 

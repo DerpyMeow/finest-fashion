@@ -1,0 +1,527 @@
+{
+ "id": "royal",
+ "recipe": "outfits/ga1/royal.json",
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#f7e5dc"
+  },
+  "velvet": {
+   "kind": "nd_velvet",
+   "color": "#a91c2a",
+   "deep": "#4d0a14",
+   "lit": "#cf434a",
+   "shadow": "#30050d"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#b31f2d",
+     "deep": "#5c0d18",
+     "lit": "#dc5058",
+     "shadow": "#3c0710"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#241a24",
+     "deep": "#0f0a10",
+     "lit": "#4c3b4b",
+     "shadow": "#080508"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#ad6847",
+     "deep": "#643620",
+     "lit": "#cf906e",
+     "shadow": "#452313"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#c49c49",
+     "deep": "#73551f",
+     "lit": "#efd592",
+     "shadow": "#4d3712"
+    }
+   ]
+  },
+  "silks": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#ede2d4",
+     "deep": "#b09f90",
+     "lit": "#fffaf0",
+     "shadow": "#927f72"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#f1e9f0",
+     "deep": "#c2b2cb",
+     "lit": "#fffdfd",
+     "shadow": "#a493b0"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#671222",
+     "deep": "#320610",
+     "lit": "#97323f",
+     "shadow": "#22040a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#470d1d",
+     "deep": "#22040c",
+     "lit": "#8e3247",
+     "shadow": "#160207"
+    }
+   ]
+  },
+  "brocade": {
+   "kind": "nd_damask_vine",
+   "color": "#dcbb6c",
+   "petal": "#efd793",
+   "lit": "#fbeebd"
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#c49c49",
+     "deep": "#6b4d1c",
+     "lit": "#f5dd9c"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#8f1226",
+     "lit": "#f7a0ab"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "nd_ogee_vine",
+     "color": "#caa04d",
+     "petal": "#e0bf72",
+     "lit": "#f7e2a2"
+    }
+   ]
+  },
+  "guipure": {
+   "kind": "nd_guipure_vine",
+   "color": "#caa04d",
+   "deep": "#6d4f1f",
+   "lit": "#f3d78c"
+  },
+  "threads": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "nd_scroll_vine",
+     "color": "#caa04d",
+     "deep": "#6d4f1f",
+     "lit": "#f3d78c"
+    },
+    {
+     "kind": "nd_crest_vine",
+     "color": "#caa04d",
+     "deep": "#6d4f1f",
+     "lit": "#f3d78c"
+    },
+    {
+     "kind": "nd_orphrey",
+     "accent": "#4d0d1c",
+     "color": "#caa04d",
+     "deep": "#6d4f1f",
+     "lit": "#f3d78c"
+    },
+    {
+     "kind": "nd_ogee_vine",
+     "color": "#741b30",
+     "petal": "#741b30",
+     "lit": "#cf5a55"
+    }
+   ]
+  },
+  "petals": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_petal",
+     "color": "#a61e39",
+     "deep": "#4a0815",
+     "lit": "#dd5a68",
+     "accent": "#a61e39"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#6b1429",
+     "deep": "#2b0510",
+     "lit": "#a8405a",
+     "accent": "#6b1429"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#f1e4ca",
+     "deep": "#c4a987",
+     "lit": "#fffaf0",
+     "accent": "#f1e4ca"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#c1973f",
+     "deep": "#6d4f1f",
+     "lit": "#f0d68e",
+     "accent": "#c1973f"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [
+   1.18,
+   0.205,
+   0.6,
+   0.86,
+   0.34
+  ]
+ },
+ "surfaces": {
+  "brocade": "silk"
+ },
+ "assets": {
+  "hat": {
+   "type": "2-1",
+   "name": "Royal Scarlet Court Headdress",
+   "pieces": [
+    {
+     "id": "headdress",
+     "kind": "royal",
+     "part": "headdress",
+     "bone": "head"
+    }
+   ]
+  },
+  "bodice": {
+   "type": "3-1",
+   "name": "Royal Ruby Bodice with Gold Scrolls",
+   "pieces": [
+    {
+     "id": "shoulders",
+     "kind": "royal",
+     "part": "skin",
+     "bone": "body"
+    },
+    {
+     "id": "bodice",
+     "kind": "royal",
+     "part": "bodice",
+     "bone": "body"
+    },
+    {
+     "id": "insert",
+     "kind": "royal",
+     "part": "insert",
+     "bone": "body"
+    },
+    {
+     "id": "closing",
+     "kind": "royal",
+     "part": "closing",
+     "bone": "body"
+    }
+   ]
+  },
+  "collar": {
+   "type": "3-2",
+   "name": "Royal Fan Collar with Gold Lace",
+   "pieces": [
+    {
+     "id": "collar",
+     "kind": "royal",
+     "part": "collar",
+     "bone": "body"
+    }
+   ]
+  },
+  "necklace": {
+   "type": "3-3",
+   "name": "Royal Gold Leaf and Pearl Necklace",
+   "pieces": [
+    {
+     "id": "necklace",
+     "kind": "royal",
+     "part": "necklace",
+     "bone": "body"
+    }
+   ]
+  },
+  "sleeves": {
+   "type": "4-1",
+   "name": "Royal Ruby Sleeves with Lace Petals",
+   "pieces": [
+    {
+     "id": "left_shoulder",
+     "kind": "royal",
+     "part": "shoulder",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "left_petals",
+     "kind": "royal",
+     "part": "petals",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "left_sleeve",
+     "kind": "royal",
+     "part": "sleeve",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "right_shoulder",
+     "kind": "royal",
+     "part": "shoulder",
+     "bone": "right",
+     "side": -1
+    },
+    {
+     "id": "right_petals",
+     "kind": "royal",
+     "part": "petals",
+     "bone": "right",
+     "side": -1
+    },
+    {
+     "id": "right_sleeve",
+     "kind": "royal",
+     "part": "sleeve",
+     "bone": "right",
+     "side": -1
+    }
+   ]
+  },
+  "skirt_day": {
+   "type": "5-2",
+   "form": "day",
+   "name": "Royal Wine Skirt with Jeweled Bands",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "royal",
+     "part": "skirt",
+     "bone": "skirt",
+     "grand": 0,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  },
+  "over_day": {
+   "type": "5-3",
+   "form": "day",
+   "name": "Royal Ruby Brocade Skirt with Gold Lace",
+   "pieces": [
+    {
+     "id": "overskirt",
+     "kind": "royal",
+     "part": "overskirt",
+     "bone": "overskirt",
+     "grand": 0,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  },
+  "drapes_day": {
+   "type": "5-4",
+   "form": "day",
+   "name": "Royal Hip Drapes with Gold Lace",
+   "pieces": [
+    {
+     "id": "drapes",
+     "kind": "royal",
+     "part": "drapes",
+     "bone": "overskirt",
+     "grand": 0,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    },
+    {
+     "id": "clasps",
+     "kind": "royal",
+     "part": "clasps",
+     "bone": "overskirt",
+     "grand": 0,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  },
+  "skirt_grand": {
+   "type": "5-2",
+   "form": "grand",
+   "name": "Grand Royal Wine Skirt with Jeweled Bands",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "royal",
+     "part": "skirt",
+     "bone": "skirt",
+     "grand": 1,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  },
+  "over_grand": {
+   "type": "5-3",
+   "form": "grand",
+   "name": "Grand Royal Ruby Brocade Skirt with Gold Lace",
+   "pieces": [
+    {
+     "id": "overskirt",
+     "kind": "royal",
+     "part": "overskirt",
+     "bone": "overskirt",
+     "grand": 1,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  },
+  "drapes_grand": {
+   "type": "5-4",
+   "form": "grand",
+   "name": "Grand Royal Hip Drapes with Gold Lace",
+   "pieces": [
+    {
+     "id": "drapes",
+     "kind": "royal",
+     "part": "drapes",
+     "bone": "overskirt",
+     "grand": 1,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    },
+    {
+     "id": "clasps",
+     "kind": "royal",
+     "part": "clasps",
+     "bone": "overskirt",
+     "grand": 1,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  },
+  "roses_day": {
+   "type": "7-1",
+   "form": "day",
+   "name": "Crimson Roses with Gold Leaves",
+   "pieces": [
+    {
+     "id": "roses",
+     "part": "roses",
+     "kind": "royal",
+     "bone": "overskirt",
+     "grand": 0,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  },
+  "bow_day": {
+   "type": "7-2",
+   "form": "day",
+   "name": "Garnet Court Bow with Gold Binding",
+   "pieces": [
+    {
+     "id": "bow",
+     "part": "bow",
+     "kind": "royal",
+     "bone": "overskirt",
+     "grand": 0,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  },
+  "roses_grand": {
+   "type": "7-1",
+   "form": "grand",
+   "name": "Grand Crimson Roses with Gold Leaves",
+   "pieces": [
+    {
+     "id": "roses",
+     "part": "roses",
+     "kind": "royal",
+     "bone": "overskirt",
+     "grand": 1,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  },
+  "bow_grand": {
+   "type": "7-2",
+   "form": "grand",
+   "name": "Grand Garnet Court Bow with Gold Binding",
+   "pieces": [
+    {
+     "id": "bow",
+     "part": "bow",
+     "kind": "royal",
+     "bone": "overskirt",
+     "grand": 1,
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ]
+  }
+ }
+}

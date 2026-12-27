@@ -52,3 +52,9 @@ What a person should look at, because no test can judge it. Everything needs a n
 2. **Who has the hand.** Take a sword, a shield, both, a fan, a handbag and a muff while she carries it. Hit something: it folds, is gone, and comes back after about three seconds. Swim, climb, glide.
 3. **Mayfair Check.** Sit, ride and run in the short skirt, with and without stockings, in armor.
 4. **Two players.** The other sees the parasol, its way of being carried, its hand and its dyes.
+
+## Live tests for 2.4
+
+1. **Scarlet Regent.** Walk, run, sit, ride and glide with the day and the grand skirt, seen from behind: lace, embroidery and woven pattern stay on the folds, bow and roses do not sink in.
+2. **Frame time.** Several players or mannequins in this gown, the heaviest of the wardrobe.
+3. **Old colors.** A look of 2.3 with a dyed Scarlet Regent keeps its colors.

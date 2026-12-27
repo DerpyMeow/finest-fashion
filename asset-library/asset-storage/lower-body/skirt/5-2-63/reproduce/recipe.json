@@ -1,0 +1,193 @@
+{
+ "outfit": "royal",
+ "recipe": "outfits/ga1/royal.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "skirt",
+   "kind": "royal",
+   "part": "skirt",
+   "bone": "skirt",
+   "grand": 1,
+   "motion": "gala",
+   "span": [9.8, 23.7]
+  }
+ ],
+ "materials": {
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#b31f2d",
+     "deep": "#5c0d18",
+     "lit": "#dc5058",
+     "shadow": "#3c0710"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#241a24",
+     "deep": "#0f0a10",
+     "lit": "#4c3b4b",
+     "shadow": "#080508"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#ad6847",
+     "deep": "#643620",
+     "lit": "#cf906e",
+     "shadow": "#452313"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#c49c49",
+     "deep": "#73551f",
+     "lit": "#efd592",
+     "shadow": "#4d3712"
+    }
+   ]
+  },
+  "silks": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#ede2d4",
+     "deep": "#b09f90",
+     "lit": "#fffaf0",
+     "shadow": "#927f72"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#f1e9f0",
+     "deep": "#c2b2cb",
+     "lit": "#fffdfd",
+     "shadow": "#a493b0"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#671222",
+     "deep": "#320610",
+     "lit": "#97323f",
+     "shadow": "#22040a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#470d1d",
+     "deep": "#22040c",
+     "lit": "#8e3247",
+     "shadow": "#160207"
+    }
+   ]
+  },
+  "brocade": {
+   "kind": "nd_damask_vine",
+   "color": "#dcbb6c",
+   "petal": "#efd793",
+   "lit": "#fbeebd"
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#c49c49",
+     "deep": "#6b4d1c",
+     "lit": "#f5dd9c"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#8f1226",
+     "lit": "#f7a0ab"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "nd_ogee_vine",
+     "color": "#caa04d",
+     "petal": "#e0bf72",
+     "lit": "#f7e2a2"
+    }
+   ]
+  },
+  "guipure": {
+   "kind": "nd_guipure_vine",
+   "color": "#caa04d",
+   "deep": "#6d4f1f",
+   "lit": "#f3d78c"
+  },
+  "threads": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "nd_scroll_vine",
+     "color": "#caa04d",
+     "deep": "#6d4f1f",
+     "lit": "#f3d78c"
+    },
+    {
+     "kind": "nd_crest_vine",
+     "color": "#caa04d",
+     "deep": "#6d4f1f",
+     "lit": "#f3d78c"
+    },
+    {
+     "kind": "nd_orphrey",
+     "accent": "#4d0d1c",
+     "color": "#caa04d",
+     "deep": "#6d4f1f",
+     "lit": "#f3d78c"
+    },
+    {
+     "kind": "nd_ogee_vine",
+     "color": "#741b30",
+     "petal": "#741b30",
+     "lit": "#cf5a55"
+    }
+   ]
+  },
+  "petals": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_petal",
+     "color": "#a61e39",
+     "deep": "#4a0815",
+     "lit": "#dd5a68",
+     "accent": "#a61e39"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#6b1429",
+     "deep": "#2b0510",
+     "lit": "#a8405a",
+     "accent": "#6b1429"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#f1e4ca",
+     "deep": "#c4a987",
+     "lit": "#fffaf0",
+     "accent": "#f1e4ca"
+    },
+    {
+     "kind": "at_petal",
+     "color": "#c1973f",
+     "deep": "#6d4f1f",
+     "lit": "#f0d68e",
+     "accent": "#c1973f"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ },
+ "surfaces": {
+  "brocade": "silk"
+ }
+}

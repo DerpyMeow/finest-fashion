@@ -1,0 +1,113 @@
+{
+ "outfit": "royal",
+ "recipe": "outfits/ga1/royal.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "collar",
+   "kind": "royal",
+   "part": "collar",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "silks": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#ede2d4",
+     "deep": "#b09f90",
+     "lit": "#fffaf0",
+     "shadow": "#927f72"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#f1e9f0",
+     "deep": "#c2b2cb",
+     "lit": "#fffdfd",
+     "shadow": "#a493b0"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#671222",
+     "deep": "#320610",
+     "lit": "#97323f",
+     "shadow": "#22040a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#470d1d",
+     "deep": "#22040c",
+     "lit": "#8e3247",
+     "shadow": "#160207"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#c49c49",
+     "deep": "#6b4d1c",
+     "lit": "#f5dd9c"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#8f1226",
+     "lit": "#f7a0ab"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "nd_ogee_vine",
+     "color": "#caa04d",
+     "petal": "#e0bf72",
+     "lit": "#f7e2a2"
+    }
+   ]
+  },
+  "guipure": {
+   "kind": "nd_guipure_vine",
+   "color": "#caa04d",
+   "deep": "#6d4f1f",
+   "lit": "#f3d78c"
+  },
+  "threads": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "nd_scroll_vine",
+     "color": "#caa04d",
+     "deep": "#6d4f1f",
+     "lit": "#f3d78c"
+    },
+    {
+     "kind": "nd_crest_vine",
+     "color": "#caa04d",
+     "deep": "#6d4f1f",
+     "lit": "#f3d78c"
+    },
+    {
+     "kind": "nd_orphrey",
+     "accent": "#4d0d1c",
+     "color": "#caa04d",
+     "deep": "#6d4f1f",
+     "lit": "#f3d78c"
+    },
+    {
+     "kind": "nd_ogee_vine",
+     "color": "#741b30",
+     "petal": "#741b30",
+     "lit": "#cf5a55"
+    }
+   ]
+  }
+ },
+ "profiles": {}
+}

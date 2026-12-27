@@ -113,6 +113,8 @@ public final class Look {
             if(p.locked)q.addProperty("locked",true);
             all.add(k,q);
         });
+        // Scarlet Regent numbers its cloths anew since 2.4. Without this mark its dyes are those of 2.3.
+        if(pieces.values().stream().anyMatch(p->!p.dye.isEmpty()&&"scarletregent".equals(p.from==null?base:p.from)))o.addProperty("cloths",SEWN);
         if(all.size()>0)o.add("components",all);
         return o;
     }
@@ -180,6 +182,7 @@ public final class Look {
                     String v=d.getValue().isJsonPrimitive()?d.getValue().getAsString():"";
                     if(d.getKey().matches("[0-9]{1,4}")&&v.matches("#[0-9a-fA-F]{6}"))p.dye.put(Integer.parseInt(d.getKey()),Integer.parseInt(v.substring(1),16));
                 }
+                if(!o.has("cloths"))recolor(p,word(q,"from",l.base),p.from==null?l.base:p.from,slot);
                 if(q.has("move")&&q.get("move").isJsonArray()&&q.getAsJsonArray("move").size()==3){
                     var a=q.getAsJsonArray("move");p.x=limit(a.get(0).getAsFloat(),-3,3,0);p.y=limit(a.get(1).getAsFloat(),-3,3,0);p.z=limit(a.get(2).getAsFloat(),-3,3,0);}
                 if(q.has("size")&&q.get("size").isJsonPrimitive())p.size=limit(q.get("size").getAsFloat(),.6f,1.5f,1);
@@ -195,6 +198,25 @@ public final class Look {
             return l;
         }catch(RuntimeException|StackOverflowError e){return null;}
     }
+    private static final int SEWN=24;
+    /** The cloths of Scarlet Regent as they were numbered in 2.3. Its new gown sews other sheets, and its plain pieces became sources of their own. */
+    private static final Map<Integer,String> REGENT=Map.of(5,"velvet",6,"cloths",7,"silks",9,"skin",10,"brocade",132,"trims_1",133,"trims_2",134,"trims_3",135,"trims_4");
+    /** Dyes are saved by the number of the cloth. Those of 2.3 go to the cloth of the same name, or to its quarters if it is dyed by quarters now: each as much lighter or darker as 2.3 painted it. The fourth is gold or new and was never reached. */
+    private static void recolor(Piece p,String was,String now,String slot){
+        if(p.dye.isEmpty()||!"scarletregent".equals(was))return;
+        var cloths=Catalog.entry(now).cloths;var made=new TreeMap<Integer,Integer>();
+        for(int n:List.copyOf(p.dye.keySet())){
+            String name=REGENT.get(n);if(name==null)continue;
+            var same=cloths.values().stream().filter(c->c.name().equals(name)||c.name().matches(name+"_[1-3]")).toList();if(same.isEmpty())continue;
+            int color=p.dye.remove(n);
+            // The drops kept their old stones, which come after the new ones.
+            if(n>=132)made.put(slot.equals("earrings")?same.get(same.size()-1).number():same.get(0).number(),color);
+            else for(var c:same)made.put(c.number(),same.size()==1?color:shade(color,(float)Math.pow(bright(c.color())/(n==6?79f:117f),.8)));
+        }
+        p.dye.putAll(made);
+    }
+    private static float bright(int c){return .299f*(c>>16&255)+.587f*(c>>8&255)+.114f*(c&255);}
+    private static int shade(int c,float by){int r=0;for(int k=16;k>=0;k-=8)r|=Math.min(255,Math.round((c>>k&255)*by))<<k;return r;}
     private static boolean yes(JsonObject o,String k){return o.has(k)&&o.get(k).isJsonPrimitive()&&o.get(k).getAsBoolean();}
     private static String string(JsonObject o,String k,String or){return o.has(k)&&o.get(k).isJsonPrimitive()?o.get(k).getAsString():or;}
     private static String word(JsonObject o,String k,String or){String s=string(o,k,or);return s!=null&&s.matches("-|[a-z0-9_]{1,40}")?s:or;}

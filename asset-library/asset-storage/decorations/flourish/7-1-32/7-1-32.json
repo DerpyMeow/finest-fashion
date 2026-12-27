@@ -1,0 +1,49 @@
+{
+ "id": "7-1-32",
+ "name": "Grand Crimson Roses with Gold Leaves",
+ "type": "flourish",
+ "place": "flourish",
+ "version": 1,
+ "panels": [
+  {
+   "name": "roses",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 12720,
+   "faces": 6438
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "7-1-32_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "trims_1", "c49c49", "edd28e"],
+    [101, "trims_2", "881124", "da707f"],
+    [102, "trims_3", "e7e0d4", "ffffff"],
+    [103, "trims_4", "c3a159", "f7e2a2"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "7-1-32_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petals_1", "951b33", "d34e5f"],
+    [101, "petals_2", "601225", "9b3750"],
+    [102, "petals_3", "e0d2b9", "fffaea"],
+    [103, "petals_4", "af893a", "e8ca7f"]
+   ]
+  }
+ ]
+}

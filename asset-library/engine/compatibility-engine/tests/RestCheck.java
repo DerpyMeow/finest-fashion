@@ -54,6 +54,26 @@ public class RestCheck {
   String moved="{\"finest_fashion\":1,\"base\":\"violet\",\"components\":{\"skirt\":{\"from\":\"somebody_else\",\"asset\":\""+grand+"\"}}}";assert Look.parse(moved,true).source("skirt").equals("crimson");
   assert Look.parse(moved.replace("\"skirt\"","\"fan\""),true).piece("fan")==null&&Look.parse(moved.replace(grand,"5-2-9999"),true).piece("skirt")==null;
 
+  // Scarlet Regent was dressed anew in 2.4. Looks of 2.3 keep their colors, on the new gown and on its plain pieces.
+  if(Catalog.known("scarletregent")&&!Catalog.asset("5-2-62").isEmpty()){
+   String red="\"6\":\"#112233\",\"5\":\"#445566\",\"132\":\"#778899\"",old="{\"finest_fashion\":1,\"base\":\"BASE\",\"components\":{\"skirt\":{FROM\"dye\":{"+red+",\"10\":\"#aabbcc\"}},\"earrings\":{\"dye\":{\"132\":\"#778899\"}}}}";
+   Look o=Look.parse(old.replace("BASE","scarletregent").replace("FROM",""),true);var cloths=Catalog.entry("scarletregent").cloths;var d=o.piece("skirt").dye;int quarters=0;
+   for(var c:d.entrySet()){String name=cloths.get(c.getKey()).name();if(name.startsWith("cloths_")){quarters++;assert !name.endsWith("4")&&(c.getValue()>>16)<(c.getValue()&255):name;}else assert c.getValue()==(name.equals("velvet")?0x445566:name.equals("trims_1")?0x778899:name.equals("brocade")?0xaabbcc:-1):name;}
+   assert quarters==3&&d.size()==6&&Look.parse(o.text(),true).text().equals(o.text()):o.text();
+   var drops=o.piece("earrings").dye;assert drops.size()==1&&cloths.get(drops.firstKey()).name().equals("trims_1");
+   boolean drawn=false;for(var c:Composer.pick(o,"earrings"))drawn=true;assert drawn;
+   for(String plain:new String[]{"5-2-60","5-2-61"}){
+    o=Look.parse(old.replace("BASE","rose").replace("FROM","\"from\":\"scarletregent\",\"asset\":\""+plain+"\","),true);
+    assert o.asset("skirt").id().equals(plain)&&o.source("skirt").equals(Catalog.asset(plain).get(0).outfit()):o.text();var own=Catalog.entry(o.source("skirt")).cloths;var names=new TreeMap<String,Integer>();
+    for(var c:o.piece("skirt").dye.entrySet())if(own.containsKey(c.getKey()))names.put(own.get(c.getKey()).name(),c.getValue());
+    assert names.equals(Map.of("cloths",0x112233,"trims_1",0x778899,"brocade",0xaabbcc)):names;assert Look.parse(o.text(),true).text().equals(o.text())&&!Composer.pick(o,"skirt").isEmpty():o.text();
+    Composer.make(o);
+   }
+   // What was dyed since then stays where it is.
+   o=Look.preset("scarletregent");for(int c:cloths.keySet())o.edit("drapery").dye.put(c,c);while(o.piece("drapery").dye.size()>24)o.piece("drapery").dye.pollLastEntry();assert Look.parse(o.text(),true).text().equals(o.text());
+   o=Look.preset("scarletregent");o.edit("skirt").dye.put(6,0x112233);assert o.text().contains("\"cloths\":24")&&Look.parse(o.text(),true).text().equals(o.text())&&!Look.preset("rose").text().contains("cloths");
+  }
+
   // A measure of the library moves a piece before the player does, and only beside what it names.
   var f=Catalog.class.getDeclaredField("fittings");f.setAccessible(true);@SuppressWarnings("unchecked") var rules=(Map<String,List<Catalog.Fitting>>)f.get(null);
   l=Look.preset("sapphire");l.edit("headwear").locked=true;String hat=l.asset("headwear").id(),necklace=l.asset("necklace").id(),type=necklace.substring(0,necklace.lastIndexOf('-'));float[] before=span(List.of(Composer.make(l).wardrobe.parts),"headwear"),none={0,0,0},one={1,1,1};

@@ -1,0 +1,37 @@
+{
+ "id": "3-3-15-1",
+ "name": "Royal Gold Leaf and Pearl Necklace",
+ "type": "necklace",
+ "place": "necklace",
+ "panels": [
+  {
+   "name": "necklace",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3427,
+   "faces": 1768
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "3-3-15-1_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "trims_1", "c49c49", "edd28e"],
+    [101, "trims_2", "881124", "da707f"],
+    [102, "trims_3", "e7e0d4", "ffffff"],
+    [103, "trims_4", "c3a159", "f7e2a2"]
+   ]
+  }
+ ]
+}

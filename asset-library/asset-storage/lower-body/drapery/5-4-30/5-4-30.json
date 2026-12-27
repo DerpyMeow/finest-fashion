@@ -1,0 +1,84 @@
+{
+ "id": "5-4-30",
+ "name": "Grand Royal Hip Drapes with Gold Lace",
+ "type": "drapery",
+ "place": "drapery",
+ "version": 1,
+ "panels": [
+  {
+   "name": "drapes",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 10571,
+   "faces": 8818
+  },
+  {
+   "name": "clasps",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 742,
+   "faces": 312
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-4-30_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "a51e2b", "d84b54"],
+    [101, "cloths_2", "221822", "483747"],
+    [102, "cloths_3", "a46343", "ce8e6b"],
+    [103, "cloths_4", "ba9547", "edd28d"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-4-30_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "trims_1", "c49c49", "edd28e"],
+    [101, "trims_2", "881124", "da707f"],
+    [102, "trims_3", "e7e0d4", "ffffff"],
+    [103, "trims_4", "c3a159", "f7e2a2"]
+   ]
+  },
+  {
+   "name": "guipure",
+   "file": "5-4-30_guipure.png",
+   "fabric": "m",
+   "colors": [
+    [0, "guipure", "b38e45", "e7c97d"]
+   ]
+  },
+  {
+   "name": "threads",
+   "file": "5-4-30_threads.png",
+   "fabric": "mmms",
+   "colors": [
+    [100, "threads_1", "bf9b50", "edd085"],
+    [101, "threads_2", "c09c51", "edd085"],
+    [102, "threads_3", "6c3926", "e1c175"],
+    [103, "threads_4", "7d2633", "cf5a55"]
+   ]
+  }
+ ]
+}

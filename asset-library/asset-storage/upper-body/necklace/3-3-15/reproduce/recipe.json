@@ -1,0 +1,44 @@
+{
+ "outfit": "royal",
+ "recipe": "outfits/ga1/royal.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "necklace",
+   "kind": "royal",
+   "part": "necklace",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#c49c49",
+     "deep": "#6b4d1c",
+     "lit": "#f5dd9c"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#8f1226",
+     "lit": "#f7a0ab"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "nd_ogee_vine",
+     "color": "#caa04d",
+     "petal": "#e0bf72",
+     "lit": "#f7e2a2"
+    }
+   ]
+  }
+ },
+ "profiles": {}
+}

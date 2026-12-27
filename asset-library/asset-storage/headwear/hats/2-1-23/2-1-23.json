@@ -1,0 +1,79 @@
+{
+ "id": "2-1-23",
+ "name": "Royal Scarlet Court Headdress",
+ "type": "hats",
+ "place": "headwear",
+ "version": 1,
+ "panels": [
+  {
+   "name": "headdress",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 12754,
+   "faces": 9330
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "2-1-23_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "9c1b28", "cd3e46"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "2-1-23_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "a51e2b", "d84b54"],
+    [101, "cloths_2", "221822", "483747"],
+    [102, "cloths_3", "a46343", "ce8e6b"],
+    [103, "cloths_4", "ba9547", "edd28d"]
+   ]
+  },
+  {
+   "name": "silks",
+   "file": "2-1-23_silks.png",
+   "fabric": "s",
+   "colors": [
+    [100, "silks_1", "e2d6c9", "fef9ef"],
+    [101, "silks_2", "e8dfe9", "fffdfe"],
+    [102, "silks_3", "621221", "94303d"],
+    [103, "silks_4", "450d1c", "8a2f44"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-23_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "trims_1", "c49c49", "edd28e"],
+    [101, "trims_2", "881124", "da707f"],
+    [102, "trims_3", "e7e0d4", "ffffff"],
+    [103, "trims_4", "c3a159", "f7e2a2"]
+   ]
+  },
+  {
+   "name": "threads",
+   "file": "2-1-23_threads.png",
+   "fabric": "mmms",
+   "colors": [
+    [100, "threads_1", "bf9b50", "edd085"],
+    [101, "threads_2", "c09c51", "edd085"],
+    [102, "threads_3", "6c3926", "e1c175"],
+    [103, "threads_4", "7d2633", "cf5a55"]
+   ]
+  }
+ ]
+}

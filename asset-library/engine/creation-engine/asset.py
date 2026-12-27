@@ -72,8 +72,9 @@ def tones(pixels):
     """Typical and light color of a cloth, for the swatches of the salon."""
     n=pixels.shape[0];m=max(1,n//64);t=pixels[m:n-m,m:-m].reshape(-1,4).astype(float);t=t[t[:,3]>127] if (t[:,3]>127).any() else t;y=t[:,:3]@[.299,.587,.114];lo,mid,hi=np.quantile(y,[.35,.65,.93])
     h=lambda c:'%02x%02x%02x'%tuple(int(x+.5) for x in c);return h(t[(y>=lo)&(y<=mid),:3].mean(0)),h(t[y>=hi,:3].mean(0))
-def cloth_of(name,pixels,fabric):
-    """fabric: one letter, or four for a cloth that is sewn from quarters. Each quarter is dyed by itself."""
+def cloth_of(name,pixels,fabric,quarters=False):
+    """fabric: one letter, or four for a cloth that is sewn from quarters. Each quarter is dyed by itself, also if all four are the same fabric (quarters)."""
+    if len(set(fabric))==1 and quarters:s=pixels.shape[0]//2;return Cloth(name,pixels,fabric[0],[[100+q,f'{name}_{q+1}',*tones(pixels[q//2*s:q//2*s+s,q%2*s:q%2*s+s])] for q in range(4)])
     if len(set(fabric))==1:return Cloth(name,pixels,fabric[0],[[0,name,*tones(pixels)]])
     s=pixels.shape[0]//2;return Cloth(name,pixels,fabric,[[100+q,f'{name}_{q+1}',*tones(pixels[q//2*s:q//2*s+s,q%2*s:q%2*s+s])] for q in range(4)])
 def motion_of(m):
@@ -132,7 +133,7 @@ def baked(ident,name,spec):
     used=sorted(used);cloths=[]
     for t in used:
         x,y=t%side,t//side;fabric=''.join(letters[int((y+(b+.5)/2)*8/side)*8+int((x+(a+.5)/2)*8/side)] for b in(0,1) for a in(0,1)) if len(letters)==64 else letters
-        cloths.append(cloth_of(mats[t],sheet[y*s:y*s+s,x*s:x*s+s],fabric))
+        cloths.append(cloth_of(mats[t],sheet[y*s:y*s+s,x*s:x*s+s],fabric,'cells' in spec['materials'][mats[t]]))
     seen={}
     for n,q,v,t in got:
         seen[n]=seen.get(n,0)+1;out.append(Panel(n if seen[n]==1 else f'{n}_{seen[n]}',q['bone'],v,q['f'],np.searchsorted(used,t),q['alpha'],q['motion'],q['effect']))
