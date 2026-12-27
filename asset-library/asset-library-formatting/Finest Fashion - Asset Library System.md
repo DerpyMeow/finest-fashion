@@ -38,7 +38,7 @@
     | 5-Lower body  | 1-Underskirt, 2-skirt, 3-overskirt, 4-drapery       |
     | 6-Outerwear   | 1-Stole, 2-jacket                                   |
     | 7-Decorations | 1-Flourish, 2-bow, 3-ribbons                        |
-    | 8-Handheld    | 1-Handpiece, 2-fan, 3-handbag                       |
+    | 8-Handheld    | 1-Handpiece, 2-fan, 3-handbag, 4-umbrella           |
     | 9-Finishing   | 1-Shoes, 2-hosiery, 3-nails                         |
 
 - As of now, there is only one base model shape for the outfits, because we are excluding the 10 new outfits
