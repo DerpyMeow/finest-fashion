@@ -1,0 +1,50 @@
+{
+ "id": "1-3-82-2",
+ "name": "Twin Buns with a Fringe",
+ "type": "hair",
+ "place": "hair",
+ "panels": [
+  {
+   "name": "crown",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 17905,
+   "faces": 15224
+  },
+  {
+   "name": "framing",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -3.799999952,
+    "end": 3.200000048
+   },
+   "vertices": 817,
+   "faces": 680
+  }
+ ],
+ "cloths": [
+  {
+   "name": "hair",
+   "file": "1-3-82-2_hair.png",
+   "fabric": "h",
+   "colors": [
+    [0, "hair", "cd8f9c", "ecb6c1"]
+   ]
+  }
+ ]
+}

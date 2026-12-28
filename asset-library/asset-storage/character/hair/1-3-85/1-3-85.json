@@ -3,7 +3,7 @@
  "name": "Powdered Rococo Pompadour",
  "type": "hair",
  "place": "hair",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 17114,
-   "faces": 14421
+   "vertices": 27149,
+   "faces": 23190
   },
   {
    "name": "lengths",
@@ -31,11 +31,11 @@
     "drag": 0.639999986,
     "flex": 1.0,
     "flutter": 0.699999988,
-    "start": -2.599999905,
-    "end": 4.599999905
+    "start": -3.799999952,
+    "end": 5.199999809
    },
-   "vertices": 2205,
-   "faces": 1860
+   "vertices": 3135,
+   "faces": 2800
   }
  ],
  "cloths": [
@@ -44,7 +44,7 @@
    "file": "1-3-85_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "c7bfb8", "eeeae3"]
+    [0, "hair", "d2cac2", "f0ebe4"]
    ]
   }
  ]

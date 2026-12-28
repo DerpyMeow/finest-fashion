@@ -6,16 +6,16 @@ Model pixels, 16 to a block. x grows to her left, y downward, z backward. The to
 
 | Type | Bone | x | y | z | Assets | Quads: middle, most | Cloths, most | Picture |
 |---|---|---|---|---|---|---|---|---|
-| 1-1 base model shape | body | -4.7 to 4.7 | -1.3 to 13.2 | -3.0 to 2.9 | 1 | 10,706, 10,706 | 5 | 256 |
+| 1-1 base model shape | body | -4.7 to 4.7 | -3.2 to 13.2 | -3.0 to 2.9 | 1 | 11,602, 11,602 | 5 | 256 |
 | 1-1 base model shape | boots | -1.9 to 1.9 | 10.9 to 25.2 | -2.8 to 2.4 | 1 | 8,448, 8,448 | 5 | 256 |
 | 1-1 base model shape | face | -3.9 to 3.9 | -8.0 to 0.0 | -3.9 to -2.2 | 1 | 560, 560 | 5 | 256 |
 | 1-1 base model shape | head | -4.3 to 4.3 | -8.0 to 0.4 | -3.5 to 3.3 | 1 | 3,592, 3,592 | 5 | 256 |
 | 1-1 base model shape | left | 3.3 to 7.2 | 0.5 to 12.9 | -1.3 to 1.3 | 1 | 5,330, 5,330 | 5 | 256 |
 | 1-1 base model shape | right | -7.2 to -3.3 | 0.5 to 12.9 | -1.3 to 1.3 | 1 | 5,330, 5,330 | 5 | 256 |
 | 1-2 face | face | -3.9 to 3.9 | -8.0 to 0.0 | -3.9 to -2.2 | 25 | 560, 560 | 2 | 512 |
-| 1-3 hair | fringe | -11.0 to 10.5 | -11.3 to 9.6 | -6.6 to 5.0 | 63 | 1,584, 5,940 | 7 | 512 |
-| 1-3 hair | hair | -10.6 to 10.7 | -12.5 to 15.6 | -4.8 to 10.6 | 57 | 6,169, 16,110 | 7 | 512 |
-| 1-3 hair | head | -7.7 to 7.8 | -14.7 to 2.9 | -6.2 to 8.0 | 80 | 8,185, 24,084 | 7 | 512 |
+| 1-3 hair | fringe | -8.3 to 7.9 | -11.0 to 10.0 | -6.3 to 5.1 | 63 | 1,772, 5,168 | 7 | 512 |
+| 1-3 hair | hair | -9.8 to 9.7 | -12.4 to 15.6 | -4.8 to 9.3 | 57 | 6,169, 15,443 | 7 | 512 |
+| 1-3 hair | head | -7.6 to 7.8 | -15.1 to 2.9 | -6.1 to 7.9 | 80 | 8,445, 23,279 | 7 | 512 |
 | 2-1 hats | hair | -5.6 to 1.4 | -4.7 to 7.4 | 1.7 to 6.4 | 1 | 736, 736 | 7 | 512 |
 | 2-1 hats | head | -8.3 to 8.3 | -17.7 to 2.4 | -7.5 to 8.3 | 21 | 3,684, 11,746 | 7 | 512 |
 | 2-2 veils | hair | -9.1 to 9.1 | -10.1 to 12.5 | 2.5 to 8.4 | 2 | 4,032, 4,032 | 3 | 512 |

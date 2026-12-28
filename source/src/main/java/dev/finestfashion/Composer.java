@@ -331,6 +331,7 @@ final class Composer {
         list=Fit.adapt(l,list,origin);Body.tuck(list);list=Armory.dress(l,list,gear);
         // Everything is cut and layered on one figure. Close clothes are worn by the other.
         boolean slender=l.wood!=2&&Stature.slender(l);if(slender)list=Stature.slender(list);
+        var collar=l.asset("collar");if(collar!=null&&Ruff.STANDING.contains(collar.id()))for(Part p:list)if(p.slot==2&&p.component.equals("collar"))p.stands=true;
         var w=new Wardrobe(list,VESPERS.solid,VESPERS.glass);
         if(slender)w.build=Stature.SLENDER;
         w.gala=skirt!=null&&(Wardrobe.GOWNS.contains(skirt)||Wardrobe.COATS.contains(skirt));w.slim="accused".equals(skirt);w.close=skirt!=null&&Couturier.CLOSE.contains(skirt);w.cut=skirt!=null&&Couturier.COLUMNS.contains(skirt)?Couturier.HEELS.get(skirt):0;w.empress=false;w.paired="couturiere".equals(skirt);

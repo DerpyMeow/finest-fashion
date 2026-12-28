@@ -38,9 +38,9 @@ def outward(m,axis):
     v=m.vertices;d=((v[:,0]-axis[0])*v[:,5]+(v[:,2]-axis[1])*v[:,7]).sum()
     if d<0:v[:,5:]*=-1;m.faces=m.faces[:,::-1]
     return m
-def dome(p,center,rounds=5,out=1):
-    """Closes the last ring of rows p (columns+1 points) with a rounded end towards center."""
-    rim=p[-1];t=np.linspace(0,pi/2-.02,rounds+1)[1:,None,None];c=np.asarray(center,float);mid=(rim[:-1].min(0)+rim[:-1].max(0))/2
+def dome(p,center,rounds=5,out=1,left=.02):
+    """Closes the last ring of rows p (columns+1 points) with a rounded end towards center. left: how much of the quarter circle stays open in the middle. Seen from close by, .02 is a pinhole."""
+    rim=p[-1];t=np.linspace(0,pi/2-left,rounds+1)[1:,None,None];c=np.asarray(center,float);mid=(rim[:-1].min(0)+rim[:-1].max(0))/2
     return np.concatenate((p,mid+(rim[None]-mid)*cos(t)+(c-mid)*sin(t)))
 
 # ------------------------------------------------------------------ head
@@ -56,7 +56,7 @@ def head():
     def at(y,off=0.):
         y=np.asarray(y,float);r=[np.interp(y,R[:,0],R[:,i]) for i in range(1,6)];x,z=ring(a,r[0]+.04+off,r[1]+.42+off,r[2]+off,np.where(cos(a)>0,7.,r[3]),r[4]);return np.stack((x,y+0*x,z),-1)
     t=np.linspace(0,1,17)[:,None]
-    skin=at(line[None]+(.02-line[None])*t);skin=dome(skin,(0,.35,-.3),4)
+    skin=at(line[None]+(.02-line[None])*t);skin=dome(skin,(0,.35,-.3),4,left=.0004)
     yield 'head','skin',outward(closed(skin),(0,0))
     t=np.linspace(0,1,21)[:,None]**.85
     hair=at((line[None]+.10)+(-7.72-line[None]-.10)*t,.035);hair=dome(hair,(0,-8.05,0),5)
@@ -83,9 +83,21 @@ def relief(p):
     d+=front*.10*bell(ax-1.75,1.05)*bell(y-4.05,.95)
     d+=~front*(.07*bell(ax-2.05,.75)*bell(y-2.9,1.0)-.09*bell(ax,.34)*bell(y-5.2,3.6))
     k=1+d/np.maximum(.5,np.hypot(x,z));q=p.copy();q[...,0]=x*k;q[...,2]=z*k;return q
+def crown(m,columns=64,rounds=14):
+    """Closes the neck. The torso is a lathe whose first ring lay open inside the head. As soon as she looked up, the chin left the ring and one saw down into her.
+    The throat goes on out of that ring without a crease, for it has the same points and normals there. It keeps its width while its front runs back to the underside
+    of the chin, so it meets the head as a throat does and not as a stump. Level heads hide all of it. The skin runs back over the picture of the neck."""
+    v=m.vertices;rim=v[:columns+1];s=(np.linspace(0,1,rounds+1)**.85)[:,None];k=ease(s/.95);shut=np.sqrt(np.maximum(0,1-s**7));shut[-1]=.0004;p=np.empty((rounds+1,columns+1,3))
+    p[...,0]=rim[:,0]*(1-.12*k)*shut;p[...,1]=rim[:,1]-1.95*s;p[...,2]=rim[:,2]*np.where(rim[:,2]<0,1-.84*k,1-.55*k)*shut
+    q=outward(closed(p),(0,0));w=q.vertices.reshape(rounds+1,columns+1,8);n=w[...,5:]
+    n[-1]=[0,-1,0];n[0]=rim[:,5:];n[1]=unit(n[1]+rim[:,5:]*.5)
+    w[...,3]=rim[:,3];w[...,4]=rim[:,4]+np.linspace(0,.16,rounds+1)[:,None]
+    f=q.faces;g=w.reshape(-1,8);e=g[f][:,:,:3];wrong=(np.cross(e[:,2]-e[:,0],e[:,3]-e[:,1])*g[f][:,:,5:].sum(1)).sum(1)<0;f[wrong]=f[wrong][:,::-1]
+    # Both share the points of the ring. Two rows in one place would part as soon as the skin is drawn in under a collar.
+    f=np.where(f<=columns,f,f+len(v)-columns-1);return Mesh(np.concatenate((v,g[columns+1:])),np.concatenate((m.faces,f)))
 def torso():
     p=relief(lathe(smooth(TORSO,54),64));lift=.20*bell(p[...,1]-1.1,.32)*ease((abs(p[...,0])-2.6)/1.4);p[...,1]-=lift
-    return outward(closed(dome(p,(0,13.1,.06),4)),(0,0))
+    return crown(outward(closed(dome(p,(0,13.1,.06),4,left=.0004)),(0,0)))
 def cloth_ring(y,off,n=96):
     r=smooth(TORSO,72);q=[np.interp(y,r[:,0],r[:,i]) for i in range(1,6)];return q[0]+off,q[1]+off,q[2]+off,q[3],q[4]
 def chemise():

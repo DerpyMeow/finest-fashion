@@ -3,8 +3,159 @@
  "rules": [
   {
    "beside": "1-3-62",
-   "move": [0.02, -1.75, 0.04],
-   "why": "It was made for flatter hair and would sink into this style of 2.5"
+   "move": [0.0, 0.38, 0.58],
+   "size": [1.38, 1.19, 1.42],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-61",
+   "move": [0.0, 0.38, 0.56],
+   "size": [1.38, 1.19, 1.41],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-55",
+   "move": [0.0, 0.36, 0.54],
+   "size": [1.36, 1.18, 1.4],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-46",
+   "move": [0.0, 0.31, 0.47],
+   "size": [1.31, 1.16, 1.34],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-60",
+   "move": [0.0, 0.29, 0.44],
+   "size": [1.29, 1.15, 1.32],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-56",
+   "move": [0.0, 0.28, 0.41],
+   "size": [1.28, 1.14, 1.3],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-49",
+   "move": [0.0, 0.26, 0.39],
+   "size": [1.26, 1.13, 1.29],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-63",
+   "move": [0.0, 0.24, 0.36],
+   "size": [1.24, 1.12, 1.26],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-73",
+   "move": [0.0, 0.21, 0.32],
+   "size": [1.21, 1.11, 1.23],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-47",
+   "move": [0.0, 0.21, 0.31],
+   "size": [1.21, 1.1, 1.23],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-48",
+   "move": [0.0, 0.2, 0.3],
+   "size": [1.2, 1.1, 1.22],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-67",
+   "move": [0.0, 0.2, 0.3],
+   "size": [1.2, 1.1, 1.22],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-78",
+   "move": [0.0, 0.19, 0.29],
+   "size": [1.19, 1.1, 1.21],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-59",
+   "move": [0.0, 0.19, 0.28],
+   "size": [1.19, 1.09, 1.21],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-85",
+   "move": [0.0, 0.18, 0.27],
+   "size": [1.18, 1.09, 1.2],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-66",
+   "move": [0.0, 0.17, 0.25],
+   "size": [1.17, 1.08, 1.18],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-52",
+   "move": [0.0, 0.16, 0.24],
+   "size": [1.16, 1.08, 1.17],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-71",
+   "move": [0.0, 0.15, 0.22],
+   "size": [1.15, 1.07, 1.16],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-70",
+   "move": [0.0, 0.13, 0.19],
+   "size": [1.13, 1.06, 1.14],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-65",
+   "move": [0.0, 0.12, 0.18],
+   "size": [1.12, 1.06, 1.13],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-74",
+   "move": [0.0, 0.12, 0.18],
+   "size": [1.12, 1.06, 1.13],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-45",
+   "move": [0.0, 0.11, 0.17],
+   "size": [1.11, 1.06, 1.12],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-75",
+   "move": [0.0, 0.11, 0.16],
+   "size": [1.11, 1.05, 1.12],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-83",
+   "move": [0.0, 0.11, 0.16],
+   "size": [1.11, 1.05, 1.12],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-64",
+   "move": [0.0, 0.46, 0.69],
+   "size": [1.46, 1.23, 1.5],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
+  },
+  {
+   "beside": "1-3-57",
+   "move": [0.0, 0.46, 0.69],
+   "size": [1.46, 1.23, 1.5],
+   "why": "The bonnet was made for hair that lies close. Beside fuller hair it is cut roomier"
   }
  ],
  "panels": []

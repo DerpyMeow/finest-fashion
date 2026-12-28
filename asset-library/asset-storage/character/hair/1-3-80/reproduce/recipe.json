@@ -1,27 +1,27 @@
 {
- "outfit": "styles",
- "recipe": "outfits/ga1/styles.json",
+ "outfit": "tresses",
+ "recipe": "outfits/ga1/tresses.json",
  "tile": 512,
  "grid": true,
  "pieces": [
   {
    "id": "crown",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "highpony_head",
    "bone": "head"
   },
   {
    "id": "lengths",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "highpony_hair",
    "bone": "hair",
    "motion": "loose",
-   "span": [-2.6, 7.4]
+   "span": [-3.8, 7.8]
   }
  ],
  "materials": {
   "hair": {
-   "kind": "st_hair",
+   "kind": "tr_hair",
    "color": "#2c2120",
    "deep": "#120b0b",
    "lit": "#7c6462"

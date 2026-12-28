@@ -3,7 +3,7 @@
  "name": "Siren Waves",
  "type": "hair",
  "place": "hair",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 3097,
-   "faces": 2610
+   "vertices": 3056,
+   "faces": 2638
   },
   {
    "name": "framing",
@@ -31,11 +31,11 @@
     "drag": 0.569999993,
     "flex": 0.660000026,
     "flutter": 0.600000024,
-    "start": -2.599999905,
-    "end": 7.800000191
+    "start": -3.799999952,
+    "end": 8.5
    },
-   "vertices": 2304,
-   "faces": 1960
+   "vertices": 3149,
+   "faces": 2750
   },
   {
    "name": "lengths",
@@ -47,11 +47,11 @@
     "drag": 0.639999986,
     "flex": 1.0,
     "flutter": 0.699999988,
-    "start": -2.599999905,
-    "end": 12.5
+    "start": -3.799999952,
+    "end": 12.600000381
    },
-   "vertices": 12512,
-   "faces": 10654
+   "vertices": 13978,
+   "faces": 12354
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-47_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "703922", "a35e3b"]
+    [0, "hair", "773c23", "9f5938"]
    ]
   }
  ]

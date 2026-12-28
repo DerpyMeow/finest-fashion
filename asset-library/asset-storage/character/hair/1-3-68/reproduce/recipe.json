@@ -1,19 +1,19 @@
 {
- "outfit": "styles",
- "recipe": "outfits/ga1/styles.json",
+ "outfit": "tresses",
+ "recipe": "outfits/ga1/tresses.json",
  "tile": 512,
  "grid": true,
  "pieces": [
   {
    "id": "crown",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "sidepixie_head",
    "bone": "head"
   }
  ],
  "materials": {
   "hair": {
-   "kind": "st_hair",
+   "kind": "tr_hair",
    "color": "#b98a55",
    "deep": "#6d4a22",
    "lit": "#f0d3a2"

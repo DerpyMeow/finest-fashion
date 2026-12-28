@@ -1,22 +1,23 @@
 {
- "outfit": "styles",
- "recipe": "outfits/ga1/styles.json",
+ "outfit": "tresses",
+ "recipe": "outfits/ga1/tresses.json",
  "tile": 512,
  "grid": true,
  "pieces": [
   {
    "id": "crown",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "garconne_head",
    "bone": "head"
   }
  ],
  "materials": {
   "hair": {
-   "kind": "st_hair",
+   "kind": "tr_hair",
    "color": "#1d1a1c",
    "deep": "#080708",
-   "lit": "#7a747c"
+   "lit": "#7a747c",
+   "gleam": 1.15
   }
  },
  "profiles": {}

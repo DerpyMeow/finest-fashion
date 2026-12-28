@@ -3,7 +3,7 @@
  "name": "Half-Up Top Knot",
  "type": "hair",
  "place": "hair",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 8707,
-   "faces": 7198
+   "vertices": 12879,
+   "faces": 10942
   },
   {
    "name": "framing",
@@ -31,11 +31,11 @@
     "drag": 0.569999993,
     "flex": 0.660000026,
     "flutter": 0.600000024,
-    "start": -2.599999905,
-    "end": 0.800000012
+    "start": -3.799999952,
+    "end": 3.200000048
    },
-   "vertices": 224,
-   "faces": 180
+   "vertices": 468,
+   "faces": 384
   },
   {
    "name": "lengths",
@@ -47,11 +47,11 @@
     "drag": 0.639999986,
     "flex": 1.0,
     "flutter": 0.699999988,
-    "start": -2.599999905,
-    "end": 7.099999905
+    "start": -3.799999952,
+    "end": 7.300000191
    },
-   "vertices": 6240,
-   "faces": 5250
+   "vertices": 7080,
+   "faces": 6098
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-53_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "b28d5b", "e0c08e"]
+    [0, "hair", "be9762", "e2c08b"]
    ]
   }
  ]

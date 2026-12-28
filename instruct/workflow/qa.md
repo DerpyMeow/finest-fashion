@@ -53,6 +53,13 @@ What a person should look at, because no test can judge it. Everything needs a n
 3. **Mayfair Check.** Sit, ride and run in the short skirt, with and without stockings, in armor.
 4. **Two players.** The other sees the parasol, its way of being carried, its hand and its dyes.
 
+## Live tests for 2.5.1
+
+1. **Hair.** The 50 single hairstyles beside hair of the outfits, at noon, at night and with your shader pack: close by, at walking distance, while turning, running and swimming.
+2. **Scarlet Regent.** Look straight up and down, turn, crouch, ride and sit with the own hair, a bob, long waves and an updo. Hair lies inside the collar or over it, never through it.
+3. **Neck.** Look straight up in F5 from in front, with a low and a high neckline, a light and a dark face.
+4. **Winter bonnet.** Over an afro, a curly shag and long waves.
+
 ## Live tests for 2.5
 
 1. **Long play.** An hour with your own mods and shader pack: change outfits often, open the salon many times, change worlds. Note the time if it ever stops, and keep `latest.log`, the crash report and any `hs_err` file.

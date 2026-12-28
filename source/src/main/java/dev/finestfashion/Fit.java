@@ -19,20 +19,28 @@ final class Fit {
         void clear(){Arrays.fill(a,0);}
         /** Column of a direction. A plain polynomial is enough to tell neighbours apart. */
         float turn(float x,float z){
-            float ax=Math.abs(x),az=Math.abs(z),q=ax+az<1e-6f?0:ax>az?1-az/ax*.5f:ax/az*.5f;
+            float ax=Math.abs(x),az=Math.abs(z),q=Math.min(ax,az)/Math.max(1e-6f,Math.max(ax,az))*.5f;if(ax>az)q=1-q;
             // 0 behind, 1 at the side, 2 in front.
             float t=z>=0?q:2-q;t=x>=0?t:4-t;return t*.25f*turns;
         }
         void most(float x,float y,float z,float r){
             int h=(int)((y-top)/step);if(h<0||h>=rows)return;
-            int i=h*turns+(int)turn(x,z)%turns;if(a[i]<r)a[i]=r;
+            int t=(int)turn(x,z);if(t>=turns)t-=turns;int i=h*turns+t;if(a[i]<r)a[i]=r;
         }
         float at(float t,float y){
             float v=Math.max(0,Math.min(rows-1.001f,(y-top)/step-.5f));t-=.5f;if(t<0)t+=turns;
-            int h=(int)v,i=(int)t%turns,j=(i+1)%turns;v-=h;t-=(int)t;h*=turns;
+            int h=(int)v,i=(int)t;if(i>=turns)i-=turns;int j=i+1;if(j>=turns)j=0;v-=h;t-=(int)t;h*=turns;
             float p=a[h+i]+(a[h+j]-a[h+i])*t,q=a[h+turns+i]+(a[h+turns+j]-a[h+turns+i])*t;return p+(q-p)*v;
         }
         void join(Field f){float[] b=f.a;for(int i=0;i<a.length;i++)a[i]=Math.max(a[i],b[i]);}
+        /** The highest value near each height, for points that need no closer look. */
+        private float[] peak;
+        boolean peaks(){
+            if(peak==null)peak=new float[rows];float all=0;
+            for(int h=0;h<rows;h++){float m=0;for(int i=h*turns,e=i+turns;i<e;i++)m=Math.max(m,a[i]);peak[h]=m;all=Math.max(all,m);}
+            for(int h=0;h<rows-1;h++)peak[h]=Math.max(peak[h],peak[h+1]);return all>0;
+        }
+        float peak(float y){return peak[(int)Math.max(0,Math.min(rows-1.001f,(y-top)/step-.5f))];}
         private float[] spare;
         /** Fills small gaps between the points, so the surface is closed. */
         void grow(int rounds){
@@ -49,6 +57,13 @@ final class Fit {
                 }
             }
         }
+        /** Lets every value run out upwards and downwards, by so much for each row, and a little to both sides. */
+        void fall(float up,float down){
+            grow(2);
+            for(int h=1;h<rows;h++)run(h,-turns,down);
+            for(int h=rows-2;h>=0;h--)run(h,turns,up);
+        }
+        private void run(int h,int from,float less){for(int i=h*turns,e=i+turns;i<e;i++)a[i]=Math.max(a[i],a[i+from]-less);}
         /** Lays a smooth sheet over the field. It rests on every peak and spans what lies between. */
         void cover(int rounds){
             float[] need=a.clone();
@@ -61,15 +76,13 @@ final class Fit {
         /** Evens the field out without ever going below what is needed by much. */
         void soften(int rounds){
             if(spare==null)spare=new float[a.length];
-            for(;rounds>0;rounds--){
-                System.arraycopy(a,0,spare,0,a.length);
-                for(int h=0;h<rows;h++){
-                    int o=h*turns,up=h>0?turns:0,down=h<rows-1?turns:0;
-                    for(int t=0;t<turns;t++){
-                        int i=o+t;float m=spare[i],l=spare[t+1<turns?i+1:o],r=spare[t>0?i-1:o+turns-1];
-                        a[i]=Math.max(.86f*m,.4f*m+.15f*(l+r+spare[i-up]+spare[i+down]));
-                    }
-                }
+            for(;rounds>0;rounds--){System.arraycopy(a,0,spare,0,a.length);for(int h=0;h<rows;h++)even(h);}
+        }
+        private void even(int h){
+            int o=h*turns,up=h>0?turns:0,down=h<rows-1?turns:0;
+            for(int t=0;t<turns;t++){
+                int i=o+t;float m=spare[i],l=spare[t+1<turns?i+1:o],r=spare[t>0?i-1:o+turns-1];
+                a[i]=Math.max(.86f*m,.4f*m+.15f*(l+r+spare[i-up]+spare[i+down]));
             }
         }
     }
@@ -146,6 +159,67 @@ final class Fit {
                 float r=(float)Math.sqrt(x*x+z*z);if(r<.05f)continue;
                 k/=r*16;d[j]+=x*k;d[j+2]+=z*k;
             }
+        }
+        // ---- loose hair over a collar that stands behind the head
+        private Field lace,over;
+        /** Between the outside of the collar and the innermost hair. All the hair moves by the same amount, so its locks keep their order. */
+        private static final float OVER=.80f;
+        /** Where the upper body begins, and how far it leans forward for each pixel. In a crouch the collar is lower than the ground plan says. */
+        private float seat,back,slope;
+        void seat(float down,float back,float slope){seat=down;this.back=back;this.slope=slope;}
+        private float neck(float y){return back+y*slope;}
+        /** Hair that ends inside a standing collar is taken in where it would come through it. much: 1 while the head is upright, less when it tips back. */
+        void tuck(float much,List<float[]> collar,List<Integer> rims,List<float[]> hair,List<Integer> points){
+            collar(collar,rims);in.clear();
+            spread(hair,points,in,(f,d,from,to)->{for(int j=from*6;j<to*6;j+=12){
+                float y=d[j+1]*16-seat;if(y<-7||y>1.6f)continue;float x=d[j]*16,z=d[j+2]*16-neck(y),r=x*x+z*z,near=Math.max(3,13.4f-inner.peak(y));if(r<near*near)continue;
+                float c=inner.at(inner.turn(x,z),y);if(c<=5)continue;float k=(float)Math.sqrt(r)-(14-c-.60f);if(k>0&&k<5)f.most(x,y,z,k);}});
+            if(!in.peaks())return;
+            in.fall(.22f,.3f);in.soften(3);in.peaks();
+            spread(hair,points,null,(f,d,from,to)->{for(int j=from*6;j<to*6;j+=6){
+                float y=d[j+1]*16-seat;if(y<-7||y>1.6f||in.peak(y)<=.01f)continue;float x=d[j]*16,z=d[j+2]*16-neck(y),t=in.turn(x,z),k=in.at(t,y);if(k<=.01f)continue;float r=(float)Math.sqrt(x*x+z*z);if(r<3)continue;
+                // Not into the head, unless the collar itself is closer than that. The locks beneath give way less, so their order stays.
+                float skull=y<.4f?Math.min(5.5f,4.45f*r/Math.max(Math.abs(x),Math.abs(d[j+2]*16))):3,c=inner.at(t,y);if(c>5)skull=Math.min(skull,14-c-.75f);
+                k=Math.min(k,Math.max(0,r-Math.max(3,skull))*.9f)*much;k/=r*16;d[j]-=x*k;d[j+2]-=z*k;}});
+        }
+        /** Inside and outside of the collar. They are measured again only when it moved against the body by more than a twentieth of a pixel. */
+        private void collar(List<float[]> collar,List<Integer> rims){
+            if(inner==null){inner=new Field(80,52,-7.2f,.4f);in=new Field(80,52,-7.2f,.4f);lace=new Field(80,52,-7.2f,.4f);over=new Field(80,52,-7.2f,.4f);}
+            boolean same=true;int k=0;
+            for(int n=0;n<collar.size();n++){float[] d=collar.get(n);for(int j=0;j<rims.get(n)*6;j+=1530,k+=3){
+                if(k+3>was.length)was=Arrays.copyOf(was,k+48);
+                float y=d[j+1]*16-seat,x=d[j]*16,z=d[j+2]*16-neck(y);
+                if(!(Math.abs(was[k]-x)<.05f&&Math.abs(was[k+1]-y)<.05f&&Math.abs(was[k+2]-z)<.05f))same=false;
+                keep(k,x,y,z);}}
+            if(same&&k==samples)return;
+            samples=k;System.arraycopy(fresh,0,was,0,k);inner.clear();lace.clear();
+            spread(collar,rims,inner,(f,d,from,to)->{for(int j=from*6;j<to*6;j+=6){float y=d[j+1]*16-seat;if(y>1.2f)continue;float x=d[j]*16,z=d[j+2]*16-neck(y);f.most(x,y,z,Math.max(0,14-(float)Math.sqrt(x*x+z*z)));}});
+            spread(collar,rims,lace,(f,d,from,to)->{for(int j=from*6;j<to*6;j+=6){float y=d[j+1]*16-seat,x=d[j]*16,z=d[j+2]*16-neck(y);if(y<9)f.most(x,y,z,(float)Math.sqrt(x*x+z*z));}});
+            inner.grow(1);lace.grow(1);inner.peaks();lace.peaks();
+        }
+        private float[] was=new float[96],fresh=new float[96];private int samples;
+        private void keep(int k,float x,float y,float z){if(k+3>fresh.length)fresh=Arrays.copyOf(fresh,k+48);fresh[k]=x;fresh[k+1]=y;fresh[k+2]=z;}
+        private interface Span {void run(Field f,float[] d,int from,int to);}
+        /** Not shared by the helpers: the work is short, and one that is held up by something else on the computer would hold up the frame.
+         *  In small portions, because Java compiles what is called often. One long loop ran uncompiled for the first fifteen frames in such a collar, 45 ms each. */
+        private static void spread(List<float[]> data,List<Integer> sizes,Field into,Span job){for(int n=0;n<data.size();n++){float[] d=data.get(n);for(int i=0,e=sizes.get(n);i<e;i+=SMALL)job.run(into,d,i,Math.min(e,i+SMALL));}}
+        private static final int SMALL=48;
+        private Field inner,in;
+        /**
+         * Hair that reaches below the seam cannot fall through a standing collar. It rises a little above the rim, is laid over it and falls outside of it,
+         * nearer to the back again the further down it gets. Hair that ends inside the collar stays there.
+         */
+        void drape(List<float[]> collar,List<Integer> rims,List<float[]> hair,List<Integer> points){
+            collar(collar,rims);over.clear();
+            spread(hair,points,over,(f,d,from,to)->{for(int j=from*6;j<to*6;j+=6){
+                float y=d[j+1]*16-seat;if(y<-7||y>13||lace.peak(y)<=2)continue;float x=d[j]*16,z=d[j+2]*16-neck(y),need=lace.at(lace.turn(x,z),y);if(need<=2)continue;
+                float r=(float)Math.sqrt(x*x+z*z);if(r<need-5.5f||r>=need+OVER)continue;f.most(x,y,z,need+OVER-r);
+            }});
+            over.fall(.38f,.13f);over.soften(6);over.peaks();
+            spread(hair,points,null,(f,d,from,to)->{for(int j=from*6;j<to*6;j+=6){
+                float y=d[j+1]*16-seat;if(y<-7||y>13||over.peak(y)<=.01f)continue;float x=d[j]*16,z=d[j+2]*16-neck(y),t=over.turn(x,z),k=over.at(t,y);if(k<=.01f)continue;
+                float r=(float)Math.sqrt(x*x+z*z);if(r<.6f)continue;k*=k/(k+.5f);k/=r*16;d[j]+=x*k;d[j+2]+=z*k;
+            }});
         }
     }
     static float ease(float a){a=Math.max(0,Math.min(1,a));return a*a*(3-2*a);}

@@ -1,0 +1,1682 @@
+{
+ "id": "tresses",
+ "recipe": "outfits/ga1/tresses.json",
+ "assets": {
+  "hime": {
+   "type": "1-3",
+   "name": "Court Lady Straight Cut",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "hime_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "hime_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "hime_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      9.9
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#2a2224",
+    "deep": "#120d0f",
+    "lit": "#6a5a5e"
+   }
+  },
+  "glass": {
+   "type": "1-3",
+   "name": "Long Centre-Parted Sheen",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "glass_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "glass_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.8
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "glass_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      12.7
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#4b3022",
+    "deep": "#23140d",
+    "lit": "#9a6c4e",
+    "gleam": 1.25
+   }
+  },
+  "oneside": {
+   "type": "1-3",
+   "name": "Screen Waves over One Shoulder",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "oneside_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "oneside_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      7.7
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "oneside_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      9.3
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#c79a5b",
+    "deep": "#7d5527",
+    "lit": "#f3dcaa"
+   }
+  },
+  "feather": {
+   "type": "1-3",
+   "name": "Feathered Layers with a Curtain Fringe",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "feather_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "feather_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "feather_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      8.6
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#a9713f",
+    "deep": "#5d3718",
+    "lit": "#e5b97f"
+   }
+  },
+  "siren": {
+   "type": "1-3",
+   "name": "Siren Waves",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "siren_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "siren_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      8.5
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "siren_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      12.6
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#8e4a2c",
+    "deep": "#4a1f10",
+    "lit": "#d98d60"
+   }
+  },
+  "ringlets": {
+   "type": "1-3",
+   "name": "Long Ringlet Fall",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "ringlets_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "ringlets_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      4.6
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "ringlets_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      8.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#6b4128",
+    "deep": "#34190c",
+    "lit": "#b98258"
+   }
+  },
+  "mane": {
+   "type": "1-3",
+   "name": "Lioness Coils",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "mane_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "mane_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.8
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "mane_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      4.0
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#3a241a",
+    "deep": "#170c08",
+    "lit": "#7c5540",
+    "style": "coil"
+   }
+  },
+  "boxbraids": {
+   "type": "1-3",
+   "name": "Long Box Braids",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "boxbraids_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "boxbraids_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      7.0
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "boxbraids_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      9.7
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#2b1d18",
+    "deep": "#100907",
+    "lit": "#6d4e40",
+    "style": "rope"
+   }
+  },
+  "locs": {
+   "type": "1-3",
+   "name": "Half-Tied Long Locs",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "locs_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "locs_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      5.6
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "locs_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      9.0
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#4a3124",
+    "deep": "#20120c",
+    "lit": "#8d684f",
+    "style": "rope"
+   }
+  },
+  "twistcrown": {
+   "type": "1-3",
+   "name": "Rope-Twist Crown with Loose Waves",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "twistcrown_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "twistcrown_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "twistcrown_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      9.1
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#b5803f",
+    "deep": "#6a4117",
+    "lit": "#ecc78a"
+   }
+  },
+  "halfknot": {
+   "type": "1-3",
+   "name": "Half-Up Top Knot",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "halfknot_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "halfknot_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "halfknot_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      7.3
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#d8b27a",
+    "deep": "#8d6433",
+    "lit": "#fbe9c4"
+   }
+  },
+  "wetback": {
+   "type": "1-3",
+   "name": "Slicked-Back Long Hair",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "wetback_head",
+     "bone": "head"
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "wetback_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      11.5
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#1f1c22",
+    "deep": "#0a090c",
+    "lit": "#6e6b7a",
+    "gleam": 1.15
+   }
+  },
+  "shag": {
+   "type": "1-3",
+   "name": "Long Wolf Shag",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "shag_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "shag_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "shag_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      9.6
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#574238",
+    "deep": "#2a1c16",
+    "lit": "#9d8070"
+   }
+  },
+  "pinned": {
+   "type": "1-3",
+   "name": "Pinned-Side Spiral Curls",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "pinned_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "pinned_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      5.5
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "pinned_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      7.4
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#7a2f2a",
+    "deep": "#3a100f",
+    "lit": "#c96f60"
+   }
+  },
+  "blowout": {
+   "type": "1-3",
+   "name": "Rolled Butterfly Blow-Out",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "blowout_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "blowout_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      4.4
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "blowout_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      9.1
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#caa06a",
+    "deep": "#80582a",
+    "lit": "#f7dfb4"
+   }
+  },
+  "lob": {
+   "type": "1-3",
+   "name": "Collarbone Blunt Cut",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "lob_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "lob_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "lob_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#3b2a26",
+    "deep": "#1a100e",
+    "lit": "#84675c"
+   }
+  },
+  "pageboy": {
+   "type": "1-3",
+   "name": "Page-Boy with a Full Fringe",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "pageboy_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "pageboy_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "pageboy_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#d9b987",
+    "deep": "#95703f",
+    "lit": "#fdf0d2"
+   }
+  },
+  "sidewave": {
+   "type": "1-3",
+   "name": "Deep-Parted Shoulder Waves",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "sidewave_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "sidewave_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "sidewave_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#6e4a33",
+    "deep": "#362014",
+    "lit": "#b98d6a"
+   }
+  },
+  "curlshag": {
+   "type": "1-3",
+   "name": "Curly Shag with Curled Fringe",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "curlshag_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "curlshag_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "curlshag_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#8f5b34",
+    "deep": "#4a2a13",
+    "lit": "#d6a06b"
+   }
+  },
+  "twistout": {
+   "type": "1-3",
+   "name": "Shoulder Twist-Out",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "twistout_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "twistout_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "twistout_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#2d1c15",
+    "deep": "#100806",
+    "lit": "#6b4837",
+    "style": "coil"
+   }
+  },
+  "bouffant": {
+   "type": "1-3",
+   "name": "Bouffant Flip",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "bouffant_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "bouffant_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "bouffant_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#a34a2a",
+    "deep": "#561d0c",
+    "lit": "#e69a72"
+   }
+  },
+  "roundafro": {
+   "type": "1-3",
+   "name": "Rounded Cloud Afro",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "roundafro_head",
+     "bone": "head"
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#33211a",
+    "deep": "#130a07",
+    "lit": "#765242",
+    "style": "coil"
+   }
+  },
+  "winged": {
+   "type": "1-3",
+   "name": "Winged Mid-Length Sweep",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "winged_head",
+     "bone": "head"
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "winged_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#7b5a45",
+    "deep": "#3e2a1d",
+    "lit": "#c7a386"
+   }
+  },
+  "twotwists": {
+   "type": "1-3",
+   "name": "Twin-Twist Half-Up Waves",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "twotwists_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "twotwists_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "twotwists_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      4.7
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#e0b9a0",
+    "deep": "#a1705a",
+    "lit": "#fff0e2"
+   }
+  },
+  "shortlocs": {
+   "type": "1-3",
+   "name": "Shoulder Locs Swept Aside",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "shortlocs_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "shortlocs_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "shortlocs_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#5c4030",
+    "deep": "#2b1a11",
+    "lit": "#a07c60",
+    "style": "rope"
+   }
+  },
+  "sidepixie": {
+   "type": "1-3",
+   "name": "Long-Fringed Pixie",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "sidepixie_head",
+     "bone": "head"
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#b98a55",
+    "deep": "#6d4a22",
+    "lit": "#f0d3a2"
+   }
+  },
+  "spiky": {
+   "type": "1-3",
+   "name": "Tousled Crop",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "spiky_head",
+     "bone": "head"
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#5a4a45",
+    "deep": "#29201d",
+    "lit": "#a5928a"
+   }
+  },
+  "frenchbob": {
+   "type": "1-3",
+   "name": "Paris Bob",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "frenchbob_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "frenchbob_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "frenchbob_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#241d1f",
+    "deep": "#0d090a",
+    "lit": "#6c5d62"
+   }
+  },
+  "aline": {
+   "type": "1-3",
+   "name": "Swept A-Line Bob",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "aline_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "aline_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "aline_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#c9c2c4",
+    "deep": "#7f7a86",
+    "lit": "#ffffff"
+   }
+  },
+  "fingerwave": {
+   "type": "1-3",
+   "name": "Finger-Waved Crop",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "fingerwave_head",
+     "bone": "head"
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#3a2320",
+    "deep": "#180c0a",
+    "lit": "#94655c"
+   }
+  },
+  "twa": {
+   "type": "1-3",
+   "name": "Tapered Short Coils",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "twa_head",
+     "bone": "head"
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#2a1a14",
+    "deep": "#0e0705",
+    "lit": "#684a3b",
+    "style": "coil"
+   }
+  },
+  "curlbob": {
+   "type": "1-3",
+   "name": "Round Curled Bob",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "curlbob_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "curlbob_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "curlbob_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#9c3f2f",
+    "deep": "#52190f",
+    "lit": "#e08a70"
+   }
+  },
+  "asym": {
+   "type": "1-3",
+   "name": "Asymmetric Tucked Bob",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "asym_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "asym_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "asym_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#5b3a5c",
+    "deep": "#2a162b",
+    "lit": "#a87fa9"
+   }
+  },
+  "softmullet": {
+   "type": "1-3",
+   "name": "Soft Nape-Length Cut",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "softmullet_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "softmullet_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "softmullet_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#8d7a6a",
+    "deep": "#4b3c30",
+    "lit": "#d8c7b5"
+   }
+  },
+  "garconne": {
+   "type": "1-3",
+   "name": "Slicked Side-Parted Crop",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "garconne_head",
+     "bone": "head"
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#1d1a1c",
+    "deep": "#080708",
+    "lit": "#7a747c",
+    "gleam": 1.15
+   }
+  },
+  "ballet": {
+   "type": "1-3",
+   "name": "High Ballet Bun",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "ballet_head",
+     "bone": "head"
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#4a3328",
+    "deep": "#22140d",
+    "lit": "#967562"
+   }
+  },
+  "frenchtwist": {
+   "type": "1-3",
+   "name": "French Twist",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "frenchtwist_head",
+     "bone": "head"
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#c08a5a",
+    "deep": "#744824",
+    "lit": "#f2cfa3"
+   }
+  },
+  "gibson": {
+   "type": "1-3",
+   "name": "Gibson Pouf",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "gibson_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "gibson_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#7d5334",
+    "deep": "#3f2413",
+    "lit": "#c99a70"
+   }
+  },
+  "victory": {
+   "type": "1-3",
+   "name": "Victory Rolls",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "victory_head",
+     "bone": "head"
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#8c2f22",
+    "deep": "#44100a",
+    "lit": "#dd7b63"
+   }
+  },
+  "highpony": {
+   "type": "1-3",
+   "name": "High Straight Ponytail",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "highpony_head",
+     "bone": "head"
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "highpony_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      7.8
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#2c2120",
+    "deep": "#120b0b",
+    "lit": "#7c6462"
+   }
+  },
+  "lowpony": {
+   "type": "1-3",
+   "name": "Low Ribbon-Wrapped Tail",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "lowpony_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "lowpony_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "lowpony_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      9.4
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#b77d4c",
+    "deep": "#6b421f",
+    "lit": "#eec494"
+   }
+  },
+  "spacebuns": {
+   "type": "1-3",
+   "name": "Twin Buns with a Fringe",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "spacebuns_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "spacebuns_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#e4a7b4",
+    "deep": "#a4606f",
+    "lit": "#ffe6ea"
+   }
+  },
+  "regency": {
+   "type": "1-3",
+   "name": "Regency Curls",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "regency_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "regency_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#a87447",
+    "deep": "#5e3a1b",
+    "lit": "#e7bd8c"
+   }
+  },
+  "pineapple": {
+   "type": "1-3",
+   "name": "High Curly Puff",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "pineapple_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "pineapple_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#4b2d20",
+    "deep": "#1e0f09",
+    "lit": "#916450",
+    "style": "coil"
+   }
+  },
+  "pompadour": {
+   "type": "1-3",
+   "name": "Powdered Rococo Pompadour",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "pompadour_head",
+     "bone": "head"
+    },
+    {
+     "id": "lengths",
+     "kind": "tresses",
+     "part": "pompadour_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      5.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#e9e3da",
+    "deep": "#a89e96",
+    "lit": "#ffffff"
+   }
+  },
+  "sidebraid": {
+   "type": "1-3",
+   "name": "Heavy Braid over the Shoulder",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "sidebraid_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "sidebraid_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      10.0
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#c49356",
+    "deep": "#76501f",
+    "lit": "#f5d9a5"
+   }
+  },
+  "twinbraids": {
+   "type": "1-3",
+   "name": "Twin Plaits",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "twinbraids_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "twinbraids_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      9.0
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#5f3a26",
+    "deep": "#2d180d",
+    "lit": "#ad7c5b"
+   }
+  },
+  "halo": {
+   "type": "1-3",
+   "name": "Halo Braid",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "halo_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "halo_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#e2c08c",
+    "deep": "#9d7440",
+    "lit": "#fff2d2"
+   }
+  },
+  "cornrows": {
+   "type": "1-3",
+   "name": "Cornrows to a Low Knot",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "cornrows_head",
+     "bone": "head"
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#3a251c",
+    "deep": "#140a07",
+    "lit": "#8a644e",
+    "style": "rope"
+   }
+  },
+  "loops": {
+   "type": "1-3",
+   "name": "Looped Court Braids",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "tresses",
+     "part": "loops_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "tresses",
+     "part": "loops_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "tr_hair",
+    "color": "#93451f",
+    "deep": "#4a1c08",
+    "lit": "#dd8d5a"
+   }
+  }
+ },
+ "profiles": {
+  "sidecurl": [
+   0.88,
+   0.214,
+   0.57,
+   0.66,
+   0.6
+  ],
+  "loose": [
+   0.95,
+   0.155,
+   0.64,
+   1,
+   0.7
+  ]
+ }
+}

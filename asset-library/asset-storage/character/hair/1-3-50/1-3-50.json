@@ -3,7 +3,7 @@
  "name": "Long Box Braids",
  "type": "hair",
  "place": "hair",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 4609,
-   "faces": 3891
+   "vertices": 5755,
+   "faces": 4884
   },
   {
    "name": "framing",
@@ -31,11 +31,11 @@
     "drag": 0.569999993,
     "flex": 0.660000026,
     "flutter": 0.600000024,
-    "start": -2.599999905,
-    "end": 6.800000191
+    "start": -3.799999952,
+    "end": 7.0
    },
-   "vertices": 6314,
-   "faces": 5340
+   "vertices": 6036,
+   "faces": 4970
   },
   {
    "name": "lengths",
@@ -47,11 +47,11 @@
     "drag": 0.639999986,
     "flex": 1.0,
     "flutter": 0.699999988,
-    "start": -2.599999905,
-    "end": 9.5
+    "start": -3.799999952,
+    "end": 9.699999809
    },
-   "vertices": 19047,
-   "faces": 16110
+   "vertices": 15242,
+   "faces": 12579
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-50_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "190f0c", "432f26"]
+    [0, "hair", "211612", "32221c"]
    ]
   }
  ]

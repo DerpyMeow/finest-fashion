@@ -1,35 +1,35 @@
 {
- "outfit": "styles",
- "recipe": "outfits/ga1/styles.json",
+ "outfit": "tresses",
+ "recipe": "outfits/ga1/tresses.json",
  "tile": 512,
  "grid": true,
  "pieces": [
   {
    "id": "crown",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "blowout_head",
    "bone": "head"
   },
   {
    "id": "framing",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "blowout_fringe",
    "bone": "fringe",
    "motion": "sidecurl",
-   "span": [-2.6, 3.8]
+   "span": [-3.8, 4.4]
   },
   {
    "id": "lengths",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "blowout_hair",
    "bone": "hair",
    "motion": "loose",
-   "span": [-2.6, 9.3]
+   "span": [-3.8, 9.1]
   }
  ],
  "materials": {
   "hair": {
-   "kind": "st_hair",
+   "kind": "tr_hair",
    "color": "#caa06a",
    "deep": "#80582a",
    "lit": "#f7dfb4"

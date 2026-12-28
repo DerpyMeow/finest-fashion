@@ -3,7 +3,7 @@
  "name": "Deep-Parted Shoulder Waves",
  "type": "hair",
  "place": "hair",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 4585,
-   "faces": 3849
+   "vertices": 3882,
+   "faces": 3338
   },
   {
    "name": "framing",
@@ -31,11 +31,11 @@
     "drag": 0.569999993,
     "flex": 0.660000026,
     "flutter": 0.600000024,
-    "start": -2.599999905,
-    "end": 1.799999952
+    "start": -3.799999952,
+    "end": 3.200000048
    },
-   "vertices": 1440,
-   "faces": 1218
+   "vertices": 2217,
+   "faces": 1930
   },
   {
    "name": "lengths",
@@ -47,11 +47,11 @@
     "drag": 0.639999986,
     "flex": 1.0,
     "flutter": 0.699999988,
-    "start": -2.599999905,
-    "end": 2.599999905
+    "start": -3.799999952,
+    "end": 3.200000048
    },
-   "vertices": 7680,
-   "faces": 6496
+   "vertices": 9654,
+   "faces": 8440
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-60_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "573a27", "835e43"]
+    [0, "hair", "5c3c29", "7f5940"]
    ]
   }
  ]

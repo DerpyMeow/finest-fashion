@@ -46,13 +46,13 @@ public class CombineCheck extends WardrobeCheck.Scenario {
  private Map<String,Double> shown(Look l){wear(l.copy(),Gear.NONE);d.masked=true;Avatar.at.loom.key=null;Puppet.pose(d.parts,p,tick,0,tick);d.m_6494_(stack,type->(x,y,z,r,g,b,a,u,v,o,q,nx,ny,nz)->{},137,p,tick,0,.5f,tick,0,0);d.masked=false;return seen();}
  /** The smallest rule of the library that brings a hidden piece back: away from the middle of the head or the body, or wider all round. */
  private void solve(Look l,String slot,String me,String beside,double own,double now){
-  try{var f=Catalog.class.getDeclaredField("fittings");f.setAccessible(true);@SuppressWarnings("unchecked") var rules=(Map<String,List<Catalog.Fitting>>)f.get(null);
+  try{var f=Catalog.class.getDeclaredField("fittings");f.setAccessible(true);@SuppressWarnings("unchecked") var rules=(Map<String,List<Catalog.Fitting>>)f.get(null);var before=rules.get(me);
    float[] lo={99,99,99},hi={-99,-99,-99};boolean head=false;for(var q:Wardrobe.current.parts)if(q.component.equals(slot)){head|=q.slot<2;for(int j=0;j<q.mesh.v.length;j+=8)for(int k=0;k<3;k++){lo[k]=Math.min(lo[k],q.mesh.v[j+k]*16);hi[k]=Math.max(hi[k],q.mesh.v[j+k]*16);}}
    double x=(lo[0]+hi[0])/2,y=head?(lo[1]+hi[1])/2+5:0,z=(lo[2]+hi[2])/2,n=Math.sqrt(x*x+y*y+z*z);boolean round=!head&&n<4.5;double best=now;String rule="";
    for(int i=1;i<=16;i++){float[] move={0,0,0},size={1,1,1};if(round)size=new float[]{1+.025f*i,1,1+.025f*i};else move=new float[]{(float)(x/n*.25*i),(float)(y/n*.25*i),(float)(z/n*.25*i)};
     rules.put(me,List.of(new Catalog.Fitting(beside,move,size,new float[3])));l.edit(slot).x=i*.01f;double s=shown(l).getOrDefault(slot,0d);
     if(s>best+.02*own){best=s;rule=String.format(Locale.ROOT,"%.2f %.2f %.2f\t%.3f %.3f %.3f",move[0],move[1],move[2],size[0],size[1],size[2]);}if(s>=.7*own)break;}
-   rules.remove(me);l.edit(slot).x=0;System.out.printf(Locale.ROOT,"SOLVE\t%s\t%s\t%.2f\t%.2f\t%s%n",me,beside,now/own,best/own,rule);
+   if(before==null)rules.remove(me);else rules.put(me,before);l.edit(slot).x=0;System.out.printf(Locale.ROOT,"SOLVE\t%s\t%s\t%.2f\t%.2f\t%s%n",me,beside,now/own,best/own,rule);
   }catch(ReflectiveOperationException e){throw new AssertionError(e);}
  }
  /** Everything of one place beside everything of another. What little is seen of a piece is held against its own preset. */

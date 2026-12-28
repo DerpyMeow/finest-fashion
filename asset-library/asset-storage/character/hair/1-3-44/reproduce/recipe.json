@@ -1,38 +1,39 @@
 {
- "outfit": "styles",
- "recipe": "outfits/ga1/styles.json",
+ "outfit": "tresses",
+ "recipe": "outfits/ga1/tresses.json",
  "tile": 512,
  "grid": true,
  "pieces": [
   {
    "id": "crown",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "glass_head",
    "bone": "head"
   },
   {
    "id": "framing",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "glass_fringe",
    "bone": "fringe",
    "motion": "sidecurl",
-   "span": [-2.6, -0.6]
+   "span": [-3.8, 3.8]
   },
   {
    "id": "lengths",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "glass_hair",
    "bone": "hair",
    "motion": "loose",
-   "span": [-2.6, 12.8]
+   "span": [-3.8, 12.7]
   }
  ],
  "materials": {
   "hair": {
-   "kind": "st_hair",
+   "kind": "tr_hair",
    "color": "#4b3022",
    "deep": "#23140d",
-   "lit": "#9a6c4e"
+   "lit": "#9a6c4e",
+   "gleam": 1.25
   }
  },
  "profiles": {

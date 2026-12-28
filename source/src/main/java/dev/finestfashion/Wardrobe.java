@@ -89,6 +89,8 @@ final class Wardrobe {
         int limb;
         /** Part of a visor. It turns round the temples. */
         boolean hinge;
+        /** A collar that stands behind the head and leans back with it. */
+        boolean stands;
         final float stiffness,drag,flex,flutter;
         final Spring arc=new Spring(),swing=new Spring(),turn=new Spring();
         float depth,shift,yaw;
@@ -110,7 +112,7 @@ final class Wardrobe {
         /** The same piece on another figure, or with another mesh or cloth. Only the motion is new. */
         Part(Part p,Mesh mesh,RenderType cloth,boolean always){this(p,mesh,cloth,always,p.slot>=13&&p.slot<=15&&always?8:p.slot);}
         Part(Part p,Mesh mesh,RenderType cloth,boolean always,int slot){
-            this.slot=slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;hinge=p.hinge;limb=p.limb;fist=p.fist;near=p.near;hidden=p.hidden;shut=p.shut;shutCloth=p.shutCloth;
+            this.slot=slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;hinge=p.hinge;stands=p.stands;limb=p.limb;fist=p.fist;near=p.near;hidden=p.hidden;shut=p.shut;shutCloth=p.shutCloth;
             stiffness=p.stiffness;drag=p.drag;flex=p.flex;flutter=p.flutter;this.cloth=cloth;component=p.component;open=p.open;palm=p.palm;
         }
         /** A panel of the two outfits that predate the catalog. motion: mass, stiffness, drag, flex, flutter. */
@@ -285,6 +287,10 @@ final class Wardrobe {
         if(replaces(slot))for(Part p:parts)if(p.slot==slot&&p.visible(state()))return p.mesh;
         return fallback;
     }
+    /** Whether a collar is worn that leans back with the head. */
+    boolean standing(){for(Part p:parts)if(p.stands)return true;return false;}
+    boolean hair(FinestFashion.Mesh m){for(Part p:parts)if(p.mesh==m)return p.component.equals("hair");return false;}
+    boolean stands(FinestFashion.Mesh m){for(Part p:parts)if(p.stands&&p.mesh==m)return true;return false;}
     void render(Dress d,int slot,PoseStack.Pose pose,PoseStack.Pose root,MultiBufferSource buffers,int light){
         int state=state();
         boolean hair=slot==1||slot==6||slot==7;

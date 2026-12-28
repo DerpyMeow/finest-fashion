@@ -1,35 +1,35 @@
 {
- "outfit": "styles",
- "recipe": "outfits/ga1/styles.json",
+ "outfit": "tresses",
+ "recipe": "outfits/ga1/tresses.json",
  "tile": 512,
  "grid": true,
  "pieces": [
   {
    "id": "crown",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "shag_head",
    "bone": "head"
   },
   {
    "id": "framing",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "shag_fringe",
    "bone": "fringe",
    "motion": "sidecurl",
-   "span": [-2.6, 0.9]
+   "span": [-3.8, 3.2]
   },
   {
    "id": "lengths",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "shag_hair",
    "bone": "hair",
    "motion": "loose",
-   "span": [-2.6, 9.9]
+   "span": [-3.8, 9.6]
   }
  ],
  "materials": {
   "hair": {
-   "kind": "st_hair",
+   "kind": "tr_hair",
    "color": "#574238",
    "deep": "#2a1c16",
    "lit": "#9d8070"

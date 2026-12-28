@@ -3,7 +3,7 @@
  "name": "Half-Tied Long Locs",
  "type": "hair",
  "place": "hair",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 5043,
-   "faces": 4200
+   "vertices": 5331,
+   "faces": 4518
   },
   {
    "name": "framing",
@@ -31,11 +31,11 @@
     "drag": 0.569999993,
     "flex": 0.660000026,
     "flutter": 0.600000024,
-    "start": -2.599999905,
-    "end": 5.800000191
+    "start": -3.799999952,
+    "end": 5.599999905
    },
-   "vertices": 1834,
-   "faces": 1524
+   "vertices": 3760,
+   "faces": 3234
   },
   {
    "name": "lengths",
@@ -47,11 +47,11 @@
     "drag": 0.639999986,
     "flex": 1.0,
     "flutter": 0.699999988,
-    "start": -2.599999905,
-    "end": 8.800000191
+    "start": -3.799999952,
+    "end": 9.0
    },
-   "vertices": 8078,
-   "faces": 6708
+   "vertices": 17960,
+   "faces": 15443
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-51_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "2d1c14", "614433"]
+    [0, "hair", "3b261b", "523729"]
    ]
   }
  ]

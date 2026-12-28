@@ -21,3 +21,12 @@ Measured and changed in 2.5 with `stress.py`. Read this before touching `Atelier
 `python asset-library/engine/compatibility-engine/stress.py --jar X.jar --plan short` plays a fixed plan in the real game with a hidden window and a world of its own: changing outfits, crowds, the salon, 250 mixed looks, portraits, leaving. It writes median, 95th and 99th percentile and worst frame, long frames, memory, stores and errors of the graphics card. `--mods` and `--shader` take the setup of an installed game, which is only read. Compare two JARs with the same plan, one after the other, with nothing else running.
 
 Test matching F5 paths before and after a change, in the same world, render distance, weather, view and shader settings. Warm the scene first. Record frame time spikes on first switch separately from sustained walking performance. Compare idle, sprint, repeated turns and fan plus outerwear. Previous reports of smooth play are observations from one machine.
+
+## New ways through a hot method, since 2.5.1
+
+`FinestFashion.Dress.pose` is one long loop over every point of every garment. Java compiles it for the ways it has seen. The first time a condition in it is answered differently, the compiled method is thrown away and all garments run uncompiled for ten to twenty frames of about 45 ms. A mean or a median hardly shows it, `over50` and `cpu99` of `stress.py` do.
+
+* Do not add a rare condition to `pose`. Do the work before it, on a copy of the points, as `Dress.source` does for the standing collar.
+* Give long loops of their own to small methods or work in portions, so they are called often and compiled soon.
+* To find the line: `JAVA_TOOL_OPTIONS=-Xlog:deoptimization=debug:file=deopt.txt`, then `trap_bci` with `javap -c -l -p`.
+* Still open: the first gown of the crimson family and the first figure of a game each cost such a moment, as in 2.5.0.

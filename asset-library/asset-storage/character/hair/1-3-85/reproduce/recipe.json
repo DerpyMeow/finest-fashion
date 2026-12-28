@@ -1,27 +1,27 @@
 {
- "outfit": "styles",
- "recipe": "outfits/ga1/styles.json",
+ "outfit": "tresses",
+ "recipe": "outfits/ga1/tresses.json",
  "tile": 512,
  "grid": true,
  "pieces": [
   {
    "id": "crown",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "pompadour_head",
    "bone": "head"
   },
   {
    "id": "lengths",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "pompadour_hair",
    "bone": "hair",
    "motion": "loose",
-   "span": [-2.6, 4.6]
+   "span": [-3.8, 5.2]
   }
  ],
  "materials": {
   "hair": {
-   "kind": "st_hair",
+   "kind": "tr_hair",
    "color": "#e9e3da",
    "deep": "#a89e96",
    "lit": "#ffffff"

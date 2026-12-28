@@ -7,7 +7,7 @@
   "option": "figure",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "head",
@@ -54,8 +54,8 @@
     "start": 0.0,
     "end": 1.0
    },
-   "vertices": 3770,
-   "faces": 3648
+   "vertices": 4680,
+   "faces": 4544
   },
   {
    "name": "chemise",

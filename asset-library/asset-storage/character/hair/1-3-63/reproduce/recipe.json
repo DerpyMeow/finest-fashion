@@ -1,35 +1,35 @@
 {
- "outfit": "styles",
- "recipe": "outfits/ga1/styles.json",
+ "outfit": "tresses",
+ "recipe": "outfits/ga1/tresses.json",
  "tile": 512,
  "grid": true,
  "pieces": [
   {
    "id": "crown",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "bouffant_head",
    "bone": "head"
   },
   {
    "id": "framing",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "bouffant_fringe",
    "bone": "fringe",
    "motion": "sidecurl",
-   "span": [-2.6, -0.6]
+   "span": [-3.8, 3.2]
   },
   {
    "id": "lengths",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "bouffant_hair",
    "bone": "hair",
    "motion": "loose",
-   "span": [-2.6, -0.2]
+   "span": [-3.8, 3.2]
   }
  ],
  "materials": {
   "hair": {
-   "kind": "st_hair",
+   "kind": "tr_hair",
    "color": "#a34a2a",
    "deep": "#561d0c",
    "lit": "#e69a72"

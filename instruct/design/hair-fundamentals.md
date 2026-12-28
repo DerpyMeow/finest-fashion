@@ -16,3 +16,18 @@ For color, use deeper roots and narrow directional highlights aligned with the s
 ## Long parallel waves
 
 `accused.waves` lays three depths of locks over one back curve. Neighbours share almost the same wave phase and drift slowly across the width. Equal short waves look like rows of scales, and widely different phases look woven. Start the wave at mid-head, widen it toward the hip, and turn only the last stretch into a curl. Long pieces that begin at the temples belong on the hair bone. On the head bone their ends swing out rigidly when the player looks down.
+
+## Sculpted locks, since 2.5.1
+
+`generators/tresses.py` made the fifty single hairstyles again so that they can stand beside the hair of the outfits. The first fifty looked poorer for four reasons: locks were flat bands or plain tubes, the picture had hard stripes that ran against the lock, ends were open sleeves, and locks stood off the head in loops. What works:
+
+* `strand` is one lock along finished points. Its section is a low vault with a groove or two and one higher shoulder. Its width breathes. It is closed at the end. `thin` gives it points only where it bends or changes its width, so a straight lock costs little.
+* `even` lays the points of a way at equal distances. **A way that stalls or turns back for a moment folds the lock over itself.** It looks like a torn crease across the lock. This happened where the hair leaves the head, because the way on the head and the way in the air met there. Measure the bend from point to point: above about 15 degrees there is a fold.
+* `textile` paints fine strands from root to tip with darker roots and margins and one gloss. `gloss` moves that gloss to where the lock turns from the crown to the side, or, on curls, to where it faces the light. The game lights the rest. Stripes, white streaks and a second painted light look like plastic.
+* Lay three depths: `veil`, a closed mass; `layered` and `mass`, broad locks; `wisp`, a few narrow ones. No two neighbours share width, length or bend.
+* `roots` and `napes` begin and end the hair in fine points along the hairline and the nape. No edge of a cap is ever seen.
+* Cut ends (`HEM`, `SCALLOP`) thin out over the last bit. Pointed ends on a blunt bob look torn, a straight edge looks like cardboard.
+* `spring`, `coil`, `cloud`, `rope`, `plait`, `chain`, `scroll`, `bun` are for curls, coils, afros, twists, braids, rolls and knots. A braid never gets curls, and a straight style no waves, only because the kit has them.
+* The lengths bend over a span. For short hair it begins at y -3.8 and ends no higher than y 3.2, or there is a fold at the jaw.
+
+Look at each style from the front, the side, the back and close by, in the game, beside a hairstyle of an outfit. Fold and gap show close by, silhouette and gloss at walking distance.

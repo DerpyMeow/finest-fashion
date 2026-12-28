@@ -1,35 +1,35 @@
 {
- "outfit": "styles",
- "recipe": "outfits/ga1/styles.json",
+ "outfit": "tresses",
+ "recipe": "outfits/ga1/tresses.json",
  "tile": 512,
  "grid": true,
  "pieces": [
   {
    "id": "crown",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "ringlets_head",
    "bone": "head"
   },
   {
    "id": "framing",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "ringlets_fringe",
    "bone": "fringe",
    "motion": "sidecurl",
-   "span": [-2.6, 3.3]
+   "span": [-3.8, 4.6]
   },
   {
    "id": "lengths",
-   "kind": "styles",
+   "kind": "tresses",
    "part": "ringlets_hair",
    "bone": "hair",
    "motion": "loose",
-   "span": [-2.6, 7.8]
+   "span": [-3.8, 8.2]
   }
  ],
  "materials": {
   "hair": {
-   "kind": "st_hair",
+   "kind": "tr_hair",
    "color": "#6b4128",
    "deep": "#34190c",
    "lit": "#b98258"

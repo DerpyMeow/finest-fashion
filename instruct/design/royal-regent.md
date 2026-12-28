@@ -60,3 +60,18 @@ The owner wanted the same gown deeper, longer behind and grander at the shoulder
 * `regent.py` has a class `Court` for the long train. It is used only for `grand` = 2, so the plain pieces of 2.3 are made as before.
 * The day skirt keeps its cut. Only its colors changed.
 * The cloths of the gown have the same numbers as in 2.4, so dyes in saved looks stay where they were. RestCheck has a look of 2.4 that proves it. A trial preset beside `scarletregent` that wears the same pieces moves them to files of their own with other numbers, and RestCheck fails until it is gone.
+
+## Hair and the standing collar, since 2.5.1
+
+The collar 3-2-16 is sewn to the neckline and belongs to the body. Hair belongs to the head. When the head tipped back, or long hair fell, one went through the other. Four things work together now, and all of them only while a collar of `Ruff.STANDING` is worn:
+
+| Hair | What happens | Where |
+|---|---|---|
+| Any | The rim leans back with the head, the seam stays where it is. The nape is pressed in a little | `Ruff` |
+| Loose and long | Rises a little above the rim, is laid over it and falls outside of it. All layers move by the same amount, or lower locks come through the upper ones | `Fit.Comb.drape` |
+| Short or gathered | Is taken in behind the collar, never into the head. Less when the head tips back | `Fit.Comb.tuck` |
+| In a crouch | Both work in the place of the upper body, which stands lower and leans | `Fit.Comb.seat` |
+
+The collar is measured again only when it moved against the body, and every row of the fields knows its highest value, so most points of the hair are passed over at once. Sharing this short work among the helpers was faster on average but gave single long frames, so the thread that dresses her does it alone. It costs 0.2 to 1.4 ms for each frame, only with this collar.
+
+Neither the collar nor any hairstyle was made smaller. A new collar that stands behind the head only has to be named in `Ruff.STANDING`. `RuffCheck` counts the edges of the hair that cross the collar, for the own hair in 70 poses and for all hairstyles with the head upright.

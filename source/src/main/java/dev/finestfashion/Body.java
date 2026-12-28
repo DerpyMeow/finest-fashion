@@ -160,6 +160,8 @@ final class Body {
                 Part q=new Part(p,m,p.cloth,true);list.set(i,q);}
         }
     }
+    /** Down to this height the neck is never cut away. Whoever looks past the chin into a high collar would see that nothing is there. */
+    private static final float COLLAR=.25f;
     private static final float NEAR=.13f,DEEP=1.05f,OVER=1.7f;
     private static Mesh under(Mesh m,Cast cloth){
         int n=m.weight.length;float[] v=m.v,d=new float[n];boolean[] hidden=new boolean[n];boolean any=false;
@@ -170,9 +172,11 @@ final class Body {
         if(!any)return m;
         // Neighbours follow, so the skin sinks in under an edge instead of folding there.
         for(int round=0;round<3;round++){float[] e=d.clone();for(int q=0;q<m.index.length;q+=4)for(int k=0;k<4;k++){int a=m.index[q+k],b=m.index[q+(k+1&3)];float f=.72f*Math.max(d[a],d[b]);if(hidden[a]||round==0)e[a]=Math.max(e[a],f);if(hidden[b]||round==0)e[b]=Math.max(e[b],f);}d=e;}
+        // Where a limb is sewn shut two points share one place. They go in equally far, or a slit opens along the front of the neck.
+        var twin=new HashMap<Long,Integer>();for(int i=0,j=0;i<n;i++,j+=8){long key=(round(v[j]*32768)&0x1fffffL)<<42|(round(v[j+1]*32768)&0x1fffffL)<<21|round(v[j+2]*32768)&0x1fffffL;Integer o=twin.putIfAbsent(key,i);if(o!=null&&(d[i]>0||d[o]>0))d[i]=d[o]=Math.max(d[i],d[o]);}
         // One row of covered skin stays as a border.
         boolean[] keep=new boolean[n];for(int q=0;q<m.index.length;q+=4){boolean open=false;for(int k=0;k<4;k++)open|=!hidden[m.index[q+k]];if(open)for(int k=0;k<4;k++)keep[m.index[q+k]]=true;}
-        var quads=new ArrayList<Integer>();for(int q=0;q<m.index.length;q+=4){boolean shown=false;for(int k=0;k<4;k++)shown|=keep[m.index[q+k]];if(shown)quads.add(q);}
+        var quads=new ArrayList<Integer>();for(int q=0;q<m.index.length;q+=4){boolean shown=false;for(int k=0;k<4;k++)shown|=keep[m.index[q+k]]||v[m.index[q+k]*8+1]*16<COLLAR;if(shown)quads.add(q);}
         if(quads.isEmpty())return null;
         Mesh r=m.retile(1);for(int i=0,j=0;i<n;i++,j+=8)for(int k=0;k<3;k++)r.v[j+k]-=v[j+5+k]*d[i]/16;
         return r.only(quads);

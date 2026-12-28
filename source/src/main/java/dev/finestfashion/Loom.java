@@ -18,7 +18,7 @@ final class Loom implements MultiBufferSource {
     static final class Bolt {
         RenderType type;Mesh mesh;Atelier.Sheet sheet;
         /** Six floats per mesh vertex, or fourteen per single vertex. */
-        float[] data=new float[0];
+        float[] data=new float[0];/** Points of a piece that is bent before it is posed. */float[] bowed=new float[0];
         int count,light,slot;float offset;
         // Scratch space of the drawing step: position and normal, packed normals and colors.
         float[] at=new float[0];int[] normal=new int[0],tint=new int[0];
@@ -28,8 +28,11 @@ final class Loom implements MultiBufferSource {
         final long[] uv;final int[] cloth;final long[] middle;
         /** The mesh with an evenly lit face. */
         final float[] v;
+        /** The lowest point, in pixels. */
+        final float low;
         Cut(Mesh m,Atelier.Sheet sheet){
             int n=m.weight.length,q=m.index.length/4;float[] v=m.v,lit=v;
+            float down=-99;for(int j=1;j<v.length;j+=8)down=Math.max(down,v[j]*16);low=down;
             uv=new long[n];cloth=new int[n];middle=new long[q];
             for(int i=0,j=0;i<n;i++,j+=8){
                 uv[i]=pair(v[j+3],v[j+4]);
@@ -108,7 +111,7 @@ final class Loom implements MultiBufferSource {
         if(!Fit.on)return;
         boolean loose=false;
         for(int i=0;i<used;i++){Bolt b=bolts.get(i);loose|=b.mesh!=null&&(b.slot==6||b.slot==7);}
-        if(!loose)return;
+        if(!loose){if(kit!=null&&kit.standing()){comb.begin(lean,tilt);drape();}return;}
         comb.begin(lean,tilt);
         if(crouch){comb.crouch();for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==2||b.slot==5))comb.front(b.data,b.mesh.weight.length);}comb.found();}
         for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==2||b.slot==5||b.slot==8||b.slot==9||b.slot>=13&&b.slot<=15||b.slot==11))comb.add(false,b.data,b.mesh.weight.length);else if(b.mesh!=null&&(b.slot==6||b.slot==7))comb.add(true,b.data,b.mesh.weight.length);}
@@ -118,6 +121,26 @@ final class Loom implements MultiBufferSource {
             comb.measure();comb.settle();comb.move();comb.again();
         }
         comb.finish();
+        if(kit!=null&&kit.standing())drape();
+    }
+    /** What is worn. A collar that stands behind the head is known to it. */
+    Wardrobe kit;
+    /** How much short hair is taken in behind that collar in this pose. */
+    float tuck;
+    /** Origin of the upper body and its lean, in pixels of the figure. */
+    float down,back,slope;
+    private final ArrayList<float[]> collars=new ArrayList<>(),lengths=new ArrayList<>(),shorts=new ArrayList<>();private final ArrayList<Integer> rims=new ArrayList<>(),points=new ArrayList<>(),counts=new ArrayList<>();
+    /** Loose hair that reaches below the seam of a standing collar falls outside of it, other hair stays inside. */
+    private void drape(){
+        comb.seat(down,back,slope);
+        for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh==null)continue;
+            if(b.slot==2&&kit.stands(b.mesh)){collars.add(b.data);rims.add(b.mesh.weight.length);}
+            else if((b.slot==6||b.slot==7)&&b.mesh.cut.low>1.2f){lengths.add(b.data);points.add(b.mesh.weight.length);}
+            else if(b.slot==6||b.slot==7||b.slot==1&&kit.hair(b.mesh)){shorts.add(b.data);counts.add(b.mesh.weight.length);}}
+        if(tuck>0&&!collars.isEmpty()&&!shorts.isEmpty())comb.tuck(tuck,collars,rims,shorts,counts);
+        if(!collars.isEmpty()&&!lengths.isEmpty())comb.drape(collars,rims,lengths,points);
+        shorts.clear();counts.clear();
+        collars.clear();rims.clear();lengths.clear();points.clear();
     }
     /** Hair makes way for the arms of a figure that holds a pose. Each arm is a chain of short round pieces. */
     void aside(){

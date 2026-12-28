@@ -170,7 +170,7 @@ def compare(work,classes,empty):
 
 def checks(ids):
     """Name, class and options of every check of a release. The long ones are cut into shares that run side by side."""
-    jobs=[('WardrobeCheck','-Dprobe=true'),('LoadCheck',),('ArmCheck',),('LookCheck','-Dgame=.'),('RestCheck',),('TimberCheck',),('ServerCheck',)]
+    jobs=[('WardrobeCheck','-Dprobe=true'),('LoadCheck',),('ArmCheck',),('LookCheck','-Dgame=.'),('RestCheck',),('TimberCheck',),('ServerCheck',),('RuffCheck',),('RuffCheck','-Dneck=true')]
     for n in('HairCheck','GaitCheck','ArmorCheck','KneeCheck','HandbagCheck','UmbrellaCheck'):jobs+=[(n,f'-Dshare={i}','-Dof=6') for i in range(6)]
     jobs+=[('AtelierCheck',f'-Dshare={i}/4') for i in range(4)]
     own=dict(winter='WinterWardrobeTest',rose='RoseCheck',emerald='PenelopeCheck',celestial='CelestialCheck',accused='AccusedCheck',empress='EmpressCheck',couturiere='CouturiereCheck')

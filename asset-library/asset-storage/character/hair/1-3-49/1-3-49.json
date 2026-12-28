@@ -3,7 +3,7 @@
  "name": "Lioness Coils",
  "type": "hair",
  "place": "hair",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 13089,
-   "faces": 10044
+   "vertices": 12623,
+   "faces": 10152
   },
   {
    "name": "framing",
@@ -31,11 +31,11 @@
     "drag": 0.569999993,
     "flex": 0.660000026,
     "flutter": 0.600000024,
-    "start": -2.599999905,
-    "end": 3.900000095
+    "start": -3.799999952,
+    "end": 3.799999952
    },
-   "vertices": 5718,
-   "faces": 4685
+   "vertices": 3744,
+   "faces": 3050
   },
   {
    "name": "lengths",
@@ -47,11 +47,11 @@
     "drag": 0.639999986,
     "flex": 1.0,
     "flutter": 0.699999988,
-    "start": -2.599999905,
-    "end": 3.900000095
+    "start": -3.799999952,
+    "end": 4.0
    },
-   "vertices": 18870,
-   "faces": 15465
+   "vertices": 13662,
+   "faces": 11239
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-49_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "24150f", "40291e"]
+    [0, "hair", "301d15", "462c20"]
    ]
   }
  ]

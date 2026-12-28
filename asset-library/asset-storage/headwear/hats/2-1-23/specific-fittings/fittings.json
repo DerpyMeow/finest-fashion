@@ -2,34 +2,69 @@
  "asset": "2-1-23",
  "rules": [
   {
-   "beside": "1-3-49",
-   "move": [0.0, -0.74, 0.09],
-   "why": "It was made for flatter hair and would sink into this style of 2.5"
+   "beside": "1-3-46",
+   "move": [0.0, -1.24, 0.19],
+   "why": "It was made for flatter hair and would sink into this hairstyle"
   },
   {
-   "beside": "1-3-73",
-   "move": [0.0, -1.24, 0.18],
-   "why": "It was made for flatter hair and would sink into this style of 2.5"
+   "beside": "1-3-52",
+   "move": [0.0, -0.74, 0.1],
+   "why": "It was made for flatter hair and would sink into this hairstyle"
+  },
+  {
+   "beside": "1-3-57",
+   "move": [0.0, -1.48, 0.22],
+   "why": "It was made for flatter hair and would sink into this hairstyle"
+  },
+  {
+   "beside": "1-3-58",
+   "move": [0.0, -0.49, 0.08],
+   "why": "It was made for flatter hair and would sink into this hairstyle"
+  },
+  {
+   "beside": "1-3-44",
+   "move": [0.0, -0.74, 0.11],
+   "why": "It was made for flatter hair and would sink into this hairstyle"
   },
   {
    "beside": "1-3-47",
-   "move": [0.0, -0.75, 0.09],
-   "why": "It was made for flatter hair and would sink into this style of 2.5"
+   "move": [0.0, -0.74, 0.11],
+   "why": "It was made for flatter hair and would sink into this hairstyle"
   },
   {
-   "beside": "1-3-56",
-   "move": [0.0, -0.75, 0.09],
-   "why": "It was made for flatter hair and would sink into this style of 2.5"
+   "beside": "1-3-48",
+   "move": [0.0, -0.74, 0.11],
+   "why": "It was made for flatter hair and would sink into this hairstyle"
   },
   {
-   "beside": "1-3-62",
-   "move": [0.0, -0.75, 0.09],
-   "why": "It was made for flatter hair and would sink into this style of 2.5"
+   "beside": "1-3-59",
+   "move": [0.0, -0.74, 0.11],
+   "why": "It was made for flatter hair and would sink into this hairstyle"
+  },
+  {
+   "beside": "1-3-60",
+   "move": [0.0, -0.74, 0.11],
+   "why": "It was made for flatter hair and would sink into this hairstyle"
+  },
+  {
+   "beside": "1-3-61",
+   "move": [0.0, -0.74, 0.11],
+   "why": "It was made for flatter hair and would sink into this hairstyle"
+  },
+  {
+   "beside": "1-3-66",
+   "move": [0.0, -0.74, 0.11],
+   "why": "It was made for flatter hair and would sink into this hairstyle"
   },
   {
    "beside": "1-3-71",
-   "move": [0.0, -0.75, 0.09],
-   "why": "It was made for flatter hair and would sink into this style of 2.5"
+   "move": [0.0, -0.74, 0.11],
+   "why": "It was made for flatter hair and would sink into this hairstyle"
+  },
+  {
+   "beside": "1-3-73",
+   "move": [0.0, -0.99, 0.14],
+   "why": "It was made for flatter hair and would sink into this hairstyle"
   }
  ],
  "panels": []

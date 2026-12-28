@@ -25,7 +25,7 @@ public final class FinestFashion {
  public FinestFashion(){
   Mail.open();Mannequin.register();
   // The server list warns players without the mod, because a server with mannequins turns them away. With the mod every server is fine.
-  net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,()->new net.minecraftforge.fml.IExtensionPoint.DisplayTest(()->"2.5.0",(remote,server)->true));
+  net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,()->new net.minecraftforge.fml.IExtensionPoint.DisplayTest(()->"2.5.1",(remote,server)->true));
  }
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
  public static final class Setup {
@@ -511,7 +511,7 @@ public final class FinestFashion {
     d.p=new Vector3f();d.n=new Vector3f();d.other=new Vector3f();d.armPoint=new Vector3f();d.armNormal=new Vector3f();
     if(arm){d.upper=upper.clone();d.lower=lower.clone();}
     d.temp=out;d.woven=true;
-    d.joint=new Vector3f();d.flow=new float[3];d.heart=new float[3];d.turn=new float[9];d.spot=new float[3];d.stone=new float[8];d.stead=new float[16];d.limbs=new float[][]{limbs[0].clone(),limbs[1].clone()};d.hips=new Matrix4f(hips);
+    d.joint=new Vector3f();d.flow=new float[3];d.heart=new float[3];d.turn=new float[9];d.spot=new float[3];d.stone=new float[8];d.stead=new float[16];d.bent=new float[6];d.limbs=new float[][]{limbs[0].clone(),limbs[1].clone()};d.hips=new Matrix4f(hips);
     if(strides){d.lanes=new float[2][2][];d.lanesX=new float[][]{lanesX[0].clone(),lanesX[1].clone()};for(int i=0;i<4;i++)d.lanes[i/2][i%2]=lanes[i/2][i%2].clone();}
     return d;
    }catch(CloneNotSupportedException e){throw new AssertionError(e);}
@@ -1144,7 +1144,7 @@ public final class FinestFashion {
     loom.clear();
     paint(new PoseStack(),loom,light,who,stride,speed,partial,time);
     loom.sew();
-    loom.clear(5.4f*lean,Avatar.at.gait.pitch,who.crouching);
+    loom.kit=Wardrobe.current;loom.tuck=ruff==null?1:1-ease((ruff.angle-.40f)/.35f);loom.clear(5.4f*lean,Avatar.at.gait.pitch,who.crouching);
     if(Avatar.at.gait.pose!=0)loom.aside();
     loom.key=moment;
    }
@@ -1210,6 +1210,12 @@ public final class FinestFashion {
    boolean upright=gait.live;
    if(upright){stack.m_85836_();gait.body(stack);}
    PoseStack.Pose chest=stack.m_85850_();
+   // The head is posed after the body, but a collar behind it has to know already where it goes.
+   Matrix4f crown=null;
+   if(kit!=null&&kit.standing()){
+    stack.m_85836_();if(upright)gait.head(stack,parts[0].f_104200_,parts[0].f_104201_,parts[0].f_104202_);
+    parts[0].m_104299_(stack);crown=new Matrix4f(stack.m_85850_().m_252922_());stack.m_85849_();
+   }
    stack.m_85836_();
    try{
     parts[2].m_104299_(stack);
@@ -1223,6 +1229,8 @@ public final class FinestFashion {
     shoulderDrop=riding?0:crouchDrop(chest,body);
     if(shoulderDrop==0&&!riding&&who.crouching)shoulderDrop=3.2f;
     VertexConsumer garment=buffers.m_6299_(Events.crimson?crimsonFabric:silk);
+    ruff=crown==null?null:Ruff.of(body.m_252922_(),crown);
+    if(buffers instanceof Loom l){body.m_252922_().transformPosition(0,0,0,p);body.m_252922_().transformPosition(0,1,0,other);l.down=p.y*16;l.back=p.z*16;l.slope=(other.z-p.z)/Math.max(.2f,other.y-p.y);}
     if(kit!=null){
      kit.render(this,2,body,chest,buffers,light);
      kit.render(this,5,body,root,buffers,light);
@@ -1364,11 +1372,12 @@ public final class FinestFashion {
      Matrix3f k=new Matrix3f(pose.m_252943_()),bk=base==null?null:new Matrix3f(base.m_252943_());
      // Long cloth is shared out, so nobody waits for the one who has the largest piece.
      int n=mesh.weight.length,parts=max(1,min(8,(n+PIECE/2)/PIECE));
-     for(int q=0;q<parts;q++){Dress d=hand(bolt.data,slot==3||slot==4);d.from=(int)((long)n*q/parts);d.to=(int)((long)n*(q+1)/parts);s.later(()->d.pose(slot,mesh,m,k,bm,bk,custom));}
+     if(bends(slot,custom)&&bolt.bowed.length<mesh.v.length)bolt.bowed=new float[mesh.v.length];
+     for(int q=0;q<parts;q++){Dress d=hand(bolt.data,slot==3||slot==4);d.bowed=bolt.bowed;d.from=(int)((long)n*q/parts);d.to=(int)((long)n*(q+1)/parts);s.later(()->d.pose(d.source(slot,mesh,custom),slot,mesh,m,k,bm,bk,custom));}
      return;
     }
    }
-   pose(slot,mesh,pose.m_252922_(),pose.m_252943_(),base==null?null:base.m_252922_(),base==null?null:base.m_252943_(),custom);
+   pose(source(slot,mesh,custom),slot,mesh,pose.m_252922_(),pose.m_252943_(),base==null?null:base.m_252922_(),base==null?null:base.m_252943_(),custom);
    if(custom!=null&&custom.twinkle)emitStars(mesh,out,light);
    else emit(mesh,out,light,closed?.75f:0);
   }
@@ -1695,7 +1704,9 @@ public final class FinestFashion {
    mat.transformPosition(X,Y,Z,p);baseMat.transformPosition(X,Y,Z,other);p.lerp(other,k);
    float A=q[0]*a+q[1]*b+q[2]*c,B=q[3]*a+q[4]*b+q[5]*c,C=q[6]*a+q[7]*b+q[8]*c;nm.transform(A,B,C,n);baseNormal.transform(A,B,C,other);n.lerp(other,k);n.normalize();
   }
-  private float[] stone=new float[8],stead=new float[16];
+  private float[] stone=new float[8],stead=new float[16],bent=new float[6],bowed=new float[0];
+  /** How a standing collar leans in this pose, or null. */
+  private Ruff ruff;
   /** A stone, a flower or a bow on a skirt that lies round the legs. It would be drawn out where the cloth stretches over hip and knee, so it goes as a whole. */
   private void stone(Mesh mesh,float[] v,int i,int j,int id,Matrix4f mat,Matrix3f nm,Matrix4f baseMat,Matrix3f baseNormal,Matrix4f ground,BitSet lining){
    float[] q=stead,s=stone;
@@ -1787,9 +1798,22 @@ public final class FinestFashion {
       -swing*(abs(custom.depth)*.04f+step*.09f),swing*(.093f*custom.depth+.052f*walk),other);
    p.x+=other.x;p.y+=other.y;p.z+=other.z;
   }
+  /**
+   * The points a panel is posed from. Beside a standing collar the collar and the hair of the head are bent first, into a copy.
+   * This stays out of pose: a way that was never taken before makes Java throw the compiled method away, and every garment then stuttered for fifteen frames.
+   */
+  private float[] source(int slot,Mesh mesh,Wardrobe.Part custom){
+   float[] v=!woven?mesh.v:mesh.cut.v;if(!bends(slot,custom))return v;
+   boolean stands=custom.stands;
+   int a=from*8,e=min(v.length,min(to,mesh.weight.length)*8);if(bowed.length<v.length)bowed=new float[v.length];
+   System.arraycopy(v,a,bowed,a,e-a);for(int j=a;j<e;j+=8)if(stands)bow(j);else nape(j);
+   return bowed;
+  }
+  private boolean bends(int slot,Wardrobe.Part custom){return ruff!=null&&custom!=null&&(custom.stands||slot==1&&custom.component.equals("hair"));}
+  private void bow(int j){float[] a=bent,o=bowed;a[0]=o[j];a[1]=o[j+1];a[2]=o[j+2];a[3]=o[j+5];a[4]=o[j+6];a[5]=o[j+7];ruff.lean(a);o[j]=a[0];o[j+1]=a[1];o[j+2]=a[2];o[j+5]=a[3];o[j+6]=a[4];o[j+7]=a[5];}
+  private void nape(int j){bowed[j+1]=ruff.nape(bowed[j],bowed[j+1],bowed[j+2]);}
   /** Bends one panel into its place. The result is left in temp. */
-  private void pose(int slot,Mesh mesh,Matrix4f mat,Matrix3f nm,Matrix4f baseMat,Matrix3f baseNormal,Wardrobe.Part custom){
-   float[] v=!woven?mesh.v:mesh.cut.v;
+  private void pose(float[] v,int slot,Mesh mesh,Matrix4f mat,Matrix3f nm,Matrix4f baseMat,Matrix3f baseNormal,Wardrobe.Part custom){
    float trail=this.trail,trainLag=this.trainLag,midTurn=this.midTurn,hemTurn=this.hemTurn,topTurn=this.topTurn,lateral=this.lateral,sideLag=this.sideLag;
    if(custom!=null){
     trainLag=trail=custom.depth;topTurn=midTurn=hemTurn=custom.yaw;lateral=sideLag=custom.shift;
