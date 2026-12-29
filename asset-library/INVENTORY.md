@@ -391,8 +391,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-1-7 | Grand Near-Black Gown Lining | 1 | The Crimson Empress |
 | 5-1-8 | Couture Taffeta Underskirt | 1 | The Rose Couturière |
 | 5-1-9 | Grand Couture Taffeta Underskirt | 1 | The Rose Couturière |
-| 5-1-10 | Embroidered Ivory Front | 3 | Sapphire Aristocrat |
-| 5-1-11 | Grand Embroidered Ivory Front | 3 | Sapphire Aristocrat |
+| 5-1-10 | Embroidered Ivory Front | 4 | Sapphire Aristocrat |
+| 5-1-11 | Grand Embroidered Ivory Front | 4 | Sapphire Aristocrat |
 | 5-1-12 | Ivory Porcelain Underskirt | 1 | Porcelain Duchess |
 | 5-1-13 | Grand Ivory Porcelain Underskirt | 1 | Porcelain Duchess |
 | 5-1-14 | Rosé Embroidered Front | 2 | Rosé Empress |
@@ -403,8 +403,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-1-19 | Grand Rosarium Black Underskirt | 2 | Midnight Rosarium |
 | 5-1-20 | Nocturne Black Underskirt | 1 | Nocturne Brocade |
 | 5-1-21 | Grand Nocturne Black Underskirt | 1 | Nocturne Brocade |
-| 5-1-22 | Pleated Ivory Estate Front | 3 | Verdant Estate |
-| 5-1-23 | Grand Pleated Ivory Estate Front | 3 | Verdant Estate |
+| 5-1-22 | Pleated Ivory Estate Front | 4 | Verdant Estate |
+| 5-1-23 | Grand Pleated Ivory Estate Front | 4 | Verdant Estate |
 | 5-1-24 | Antique Lace Underskirt | 1 | Rosewood Mourning |
 | 5-1-25 | Grand Antique Lace Underskirt | 1 | Rosewood Mourning |
 | 5-1-26 | Pinstriped Underskirt | 5 | Woodland Heiress |
@@ -460,8 +460,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-2-30 | Grand Pleated Damask Skirt | 3 | Nocturne Brocade |
 | 5-2-31 | Verdant Estate Skirt | 3 | Verdant Estate |
 | 5-2-32 | Grand Verdant Estate Skirt | 2 | Verdant Estate |
-| 5-2-33 | Blue-Black Panelled Skirt | 3 | Rosewood Mourning |
-| 5-2-34 | Grand Blue-Black Panelled Skirt | 2 | Rosewood Mourning |
+| 5-2-33 | Blue-Black Panelled Skirt | 4 | Rosewood Mourning |
+| 5-2-34 | Grand Blue-Black Panelled Skirt | 3 | Rosewood Mourning |
 | 5-2-35 | Olive Wool Coat Skirt | 1 | Woodland Heiress |
 | 5-2-36 | Grand Olive Wool Coat Skirt | 1 | Woodland Heiress |
 | 5-2-37 | Wine Velvet Coat Skirt | 1 | Imperial Burgundy |
@@ -500,8 +500,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-3-14 | Grand Nocturne Flounces and Train | 3 | Nocturne Brocade |
 | 5-3-15 | Green Country Overskirt | 1 | Verdant Estate |
 | 5-3-16 | Grand Green Country Overskirt | 1 | Verdant Estate |
-| 5-3-17 | Blue-Black Silk Overskirt | 1 | Rosewood Mourning |
-| 5-3-18 | Grand Blue-Black Silk Overskirt | 1 | Rosewood Mourning |
+| 5-3-17 | Blue-Black Silk Overskirt | 2 | Rosewood Mourning |
+| 5-3-18 | Grand Blue-Black Silk Overskirt | 2 | Rosewood Mourning |
 | 5-3-28 | Ruby Velvet Skirt with Striped Revers | 1 | chosen by the player |
 | 5-3-29 | Grand Ruby Velvet Skirt with Striped Revers | 1 | chosen by the player |
 | 5-3-30 | Royal Ruby Brocade Skirt with Gold Lace | 2 | Scarlet Regent, Scarlet Regent, Stately |
@@ -608,8 +608,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 7-2-5 | Grand Teal Hip Knot | 1 | Midnight Rosarium |
 | 7-2-6 | Patterned Side Bow | 1 | Nocturne Brocade |
 | 7-2-7 | Grand Patterned Side Bow | 1 | Nocturne Brocade |
-| 7-2-8 | Dusty Pink Sash Bow | 1 | Rosewood Mourning |
-| 7-2-9 | Grand Dusty Pink Sash Bow | 1 | Rosewood Mourning |
+| 7-2-8 | Dusty Pink Sash Bow | 2 | Rosewood Mourning |
+| 7-2-9 | Grand Dusty Pink Sash Bow | 2 | Rosewood Mourning |
 | 7-2-11 | Garnet Court Bow with Gold Binding | 2 | Scarlet Regent, Scarlet Regent, Stately |
 | 7-2-12 | Grand Garnet Court Bow with Gold Binding | 2 | Scarlet Regent, Scarlet Regent, Stately |
 

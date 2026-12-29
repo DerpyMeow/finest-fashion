@@ -51,6 +51,12 @@ def places(L):
                 s=set(map(tuple,c));edge=[top[p,q%NA] for a,b in s for p,q in((a+1,b),(a-1,b),(a,b+1),(a,b-1)) if 0<=p<NY and (p,q%NA) not in s and both[p,q%NA]]
                 if not edge or np.mean(np.array(edge)==j)<.6:continue
                 a,w=middle(c[:,1]);yield i,j,len(c),a,w,(y.min()+y.max())/2,(y.max()-y.min())/2,float(over[c[:,0],c[:,1]].max())
+def uncovered(old,new):
+    """Large places where the dents show another cloth than before. A dent at an open edge can press a layer below its own lining, as it did to the front of sapphire in 2.7.1, so each of them needs a look."""
+    A,B=(np.array([splat(v,q) for _,_,v,q in L]) for L in (old,new));was,now=A.argmax(0),B.argmax(0)
+    for c in islands((was!=now)&(A.max(0)>0)&(B.max(0)>0)):
+        if len(c)<45:continue
+        y,x=c[len(c)//2];yield was[y,x],now[y,x],len(c),middle(c[:,1])[0],c[:,0].mean()*DY+Y0
 def outfits():
     out={}
     for f in sorted((LIB/'asset-storage/lower-body').glob('*/*/*.json')):
@@ -79,7 +85,9 @@ def main():
                 else:l.append(b)
             rest=[(i,n,dented(v,new.get(i,{}).get(n,[])),q) for i,n,v,q in P];seen=list(places(rest))
         if o.dents and new:
-            print(f'   after the dents: {sum(x[2] for x in seen)} cells left, deepest {max(x[4] for v in new.values() for l in v.values() for x in l):.2f} px');o.dents.mkdir(parents=True,exist_ok=True)
+            print(f'   after the dents: {sum(x[2] for x in seen)} cells left, deepest {max(x[4] for v in new.values() for l in v.values() for x in l):.2f} px')
+            for i,j,n,a,y in uncovered(P,rest):print(f'   look here: {P[j][0]} {P[j][1]} shows instead of {P[i][0]} {P[i][1]}, {a:.0f} degrees, height {y:.1f}, {n} cells')
+            o.dents.mkdir(parents=True,exist_ok=True)
             for i,d in new.items():
                 f=next(f for _,k,f in L if k==i);r=json.loads((f.parent/'reproduce/recipe.json').read_text(encoding='utf8'))
                 for n,l in d.items():r.setdefault('dents',{}).setdefault(n,[]).extend(l)

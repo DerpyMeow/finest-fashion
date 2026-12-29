@@ -5,10 +5,11 @@ python asset-library/engine/compatibility-engine/stress.py --jar X.jar [--plan s
 The game runs in a temporary folder with a world of its own and a hidden window. Installed games, worlds and settings are only read.
 --spikes tells what the drawing thread did during slow frames. The times themselves come from runs without it.
 --mods copies the other mods of an installed game beside the JAR, --shader one of its shader packs, so its owner's setup can be measured.
-Steps of a plan: camera N, bare, wear LOOK, watch NAME SECONDS, cycle ROUNDS MS, state NAME, crowd N, clear, salon, choose ROUNDS MS, mixed MS, portraits, leave, reload, quit,
+Steps of a plan: camera N, bare, wear LOOK, watch NAME SECONDS, cycle ROUNDS MS, state NAME, crowd N, clear, salon, choose ROUNDS MS, mixed MS, portraits, leave, reload, quit, again (back into the same world), worn LOOK (this must be worn there),
 visit (every page of the salon and its controls), press COUNT SEED (controls of the salon by chance), size W H,
-orbit YAW PITCH FAR HIGH (a camera that goes along beside the player), keys forward sprint ... (held until the next line), spin DEGREES MS, reel NAME COUNT MS (pictures in a row, kept with --shots FOLDER),
-command ANYTHING (a command of the game). LOOK is a preset or a look as it is saved, in one line.
+orbit YAW PITCH FAR HIGH (a camera that goes along beside the player), keys forward sprint ... (held until the next line), spin DEGREES MS, reel NAME COUNT MS (pictures in a row, kept with --shots FOLDER), swing COUNT MS (strokes of the hand),
+command ANYTHING (a command of the game),
+host, say, await, put, gesture, expect, people (two games together, see duet.py). LOOK is a preset or a look as it is saved, in one line.
 """
 from pathlib import Path
 import argparse,shutil,subprocess,sys,tempfile,time,zipfile

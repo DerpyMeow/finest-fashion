@@ -20,7 +20,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
  */
 final class Mail {
     private Mail(){}
-    /** Raise it with every new outfit or component. An older server does not know them and would save another look in their place. */
+    /** Raise it only if the form of the messages changes, because players with different numbers cannot meet. An older server leaves out pieces it does not know. */
     static final String VERSION="3";
     /** To the server. */
     static final int WEAR=0,SAVE=1,DELETE=2,ADJUST=3,LISTS=4,GESTURE=5,START=6,FIGURE=7;

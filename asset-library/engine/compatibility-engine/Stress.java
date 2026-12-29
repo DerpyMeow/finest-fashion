@@ -47,13 +47,25 @@ public final class Stress{
    if(same)good++;else bad++;}
   log("pictures same="+good+" different="+bad+" rising="+((Map<?,?>)f(W,"rising").get(null)).size());
  }
+ /** Two games on this computer, see duet.py. -DstressShare is the folder where they wait for each other, -DstressJoin the door the guest goes to. The door is open to this computer only, never to the network. */
+ static final String SHARE=System.getProperty("stressShare","");static final int JOIN=Integer.getInteger("stressJoin",0);
+ static volatile boolean trying;static int tries;
+ static void join(){if(!Files.exists(Path.of(SHARE,"open")))return;stage=1;String at="127.0.0.1:"+JOIN;
+  net.minecraft.client.gui.screens.ConnectScreen.m_278792_(mc.f_91080_,mc,net.minecraft.client.multiplayer.resolver.ServerAddress.m_171864_(at),new net.minecraft.client.multiplayer.ServerData("stress",at,false),false);}
+ static void await(String name,int seconds)throws Exception{long end=System.nanoTime()+seconds*1_000_000_000L;while(!Files.exists(Path.of(SHARE,name))){if(System.nanoTime()>end)throw new Exception("Nobody said "+name);Thread.sleep(20);}}
+ /** The look of the other player as this game shows it, or a word for why there is none. */
+ static String other()throws Exception{return run(()->{var all=(Map<?,?>)f(k("Avatar"),"others").get(null);if(all.isEmpty())return "nobody";if(all.size()>1)return "several";var a=all.values().iterator().next();var l=f(k("Avatar"),"shown").get(a);return l==null?"bare":(String)m(k("Look"),"text").invoke(l);});}
  static void tell(){if(!SPIKES)return;var all=new HashMap<String,Integer>();int n=0;var list=List.copyOf(spikes);for(Object[] o;(o=seen.poll())!=null;){long at=(Long)o[0];for(long[] s:list)if(at>s[0]&&at<=s[1]){all.merge((String)o[1],1,Integer::sum);n++;break;}}
   spikes.clear();log("  spikes="+list.size()+" samples="+n);all.entrySet().stream().sorted((a,b)->b.getValue()-a.getValue()).limit(14).forEach(e->log("    "+e.getValue()+" "+e.getKey()));}
 
  @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
   if(e.phase!=TickEvent.Phase.START)return;render=Thread.currentThread();
   if(mc.f_91074_==null){
-   if(stage==0&&mc.f_91080_ instanceof net.minecraft.client.gui.screens.TitleScreen){stage=1;
+   if(JOIN>0){if(stage==0&&mc.f_91080_ instanceof net.minecraft.client.gui.screens.TitleScreen)join();
+    else if(!trying&&mc.f_91080_ instanceof net.minecraft.client.gui.screens.DisconnectedScreen d){
+     // The very first connection of a fresh game sometimes loses the first message of Forge, with and without the mod. The next one works.
+     if(tries++<1){log("turned away, trying again");stage=0;mc.m_91152_(new net.minecraft.client.gui.screens.TitleScreen());}else stop(new Exception("Turned away: "+d.m_142562_().getString()));}}
+   else if(stage==0&&mc.f_91080_ instanceof net.minecraft.client.gui.screens.TitleScreen){stage=1;
     mc.m_231466_().m_233157_("stress",new LevelSettings("stress",GameType.CREATIVE,false,net.minecraft.world.Difficulty.PEACEFUL,true,new GameRules(),WorldDataConfiguration.f_244649_),new WorldOptions(1L,false,false),a->a.m_175515_(Registries.f_256729_).m_123013_(WorldPresets.f_226438_).m_247748_());}
    if(stage<2)return;
   }else if(stage==1){stage=2;var t=new Thread(()->{try{Thread.sleep(6000);plan();log("DONE");run(()->{mc.m_91395_();return null;});}catch(Throwable x){stop(x);}},"stress plan");t.setDaemon(true);t.start();if(SPIKES){var w=new Thread(Stress::sample,"stress samples");w.setDaemon(true);w.start();}}
@@ -100,9 +112,11 @@ public final class Stress{
   if(clean){for(int i=0;i<3;i++){System.gc();Thread.sleep(250);}}
   return run(()->{int free=GL.getCapabilities().GL_NVX_gpu_memory_info?GL11.glGetInteger(0x9049)/1024:-1,err=GL11.glGetError();var r=Runtime.getRuntime();var os=(com.sun.management.OperatingSystemMXBean)ManagementFactory.getOperatingSystemMXBean();int waiting=0;
    try{var o=(Map<?,?>)f(k("Shade"),"done").get(null);synchronized(o){for(var v:o.values())if(v instanceof Future<?> w&&!w.isDone())waiting++;}}catch(Exception e){waiting=-1;}
-   return String.format(Locale.ROOT,"heapMB=%d processMB=%d vramFreeMB=%d looks=%d shades=%d shadesWaiting=%d hung=%d dyes=%d shelf=%d others=%d glError=%d",(r.totalMemory()-r.freeMemory())>>20,os.getCommittedVirtualMemorySize()>>20,free,size("Composer","made"),size("Shade","done"),waiting,size("Weave","hung"),size("Dye","slots"),size("Wardrobe","shelf"),size("Avatar","others"),err);});
+   return String.format(Locale.ROOT,"heapMB=%d reservedMB=%d directMB=%d codeMB=%d processMB=%d vramFreeMB=%d looks=%d shades=%d shadesWaiting=%d hung=%d dyes=%d shelf=%d others=%d glError=%d",(r.totalMemory()-r.freeMemory())>>20,r.totalMemory()>>20,ManagementFactory.getPlatformMXBeans(BufferPoolMXBean.class).stream().mapToLong(BufferPoolMXBean::getMemoryUsed).sum()>>20,ManagementFactory.getMemoryMXBean().getNonHeapMemoryUsage().getCommitted()>>20,os.getCommittedVirtualMemorySize()>>20,free,size("Composer","made"),size("Shade","done"),waiting,size("Weave","hung"),size("Dye","slots"),size("Wardrobe","shelf"),size("Avatar","others"),err);});
  }
- static Object look(String t)throws Exception{return t.startsWith("{")?m(k("Look"),"parse",String.class,boolean.class).invoke(null,t,false):m(k("Look"),"preset",String.class).invoke(null,t);}
+ static Object look(String t)throws Exception{if(!t.startsWith("{"))return m(k("Look"),"preset",String.class).invoke(null,t);Object l=m(k("Look"),"parse",String.class,boolean.class).invoke(null,t,false);
+  // A piece the mod does not know is left out without a word. A plan with such a piece would test nothing.
+  var ids=java.util.regex.Pattern.compile("\"\\d+-\\d+-\\d+\"").matcher(t);String is=(String)m(k("Look"),"text").invoke(l);while(ids.find())if(!is.contains(ids.group()))throw new Exception("The look lost "+ids.group()+": "+is);return l;}
  static Object self()throws Exception{return f(k("Avatar"),"self").get(null);}
  static void wear(String t)throws Exception{run(()->{m(k("Avatar"),"wear",k("Look")).invoke(self(),look(t));return null;});}
  static void ready()throws Exception{long end=System.nanoTime()+60_000_000_000L;while(!run(()->{m(k("Avatar"),"refresh").invoke(self());return (boolean)m(k("Avatar"),"finished").invoke(self());})){if(System.nanoTime()>end)throw new Exception("A look never became ready");Thread.sleep(20);}}
@@ -168,6 +182,28 @@ public final class Stress{
       end(name);pressed="";if(!late.isEmpty())log("  late "+late);Files.write(Path.of("way.txt"),way);log("pressed "+done+" opened="+opened+" "+state(true));}
     case "reload"->{run(()->mc.m_91391_()).get(120,TimeUnit.SECONDS);Thread.sleep(4000);}
     case "pictures"->run(()->{pictures();return null;});
+    // opens the world for one more player on this computer: the door
+    case "host"->{int door=Integer.parseInt(a[1]);var v=mc.m_91092_();v.m_18691_(()->{v.m_129985_(false);try{v.m_129919_().m_9711_(java.net.InetAddress.getByName("127.0.0.1"),door);}catch(java.io.IOException x){throw new java.io.UncheckedIOException(x);}return null;}).get(60,TimeUnit.SECONDS);Files.writeString(Path.of(SHARE,"open"),"");log("host "+door);}
+    case "say"->Files.writeString(Path.of(SHARE,a[1]),"");
+    case "await"->await(a[1],a.length>2?Integer.parseInt(a[2]):90);
+    // puts a look on as the wardrobe does, so the others get to know it. Without a look: nothing.
+    case "put"->{String t=line.trim().substring(3).trim();run(()->{m(k("Closet"),"wear",k("Look")).invoke(null,t.isEmpty()?null:look(t));return null;});if(!t.isEmpty())ready();}
+    case "gesture"->{int g=Integer.parseInt(a[1]);run(()->{m(k("Closet"),"gesture",int.class).invoke(null,g);return null;});}
+    // this look, bare or nobody must be what this game shows of the other player within ten seconds
+    case "expect"->{String t=line.trim().substring(7),want=t.matches("nobody|bare")?t:run(()->(String)m(k("Look"),"text").invoke(look(t))),is="";long from=System.nanoTime();while(!(is=other()).equals(want)&&System.nanoTime()-from<10_000_000_000L)Thread.sleep(20);
+     boolean good=is.equals(want);log((good?"seen ":"NOT SEEN ")+t.substring(0,Math.min(60,t.length()))+" afterMs="+(System.nanoTime()-from)/1_000_000+(good?"":" but "+is));}
+    // goes back into the world of before, after quit. What was worn there must be worn again.
+    case "again"->{run(()->{mc.m_231466_().m_233133_(new net.minecraft.client.gui.screens.TitleScreen(),"stress");return null;});long end=System.nanoTime()+60_000_000_000L;while(run(()->mc.f_91074_)==null){if(System.nanoTime()>end)throw new Exception("The world did not open again");Thread.sleep(50);}Thread.sleep(5000);log("again");}
+    case "worn"->{String t=line.trim().substring(5),want=t.equals("none")?"none":run(()->(String)m(k("Look"),"text").invoke(look(t))),is=run(()->{var l=m(k("Closet"),"worn").invoke(null);return l==null?"none":(String)m(k("Look"),"text").invoke(l);});log((is.equals(want)?"kept ":"NOT KEPT ")+t.substring(0,Math.min(60,t.length()))+(is.equals(want)?"":" but "+is));}
+    // strokes of the right hand, milliseconds between two, while the plan goes on
+    case "swing"->{int c=Integer.parseInt(a[1]);long time=Long.parseLong(a[2]);var t=new Thread(()->{try{for(int i=0;i<c;i++){run(()->{mc.f_91074_.m_6674_(net.minecraft.world.InteractionHand.MAIN_HAND);return null;});Thread.sleep(time);}}catch(Throwable x){stop(x);}},"stress swing");t.setDaemon(true);t.start();}
+    // goes to the other player's world again and says how long that took, with all threads of this game if it takes long
+    case "join"->{long begin=System.nanoTime();boolean told=false;trying=true;run(()->{mc.m_91152_(new net.minecraft.client.gui.screens.TitleScreen());join();stage=2;return null;});String end=null;
+     while(end==null){Thread.sleep(20);long gone=(System.nanoTime()-begin)/1_000_000;String is=run(()->mc.f_91074_!=null?"in":mc.f_91080_ instanceof net.minecraft.client.gui.screens.DisconnectedScreen d?"turned away: "+d.m_142562_().getString():"");
+      if(!told&&gone>8000){told=true;log("join slow");Thread.getAllStackTraces().forEach((t,w)->System.out.println("THREAD "+t.getName()+" "+t.getState()+" "+Arrays.toString(w)));}
+      if(!is.isEmpty())end=is;else if(gone>60000)end="gave up";if(end!=null)log("join "+end+" afterMs="+gone);}trying=false;}
+    // names of all players and how many of their figures this game has
+    case "people"->log("people "+run(()->{var n=new TreeSet<String>();for(var p:mc.f_91073_.m_6907_())n.add(p.m_6302_());return n+" figures="+((Map<?,?>)f(k("Avatar"),"others").get(null)).size();}));
     case "quit"->{run(()->{mc.f_91073_.m_7462_();mc.m_91399_();mc.m_91152_(new net.minecraft.client.gui.screens.TitleScreen());return null;});Thread.sleep(3000);}
     default->throw new Exception("Unknown step: "+line);
    }

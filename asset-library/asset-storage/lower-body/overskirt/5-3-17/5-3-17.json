@@ -8,7 +8,7 @@
   "form": "day",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "overskirt_day",
@@ -23,8 +23,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 8884,
-   "faces": 7928
+   "vertices": 9492,
+   "faces": 8504
   }
  ],
  "cloths": [
@@ -33,7 +33,7 @@
    "file": "5-3-17_ink.png",
    "fabric": "s",
    "colors": [
-    [4, "ink", "232937", "656e84"]
+    [0, "ink", "232937", "656e84"]
    ]
   },
   {
@@ -41,7 +41,7 @@
    "file": "5-3-17_lace.png",
    "fabric": ".",
    "colors": [
-    [6, "lace", "988673", "cab8a2"]
+    [0, "lace", "988673", "cab8a2"]
    ]
   },
   {
@@ -49,7 +49,7 @@
    "file": "5-3-17_point.png",
    "fabric": ".",
    "colors": [
-    [7, "point", "9a8875", "c8b6a1"]
+    [0, "point", "9a8875", "c8b6a1"]
    ]
   }
  ]

@@ -55,6 +55,8 @@ Thin cloth has two faces with the same corners in opposite order. A quad is draw
 
 Pleats and gathers of different layers are made one after the other and meet by chance, so a single fold can stand higher than the hem or coat above it. `python asset-library/engine/compatibility-engine/layers.py` lays every outfit out by direction and height and lists small places where a lower layer is farthest out though the upper one covers it otherwise. With `--dents DIR` it writes recipes in which the lower asset is laid closer to the body there, fading out softly (`dents` in the recipe, `dented` in `creation-engine/asset.py`).
 
+A mark deeper than about .6 px needs an eye. At an open edge the upper cloth folds back on itself, and a layer pressed below that edge shows the lining or the skirt instead. That is how the front of `sapphire` got a dark blue patch in 2.7.1. The tool lists such places as `look here`. After any change to press marks compare the outfit with the release before from all sides, standing and walking, not only where the fault was.
+
 * Large places are left out, since cloth was laid that way. So are the gowns in `WOVEN`, whose folds lie through each other on purpose.
 * A deep dent under the edge of a drape opens the view of its lining when the skirt lifts. `KneeCheck` finds that. Make the dent narrower and higher instead of deeper.
 * Flounces that end under a panel should lie flat towards their ends (`ends` in `flounced`), as in `verdant.front`.

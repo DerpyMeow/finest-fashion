@@ -1,0 +1,39 @@
+{
+ "id": "7-2-8-2",
+ "name": "Dusty Pink Sash Bow",
+ "type": "bow",
+ "place": "bow",
+ "origin": {
+  "outfit": "Rosewood Mourning",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "sash_day",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.100000024,
+    "stiffness": 0.189999998,
+    "drag": 0.620000005,
+    "flex": 0.899999976,
+    "flutter": 0.400000006,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 4557,
+   "faces": 3612
+  }
+ ],
+ "cloths": [
+  {
+   "name": "rose",
+   "file": "7-2-8-2_rose.png",
+   "fabric": "s",
+   "colors": [
+    [0, "rose", "b7858b", "e3bcbf"]
+   ]
+  }
+ ]
+}

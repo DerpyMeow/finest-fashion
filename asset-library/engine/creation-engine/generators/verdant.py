@@ -77,7 +77,7 @@ def hands(side=1):return gloves(side,8.6,'glove')
 
 # ---------------------------------------------------------------- skirt
 def opening(y):return np.interp(y,[9.7,12,16,20,23.8],[17,22,27,31,33])
-def under(grand=0):yield from G.under('white',grand,.52)
+def under(grand=0):yield from G.under('white',grand,.52,-1.1 if grand else -.62)
 def front(grand=0):
     """Pressed ivory skirt between the green panels, with a pointed lace panel and two gathered rows at the floor."""
     # The rows lie flat towards their ends, where the green panels and the gold hem close over them.

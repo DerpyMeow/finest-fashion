@@ -3206,26 +3206,28 @@
   },
   "5-1-10": {
    "name": "Embroidered Ivory Front",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "sapphire",
    "form": "day",
    "presets": ["Sapphire Aristocrat"],
    "history": {
     "2": "2026-12-29: Lies under the layer above it everywhere",
-    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes",
+    "4": "2026-12-29: The ivory front is whole again, without the blue patch below the waist"
    }
   },
   "5-1-11": {
    "name": "Grand Embroidered Ivory Front",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "sapphire",
    "form": "grand",
    "presets": ["Sapphire Aristocrat"],
    "history": {
     "2": "2026-12-29: Lies under the layer above it everywhere",
-    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes",
+    "4": "2026-12-29: The ivory front is whole again, without the blue patch below the waist"
    }
   },
   "5-1-12": {
@@ -3322,26 +3324,28 @@
   },
   "5-1-22": {
    "name": "Pleated Ivory Estate Front",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "verdant",
    "form": "day",
    "presets": ["Verdant Estate"],
    "history": {
     "2": "2026-12-29: The white rows end flat under the green panels instead of coming through the gold hem",
-    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes",
+    "4": "2026-12-29: The lining lies further in, so that less of it shows in the gold hem on a rider"
    }
   },
   "5-1-23": {
    "name": "Grand Pleated Ivory Estate Front",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "verdant",
    "form": "grand",
    "presets": ["Verdant Estate"],
    "history": {
     "2": "2026-12-29: The white rows end flat under the green panels instead of coming through the gold hem",
-    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes",
+    "4": "2026-12-29: The lining lies further in, so that less of it shows in the gold hem on a rider"
    }
   },
   "5-1-24": {
@@ -3854,25 +3858,27 @@
   },
   "5-2-33": {
    "name": "Blue-Black Panelled Skirt",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "mourning",
    "form": "day",
    "presets": ["Rosewood Mourning"],
    "history": {
     "2": "2026-12-29: Lies under the layer above it everywhere",
-    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes",
+    "4": "2026-12-29: 2026-12-29: The flounce meets itself behind and lies flat under the overskirt."
    }
   },
   "5-2-34": {
    "name": "Grand Blue-Black Panelled Skirt",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "mourning",
    "form": "grand",
    "presets": ["Rosewood Mourning"],
    "history": {
-    "2": "2026-12-29: Lies under the layer above it everywhere"
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: 2026-12-29: The flounce meets itself behind and lies flat under the overskirt."
    }
   },
   "5-2-35": {
@@ -4274,19 +4280,25 @@
   },
   "5-3-17": {
    "name": "Blue-Black Silk Overskirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "mourning",
    "form": "day",
-   "presets": ["Rosewood Mourning"]
+   "presets": ["Rosewood Mourning"],
+   "history": {
+    "2": "2026-12-29: 2026-12-29: The lace at the hem lies clear of the flounce all round."
+   }
   },
   "5-3-18": {
    "name": "Grand Blue-Black Silk Overskirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "mourning",
    "form": "grand",
-   "presets": ["Rosewood Mourning"]
+   "presets": ["Rosewood Mourning"],
+   "history": {
+    "2": "2026-12-29: 2026-12-29: The lace at the hem lies clear of the flounce all round."
+   }
   },
   "5-3-19": {
    "name": "Olive Peplum",
@@ -5151,19 +5163,25 @@
   },
   "7-2-8": {
    "name": "Dusty Pink Sash Bow",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "mourning",
    "form": "day",
-   "presets": ["Rosewood Mourning"]
+   "presets": ["Rosewood Mourning"],
+   "history": {
+    "2": "2026-12-29: 2026-12-29: The ribbons lie clear of the lace below, also on a rider."
+   }
   },
   "7-2-9": {
    "name": "Grand Dusty Pink Sash Bow",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "mourning",
    "form": "grand",
-   "presets": ["Rosewood Mourning"]
+   "presets": ["Rosewood Mourning"],
+   "history": {
+    "2": "2026-12-29: 2026-12-29: The ribbons lie clear of the lace below, also on a rider."
+   }
   },
   "7-2-10": {
    "name": "Great Bridal Bow",

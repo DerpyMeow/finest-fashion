@@ -8,7 +8,7 @@
   "form": "day",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "sash_day",
@@ -33,7 +33,7 @@
    "file": "7-2-8_rose.png",
    "fabric": "s",
    "colors": [
-    [5, "rose", "b7858b", "e3bcbf"]
+    [0, "rose", "b7858b", "e3bcbf"]
    ]
   }
  ]

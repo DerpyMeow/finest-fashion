@@ -52,9 +52,19 @@ def hands(side=1):return gloves(side,9.9,'glove',False)
 def under(grand=0):yield from G.under('ink',grand,.32)
 def basesheet(grand):
     p,_=G.fall(-181,181,9.72,23.48,16,.50,.28,145,12,5,grand,(.004,.004),.12,.62,.05,rise=.9);return p
+def flounce(grand,_c={}):
+    """Runs all round under the overskirt. Both ends meet behind, and under the drape its folds are laid flat, so only the free ones stand out."""
+    if grand in _c:return _c[grand]
+    c=Cover(G,grand).add(basesheet(grand));p,_=ruffle(G,c,[(-180,20.9),(-60,21.2),(0,21.5),(60,21.2),(180,20.9)],2.45,30,-180,180,depth=.40,flare=.45,cols=181,rows=6,seed=6,ends=(0,0),wave=0)
+    k=ease(np.linspace(0,1,15)[1:])[None,:,None];a,b=p[:,0].copy(),p[:,-1].copy();far=lambda q:np.linalg.norm(q*[1,0,1],axis=-1,keepdims=True);to=np.where(far(a)>far(b),a,b);p[:,-14:]+=(to-b)[:,None]*k;p[:,:14]+=(to-a)[:,None]*k[:,::-1]
+    over=Cover(G,grand).add(oversheets(grand)[0]).h;far_=np.where(over>0,over,99.)
+    for ax in (0,1):far_=np.minimum.reduce([far_]+[np.roll(far_,n,ax) for n in (-2,-1,1,2)])
+    over=np.where(far_<99,far_,0.);i=np.clip(np.round((p[...,1]-Cover.Y0)/Cover.DY).astype(int),0,125);j=np.round((np.arctan2(p[...,0],-p[...,2])/TAU%1)*Cover.N).astype(int)%Cover.N
+    land=G.land(p,grand);d=np.where(over[i,j]>0,np.minimum(0,np.maximum(c.at(p,1)+.02,over[i,j]-.16)-land),0.)
+    for _ in range(3):q=np.pad(d,((1,1),(0,0)),mode='edge');q=(q[:-2]+2*q[1:-1]+q[2:])/4;e=(np.roll(d,1,1)+2*d+np.roll(d,-1,1))/4;d=np.minimum(d,(q+e)/2)
+    _c[grand]=shift(p,d);return _c[grand]
 def skirt(grand=0):
-    p=basesheet(grand);yield from G.lined(p,'ink',base=.52,up=((.08,.4),),grand=grand);c=Cover(G,grand).add(p)
-    yield from flounced(G,c,[(-180,20.9),(-60,21.2),(0,21.5),(60,21.2),(180,20.9)],2.45,30,-180,180,'ink',None,depth=.40,flare=.45,cols=181,rows=6,seed=6,ends=(0,0),wave=0,base=.54)
+    yield from G.lined(basesheet(grand),'ink',base=.52,up=((.08,.4),),grand=grand);yield from G.lined(flounce(grand),'ink',base=.54,up=((.30,.12),),gap=.08,grand=grand)
 ROW=((12.3,2.9,25),(15.5,2.9,27),(18.6,2.9,29))
 def panel(grand=0):
     """The middle of the skirt: three gathered rows. Each carries stitched roses, folded dark ones, and an edge of lace."""
@@ -76,7 +86,7 @@ def overskirt(grand=0):
     for i,p in enumerate(P):yield from G.lined(p,'ink',base=.54,grand=grand,gap=.24,up=((.10,.3),))
     # Lace falls from under the slanting edge in two depths, and once more along the ruched drapes.
     p=P[0];k=np.degrees(np.arctan2(p[-1,:,0],-p[-1,:,2]))
-    d=Cover(G,grand).add(basesheet(grand));yield from hemlace(G,d,p,'lace',9.,2.5,.6,(0,1),.16,6)
+    d=Cover(G,grand).add(basesheet(grand),flounce(grand));d.h=d.soft(2);d.add(p);yield from hemlace(G,d,p,'lace',9.,2.5,.6,(0,1),.16,10)
     for q in P[1:]:yield from hemlace(G,Cover(G,grand).add(basesheet(grand),p),q,'point',5.2,1.35,.3,(.12,1),.14,5)
     for e in (1,-1):
         # The front edges carry a gathered fall of lace that grows towards the floor.
@@ -89,7 +99,7 @@ def ribbons(grand=0):
 def sash(grand=0):
     P=oversheets(grand);c=Cover(G,grand).add(basesheet(grand),*P)
     for k,ends in (((76,10.0),((66,80,20.6,1.5),(79,94,18.2,1.4))),((-66,10.0),((-72,-57,19.4,1.5),(-88,-73,21.2,1.5))),((180,10.2),((184,204,21.9,1.9),(157,177,20.4,1.8)))):
-        yield from tails(G,c,k,ends,'rose',None,int(abs(k[0])),depth=.42,lift=.16,cols=13,rows=12,base=.56,edge='rose',cut=.8)
+        yield from tails(G,c,k,ends,'rose',None,int(abs(k[0])),depth=.42,lift=.16,gap=.34,cols=13,rows=12,base=.56,edge='rose',cut=.8)
         q,e,d,o=c.on(k[0],k[1]+.1,.20);o=unit(unit(o*[1,0,1])+[0,-.18,0]);e=unit(e-o*(e@o));d=np.cross(o,e);d=d*np.sign(d[1]);w=2.5 if k[0]==180 else 1.35;yield from bigbow(q+o*.1,(e,d,o),w,w*.40,'rose',.42,(-.25,-.2),(.5,.4),int(abs(k[0])),None,.10,.4,(.28,.5,.44),((w*.6,w*.2,.3),),n=13,rows=7)
 def belt():
     a=np.linspace(0,1,81)[None];z=np.linspace(0,1,5)[:,None];p=torso(a,9.0+.72*z+.45*z*bell(TAU*(((a+.5)%1)-.5),.35),.32+.06*sin(pi*z));m=grid(p,True);m.vertices[:,4]=np.clip(.52+.18*sin(pi*(z*2.5+.2))+.05*cos(TAU*3*a),0,1).ravel();yield 'rose',m
