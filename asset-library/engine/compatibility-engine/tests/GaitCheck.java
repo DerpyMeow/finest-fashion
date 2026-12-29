@@ -42,7 +42,10 @@ public class GaitCheck extends HairCheck {
   return new double[]{all==0?0:under/(double)all,face};
  }
  double stride;
- void show(float partial,float speed){d.masked=true;Avatar.at.loom.key=null;Puppet.pose(d.parts,p,(float)stride,speed,tick+partial);d.m_6494_(stack,type->(x,y,z,r,g,b,a,u,v,o,l,nx,ny,nz)->{assert Float.isFinite(x+y+z+nx+ny+nz):odd();},137,p,(float)stride,speed,partial,tick+partial,0,0);d.masked=false;}
+ /** With -Dbits=true: a fingerprint of every point that was drawn, to compare two versions of the code to the last bit. */
+ private final boolean exact=Boolean.getBoolean("bits");private long bits;
+ private void mark(float a){bits=bits*1000003+Float.floatToRawIntBits(a);}
+ void show(float partial,float speed){d.masked=true;Avatar.at.loom.key=null;Puppet.pose(d.parts,p,(float)stride,speed,tick+partial);d.m_6494_(stack,type->(x,y,z,r,g,b,a,u,v,o,l,nx,ny,nz)->{assert Float.isFinite(x+y+z+nx+ny+nz):odd();if(exact){mark(x);mark(y);mark(z);mark(nx);mark(ny);mark(nz);}},137,p,(float)stride,speed,partial,tick+partial,0,0);d.masked=false;}
  /** Names the panel with a point that is no number. */
  static String odd(){Loom l=Avatar.at.loom;for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh!=null)for(int i=0;i<c.mesh.weight.length*6;i++)if(!Float.isFinite(c.data[i]))return Avatar.at.look.base+" slot "+c.slot+" point "+i/6+" value "+i%6+" at rest "+c.mesh.v[i/6*8]*16+" "+c.mesh.v[i/6*8+1]*16+" "+c.mesh.v[i/6*8+2]*16+" normal "+c.mesh.v[i/6*8+5]+" "+c.mesh.v[i/6*8+6]+" "+c.mesh.v[i/6*8+7];}return "";}
  void act(String m,int t){
@@ -62,7 +65,7 @@ public class GaitCheck extends HairCheck {
   for(String id:Catalog.ids()){
    if(only!=null&&!id.equals(only)||n++%of!=share)continue;
    for(int fan=0;fan<2;fan++){
-    Look l=Look.preset(id);l.shape=System.getProperty("figure");l.state=l.state&~Look.FAN|(fan==1?Look.FAN:0);Avatar.self.look=l;Avatar.self.shown=null;Avatar.self.change(true);p.f_20883_=0;p.x=p.y=p.z=0;Events.motion.reset(p);Avatar.self.gait.reset();sizes=new int[0];
+    Look l=Look.preset(id);l.shape=System.getProperty("figure");l.state=l.state&~Look.FAN|(fan==1?Look.FAN:0);Avatar.self.look=l;Avatar.self.shown=null;Avatar.self.change(true);p.f_20883_=0;p.x=p.y=p.z=0;Events.motion.reset(p);Avatar.self.gait.reset();sizes=new int[0];if(exact)Avatar.self.gait.salt=1000;
     for(int i=0;i<30;i++)step();
     for(String m:SCENE){
      if(!scenes.isEmpty()&&!scenes.contains(m))continue;
@@ -76,7 +79,8 @@ public class GaitCheck extends HairCheck {
      }
      boolean stands=!Set.of("leap","ride","saddle","stairs","swim","glide","climb","crouch").contains(m),free=!Set.of("swim","glide").contains(m);
      fastest=Math.max(fastest,fast);if(free)inside=Math.max(inside,in);
-     String s=String.format("%-10s fan %d %-8s fastest %.2f px  feet %.2f to %.2f  hands under cloth %.0f%%  in face %d  (%s)",id,fan,m,fast,low,high,in*100,face,where);
+     if(exact)System.out.printf("BITS %s %s fan %d %s %016x%n",id,l.shape,fan,m,bits);
+    String s=String.format("%-10s fan %d %-8s fastest %.2f px  feet %.2f to %.2f  hands under cloth %.0f%%  in face %d  (%s)",id,fan,m,fast,low,high,in*100,face,where);
      if(only!=null)System.out.println(s);
      if(fast>(LONG_GOWNS.contains(id)?7.5:6.5)&&!p.glide&&!p.swim||stands&&low<22.6||high>25.3||free&&face>0||free&&in>(m.equals("curtsy")?LONG_GOWNS.contains(id)?.99:.95:m.equals("gathered")?.85:p.ride?.08:.45))bad.add(s);
     }

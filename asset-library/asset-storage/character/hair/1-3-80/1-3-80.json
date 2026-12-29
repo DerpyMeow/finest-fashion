@@ -3,7 +3,7 @@
  "name": "High Straight Ponytail",
  "type": "hair",
  "place": "hair",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "crown",
@@ -34,8 +34,8 @@
     "start": -3.799999952,
     "end": 7.800000191
    },
-   "vertices": 4915,
-   "faces": 4180
+   "vertices": 4884,
+   "faces": 4152
   }
  ],
  "cloths": [

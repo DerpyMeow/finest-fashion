@@ -37,6 +37,16 @@ public final class Stress{
  static final boolean SPIKES=Boolean.getBoolean("stressSpikes");static final List<long[]> spikes=Collections.synchronizedList(new ArrayList<>());static final ConcurrentLinkedQueue<Object[]> seen=new ConcurrentLinkedQueue<>();
  static void sample(){while(true)try{Thread.sleep(2);if(!on||render==null)continue;var s=render.getStackTrace();if(s.length==0)continue;String mine="";int found=0;for(var x:s)if(x.getClassName().startsWith("dev.finestfashion")&&found++<3)mine+=" < "+x.getClassName().substring(18)+"."+x.getMethodName()+":"+x.getLineNumber();
   seen.add(new Object[]{System.nanoTime(),s[0].getClassName().replaceAll(".*\\.","")+"."+s[0].getMethodName()+mine});}catch(InterruptedException e){return;}}
+ /** Reads every picture back from the graphics card and compares all its sizes with the file. */
+ static void pictures()throws Exception{
+  var W=k("Weave");int good=0,bad=0;var read=m(W,"read",k("Atelier$Sheet"),net.minecraft.server.packs.resources.ResourceManager.class);
+  for(Object s:List.copyOf((Collection<?>)f(W,"hung").get(null))){
+   Object r=read.invoke(null,s,mc.m_91098_());int[][] all=(int[][])m(r.getClass(),"levels").invoke(r);var at=(net.minecraft.resources.ResourceLocation)f(s.getClass(),"image").get(s);
+   mc.m_91097_().m_118506_(at).m_117966_();boolean same=true;
+   for(int l=0;l<all.length;l++){int[] is=new int[all[l].length];org.lwjgl.opengl.GL11.glPixelStorei(org.lwjgl.opengl.GL11.GL_PACK_ALIGNMENT,4);org.lwjgl.opengl.GL11.glPixelStorei(org.lwjgl.opengl.GL11.GL_PACK_ROW_LENGTH,0);org.lwjgl.opengl.GL11.glGetTexImage(org.lwjgl.opengl.GL11.GL_TEXTURE_2D,l,org.lwjgl.opengl.GL11.GL_RGBA,org.lwjgl.opengl.GL11.GL_UNSIGNED_BYTE,is);if(!Arrays.equals(is,all[l])){same=false;log("  picture "+at+" size "+l+" differs");}}
+   if(same)good++;else bad++;}
+  log("pictures same="+good+" different="+bad+" rising="+((Map<?,?>)f(W,"rising").get(null)).size());
+ }
  static void tell(){if(!SPIKES)return;var all=new HashMap<String,Integer>();int n=0;var list=List.copyOf(spikes);for(Object[] o;(o=seen.poll())!=null;){long at=(Long)o[0];for(long[] s:list)if(at>s[0]&&at<=s[1]){all.merge((String)o[1],1,Integer::sum);n++;break;}}
   spikes.clear();log("  spikes="+list.size()+" samples="+n);all.entrySet().stream().sorted((a,b)->b.getValue()-a.getValue()).limit(14).forEach(e->log("    "+e.getValue()+" "+e.getKey()));}
 
@@ -129,6 +139,7 @@ public final class Stress{
       if(dice.nextInt(6)==0){int key=dice.nextBoolean()?90:89;run(()->{mc.f_91080_.m_7933_(key,0,2);return null;});}}
       end(name);log("pressed "+done+" opened="+opened+" "+state(true));}
     case "reload"->{run(()->mc.m_91391_()).get(120,TimeUnit.SECONDS);Thread.sleep(4000);}
+    case "pictures"->run(()->{pictures();return null;});
     case "quit"->{run(()->{mc.f_91073_.m_7462_();mc.m_91399_();mc.m_91152_(new net.minecraft.client.gui.screens.TitleScreen());return null;});Thread.sleep(3000);}
     default->throw new Exception("Unknown step: "+line);
    }

@@ -18,3 +18,25 @@
 | Existing outfit vanishes | Inspect index.txt | Explicit CLI file arguments override the four-entry default |
 | Java compiler module missing | Run check_environment.py | Set WARDROBE_JAVA to a full JDK executable, without literal surrounding quote characters |
 | JAR on disk looks old | Compare SHA-256 and mods folder | Only the publisher updates latest-jar. Remove the duplicate old mod and restart the game |
+
+## Cloth over the thighs in a crouch, since 2.7
+
+`Dress.giveWay` moves the cloth of a gown out of the way of the thighs. Every layer uses the same measure, so their order must hold by itself. Three things broke it, and all looked like patches of the inner skirt on the outer one:
+
+* The strength began at a fixed height. An outer layer lies over a point of the inner one that is sewn on lower down, so the inner one moved more. The height counts together with the depth of the layer now.
+* Over a thigh the cloth lies nearly flat. Layers must be apart upwards there, so forwards they need more. The slope is measured (`steep`).
+* Between two lanes the measure had an edge. It is smoothed over the lanes, and the knee is a round dome.
+
+To find such a fault, dye the inner skirt red (`"dye":{"2":"#ff0000"}` in a look) and print the drawn points of both layers at one place. Guessing at the numbers did not find it.
+
+## Hair under a hat, since 2.7
+
+Hair and hat of different outfits did not know each other. `Fit.under` measures the wall of a deep crown (five of eight directions meet one) and presses the hair together between the head and that wall, in its order, so it comes out from under the rim. Pins, combs, flat hats and the hair a hat was made for are left alone. Never into the face or the ears.
+
+## Hands on another figure
+
+Higher hips lift a wide skirt under the hands. The folded hands, the hand with the fan and the hand that gathers the skirt go up as far as `Gait.Shape.clear` asks. For the first figure nothing changes. `GaitCheck -Dfigure=1-1-3 -Dlook=rosarium` is the hardest case.
+
+## Flounces without a skirt
+
+What is sewn to the hem of a long skirt is left out when the skirt ends above y 19 (`Composer.hems`). Otherwise it lay round the feet as a loose ring.

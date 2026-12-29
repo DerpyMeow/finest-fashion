@@ -28,6 +28,8 @@ For color, use deeper roots and narrow directional highlights aligned with the s
 * `roots` and `napes` begin and end the hair in fine points along the hairline and the nape. No edge of a cap is ever seen.
 * Cut ends (`HEM`, `SCALLOP`) thin out over the last bit. Pointed ends on a blunt bob look torn, a straight edge looks like cardboard.
 * `spring`, `coil`, `cloud`, `rope`, `plait`, `chain`, `scroll`, `bun` are for curls, coils, afros, twists, braids, rolls and knots. A braid never gets curls, and a straight style no waves, only because the kit has them.
+* A parted style shows its forehead. The base layer (`cap`) must not end in a straight strip there. `cap(brow=BROW)` ends it higher and `hairline` lets fine locks sweep from the parting to the temples (since 2.7).
+* The crest of a high tail opens where it bends over (`tail(..., crest=)`). Closed, it stands up like an ear.
 * The lengths bend over a span. For short hair it begins at y -3.8 and ends no higher than y 3.2, or there is a fold at the jaw.
 
 Look at each style from the front, the side, the back and close by, in the game, beside a hairstyle of an outfit. Fold and gap show close by, silhouette and gloss at walking distance.

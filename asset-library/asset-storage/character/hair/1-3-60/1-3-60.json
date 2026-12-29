@@ -3,7 +3,7 @@
  "name": "Deep-Parted Shoulder Waves",
  "type": "hair",
  "place": "hair",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 3882,
-   "faces": 3338
+   "vertices": 5899,
+   "faces": 5046
   },
   {
    "name": "framing",

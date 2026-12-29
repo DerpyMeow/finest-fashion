@@ -55,7 +55,7 @@ def helper(work):
         z.writestr('META-INF/mods.toml','modLoader="javafml"\nloaderVersion="[47,)"\nlicense="none"\n[[mods]]\nmodId="finest_stress"\nversion="1"\ndisplayName="Stress"\n');z.writestr('pack.mcmeta','{"pack":{"pack_format":15,"description":"stress"}}')
     return jar
 def main():
-    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('--jar',type=Path,default=root/'latest-jar/Finest-Fashion.jar');p.add_argument('--plan',default='short');p.add_argument('--spikes',action='store_true');p.add_argument('--looks',type=int,default=40,help='mixed looks');p.add_argument('--mods',type=Path);p.add_argument('--shader');p.add_argument('-o','--output',type=Path);o=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('--jar',type=Path,default=root/'latest-jar/Finest-Fashion.jar');p.add_argument('--plan',default='short');p.add_argument('--spikes',action='store_true');p.add_argument('--jvm',default='',help='more switches for Java, for example -XX:+PrintCompilation');p.add_argument('--log',type=Path,help='keeps everything the game wrote');p.add_argument('--looks',type=int,default=40,help='mixed looks');p.add_argument('--mods',type=Path);p.add_argument('--shader');p.add_argument('-o','--output',type=Path);o=p.parse_args()
     import compat
     plan={'short':SHORT,'long':LONG}.get(o.plan) or Path(o.plan).read_text(encoding='utf8')
     with zipfile.ZipFile(o.jar) as z:ids=[l.split('|')[0].split()[0] for l in z.read('assets/finest_fashion/wardrobe/presets.txt').decode().splitlines() if l.strip() and l[0]!='#'] if 'assets/finest_fashion/wardrobe/presets.txt' in z.namelist() else []
@@ -69,6 +69,7 @@ def main():
                     if 'finest' not in f.name.lower():shutil.copy(f,cwd/'mods')
                 if o.shader:(cwd/'shaderpacks').mkdir();shutil.copy(o.mods.parent/'shaderpacks'/o.shader,cwd/'shaderpacks');(cwd/'config/oculus.properties').write_text(f'enableShaders=true\nshaderPack={o.shader}\n')
             if o.spikes:cmd=[*cmd[:1],'-DstressSpikes=true',*cmd[1:]]
+            if o.jvm:cmd=[*cmd[:1],*o.jvm.split(),*cmd[1:]]
             return make(cmd,cwd=cwd,**k)
         showcase.subprocess=type('S',(),dict(Popen=staticmethod(ready),STDOUT=subprocess.STDOUT));begin=time.time()
         try:game,run=showcase.start(work,0,o.jar.resolve(),jar,[],None)
@@ -80,6 +81,7 @@ def main():
         log=(game/'log.txt').read_text(errors='replace');rows=[l[l.index('STRESS ')+7:] for l in log.splitlines() if 'STRESS ' in l];crash=[f.read_text(errors='replace')[:6000] for f in [*game.glob('crash-reports/*'),*game.glob('hs_err*')]]
         text='\n'.join(rows)+f'\nended={run.returncode} seconds={time.time()-begin:.0f}\n'+'\n'.join(crash)
         if o.output:o.output.write_text(text,encoding='utf8')
+        if o.log:o.log.write_text(log,encoding='utf8')
         print(text)
         if 'DONE' not in rows:print('\n'.join(log.splitlines()[-40:]));sys.exit(1)
 if __name__=='__main__':main()

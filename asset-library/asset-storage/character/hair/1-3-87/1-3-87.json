@@ -3,7 +3,7 @@
  "name": "Twin Plaits",
  "type": "hair",
  "place": "hair",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 6570,
-   "faces": 5566
+   "vertices": 8545,
+   "faces": 7234
   },
   {
    "name": "framing",

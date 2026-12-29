@@ -270,7 +270,9 @@ final class Gait {
             float dip=min(1,bow*2+w[CURTSY]*(1-min(1,rest*2)));if(dip>0)hand(dip*2,hand*(max(6.6f,min(9.6f,body.side+.4f))+.8f),9.0f-3.6f*bow-.75f*build.up,-1.9f,.40f,.35f);
             float total=min(1,sumW),k=sumW>0?1/sumW:0;
             // Goals are those of the first figure. The other has her shoulders closer together.
-            hx[i]=sumX*k-hand*(5.95f-build.axis)*(1-min(1,folded+lap+climb+gather));hy[i]=sumY*k-.75f*build.up*gather*min(1,sumW);hz[i]=sumZ*k;pole[i]=sumP*k;poleBack[i]=sumB*k;
+            hx[i]=sumX*k-hand*(5.95f-build.axis)*(1-min(1,folded+lap+climb+gather));hy[i]=sumY*k-.95f*build.up*gather*min(1,sumW);hz[i]=sumZ*k;pole[i]=sumP*k;poleBack[i]=sumB*k;
+            // Higher hips lift a wide skirt under the hands. Folded hands go up as far as it needs.
+            if(folded>0&&build!=Stature.CLASSIC)hy[i]-=min(2.2f,.9f*max(0,body.clear(hx[i],hy[i]+1.2f,hz[i])-(float)sqrt(hx[i]*hx[i]+hz[i]*hz[i])))*folded*(act==2?0:1);
             // Off the cloth, as wide as the gown is there.
             // On another figure the hips are higher, so the hands also go round the skirt when they come back from a curtsy.
             float round=build==Stature.CLASSIC?0:min(1,5*bow+w[CURTSY]);if((folded<.99f||round>0)&&sumW>0){float need=body.clear(hx[i],hy[i]+3*(bow+low),hz[i]),is=(float)sqrt(hx[i]*hx[i]+hz[i]*hz[i])+.001f,push=min(1.5f,max(0,need/is-1))*max(round,1-min(1,folded+climb+lap));hx[i]*=1+push;hz[i]*=1+push;}
@@ -388,6 +390,8 @@ final class Gait {
         private float up;
         /** How much higher a lap is under this gown than under a single layer of cloth. */
         float crest;
+        /** Whether another layer lies over the innermost one in front. */
+        boolean lined;
         /** How far the innermost layer hangs from the axis at a height. */
         float core(float y){float f=max(0,min(core.length-1.01f,y-10+up));int i=(int)f;return core[i]+(core[i+1]-core[i])*(f-i);}
         private void core(Wardrobe w){
@@ -405,7 +409,7 @@ final class Gait {
                 for(int j=0;j<v.length;j+=8){float x=v[j]*16,y=v[j+1]*16,z=v[j+2]*16;if(z>=0||abs(x)>-z*.9f||y<11.5f-up||y>13.5f-up)continue;all++;deep[max(0,min(23,(int)(((float)sqrt(x*x+z*z)-core(y))*6)))]++;}
             }
             // What stands out farthest, like the loop of a bow, does not carry a hand.
-            float sum=0;int k=23;for(;k>0&&all>0;k--)if((sum+=deep[k])>.12f*all)break;crest=min(1.9f,.46f*max(0,k/6f-.3f));
+            float sum=0;int k=23;for(;k>0&&all>0;k--)if((sum+=deep[k])>.12f*all)break;crest=min(1.9f,.46f*max(0,k/6f-.3f));lined=k>=5;
         }
         private static final int ROUND=9,DOWN=34;private float[][] hug=new float[ROUND][DOWN];
         /** How far the innermost layer hangs from the axis in this direction and at this height, with the train unrolled. */

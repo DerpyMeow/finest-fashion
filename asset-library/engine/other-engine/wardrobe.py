@@ -174,6 +174,8 @@ def checks(ids):
     jobs+=[('FigureCheck',f'-Dshare={i}','-Dof=3') for i in range(3)]
     for n in('HairCheck','GaitCheck','ArmorCheck','KneeCheck','HandbagCheck','UmbrellaCheck'):jobs+=[(n,f'-Dshare={i}','-Dof=6') for i in range(6)]
     jobs+=[('AtelierCheck',f'-Dshare={i}/4') for i in range(4)]
+    # Wide gowns on the figures with higher hips, where the hands once sank into the skirt.
+    jobs+=[('GaitCheck','-Dlook='+n,'-Dfigure='+f) for n,f in(('rosarium','1-1-3'),('verdant','1-1-4'))]
     own=dict(winter='WinterWardrobeTest',rose='RoseCheck',emerald='PenelopeCheck',celestial='CelestialCheck',accused='AccusedCheck',empress='EmpressCheck',couturiere='CouturiereCheck')
     return jobs+[(own[n],) for n in ids if n in own]+[('GalaCheck','-Dlook='+n) for n in GALA+COUTURE+WINTER if n in ids]
 QUICK=('WardrobeCheck','ServerCheck','TimberCheck','RestCheck')

@@ -1,0 +1,66 @@
+{
+ "id": "1-3-74-3",
+ "name": "Asymmetric Tucked Bob",
+ "type": "hair",
+ "place": "hair",
+ "panels": [
+  {
+   "name": "crown",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8501,
+   "faces": 7136
+  },
+  {
+   "name": "framing",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -3.799999952,
+    "end": 3.200000048
+   },
+   "vertices": 1587,
+   "faces": 1356
+  },
+  {
+   "name": "lengths",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -3.799999952,
+    "end": 3.200000048
+   },
+   "vertices": 3330,
+   "faces": 2826
+  }
+ ],
+ "cloths": [
+  {
+   "name": "hair",
+   "file": "1-3-74-3_hair.png",
+   "fabric": "h",
+   "colors": [
+    [0, "hair", "4b2f4c", "6d4a6e"]
+   ]
+  }
+ ]
+}

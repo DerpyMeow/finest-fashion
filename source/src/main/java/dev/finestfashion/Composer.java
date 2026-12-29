@@ -22,13 +22,13 @@ final class Composer {
             all.removeIf(s->s==null||s.own);sheets=List.copyOf(all);
         }
         /** Reads the pictures that are not on the graphics card yet. */
-        Made ready(){if(Loom.filtered()){int n=0;for(var s:sheets)if(!Weave.hangs(s)&&n++<Weave.AHEAD)Weave.prepare(s);}return this;}
+        Made ready(){if(Loom.filtered()){int n=0;for(var s:sheets)if(!Weave.hangs(s)&&n++<Weave.AHEAD&&!Weave.rises(s))Weave.prepare(s);}return this;}
         /** Brings what is ready to the graphics card, one picture a frame. Whether nothing is missing any more. */
         private boolean hung(boolean wait){
             if(!Loom.filtered())return true;
             boolean all=true;
             for(var s:sheets)if(!Weave.hangs(s)){
-                if(wait)Weave.hang(s);else if(Weave.prepared(s)){Weave.hang(s);return false;}else all=false;
+                if(wait)Weave.hang(s);else if(Weave.rises(s)||Weave.prepared(s)){Weave.raise(s);return false;}else all=false;
             }
             // Only a few wait at a time, so a look cut from many pictures comes back for the rest.
             if(!all&&(reading==null||reading.isDone()))reading=bench.submit(()->{ready();});return all;
@@ -328,7 +328,7 @@ final class Composer {
             // It also covers what another bodice drapes round the arms.
             String from=l.source("jacket");list=new ArrayList<>(list.stream().filter(p->!p.component.equals("sleeves")&&((p.slot!=3&&p.slot!=4)||!Set.of("bodice","ornament","collar","flourish","bow").contains(p.component)||Objects.equals(origin.get(p),from))).toList());
         }
-        list=Fit.adapt(l,list,origin);Body.tuck(list);list=Armory.dress(l,list,gear);
+        hems(list);list=Fit.adapt(l,list,origin);Body.tuck(list);list=Armory.dress(l,list,gear);
         // Everything is cut and layered on one figure, then carried onto the one that wears it.
         Stature build=Stature.of(l);list=build.wear(list);
         var collar=l.asset("collar");if(collar!=null&&Ruff.STANDING.contains(collar.id()))for(Part p:list)if(p.slot==2&&p.component.equals("collar"))p.stands=true;
@@ -347,6 +347,15 @@ final class Composer {
         w.flags=f;w.pose=l.pose;w.purse=l.wood==2||Purse.kind(l)==null?null:held(l,"handbag",dyes);w.parasol=l.wood==2?null:umbrella(l,dyes);
         return new Made(w,Set.copyOf(dyes));
     }
+
+    /** Flounces and stars that are sewn to the hem of a long skirt have nothing to hang on under a short one. They would lie round the feet as a loose ring. */
+    private static void hems(List<Part> list){
+        float hem=0;
+        for(Part p:list)if((p.slot==5||p.slot==8||p.slot>=13&&p.slot<=15)&&(p.component.equals("skirt")||p.component.equals("underskirt"))){float[] e=ends(p.mesh);if(e[0]<13)hem=Math.max(hem,e[1]);}
+        if(hem==0||hem>19)return;float low=hem;
+        list.removeIf(p->(p.slot==5||p.slot==8||p.slot>=13&&p.slot<=15)&&!p.component.equals("skirt")&&ends(p.mesh)[0]>low);
+    }
+    private static float[] ends(Mesh m){float a=99,b=-99;for(int j=1;j<m.v.length;j+=8){a=Math.min(a,m.v[j]*16);b=Math.max(b,m.v[j]*16);}return new float[]{a,b};}
 
     // ------------------------------------------------------------------ meshes
     private static float[] middle(List<Part> parts){

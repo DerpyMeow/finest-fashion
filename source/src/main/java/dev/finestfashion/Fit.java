@@ -277,7 +277,7 @@ final class Fit {
         cover(out,origin,list);for(int side=3;side<5;side++)sleeve(out,origin,list,side,side==3?5.95f:-5.95f);
         level(l,out,origin,list);
         hat(l,out,origin);
-        if(l.measured)measure(l,out);
+        if(l.measured)measure(l,out);else if(!Objects.equals(l.source("headwear"),l.source("hair")))settle(l,out);
         moved.clear();
         return out;
     }
@@ -337,7 +337,10 @@ final class Fit {
     private static void settle(Look l,List<Part> list){
         Cast hat=new Cast();for(Part p:list)if(p.slot==1&&p.component.equals("headwear")&&!p.alpha)hat.add(p.mesh);
         if(hat.empty())return;
-        for(int i=0;i<list.size();i++){Part p=list.get(i);if(p.slot!=1||!p.component.equals("hair")||locked(l,p))continue;
+        // A deep crown has a wall nearly all round. Pins, combs and flat hats have none, there only the thorough fit touches the hair.
+        int wall=0;for(int k=0;k<8;k++){double a=k*Math.PI/4;if(hat.first(0,-8.6f,.3f,(float)Math.sin(a),0,(float)Math.cos(a),2.5f,8.5f)!=Cast.MISS)wall++;}
+        if(wall<5&&!l.measured)return;
+        for(int i=0;i<list.size();i++){Part p=list.get(i);if(!hair(l,p)||p.slot!=1&&wall<5)continue;
             Mesh r=null;float[] v=p.mesh.v;
             for(int j=0;j<v.length;j+=8){
                 float x=v[j]*16,y=v[j+1]*16,z=v[j+2]*16;if(y>-6.5f)continue;
@@ -347,6 +350,39 @@ final class Fit {
                 if(r==null)r=p.mesh.retile(1);r.v[j+1]+=Math.min(1.9f,down+.12f)/16;
             }
             if(r!=null)replace(list,i,r);}
+        if(wall>4)under(l,list,hat);
+    }
+    private static boolean hair(Look l,Part p){return p.component.equals("hair")&&(p.slot==1||p.slot==6||p.slot==7)&&!locked(l,p);}
+    /** Hair under a deep crown is pressed together between the head and the wall, in its order, and comes out from under the rim. */
+    private static void under(Look l,List<Part> list,Cast hat){
+        final float ROOM=1.3f,MOST=3.6f;final int ROWS=54;
+        Field wall=new Field(72,ROWS,-14,.35f),push=new Field(72,ROWS,-14,.35f);
+        for(int t=0;t<72;t++){
+            // The same directions as in Field.turn: 0 behind, a quarter for each side of the square.
+            float q=(t+.5f)/18;int s=(int)q;q-=s;float c=Math.min(1,2*q),d=Math.min(1,2-2*q),x=s==0?c:s==1?d:s==2?-c:-d,z=s==0?d:s==1?-c:s==2?-d:c,far=(float)Math.sqrt(x*x+z*z);
+            x/=far;z/=far;float last=0;
+            for(int h=0;h<ROWS;h++){
+                float in=hat.first(0,-14+(h+.5f)*.35f,.3f,x,0,z,2.2f,8.8f);
+                // Below the rim the last width counts on, the push runs out there.
+                if(in!=Cast.MISS)last=in;wall.a[h*72+t]=last;
+            }
+        }
+        // A sloping brim changes its distance quickly. The closest of the neighbours counts.
+        float[] near=wall.a.clone();for(int h=1;h<ROWS-1;h++)for(int t=0;t<72;t++)for(int b=-1;b<2;b++)for(int c=-1;c<2;c++){float w=near[(h+b)*72+(t+c+72)%72];if(w>0&&w<wall.a[h*72+t])wall.a[h*72+t]=w;}
+        for(Part p:list){if(!hair(l,p))continue;float[] v=p.mesh.v;
+            for(int j=0;j<v.length;j+=8){float x=v[j]*16,y=v[j+1]*16,z=v[j+2]*16-.3f;if(y>-1.5f||y<-14)continue;
+                float t=push.turn(x,z),w=wall.at(t,y);if(w<2.2f)continue;float r=(float)Math.sqrt(x*x+z*z),out=r+.30f-w;
+                if(out<=0||out>MOST||hat.first(0,y,.3f,x/r,0,z/r,2.2f,r+.1f)==Cast.MISS)continue;push.most(x,y,z,out);}}
+        push.grow(3);push.soften(1);
+        for(int h=1;h<ROWS;h++)for(int t=0;t<72;t++)push.a[h*72+t]=Math.max(push.a[h*72+t],push.a[h*72+t-72]*.88f-.02f);
+        for(int i=0;i<list.size();i++){Part p=list.get(i);if(!hair(l,p))continue;Mesh m=null;float[] v=p.mesh.v;
+            for(int j=0;j<v.length;j+=8){float x=v[j]*16,y=v[j+1]*16,z=v[j+2]*16-.3f;if(y>=4.5f)continue;
+                float t=push.turn(x,z),k=push.at(t,y);if(k<.02f)continue;
+                float r=(float)Math.sqrt(x*x+z*z),from=wall.at(t,y)-ROOM;if(r<=from)continue;
+                float to=from+(r-from)*ROOM/(ROOM+k)-(r-from)/(ROOM+k)*.1f;
+                // Never into the face or the ears. Behind them the hat itself lies close round the corners of the head.
+                float skin=y>.4f?0:ease((1.6f-z)/2)*4.25f*r/Math.max(Math.abs(x),Math.abs(z+.3f));to=Math.max(to,Math.min(r,skin+.25f*Math.max(0,r-skin)*Math.min(1,k)));if(m==null)m=p.mesh.retile(1);m.v[j]=x*to/r/16;m.v[j+2]=(z*to/r+.3f)/16;}
+            if(m!=null)replace(list,i,m);}
     }
     /** Earrings hang from the ear, outside of hair that covers it. */
     private static void jewels(Look l,List<Part> list){

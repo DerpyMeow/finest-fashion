@@ -3,7 +3,7 @@
  "name": "Feathered Layers with a Curtain Fringe",
  "type": "hair",
  "place": "hair",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 4221,
-   "faces": 3612
+   "vertices": 6196,
+   "faces": 5280
   },
   {
    "name": "framing",

@@ -3,7 +3,7 @@
  "name": "Long Box Braids",
  "type": "hair",
  "place": "hair",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 5755,
-   "faces": 4884
+   "vertices": 7723,
+   "faces": 6546
   },
   {
    "name": "framing",

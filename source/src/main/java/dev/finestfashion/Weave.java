@@ -90,6 +90,11 @@ final class Weave {
     }
     /** Sends finished pixels to the picture that is bound. */
     static void upload(int level,int x,int y,int w,int h,int[] p){Quill.tidy();GL11.glPixelStorei(GL11.GL_UNPACK_ALIGNMENT,4);GL11.glTexSubImage2D(GL11.GL_TEXTURE_2D,level,x,y,w,h,GL11.GL_RGBA,GL11.GL_UNSIGNED_BYTE,p);}
+    /** Some rows of a picture as wide as its level. */
+    private static void rows(int level,int y,int w,int rows,int[] p){
+        Quill.tidy();GL11.glPixelStorei(GL11.GL_UNPACK_ALIGNMENT,4);GL11.glPixelStorei(GL11.GL_UNPACK_SKIP_ROWS,y);
+        GL11.glTexSubImage2D(GL11.GL_TEXTURE_2D,level,0,y,w,rows,GL11.GL_RGBA,GL11.GL_UNSIGNED_BYTE,p);GL11.glPixelStorei(GL11.GL_UNPACK_SKIP_ROWS,0);
+    }
     /** Pictures take no more room than this, in megabytes, unless all of them are being looked at. */
     static final int ROOM=512;private static final long UNSEEN=60_000_000_000L;
     /** Takes down what nobody has seen for a minute once there are too many. On the render thread, now and then. */
@@ -99,18 +104,38 @@ final class Weave {
     }
     private static void drop(Atelier.Sheet s){hung.remove(s);Minecraft.m_91087_().m_91097_().m_118513_(s.image);}
     /** Everything is given back when a world is left. */
-    static void clear(){for(var s:List.copyOf(hung))drop(s);synchronized(ahead){ahead.clear();}}
+    static void clear(){for(var s:List.copyOf(hung))drop(s);synchronized(ahead){ahead.clear();}lower();}
+    /** Pictures on their way to the graphics card, a few rows in each frame. Only the render thread changes it. */
+    private static final Map<Atelier.Sheet,Cloth> rising=Collections.synchronizedMap(new LinkedHashMap<>());
+    /** So many pixels go up in one frame, four megabytes. A whole picture at once held up the frame for ten to twenty milliseconds. */
+    static final int LOAD=1<<20;
+    /** Brings the next rows of a picture that was read ahead to the graphics card. Whether it hangs now. */
+    static boolean raise(Atelier.Sheet s){
+        if(hangs(s))return true;
+        Cloth c=rising.get(s);
+        if(c==null){
+            Ready r;synchronized(ahead){r=ahead.remove(s);}if(r==null)return false;
+            // Whoever changes her mind quickly leaves pictures half way up.
+            if(rising.size()>=AHEAD){var i=rising.values().iterator();i.next().m_117964_();i.remove();}
+            rising.put(s,c=new Cloth(s));c.begin(r);
+        }
+        if(!c.more(LOAD))return false;
+        hang(s);return true;
+    }
+    static boolean rises(Atelier.Sheet s){return rising.containsKey(s);}
+    private static void lower(){for(var c:rising.values())c.m_117964_();rising.clear();}
     /** Notes what is hung for a figure that is kept on the graphics card, because it is drawn later without asking for its pictures. */
     static Set<Atelier.Sheet> tally;
     /** Replaces the plain textures of these sheets. Must run on the render thread. */
     static void hang(Atelier.Sheet s){
         s.used=System.nanoTime();if(tally!=null)tally.add(s);if(s.own||!hung.add(s))return;
-        Minecraft.m_91087_().m_91097_().m_118495_(s.image,new Cloth(s));
+        Cloth c=rising.remove(s);if(c==null)c=new Cloth(s);else{c.more(Integer.MAX_VALUE);c.there=true;}
+        Minecraft.m_91087_().m_91097_().m_118495_(s.image,c);
     }
     /** Back to the game's own handling of these images. */
     static void plain(){
         for(var s:hung)Minecraft.m_91087_().m_91097_().m_118495_(s.image,new SimpleTexture(s.image));
-        hung.clear();
+        hung.clear();lower();
     }
     /** Smaller copies stop lace, pearls and embroidery from flickering when they are far away. */
     static final int LEVELS=4;
@@ -118,18 +143,32 @@ final class Weave {
         final Atelier.Sheet sheet;
         Cloth(Atelier.Sheet sheet){super(sheet.image);this.sheet=sheet;}
         @Override public void m_6704_(ResourceManager from)throws IOException{
+            // The game loads what it is given. A picture that went up row by row is complete already, but only this once: after a change of resources it is read again.
+            if(there){there=false;return;}
             Ready r;synchronized(ahead){r=ahead.remove(sheet);}if(r==null)r=read(sheet,from);
-            int levels=r.levels.length-1;TextureUtil.prepareImage(m_117963_(),levels,r.w,r.h);m_117966_();
-            for(int l=0;l<=levels;l++)upload(l,0,0,r.w>>l,r.h>>l,r.levels[l]);
-            sheet.room=r.w*r.h/3*16;filter(levels);
+            begin(r);more(Integer.MAX_VALUE);
+        }
+        private Ready work;private int level,row;boolean there;
+        private void begin(Ready r){work=r;level=row=0;TextureUtil.prepareImage(m_117963_(),r.levels.length-1,r.w,r.h);}
+        /** Sends whole rows, this many pixels at most. Whether the picture is complete. */
+        private boolean more(int pixels){
+            if(work==null)return true;m_117966_();
+            while(level<work.levels.length){
+                int w=work.w>>level,h=work.h>>level,rows=Math.min(h-row,Math.max(1,pixels/w));if(pixels<w)return false;
+                rows(level,row,w,rows,work.levels[level]);pixels-=rows*w;row+=rows;if(row>=h){level++;row=0;}
+            }
+            sheet.room=work.w*work.h/3*16;filter(work.levels.length-1);work=null;return true;
         }
         /** The game asks for hard pixels each time it binds an entity texture. */
         @Override public void m_117960_(boolean blur,boolean mipmap){m_117966_();}
+        private static float sharp=-1;
+        /** Asked once. The answer never changes, and the question makes the processor wait for the graphics card. */
+        private static float sharp(){return sharp>0?sharp:(sharp=Math.min(8,GL11.glGetFloat(0x84FF)));}
         static void filter(int levels){
             GL11.glTexParameteri(GL11.GL_TEXTURE_2D,GL11.GL_TEXTURE_MIN_FILTER,levels>0?GL11.GL_LINEAR_MIPMAP_LINEAR:GL11.GL_LINEAR);
             GL11.glTexParameteri(GL11.GL_TEXTURE_2D,GL11.GL_TEXTURE_MAG_FILTER,GL11.GL_LINEAR);
             if(GL.getCapabilities().GL_EXT_texture_filter_anisotropic)
-                GL11.glTexParameterf(GL11.GL_TEXTURE_2D,0x84FE,Math.min(8,GL11.glGetFloat(0x84FF)));
+                GL11.glTexParameterf(GL11.GL_TEXTURE_2D,0x84FE,sharp());
         }
     }
     /**

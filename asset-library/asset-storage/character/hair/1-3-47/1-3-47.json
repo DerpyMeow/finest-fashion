@@ -3,7 +3,7 @@
  "name": "Siren Waves",
  "type": "hair",
  "place": "hair",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 3056,
-   "faces": 2638
+   "vertices": 5079,
+   "faces": 4352
   },
   {
    "name": "framing",

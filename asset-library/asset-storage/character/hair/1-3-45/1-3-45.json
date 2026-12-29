@@ -3,7 +3,7 @@
  "name": "Screen Waves over One Shoulder",
  "type": "hair",
  "place": "hair",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 6092,
-   "faces": 5208
+   "vertices": 8026,
+   "faces": 6838
   },
   {
    "name": "framing",

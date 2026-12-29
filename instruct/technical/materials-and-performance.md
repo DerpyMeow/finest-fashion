@@ -30,3 +30,9 @@ Test matching F5 paths before and after a change, in the same world, render dist
 * Give long loops of their own to small methods or work in portions, so they are called often and compiled soon.
 * To find the line: `JAVA_TOOL_OPTIONS=-Xlog:deoptimization=debug:file=deopt.txt`, then `trap_bci` with `javap -c -l -p`.
 * Still open: the first gown of the crimson family and the first figure of a game each cost such a moment, as in 2.5.0.
+
+Since 2.7 the work on one point lies in five smaller methods: `shaped` for every garment, then `skirted`, `hanging`, `front` or `loose`. A new kind of cloth only makes its own method anew, not all of them. The arithmetic is the same to the last bit (`GaitCheck -Dbits=true` prints a fingerprint of every drawn point, compare two builds with the same option). A size of about 6,000 bytes of code in one hot method is too much. Keep new work out of `shaped`.
+
+Large pictures reach the graphics card in rows, four megabytes a frame (`Weave.raise`, `LOAD`). An outfit is only shown once all its rows are there (`ready`). The step `pictures` of `stress.py` reads them back from the card and compares.
+
+`stress.py --spikes` tells what the drawing thread did in slow frames. `--jvm` and `--log` pass options to Java, for example `-XX:+PrintCompilation`.
