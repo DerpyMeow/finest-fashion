@@ -8,7 +8,7 @@
   "form": "grand",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "train_grand",
@@ -33,7 +33,7 @@
    "file": "5-3-12_velvet.png",
    "fabric": "v",
    "colors": [
-    [4, "velvet", "12434c", "3a8089"]
+    [0, "velvet", "12434c", "3a8089"]
    ]
   },
   {
@@ -41,7 +41,7 @@
    "file": "5-3-12_tonal.png",
    "fabric": "s",
    "colors": [
-    [6, "tonal", "1c5963", "3f8c95"]
+    [0, "tonal", "1c5963", "3f8c95"]
    ]
   },
   {
@@ -49,7 +49,7 @@
    "file": "5-3-12_briar.png",
    "fabric": ".",
    "colors": [
-    [7, "briar", "4e3632", "954552"]
+    [0, "briar", "4e3632", "954552"]
    ]
   },
   {
@@ -57,7 +57,7 @@
    "file": "5-3-12_lace.png",
    "fabric": ".",
    "colors": [
-    [8, "lace", "1f1f26", "4c4b56"]
+    [0, "lace", "1f1f26", "4c4b56"]
    ]
   },
   {
@@ -65,7 +65,7 @@
    "file": "5-3-12_jet.png",
    "fabric": "s",
    "colors": [
-    [11, "jet", "1e1e26", "4a4a58"]
+    [0, "jet", "1e1e26", "4a4a58"]
    ]
   }
  ]

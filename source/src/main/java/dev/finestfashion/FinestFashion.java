@@ -25,7 +25,7 @@ public final class FinestFashion {
  public FinestFashion(){
   Mail.open();Mannequin.register();
   // The server list warns players without the mod, because a server with mannequins turns them away. With the mod every server is fine.
-  net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,()->new net.minecraftforge.fml.IExtensionPoint.DisplayTest(()->"2.7.0",(remote,server)->true));
+  net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,()->new net.minecraftforge.fml.IExtensionPoint.DisplayTest(()->"2.7.1",(remote,server)->true));
  }
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
  public static final class Setup {
@@ -343,6 +343,18 @@ public final class FinestFashion {
    }
    return out;
   }
+  /**
+   * Begins every quad at its lowest corner. A quad is drawn as two triangles along the diagonal of its first corner. Thin cloth has a second face with
+   * the same corners in the opposite order, and where the cloth is twisted the two were bent along different diagonals, so the inner face came through.
+   */
+  static void fold(int[] index){
+   for(int q=0;q<index.length;q+=4){
+    int k=0;for(int i=1;i<4;i++)if(index[q+i]<index[q+k])k=i;
+    if(k==0)continue;
+    int a=index[q],b=index[q+1],c=index[q+2],d=index[q+3];
+    index[q]=k==1?b:k==2?c:d;index[q+1]=k==1?c:k==2?d:a;index[q+2]=k==1?d:k==2?a:b;index[q+3]=k==1?a:k==2?b:c;
+   }
+  }
   Mesh(DataInputStream f,int slot,boolean packed)throws IOException{
    int n=f.readInt(),faces=f.readInt();
    gather=(slot==5||slot==8||slot>=13)?new float[n*6]:null;
@@ -354,6 +366,7 @@ public final class FinestFashion {
     for(int i=0;i<v.length;i++)v[i]=f.readFloat();
     for(int i=0;i<index.length;i++)index[i]=f.readUnsignedShort();
    }
+   fold(index);
    for(int i=0;i<n;i++){
     float y=v[i*8+1]*16;
     if(slot==5||slot==8||slot>=13){

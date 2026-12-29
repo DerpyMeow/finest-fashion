@@ -1,0 +1,82 @@
+{
+ "id": "5-2-33-3",
+ "name": "Blue-Black Panelled Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Rosewood Mourning",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "skirt_day",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 3804,
+   "faces": 3456
+  },
+  {
+   "name": "panel_day",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 6991,
+   "faces": 5424
+  }
+ ],
+ "cloths": [
+  {
+   "name": "ink",
+   "file": "5-2-33-3_ink.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ink", "232937", "656e84"]
+   ]
+  },
+  {
+   "name": "point",
+   "file": "5-2-33-3_point.png",
+   "fabric": ".",
+   "colors": [
+    [0, "point", "9a8875", "c8b6a1"]
+   ]
+  },
+  {
+   "name": "briar",
+   "file": "5-2-33-3_briar.png",
+   "fabric": ".",
+   "colors": [
+    [0, "briar", "715f5b", "c99299"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-33-3_cloths.png",
+   "fabric": "slvv",
+   "colors": [
+    [100, "cloths_1", "181b24", "464c5d"],
+    [101, "cloths_2", "c1b6ac", "ded1c6"],
+    [102, "cloths_3", "212633", "4f596e"],
+    [103, "cloths_4", "212633", "4f596e"]
+   ]
+  }
+ ]
+}

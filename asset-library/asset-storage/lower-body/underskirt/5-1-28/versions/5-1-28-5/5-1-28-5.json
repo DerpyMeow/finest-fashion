@@ -1,0 +1,66 @@
+{
+ "id": "5-1-28-5",
+ "name": "Patterned Burgundy Underskirt",
+ "type": "underskirt",
+ "place": "underskirt",
+ "origin": {
+  "outfit": "Imperial Burgundy",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "under_day",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 748,
+   "faces": 640
+  },
+  {
+   "name": "petticoat_day",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 2734,
+   "faces": 2464
+  }
+ ],
+ "cloths": [
+  {
+   "name": "inner",
+   "file": "5-1-28-5_inner.png",
+   "fabric": "t",
+   "colors": [
+    [0, "inner", "3e2430", "977173"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-1-28-5_cloths.png",
+   "fabric": "lsss",
+   "colors": [
+    [100, "cloths_1", "1e191e", "302a31"],
+    [101, "cloths_2", "815445", "b88875"],
+    [102, "cloths_3", "1e151c", "4a3c48"],
+    [103, "cloths_4", "531c34", "8f4d6a"]
+   ]
+  }
+ ]
+}

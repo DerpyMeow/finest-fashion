@@ -40,3 +40,21 @@ Higher hips lift a wide skirt under the hands. The folded hands, the hand with t
 ## Flounces without a skirt
 
 What is sewn to the hem of a long skirt is left out when the skirt ends above y 19 (`Composer.hems`). Otherwise it lay round the feet as a loose ring.
+
+## Dark patches on thin cloth
+
+Since 2.7.1. Small dark patches with straight edges on a turned-back corner, a ribbon or a skirt, each as large as one quad. Nothing was painted there and nothing lay above it.
+
+Thin cloth has two faces with the same corners in opposite order. A quad is drawn as two triangles along the diagonal from its first corner, so the two faces were bent along different diagonals. Where the cloth is twisted, the inner face came out by more than the few hundredths of a pixel between them. `Mesh.fold` begins every quad at its lowest corner while the mesh is read, so both faces have the same diagonal. No asset had to change. `GaitCheck` tests the rule. A mesh that is made in the game should go through `Mesh.fold` too if it has two faces.
+
+## A slit behind
+
+`ruffle` gathers with several waves that are not whole numbers, so a flounce from -180 to 180 degrees does not meet itself. If no bow or train covers the place, lead the last columns to the first with `winterwear.joined`.
+
+## A lower layer comes through in one place
+
+Pleats and gathers of different layers are made one after the other and meet by chance, so a single fold can stand higher than the hem or coat above it. `python asset-library/engine/compatibility-engine/layers.py` lays every outfit out by direction and height and lists small places where a lower layer is farthest out though the upper one covers it otherwise. With `--dents DIR` it writes recipes in which the lower asset is laid closer to the body there, fading out softly (`dents` in the recipe, `dented` in `creation-engine/asset.py`).
+
+* Large places are left out, since cloth was laid that way. So are the gowns in `WOVEN`, whose folds lie through each other on purpose.
+* A deep dent under the edge of a drape opens the view of its lining when the skirt lifts. `KneeCheck` finds that. Make the dent narrower and higher instead of deeper.
+* Flounces that end under a panel should lie flat towards their ends (`ends` in `flounced`), as in `verdant.front`.

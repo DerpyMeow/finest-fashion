@@ -8,7 +8,7 @@
   "form": "day",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 3,
  "panels": [
   {
    "name": "flounces_day",
@@ -49,7 +49,7 @@
    "file": "5-3-13_satin.png",
    "fabric": "s",
    "colors": [
-    [4, "satin", "262732", "727589"]
+    [0, "satin", "262732", "727589"]
    ]
   },
   {
@@ -57,7 +57,7 @@
    "file": "5-3-13_damask.png",
    "fabric": "t",
    "colors": [
-    [5, "damask", "393940", "adadb6"]
+    [0, "damask", "393940", "adadb6"]
    ]
   },
   {
@@ -65,7 +65,7 @@
    "file": "5-3-13_lace.png",
    "fabric": ".",
    "colors": [
-    [6, "lace", "212128", "585863"]
+    [0, "lace", "212128", "585863"]
    ]
   },
   {
@@ -73,10 +73,10 @@
    "file": "5-3-13_trims.png",
    "fabric": "mg..",
    "colors": [
-    [100, "plate", "8c8d97", "d6d7de"],
-    [101, "gem", "14141a", "6d6e7e"],
-    [102, "petal", "252a2c", "50505e"],
-    [103, "petal", "252a2c", "50505d"]
+    [100, "trims_1", "8c8d97", "d6d7de"],
+    [101, "trims_2", "14141a", "6d6e7e"],
+    [102, "trims_3", "252a2d", "525260"],
+    [103, "trims_4", "252a2c", "51515f"]
    ]
   }
  ]

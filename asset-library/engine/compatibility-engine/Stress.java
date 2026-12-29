@@ -63,7 +63,7 @@ public final class Stress{
   if(e.phase==TickEvent.Phase.END)drawn++;
   if(stage<2)return;long now=System.nanoTime();
   if(e.phase==TickEvent.Phase.START){
-   if(on&&last!=0&&n<MAX){gap[n]=now-last;if(SPIKES&&n>0&&gap[n]>40_000_000L)spikes.add(new long[]{last,now});}last=now;began=now;alloc0=threads().getThreadAllocatedBytes(Thread.currentThread().getId());
+   if(on&&last!=0&&n<MAX){gap[n]=now-last;if(n>0&&gap[n]>50_000_000L&&!pressed.isEmpty())late.merge(touched+" "+pressed,1,Integer::sum);if(SPIKES&&n>0&&gap[n]>40_000_000L)spikes.add(new long[]{last,now});}last=now;began=now;alloc0=threads().getThreadAllocatedBytes(Thread.currentThread().getId());
    if(q[0]==0)GL15.glGenQueries(q);
    while(qo<qi&&(qi-qo>14||GL15.glGetQueryObjecti(q[(qo%16)*2+1],GL15.GL_QUERY_RESULT_AVAILABLE)!=0)){long a=GL33.glGetQueryObjecti64(q[(qo%16)*2],GL15.GL_QUERY_RESULT),b=GL33.glGetQueryObjecti64(q[(qo%16)*2+1],GL15.GL_QUERY_RESULT);if(on&&g<MAX)gpu[g++]=b-a;qo++;}
    GL33.glQueryCounter(q[(qi%16)*2],GL33.GL_TIMESTAMP);
@@ -90,7 +90,9 @@ public final class Stress{
  static void ready()throws Exception{long end=System.nanoTime()+60_000_000_000L;while(!run(()->{m(k("Avatar"),"refresh").invoke(self());return (boolean)m(k("Avatar"),"finished").invoke(self());})){if(System.nanoTime()>end)throw new Exception("A look never became ready");Thread.sleep(20);}}
  static Object figure()throws Exception{return f(k("Salon"),"figure").get(null);}
  static void command(String s)throws Exception{var v=mc.m_91092_();v.m_18691_(()->v.m_129892_().m_230957_(v.m_129893_().m_81324_(),s)).get(60,TimeUnit.SECONDS);}
- static String pressed="";
+ static volatile String pressed="";static volatile int touched;
+ /** How many frames took longer than 50 ms after which press. A spell of them begins with the control that caused it. */
+ static final Map<String,Integer> late=Collections.synchronizedMap(new LinkedHashMap<>());
  /** Presses a control of the salon by its name, as the keyboard does. */
  static void press(String id)throws Exception{try{run(()->{if(k("Salon").isInstance(mc.f_91080_))f(k("Salon"),"activate").set(mc.f_91080_,id);return null;});frames(2);}catch(Exception e){throw new Exception("After pressing "+id,e);}}
  /** What can be pressed on the open page. */
@@ -132,12 +134,12 @@ public final class Stress{
        for(String x:here)if(x.matches("open.*")){press(x);var in=ids();all.addAll(in);places++;for(String y:in)if(y.startsWith("part")){press(y);all.addAll(ids());places++;}}}
       end("visit");log("visited places="+places+" controls="+all.size());Files.write(Path.of("controls.txt"),all);System.out.println("CONTROLS "+String.join(" ",all));}
     // presses that many controls by chance, always in the same order for the same seed. Whatever opens a window of the system or leaves the salon is left out.
-    case "press"->{var dice=new Random(Long.parseLong(a[2]));int many=Integer.parseInt(a[1]),done=0,opened=0;start();for(int i=0;i<many;i++){
+    case "press"->{var dice=new Random(Long.parseLong(a[2]));int many=Integer.parseInt(a[1]),done=0,opened=0;late.clear();var way=new ArrayList<String>();start();for(int i=0;i<many;i++){
       var list=new ArrayList<>(ids());list.removeIf(x->x.matches("close|export|import|tofile|fromfile|file|clip|photo|snap|none|wear|act6|curtsy2"));
       if(list.isEmpty()){run(()->{if(!(k("Salon").isInstance(mc.f_91080_)))m(k("Salon"),"open",Object.class).invoke(null,(Object)null);return null;});opened++;Thread.sleep(400);continue;}
-      String x=list.get(dice.nextInt(list.size()));pressed=x;press(x.startsWith("~")?x+(dice.nextBoolean()?"+":"-"):x);done++;
+      String x=list.get(dice.nextInt(list.size()));touched=done;pressed=x;way.add(x);press(x.startsWith("~")?x+(dice.nextBoolean()?"+":"-"):x);done++;
       if(dice.nextInt(6)==0){int key=dice.nextBoolean()?90:89;run(()->{mc.f_91080_.m_7933_(key,0,2);return null;});}}
-      end(name);log("pressed "+done+" opened="+opened+" "+state(true));}
+      end(name);pressed="";if(!late.isEmpty())log("  late "+late);Files.write(Path.of("way.txt"),way);log("pressed "+done+" opened="+opened+" "+state(true));}
     case "reload"->{run(()->mc.m_91391_()).get(120,TimeUnit.SECONDS);Thread.sleep(4000);}
     case "pictures"->run(()->{pictures();return null;});
     case "quit"->{run(()->{mc.f_91073_.m_7462_();mc.m_91399_();mc.m_91152_(new net.minecraft.client.gui.screens.TitleScreen());return null;});Thread.sleep(3000);}

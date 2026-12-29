@@ -8,7 +8,7 @@
   "form": "day",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "overskirt_day",
@@ -33,7 +33,7 @@
    "file": "5-2-23_satin.png",
    "fabric": "s",
    "colors": [
-    [4, "satin", "e9e0db", "fffcf8"]
+    [0, "satin", "e9e0db", "fffcf8"]
    ]
   },
   {
@@ -41,7 +41,7 @@
    "file": "5-2-23_blush.png",
    "fabric": "s",
    "colors": [
-    [5, "blush", "e2bbc3", "fbe3e7"]
+    [0, "blush", "e2bbc3", "fbe3e7"]
    ]
   },
   {
@@ -49,7 +49,7 @@
    "file": "5-2-23_vine.png",
    "fabric": "s",
    "colors": [
-    [7, "vine", "cdacb4", "fff3f1"]
+    [0, "vine", "cdacb4", "fff3f1"]
    ]
   },
   {
@@ -57,10 +57,10 @@
    "file": "5-2-23_cuts.png",
    "fabric": ".lll",
    "colors": [
-    [100, "trim", "d7aeb8", "fff0ee"],
-    [101, "leather", "e0dad4", "fffaf4"],
-    [102, "leather", "e0dad4", "fffaf4"],
-    [103, "leather", "e0dad4", "fffaf4"]
+    [100, "cuts_1", "d7aeb8", "fff0ee"],
+    [101, "cuts_2", "e1dad5", "fffbf5"],
+    [102, "cuts_3", "e1dad5", "fffbf5"],
+    [103, "cuts_4", "e1dad5", "fffbf5"]
    ]
   }
  ]

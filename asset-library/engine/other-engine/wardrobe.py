@@ -110,7 +110,7 @@ def package(classes,dest,samples=None,frozen=False,pending=False):
         jar=Path(tmp)/'working.jar'
         with ZipFile(jar,'w',compression=ZIP_DEFLATED) as z:
             for key,value in sorted(entries.items()):
-                info=ZipInfo(key,(2026,12,28,0,0,0))
+                info=ZipInfo(key,(2026,12,29,0,0,0))
                 z.writestr(info,value,compress_type=ZIP_DEFLATED,compresslevel=6)
         with ZipFile(jar) as z:
             if z.testzip() or any(z.read(k)!=v for k,v in entries.items()):raise ValueError('Corrupt output')
@@ -142,6 +142,12 @@ def corners(file,plain):
         n,_,cloth=struct.unpack_from('>iii',data,at);at+=24 if plain else 12
         out+=[(cloth,data[at+32*k:at+32*k+32]) for k in range(n)];at+=36*n
     return out
+def turned(u,v):
+    """Since 2.7.1 a quad begins at its lowest corner (Mesh.fold). The four corners and their order round the quad are the same, so each quad of v is turned to begin where the one of u does. A mirrored or moved quad stays different."""
+    if len(u)!=len(v) or len(u)%4:return v
+    p,q=u.reshape(-1,4,u.shape[1]),v.reshape(-1,4,v.shape[1]);ways=np.stack([np.roll(q,-r,1) for r in range(4)])
+    best=np.abs(ways[...,:5]-p[None,...,:5]).max((2,3)).argmin(0)
+    return ways[best,np.arange(len(p))].reshape(-1,v.shape[1])
 def same_but_shoes(a,b):
     """The gown, the hair, the face and the body are where they always were. Three things may differ: the shoes, because 2.1 stands and walks anew (in a crouch the old JAR has none), and since 2.1.1 the fan and the hand closed round it.
     The new wrists turn the hands by another path, which rounds the last digit differently, so a hundredth of a pixel counts as the same place."""
@@ -150,8 +156,9 @@ def same_but_shoes(a,b):
     far=lambda p,q:np.abs(p[:,:3]-q[:,:3]).max(1)>.01
     if len(a)<len(b):
         # The shoes were put in where the rest starts to match from behind.
-        n=len(a);other=np.where(far(u,v[-n:]))[0];k=other[-1]+1 if len(other) else 0;v=np.concatenate((v[:k],v[k+SHOES:]));cb=np.concatenate((cb[:k],cb[k+SHOES:]))
+        n=len(a);other=np.where(far(u,turned(u,v[-n:])))[0];k=other[-1]+1 if len(other) else 0;v=np.concatenate((v[:k],v[k+SHOES:]));cb=np.concatenate((cb[:k],cb[k+SHOES:]))
     if (ca!=cb).any():return False
+    v=turned(u,v)
     moved=np.where(far(u,v))[0];fan=len(moved)-(SHOES if len(a)==len(b) else 0)
     # Coordinates on the cloth belong to a corner for ever, only a new fan or shoe could change them.
     still=np.ones(len(u),bool);still[moved]=False

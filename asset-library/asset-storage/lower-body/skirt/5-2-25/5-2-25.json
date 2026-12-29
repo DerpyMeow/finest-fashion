@@ -8,7 +8,7 @@
   "form": "day",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 3,
  "panels": [
   {
    "name": "skirt_day",
@@ -33,7 +33,7 @@
    "file": "5-2-25_satin.png",
    "fabric": "s",
    "colors": [
-    [3, "satin", "a9bdd5", "e2ecf7"]
+    [0, "satin", "a9bdd5", "e2ecf7"]
    ]
   },
   {
@@ -41,7 +41,7 @@
    "file": "5-2-25_lace.png",
    "fabric": ".",
    "colors": [
-    [5, "lace", "dbd5c9", "f9f6ec"]
+    [0, "lace", "dbd5c9", "f9f6ec"]
    ]
   }
  ]

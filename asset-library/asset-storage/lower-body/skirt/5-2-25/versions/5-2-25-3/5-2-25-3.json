@@ -1,0 +1,47 @@
+{
+ "id": "5-2-25-3",
+ "name": "Powder Blue Satin Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Porcelain Reverie",
+  "form": "day",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "skirt_day",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 5777,
+   "faces": 5080
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "5-2-25-3_satin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "satin", "a9bdd5", "e2ecf7"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "5-2-25-3_lace.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lace", "dbd5c9", "f9f6ec"]
+   ]
+  }
+ ]
+}

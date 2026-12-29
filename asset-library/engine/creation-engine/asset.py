@@ -122,6 +122,14 @@ def figure(ident,name,spec):
     """Another figure: the body of the one it is made from, carried by its measures. See generators/figures.py."""
     from generators import figures
     a=load(spec['figure']);return Asset(ident,name,[Panel(p.name,p.bone,figures.carried(spec['measures'],p.bone,p.vertices),p.faces,p.cloth,p.alpha,p.motion,p.effect,p.when) for p in a.panels],a.cloths,measures=spec['measures'],traits=spec.get('traits',[]))
+def dented(p,dents):
+    """Cloth of the lower body laid closer to it where a layer above would be pierced. Each dent: direction in degrees (0 is in front, 90 at x>0), height,
+    half width in degrees, half height and depth in pixels. compatibility-engine/layers.py finds them. Front and lining go together, so cloth stays as thick."""
+    if not dents:return p
+    p=np.array(p,float);r=np.hypot(p[:,0],p[:,2]);a=np.degrees(np.arctan2(p[:,0],-p[:,2]));go=np.zeros(len(p))
+    for at,y,wide,high,deep in dents:
+        d=np.hypot(((a-at+180)%360-180)/wide,(p[:,1]-y)/high);k=np.clip(2-d,0,1);go=np.maximum(go,deep*k*k*(3-2*k))
+    k=np.maximum(.2,1-go/np.maximum(r,1e-6));p[:,0]*=k;p[:,2]*=k;return p
 def baked(ident,name,spec):
     """An asset from pieces of a recipe: pieces, materials and profiles as in engine/creation-engine/outfits."""
     if 'figure' in spec:return figure(ident,name,spec)
@@ -140,6 +148,7 @@ def baked(ident,name,spec):
     for t in used:
         x,y=t%side,t//side;fabric=''.join(letters[int((y+(b+.5)/2)*8/side)*8+int((x+(a+.5)/2)*8/side)] for b in(0,1) for a in(0,1)) if len(letters)==64 else letters
         cloths.append(cloth_of(mats[t],sheet[y*s:y*s+s,x*s:x*s+s],fabric,'cells' in spec['materials'][mats[t]]))
+    for n,q,v,t in got:v[:,:3]=dented(v[:,:3],spec.get('dents',{}).get(n,[]))
     seen={}
     for n,q,v,t in got:
         seen[n]=seen.get(n,0)+1;out.append(Panel(n if seen[n]==1 else f'{n}_{seen[n]}',q['bone'],v,q['f'],np.array([used.index(i) for i in np.asarray(t).ravel()]).reshape(np.shape(t)),q['alpha'],q['motion'],q['effect']))

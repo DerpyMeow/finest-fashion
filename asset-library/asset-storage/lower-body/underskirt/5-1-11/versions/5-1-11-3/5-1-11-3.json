@@ -1,0 +1,93 @@
+{
+ "id": "5-1-11-3",
+ "name": "Grand Embroidered Ivory Front",
+ "type": "underskirt",
+ "place": "underskirt",
+ "origin": {
+  "outfit": "Sapphire Aristocrat",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "under_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 748,
+   "faces": 640
+  },
+  {
+   "name": "front_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 6709,
+   "faces": 5448
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "5-1-11-3_velvet.png",
+   "fabric": "s",
+   "colors": [
+    [0, "velvet", "1a3857", "3c668e"]
+   ]
+  },
+  {
+   "name": "panel",
+   "file": "5-1-11-3_panel.png",
+   "fabric": ".",
+   "colors": [
+    [0, "panel", "c9c1b1", "ffffff"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "5-1-11-3_lace.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lace", "d8d4ca", "fefcf5"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-1-11-3_cloths.png",
+   "fabric": "sslm",
+   "colors": [
+    [100, "cloths_1", "dbd6ca", "fbf8ef"],
+    [101, "cloths_2", "2f5a88", "749ec6"],
+    [102, "cloths_3", "1c324d", "2f4966"],
+    [103, "cloths_4", "e8e4d8", "fbfbf9"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-1-11-3_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "trims_1", "b8a16d", "ecdcae"],
+    [101, "trims_2", "dddad4", "ffffff"],
+    [102, "trims_3", "2a5b8e", "99bcdf"],
+    [103, "trims_4", "769fcd", "d0e2f6"]
+   ]
+  }
+ ]
+}

@@ -8,7 +8,7 @@
   "form": "grand",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 3,
  "panels": [
   {
    "name": "under_grand",
@@ -49,7 +49,7 @@
    "file": "5-1-31_inner.png",
    "fabric": "s",
    "colors": [
-    [7, "inner", "211f28", "575364"]
+    [0, "inner", "211f28", "575364"]
    ]
   }
  ]

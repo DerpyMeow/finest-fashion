@@ -1,0 +1,66 @@
+{
+ "id": "5-1-35-2",
+ "name": "Grand Cream Blossom Underskirt",
+ "type": "underskirt",
+ "place": "underskirt",
+ "origin": {
+  "outfit": "Winter Blossom",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "under_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 748,
+   "faces": 640
+  },
+  {
+   "name": "petticoat_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 3421,
+   "faces": 2880
+  }
+ ],
+ "cloths": [
+  {
+   "name": "inner",
+   "file": "5-1-35-2_inner.png",
+   "fabric": "s",
+   "colors": [
+    [0, "inner", "e6dac8", "fefaee"]
+   ]
+  },
+  {
+   "name": "cuts",
+   "file": "5-1-35-2_cuts.png",
+   "fabric": "u...",
+   "colors": [
+    [100, "cuts_1", "e8dfd3", "fcfbf9"],
+    [101, "cuts_2", "dad0c1", "f8f2e9"],
+    [102, "cuts_3", "d9cfc1", "f8f3ea"],
+    [103, "cuts_4", "d9cfc1", "f8f3e9"]
+   ]
+  }
+ ]
+}

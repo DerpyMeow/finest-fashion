@@ -8,7 +8,7 @@
   "form": "day",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 3,
  "panels": [
   {
    "name": "under_day",
@@ -49,7 +49,7 @@
    "file": "5-1-10_velvet.png",
    "fabric": "s",
    "colors": [
-    [4, "velvet", "1a3857", "3c668e"]
+    [0, "velvet", "1a3857", "3c668e"]
    ]
   },
   {
@@ -57,7 +57,7 @@
    "file": "5-1-10_panel.png",
    "fabric": ".",
    "colors": [
-    [6, "panel", "c9c1b1", "ffffff"]
+    [0, "panel", "c9c1b1", "ffffff"]
    ]
   },
   {
@@ -65,7 +65,7 @@
    "file": "5-1-10_lace.png",
    "fabric": ".",
    "colors": [
-    [7, "lace", "d8d4ca", "fefcf5"]
+    [0, "lace", "d8d4ca", "fefcf5"]
    ]
   },
   {
@@ -73,10 +73,10 @@
    "file": "5-1-10_cloths.png",
    "fabric": "sslm",
    "colors": [
-    [100, "cloth", "dbd6cb", "faf7ee"],
-    [101, "cloth", "2f5a88", "719cc4"],
-    [102, "leather", "1c324d", "2f4966"],
-    [103, "plate", "e8e4d8", "fcfbf9"]
+    [100, "cloths_1", "dbd6ca", "fbf8ef"],
+    [101, "cloths_2", "2f5a88", "749ec6"],
+    [102, "cloths_3", "1c324d", "2f4966"],
+    [103, "cloths_4", "e8e4d8", "fbfbf9"]
    ]
   },
   {
@@ -84,10 +84,10 @@
    "file": "5-1-10_trims.png",
    "fabric": "mggs",
    "colors": [
-    [100, "plate", "b8a16d", "ecdcae"],
-    [101, "gem", "dddad4", "ffffff"],
-    [102, "gem", "2a5b8e", "99bcde"],
-    [103, "cloth", "769fcd", "cde0f4"]
+    [100, "trims_1", "b8a16d", "ecdcae"],
+    [101, "trims_2", "dddad4", "ffffff"],
+    [102, "trims_3", "2a5b8e", "99bcdf"],
+    [103, "trims_4", "769fcd", "d0e2f6"]
    ]
   }
  ]

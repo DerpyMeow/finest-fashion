@@ -8,7 +8,7 @@
   "form": "grand",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 3,
  "panels": [
   {
    "name": "under_grand",
@@ -49,7 +49,7 @@
    "file": "5-1-35_inner.png",
    "fabric": "s",
    "colors": [
-    [7, "inner", "e6dac8", "fefaee"]
+    [0, "inner", "e6dac8", "fefaee"]
    ]
   },
   {
@@ -57,10 +57,10 @@
    "file": "5-1-35_cuts.png",
    "fabric": "u...",
    "colors": [
-    [100, "feather", "e8dfd3", "f9f6f2"],
-    [101, "lace", "d9cfc1", "f8f3e9"],
-    [102, "lace", "d9cfc0", "f8f3ea"],
-    [103, "lace", "d9cfc0", "f8f3ea"]
+    [100, "cuts_1", "e8dfd3", "fcfbf9"],
+    [101, "cuts_2", "dad0c1", "f8f2e9"],
+    [102, "cuts_3", "d9cfc1", "f8f3ea"],
+    [103, "cuts_4", "d9cfc1", "f8f3e9"]
    ]
   }
  ]

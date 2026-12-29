@@ -155,13 +155,25 @@ def pinned_stripes(G,c,*a,**k):
     for name,m in flounced(G,c,*a,**k):
         if len(m.vertices)%n==0:m.vertices[:,3]=np.tile(x,len(m.vertices)//n)
         yield name,m
+def joined(sheets,cols,over=14):
+    """A flounce that runs all round. Its gathers are not a whole number of waves, so both ends are led to the outer one of the two and no slit stays
+    behind. Cloth only moves outwards, or the skirt below would come through."""
+    k=ease(np.linspace(0,1,over+1)[1:])[None,:,None]
+    for name,m in sheets:
+        v=m.vertices
+        if len(v)%cols==0:
+            g=v.reshape(-1,cols,8);a,b=g[:,0,:3].copy(),g[:,-1,:3].copy()
+            if np.linalg.norm(a-b,axis=1).max()<1.5:
+                r=lambda p:np.linalg.norm(p[:,[0,2]],axis=1,keepdims=True);to=np.where(r(a)>r(b),a,b);g[:,-over:,:3]+=(to-b)[:,None]*k;g[:,:over,:3]+=(to-a)[:,None]*k[:,::-1]
+                e=unit(g[:,0,5:]+g[:,-1,5:])[:,None];g[:,-over:,5:]=unit(g[:,-over:,5:]*(1-k)+e*k);g[:,:over,5:]=unit(g[:,:over,5:]*(1-k[:,::-1])+e*k[:,::-1])
+        yield name,m
 def petticoat(grand=0,first='woodland'):
     """The inner skirt. Below a closed coat its border shows; under an open one it is finished up to the waist."""
     G=GOWNS[first];c=Cover(G,grand)
-    if first=='woodland':yield from pinned_stripes(G,c,around_hem(20.0,20.3,20.7),3.55,34,-180,180,'inner',None,depth=.40,flare=.42,cols=205,rows=7,seed=5,ends=(0,0),wave=0,base=.56)
+    if first=='woodland':yield from joined(pinned_stripes(G,c,around_hem(20.0,20.3,20.7),3.55,34,-180,180,'inner',None,depth=.40,flare=.42,cols=205,rows=7,seed=5,ends=(0,0),wave=0,base=.56),205)
     elif first=='burgundy':
         # Patterned front with gathers from the waist, plain silk at the sides, one flounce all round.
-        t=np.linspace(0,1,17)[:,None];a=np.linspace(-52,52,65)[None];p=G.surface(a/360,9.75+12.1*t,.05+.22*pleat(TAU*7*(a/104+.5))*t**.7,grand);yield from patterned(p,'inner',7.0,None,0);c.add(p);yield from flounced(G,c,21.1,2.55,30,-180,180,'jet',None,depth=.36,flare=.42,cols=181,rows=6,seed=6,ends=(0,0),wave=0,base=.54)
+        t=np.linspace(0,1,17)[:,None];a=np.linspace(-52,52,65)[None];p=G.surface(a/360,9.75+12.1*t,.05+.22*pleat(TAU*7*(a/104+.5))*t**.7,grand);yield from patterned(p,'inner',7.0,None,0);c.add(p);yield from joined(flounced(G,c,21.1,2.55,30,-180,180,'jet',None,depth=.36,flare=.42,cols=181,rows=6,seed=6,ends=(0,0),wave=0,base=.54),181)
     elif first=='sovereign':yield from pleated(G,c,'inner',9.75,23.55,20,-62,62,.24,.08,seed=2,base=.54,rows=8);yield from flounced(G,c,21.9,1.75,30,-180,180,'inner',None,depth=.20,flare=.10,cols=161,rows=5,seed=7,ends=(0,0),wave=0,base=.50)
     elif first=='frost':
         yield from pleated(G,c,'inner',9.75,20.2,16,-50,50,.22,.08,seed=3,base=.60,rows=7);yield from pleated(G,c,'inner',around_hem(18.6,18.8,19.4),23.55,56,-180,180,.40,.42,seed=4,base=.60,rows=6)

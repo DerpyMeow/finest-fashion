@@ -1,0 +1,63 @@
+{
+ "id": "5-1-33-3",
+ "name": "Grand Pale Blue Pleated Underskirt",
+ "type": "underskirt",
+ "place": "underskirt",
+ "origin": {
+  "outfit": "Sapphire Frost",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "under_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 748,
+   "faces": 640
+  },
+  {
+   "name": "petticoat_grand",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.620000005,
+    "stiffness": 0.25,
+    "drag": 0.660000026,
+    "flex": 0.620000005,
+    "flutter": 0.159999996,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 3937,
+   "faces": 3320
+  }
+ ],
+ "cloths": [
+  {
+   "name": "inner",
+   "file": "5-1-33-3_inner.png",
+   "fabric": "s",
+   "colors": [
+    [0, "inner", "7a97bf", "b9cde7"]
+   ]
+  },
+  {
+   "name": "embroidery",
+   "file": "5-1-33-3_embroidery.png",
+   "fabric": ".",
+   "colors": [
+    [0, "embroidery", "8898b3", "dce8f8"]
+   ]
+  }
+ ]
+}

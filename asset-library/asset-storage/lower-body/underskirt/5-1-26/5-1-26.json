@@ -8,7 +8,7 @@
   "form": "day",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 5,
  "panels": [
   {
    "name": "under_day",
@@ -49,7 +49,7 @@
    "file": "5-1-26_inner.png",
    "fabric": "s",
    "colors": [
-    [6, "inner", "9e6c43", "dbac81"]
+    [0, "inner", "9e6c43", "dbac81"]
    ]
   }
  ]

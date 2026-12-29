@@ -80,9 +80,10 @@ def opening(y):return np.interp(y,[9.7,12,16,20,23.8],[17,22,27,31,33])
 def under(grand=0):yield from G.under('white',grand,.52)
 def front(grand=0):
     """Pressed ivory skirt between the green panels, with a pointed lace panel and two gathered rows at the floor."""
+    # The rows lie flat towards their ends, where the green panels and the gold hem close over them.
     c=Cover(G,grand);yield from pleated(G,c,'white',9.75,23.5,22,-40,40,.20,.10,seed=1,base=.70,rows=9)
-    yield from flounced(G,c,21.4,2.15,13,-39,39,'white',None,depth=.30,flare=.35,cols=79,rows=5,seed=2,base=.66,ends=(0,0));yield from flounced(G,c,[(-39,19.7),(0,20.0),(39,19.7)],1.85,12,-39,39,'white',None,depth=.28,flare=.32,cols=73,rows=5,seed=3,base=.68,ends=(0,0))
-    yield from lacetier(G,c,[(-37,17.0),(0,18.2),(37,17.0)],[(-37,2.9),(-22,3.1),(-10,3.6),(0,4.5),(10,3.6),(22,3.1),(37,2.9)],7,-37,37,'lace',7.,'white',depth=.22,flare=.30,cols=61,rows=9,seed=4,ends=(0,0))
+    yield from flounced(G,c,21.4,2.15,13,-36,36,'white',None,depth=.30,flare=.35,cols=79,rows=5,seed=2,base=.66,ends=(.16,.16));yield from flounced(G,c,[(-36,19.7),(0,20.0),(36,19.7)],1.85,12,-36,36,'white',None,depth=.28,flare=.32,cols=73,rows=5,seed=3,base=.68,ends=(.16,.16))
+    yield from lacetier(G,c,[(-37,17.0),(0,18.2),(37,17.0)],[(-37,2.9),(-22,3.1),(-10,3.6),(0,4.5),(10,3.6),(22,3.1),(37,2.9)],7,-37,37,'lace',7.,'white',depth=.22,flare=.30,cols=61,rows=9,seed=4,ends=(.16,.16))
 def panelsheet(grand,_c={}):
     if grand not in _c:
         lo=lambda t:opening(9.75+12.2*t);hi=lambda t:360-opening(9.75+12.2*t);p,_=G.fall(lo,hi,9.72,21.6,17,.60,.55,175,16,11,grand,(0,0),.30,.55,.10,rise=.5);d=abs((np.degrees(np.arctan2(p[...,0],-p[...,2]))+180)%360-180);lie=np.linspace(0,1,16)[:,None];p=shift(p,np.maximum(0,.98*ease(np.minimum(1,lie/.25))*(1-ease((d-46)/14))-G.land(p,grand)));_c[grand]=p

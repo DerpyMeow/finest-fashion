@@ -8,7 +8,7 @@
   "form": "grand",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 5,
  "panels": [
   {
    "name": "under_grand",
@@ -49,7 +49,7 @@
    "file": "5-1-29_inner.png",
    "fabric": "t",
    "colors": [
-    [7, "inner", "3e2430", "977173"]
+    [0, "inner", "3e2430", "977173"]
    ]
   },
   {
@@ -57,10 +57,10 @@
    "file": "5-1-29_cloths.png",
    "fabric": "lsss",
    "colors": [
-    [100, "leather", "1e191e", "302a31"],
-    [101, "cloth", "815345", "b68673"],
-    [102, "cloth", "1e151c", "483b46"],
-    [103, "cloth", "531b34", "8d4b69"]
+    [100, "cloths_1", "1e191e", "302a31"],
+    [101, "cloths_2", "815445", "b88875"],
+    [102, "cloths_3", "1e151c", "4a3c48"],
+    [103, "cloths_4", "531c34", "8f4d6a"]
    ]
   }
  ]

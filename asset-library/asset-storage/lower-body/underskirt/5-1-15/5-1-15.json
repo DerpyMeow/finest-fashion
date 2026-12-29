@@ -8,7 +8,7 @@
   "form": "grand",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "under_grand",
@@ -49,7 +49,7 @@
    "file": "5-1-15_blush.png",
    "fabric": "s",
    "colors": [
-    [5, "blush", "e2bbc3", "fbe3e7"]
+    [0, "blush", "e2bbc3", "fbe3e7"]
    ]
   },
   {
@@ -57,7 +57,7 @@
    "file": "5-1-15_vine.png",
    "fabric": "s",
    "colors": [
-    [7, "vine", "cdacb4", "fff3f1"]
+    [0, "vine", "cdacb4", "fff3f1"]
    ]
   }
  ]

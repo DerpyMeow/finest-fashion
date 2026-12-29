@@ -1,6 +1,7 @@
 # Before calling a release complete
 
 - [ ] `asset.py check` and `compat.py` for every changed asset, `library_check.py` for the whole library, `preset.py check`. Look at every reported combination with `look_at.py`. Check that no garment replacement disappears on the opposite switch setting.
+- [ ] After a change to a skirt, front or drape: `asset-library/engine/compatibility-engine/layers.py OUTFIT`. It names the places where a lower layer comes through the one above.
 - [ ] Run source/build.py. For shared infrastructure run asset-library/engine/other-engine/wardrobe.py test as well. See other/validation for the original results. Use asset-library/engine/creation-engine/component_index.py --golden only for the original four generated looks where exact equality is expected.
 - [ ] Inspect changed JAR entries. Compare panels, material tiles and flag values as needed. Check that fixtures such as net/minecraft classes never ship. Verify one current installable JAR in latest-jar.
 - [ ] In Minecraft go through all twenty-six outfits with J and back with K, and take the outfit off in the salon. For each affected outfit inspect front, side, back, rear three-quarter, crown and underside. Use identical camera settings before and after.

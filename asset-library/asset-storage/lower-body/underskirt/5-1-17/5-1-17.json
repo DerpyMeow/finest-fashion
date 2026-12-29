@@ -8,7 +8,7 @@
   "form": "grand",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "under_grand",
@@ -33,7 +33,7 @@
    "file": "5-1-17_satin.png",
    "fabric": "s",
    "colors": [
-    [3, "satin", "a9bdd5", "e2ecf7"]
+    [0, "satin", "a9bdd5", "e2ecf7"]
    ]
   }
  ]

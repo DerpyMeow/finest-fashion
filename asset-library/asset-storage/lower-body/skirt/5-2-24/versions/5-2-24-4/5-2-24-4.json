@@ -1,0 +1,66 @@
+{
+ "id": "5-2-24-4",
+ "name": "Grand Pink-Lined Ball Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "origin": {
+  "outfit": "Rosé Empress",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "overskirt_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 6119,
+   "faces": 5374
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "5-2-24-4_satin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "satin", "e9e0db", "fffcf8"]
+   ]
+  },
+  {
+   "name": "blush",
+   "file": "5-2-24-4_blush.png",
+   "fabric": "s",
+   "colors": [
+    [0, "blush", "e2bbc3", "fbe3e7"]
+   ]
+  },
+  {
+   "name": "vine",
+   "file": "5-2-24-4_vine.png",
+   "fabric": "s",
+   "colors": [
+    [0, "vine", "cdacb4", "fff3f1"]
+   ]
+  },
+  {
+   "name": "cuts",
+   "file": "5-2-24-4_cuts.png",
+   "fabric": ".lll",
+   "colors": [
+    [100, "cuts_1", "d7aeb8", "fff0ee"],
+    [101, "cuts_2", "e1dad5", "fffbf5"],
+    [102, "cuts_3", "e1dad5", "fffbf5"],
+    [103, "cuts_4", "e1dad5", "fffbf5"]
+   ]
+  }
+ ]
+}

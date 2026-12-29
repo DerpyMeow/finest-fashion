@@ -1,0 +1,82 @@
+{
+ "id": "5-3-14-3",
+ "name": "Grand Nocturne Flounces and Train",
+ "type": "overskirt",
+ "place": "overskirt",
+ "origin": {
+  "outfit": "Nocturne Brocade",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "flounces_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 7168,
+   "faces": 6160
+  },
+  {
+   "name": "train_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 4461,
+   "faces": 3976
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "5-3-14-3_satin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "satin", "262732", "727589"]
+   ]
+  },
+  {
+   "name": "damask",
+   "file": "5-3-14-3_damask.png",
+   "fabric": "t",
+   "colors": [
+    [0, "damask", "393940", "adadb6"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "5-3-14-3_lace.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lace", "212128", "585863"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-14-3_trims.png",
+   "fabric": "mg..",
+   "colors": [
+    [100, "trims_1", "8c8d97", "d6d7de"],
+    [101, "trims_2", "14141a", "6d6e7e"],
+    [102, "trims_3", "252a2d", "525260"],
+    [103, "trims_4", "252a2c", "51515f"]
+   ]
+  }
+ ]
+}

@@ -3096,19 +3096,27 @@
   },
   "5-1-10": {
    "name": "Embroidered Ivory Front",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "sapphire",
    "form": "day",
-   "presets": ["Sapphire Aristocrat"]
+   "presets": ["Sapphire Aristocrat"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-11": {
    "name": "Grand Embroidered Ivory Front",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "sapphire",
    "form": "grand",
-   "presets": ["Sapphire Aristocrat"]
+   "presets": ["Sapphire Aristocrat"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-12": {
    "name": "Ivory Porcelain Underskirt",
@@ -3128,19 +3136,25 @@
   },
   "5-1-14": {
    "name": "Rosé Embroidered Front",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosempress",
    "form": "day",
-   "presets": ["Rosé Empress"]
+   "presets": ["Rosé Empress"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-15": {
    "name": "Grand Rosé Embroidered Front",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosempress",
    "form": "grand",
-   "presets": ["Rosé Empress"]
+   "presets": ["Rosé Empress"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-16": {
    "name": "Reverie Lace Underskirt",
@@ -3152,11 +3166,14 @@
   },
   "5-1-17": {
    "name": "Grand Reverie Lace Underskirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "reverie",
    "form": "grand",
-   "presets": ["Porcelain Reverie"]
+   "presets": ["Porcelain Reverie"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-18": {
    "name": "Rosarium Black Underskirt",
@@ -3168,11 +3185,14 @@
   },
   "5-1-19": {
    "name": "Grand Rosarium Black Underskirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosarium",
    "form": "grand",
-   "presets": ["Midnight Rosarium"]
+   "presets": ["Midnight Rosarium"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere"
+   }
   },
   "5-1-20": {
    "name": "Nocturne Black Underskirt",
@@ -3192,19 +3212,27 @@
   },
   "5-1-22": {
    "name": "Pleated Ivory Estate Front",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "verdant",
    "form": "day",
-   "presets": ["Verdant Estate"]
+   "presets": ["Verdant Estate"],
+   "history": {
+    "2": "2026-12-29: The white rows end flat under the green panels instead of coming through the gold hem",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-23": {
    "name": "Grand Pleated Ivory Estate Front",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "verdant",
    "form": "grand",
-   "presets": ["Verdant Estate"]
+   "presets": ["Verdant Estate"],
+   "history": {
+    "2": "2026-12-29: The white rows end flat under the green panels instead of coming through the gold hem",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-24": {
    "name": "Antique Lace Underskirt",
@@ -3224,83 +3252,129 @@
   },
   "5-1-26": {
    "name": "Pinstriped Underskirt",
-   "version": 1,
+   "version": 5,
    "status": "approved",
    "source": "woodland",
    "form": "day",
-   "presets": ["Woodland Heiress"]
+   "presets": ["Woodland Heiress"],
+   "history": {
+    "2": "2026-12-29: Closed behind: the last gathers of the flounce are led to the first",
+    "3": "2026-12-29: Closed behind without drawing cloth inwards",
+    "4": "2026-12-29: Lies under the layer above it everywhere",
+    "5": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-27": {
    "name": "Grand Pinstriped Underskirt",
-   "version": 1,
+   "version": 5,
    "status": "approved",
    "source": "woodland",
    "form": "grand",
-   "presets": ["Woodland Heiress"]
+   "presets": ["Woodland Heiress"],
+   "history": {
+    "2": "2026-12-29: Closed behind: the last gathers of the flounce are led to the first",
+    "3": "2026-12-29: Closed behind without drawing cloth inwards",
+    "4": "2026-12-29: Lies under the layer above it everywhere",
+    "5": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-28": {
    "name": "Patterned Burgundy Underskirt",
-   "version": 1,
+   "version": 5,
    "status": "approved",
    "source": "burgundy",
    "form": "day",
-   "presets": ["Imperial Burgundy"]
+   "presets": ["Imperial Burgundy"],
+   "history": {
+    "2": "2026-12-29: Closed behind: the last gathers of the flounce are led to the first",
+    "3": "2026-12-29: Closed behind without drawing cloth inwards",
+    "4": "2026-12-29: Lies under the layer above it everywhere",
+    "5": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-29": {
    "name": "Grand Patterned Burgundy Underskirt",
-   "version": 1,
+   "version": 5,
    "status": "approved",
    "source": "burgundy",
    "form": "grand",
-   "presets": ["Imperial Burgundy"]
+   "presets": ["Imperial Burgundy"],
+   "history": {
+    "2": "2026-12-29: Closed behind: the last gathers of the flounce are led to the first",
+    "3": "2026-12-29: Closed behind without drawing cloth inwards",
+    "4": "2026-12-29: Lies under the layer above it everywhere",
+    "5": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-30": {
    "name": "Sovereign Dark Underskirt",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "sovereign",
    "form": "day",
-   "presets": ["Winter Sovereign"]
+   "presets": ["Winter Sovereign"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-31": {
    "name": "Grand Sovereign Dark Underskirt",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "sovereign",
    "form": "grand",
-   "presets": ["Winter Sovereign"]
+   "presets": ["Winter Sovereign"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-32": {
    "name": "Pale Blue Pleated Underskirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "frost",
    "form": "day",
-   "presets": ["Sapphire Frost"]
+   "presets": ["Sapphire Frost"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere"
+   }
   },
   "5-1-33": {
    "name": "Grand Pale Blue Pleated Underskirt",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "frost",
    "form": "grand",
-   "presets": ["Sapphire Frost"]
+   "presets": ["Sapphire Frost"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-34": {
    "name": "Cream Blossom Underskirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "blossom",
    "form": "day",
-   "presets": ["Winter Blossom"]
+   "presets": ["Winter Blossom"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere"
+   }
   },
   "5-1-35": {
    "name": "Grand Cream Blossom Underskirt",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "blossom",
    "form": "grand",
-   "presets": ["Winter Blossom"]
+   "presets": ["Winter Blossom"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-1-36": {
    "name": "Ivory Promenade Underskirt",
@@ -3530,115 +3604,166 @@
   },
   "5-2-21": {
    "name": "Plain Ivory Long Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "porcelain",
    "form": "day",
-   "presets": ["Porcelain Duchess"]
+   "presets": ["Porcelain Duchess"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-2-22": {
    "name": "Grand Plain Ivory Long Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "porcelain",
    "form": "grand",
-   "presets": ["Porcelain Duchess"]
+   "presets": ["Porcelain Duchess"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-2-23": {
    "name": "Pink-Lined Ball Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosempress",
    "form": "day",
-   "presets": ["Rosé Empress"]
+   "presets": ["Rosé Empress"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-2-24": {
    "name": "Grand Pink-Lined Ball Skirt",
-   "version": 1,
+   "version": 4,
    "status": "approved",
    "source": "rosempress",
    "form": "grand",
-   "presets": ["Rosé Empress"]
+   "presets": ["Rosé Empress"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes",
+    "3": "2026-12-29: The dent behind is shallower, so the lining of the drape stays out of sight",
+    "4": "2026-12-29: A narrower dent under the edge of the drape, so its lining stays out of sight"
+   }
   },
   "5-2-25": {
    "name": "Powder Blue Satin Skirt",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "reverie",
    "form": "day",
-   "presets": ["Porcelain Reverie"]
+   "presets": ["Porcelain Reverie"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-2-26": {
    "name": "Grand Powder Blue Satin Skirt",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "reverie",
    "form": "grand",
-   "presets": ["Porcelain Reverie"]
+   "presets": ["Porcelain Reverie"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-2-27": {
    "name": "Black Ruffled Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosarium",
    "form": "day",
-   "presets": ["Midnight Rosarium"]
+   "presets": ["Midnight Rosarium"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere"
+   }
   },
   "5-2-28": {
    "name": "Grand Black Ruffled Skirt",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "rosarium",
    "form": "grand",
-   "presets": ["Midnight Rosarium"]
+   "presets": ["Midnight Rosarium"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-2-29": {
    "name": "Pleated Damask Skirt",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "nocturne",
    "form": "day",
-   "presets": ["Nocturne Brocade"]
+   "presets": ["Nocturne Brocade"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-2-30": {
    "name": "Grand Pleated Damask Skirt",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "nocturne",
    "form": "grand",
-   "presets": ["Nocturne Brocade"]
+   "presets": ["Nocturne Brocade"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-2-31": {
    "name": "Verdant Estate Skirt",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "verdant",
    "form": "day",
-   "presets": ["Verdant Estate"]
+   "presets": ["Verdant Estate"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-2-32": {
    "name": "Grand Verdant Estate Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "verdant",
    "form": "grand",
-   "presets": ["Verdant Estate"]
+   "presets": ["Verdant Estate"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere"
+   }
   },
   "5-2-33": {
    "name": "Blue-Black Panelled Skirt",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "mourning",
    "form": "day",
-   "presets": ["Rosewood Mourning"]
+   "presets": ["Rosewood Mourning"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-2-34": {
    "name": "Grand Blue-Black Panelled Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "mourning",
    "form": "grand",
-   "presets": ["Rosewood Mourning"]
+   "presets": ["Rosewood Mourning"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere"
+   }
   },
   "5-2-35": {
    "name": "Olive Wool Coat Skirt",
@@ -3977,35 +4102,49 @@
   },
   "5-3-11": {
    "name": "Deep Teal Train",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosarium",
    "form": "day",
-   "presets": ["Midnight Rosarium"]
+   "presets": ["Midnight Rosarium"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-3-12": {
    "name": "Grand Deep Teal Train",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosarium",
    "form": "grand",
-   "presets": ["Midnight Rosarium"]
+   "presets": ["Midnight Rosarium"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-3-13": {
    "name": "Nocturne Flounces and Train",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "nocturne",
    "form": "day",
-   "presets": ["Nocturne Brocade"]
+   "presets": ["Nocturne Brocade"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-3-14": {
    "name": "Grand Nocturne Flounces and Train",
-   "version": 1,
+   "version": 3,
    "status": "approved",
    "source": "nocturne",
    "form": "grand",
-   "presets": ["Nocturne Brocade"]
+   "presets": ["Nocturne Brocade"],
+   "history": {
+    "2": "2026-12-29: Lies under the layer above it everywhere",
+    "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+   }
   },
   "5-3-15": {
    "name": "Green Country Overskirt",
