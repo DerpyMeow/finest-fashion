@@ -56,6 +56,13 @@ public final class Look {
     /** Outfit whose way of moving she borrows. null: that of the preset. */
     String carriage;
     String moves(){return carriage==null?base:carriage;}
+    /** The figure she was given by hand, as the identity of its asset. null: the one that suits the outfit. */
+    String shape;
+    /** The figure that wears this look. A preset has its own. Where a short skirt meets the first figure, the one with longer legs takes its place. */
+    String figure(){
+        if(shape!=null)return shape;var own=Catalog.asset(base,"body",false,false,1);String id=own==null?Catalog.CLASSIC:own.id();
+        if(id.equals(Catalog.CLASSIC)){String legs=Catalog.legged(source("skirt"));if(legs!=null)return legs;}return id;
+    }
     /** Whether real equipment shows, and what the visor does. */
     boolean armor=true;int visor;
     /** Measure to Fit: every worn piece is fitted to all the others, not only new ones to their neighbours. */
@@ -66,7 +73,7 @@ public final class Look {
     static Look preset(String id){Look l=new Look();l.base=id;Catalog.Card c=Catalog.card(id);l.name=c.title();l.state=c.defaults();return l;}
     boolean custom(){return !id.isEmpty();}
     /** Whether any component differs from the preset. Otherwise the original drawing path is used. */
-    boolean altered(){return !pieces.isEmpty()||mood!=0||measured;}
+    boolean altered(){return !pieces.isEmpty()||mood!=0||measured||shape!=null;}
     Piece piece(String slot){return pieces.get(slot);}
     Piece edit(String slot){return pieces.computeIfAbsent(slot,s->new Piece());}
     void tidy(){pieces.values().removeIf(Piece::plain);}
@@ -94,7 +101,7 @@ public final class Look {
         o.addProperty("name",name);o.addProperty("base",base);o.addProperty("switches",state);
         if(pose!=0)o.addProperty("fan_pose",pose);
         if(idle!=0)o.addProperty("idle",IDLES[idle]);if(walk!=0)o.addProperty("walk",WALKS[walk]);if(sprint!=0)o.addProperty("sprint",SPRINTS[sprint]);
-        if(ride!=0)o.addProperty("ride",RIDES[ride]);if(carriage!=null)o.addProperty("carriage",carriage);if(mood!=0)o.addProperty("expression",MOODS[mood]);
+        if(ride!=0)o.addProperty("ride",RIDES[ride]);if(carriage!=null)o.addProperty("carriage",carriage);if(shape!=null)o.addProperty("figure",shape);if(mood!=0)o.addProperty("expression",MOODS[mood]);
         if(measured)o.addProperty("measured",true);if(!armor)o.addProperty("armor",false);if(visor!=0)o.addProperty("visor",VISORS[visor]);
         if(carry!=0||arm!=0||strap!=1||strike){
             var b=new JsonObject();if(carry!=0)b.addProperty("carry",CARRIES[carry]);if(arm!=0)b.addProperty("arm",ARMS[arm]);if(strap!=1)b.addProperty("strap",round(strap));if(strike)b.addProperty("strike",true);o.add("bag",b);
@@ -158,6 +165,8 @@ public final class Look {
             // The switches of another gown mean other pieces. How wide the skirt is and the open fan stay.
             if(rest!=null)l.state=Catalog.card(l.base).defaults()&~(GRAND|FAN)|l.state&(GRAND|FAN);
             l.idle=choice(o,"idle",IDLES);l.walk=choice(o,"walk",WALKS);l.sprint=choice(o,"sprint",SPRINTS);l.mood=choice(o,"expression",MOODS);l.ride=choice(o,"ride",RIDES);String like=word(o,"carriage",null);if(Catalog.retired(like)!=null)like=Catalog.retired(like).heirs().get(0);if(like!=null&&Catalog.known(like)&&!like.equals(l.base))l.carriage=like;
+            // Looks saved before 2.6 name no figure and keep the one of their outfit.
+            String form=string(o,"figure","");if(Catalog.figures().containsKey(form))l.shape=form;else if(!form.isEmpty())notes.add("Unknown figure "+clean(form,24));
             l.armor=!o.has("armor")||!o.get("armor").isJsonPrimitive()||o.get("armor").getAsBoolean();l.visor=choice(o,"visor",VISORS);l.measured=yes(o,"measured");
             if(o.has("bag")&&o.get("bag").isJsonObject()){var b=o.getAsJsonObject("bag");l.carry=choice(b,"carry",CARRIES);l.arm=choice(b,"arm",ARMS);l.strike=yes(b,"strike");if(b.has("strap")&&b.get("strap").isJsonPrimitive())l.strap=limit(b.get("strap").getAsFloat(),.7f,1.4f,1);}
             if(o.has("parasol")&&o.get("parasol").isJsonObject()){var u=o.getAsJsonObject("parasol");l.shade=choice(u,"carry",SHADES);l.grasp=choice(u,"hand",ARMS);}

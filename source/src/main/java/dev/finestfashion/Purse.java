@@ -194,7 +194,7 @@ final class Purse {
     /** How far the knees of the slender figure come up before her in a crouch, from 0 to 1. */
     private static float knees(Gait g){return g.sunk/2.1f*min(1,g.build.up/2);}
     /** What a lap lies higher under several layers, and with a waist that sits higher. */
-    private static float lap(Gait g,Avatar v){return g.chair*Gait.Shape.of(v).crest+1.40f*g.build.up*max(g.chair,max(g.side,g.ride));}
+    private static float lap(Gait g,Avatar v){return g.chair*Gait.Shape.of(v).crest+Gait.THIGH*g.build.up*max(g.chair,max(g.side,g.ride));}
     /** Under the arm: distance of the middle from the body, height of the upper edge, how much further out the lower edge is. */
     private static float[] beside(Kind k,Look l,Contour body){
         float top=body.shoulder(4.3f),y=max(4.4f,min(12.5f,top+6.9f*l.strap)),r=body.radius(1.55f,y,y+1.6f),low=max(r,body.radius(1.55f,y+k.high-1.4f,y+k.high));return new float[]{r+.5f*k.deep+.10f,y,low-r};

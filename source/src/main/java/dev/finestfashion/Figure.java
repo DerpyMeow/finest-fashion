@@ -48,8 +48,8 @@ final class Figure {
         try{
             pose(m,at,Math.min(1,stride),time);
             s.m_252880_(0,oldHeight+(height-oldHeight)*partial-(avatar.actor.crouching?.125f:0)+(stand?Timber.RISE*.9375f/16:0),0);s.m_252781_(Axis.f_252436_.m_252977_(180-(oldYaw+(yaw-oldYaw)*partial)));s.m_85841_(-.9375f,-.9375f,.9375f);s.m_252880_(0,-1.501f,0);
-            frame.set(s.m_85850_().m_252922_());
             if(stand)Timber.pedestal(s.m_85850_(),b,light);
+            Gait.grow(s,avatar);frame.set(s.m_85850_().m_252922_());
             Avatar before=Avatar.at;avatar.load();
             try{d.show(s,b,light,avatar.actor,at,Math.min(1,stride),partial,time);}finally{before.load();}
             if(show!=null&&avatar.palms!=null)Vitrine.items(show,avatar.palms,avatar.look,s,b,light,0);

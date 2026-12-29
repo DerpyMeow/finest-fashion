@@ -13,16 +13,18 @@ import org.lwjgl.system.*;
  */
 final class Quill {
     private Quill(){}
-    static final int PLAIN=0,BOLD=1,ITALIC=2;
+    static final int PLAIN=0,BOLD=1,ITALIC=2,HAND=3;
+    /** Written by hand, for large headings only. Without one of these the italic takes its place. */
+    private static final String[] HANDS={"C:/Windows/Fonts/Inkfree.ttf","C:/Windows/Fonts/segoepr.ttf","/System/Library/Fonts/Supplemental/Bradley Hand Bold.ttf","/usr/share/fonts/truetype/dancingscript/DancingScript-Regular.ttf"};
     private static final String[][][] KNOWN={
         {{"C:/Windows/Fonts/pala.ttf","C:/Windows/Fonts/palab.ttf","C:/Windows/Fonts/palai.ttf"},{"C:/Windows/Fonts/georgia.ttf","C:/Windows/Fonts/georgiab.ttf","C:/Windows/Fonts/georgiai.ttf"},{"C:/Windows/Fonts/times.ttf","C:/Windows/Fonts/timesbd.ttf","C:/Windows/Fonts/timesi.ttf"}},
         {{"/System/Library/Fonts/Supplemental/Georgia.ttf","/System/Library/Fonts/Supplemental/Georgia Bold.ttf","/System/Library/Fonts/Supplemental/Georgia Italic.ttf"},{"/Library/Fonts/Georgia.ttf","/Library/Fonts/Georgia Bold.ttf","/Library/Fonts/Georgia Italic.ttf"}},
         {{"/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf","/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf","/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf"},
          {"/usr/share/fonts/liberation-serif/LiberationSerif-Regular.ttf","/usr/share/fonts/liberation-serif/LiberationSerif-Bold.ttf","/usr/share/fonts/liberation-serif/LiberationSerif-Italic.ttf"},
          {"/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf","/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf","/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf"},{"/usr/share/fonts/TTF/DejaVuSerif.ttf","/usr/share/fonts/TTF/DejaVuSerif-Bold.ttf","/usr/share/fonts/TTF/DejaVuSerif-Italic.ttf"}}};
-    private static final STBTTFontinfo[] faces=new STBTTFontinfo[3];
+    private static final STBTTFontinfo[] faces=new STBTTFontinfo[4];
     /** The library reads from these while a face is in use. */
-    private static final ByteBuffer[] files=new ByteBuffer[3];
+    private static final ByteBuffer[] files=new ByteBuffer[4];
     private static boolean tried;
     record Glyph(float u0,float v0,float u1,float v1,int x,int y,int w,int h){}
     private static final Map<Long,Glyph> glyphs=new HashMap<>();
@@ -37,6 +39,7 @@ final class Quill {
                 for(int i=0;i<3;i++)faces[i]=read(i,family[i]);
                 if(faces[0]!=null)break search;
             }
+            for(String h:HANDS)if(faces[0]!=null&&faces[HAND]==null&&Files.isRegularFile(Path.of(h)))faces[HAND]=read(HAND,h);
         }
         return faces[0]!=null;
     }
@@ -48,6 +51,11 @@ final class Quill {
         }catch(Exception|LinkageError e){return null;}
     }
     private static STBTTFontinfo face(int style){return faces[style]==null?faces[0]:faces[style];}
+    /** The style in which these letters can be written: the hand only knows the usual ones. */
+    static int suit(String s,int style){
+        if(style!=HAND)return style;if(!ready()||faces[HAND]==null)return ITALIC;
+        for(int i=0;i<s.length();){int c=s.codePointAt(i);i+=Character.charCount(c);if(c!=' '&&STBTruetype.stbtt_FindGlyphIndex(faces[HAND],c)==0)return ITALIC;}return HAND;
+    }
     /** Whether the face has all these letters. */
     static boolean knows(String s){
         if(!ready())return false;

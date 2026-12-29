@@ -105,9 +105,11 @@ final class Fit {
         private final float[] mid=new float[28];
         /** The upper body leans in a run, and in a crouch the hips swing far back. The axis follows, one value for each pixel from -1 down. */
         private float axis(float y){float f=Math.max(0,Math.min(25.99f,y+1));int i=(int)f;f-=i;return mid[i]*(1-f)+mid[i+1]*f;}
-        void begin(float lean,float tilt){cloth.clear();push.clear();any=false;reach=9;for(int i=0;i<28;i++){float y=i-1;mid[i]=(y>=12?0:-lean*(12-y)/12)-(y<Gait.HIP?(Gait.HIP-y)*tilt:0);}}
+        void begin(float lean,float tilt){cloth.clear();push.clear();any=false;reach=9;front=5.5f;for(int i=0;i<28;i++){float y=i-1;mid[i]=(y>=12?0:-lean*(12-y)/12)-(y<Gait.HIP?(Gait.HIP-y)*tilt:0);}}
         /** How deep a point may lie inside and still belong to the hair behind. */
-        private float reach;
+        private float reach,front;
+        /** On higher hips a seated gown stands higher against the hair. Then hair that starts deep inside still comes out, and what lies too deep is let go little by little. */
+        void seated(float up){if(up>0){reach+=1.7f*up;front+=1.7f*up;}}
         void crouch(){Arrays.fill(mid,99);reach=14;}
         /** In a crouch the front of the clothes tells where the body is. */
         void front(float[] d,int points){for(int j=0;j<points*6;j+=6){float x=d[j]*16;if(x>1.8f||x<-1.8f)continue;int i=Math.round(d[j+1]*16+1);if(i<0||i>27)continue;float z=d[j+2]*16;for(int k=Math.max(0,i-1);k<Math.min(28,i+2);k++)if(z<mid[k])mid[k]=z;}}
@@ -123,8 +125,8 @@ final class Fit {
                 float y=d[j+1]*16;if(y<.6f||y>25.8f)continue;
                 float x=d[j]*16,z=d[j+2]*16-axis(y),r=(float)Math.sqrt(x*x+z*z),t=push.turn(x,z),need=cloth.at(t,y);
                 // Points far inside the body are roots or the far side of a lock that lies in front.
-                if(need<=0||r>=need+GAP||r<need-(z>-1?reach:5.5f))continue;
-                float k=need+GAP-r;push.most(x,y,z,k*ease((y-.6f)/2.6f));any=true;
+                if(need<=0||r>=need+GAP||r<need-(z>-1?reach:front))continue;
+                float k=need+GAP-r;if(front>5.5f)k*=Math.min(1,(r-need+(z>-1?reach:front))/2.5f);push.most(x,y,z,k*ease((y-.6f)/2.6f));any=true;
             }
             return any;
         }

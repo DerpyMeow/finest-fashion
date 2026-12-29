@@ -8,6 +8,7 @@ public class PoseStack{
  public void m_85836_(){depth++;if(real){below.push(p);Pose q=new Pose();q.a=new org.joml.Matrix4f(p.a);q.b=new org.joml.Matrix3f(p.b);p=q;}}
  public void m_85849_(){depth--;if(real)p=below.pop();}
  public void m_252880_(float x,float y,float z){if(real)p.a.move(x,y,z);}
+ public void m_85841_(float x,float y,float z){if(real)p.a.scale(x,y,z);}
  public float lastAngle;
  public void m_252781_(org.joml.Quaternionf q){lastAngle=q.angle;if(real){p.a.turn(q);p.b.turn(q);}}
 }

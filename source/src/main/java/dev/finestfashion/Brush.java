@@ -66,7 +66,7 @@ final class Brush {
     private void quad(float x0,float y0,float x1,float y1,float u0,float v0,float u1,float v1,int c){corner(x0,y0,u0,v0,c);corner(x0,y1,u0,v1,c);corner(x1,y1,u1,v1,c);corner(x1,y0,u1,v0,c);}
 
     // ------------------------------------------------------------------ in units
-    static final int WHITE=0xffffffff,INK=0xff46301f,SOFT=0xff86684a,ROSE=0xffa85c5f,GOLD=0xff9a7032,CREAM=0xfffdf4e3;
+    static final int WHITE=0xffffffff,INK=0xff4b250d,SOFT=0xff653f1f,ACCENT=0xff7a3410,GOLD=0xff84590a,CREAM=0xfffdf1dc;
     private final Deque<float[]> clip=new ArrayDeque<>();
     void clip(float x,float y,float w,float h){
         flush();float[] a={x,y,x+w,y+h},b=clip.peek();if(b!=null)a=new float[]{Math.max(a[0],b[0]),Math.max(a[1],b[1]),Math.max(a[0],Math.min(a[2],b[2])),Math.max(a[1],Math.min(a[3],b[3]))};clip.push(a);apply();
@@ -95,13 +95,13 @@ final class Brush {
     }
     private int size(float s){return Math.max(8,Math.round(s*k));}
     float width(String s,float size,int style){
-        if(Quill.knows(s))return Quill.width(s,size(size),style)/k;
+        if(Quill.knows(s))return Quill.width(s,size(size),Quill.suit(s,style))/k;
         return Minecraft.m_91087_().f_91062_.m_92895_(s)*size/9f;
     }
     /** Writes with the base of the letters at y. */
     void text(String s,float x,float y,float size,int style,int color){
         if(s.isEmpty()||!seen(x,y-size,4000,size*1.4f))return;
-        if(Quill.knows(s)){Quill.write(s,x*k,y*k,size(size),style,(g,a,b)->{paint(Quill.page);quad(a,b,a+g.w(),b+g.h(),g.u0(),g.v0(),g.u1(),g.v1(),color);});return;}
+        if(Quill.knows(s)){Quill.write(s,x*k,y*k,size(size),Quill.suit(s,style),(g,a,b)->{paint(Quill.page);quad(a,b,a+g.w(),b+g.h(),g.u0(),g.v0(),g.u1(),g.v1(),color);});return;}
         // Letters the book face does not have, for example in names.
         flush();var pose=new PoseStack();float f=size*k/9f;pose.m_252880_(x*k,(y-size*.78f)*k,0);pose.m_85841_(f,f,1);var b=Minecraft.m_91087_().m_91269_().m_110104_();
         Minecraft.m_91087_().f_91062_.m_271703_(s,0,0,(color&0xffffff)|Math.round((color>>>24)*alpha)<<24,false,pose.m_85850_().m_252922_(),b,net.minecraft.client.gui.Font.DisplayMode.NORMAL,0,15728880);b.m_109911_();

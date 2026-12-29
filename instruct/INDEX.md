@@ -24,7 +24,8 @@ Read [current state](history/current-state.md) first. Choose a task below. Paths
 | Crashes, frame time and memory | [Atlas and performance](technical/materials-and-performance.md#textures-in-the-running-game) |
 | Generator | [Full schema](technical/AUTHORING.md), [binary format](technical/geometry-and-format.md), [atlas and budget](technical/materials-and-performance.md) |
 | Looks, salon, armor, movement, mannequin, network | [The Grand Atelier](technical/grand-atelier.md) |
-| Body, two figures, hands, close gowns, trains, handbags, stylist, mixing layers, the right side of the salon | [The 2.1 collection](technical/collection-2.1.md). Its ten outfits and the slender figure [rest](../asset-library/unintegrated/README.md) |
+| Figures: longer legs, a taller lady, which look gets which, how to make one | [Figures](design/figures.md) |
+| Body, hands, close gowns, trains, handbags, stylist, mixing layers, the right side of the salon | [The 2.1 collection](technical/collection-2.1.md). Its ten outfits and the slender figure [rest](../asset-library/unintegrated/README.md) |
 | Drawing, fabric lighting, shadows, speed | [Atelier rendering](technical/atelier-rendering.md) |
 | Installing, the download file, servers | [Installation](workflow/installation.md) |
 | Previews of outfits, promotional photos and films | [Showcase](showcase/README.md) |

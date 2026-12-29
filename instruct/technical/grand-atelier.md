@@ -40,6 +40,15 @@ Another player farther away than 5, 10 or 20 blocks (by quality) gets fewer new 
 
 `Salon` is the page and the draft. `Chamber` is the room, with light baked by `asset-library/engine/creation-engine/generators/salon.py`. `Portraits` makes the small pictures once and keeps them in the game folder. `Quill` draws letters with a serif font of the computer. Controls are functions that draw and answer in one call, so a control can't exist without doing something. Every edit goes through the draft and its history. `Vitrine.Stand` is the same salon with a mannequin as its guest.
 
+The right side since 2.6:
+
+* `PAGES` are the pages and `GROUPS` the five buttons on top. A group opens the page of it that was open last. `SLOTS` says which pieces a page holds. `open(slot)` leads to a piece from anywhere, and Backspace goes back the way she came (`Session.trail`).
+* A page is always built alike: the pieces as chips with a dot for what is worn, the card of the chosen piece with its colors and its switch, then *Style*, *Colors* and *Fit*. A new piece needs an entry in `SLOTS`, and its styles, colors and fit come by themselves.
+* The word for a cloth comes from `label`. Names that only counted, such as `cloths3`, become *Fabric 3*. Never show a player an ID.
+* A list of more than nine gets a search field. Pictures are made for what is seen and never for a whole list at once.
+* The art is `generators/salon_ui.py`: tan paper, brown ink and thin gilded vines, all drawn at the size in which it is shown. `Brush` holds the colors of the ink. The handwritten face (`Quill.HAND`) is for headings only, because it is hard to read when small.
+* Test: `stress.py` with a plan of `salon`, `visit` and `press 1500 1`. `visit` opens every page and writes the names of all controls to `controls.txt`, `press` touches controls by chance.
+
 ## Mannequin
 
 `Mannequin` holds entity, item and every rule of the server. `Timber` turns the wooden figure. `Vitrine` draws it: posed once by the normal code, kept on the graphics card, shared by equal figures, released after 40 unseen seconds. A new property needs a place in `Mannequin.Setup` (checked text), in `Mannequin.edit` (who may change it) and in the key of `Vitrine.Cast`.

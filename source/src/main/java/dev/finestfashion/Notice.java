@@ -28,7 +28,7 @@ final class Notice implements Toast {
                 b.frame("card",x+16,y+15,p+8,h+4,12,Brush.WHITE);
                 Portraits.Cell c=look==null?null:Portraits.get(look);b.alpha=in;
                 if(c!=null){var q=c.crop(.12f,.02f,.88f,1f);b.image(q.texture(),x+19,y+18,p+2,h-2,q.u0(),q.v0(),q.u1(),q.v1(),Brush.WHITE);}else b.icon(look==null?"person":"gown",x+20+p/2-18,y+16+h/2-18,36,Brush.SOFT);
-                float tx=x+p+38,tw=W-p-66;b.text(b.fit(line,tw,16,Quill.ITALIC),tx,y+H*.36f,16,Quill.ITALIC,Brush.ROSE);b.fade(tx,y+H*.45f,tw,1.4f,0xffa87f3c,0x10a87f3c,0x10a87f3c,0xffa87f3c);
+                float tx=x+p+38,tw=W-p-66;b.text(b.fit(line,tw,16,Quill.ITALIC),tx,y+H*.36f,16,Quill.ITALIC,Brush.ACCENT);b.fade(tx,y+H*.45f,tw,1.4f,0xffb78014,0x18b78014,0x18b78014,0xffb78014);
                 var lines=b.wrap(name,tw,20,Quill.PLAIN);for(int i=0;i<Math.min(2,lines.size());i++)b.text(b.fit(i==1&&lines.size()>2?lines.get(1)+" "+lines.get(2):lines.get(i),tw,20,Quill.PLAIN),tx,y+H*(lines.size()>1?.63f:.70f)+i*21,20,Quill.PLAIN,Brush.INK);
                 b.alpha=1;
             }finally{b.end();g.m_280262_();}

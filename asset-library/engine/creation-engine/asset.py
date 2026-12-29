@@ -118,8 +118,13 @@ def bring(ident,name,folder):
         v[:,5:]/=np.maximum(np.linalg.norm(v[:,5:],axis=1,keepdims=True),1e-9)
         out.append(Panel(n,BONES[d['bone']],v,f,[names.index(c) for c in q['c']],d.get('see_through',False),motion_of(d['motion']),{'twinkle':128,'streamer':64}.get(d.get('effect'),0),d.get('worn')))
     cloths=[cloth_of(c['name'],pixels((folder/(c['name']+'.png')).read_bytes()),c['fabric']) for c in facts['cloths']];return Asset(ident,name,out,cloths)
+def figure(ident,name,spec):
+    """Another figure: the body of the one it is made from, carried by its measures. See generators/figures.py."""
+    from generators import figures
+    a=load(spec['figure']);return Asset(ident,name,[Panel(p.name,p.bone,figures.carried(spec['measures'],p.bone,p.vertices),p.faces,p.cloth,p.alpha,p.motion,p.effect,p.when) for p in a.panels],a.cloths,measures=spec['measures'],traits=spec.get('traits',[]))
 def baked(ident,name,spec):
     """An asset from pieces of a recipe: pieces, materials and profiles as in engine/creation-engine/outfits."""
+    if 'figure' in spec:return figure(ident,name,spec)
     import tempfile
     from generators import build
     bones={p.get('bone') or 'body' for p in spec['pieces']};full=dict(id='one_asset',materials=spec['materials'],tile=spec.get('tile',512),grid=spec.get('grid',True),replace=sorted(bones&{'boots','fan','handle'}),profiles=spec.get('profiles',{}),pieces=spec['pieces'],budget=250000,**({'surfaces':spec['surfaces']} if spec.get('surfaces') else {}))
@@ -215,7 +220,7 @@ def main():
         old=load(i,PENDING).facts if (folder/(i+'.json')).is_file() else {}
         if c=='import':a=bring(i,e['name'],Path(w[1]) if len(w)>1 else folder/SPARE)
         else:spec=json.loads(Path(w[1]).read_text(encoding='utf8'));a=baked(i,e['name'],spec);write_json(folder/'reproduce/recipe.json',spec)
-        a.facts={k:v for k,v in old.items() if k in('switch','origin','traits','like','next')}
+        a.facts={k:v for k,v in old.items() if k in('switch','origin','traits','like','next')}|({'measures':spec['measures']} if c=='recipe' and 'measures' in spec else {})
         # What the mod must know about a piece, such as the height of its heels, may be named in its recipe.
         if c=='recipe' and 'traits' in spec:a.facts.pop('traits',None);a.facts.update({'traits':spec['traits']} if spec['traits'] else {})
         faults=library_check.shape(a)

@@ -3,7 +3,7 @@
 - [ ] `asset.py check` and `compat.py` for every changed asset, `library_check.py` for the whole library, `preset.py check`. Look at every reported combination with `look_at.py`. Check that no garment replacement disappears on the opposite switch setting.
 - [ ] Run source/build.py. For shared infrastructure run asset-library/engine/other-engine/wardrobe.py test as well. See other/validation for the original results. Use asset-library/engine/creation-engine/component_index.py --golden only for the original four generated looks where exact equality is expected.
 - [ ] Inspect changed JAR entries. Compare panels, material tiles and flag values as needed. Check that fixtures such as net/minecraft classes never ship. Verify one current installable JAR in latest-jar.
-- [ ] In Minecraft go through all twenty-five outfits with J and back with K, and take the outfit off in the salon. For each affected outfit inspect front, side, back, rear three-quarter, crown and underside. Use identical camera settings before and after.
+- [ ] In Minecraft go through all twenty-six outfits with J and back with K, and take the outfit off in the salon. For each affected outfit inspect front, side, back, rear three-quarter, crown and underside. Use identical camera settings before and after.
 - [ ] Check idle, walk, stationary twist, sprint, stop, crouch, ride, jump and rapid yaw. Check feet below lifted hem, arm pivots, hair over both shoulders and hand contact. Test a held item on either side, using an item and returning to empty hands.
 - [ ] The letters G, H, U, N, Y, I, V, B and Z in this list are the switches of older versions. Since 2.0 they are in the salon: skirt, hairstyle, gloves, outerwear or muff, headwear, jewelry or veil, fan, fan pose, rear sash. Try each where supported. Repeat with outerwear, both skirt lengths and crouching. Check hair roots with all headwear off.
 - [ ] Compare default lighting and the user's shader setup. Note any F5 frame time spikes. No offline fixture can certify a live shader or a visual clearance.
@@ -21,6 +21,14 @@
 - [ ] Z shows and hides the rear sash of the Sapphire Aristocrat. The sash seat is finished cloth without it. Look at Isolde's temples with H on long curls.
 - [ ] Rudbeckia's violet gown: the lace stole is purple and brown, with and without shaders, near and far.
 - [ ] In first person check the empty hand on every outfit, with gloves on and off, while hitting and while holding a map. Take the outfit off and confirm the normal skin arm returns.
+
+## Test games on the owner's computer
+
+Test games run only on the RTX 3050 and only on the Dell monitor DEL400D, never on the RTX 5060 Ti. `compatibility-engine/testbed.py` sees to that, and `showcase.py`, `look_at.py` and `stress.py` start their games through it:
+
+* A copy of the JDK under the name `finest-test-java.exe` in `engine/build/testbed` has its own NVIDIA profile, *Finest Fashion test games*. No other program and no global setting is touched. `testbed.py --remove` takes the profile away.
+* `Testbed.java` runs inside the game, puts its window on that monitor, and stops the game with code 7 if another graphics card draws it. Nothing is measured on a wrong card.
+* One game at a time. Measurements want a quiet computer.
 
 ## Live tests for 2.0
 

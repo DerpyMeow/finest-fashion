@@ -6,7 +6,7 @@ Worn by Isolde. In the mod its id is `mayfaircheck`.
 
 | Asset | Name | Type | Form |
 |---|---|---|---|
-| 1-1-1 | Classic Court Figure | base model shape | every |
+| 1-1-3 | Promenade Figure | base model shape | every |
 | 1-2-4 | Isolde's Face | face | every |
 | 1-3-39 | Brown Loose Long Curls | hair | first hairstyle |
 | 1-3-38 | Brown Low Promenade Knot | hair | second hairstyle |

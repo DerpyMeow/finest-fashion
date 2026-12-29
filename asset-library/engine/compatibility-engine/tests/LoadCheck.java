@@ -25,7 +25,7 @@ public class LoadCheck {
 
   // Shadows of gowns that were taken off again are not worked out.
   Map<Set<Mesh>,?> done=field(Shade.class,"done");Map<?,?> waits=field(Shade.class,"asked");ExecutorService worker=field(Shade.class,"worker");t=System.nanoTime();Shade s=new Shade();
-  for(int i=0;i<120;i++){s.begin();for(var p:Composer.whole(Catalog.ids().get(i%Catalog.ids().size())))if(i%3!=p.slot%3)s.wear(p.mesh,p.slot,p.alpha);s.finish();synchronized(done){assert done.size()<=24;}}
+  for(int i=0;i<120;i++){String id=Catalog.ids().get(i%Catalog.ids().size());s.begin();for(var p:Catalog.mixed(id)?Composer.dress(id):Composer.whole(id))if(i%3!=p.slot%3)s.wear(p.mesh,p.slot,p.alpha);s.finish();synchronized(done){assert done.size()<=24;}}
   quiet(worker);double shade=(System.nanoTime()-t)/1e9;assert waits.size()<=1:waits.size()+" shadows are still waited for";Shade.clear();assert done.isEmpty()&&waits.isEmpty();
   Shade.plain=true;s.begin();for(var p:Composer.whole("rose"))s.wear(p.mesh,p.slot,p.alpha);s.finish();Shade.plain=false;assert done.isEmpty():"A small picture began shadows";
 

@@ -2,11 +2,11 @@
 
 Written by `preset.py pages`. Do not edit it by hand.
 
-554 approved assets, 116 that rest in `unintegrated`, 25 presets.
+556 approved assets, 116 that rest in `unintegrated`, 26 presets.
 
 | Type | Name | Approved | Resting | In work |
 |---|---|---|---|---|
-| 1-1 | character, base model shape | 1 | 1 | 0 |
+| 1-1 | character, base model shape | 3 | 1 | 0 |
 | 1-2 | character, face | 25 | 3 | 0 |
 | 1-3 | character, hair | 80 | 10 | 1 |
 | 2-1 | headwear, hats | 21 | 2 | 0 |
@@ -35,13 +35,15 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 9-1 | finishing, shoes | 38 | 10 | 0 |
 | 9-2 | finishing, hosiery | 5 | 0 | 0 |
 | 9-3 | finishing, nails | 4 | 0 | 0 |
-| | **All** | **554** | **116** | **1** |
+| | **All** | **556** | **116** | **1** |
 
 ## 1-1 Base model shape
 
 | ID | Name | Version | Worn by |
 |---|---|---|---|
-| 1-1-1 | Classic Court Figure | 1 | Violet Aristocrat, Crimson Noblewoman, Winter Duchess, Rose Princess, Emerald Heiress, Celestial Duchess, The Accused Duchess, The Crimson Empress, The Rose Couturière, Sapphire Aristocrat, Porcelain Duchess, Rosé Empress, Porcelain Reverie, Midnight Rosarium, Nocturne Brocade, Verdant Estate, Rosewood Mourning, Woodland Heiress, Imperial Burgundy, Winter Sovereign, Sapphire Frost, Winter Blossom, Ivory Promenade, Mayfair Check, Scarlet Regent |
+| 1-1-1 | Classic Court Figure | 2 | Violet Aristocrat, Crimson Noblewoman, Winter Duchess, Rose Princess, Emerald Heiress, Celestial Duchess, The Accused Duchess, The Crimson Empress, The Rose Couturière, Sapphire Aristocrat, Porcelain Duchess, Rosé Empress, Porcelain Reverie, Midnight Rosarium, Nocturne Brocade, Verdant Estate, Rosewood Mourning, Woodland Heiress, Imperial Burgundy, Winter Sovereign, Sapphire Frost, Winter Blossom, Ivory Promenade, Scarlet Regent |
+| 1-1-3 | Promenade Figure | 1 | Mayfair Check |
+| 1-1-4 | Regent Figure | 1 | Scarlet Regent, Stately |
 
 ## 1-2 Face
 
@@ -49,7 +51,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 |---|---|---|---|
 | 1-2-1 | Rudbeckia's Face | 1 | Violet Aristocrat, Crimson Noblewoman, Winter Duchess, Rose Princess, The Rose Couturière, Porcelain Duchess, Porcelain Reverie, Verdant Estate, Woodland Heiress |
 | 1-2-2 | Penelope's Face | 1 | Emerald Heiress, Celestial Duchess, The Accused Duchess, Midnight Rosarium, Imperial Burgundy |
-| 1-2-3 | Seraphina's Face | 1 | The Crimson Empress, Nocturne Brocade, Winter Sovereign, Scarlet Regent |
+| 1-2-3 | Seraphina's Face | 1 | The Crimson Empress, Nocturne Brocade, Winter Sovereign, Scarlet Regent, Scarlet Regent, Stately |
 | 1-2-4 | Isolde's Face | 1 | Sapphire Aristocrat, Rosewood Mourning, Sapphire Frost, Ivory Promenade, Mayfair Check |
 | 1-2-5 | Rosalie's Face | 1 | Rosé Empress, Winter Blossom |
 | 1-2-9 | Odette's Face | 1 | chosen by the player |
@@ -101,62 +103,62 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 1-3-22 | Dark Rolled Curls | 1 | Rosewood Mourning, Sapphire Frost |
 | 1-3-23 | Golden Low Braid | 1 | Woodland Heiress |
 | 1-3-24 | Rose-Red Low Updo for a Hat | 1 | Imperial Burgundy |
-| 1-3-25 | Black Low Updo for a Hat | 1 | Winter Sovereign, Scarlet Regent |
+| 1-3-25 | Black Low Updo for a Hat | 1 | Winter Sovereign, Scarlet Regent, Scarlet Regent, Stately |
 | 1-3-26 | Pink Low Twist | 1 | Winter Blossom |
 | 1-3-27 | Pink Long Waves under a Bonnet | 1 | Winter Blossom |
 | 1-3-38 | Brown Low Promenade Knot | 1 | Ivory Promenade, Mayfair Check |
 | 1-3-39 | Brown Loose Long Curls | 1 | Ivory Promenade, Mayfair Check |
-| 1-3-40 | Auburn Smooth Court Coil | 1 | Scarlet Regent |
-| 1-3-41 | Court Lady Straight Cut | 1 | chosen by the player |
-| 1-3-42 | Tapered Short Coils | 1 | chosen by the player |
-| 1-3-44 | Long Centre-Parted Sheen | 1 | chosen by the player |
-| 1-3-45 | Screen Waves over One Shoulder | 1 | chosen by the player |
-| 1-3-46 | Feathered Layers with a Curtain Fringe | 1 | chosen by the player |
-| 1-3-47 | Siren Waves | 1 | chosen by the player |
-| 1-3-48 | Long Ringlet Fall | 1 | chosen by the player |
-| 1-3-49 | Lioness Coils | 2 | chosen by the player |
-| 1-3-50 | Long Box Braids | 1 | chosen by the player |
-| 1-3-51 | Half-Tied Long Locs | 1 | chosen by the player |
-| 1-3-52 | Rope-Twist Crown with Loose Waves | 1 | chosen by the player |
-| 1-3-53 | Half-Up Top Knot | 1 | chosen by the player |
-| 1-3-54 | Slicked-Back Long Hair | 1 | chosen by the player |
-| 1-3-55 | Long Wolf Shag | 1 | chosen by the player |
-| 1-3-56 | Pinned-Side Spiral Curls | 1 | chosen by the player |
-| 1-3-57 | Rolled Butterfly Blow-Out | 1 | chosen by the player |
-| 1-3-58 | Collarbone Blunt Cut | 1 | chosen by the player |
-| 1-3-59 | Page-Boy with a Full Fringe | 1 | chosen by the player |
-| 1-3-60 | Deep-Parted Shoulder Waves | 1 | chosen by the player |
-| 1-3-61 | Curly Shag with Curled Fringe | 1 | chosen by the player |
-| 1-3-62 | Shoulder Twist-Out | 1 | chosen by the player |
-| 1-3-63 | Bouffant Flip | 1 | chosen by the player |
-| 1-3-64 | Rounded Cloud Afro | 1 | chosen by the player |
-| 1-3-65 | Winged Mid-Length Sweep | 1 | chosen by the player |
-| 1-3-66 | Twin-Twist Half-Up Waves | 1 | chosen by the player |
-| 1-3-67 | Shoulder Locs Swept Aside | 1 | chosen by the player |
-| 1-3-68 | Long-Fringed Pixie | 1 | chosen by the player |
-| 1-3-69 | Tousled Crop | 1 | chosen by the player |
-| 1-3-70 | Paris Bob | 1 | chosen by the player |
-| 1-3-71 | Swept A-Line Bob | 1 | chosen by the player |
-| 1-3-72 | Finger-Waved Crop | 1 | chosen by the player |
-| 1-3-73 | Round Curled Bob | 2 | chosen by the player |
-| 1-3-74 | Asymmetric Tucked Bob | 1 | chosen by the player |
-| 1-3-75 | Soft Nape-Length Cut | 2 | chosen by the player |
-| 1-3-76 | Slicked Side-Parted Crop | 1 | chosen by the player |
-| 1-3-77 | French Twist | 1 | chosen by the player |
-| 1-3-78 | Gibson Pouf | 1 | chosen by the player |
-| 1-3-79 | Victory Rolls | 1 | chosen by the player |
-| 1-3-80 | High Straight Ponytail | 1 | chosen by the player |
-| 1-3-81 | Low Ribbon-Wrapped Tail | 1 | chosen by the player |
-| 1-3-82 | Twin Buns with a Fringe | 1 | chosen by the player |
-| 1-3-83 | Regency Curls | 1 | chosen by the player |
-| 1-3-84 | High Curly Puff | 1 | chosen by the player |
-| 1-3-85 | Powdered Rococo Pompadour | 1 | chosen by the player |
-| 1-3-86 | Heavy Braid over the Shoulder | 1 | chosen by the player |
-| 1-3-87 | Twin Plaits | 1 | chosen by the player |
-| 1-3-88 | Halo Braid | 1 | chosen by the player |
-| 1-3-89 | Cornrows to a Low Knot | 1 | chosen by the player |
-| 1-3-90 | Looped Court Braids | 1 | chosen by the player |
-| 1-3-91 | High Ballet Bun | 1 | chosen by the player |
+| 1-3-40 | Auburn Smooth Court Coil | 1 | Scarlet Regent, Scarlet Regent, Stately |
+| 1-3-41 | Court Lady Straight Cut | 2 | chosen by the player |
+| 1-3-42 | Tapered Short Coils | 2 | chosen by the player |
+| 1-3-44 | Long Centre-Parted Sheen | 2 | chosen by the player |
+| 1-3-45 | Screen Waves over One Shoulder | 2 | chosen by the player |
+| 1-3-46 | Feathered Layers with a Curtain Fringe | 2 | chosen by the player |
+| 1-3-47 | Siren Waves | 2 | chosen by the player |
+| 1-3-48 | Long Ringlet Fall | 2 | chosen by the player |
+| 1-3-49 | Lioness Coils | 3 | chosen by the player |
+| 1-3-50 | Long Box Braids | 2 | chosen by the player |
+| 1-3-51 | Half-Tied Long Locs | 2 | chosen by the player |
+| 1-3-52 | Rope-Twist Crown with Loose Waves | 2 | chosen by the player |
+| 1-3-53 | Half-Up Top Knot | 2 | chosen by the player |
+| 1-3-54 | Slicked-Back Long Hair | 2 | chosen by the player |
+| 1-3-55 | Long Wolf Shag | 2 | chosen by the player |
+| 1-3-56 | Pinned-Side Spiral Curls | 2 | chosen by the player |
+| 1-3-57 | Rolled Butterfly Blow-Out | 2 | chosen by the player |
+| 1-3-58 | Collarbone Blunt Cut | 2 | chosen by the player |
+| 1-3-59 | Page-Boy with a Full Fringe | 2 | chosen by the player |
+| 1-3-60 | Deep-Parted Shoulder Waves | 2 | chosen by the player |
+| 1-3-61 | Curly Shag with Curled Fringe | 2 | chosen by the player |
+| 1-3-62 | Shoulder Twist-Out | 2 | chosen by the player |
+| 1-3-63 | Bouffant Flip | 2 | chosen by the player |
+| 1-3-64 | Rounded Cloud Afro | 2 | chosen by the player |
+| 1-3-65 | Winged Mid-Length Sweep | 2 | chosen by the player |
+| 1-3-66 | Twin-Twist Half-Up Waves | 2 | chosen by the player |
+| 1-3-67 | Shoulder Locs Swept Aside | 2 | chosen by the player |
+| 1-3-68 | Long-Fringed Pixie | 2 | chosen by the player |
+| 1-3-69 | Tousled Crop | 2 | chosen by the player |
+| 1-3-70 | Paris Bob | 2 | chosen by the player |
+| 1-3-71 | Swept A-Line Bob | 2 | chosen by the player |
+| 1-3-72 | Finger-Waved Crop | 2 | chosen by the player |
+| 1-3-73 | Round Curled Bob | 3 | chosen by the player |
+| 1-3-74 | Asymmetric Tucked Bob | 2 | chosen by the player |
+| 1-3-75 | Soft Nape-Length Cut | 3 | chosen by the player |
+| 1-3-76 | Slicked Side-Parted Crop | 2 | chosen by the player |
+| 1-3-77 | French Twist | 2 | chosen by the player |
+| 1-3-78 | Gibson Pouf | 2 | chosen by the player |
+| 1-3-79 | Victory Rolls | 2 | chosen by the player |
+| 1-3-80 | High Straight Ponytail | 2 | chosen by the player |
+| 1-3-81 | Low Ribbon-Wrapped Tail | 2 | chosen by the player |
+| 1-3-82 | Twin Buns with a Fringe | 2 | chosen by the player |
+| 1-3-83 | Regency Curls | 2 | chosen by the player |
+| 1-3-84 | High Curly Puff | 2 | chosen by the player |
+| 1-3-85 | Powdered Rococo Pompadour | 2 | chosen by the player |
+| 1-3-86 | Heavy Braid over the Shoulder | 2 | chosen by the player |
+| 1-3-87 | Twin Plaits | 2 | chosen by the player |
+| 1-3-88 | Halo Braid | 2 | chosen by the player |
+| 1-3-89 | Cornrows to a Low Knot | 2 | chosen by the player |
+| 1-3-90 | Looped Court Braids | 2 | chosen by the player |
+| 1-3-91 | High Ballet Bun | 2 | chosen by the player |
 
 ## 2-1 Hats
 
@@ -182,7 +184,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 2-1-18 | Ribboned Rose Bonnet | 1 | Winter Blossom |
 | 2-1-21 | Cream Promenade Hat | 2 | Ivory Promenade |
 | 2-1-22 | Scarlet Padded Court Headdress | 1 | chosen by the player |
-| 2-1-23 | Royal Scarlet Court Headdress | 2 | Scarlet Regent |
+| 2-1-23 | Royal Scarlet Court Headdress | 2 | Scarlet Regent, Scarlet Regent, Stately |
 
 ## 2-2 Veils
 
@@ -214,7 +216,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 2-3-17 | Frost Sapphire Earrings | 1 | Sapphire Frost |
 | 2-3-18 | Winter Blossom Pearls | 1 | Winter Blossom |
 | 2-3-28 | Plain Pewter Hoops | 1 | Mayfair Check |
-| 2-3-29 | Gold Leaf and Garnet Drops | 1 | Scarlet Regent |
+| 2-3-29 | Gold Leaf and Garnet Drops | 1 | Scarlet Regent, Scarlet Regent, Stately |
 
 ## 3-1 Bodice
 
@@ -245,7 +247,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-1-33 | Ivory Pin-Tucked Blouse | 1 | Ivory Promenade |
 | 3-1-34 | Charcoal Jersey Top | 1 | Mayfair Check |
 | 3-1-35 | Ruby Velvet Bodice with Ivory Front | 1 | chosen by the player |
-| 3-1-36 | Royal Ruby Bodice with Gold Scrolls | 2 | Scarlet Regent |
+| 3-1-36 | Royal Ruby Bodice with Gold Scrolls | 2 | Scarlet Regent, Scarlet Regent, Stately |
 
 ## 3-2 Collar
 
@@ -262,7 +264,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-2-9 | Cream Fur Blossom Collar | 1 | Winter Blossom |
 | 3-2-14 | Ivory Frilled Standing Collar | 1 | Ivory Promenade |
 | 3-2-15 | Ivory Pleated Fan Collar | 1 | chosen by the player |
-| 3-2-16 | Royal Fan Collar with Gold Lace | 2 | Scarlet Regent |
+| 3-2-16 | Royal Fan Collar with Gold Lace | 2 | Scarlet Regent, Scarlet Regent, Stately |
 
 ## 3-3 Necklace
 
@@ -278,7 +280,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-3-8 | Rosarium Garnet Necklace | 1 | Midnight Rosarium |
 | 3-3-9 | Rosewood Cameo Necklace | 1 | Rosewood Mourning |
 | 3-3-14 | Gold Leaf Collar Necklace | 1 | chosen by the player |
-| 3-3-15 | Royal Gold Leaf and Pearl Necklace | 2 | Scarlet Regent |
+| 3-3-15 | Royal Gold Leaf and Pearl Necklace | 2 | Scarlet Regent, Scarlet Regent, Stately |
 
 ## 3-4 Waist
 
@@ -343,7 +345,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 4-1-30 | Ivory Gathered Blouse Sleeves | 1 | Ivory Promenade |
 | 4-1-31 | Charcoal Jersey Sleeves | 1 | Mayfair Check |
 | 4-1-32 | Ruby Sleeves with Petal Shoulders | 2 | chosen by the player |
-| 4-1-33 | Royal Ruby Sleeves with Lace Petals | 2 | Scarlet Regent |
+| 4-1-33 | Royal Ruby Sleeves with Lace Petals | 2 | Scarlet Regent, Scarlet Regent, Stately |
 
 ## 4-2 Gloves
 
@@ -361,7 +363,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 4-2-10 | Brown Estate Gloves | 1 | Verdant Estate |
 | 4-2-11 | Rosewood Lace Gloves | 1 | Rosewood Mourning |
 | 4-2-12 | Woodland Leather Gloves | 1 | Woodland Heiress |
-| 4-2-13 | Black Burgundy Gloves | 1 | Imperial Burgundy, Scarlet Regent |
+| 4-2-13 | Black Burgundy Gloves | 1 | Imperial Burgundy, Scarlet Regent, Scarlet Regent, Stately |
 | 4-2-14 | Sovereign Black Gloves | 1 | Winter Sovereign |
 | 4-2-15 | Midnight Frost Gloves | 1 | Sapphire Frost |
 | 4-2-16 | Cream Blossom Gloves | 1 | Winter Blossom, Ivory Promenade |
@@ -409,8 +411,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-1-37 | Ivory Promenade Underskirt with Sweep | 1 | Ivory Promenade |
 | 5-1-38 | Dark Regent Underskirt | 1 | chosen by the player |
 | 5-1-39 | Grand Dark Regent Underskirt | 1 | chosen by the player |
-| 5-1-40 | Imperial Dark Underskirt | 1 | Scarlet Regent |
-| 5-1-41 | Grand Imperial Dark Underskirt | 1 | Scarlet Regent |
+| 5-1-40 | Imperial Dark Underskirt | 1 | Scarlet Regent, Scarlet Regent, Stately |
+| 5-1-41 | Grand Imperial Dark Underskirt | 1 | Scarlet Regent, Scarlet Regent, Stately |
 
 ## 5-2 Skirt
 
@@ -465,8 +467,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-2-59 | Olive Pleated Mini Skirt | 1 | Mayfair Check |
 | 5-2-60 | Wine Skirt with Gold Bands | 1 | chosen by the player |
 | 5-2-61 | Grand Wine Skirt with Gold Bands | 1 | chosen by the player |
-| 5-2-62 | Royal Wine Skirt with Jeweled Bands | 2 | Scarlet Regent |
-| 5-2-63 | Grand Royal Wine Skirt with Jeweled Bands | 2 | Scarlet Regent |
+| 5-2-62 | Royal Wine Skirt with Jeweled Bands | 2 | Scarlet Regent, Scarlet Regent, Stately |
+| 5-2-63 | Grand Royal Wine Skirt with Jeweled Bands | 2 | Scarlet Regent, Scarlet Regent, Stately |
 
 ## 5-3 Overskirt
 
@@ -492,8 +494,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-3-18 | Grand Blue-Black Silk Overskirt | 1 | Rosewood Mourning |
 | 5-3-28 | Ruby Velvet Skirt with Striped Revers | 1 | chosen by the player |
 | 5-3-29 | Grand Ruby Velvet Skirt with Striped Revers | 1 | chosen by the player |
-| 5-3-30 | Royal Ruby Brocade Skirt with Gold Lace | 2 | Scarlet Regent |
-| 5-3-31 | Grand Royal Ruby Brocade Skirt with Gold Lace | 2 | Scarlet Regent |
+| 5-3-30 | Royal Ruby Brocade Skirt with Gold Lace | 2 | Scarlet Regent, Scarlet Regent, Stately |
+| 5-3-31 | Grand Royal Ruby Brocade Skirt with Gold Lace | 2 | Scarlet Regent, Scarlet Regent, Stately |
 
 ## 5-4 Drapery
 
@@ -525,8 +527,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-4-26 | Sage Hip Drape with Sweep | 1 | Ivory Promenade |
 | 5-4-27 | Ruby Hip Drapes with Gold Border | 1 | chosen by the player |
 | 5-4-28 | Grand Ruby Hip Drapes with Gold Border | 1 | chosen by the player |
-| 5-4-29 | Royal Hip Drapes with Gold Lace | 2 | Scarlet Regent |
-| 5-4-30 | Grand Royal Hip Drapes with Gold Lace | 2 | Scarlet Regent |
+| 5-4-29 | Royal Hip Drapes with Gold Lace | 2 | Scarlet Regent, Scarlet Regent, Stately |
+| 5-4-30 | Grand Royal Hip Drapes with Gold Lace | 2 | Scarlet Regent, Scarlet Regent, Stately |
 
 ## 6-1 Stole
 
@@ -582,8 +584,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 7-1-24 | Grand Ivory Frost Hem Trimming | 1 | Sapphire Frost |
 | 7-1-25 | Cream Fur Hem Trimming | 1 | Winter Blossom |
 | 7-1-26 | Grand Cream Fur Hem Trimming | 1 | Winter Blossom |
-| 7-1-31 | Crimson Roses with Gold Leaves | 2 | Scarlet Regent |
-| 7-1-32 | Grand Crimson Roses with Gold Leaves | 2 | Scarlet Regent |
+| 7-1-31 | Crimson Roses with Gold Leaves | 2 | Scarlet Regent, Scarlet Regent, Stately |
+| 7-1-32 | Grand Crimson Roses with Gold Leaves | 2 | Scarlet Regent, Scarlet Regent, Stately |
 
 ## 7-2 Bow
 
@@ -598,8 +600,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 7-2-7 | Grand Patterned Side Bow | 1 | Nocturne Brocade |
 | 7-2-8 | Dusty Pink Sash Bow | 1 | Rosewood Mourning |
 | 7-2-9 | Grand Dusty Pink Sash Bow | 1 | Rosewood Mourning |
-| 7-2-11 | Garnet Court Bow with Gold Binding | 2 | Scarlet Regent |
-| 7-2-12 | Grand Garnet Court Bow with Gold Binding | 2 | Scarlet Regent |
+| 7-2-11 | Garnet Court Bow with Gold Binding | 2 | Scarlet Regent, Scarlet Regent, Stately |
+| 7-2-12 | Grand Garnet Court Bow with Gold Binding | 2 | Scarlet Regent, Scarlet Regent, Stately |
 
 ## 7-3 Ribbons
 
@@ -630,7 +632,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 8-2-5 | Emerald Lace Fan | 1 | Emerald Heiress |
 | 8-2-6 | Celestial Mist Fan | 1 | Celestial Duchess |
 | 8-2-7 | Black Ribbed Fan | 1 | The Accused Duchess |
-| 8-2-8 | Lacquered Crimson Fan | 1 | The Crimson Empress, Scarlet Regent |
+| 8-2-8 | Lacquered Crimson Fan | 1 | The Crimson Empress, Scarlet Regent, Scarlet Regent, Stately |
 | 8-2-9 | Couture Rose Fan | 1 | The Rose Couturière |
 | 8-2-10 | Sapphire Painted Fan | 1 | Sapphire Aristocrat |
 | 8-2-11 | Porcelain Painted Fan | 1 | Porcelain Duchess |
@@ -685,7 +687,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 9-1-5 | Emerald Heiress Shoes | 1 | Emerald Heiress |
 | 9-1-6 | Midnight Satin Shoes | 1 | Celestial Duchess |
 | 9-1-7 | Black Court Shoes | 1 | The Accused Duchess |
-| 9-1-8 | Crimson Empress Shoes | 1 | The Crimson Empress, Scarlet Regent |
+| 9-1-8 | Crimson Empress Shoes | 1 | The Crimson Empress, Scarlet Regent, Scarlet Regent, Stately |
 | 9-1-9 | Blush Couture Slippers | 1 | The Rose Couturière |
 | 9-1-10 | Sapphire Court Shoes | 1 | Sapphire Aristocrat |
 | 9-1-11 | Porcelain Satin Shoes | 1 | Porcelain Duchess |

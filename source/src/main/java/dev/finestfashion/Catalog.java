@@ -34,6 +34,12 @@ final class Catalog {
     private static final Map<String,Set<String>> traits=new HashMap<>();
     /** Presets put together from assets that have a file for the pieces only they wear. The rest comes from the files of other outfits. */
     private static final Set<String> partial=new HashSet<>();
+    /** The first figure, for which every garment is made. */
+    static final String CLASSIC="1-1-1";
+    private static final Map<String,String> figures=new LinkedHashMap<>();
+    private static final Map<String,String[]> measures=new HashMap<>();
+    /** The figure that suits short skirts. */
+    private static String legs;
     private static List<String[]> rows(String file,int least){
         var out=new ArrayList<String[]>();
         try(var s=Catalog.class.getResourceAsStream("/assets/finest_fashion/wardrobe/"+file)){
@@ -52,6 +58,8 @@ final class Catalog {
             if(!cards.containsKey(a[1])&&!OPTIONS.containsKey(a[2]))singles.put(a[1],new Card(a[1],0,a[4],2,a[4],a[4],""));traits(a,5);
         }
         for(String[] a:rows("fittings.txt",5))fittings.computeIfAbsent(a[0],k->new ArrayList<>()).add(new Fitting(a[1],three(a[2]),three(a[3]),three(a[4])));
+        // Figures: identity|name|habits|seven measures|body|arm|leg. The first one needs no measures.
+        for(String[] a:rows("figures.txt",3)){figures.put(a[0],a[1]);if(a.length>=7)measures.put(a[0],a);if(List.of(a[2].split(" ")).contains("legs"))legs=a[0];}
         for(String[] a:rows("retired.txt",3))retired.put(a[0],new Retired(a[0],a[1],List.of(a[2].split(" "))));
         try(var s=Catalog.class.getResourceAsStream("/assets/finest_fashion/wardrobe/components.txt")){
             Entry e=null;
@@ -63,7 +71,7 @@ final class Catalog {
                 else if(a[0].equals("t")){int n=Integer.parseInt(a[1]);e.cloths.put(n,new Cloth(n,a[2],a[3].charAt(0),Integer.parseInt(a[4],16),Integer.parseInt(a[5],16)));}
             }
             // A build with fewer recipes offers fewer looks.
-            if(s!=null)cards.keySet().removeIf(k->mixed(k)&&worn.keySet().stream().filter(w->w.startsWith(k+"/")).anyMatch(w->home(k,w.substring(k.length()+1))==null));
+            if(s!=null)cards.keySet().removeIf(k->mixed(k)&&worn.keySet().stream().filter(w->w.startsWith(k+"/")&&!w.endsWith("/body")).anyMatch(w->home(k,w.substring(k.length()+1))==null));
         }catch(IOException x){throw new UncheckedIOException(x);}
     }
     static List<String> ids(){return List.copyOf(cards.keySet());}
@@ -97,6 +105,17 @@ final class Catalog {
             return a;
         }
         return null;
+    }
+    /** Every figure that can be chosen, by identity, with its name. */
+    static Map<String,String> figures(){return figures;}
+    /** The figure for a skirt that shows the legs, or null if this one does not. */
+    static String legged(String skirt){return skirt!=null&&legs!=null&&traits.getOrDefault("mini",Set.of()).contains(skirt)?legs:null;}
+    static Stature.Measures measures(String id){
+        String[] a=measures.get(id);if(a==null)return null;String[] n=a[3].split(" ");float[] f=new float[7];for(int i=0;i<7;i++)f[i]=Float.parseFloat(n[i]);
+        return new Stature.Measures(f[0],f[1],f[2],f[3],f[4],f[5],f[6],table(a[4]),table(a[5]),table(a[6]));
+    }
+    private static float[][] table(String s){
+        String[] rows=s.split(",");var out=new float[rows.length][];for(int i=0;i<rows.length;i++){String[] n=rows[i].split(" ");out[i]=new float[n.length];for(int k=0;k<n.length;k++)out[i][k]=Float.parseFloat(n[k]);}return out;
     }
     static List<Fitting> fittings(String asset){return fittings.getOrDefault(asset,List.of());}
     static Retired retired(String id){return id==null?null:retired.get(id);}

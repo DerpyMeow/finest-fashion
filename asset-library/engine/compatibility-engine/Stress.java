@@ -33,19 +33,27 @@ public final class Stress{
  static <T> T run(Callable<T> c)throws Exception{var t=new FutureTask<>(c);jobs.add(t);return t.get(180,TimeUnit.SECONDS);}
  static com.sun.management.ThreadMXBean threads(){return (com.sun.management.ThreadMXBean)ManagementFactory.getThreadMXBean();}
 
+ /** With -DstressSpikes=true: what the drawing thread did during frames longer than 40 ms, sampled every other millisecond. It costs a little itself, so times come from runs without it. */
+ static final boolean SPIKES=Boolean.getBoolean("stressSpikes");static final List<long[]> spikes=Collections.synchronizedList(new ArrayList<>());static final ConcurrentLinkedQueue<Object[]> seen=new ConcurrentLinkedQueue<>();
+ static void sample(){while(true)try{Thread.sleep(2);if(!on||render==null)continue;var s=render.getStackTrace();if(s.length==0)continue;String mine="";int found=0;for(var x:s)if(x.getClassName().startsWith("dev.finestfashion")&&found++<3)mine+=" < "+x.getClassName().substring(18)+"."+x.getMethodName()+":"+x.getLineNumber();
+  seen.add(new Object[]{System.nanoTime(),s[0].getClassName().replaceAll(".*\\.","")+"."+s[0].getMethodName()+mine});}catch(InterruptedException e){return;}}
+ static void tell(){if(!SPIKES)return;var all=new HashMap<String,Integer>();int n=0;var list=List.copyOf(spikes);for(Object[] o;(o=seen.poll())!=null;){long at=(Long)o[0];for(long[] s:list)if(at>s[0]&&at<=s[1]){all.merge((String)o[1],1,Integer::sum);n++;break;}}
+  spikes.clear();log("  spikes="+list.size()+" samples="+n);all.entrySet().stream().sorted((a,b)->b.getValue()-a.getValue()).limit(14).forEach(e->log("    "+e.getValue()+" "+e.getKey()));}
+
  @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
   if(e.phase!=TickEvent.Phase.START)return;render=Thread.currentThread();
   if(mc.f_91074_==null){
-   if(stage==0&&mc.f_91080_ instanceof net.minecraft.client.gui.screens.TitleScreen){stage=1;org.lwjgl.glfw.GLFW.glfwHideWindow(mc.m_91268_().m_85439_());
+   if(stage==0&&mc.f_91080_ instanceof net.minecraft.client.gui.screens.TitleScreen){stage=1;
     mc.m_231466_().m_233157_("stress",new LevelSettings("stress",GameType.CREATIVE,false,net.minecraft.world.Difficulty.PEACEFUL,true,new GameRules(),WorldDataConfiguration.f_244649_),new WorldOptions(1L,false,false),a->a.m_175515_(Registries.f_256729_).m_123013_(WorldPresets.f_226438_).m_247748_());}
    if(stage<2)return;
-  }else if(stage==1){stage=2;var t=new Thread(()->{try{Thread.sleep(6000);plan();log("DONE");run(()->{mc.m_91395_();return null;});}catch(Throwable x){stop(x);}},"stress plan");t.setDaemon(true);t.start();}
+  }else if(stage==1){stage=2;var t=new Thread(()->{try{Thread.sleep(6000);plan();log("DONE");run(()->{mc.m_91395_();return null;});}catch(Throwable x){stop(x);}},"stress plan");t.setDaemon(true);t.start();if(SPIKES){var w=new Thread(Stress::sample,"stress samples");w.setDaemon(true);w.start();}}
   for(FutureTask<?> j;(j=jobs.poll())!=null;)j.run();
  }
  @SubscribeEvent public static void draw(TickEvent.RenderTickEvent e){
+  if(e.phase==TickEvent.Phase.END)drawn++;
   if(stage<2)return;long now=System.nanoTime();
   if(e.phase==TickEvent.Phase.START){
-   if(on&&last!=0&&n<MAX)gap[n]=now-last;last=now;began=now;alloc0=threads().getThreadAllocatedBytes(Thread.currentThread().getId());
+   if(on&&last!=0&&n<MAX){gap[n]=now-last;if(SPIKES&&n>0&&gap[n]>40_000_000L)spikes.add(new long[]{last,now});}last=now;began=now;alloc0=threads().getThreadAllocatedBytes(Thread.currentThread().getId());
    if(q[0]==0)GL15.glGenQueries(q);
    while(qo<qi&&(qi-qo>14||GL15.glGetQueryObjecti(q[(qo%16)*2+1],GL15.GL_QUERY_RESULT_AVAILABLE)!=0)){long a=GL33.glGetQueryObjecti64(q[(qo%16)*2],GL15.GL_QUERY_RESULT),b=GL33.glGetQueryObjecti64(q[(qo%16)*2+1],GL15.GL_QUERY_RESULT);if(on&&g<MAX)gpu[g++]=b-a;qo++;}
    GL33.glQueryCounter(q[(qi%16)*2],GL33.GL_TIMESTAMP);
@@ -56,7 +64,7 @@ public final class Stress{
  static String ms(long[] a,int c,double p){if(c==0)return "-";long[] b=Arrays.copyOf(a,c);Arrays.sort(b);return String.format(Locale.ROOT,"%.2f",b[(int)Math.min(c-1,p*c)]/1e6);}
  static void end(String name)throws Exception{
   run(()->{on=false;return null;});int c=Math.max(1,n-1);long[] x=Arrays.copyOfRange(gap,1,Math.max(2,n)),y=gc();int slow=0,bad=0;for(int i=0;i<c;i++){if(x[i]>50e6)slow++;if(x[i]>16.7e6)bad++;}
-  log(name+String.format(Locale.ROOT," frames=%d sec=%.1f gap50=%s gap95=%s gap99=%s worst=%s over16=%d over50=%d cpu50=%s cpu99=%s gpu50=%s gpu99=%s allocKBperFrame=%.0f gc=%d gcMs=%d ",n,(System.nanoTime()-t0)/1e9,ms(x,c,.5),ms(x,c,.95),ms(x,c,.99),ms(x,c,.99999),bad,slow,ms(cpu,n,.5),ms(cpu,n,.99),ms(gpu,g,.5),ms(gpu,g,.99),bytes/1024./Math.max(1,n),y[0]-gc0[0],y[1]-gc0[1])+state(false));
+  log(name+String.format(Locale.ROOT," frames=%d sec=%.1f gap50=%s gap95=%s gap99=%s worst=%s over16=%d over50=%d cpu50=%s cpu99=%s gpu50=%s gpu99=%s allocKBperFrame=%.0f gc=%d gcMs=%d ",n,(System.nanoTime()-t0)/1e9,ms(x,c,.5),ms(x,c,.95),ms(x,c,.99),ms(x,c,.99999),bad,slow,ms(cpu,n,.5),ms(cpu,n,.99),ms(gpu,g,.5),ms(gpu,g,.99),bytes/1024./Math.max(1,n),y[0]-gc0[0],y[1]-gc0[1])+state(false));tell();
  }
  static int size(String c,String name){try{var o=f(k(c),name).get(null);return o instanceof Collection<?> l?l.size():((Map<?,?>)o).size();}catch(Exception e){return -1;}}
  /** Memory of heap, process and graphics card, and how full the caches of the mod are. */
@@ -72,6 +80,13 @@ public final class Stress{
  static void ready()throws Exception{long end=System.nanoTime()+60_000_000_000L;while(!run(()->{m(k("Avatar"),"refresh").invoke(self());return (boolean)m(k("Avatar"),"finished").invoke(self());})){if(System.nanoTime()>end)throw new Exception("A look never became ready");Thread.sleep(20);}}
  static Object figure()throws Exception{return f(k("Salon"),"figure").get(null);}
  static void command(String s)throws Exception{var v=mc.m_91092_();v.m_18691_(()->v.m_129892_().m_230957_(v.m_129893_().m_81324_(),s)).get(60,TimeUnit.SECONDS);}
+ static String pressed="";
+ /** Presses a control of the salon by its name, as the keyboard does. */
+ static void press(String id)throws Exception{try{run(()->{if(k("Salon").isInstance(mc.f_91080_))f(k("Salon"),"activate").set(mc.f_91080_,id);return null;});frames(2);}catch(Exception e){throw new Exception("After pressing "+id,e);}}
+ /** What can be pressed on the open page. */
+ static List<String> ids()throws Exception{return run(()->k("Salon").isInstance(mc.f_91080_)?new ArrayList<>((List<String>)f(k("Salon"),"order").get(mc.f_91080_)):new ArrayList<>());}
+ static volatile long drawn;
+ static void frames(int c)throws Exception{long to=drawn+c,end=System.nanoTime()+20_000_000_000L;while(drawn<to){if(System.nanoTime()>end)throw new Exception("The game draws no more");Thread.sleep(1);}}
  static void plan()throws Exception{
   var ids=(List<?>)List.of(Files.readString(Path.of("presets.txt")).trim().split("\\s+"));
   for(String line:Files.readAllLines(Path.of("plan.txt"))){
@@ -101,6 +116,18 @@ public final class Stress{
     // asks for the portraits of all presets and looks, as somebody who scrolls through the wardrobe
     case "portraits"->{var all=new ArrayList<Object>();for(Object id:ids)all.add(run(()->look((String)id)));for(String t:Files.readAllLines(Path.of("looks.txt")))all.add(run(()->look(t)));var get=m(k("Portraits"),"get",k("Look"));start();int made=0;long stop=System.nanoTime()+120_000_000_000L;
       for(Object l:all){while(run(()->get.invoke(null,l))==null&&System.nanoTime()<stop)Thread.sleep(15);made++;}end("portraits_"+made);}
+    // every page, every piece and every tab of the salon, and what can be pressed there
+    case "visit"->{run(()->{m(k("Salon"),"shut").invoke(mc.f_91080_);return null;});var all=new TreeSet<String>();int places=0;int pages=((Object[])f(k("Salon"),"PAGES").get(null)).length;start();
+      for(int i=0;i<pages;i++){press("page"+i);var here=ids();all.addAll(here);places++;
+       for(String x:here)if(x.matches("open.*")){press(x);var in=ids();all.addAll(in);places++;for(String y:in)if(y.startsWith("part")){press(y);all.addAll(ids());places++;}}}
+      end("visit");log("visited places="+places+" controls="+all.size());Files.write(Path.of("controls.txt"),all);System.out.println("CONTROLS "+String.join(" ",all));}
+    // presses that many controls by chance, always in the same order for the same seed. Whatever opens a window of the system or leaves the salon is left out.
+    case "press"->{var dice=new Random(Long.parseLong(a[2]));int many=Integer.parseInt(a[1]),done=0,opened=0;start();for(int i=0;i<many;i++){
+      var list=new ArrayList<>(ids());list.removeIf(x->x.matches("close|export|import|tofile|fromfile|file|clip|photo|snap|none|wear|act6|curtsy2"));
+      if(list.isEmpty()){run(()->{if(!(k("Salon").isInstance(mc.f_91080_)))m(k("Salon"),"open",Object.class).invoke(null,(Object)null);return null;});opened++;Thread.sleep(400);continue;}
+      String x=list.get(dice.nextInt(list.size()));pressed=x;press(x.startsWith("~")?x+(dice.nextBoolean()?"+":"-"):x);done++;
+      if(dice.nextInt(6)==0){int key=dice.nextBoolean()?90:89;run(()->{mc.f_91080_.m_7933_(key,0,2);return null;});}}
+      end(name);log("pressed "+done+" opened="+opened+" "+state(true));}
     case "reload"->{run(()->mc.m_91391_()).get(120,TimeUnit.SECONDS);Thread.sleep(4000);}
     case "quit"->{run(()->{mc.f_91073_.m_7462_();mc.m_91399_();mc.m_91152_(new net.minecraft.client.gui.screens.TitleScreen());return null;});Thread.sleep(3000);}
     default->throw new Exception("Unknown step: "+line);

@@ -35,7 +35,7 @@ final class Plain extends RenderLayer<AbstractClientPlayer,PlayerModel<AbstractC
         a.actor.of(who);a.gait.sample(a,partial,time);
         if(!a.gait.live){layer.m_6494_(stack,buffers,light,who,stride,speed,partial,time,yaw,pitch);return;}
         PlayerModel<AbstractClientPlayer> m=m_117386_();
-        stack.m_85836_();a.gait.body(stack);
+        stack.m_85836_();Gait.grow(stack,a);a.gait.body(stack);
         if(layer instanceof CustomHeadLayer)a.gait.head(stack,m.f_102808_.f_104200_,m.f_102808_.f_104201_,m.f_102808_.f_104202_);
         // Both arms at once, so each needs a place to keep its own angles.
         float lx=m.f_102812_.f_104203_,ly=m.f_102812_.f_104204_,lz=m.f_102812_.f_104205_,rx=m.f_102811_.f_104203_,ry=m.f_102811_.f_104204_,rz=m.f_102811_.f_104205_;

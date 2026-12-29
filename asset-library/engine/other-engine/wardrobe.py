@@ -110,7 +110,7 @@ def package(classes,dest,samples=None,frozen=False,pending=False):
         jar=Path(tmp)/'working.jar'
         with ZipFile(jar,'w',compression=ZIP_DEFLATED) as z:
             for key,value in sorted(entries.items()):
-                info=ZipInfo(key,(2026,12,27,0,0,0))
+                info=ZipInfo(key,(2026,12,28,0,0,0))
                 z.writestr(info,value,compress_type=ZIP_DEFLATED,compresslevel=6)
         with ZipFile(jar) as z:
             if z.testzip() or any(z.read(k)!=v for k,v in entries.items()):raise ValueError('Corrupt output')
@@ -171,6 +171,7 @@ def compare(work,classes,empty):
 def checks(ids):
     """Name, class and options of every check of a release. The long ones are cut into shares that run side by side."""
     jobs=[('WardrobeCheck','-Dprobe=true'),('LoadCheck',),('ArmCheck',),('LookCheck','-Dgame=.'),('RestCheck',),('TimberCheck',),('ServerCheck',),('RuffCheck',),('RuffCheck','-Dneck=true')]
+    jobs+=[('FigureCheck',f'-Dshare={i}','-Dof=3') for i in range(3)]
     for n in('HairCheck','GaitCheck','ArmorCheck','KneeCheck','HandbagCheck','UmbrellaCheck'):jobs+=[(n,f'-Dshare={i}','-Dof=6') for i in range(6)]
     jobs+=[('AtelierCheck',f'-Dshare={i}/4') for i in range(4)]
     own=dict(winter='WinterWardrobeTest',rose='RoseCheck',emerald='PenelopeCheck',celestial='CelestialCheck',accused='AccusedCheck',empress='EmpressCheck',couturiere='CouturiereCheck')

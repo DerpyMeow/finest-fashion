@@ -1,0 +1,455 @@
+{
+ "id": "1-1-3-2",
+ "name": "Promenade Figure",
+ "type": "base-model-shape",
+ "place": "body",
+ "like": "1-1-1",
+ "measures": {
+  "axis": 5.0,
+  "limb": 0.94,
+  "head": 0.85,
+  "neck": 0.5,
+  "out": 1.6,
+  "foot": 1.22,
+  "tall": 1.09,
+  "body": [
+   [-1.3, -2.08, 1.8, 1.6, 1.6, 1.62, 1.44, 1.472],
+   [-0.35, -0.805, 1.98, 1.74, 1.76, 1.728, 1.583, 1.611],
+   [0.1, -0.095, 2.2, 1.86, 1.9, 1.892, 1.701, 1.736],
+   [0.42, 0.368, 2.95, 1.98, 2.02, 2.551, 1.817, 1.842],
+   [0.72, 0.746, 4.02, 2.1, 2.12, 3.495, 1.934, 1.93],
+   [1.1, 1.1, 4.62, 2.2, 2.22, 4.043, 2.035, 2.018],
+   [1.6, 1.548, 4.7, 2.3, 2.32, 4.131, 2.139, 2.103],
+   [2.2, 2.044, 4.58, 2.4, 2.42, 4.047, 2.307, 2.187],
+   [3.0, 2.662, 4.42, 2.52, 2.5, 3.934, 2.528, 2.25],
+   [3.9, 3.328, 4.16, 2.62, 2.5, 3.702, 2.751, 2.25],
+   [4.8, 3.942, 3.86, 2.56, 2.4, 3.435, 2.593, 2.16],
+   [5.6, 4.456, 3.52, 2.34, 2.26, 3.133, 2.293, 2.034],
+   [6.6, 5.092, 3.12, 2.1, 2.1, 2.734, 1.991, 1.89],
+   [7.8, 5.902, 2.92, 2.0, 1.98, 2.511, 1.82, 1.782],
+   [8.6, 6.468, 2.94, 2.0, 2.0, 2.62, 1.847, 1.869],
+   [9.6, 7.2, 3.14, 2.08, 2.14, 2.92, 1.955, 2.093],
+   [10.8, 8.1, 3.44, 2.18, 2.36, 3.307, 2.093, 2.431],
+   [11.9, 8.95, 3.6, 2.16, 2.44, 3.564, 2.103, 2.541],
+   [12.7, 9.6, 3.46, 1.98, 2.24, 3.439, 1.948, 2.352],
+   [14.0, 11.0, 3.24, 1.64, 1.74, 3.24, 1.64, 1.785],
+   [15.4, 12.55, 3.0, 1.38, 1.44, 2.987, 1.374, 1.44],
+   [17.4, 14.6, 2.74, 1.2, 1.1, 2.712, 1.188, 1.092],
+   [19.0, 16.6, 2.7, 1.0, 1.28, 2.659, 0.985, 1.264],
+   [22.1, 21.2, 2.24, 0.7, 0.72, 2.186, 0.683, 0.703],
+   [24.0, 24, 2.3, 2.0, 1.1, 2.231, 1.94, 1.067]
+  ],
+  "arm": [
+   [0.5, 1.0, 0.92],
+   [1.05, 1.12, 1.026],
+   [2.2, 1.26, 1.143],
+   [3.2, 1.18, 1.062],
+   [4.3, 1.09, 0.977],
+   [5.75, 1.03, 0.919],
+   [6.5, 1.03, 0.917],
+   [7.3, 0.98, 0.872],
+   [8.4, 0.87, 0.774],
+   [9.4, 0.74, 0.659],
+   [10.25, 0.7, 0.632],
+   [11.0, 0.8, 0.731],
+   [13.5, 0.8, 0.76]
+  ],
+  "leg": [
+   [10.9, 1.9, 1.9, 8.18],
+   [12.8, 1.8, 1.778, 9.8],
+   [14.0, 1.6, 1.568, 11.15],
+   [15.4, 1.37, 1.284, 12.9],
+   [16.6, 1.17, 1.053, 14.45],
+   [17.4, 1.1, 0.998, 15.4],
+   [18.0, 1.06, 0.967, 16.2],
+   [18.9, 1.1, 1.012, 17.5],
+   [19.8, 1.02, 0.918, 18.8],
+   [20.8, 0.81, 0.712, 20.25],
+   [21.6, 0.66, 0.568, 21.42],
+   [22.1, 0.66, 0.561, 22.1],
+   [23.0, 1.0, 0.883, 23],
+   [24.0, 1.0, 0.92, 24]
+  ]
+ },
+ "traits": ["legs"],
+ "panels": [
+  {
+   "name": "head",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 1973,
+   "faces": 1792
+  },
+  {
+   "name": "scalp",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 1898,
+   "faces": 1800
+  },
+  {
+   "name": "torso",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 4680,
+   "faces": 4544
+  },
+  {
+   "name": "chemise",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 4753,
+   "faces": 4274
+  },
+  {
+   "name": "arm_l",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 1813,
+   "faces": 1698
+  },
+  {
+   "name": "hand_l",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 1916,
+   "faces": 1704
+  },
+  {
+   "name": "hand_l_hold",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 1916,
+   "faces": 1704
+  },
+  {
+   "name": "fist_l",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 264,
+   "faces": 224
+  },
+  {
+   "name": "arm_r",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 1813,
+   "faces": 1698
+  },
+  {
+   "name": "hand_r",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 1916,
+   "faces": 1704
+  },
+  {
+   "name": "hand_r_hold",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 1916,
+   "faces": 1704
+  },
+  {
+   "name": "fist_r",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 264,
+   "faces": 224
+  },
+  {
+   "name": "plate",
+   "bone": "face",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 609,
+   "faces": 560
+  },
+  {
+   "name": "leg",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 1716,
+   "faces": 1632
+  },
+  {
+   "name": "foot",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 660,
+   "faces": 608
+  },
+  {
+   "name": "drawers",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 2145,
+   "faces": 1920
+  },
+  {
+   "name": "briefs",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 2910,
+   "faces": 2784
+  },
+  {
+   "name": "shorts",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 1690,
+   "faces": 1536
+  },
+  {
+   "name": "longshorts",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 1690,
+   "faces": 1536
+  },
+  {
+   "name": "foot_mid",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 660,
+   "faces": 608
+  },
+  {
+   "name": "foot_high",
+   "bone": "boots",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 1.0
+   },
+   "vertices": 660,
+   "faces": 608
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "1-1-3-2_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "fbe2d4", "fbe2d4"]
+   ]
+  },
+  {
+   "name": "scalp",
+   "file": "1-1-3-2_scalp.png",
+   "fabric": "h",
+   "colors": [
+    [1, "scalp", "8a6a4a", "8a6a4a"]
+   ]
+  },
+  {
+   "name": "linen",
+   "file": "1-1-3-2_linen.png",
+   "fabric": ".",
+   "colors": [
+    [7, "linen", "f3ede2", "f3ede2"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "1-1-3-2_lace.png",
+   "fabric": ".",
+   "colors": [
+    [8, "lace", "f6f1e8", "f6f1e8"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "1-1-3-2_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [9, "ribbon", "dcb6bb", "dcb6bb"]
+   ]
+  }
+ ]
+}

@@ -79,10 +79,11 @@ def start(work,number,jar,cam,lines,ff,saved=None):
         if not ok or key in seen or 'arm64' in d['name'] or 'x86' in q[-1]:continue
         seen.add(key);cp.append(str(M/'libraries'/d['downloads']['artifact']['path']))
     cp.append(str(M/f'versions/{FORGE}/{FORGE}.jar'))
+    import testbed;place=testbed.prepare();exe,more,env=place or (java(17,'java'),[],{})   # the graphics card and the monitor a test game may use
     def fill(x):return x.replace('${library_directory}',str(M/'libraries')).replace('${classpath_separator}',';').replace('${version_name}',FORGE)
-    cmd=[java(17,'java'),'-Xms1G','-Xmx4G',*(fill(x) for x in f['arguments']['jvm']),'-cp',';'.join(cp),f['mainClass'],*(fill(x) for x in f['arguments']['game']),
+    cmd=[exe,*more,'-Xms1G','-Xmx4G',*(fill(x) for x in f['arguments']['jvm']),'-cp',';'.join(cp),f['mainClass'],*(fill(x) for x in f['arguments']['game']),
          '--username','Showcase','--version','1.20.1','--gameDir',str(game),'--assetsDir',str(M/'assets'),'--assetIndex',v['assetIndex']['id'],'--uuid','0'*32,'--accessToken','0','--userType','legacy','--width','1280','--height','720']
-    return game,subprocess.Popen(cmd,cwd=game,stdout=open(game/'log.txt','w'),stderr=subprocess.STDOUT,env=dict(os.environ,SHOWCASE_FFMPEG=ff or ''))
+    return game,subprocess.Popen(cmd,cwd=game,stdout=open(game/'log.txt','w'),stderr=subprocess.STDOUT,env=dict(os.environ,SHOWCASE_FFMPEG=ff or '',**env))
 def main():
     cards=catalog();a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('outfits',nargs='+',help='ids, or: all');a.add_argument('--jar',default=root/'latest-jar/Finest-Fashion.jar',type=Path)

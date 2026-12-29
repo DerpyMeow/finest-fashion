@@ -12,11 +12,11 @@ How body, close gowns, handbags, salon and fitting of 2.1 are built, with the re
 
 ## Two figures
 
-Every garment is drawn, fitted and layered on the first figure, whose shoulders and waist suit a wide gown. Close skirts are worn by the second one: narrower shoulders, a high waist, round hips, longer legs. `Stature` holds the map between them.
+Since 2.6 every figure is an asset with its own measures, see ../design/figures.md. Every garment is drawn, fitted and layered on the first figure, whose shoulders and waist suit a wide gown. Close skirts are worn by the second one: narrower shoulders, a high waist, round hips, longer legs. `Stature` holds the map between them.
 
 * `Composer` finishes a look on the first figure and sends everything through the map at the very end, so generators, `Fit` and `Armory` never need to know about the second. Draw new pieces for the first figure.
 * The map is smooth and monotone. Skin goes to skin, and what lies over it keeps its distance (`over`). Layers therefore stay in their order.
-* `Stature.slender` decides by the skirt, then the jacket, then the bodice. One look has one figure.
+* For the resting outfits `Stature.slender` decides by the skirt, then the jacket, then the bodice. One look has one figure.
 * `build` in `Dress` and `Gait` has the joints and girths of the figure that is worn. Never write 5.95, 11.5 or 17.4 into motion code again. `build.up` says how much higher the hips are: whatever rests on a lap has to rise with it.
 * Before the camera the arm stays as it was made (`Part.near`).
 * `Body.kit` closes every outfit with linen from below, `briefs`, `drawers`, `shorts` and `longshorts` in `figure.py`.

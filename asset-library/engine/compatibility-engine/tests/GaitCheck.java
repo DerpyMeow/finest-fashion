@@ -57,14 +57,15 @@ public class GaitCheck extends HairCheck {
  void verify(){
   com.mojang.blaze3d.vertex.PoseStack.real=true;
   Atelier.on=true;Setup.layers(new EntityRenderersEvent.AddLayers());d=Events.active.get(EntityRenderersEvent.AddLayers.current);step();
-  int share=Integer.getInteger("share",0),of=Integer.getInteger("of",1),n=0;String only=System.getProperty("look");
+  int share=Integer.getInteger("share",0),of=Integer.getInteger("of",1),n=0;String only=System.getProperty("look");var scenes=List.of(System.getProperty("scene","").isEmpty()?new String[0]:System.getProperty("scene").split(","));
   double fastest=0,inside=0;int frames=0;var bad=new ArrayList<String>();
   for(String id:Catalog.ids()){
    if(only!=null&&!id.equals(only)||n++%of!=share)continue;
    for(int fan=0;fan<2;fan++){
-    Look l=Look.preset(id);l.state=l.state&~Look.FAN|(fan==1?Look.FAN:0);Avatar.self.look=l;Avatar.self.shown=null;Avatar.self.change(true);p.f_20883_=0;p.x=p.y=p.z=0;Events.motion.reset(p);Avatar.self.gait.reset();sizes=new int[0];
+    Look l=Look.preset(id);l.shape=System.getProperty("figure");l.state=l.state&~Look.FAN|(fan==1?Look.FAN:0);Avatar.self.look=l;Avatar.self.shown=null;Avatar.self.change(true);p.f_20883_=0;p.x=p.y=p.z=0;Events.motion.reset(p);Avatar.self.gait.reset();sizes=new int[0];
     for(int i=0;i<30;i++)step();
     for(String m:SCENE){
+     if(!scenes.isEmpty()&&!scenes.contains(m))continue;
      l.sprint=m.equals("gathered")?1:0;double fast=0,low=99,high=-99,in=0;int face=0;String where="";
      int time=m.equals("curtsy")?Gait.LENGTH+4:m.startsWith("act")?76:LONG;if(m.startsWith("act"))Avatar.self.gait.salt=3100+310*(m.charAt(3)-48)-(int)Avatar.self.gait.time;
      for(int t=0;t<time;t++){

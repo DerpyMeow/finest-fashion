@@ -6,9 +6,9 @@ import dev.finestfashion.FinestFashion.Mesh;
 import dev.finestfashion.Wardrobe.Part;
 
 /**
- * The two figures the wardrobe is made for. Every garment is drawn, fitted and layered on the first one, whose shoulders and waist suit a wide gown.
- * What is cut close is worn by the second: narrower shoulders, a high waist, round hips and longer legs. All cloth goes through one smooth map from the
- * first figure to the second, so layers stay in their order, keep their thickness, and a piece of any outfit fits both.
+ * The figures the wardrobe is worn by. Every garment is drawn, fitted and layered on the first one. Each of the others is an asset of the library with
+ * measures of its own. All cloth goes through one smooth map from the first figure to that one, so layers stay in their order, keep their thickness,
+ * and a piece of any outfit fits every figure.
  */
 final class Stature {
     /** Distance of an arm from the middle, and of the joint in the shoulder. limb: length of the arms against the first figure. */
@@ -19,19 +19,32 @@ final class Stature {
     final float up;
     /** How wide the shoulders are against the first figure. */
     final float broad;
+    /** How much larger the whole figure is drawn, from the ground up. What the game knows of her, such as her hitbox, stays. */
+    final float tall;
     private final float[] girth;private final float from;
+    /** The map from the first figure. null: this is the first. */
+    private final Measures cut;private float[][] fine;
     /** Mean radius of a leg at hip, knee and ankle. */
     final float hipGirth,kneeGirth,ankleGirth;
-    private Stature(float axis,float joint,float limb,float hip,float knee,float ankle,float out,float foot,float from,float a,float b,float c,float... girth){
-        this.axis=axis;this.joint=joint;this.limb=limb;this.hip=hip;this.knee=knee;this.ankle=ankle;this.out=out;this.foot=foot;this.girth=girth;this.from=from;up=11.5f-hip;broad=axis/5.95f;hipGirth=a;kneeGirth=b;ankleGirth=c;
+    private Stature(float axis,float joint,float limb,float hip,float knee,float ankle,float out,float foot,float from,float tall,Measures cut,float a,float b,float c,float... girth){
+        this.axis=axis;this.joint=joint;this.limb=limb;this.hip=hip;this.knee=knee;this.ankle=ankle;this.out=out;this.foot=foot;this.girth=girth;this.from=from;this.tall=tall;this.cut=cut;up=11.5f-hip;broad=axis/5.95f;hipGirth=a;kneeGirth=b;ankleGirth=c;
     }
     float girth(float y){float f=Math.max(0,Math.min(girth.length-1.01f,y-from));int i=(int)f;return girth[i]+(girth[i+1]-girth[i])*(f-i);}
     /** Where a point of an arm lies that was this high on the first figure. */
     float arm(float y){return 1.05f+(y-1.05f)*limb;}
 
-    /** Whose body a look shows. A wide skirt decides for the first figure, whatever is worn with it. */
-    static boolean slender(Look l){
-        if(l==null)return false;String s=l.source("skirt");if(s==null)s=l.source("jacket");if(s==null)s=l.source("bodice");if(s==null)s=l.base;
+    /** The numbers of a figure, as the library has them. body, arm and leg are tables like those below. */
+    record Measures(float axis,float limb,float head,float neck,float out,float foot,float tall,float[][] body,float[][] arm,float[][] leg){}
+    private static final Map<String,Stature> made=new HashMap<>();
+    /** Whose body a look shows. */
+    static Stature of(Look l){
+        if(l==null||l.wood==2)return CLASSIC;String id=l.figure();var m=Catalog.measures(id);
+        if(m!=null)synchronized(made){return made.computeIfAbsent(id,k->new Stature(m));}
+        return l.shape==null&&slender(l)?SLENDER:CLASSIC;
+    }
+    /** Outfits that rest ask for the slender figure by their skirt. */
+    private static boolean slender(Look l){
+        String s=l.source("skirt");if(s==null)s=l.source("jacket");if(s==null)s=l.source("bodice");if(s==null)s=l.base;
         return Couturier.SLENDER.contains(s);
     }
 
@@ -58,43 +71,52 @@ final class Stature {
         if(i==0)return (t[1][k]-t[0][k])/(t[1][0]-t[0][0]);int n=t.length-1;if(i==n)return (t[n][k]-t[n-1][k])/(t[n][0]-t[n-1][0]);
         float a=(t[i][k]-t[i-1][k])/(t[i][0]-t[i-1][0]),b=(t[i+1][k]-t[i][k])/(t[i+1][0]-t[i][0]);return a*b<=0?0:2*a*b/(a+b);
     }
-    static float down(float y){return y<BODY[0][0]?y-.6f:y>24?y:at(BODY,y,1);}
-    private static float radius(float y){float lo=8,hi=24;for(int i=0;i<30;i++){float m=(lo+hi)/2;if(down(m)<y)lo=m;else hi=m;}return at(LEG,lo,2);}
+    private static float down(float[][] body,float y){return y<body[0][0]?y+body[0][1]-body[0][0]:y>24?y:at(body,y,1);}
+    /** Where a point of a leg lies. A figure may hold her legs apart from her skirts, so that a short hem ends higher on a long leg. */
+    private static float limb(Measures c,float y){float[][] l=c.leg;return l[0].length<4||y<l[0][0]||y>24?down(c.body,y):at(l,y,3);}
+    private static float radius(Measures c,float y){float lo=8,hi=24;for(int i=0;i<30;i++){float m=(lo+hi)/2;if(limb(c,m)<y)lo=m;else hi=m;}return at(c.leg,lo,2);}
     private static float ease(float a){a=Math.max(0,Math.min(1,a));return a*a*(3-2*a);}
     /** Distance of the skin from the axis in a direction, on a rounded section. s, c: parts of the direction to the side and to the front. */
-    private static float skin(float w,float f,float b,float s,float c){double p=Math.pow(Math.abs(s)/w,2.45)+Math.pow(Math.abs(c)/(c>0?f:b),2.45);return (float)Math.pow(p,-1/2.45);}
+    private static float skin(float w,float f,float b,float s,float c){double p=Math.pow(Math.abs(s)/w,2.45)+Math.pow(Math.abs(c)/(c>0?f:b),2.45);return (float)Math.pow(Math.max(p,1e-6),-1/2.45);}
     /** The heights are looked up once for every cloth point, in tables of a sixteenth of a pixel. */
-    private static final int N=16*40;private static final float[][] fine=new float[N+2][];
-    static{for(int i=0;i<fine.length;i++){float y=-10+i/16f;fine[i]=new float[]{down(y),at(BODY,y,2),at(BODY,y,3),at(BODY,y,4),at(BODY,y,5),at(BODY,y,6),at(BODY,y,7),at(ARM,y,1),at(ARM,y,2),at(LEG,y,1),at(LEG,y,2)};}}
-    private static float read(float y,int k){float f=Math.max(0,Math.min(N,(y+10)*16));int i=(int)f;f-=i;return fine[i][k]+(fine[i+1][k]-fine[i][k])*f;}
-    static final Stature CLASSIC=new Stature(5.95f,5.62f,1,11.5f,17.4f,22.1f,1.72f,1.38f,10.9f,2.05f,1.34f,.92f,2.02f,2.05f,2.00f,1.85f,1.66f,1.48f,1.34f,1.24f,1.20f,1.26f,1.16f,.92f,.74f,.8f);
-    static final Stature SLENDER=slenderFigure();
-    private static Stature slenderFigure(){
-        float[] g=new float[16];for(int i=0;i<g.length;i++)g[i]=radius(8.6f+i);
-        return new Stature(AXIS,AXIS-.33f,LIMB,down(11.5f),down(17.4f),22.1f,1.70f,1.26f,8.6f,radius(down(11.9f)),radius(down(16.9f)),radius(down(21.9f)),g);
+    private static final int N=16*40;
+    private static float[][] fine(Measures c){
+        var f=new float[N+2][];float[][] B=c.body,A=c.arm,L=c.leg;
+        for(int i=0;i<f.length;i++){float y=-10+i/16f;f[i]=new float[]{down(B,y),at(B,y,2),at(B,y,3),at(B,y,4),at(B,y,5),at(B,y,6),at(B,y,7),at(A,y,1),at(A,y,2),at(L,y,1),at(L,y,2),limb(c,y)};}
+        return f;
     }
+    private float read(float y,int k){float f=Math.max(0,Math.min(N,(y+10)*16));int i=(int)f;f-=i;return fine[i][k]+(fine[i+1][k]-fine[i][k])*f;}
+    static final Stature CLASSIC=new Stature(5.95f,5.62f,1,11.5f,17.4f,22.1f,1.72f,1.38f,10.9f,1,null,2.05f,1.34f,.92f,2.02f,2.05f,2.00f,1.85f,1.66f,1.48f,1.34f,1.24f,1.20f,1.26f,1.16f,.92f,.74f,.8f);
+    static final Stature SLENDER=new Stature(new Measures(AXIS,LIMB,HEAD,NECK,1.70f,1.26f,1,BODY,ARM,LEG));
+    private Stature(Measures c){
+        this(c.axis,c.axis-.33f,c.limb,limb(c,11.5f),limb(c,17.4f),22.1f,c.out,c.foot,8.6f,c.tall,c,radius(c,limb(c,11.9f)),radius(c,limb(c,16.9f)),radius(c,limb(c,21.9f)),around(c));
+        fine=fine(c);
+    }
+    private static float[] around(Measures c){float[] g=new float[16];for(int i=0;i<g.length;i++)g[i]=radius(c,8.6f+i);return g;}
     /** Skin goes to skin, and what lies over it keeps its distance. */
     private static float over(float r,float old,float now){return r<old?r*now/old:now+r-old;}
 
-    private static void trunk(float x,float y,float z,float[] to){
+    private void trunk(float x,float y,float z,float[] to){
         float r=(float)Math.sqrt(x*x+z*z)+1e-5f,s=x/r,c=-z/r,a=skin(read(y,1),read(y,2),read(y,3),s,c),b=skin(read(y,4),read(y,5),read(y,6),s,c),e=r-a;
         // What hangs over the arms goes with the arms. Below the waist wide cloth keeps its width.
         float d=b-a,low=ease((y-7.5f)/3f),far=e<=0?0:e/6;d*=1-low+low/(1+far*far);
-        if(e>.7f&&y<10.5f){float k=ease((e-.7f)/1.6f)*(1-ease((y-8f)/2.5f))*s*s;d+=(-(5.95f-AXIS)*Math.abs(s)-d)*k;}
+        if(e>.7f&&y<10.5f){float k=ease((e-.7f)/1.6f)*(1-ease((y-8f)/2.5f))*s*s;d+=(-(5.95f-axis)*Math.abs(s)-d)*k;}
         float q=e<0?r*b/a:r+d;to[0]=s*q;to[1]=y>-10&&y<30?read(y,0):y;to[2]=-c*q;
     }
-    private static void arm(float x,float y,float z,int side,float[] to){
-        x-=side*5.95f;float r=(float)Math.sqrt(x*x+z*z)+1e-5f,q=over(r,read(y,7),read(y,8))/r;to[0]=side*AXIS+x*q;to[1]=1.05f+(y-1.05f)*(y<1.05f?1:LIMB);to[2]=z*q;
+    /** Where cloth of the trunk or the skirts lies that was here on the first figure, in x, y, z. Hands that hold it go along. */
+    void cloth(float[] at){if(cut!=null)trunk(at[0],at[1],at[2],at);}
+    private void arm(float x,float y,float z,int side,float[] to){
+        x-=side*5.95f;float r=(float)Math.sqrt(x*x+z*z)+1e-5f,q=over(r,read(y,7),read(y,8))/r;to[0]=side*axis+x*q;to[1]=1.05f+(y-1.05f)*(y<1.05f?1:limb);to[2]=z*q;
     }
-    private static void leg(float x,float y,float z,float[] to){
-        float r=(float)Math.sqrt(x*x+z*z)+1e-5f,q=over(r,read(y,9),read(y,10))/r;to[0]=x*q;to[1]=read(y,0);to[2]=z*q;
+    private void leg(float x,float y,float z,float[] to){
+        float r=(float)Math.sqrt(x*x+z*z)+1e-5f,q=over(r,read(y,9),read(y,10))/r;to[0]=x*q;to[1]=y>-10&&y<30?read(y,11):y;to[2]=z*q;
     }
     /** Head, hair and everything on them, a little smaller and on a longer neck. Long veils still reach the floor. */
-    private static void head(float x,float y,float z,float[] to){float k=1-ease((y-7f)/15f),f=1-(1-HEAD)*k;to[0]=x*f;to[2]=z*f;to[1]=y-((1-HEAD)*y+NECK)*k;}
-    private static void map(int slot,float x,float y,float z,float[] to){
+    private void head(float x,float y,float z,float[] to){float k=1-ease((y-7f)/15f),f=1-(1-cut.head)*k;to[0]=x*f;to[2]=z*f;to[1]=y-((1-cut.head)*y+cut.neck)*k;}
+    private void map(int slot,float x,float y,float z,float[] to){
         switch(slot){case 0,1,6,7,19->head(x,y,z,to);case 3->arm(x,y,z,1,to);case 4->arm(x,y,z,-1,to);case 12->leg(x,y,z,to);case 16,17,18,20->{to[0]=x;to[1]=y;to[2]=z;}default->trunk(x,y,z,to);}
     }
-    private static float[] mapped(float[] v,int slot){
+    private float[] mapped(float[] v,int slot){
         float[] r=v.clone(),p=new float[3],q=new float[3],w=new float[3];final float e=.03f;
         for(int j=0;j<v.length;j+=8){
             float x=v[j]*16,y=v[j+1]*16,z=v[j+2]*16,nx=v[j+5],ny=v[j+6],nz=v[j+7];map(slot,x,y,z,p);r[j]=p[0]/16;r[j+1]=p[1]/16;r[j+2]=p[2]/16;
@@ -108,13 +130,14 @@ final class Stature {
         return r;
     }
     /** Meshes that several looks share are shared here as well. */
-    private static final Map<Mesh,SoftReference<Mesh>> known=Collections.synchronizedMap(new WeakHashMap<>());
-    private static Mesh mapped(Mesh m,int slot){
+    private final Map<Mesh,SoftReference<Mesh>> known=Collections.synchronizedMap(new WeakHashMap<>());
+    private Mesh mapped(Mesh m,int slot){
         var r=known.get(m);Mesh n=r==null?null:r.get();if(n!=null)return n;
         n=m.shaped(mapped(m.v,slot));if(m.hold!=null)n.hold=mapped(m.hold,slot);known.put(m,new SoftReference<>(n));return n;
     }
-    /** The finished clothes on the second figure. Before the camera an arm stays as it was made. */
-    static List<Part> slender(List<Part> list){
+    /** The finished clothes on this figure. Before the camera an arm stays as it was made. */
+    List<Part> wear(List<Part> list){
+        if(cut==null)return list;
         var out=new ArrayList<Part>(list.size());
         for(Part p:list){
             Part q=new Part(p,mapped(p.mesh,p.slot),p.cloth,true);if(p.shut!=null)q.shut=mapped(p.shut,p.slot);if(p.slot==3||p.slot==4)q.near=p.near!=null?p.near:p.mesh;out.add(q);

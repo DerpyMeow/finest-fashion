@@ -1,7 +1,7 @@
 {
  "note": "Every identity that was ever given. An identity is never given twice. next: the number the next asset of a type gets.",
  "next": {
-  "1-1": 3,
+  "1-1": 5,
   "1-2": 29,
   "1-3": 92,
   "2-1": 24,
@@ -38,7 +38,7 @@
    "status": "approved",
    "source": "body",
    "form": "figure",
-   "presets": ["Violet Aristocrat", "Crimson Noblewoman", "Winter Duchess", "Rose Princess", "Emerald Heiress", "Celestial Duchess", "The Accused Duchess", "The Crimson Empress", "The Rose Couturière", "Sapphire Aristocrat", "Porcelain Duchess", "Rosé Empress", "Porcelain Reverie", "Midnight Rosarium", "Nocturne Brocade", "Verdant Estate", "Rosewood Mourning", "Woodland Heiress", "Imperial Burgundy", "Winter Sovereign", "Sapphire Frost", "Winter Blossom", "Ivory Promenade", "Mayfair Check", "Scarlet Regent"],
+   "presets": ["Violet Aristocrat", "Crimson Noblewoman", "Winter Duchess", "Rose Princess", "Emerald Heiress", "Celestial Duchess", "The Accused Duchess", "The Crimson Empress", "The Rose Couturière", "Sapphire Aristocrat", "Porcelain Duchess", "Rosé Empress", "Porcelain Reverie", "Midnight Rosarium", "Nocturne Brocade", "Verdant Estate", "Rosewood Mourning", "Woodland Heiress", "Imperial Burgundy", "Winter Sovereign", "Sapphire Frost", "Winter Blossom", "Ivory Promenade", "Scarlet Regent"],
    "history": {
     "2": "2026-12-27: The throat is closed: nobody can look into the neck when she looks straight up"
    }
@@ -50,6 +50,29 @@
    "source": "slender",
    "form": "",
    "presets": []
+  },
+  "1-1-3": {
+   "name": "Promenade Figure",
+   "version": 2,
+   "status": "approved",
+   "source": "body",
+   "form": "",
+   "presets": ["Mayfair Check"],
+   "history": {
+    "1": "2026-12-28: Longer legs, higher hips, a slightly smaller head and slimmer arms, for outfits that show the legs. A map from 1-1-1",
+    "2": "2026-12-28: The hem of short skirts reaches a little further down the longer thigh, so it covers her when she crouches, sits and rides."
+   }
+  },
+  "1-1-4": {
+   "name": "Regent Figure",
+   "version": 1,
+   "status": "approved",
+   "source": "body",
+   "form": "",
+   "presets": ["Scarlet Regent, Stately"],
+   "history": {
+    "1": "2026-12-28: Tall and stately: a long body with a narrow waist, higher hips and a longer neck, the head a little smaller. A map from 1-1-1"
+   }
   },
   "1-2-1": {
    "name": "Rudbeckia's Face",
@@ -73,7 +96,7 @@
    "status": "approved",
    "source": "empress",
    "form": "",
-   "presets": ["The Crimson Empress", "Nocturne Brocade", "Winter Sovereign", "Scarlet Regent"]
+   "presets": ["The Crimson Empress", "Nocturne Brocade", "Winter Sovereign", "Scarlet Regent", "Scarlet Regent, Stately"]
   },
   "1-2-4": {
    "name": "Isolde's Face",
@@ -533,7 +556,7 @@
    "status": "approved",
    "source": "sovereign",
    "form": "style1",
-   "presets": ["Winter Sovereign", "Scarlet Regent"]
+   "presets": ["Winter Sovereign", "Scarlet Regent", "Scarlet Regent, Stately"]
   },
   "1-3-26": {
    "name": "Pink Low Twist",
@@ -659,7 +682,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving."
    }
@@ -1464,7 +1487,7 @@
    "status": "approved",
    "source": "headwear",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -1747,7 +1770,7 @@
    "status": "approved",
    "source": "earrings",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving."
    }
@@ -2047,7 +2070,7 @@
    "status": "approved",
    "source": "bodice",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -2185,7 +2208,7 @@
    "status": "approved",
    "source": "collar",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -2312,7 +2335,7 @@
    "status": "approved",
    "source": "necklace",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -2804,7 +2827,7 @@
    "status": "approved",
    "source": "sleeves",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -2912,7 +2935,7 @@
    "status": "approved",
    "source": "burgundy",
    "form": "",
-   "presets": ["Imperial Burgundy", "Scarlet Regent"]
+   "presets": ["Imperial Burgundy", "Scarlet Regent", "Scarlet Regent, Stately"]
   },
   "4-2-14": {
    "name": "Sovereign Black Gloves",
@@ -3308,7 +3331,7 @@
    "status": "approved",
    "source": "underskirt",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Dark underskirt of the refined Scarlet Regent"
    }
@@ -3319,7 +3342,7 @@
    "status": "approved",
    "source": "underskirt",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Dark underskirt of the refined Scarlet Regent"
    }
@@ -3833,7 +3856,7 @@
    "status": "approved",
    "source": "skirt",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -3845,7 +3868,7 @@
    "status": "approved",
    "source": "skirt",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -4095,7 +4118,7 @@
    "status": "approved",
    "source": "overskirt",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -4107,7 +4130,7 @@
    "status": "approved",
    "source": "overskirt",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -4355,7 +4378,7 @@
    "status": "approved",
    "source": "drapery",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -4367,7 +4390,7 @@
    "status": "approved",
    "source": "drapery",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -4782,7 +4805,7 @@
    "status": "approved",
    "source": "flourish",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -4794,7 +4817,7 @@
    "status": "approved",
    "source": "flourish",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -4886,7 +4909,7 @@
    "status": "approved",
    "source": "bow",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -4898,7 +4921,7 @@
    "status": "approved",
    "source": "bow",
    "form": "",
-   "presets": ["Scarlet Regent"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
@@ -5054,7 +5077,7 @@
    "status": "approved",
    "source": "empress",
    "form": "",
-   "presets": ["The Crimson Empress", "Scarlet Regent"]
+   "presets": ["The Crimson Empress", "Scarlet Regent", "Scarlet Regent, Stately"]
   },
   "8-2-9": {
    "name": "Couture Rose Fan",
@@ -5485,7 +5508,7 @@
    "status": "approved",
    "source": "empress",
    "form": "",
-   "presets": ["The Crimson Empress", "Scarlet Regent"]
+   "presets": ["The Crimson Empress", "Scarlet Regent", "Scarlet Regent, Stately"]
   },
   "9-1-9": {
    "name": "Blush Couture Slippers",

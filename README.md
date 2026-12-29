@@ -2,7 +2,7 @@
 
 **A wardrobe of fine gowns for Minecraft Java 1.20.1.**
 
-Finest Fashion turns your player into an elegantly dressed manhwa lady. She keeps the square head of Minecraft and wears everything else a court could wish for: brocade and tulle, trains and bustles, fur, pearls, opera gloves and towering hats. There are twenty-five detailed outfits for five characters, nearly a hundred single pieces to add to them, five handbags, three umbrellas, a dressing salon with its own stylist where you combine and dye everything, armor that is cut to fit every gown, and wooden mannequins that display your looks.
+Finest Fashion turns your player into an elegantly dressed manhwa lady. She keeps the square head of Minecraft and wears everything else a court could wish for: brocade and tulle, trains and bustles, fur, pearls, opera gloves and towering hats. There are twenty-six detailed outfits for five characters, nearly a hundred single pieces to add to them, five handbags, three umbrellas, a dressing salon with its own stylist where you combine and dye everything, armor that is cut to fit every gown, and wooden mannequins that display your looks.
 
 She is no costume on a stiff figure. She walks, runs, turns, crouches, swims, glides and rides with you, and her skirts, sleeves and hair follow. It is best seen in third person (**F5**). In first person your hand wears the matching sleeve, glove or gauntlet.
 
@@ -33,13 +33,14 @@ Every outfit has its own cut, its own cloth, its own jewelry and its own way of 
 | **Verdant Estate** | Rudbeckia | Green country jacket over a ruffled ivory jabot and pleated skirt, with a laced brown corset and striped hip bows |
 | **Rosewood Mourning** | Isolde | Blue-black silk with antique lace, dark roses and dusty pink sashes, and a wide bonnet lined in rose |
 | **Scarlet Regent** | Seraphina | Deep maroon velvet court gown with a woven pattern, gold lace and embroidered lilies along every hem, over striped panels, jeweled gold bands and a dark underskirt. The grand skirt ends in a long imperial train. Crimson roses trail down the skirt, a garnet bow with long tails closes the back, and a pleated ivory collar edged in gold lace stands open behind the head. With shoulders in three gold-edged tiers, a padded headdress set with garnets, pearls and black gloves |
+| **Scarlet Regent, Stately** | Seraphina | The same regalia on a taller, longer figure with a narrow waist and a high neck |
 
 ### Town and promenade
 
 | Outfit | Character | Look |
 |---|---|---|
 | **Ivory Promenade** | Isolde | Ivory walking dress with a pleated front and full sleeves, a sage brocade corset and swept overskirt, a cascade of ribbons at one hip and a straw hat with flowers and a long veil |
-| **Mayfair Check** | Isolde | A short outfit for town: cropped double-breasted jacket in black and sand check, pleated olive skirt, bare legs or stockings, soft suede ankle boots and long loose curls |
+| **Mayfair Check** | Isolde | A short outfit for town: cropped double-breasted jacket in black and sand check, pleated olive skirt, long legs, bare or in stockings, soft suede ankle boots and long loose curls |
 
 ### Winter
 
@@ -82,7 +83,9 @@ Press **O**. You stand in a tall atelier with arched windows, racks of gowns, a 
 
 **Making it yours**
 
-- **See what you wear** in five groups: Look, Head, Gown, Extras and Armor. Choose a piece, and its styles, colors and fit open on a page of their own.
+- **Find everything in five groups**: *Character* for figure, face and hair, *Clothing*, *Accessories*, *Finishing* for the colors of the whole outfit, armor and your changes, and *Movement*. Two clicks lead to any piece, and a golden dot marks what she wears.
+- **Work on one card**: it shows the piece, where it comes from, a switch to take it off, and its colors to touch. Styles, colors and fit follow right below.
+- **Choose a figure**: the classic one, one with longer legs for short skirts, or a tall and stately one. Every garment is fitted to it.
 - **Combine** pieces of any outfit: hair, hats, veils, jewelry, bodices, collars, sleeves, every layer of the skirt, drapes, bows, gloves, stoles, fans, shoes, stockings, handbags and umbrellas. Hair, layers and armor are fitted to each other, and a comb or a bow keeps its place on a style it was never made for.
 - **Dye** a whole family of cloth or a single one, down to highlights in the hair and nails in matte, gloss or pearl.
 - **Move, turn and resize** every piece, or let **Measure to Fit** go over the whole look. Lock a piece and it stays as it is.
@@ -146,7 +149,7 @@ Skirts, trains, ribbons, veils and long hair sway, trail and settle by themselve
 
 Satin, velvet, fur, lace, tweed, hair, metal and pearls each catch the light in their own way. The Celestial Duchess even wears twinkling stars. No shader pack is needed, and shader packs work.
 
-Under the clothes is a whole figure, with proper underclothes, feet in real heels, and hands with five fingers that hold what they carry. Stockings come in silk, sheer, net, wool or dotted with pearls.
+Under the clothes is a whole figure, one of three to choose from, with proper underclothes, feet in real heels, and hands with five fingers that hold what they carry. Stockings come in silk, sheer, net, wool or dotted with pearls.
 
 ## The wooden mannequin
 

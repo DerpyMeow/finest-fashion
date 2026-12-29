@@ -189,12 +189,14 @@ def build(lib=None,only=None,pending=False):
     planned={*ids,'renewal','vespers','crimson','figure','handbags'};plans=[json.loads(f.read_text(encoding='utf8')) for f in ASSEMBLY.glob('*.json') if f.stem in planned];inside={h[0] for d in plans for x in d.get('panels',[])+d.get('meshes',[]) for h in x.get('of',())}|{i for p in order_ if p['id'] in planned or p['id'] in('violet','crimson') for f in p['wears'].values() for i in f.values() if i not in lib.pending}
     alone=[k for k in lib.live() if k not in inside and lib.assets[k]['source'] not in('hosiery','nails','handbag','body')]
     if only is not None:alone=[]
-    many={i for i in alone if sum(i in f.values() for q in order_ for f in q['wears'].values())>1};habits={};whole=[(k,f) for q in order_ if q['id'] in planned or q['id'] in('violet','crimson') for k,f in q['wears'].items()]
+    many={i for i in alone if len({(k,*sorted(f.items())) for q in order_ for k,f in q['wears'].items() if i in f.values()})>1};habits={};whole=[(k,f) for q in order_ if q['id'] in planned or q['id'] in('violet','crimson') for k,f in q['wears'].items()]
     for p in order_:
         if p['id'] in planned or p['id'] in('violet','crimson') or not alone:continue
         worn=exclusive(lib,p,[i for i in alone if i not in many],whole)
         if not worn:continue
         data,full,l,li=partly(lib,p,worn);n=p['id'];files[W+n+'.bin']=data;files[W+n+'.png']=full;letters_.append(f'{l} {n}');lines+=li;content[n]=(data,full);taken={i for i,_,_ in worn};alone=[i for i in alone if i not in taken]
+        # Another preset that wears the same in the same forms borrows it from this file.
+        whole+=[(k,f) for k,f in p['wears'].items() if set(f.values())<=taken]
         habits[n]={t for i in taken for t in lib.get(i).facts.get('traits',[])}
     for ident in alone:
         data,full,l,li=single(lib,ident);n=key_of(ident);files[W+n+'.bin']=data;files[W+n+'.png']=full;letters_.append(f'{l} {n}');lines+=li
@@ -212,8 +214,16 @@ def build(lib=None,only=None,pending=False):
     for k,v in lib.assets.items():
         if v['status']=='approved' and v['source'] in('hosiery','nails','handbag'):rows.append(f"{k}|{v['form']}|{v['source']}||{v['name']}")
     for ident in alone:rows.append(f"{ident}|{key_of(ident)}|{TYPES[parse(ident)[0]]['slot']}||{lib.assets[ident]['name']}|{' '.join(lib.get(ident).facts.get('traits',[]))}")
-    files[W+'assets.txt']=('\n'.join(rows)+'\n').encode();files[W+'fittings.txt']=fittings(lib,order_);files[W+'retired.txt']=''.join('|'.join((r['id'],r['title'],' '.join(r['heirs'])))+'\n' for r in json.loads((OTHERS/'retired.json').read_text(encoding='utf8'))).encode()
+    files[W+'figures.txt']=figures(lib);files[W+'assets.txt']=('\n'.join(rows)+'\n').encode();files[W+'fittings.txt']=fittings(lib,order_);files[W+'retired.txt']=''.join('|'.join((r['id'],r['title'],' '.join(r['heirs'])))+'\n' for r in json.loads((OTHERS/'retired.json').read_text(encoding='utf8'))).encode()
     return files,content
+def figures(lib):
+    """One line for each figure: asset | name | habits | seven measures | body | arm | leg. All but the first are a map from it, see Stature."""
+    out=[];row=lambda r:' '.join('%g'%x for x in r)
+    for i in sorted((i for i in lib.live() if parse(i)[0]=='1-1'),key=order):
+        f=lib.get(i).facts;m=f.get('measures');line=[i,lib.assets[i]['name'],' '.join(f.get('traits',[]))]
+        if m:line+=[row(m[k] for k in('axis','limb','head','neck','out','foot','tall'))]+[','.join(map(row,m[k])) for k in('body','arm','leg')]
+        out.append('|'.join(line))
+    return ''.join(l+'\n' for l in out).encode()
 def fittings(lib,order_=()):
     """One line for each rule: asset | other | move | size | turn. The other is an asset, a type or an outfit."""
     out=[]
@@ -235,7 +245,7 @@ def compare(jar):
     """Every mesh, picture and list of the approved outfits against a released JAR."""
     z=zipfile.ZipFile(jar);files,_=build();wrong=[];exact=0
     for n,b in files.items():
-        if n.endswith(('presets.txt','assets.txt','fittings.txt','retired.txt')):continue
+        if n.endswith(('presets.txt','assets.txt','fittings.txt','retired.txt','figures.txt')):continue
         o=z.read(n)
         if n.endswith('.bin'):
             o=pack.unmesh(o) if o[:4]==b'RW02' else o

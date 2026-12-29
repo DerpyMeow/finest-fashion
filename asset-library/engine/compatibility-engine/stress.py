@@ -3,8 +3,10 @@
 python asset-library/engine/compatibility-engine/stress.py --jar X.jar [--plan short|long|FILE] [--mods FOLDER] [--shader NAME] [-o report.txt]
 
 The game runs in a temporary folder with a world of its own and a hidden window. Installed games, worlds and settings are only read.
+--spikes tells what the drawing thread did during slow frames. The times themselves come from runs without it.
 --mods copies the other mods of an installed game beside the JAR, --shader one of its shader packs, so its owner's setup can be measured.
-Steps of a plan: camera N, bare, wear LOOK, watch NAME SECONDS, cycle ROUNDS MS, state NAME, crowd N, clear, salon, choose ROUNDS MS, mixed MS, portraits, leave, reload, quit.
+Steps of a plan: camera N, bare, wear LOOK, watch NAME SECONDS, cycle ROUNDS MS, state NAME, crowd N, clear, salon, choose ROUNDS MS, mixed MS, portraits, leave, reload, quit,
+visit (every page of the salon and its controls), press COUNT SEED (controls of the salon by chance), size W H.
 """
 from pathlib import Path
 import argparse,shutil,subprocess,sys,tempfile,time,zipfile
@@ -53,7 +55,7 @@ def helper(work):
         z.writestr('META-INF/mods.toml','modLoader="javafml"\nloaderVersion="[47,)"\nlicense="none"\n[[mods]]\nmodId="finest_stress"\nversion="1"\ndisplayName="Stress"\n');z.writestr('pack.mcmeta','{"pack":{"pack_format":15,"description":"stress"}}')
     return jar
 def main():
-    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('--jar',type=Path,default=root/'latest-jar/Finest-Fashion.jar');p.add_argument('--plan',default='short');p.add_argument('--looks',type=int,default=40,help='mixed looks');p.add_argument('--mods',type=Path);p.add_argument('--shader');p.add_argument('-o','--output',type=Path);o=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('--jar',type=Path,default=root/'latest-jar/Finest-Fashion.jar');p.add_argument('--plan',default='short');p.add_argument('--spikes',action='store_true');p.add_argument('--looks',type=int,default=40,help='mixed looks');p.add_argument('--mods',type=Path);p.add_argument('--shader');p.add_argument('-o','--output',type=Path);o=p.parse_args()
     import compat
     plan={'short':SHORT,'long':LONG}.get(o.plan) or Path(o.plan).read_text(encoding='utf8')
     with zipfile.ZipFile(o.jar) as z:ids=[l.split('|')[0].split()[0] for l in z.read('assets/finest_fashion/wardrobe/presets.txt').decode().splitlines() if l.strip() and l[0]!='#'] if 'assets/finest_fashion/wardrobe/presets.txt' in z.namelist() else []
@@ -66,6 +68,7 @@ def main():
                 for f in o.mods.glob('*.jar'):
                     if 'finest' not in f.name.lower():shutil.copy(f,cwd/'mods')
                 if o.shader:(cwd/'shaderpacks').mkdir();shutil.copy(o.mods.parent/'shaderpacks'/o.shader,cwd/'shaderpacks');(cwd/'config/oculus.properties').write_text(f'enableShaders=true\nshaderPack={o.shader}\n')
+            if o.spikes:cmd=[*cmd[:1],'-DstressSpikes=true',*cmd[1:]]
             return make(cmd,cwd=cwd,**k)
         showcase.subprocess=type('S',(),dict(Popen=staticmethod(ready),STDOUT=subprocess.STDOUT));begin=time.time()
         try:game,run=showcase.start(work,0,o.jar.resolve(),jar,[],None)
