@@ -1,0 +1,162 @@
+{
+ "id": "8-4-4-1",
+ "name": "Rose Arbour Parasol",
+ "type": "umbrella",
+ "place": "umbrella",
+ "panels": [
+  {
+   "name": "stick",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3256,
+   "faces": 1835
+  },
+  {
+   "name": "open",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 36110,
+   "faces": 21780
+  },
+  {
+   "name": "closed",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 36110,
+   "faces": 21780
+  },
+  {
+   "name": "tie",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 667,
+   "faces": 476
+  }
+ ],
+ "cloths": [
+  {
+   "name": "canopy",
+   "file": "8-4-4-1_canopy.png",
+   "fabric": "t",
+   "colors": [
+    [0, "canopy", "ecdbd3", "fffaf4"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-4-4-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "d7acad", "f6d8d7"]
+   ]
+  },
+  {
+   "name": "sprigs",
+   "file": "8-4-4-1_sprigs.png",
+   "fabric": "s",
+   "colors": [
+    [0, "sprigs", "b68780", "dfe7c4"]
+   ]
+  },
+  {
+   "name": "frill",
+   "file": "8-4-4-1_frill.png",
+   "fabric": "t",
+   "colors": [
+    [0, "frill", "e4bfbc", "fde7e3"]
+   ]
+  },
+  {
+   "name": "piping",
+   "file": "8-4-4-1_piping.png",
+   "fabric": "s",
+   "colors": [
+    [0, "piping", "a2ad86", "d7e0c0"]
+   ]
+  },
+  {
+   "name": "petal",
+   "file": "8-4-4-1_petal.png",
+   "fabric": ".",
+   "colors": [
+    [0, "petal", "7c7855", "f1bbbf"]
+   ]
+  },
+  {
+   "name": "bead",
+   "file": "8-4-4-1_bead.png",
+   "fabric": "p",
+   "colors": [
+    [0, "bead", "f7efe2", "fffffa"]
+   ]
+  },
+  {
+   "name": "shaft",
+   "file": "8-4-4-1_shaft.png",
+   "fabric": "l",
+   "colors": [
+    [0, "shaft", "e6ddd0", "fefcf5"]
+   ]
+  },
+  {
+   "name": "porcelain",
+   "file": "8-4-4-1_porcelain.png",
+   "fabric": "l",
+   "colors": [
+    [0, "porcelain", "eee8e1", "fffffe"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "8-4-4-1_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "cda76a", "efd8a9"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "8-4-4-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "c47a82", "edb5ba"]
+   ]
+  }
+ ]
+}

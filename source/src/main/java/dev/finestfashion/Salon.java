@@ -17,6 +17,8 @@ import static dev.finestfashion.Brush.*;
  * player says so. The draft outlives the screen, so being called away never costs any work.
  */
 final class Salon extends Screen {
+    /** The walks as they stand on the page. Their saved numbers stay what they were. */
+    private static final int[] WALK={0,2,1};
     /** Whom the clothes are for. */
     interface Guest {
         String title();
@@ -854,7 +856,7 @@ final class Salon extends Screen {
     }
     private double movement(float x,float y,float w){
         heading("Standing",x,y,w);y+=34;y+=chips("idle",new String[]{"Composed, hands folded","Classic"},i->l().idle==i,i->{change("",()->l().idle=i);act(Figure.IDLE);},x,y,w);
-        heading("Walking",x,y,w);y+=34;y+=chips("walk",new String[]{"Graceful","Classic"},i->l().walk==i,i->{change("",()->l().walk=i);act(Figure.WALK);},x,y,w);
+        heading("Walking",x,y,w);y+=34;y+=chips("walk",new String[]{"Graceful","Slow and stately","Classic"},i->l().walk==WALK[i],i->{change("",()->l().walk=WALK[i]);act(Figure.WALK);},x,y,w);
         heading("Sprinting",x,y,w);y+=34;y+=chips("sprint",new String[]{"Runway run","Gathered skirts"},i->l().sprint==i,i->{change("",()->l().sprint=i);act(Figure.RUN);},x,y,w);
         heading("Riding",x,y,w);y+=34;y+=chips("ride",new String[]{"Sidesaddle","Astride"},i->l().ride==i,i->change("",()->l().ride=i),x,y,w);
         heading("Moves like",x,y,w);y+=34;{var ids=Catalog.ids();int at=ids.indexOf(l().moves());

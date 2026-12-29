@@ -1,0 +1,110 @@
+{
+ "outfit": "canopies",
+ "recipe": "outfits/ga1/canopies.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "stick",
+   "kind": "canopies",
+   "part": "chantilly_stick",
+   "bone": "umbrella"
+  },
+  {
+   "id": "open",
+   "kind": "canopies",
+   "part": "chantilly_open",
+   "bone": "umbrella"
+  },
+  {
+   "id": "closed",
+   "kind": "canopies",
+   "part": "chantilly_closed",
+   "bone": "umbrella"
+  },
+  {
+   "id": "tie",
+   "kind": "canopies",
+   "part": "chantilly_tie",
+   "bone": "umbrella"
+  }
+ ],
+ "materials": {
+  "canopy": {
+   "kind": "at_cloth",
+   "color": "#c9b3a4",
+   "deep": "#8d7567",
+   "lit": "#ecdccf",
+   "shadow": "#735d51"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#b7958a",
+   "deep": "#7c5d55",
+   "lit": "#dfc3b8",
+   "shadow": "#634841"
+  },
+  "lace": {
+   "kind": "cp_chant_vine",
+   "color": "#17151a",
+   "deep": "#050506",
+   "lit": "#5d5966"
+  },
+  "flounce": {
+   "kind": "cp_flounce_vine",
+   "color": "#17151a",
+   "deep": "#050506",
+   "lit": "#5d5966"
+  },
+  "cord": {
+   "kind": "at_cloth",
+   "color": "#1e1b21",
+   "deep": "#09080a",
+   "lit": "#5c5763",
+   "shadow": "#040405"
+  },
+  "jet": {
+   "kind": "at_gem",
+   "color": "#1b1a22",
+   "deep": "#050508",
+   "lit": "#a8a9c0"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#211d25",
+   "deep": "#0a090b",
+   "lit": "#655f6e",
+   "shadow": "#050406"
+  },
+  "shaft": {
+   "kind": "at_cloth",
+   "color": "#1d1718",
+   "deep": "#0a0707",
+   "lit": "#5e4f4e",
+   "shadow": "#050303"
+  },
+  "handle": {
+   "kind": "at_cloth",
+   "color": "#241a1a",
+   "deep": "#0c0808",
+   "lit": "#7b6361",
+   "shadow": "#060404"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#b9b4aa",
+   "deep": "#67625a",
+   "lit": "#f6f3ec"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "canopy": "silk",
+  "lining": "silk",
+  "cord": "satin",
+  "ribbon": "satin",
+  "shaft": "lacquer",
+  "handle": "lacquer",
+  "metal": "metal"
+ }
+}

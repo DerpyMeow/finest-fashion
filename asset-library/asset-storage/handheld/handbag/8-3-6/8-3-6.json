@@ -1,0 +1,107 @@
+{
+ "id": "8-3-6",
+ "name": "The Polestar Velvet",
+ "type": "handbag",
+ "place": "handbag",
+ "version": 1,
+ "panels": [
+  {
+   "name": "body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6178,
+   "faces": 4973
+  },
+  {
+   "name": "strap",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8008,
+   "faces": 6336
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "8-3-6_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "263179", "5a69b9"]
+   ]
+  },
+  {
+   "name": "side",
+   "file": "8-3-6_side.png",
+   "fabric": "s",
+   "colors": [
+    [0, "side", "263278", "5665bd"]
+   ]
+  },
+  {
+   "name": "edge",
+   "file": "8-3-6_edge.png",
+   "fabric": "s",
+   "colors": [
+    [0, "edge", "1b225c", "4d5aab"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-3-6_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "5664b7", "9fabed"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-3-6_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "8373a8", "bcafdb"]
+   ]
+  },
+  {
+   "name": "dark",
+   "file": "8-3-6_dark.png",
+   "fabric": "l",
+   "colors": [
+    [0, "dark", "201d21", "48454c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-3-6_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "cda45a", "f7e1ab"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-3-6_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "c5d5f2", "f9ffff"]
+   ]
+  }
+ ]
+}

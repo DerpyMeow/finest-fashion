@@ -1,0 +1,61 @@
+{
+ "outfit": "milliner",
+ "recipe": "outfits/ga1/milliner.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "calash",
+   "kind": "milliner",
+   "part": "calash",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "silk": {
+   "kind": "at_cloth",
+   "color": "#6f8d80",
+   "deep": "#36503f",
+   "lit": "#b4cdbf",
+   "shadow": "#25392d"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#e6c9bd",
+   "deep": "#a88478",
+   "lit": "#fbeae2",
+   "shadow": "#8a675c"
+  },
+  "cane": {
+   "kind": "at_cloth",
+   "color": "#c8a46a",
+   "deep": "#7d5c2f",
+   "lit": "#f0d8a4"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#dba99a",
+   "deep": "#965f52",
+   "lit": "#f8d8cc",
+   "shadow": "#75463b"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "silk": "silk",
+  "lining": "silk",
+  "cane": "lacquer",
+  "ribbon": "satin",
+  "gold": "metal"
+ }
+}

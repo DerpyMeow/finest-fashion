@@ -1,0 +1,76 @@
+{
+ "outfit": "zephyrs",
+ "recipe": "outfits/ga1/zephyrs.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "zephyrs",
+   "part": "ribbons_fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "zephyrs",
+   "part": "ribbons_handle",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "ribbona": {
+   "kind": "at_cloth",
+   "color": "#c4788d",
+   "deep": "#7d3f52",
+   "lit": "#f0b8c5",
+   "shadow": "#5f2d3d"
+  },
+  "ribbonb": {
+   "kind": "at_cloth",
+   "color": "#efe0c6",
+   "deep": "#b7a27d",
+   "lit": "#fffaee",
+   "shadow": "#97835f"
+  },
+  "ribbonc": {
+   "kind": "at_cloth",
+   "color": "#7f95b8",
+   "deep": "#46597a",
+   "lit": "#c0d0ea",
+   "shadow": "#33435e"
+  },
+  "lacebraid": {
+   "kind": "at_cloth",
+   "color": "#f4eada",
+   "deep": "#bfae90",
+   "lit": "#ffffff",
+   "shadow": "#a19074"
+  },
+  "ivory": {
+   "kind": "at_cloth",
+   "color": "#f0e4cc",
+   "deep": "#b8a27a",
+   "lit": "#fffaec",
+   "shadow": "#95805a"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "ribbona": "satin",
+  "ribbonb": "satin",
+  "ribbonc": "satin",
+  "lacebraid": "linen",
+  "ivory": "lacquer",
+  "gold": "metal"
+ }
+}

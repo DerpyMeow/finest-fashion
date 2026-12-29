@@ -36,6 +36,21 @@ Another player farther away than 5, 10 or 20 blocks (by quality) gets fewer new 
 * Feet and hem belong to the ground, the upper body to the hips.
 * Nothing here may change speed, reach or the hit box.
 
+### The net under the skirts, since 3.0
+
+`Sway` is a small net round her, sixteen places at three heights below the hips. Each place is a damped spring that pulls at its neighbours and hangs from the one above. `Gait` feeds it once a tick with changes of speed and direction, turning, rising and falling, a landing and the leg that steps forward. `Dress.swing` reads it for every point of a hanging layer.
+
+* It is a net for the whole gown and not one for each layer, so the layers can't cross. Lower layers follow outwards a little less.
+* It adds to the pose of `billow`. When nothing moves it is empty and `sample` returns null, so a standing figure costs nothing and looks as she was approved.
+* A point may go 2.6 pixels out, 0.75 in and 2.0 along the hem. Near a limit it gives less and less. Speed depends on nothing but ticks, so two players see the same.
+* Weight comes from the style of the outfit, the train and the share of sheer cloth: 0 is tulle, 1 velvet with a train. Light cloth answers fast and far, heavy cloth late and little.
+* It rests on a seat, a horse, in water and in the air, where other rules lead the cloth, and starts anew after a jump to another place.
+* `SwayCheck` tests bounds, steps between frames, the way back to rest, and that the same walk gives the same cloth.
+
+### Walks
+
+`Look.WALKS`: 0 *Graceful*, 1 *Classic* (the vanilla pose, nothing of ours touches it), 2 *Slow and stately*. The numbers are saved, so a new walk goes to the end whatever its place in the salon. The cadence always follows the ground she covers.
+
 ## Salon
 
 `Salon` is the page and the draft. `Chamber` is the room, with light baked by `asset-library/engine/creation-engine/generators/salon.py`. `Portraits` makes the small pictures once and keeps them in the game folder. `Quill` draws letters with a serif font of the computer. Controls are functions that draw and answer in one call, so a control can't exist without doing something. Every edit goes through the draft and its history. `Vitrine.Stand` is the same salon with a mannequin as its guest.

@@ -1,0 +1,85 @@
+{
+ "outfit": "purses",
+ "recipe": "outfits/ga1/purses.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "body",
+   "kind": "purses",
+   "part": "noctelle_body",
+   "bone": "handbag"
+  },
+  {
+   "id": "handle",
+   "kind": "purses",
+   "part": "noctelle_handle",
+   "bone": "handbag"
+  },
+  {
+   "id": "charm",
+   "kind": "purses",
+   "part": "noctelle_charm",
+   "bone": "handbag"
+  }
+ ],
+ "materials": {
+  "quilt": {
+   "kind": "hb_quilt",
+   "style": "pebble",
+   "color": "#252329",
+   "deep": "#0b0a0d",
+   "lit": "#8f8c99",
+   "petal": "#3c3942"
+  },
+  "leather": {
+   "kind": "at_cloth",
+   "color": "#28262c",
+   "deep": "#0d0c10",
+   "lit": "#77747f",
+   "shadow": "#070608"
+  },
+  "thread": {
+   "kind": "at_cloth",
+   "color": "#4a4751",
+   "deep": "#1f1d24",
+   "lit": "#85818f",
+   "shadow": "#131217"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#7a2436",
+   "deep": "#3d0d18",
+   "lit": "#b85a6c",
+   "shadow": "#29070f"
+  },
+  "dark": {
+   "kind": "at_cloth",
+   "color": "#221f22",
+   "deep": "#0c0b0d",
+   "lit": "#4d4a52",
+   "shadow": "#050506"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#d6bd86",
+   "deep": "#7a6331",
+   "lit": "#fff6d8"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#f0b43c",
+   "deep": "#84530d",
+   "lit": "#fff0bf"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "quilt": "lacquer",
+  "leather": "lacquer",
+  "thread": "satin",
+  "lining": "silk",
+  "dark": "lacquer",
+  "gold": "metal"
+ }
+}

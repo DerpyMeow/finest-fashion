@@ -1,0 +1,75 @@
+{
+ "id": "2-1-29",
+ "name": "Pearled Heart Attifet",
+ "type": "hats",
+ "place": "headwear",
+ "version": 1,
+ "panels": [
+  {
+   "name": "attifet",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 15584,
+   "faces": 12367
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "2-1-29_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "55162d", "903c58"]
+   ]
+  },
+  {
+   "name": "silk",
+   "file": "2-1-29_silk.png",
+   "fabric": "t",
+   "colors": [
+    [0, "silk", "bf9a77", "eed3b2"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "2-1-29_lace.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lace", "ece3d0", "fbf8f3"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "2-1-29_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "2-1-29_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4eee4", "fffffc"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "2-1-29_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "981f39", "e68ea0"]
+   ]
+  }
+ ]
+}

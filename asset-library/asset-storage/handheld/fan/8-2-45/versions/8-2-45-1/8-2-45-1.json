@@ -1,0 +1,114 @@
+{
+ "id": "8-2-45-1",
+ "name": "Velvet Heart Screen",
+ "type": "fan",
+ "place": "fan",
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 160,
+   "faces": 40
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 11912,
+   "faces": 8999
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "8-2-45-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "8e1d31", "d2946d"]
+   ]
+  },
+  {
+   "name": "silk",
+   "file": "8-2-45-1_silk.png",
+   "fabric": "t",
+   "colors": [
+    [0, "silk", "c07e83", "ebb9ba"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "8-2-45-1_lace.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lace", "ede2d0", "fdfcfb"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "8-2-45-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "9a293c", "d66a79"]
+   ]
+  },
+  {
+   "name": "cord",
+   "file": "8-2-45-1_cord.png",
+   "fabric": "s",
+   "colors": [
+    [0, "cord", "ba9252", "eacd92"]
+   ]
+  },
+  {
+   "name": "ebony",
+   "file": "8-2-45-1_ebony.png",
+   "fabric": "l",
+   "colors": [
+    [0, "ebony", "2b1a17", "66443f"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-45-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-2-45-1_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "b62039", "f38d9d"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "8-2-45-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4eee4", "fffffc"]
+   ]
+  }
+ ]
+}

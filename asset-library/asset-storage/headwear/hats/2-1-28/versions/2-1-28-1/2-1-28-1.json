@@ -1,0 +1,58 @@
+{
+ "id": "2-1-28-1",
+ "name": "Harvest Diadem",
+ "type": "hats",
+ "place": "headwear",
+ "panels": [
+  {
+   "name": "diadem",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 26612,
+   "faces": 12504
+  }
+ ],
+ "cloths": [
+  {
+   "name": "gold",
+   "file": "2-1-28-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "crystal",
+   "file": "2-1-28-1_crystal.png",
+   "fabric": "g",
+   "colors": [
+    [0, "crystal", "e2e7ee", "ffffff"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "2-1-28-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4eee4", "fffffc"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "2-1-28-1_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "2d845e", "96ddbc"]
+   ]
+  }
+ ]
+}

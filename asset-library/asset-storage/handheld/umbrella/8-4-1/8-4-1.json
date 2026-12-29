@@ -3,7 +3,7 @@
  "name": "Ivory Lace Parasol",
  "type": "umbrella",
  "place": "umbrella",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "stick",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 1248,
-   "faces": 980
+   "vertices": 2593,
+   "faces": 1918
   },
   {
    "name": "open",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 8922,
-   "faces": 6484
+   "vertices": 27505,
+   "faces": 18634
   },
   {
    "name": "closed",
@@ -50,8 +50,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 8922,
-   "faces": 6484
+   "vertices": 27505,
+   "faces": 18634
   },
   {
    "name": "tie",
@@ -66,8 +66,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 667,
-   "faces": 476
+   "vertices": 3678,
+   "faces": 1296
   }
  ],
  "cloths": [
@@ -117,6 +117,70 @@
    "fabric": "m",
    "colors": [
     [0, "metal", "b8b4ab", "eae7e0"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-4-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "ebddce", "fffaf1"]
+   ]
+  },
+  {
+   "name": "sprigs",
+   "file": "8-4-1_sprigs.png",
+   "fabric": "s",
+   "colors": [
+    [0, "sprigs", "e9d4c0", "fff6df"]
+   ]
+  },
+  {
+   "name": "beading",
+   "file": "8-4-1_beading.png",
+   "fabric": ".",
+   "colors": [
+    [0, "beading", "d8d4cb", "ffffff"]
+   ]
+  },
+  {
+   "name": "piping",
+   "file": "8-4-1_piping.png",
+   "fabric": "s",
+   "colors": [
+    [0, "piping", "dacbad", "fdf3de"]
+   ]
+  },
+  {
+   "name": "flower",
+   "file": "8-4-1_flower.png",
+   "fabric": "t",
+   "colors": [
+    [0, "flower", "cac3ae", "fefaf3"]
+   ]
+  },
+  {
+   "name": "shaft",
+   "file": "8-4-1_shaft.png",
+   "fabric": "l",
+   "colors": [
+    [0, "shaft", "d5c9ad", "f5edd9"]
+   ]
+  },
+  {
+   "name": "gilt",
+   "file": "8-4-1_gilt.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gilt", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "8-4-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4eee4", "fffffc"]
    ]
   }
  ]

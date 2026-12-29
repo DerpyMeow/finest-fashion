@@ -1,0 +1,107 @@
+{
+ "id": "2-1-24",
+ "name": "Poppy Field Cartwheel",
+ "type": "hats",
+ "place": "headwear",
+ "version": 1,
+ "panels": [
+  {
+   "name": "cartwheel",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 21086,
+   "faces": 15904
+  }
+ ],
+ "cloths": [
+  {
+   "name": "crin",
+   "file": "2-1-24_crin.png",
+   "fabric": ".",
+   "colors": [
+    [0, "crin", "f9f2e2", "fdf7ec"]
+   ]
+  },
+  {
+   "name": "satin",
+   "file": "2-1-24_satin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "satin", "dfd2b5", "fef7e6"]
+   ]
+  },
+  {
+   "name": "silk",
+   "file": "2-1-24_silk.png",
+   "fabric": "t",
+   "colors": [
+    [0, "silk", "e8ddc6", "fffbee"]
+   ]
+  },
+  {
+   "name": "wire",
+   "file": "2-1-24_wire.png",
+   "fabric": "m",
+   "colors": [
+    [0, "wire", "c4af84", "f0e2be"]
+   ]
+  },
+  {
+   "name": "poppy",
+   "file": "2-1-24_poppy.png",
+   "fabric": ".",
+   "colors": [
+    [0, "poppy", "847140", "cc8c61"]
+   ]
+  },
+  {
+   "name": "corn",
+   "file": "2-1-24_corn.png",
+   "fabric": ".",
+   "colors": [
+    [0, "corn", "688064", "98aedd"]
+   ]
+  },
+  {
+   "name": "daisy",
+   "file": "2-1-24_daisy.png",
+   "fabric": ".",
+   "colors": [
+    [0, "daisy", "a9b17d", "fffdf8"]
+   ]
+  },
+  {
+   "name": "seed",
+   "file": "2-1-24_seed.png",
+   "fabric": "s",
+   "colors": [
+    [0, "seed", "2a2827", "56524e"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "2-1-24_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "d9ac43", "fde090"]
+   ]
+  },
+  {
+   "name": "wheat",
+   "file": "2-1-24_wheat.png",
+   "fabric": "s",
+   "colors": [
+    [0, "wheat", "ceac66", "f6dfa6"]
+   ]
+  }
+ ]
+}

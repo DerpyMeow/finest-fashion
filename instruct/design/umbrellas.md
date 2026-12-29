@@ -19,6 +19,8 @@ Every cloth is a material of its own (canopy, lace, frill, ribbon, handle, metal
 
 **Another umbrella needs no Java.** Make the four panels with the bone `umbrella`, approve it, and it stands beside the first in the salon. The mod measures crown, radius and depth from the mesh.
 
+Since 3.0 there are ten more and new versions of these three: [the pieces of 3.0](collection-3.0.md).
+
 `generators/umbrellas.py` has two more, 8-4-2 Midnight Pagoda Umbrella (eight ribs, upturned tips) and 8-4-3 Wisteria Oiled-Paper Umbrella (twelve bamboo ribs). Each describes one place on its cloth, `cloth(phi, s, shut, off)`, and everything sewn to it uses that. So open and closed have the same points by construction.
 
 ## How it is carried
@@ -39,6 +41,13 @@ Saved as the component `umbrella` and `"parasol":{"carry":"shoulder|overhead|clo
 4. A handbag. It hangs on the other arm, or in the crook of the elbow.
 
 A muff, a bouquet or a fur held together needs both hands, so the umbrella waits. It is also put away to swim, climb and glide, for 50 ticks after a blow or while something is used, and closed also to ride. It folds first, then goes, and returns in the opposite order. In first person it is not drawn, so the hands before the camera stay as they were.
+
+## What the fit measures (3.0)
+
+* `Parasol.Cut.low` is the real lower edge of the open umbrella for every pixel of distance from the stick. Fringe, lace and tassels hang lower than the dome that the ribs describe, and used to reach into tall hair.
+* The head counts as a block, not only with its corners. A narrow dome can reach in between them (`Parasol.solid`).
+* A closed umbrella is held by its real length, so a long tip does not go into the ground.
+* `UmbrellaCheck` takes `-Dkind=a8_4_6` for one umbrella and names the point that touches. Run each kind by itself at the same time. The whole check in one process takes far longer.
 
 ## Lessons
 

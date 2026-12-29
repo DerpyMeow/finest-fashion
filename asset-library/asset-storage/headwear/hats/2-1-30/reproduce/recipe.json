@@ -1,0 +1,67 @@
+{
+ "outfit": "milliner",
+ "recipe": "outfits/ga1/milliner.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "dormeuse",
+   "kind": "milliner",
+   "part": "dormeuse",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "lawn": {
+   "kind": "at_cloth",
+   "color": "#f3ede0",
+   "deep": "#bfb39b",
+   "lit": "#ffffff",
+   "shadow": "#a3967c"
+  },
+  "lace": {
+   "kind": "cp_flounce_vine",
+   "color": "#f8f2e6",
+   "deep": "#c9bca2",
+   "lit": "#ffffff",
+   "accent": "#ffffff",
+   "petal": "#ffffff"
+  },
+  "insert": {
+   "kind": "cp_beading_vine",
+   "color": "#f8f2e6",
+   "deep": "#c9bca2",
+   "lit": "#ffffff",
+   "accent": "#9db4cf",
+   "petal": "#9db4cf"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#9db4cf",
+   "deep": "#5a7292",
+   "lit": "#dbe8f6",
+   "shadow": "#435872"
+  },
+  "rose": {
+   "kind": "at_petal",
+   "color": "#e6a8ad",
+   "deep": "#a45d68",
+   "lit": "#ffe0de",
+   "accent": "#8aa37a"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "lawn": "linen",
+  "lace": "linen",
+  "insert": "linen",
+  "ribbon": "satin",
+  "gold": "metal"
+ }
+}

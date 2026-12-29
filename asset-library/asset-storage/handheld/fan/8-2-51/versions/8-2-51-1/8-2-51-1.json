@@ -1,0 +1,82 @@
+{
+ "id": "8-2-51-1",
+ "name": "Gilded Lacquer Fan",
+ "type": "fan",
+ "place": "fan",
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4564,
+   "faces": 2966
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1169,
+   "faces": 736
+  }
+ ],
+ "cloths": [
+  {
+   "name": "picture",
+   "file": "8-2-51-1_picture.png",
+   "fabric": "l",
+   "colors": [
+    [0, "picture", "1d1210", "d0ab61"]
+   ]
+  },
+  {
+   "name": "lacquer",
+   "file": "8-2-51-1_lacquer.png",
+   "fabric": "l",
+   "colors": [
+    [0, "lacquer", "291512", "684138"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-51-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "coral",
+   "file": "8-2-51-1_coral.png",
+   "fabric": "l",
+   "colors": [
+    [0, "coral", "b6422e", "ea8a71"]
+   ]
+  },
+  {
+   "name": "cord",
+   "file": "8-2-51-1_cord.png",
+   "fabric": "s",
+   "colors": [
+    [0, "cord", "a8382a", "db7462"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "id": "8-4-7",
+ "name": "Two-Tier Court Umbrella",
+ "type": "umbrella",
+ "place": "umbrella",
+ "version": 1,
+ "panels": [
+  {
+   "name": "stick",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2943,
+   "faces": 1596
+  },
+  {
+   "name": "open",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 17146,
+   "faces": 10964
+  },
+  {
+   "name": "closed",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 17146,
+   "faces": 10964
+  },
+  {
+   "name": "tie",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 961,
+   "faces": 348
+  }
+ ],
+ "cloths": [
+  {
+   "name": "canopy",
+   "file": "8-4-7_canopy.png",
+   "fabric": "s",
+   "colors": [
+    [0, "canopy", "551d29", "8d3f4b"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-4-7_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "876541", "c09e71"]
+   ]
+  },
+  {
+   "name": "brocade",
+   "file": "8-4-7_brocade.png",
+   "fabric": "s",
+   "colors": [
+    [0, "brocade", "c9a55f", "f7e3ab"]
+   ]
+  },
+  {
+   "name": "border",
+   "file": "8-4-7_border.png",
+   "fabric": "s",
+   "colors": [
+    [0, "border", "3f161d", "dcbf83"]
+   ]
+  },
+  {
+   "name": "fringe",
+   "file": "8-4-7_fringe.png",
+   "fabric": "s",
+   "colors": [
+    [0, "fringe", "e6cb8b", "f5dfa4"]
+   ]
+  },
+  {
+   "name": "fringe_silk",
+   "file": "8-4-7_fringe_silk.png",
+   "fabric": "s",
+   "colors": [
+    [0, "fringe_silk", "be9954", "efd697"]
+   ]
+  },
+  {
+   "name": "cord",
+   "file": "8-4-7_cord.png",
+   "fabric": "s",
+   "colors": [
+    [0, "cord", "bf9e5b", "eed7a1"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-4-7_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "851e33", "d97b8a"]
+   ]
+  },
+  {
+   "name": "shaft",
+   "file": "8-4-7_shaft.png",
+   "fabric": "l",
+   "colors": [
+    [0, "shaft", "411f19", "7e4a3a"]
+   ]
+  },
+  {
+   "name": "handle",
+   "file": "8-4-7_handle.png",
+   "fabric": "l",
+   "colors": [
+    [0, "handle", "47211a", "885244"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "8-4-7_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "c2a05a", "e9d196"]
+   ]
+  }
+ ]
+}

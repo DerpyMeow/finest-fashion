@@ -1,0 +1,87 @@
+{
+ "outfit": "purses",
+ "recipe": "outfits/ga1/purses.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "body",
+   "kind": "purses",
+   "part": "vauclair_body",
+   "bone": "handbag"
+  },
+  {
+   "id": "strap",
+   "kind": "purses",
+   "part": "vauclair_strap",
+   "bone": "handbag"
+  }
+ ],
+ "materials": {
+  "velvet": {
+   "kind": "bg_chevron",
+   "color": "#1f2a78",
+   "deep": "#0b0f38",
+   "lit": "#7d8fe6",
+   "petal": "#33409c",
+   "style": "velvet"
+  },
+  "side": {
+   "kind": "at_cloth",
+   "color": "#28347f",
+   "deep": "#10163f",
+   "lit": "#5c6bc4",
+   "shadow": "#0a0e2a"
+  },
+  "edge": {
+   "kind": "at_cloth",
+   "color": "#1b2360",
+   "deep": "#0a0d2b",
+   "lit": "#5361b4",
+   "shadow": "#060820"
+  },
+  "thread": {
+   "kind": "at_cloth",
+   "color": "#5a68c0",
+   "deep": "#2b3678",
+   "lit": "#a8b3f2",
+   "shadow": "#1c2455"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#8a7ab0",
+   "deep": "#4a3e6e",
+   "lit": "#c2b5e0",
+   "shadow": "#33294f"
+  },
+  "dark": {
+   "kind": "at_cloth",
+   "color": "#221f22",
+   "deep": "#0c0b0d",
+   "lit": "#4d4a52",
+   "shadow": "#050506"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#cda45a",
+   "deep": "#6b4a1c",
+   "lit": "#ffedbb"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#cfe0ff",
+   "deep": "#6f8fd8",
+   "lit": "#ffffff"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "velvet": "velvet",
+  "side": "satin",
+  "edge": "satin",
+  "thread": "satin",
+  "lining": "silk",
+  "dark": "lacquer",
+  "gold": "metal"
+ }
+}

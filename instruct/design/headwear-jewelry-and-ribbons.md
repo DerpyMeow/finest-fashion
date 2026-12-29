@@ -5,3 +5,7 @@
 * For jewelry start with a fine curve that dips under gravity, set endpoints on the actual collar, then sample pearls along it. Celestial.chain starts around .027 for wire radius and .063 for beads. Place one slightly larger faceted focal stone. The pointed chain should remain distinct from the corset seam. Heavy black stones and broad metal bands were specifically rejected.
 * Mount rigid pins, combs and earrings on head. Keep the necklace and front brooch on body so looking around does not drag them. Put a bow knot on its stationary anchor and trails in their own moving panel. Compare rose.knot/tails, winter.ties and celestial.tails. A streamer effect is specialized for the moving wrist. Do not assign it to a neck tie without new anchor logic.
 * Couturiere.hat is the first straw piece. `onhat(angle, radius, height)` gives a tilted frame for brim, band, flowers and tails. The coils are painted along the radius, so they follow crown and brim. Underside and brim edge are separate surfaces, because both show from behind.
+
+## Deep hats over full hair (3.0)
+
+`Fit.settle` asks from five sides whether a crown closes above a point of the hair. If at least four say so, the hair under it is laid flat by up to 5.5 pixels, otherwise by 1.7 as before. So buns no longer come through a hood or a calash, and wreaths, tiaras and combs do not press the hair. Very full curls look flat under a deep bonnet. That is the price.

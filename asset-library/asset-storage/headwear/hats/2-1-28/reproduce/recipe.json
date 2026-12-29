@@ -1,0 +1,42 @@
+{
+ "outfit": "milliner",
+ "recipe": "outfits/ga1/milliner.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "diadem",
+   "kind": "milliner",
+   "part": "diadem",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "crystal": {
+   "kind": "at_gem",
+   "color": "#eef4fb",
+   "deep": "#9fb0c4",
+   "lit": "#ffffff"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#2f8a63",
+   "deep": "#0d3f2a",
+   "lit": "#c9ffe4"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "gold": "metal"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "outfit": "milliner",
+ "recipe": "outfits/ga1/milliner.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "headbow",
+   "kind": "milliner",
+   "part": "headbow",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "satin": {
+   "kind": "at_cloth",
+   "color": "#c2546e",
+   "deep": "#6f2036",
+   "lit": "#f3a8b6",
+   "shadow": "#511425"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#e9b5bd",
+   "deep": "#a86a77",
+   "lit": "#ffe3e6",
+   "shadow": "#864d5a"
+  },
+  "sheer": {
+   "kind": "at_cloth",
+   "color": "#f3cdd2",
+   "deep": "#b77f8a",
+   "lit": "#fff1f2",
+   "shadow": "#94606b"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#e8c7d0",
+   "deep": "#96606f",
+   "lit": "#ffffff"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "satin": "satin",
+  "lining": "silk",
+  "sheer": "silk",
+  "gold": "metal"
+ }
+}

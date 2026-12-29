@@ -1,0 +1,120 @@
+{
+ "outfit": "canopies",
+ "recipe": "outfits/ga1/canopies.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "stick",
+   "kind": "canopies",
+   "part": "court_stick",
+   "bone": "umbrella"
+  },
+  {
+   "id": "open",
+   "kind": "canopies",
+   "part": "court_open",
+   "bone": "umbrella"
+  },
+  {
+   "id": "closed",
+   "kind": "canopies",
+   "part": "court_closed",
+   "bone": "umbrella"
+  },
+  {
+   "id": "tie",
+   "kind": "canopies",
+   "part": "court_tie",
+   "bone": "umbrella"
+  }
+ ],
+ "materials": {
+  "canopy": {
+   "kind": "at_cloth",
+   "color": "#5a1f2b",
+   "deep": "#2c0b13",
+   "lit": "#93434f",
+   "shadow": "#1c060b"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#8d6a45",
+   "deep": "#54391f",
+   "lit": "#c6a477",
+   "shadow": "#3e2914"
+  },
+  "brocade": {
+   "kind": "cp_brocade_vine",
+   "color": "#c9a45c",
+   "deep": "#7c5c2a",
+   "lit": "#f7e3ab",
+   "petal": "#a05a3c"
+  },
+  "border": {
+   "kind": "cp_border",
+   "color": "#3b111b",
+   "deep": "#1b060b",
+   "lit": "#f6e2ab",
+   "accent": "#c39b52",
+   "petal": "#e4c788"
+  },
+  "fringe": {
+   "kind": "cp_fringe_vine",
+   "color": "#c8a259",
+   "deep": "#74551f",
+   "lit": "#f5dfa4"
+  },
+  "fringe_silk": {
+   "kind": "at_cloth",
+   "color": "#c8a259",
+   "deep": "#7a5a24",
+   "lit": "#f3dc9f",
+   "shadow": "#5b4217"
+  },
+  "cord": {
+   "kind": "at_cloth",
+   "color": "#c9a65f",
+   "deep": "#7f6230",
+   "lit": "#f1dca9",
+   "shadow": "#614920"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#8c1f35",
+   "deep": "#360711",
+   "lit": "#f7a9b4"
+  },
+  "shaft": {
+   "kind": "at_cloth",
+   "color": "#43201a",
+   "deep": "#1f0c09",
+   "lit": "#86503f",
+   "shadow": "#130705"
+  },
+  "handle": {
+   "kind": "at_cloth",
+   "color": "#4a221b",
+   "deep": "#210d0a",
+   "lit": "#905849",
+   "shadow": "#150705"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#c2a05a",
+   "deep": "#725525",
+   "lit": "#f0dba2"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "canopy": "satin",
+  "lining": "silk",
+  "border": "satin",
+  "fringe_silk": "satin",
+  "cord": "satin",
+  "shaft": "lacquer",
+  "handle": "lacquer",
+  "metal": "metal"
+ }
+}

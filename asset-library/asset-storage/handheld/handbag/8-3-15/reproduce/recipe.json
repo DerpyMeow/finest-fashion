@@ -1,0 +1,70 @@
+{
+ "outfit": "purses",
+ "recipe": "outfits/ga1/purses.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "body",
+   "kind": "purses",
+   "part": "rosepalais_body",
+   "bone": "handbag"
+  },
+  {
+   "id": "handle",
+   "kind": "purses",
+   "part": "rosepalais_handle",
+   "bone": "handbag"
+  },
+  {
+   "id": "charm",
+   "kind": "purses",
+   "part": "rosepalais_charm",
+   "bone": "handbag"
+  }
+ ],
+ "materials": {
+  "rose": {
+   "kind": "at_cloth",
+   "color": "#efaeb4",
+   "deep": "#b5727a",
+   "lit": "#ffe3e3",
+   "shadow": "#925861"
+  },
+  "cream": {
+   "kind": "at_cloth",
+   "color": "#f0e6cd",
+   "deep": "#b7a880",
+   "lit": "#fffbee",
+   "shadow": "#978962"
+  },
+  "thread": {
+   "kind": "at_cloth",
+   "color": "#dccdab",
+   "deep": "#9d8d66",
+   "lit": "#fbf2da",
+   "shadow": "#7b6d4a"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#d98f98",
+   "deep": "#935660",
+   "lit": "#f8cbd0",
+   "shadow": "#6e3d46"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#cda45a",
+   "deep": "#6b4a1c",
+   "lit": "#ffedbb"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "rose": "lacquer",
+  "cream": "lacquer",
+  "thread": "satin",
+  "lining": "silk",
+  "gold": "metal"
+ }
+}

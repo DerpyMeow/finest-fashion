@@ -1,0 +1,82 @@
+{
+ "id": "8-2-46-1",
+ "name": "Clockmaker's Fan",
+ "type": "fan",
+ "place": "fan",
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 11410,
+   "faces": 5342
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1755,
+   "faces": 1127
+  }
+ ],
+ "cloths": [
+  {
+   "name": "dial",
+   "file": "8-2-46-1_dial.png",
+   "fabric": "t",
+   "colors": [
+    [0, "dial", "f2ead8", "f7f0e0"]
+   ]
+  },
+  {
+   "name": "face",
+   "file": "8-2-46-1_face.png",
+   "fabric": "l",
+   "colors": [
+    [0, "face", "f5f0e4", "f7f3ea"]
+   ]
+  },
+  {
+   "name": "brass",
+   "file": "8-2-46-1_brass.png",
+   "fabric": "m",
+   "colors": [
+    [0, "brass", "c08a45", "edc989"]
+   ]
+  },
+  {
+   "name": "steel",
+   "file": "8-2-46-1_steel.png",
+   "fabric": "m",
+   "colors": [
+    [0, "steel", "8d97a3", "d2dae3"]
+   ]
+  },
+  {
+   "name": "ruby",
+   "file": "8-2-46-1_ruby.png",
+   "fabric": "g",
+   "colors": [
+    [0, "ruby", "a71e32", "ec8b98"]
+   ]
+  }
+ ]
+}

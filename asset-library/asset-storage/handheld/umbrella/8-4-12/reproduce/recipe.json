@@ -1,0 +1,112 @@
+{
+ "outfit": "canopies",
+ "recipe": "outfits/ga1/canopies.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "stick",
+   "kind": "canopies",
+   "part": "petit_stick",
+   "bone": "umbrella"
+  },
+  {
+   "id": "open",
+   "kind": "canopies",
+   "part": "petit_open",
+   "bone": "umbrella"
+  },
+  {
+   "id": "closed",
+   "kind": "canopies",
+   "part": "petit_closed",
+   "bone": "umbrella"
+  },
+  {
+   "id": "tie",
+   "kind": "canopies",
+   "part": "petit_tie",
+   "bone": "umbrella"
+  }
+ ],
+ "materials": {
+  "canopy": {
+   "kind": "at_cloth",
+   "color": "#f0d4de",
+   "deep": "#c096a6",
+   "lit": "#fff1f5",
+   "shadow": "#a47b8c"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#e2bccb",
+   "deep": "#ad8293",
+   "lit": "#f8e2ea",
+   "shadow": "#926a7b"
+  },
+  "frill": {
+   "kind": "at_cloth",
+   "color": "#f7e2ea",
+   "deep": "#c8a2b1",
+   "lit": "#fffafc",
+   "shadow": "#ac8696"
+  },
+  "ruffle": {
+   "kind": "at_cloth",
+   "color": "#e9bccd",
+   "deep": "#b28094",
+   "lit": "#fae1ea",
+   "shadow": "#96687c"
+  },
+  "edging": {
+   "kind": "at_cloth",
+   "color": "#fdf6f3",
+   "deep": "#d2c1bc",
+   "lit": "#ffffff",
+   "shadow": "#b8a6a1"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#cf86a3",
+   "deep": "#8f4c68",
+   "lit": "#f2bfd1",
+   "shadow": "#743a53"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#fbf3f0"
+  },
+  "shaft": {
+   "kind": "at_cloth",
+   "color": "#fbf3ee",
+   "deep": "#cbbab2",
+   "lit": "#ffffff",
+   "shadow": "#b19f97"
+  },
+  "handle": {
+   "kind": "at_cloth",
+   "color": "#f8dfe6",
+   "deep": "#c69daa",
+   "lit": "#fffafb",
+   "shadow": "#ab8290"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#d9b48d",
+   "deep": "#8f6a48",
+   "lit": "#fbe7cf"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "canopy": "silk",
+  "lining": "silk",
+  "frill": "silk",
+  "ruffle": "silk",
+  "edging": "satin",
+  "ribbon": "satin",
+  "shaft": "lacquer",
+  "handle": "lacquer",
+  "metal": "metal"
+ }
+}

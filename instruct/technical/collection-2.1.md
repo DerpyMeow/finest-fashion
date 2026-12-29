@@ -61,10 +61,11 @@ The recipes in `outfits/ad1` are written by `asset-library/unintegrated/creation
 `generators/handbags.py` makes five bags with one atlas. Each has a space of its own with the origin at the middle of its upper edge. The strap is a straight mesh that the game bends. `Purse` decides in every frame which hand, elbow or shoulder has the bag, where the strap runs and how the bag swings.
 
 * A bag is the component `handbag` of a look and `"bag":{"carry","arm","strap","strike"}`. No preset has one, and `HandbagCheck` fails if that changes.
+* Seated, a bag stands on the cloth. `Purse.puff` adds how far a full skirt bulges over the knees. With a muff, a fan or a tool in the hands the way is `ASIDE`: it stands beside them on the lap and no hand is led to it. A bag under the arm goes up when the skirt rises round her hips, and in the water it hangs below a wide sleeve (`Purse.raised`).
 * Hair gives way in `Purse.Fence`: a lock goes before or behind the bag as a whole, decided by its middle, and hair on the back lies over the strap. `Purse.lap` and `knees` lift a bag over the legs of the second figure.
 * A real item, a fan, a muff or a bouquet comes first. The bag then changes the arm or goes to the elbow.
 * The swing replaces only the pose of an empty-handed blow. Damage, reach and cooldown belong to the game.
-* Another bag needs its meshes in `handbags.py`, a line in `Purse.KINDS`, its words, and its id in `Catalog.OPTIONS`.
+* Another bag is an asset of its own since 3.0 ([the pieces of 3.0](../design/collection-3.0.md)): meshes on the bones the first twelve use, and one line `single(...)` in `Purse` with size, eyelets, grip, ways to carry and words. `HandbagCheck` stops a bag without measures.
 
 ## The salon and its stylist
 

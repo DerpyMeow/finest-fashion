@@ -1,0 +1,47 @@
+{
+ "outfit": "zephyrs",
+ "recipe": "outfits/ga1/zephyrs.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "zephyrs",
+   "part": "hoarfrost_fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "zephyrs",
+   "part": "hoarfrost_handle",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "frost": {
+   "kind": "zp_frost_vine",
+   "color": "#eaf4ff",
+   "deep": "#a9c8ea",
+   "lit": "#ffffff",
+   "accent": "#000000",
+   "petal": "#000000"
+  },
+  "silver": {
+   "kind": "at_plate",
+   "color": "#bfc2c9",
+   "deep": "#666a73",
+   "lit": "#f6f8fb"
+  },
+  "ice": {
+   "kind": "at_gem",
+   "color": "#dcecff",
+   "deep": "#86a8d6",
+   "lit": "#ffffff"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "frost": "linen",
+  "silver": "metal"
+ }
+}

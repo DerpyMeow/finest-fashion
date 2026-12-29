@@ -8,7 +8,7 @@ import java.util.*;
  * carries the figure, hands stay out of the face and outside the clothes, and the classic choice leaves the pose alone.
  */
 public class GaitCheck extends HairCheck {
- static final String[] SCENE={"idle","walk","runway","turning","leap","landing","stop","curtsy","gathered","fight","crouch","climb","ride","saddle","stairs","swim","glide","idle","act0","act1","act2","act3","act4"};
+ static final String[] SCENE={"idle","walk","stately","runway","turning","leap","landing","stop","curtsy","gathered","fight","crouch","climb","ride","saddle","stairs","swim","glide","idle","act0","act1","act2","act3","act4"};
  static final int LONG=22;
  /** Narrow gowns down to the floor. Their hems go with the feet and a little further, and their trains hang behind whatever is worn on the legs. */
  static final Set<String> LONG_GOWNS=Set.of("ermine","peony","glacier","gobelin","chapel","swan","organza");
@@ -51,7 +51,7 @@ public class GaitCheck extends HairCheck {
  void act(String m,int t){
   p.run=Set.of("runway","turning","leap","landing","gathered").contains(m);p.crouch=m.equals("crouch");p.climb=m.equals("climb");p.ride=m.equals("ride")||m.equals("saddle");p.seat=m.equals("saddle")?new net.minecraft.world.entity.LivingEntity():null;p.swim=m.equals("swim");p.glide=m.equals("glide");
   p.ground=!Set.of("leap","climb","glide").contains(m);p.f_20916_=m.equals("fight")&&t<8?9-t:0;
-  double v=switch(m){case "walk","stairs"->.215;case "runway","turning","leap","landing","gathered"->.281;case "crouch"->.065;case "swim"->.2;case "glide"->.9;default->0;};
+  double v=switch(m){case "walk","stately","stairs"->.215;case "runway","turning","leap","landing","gathered"->.281;case "crouch"->.065;case "swim"->.2;case "glide"->.9;default->0;};
   if(m.equals("turning"))p.f_20883_+=9;double a=Math.toRadians(p.f_20883_);p.x-=v*Math.sin(a);p.z+=v*Math.cos(a);stride+=Math.min(1,v*4);
   if(m.equals("leap"))p.y+=t<11?.42-.08*t:0;if(m.equals("climb"))p.y+=.11;if(m.equals("stairs")&&t%3==0)p.y+=.5;if(m.equals("glide"))p.y-=.2;
   if(m.equals("curtsy")&&t==0)Avatar.self.gait.play(Gait.SALUTE);
@@ -76,10 +76,10 @@ public class GaitCheck extends HairCheck {
     for(int i=0;i<30;i++)step();
     for(String m:SCENE){
      if(!scenes.isEmpty()&&!scenes.contains(m))continue;
-     l.sprint=m.equals("gathered")?1:0;double fast=0,low=99,high=-99,in=0;int face=0;String where="";
+     l.sprint=m.equals("gathered")?1:0;l.walk=m.equals("stately")?2:0;double fast=0,low=99,high=-99,in=0;int face=0;String where="";
      int time=m.equals("curtsy")?Gait.LENGTH+4:m.startsWith("act")?76:LONG;if(m.startsWith("act"))Avatar.self.gait.salt=3100+310*(m.charAt(3)-48)-(int)Avatar.self.gait.time;
      for(int t=0;t<time;t++){
-      act(m,t);float speed=p.run?1:m.equals("walk")||m.equals("stairs")?.8f:0;
+      act(m,t);float speed=p.run?1:m.equals("walk")||m.equals("stately")||m.equals("stairs")?.8f:0;
       for(int h=0;h<2;h++){show(h*.5f,speed);frames++;double j=jump();if((t>0||h>0)&&j>fast){fast=j;where=spot;}
        if(t>8){double y=feet();low=Math.min(low,y);high=Math.max(high,y);}
        if(h==0&&t%3==0){double[] q=hands();if(t>8)in=Math.max(in,q[0]);face=Math.max(face,(int)q[1]);}}

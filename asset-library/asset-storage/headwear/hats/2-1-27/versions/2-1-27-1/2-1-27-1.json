@@ -1,0 +1,82 @@
+{
+ "id": "2-1-27-1",
+ "name": "Comet Cocktail Hat",
+ "type": "hats",
+ "place": "headwear",
+ "panels": [
+  {
+   "name": "comet",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 10596,
+   "faces": 7407
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "2-1-27-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "1d1b29", "49455f"]
+   ]
+  },
+  {
+   "name": "silk",
+   "file": "2-1-27-1_silk.png",
+   "fabric": "t",
+   "colors": [
+    [0, "silk", "2a263e", "5c5479"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "2-1-27-1_silver.png",
+   "fabric": "m",
+   "colors": [
+    [0, "silver", "bfc2c9", "edeff3"]
+   ]
+  },
+  {
+   "name": "feather",
+   "file": "2-1-27-1_feather.png",
+   "fabric": "u",
+   "colors": [
+    [0, "feather", "2b2640", "554d76"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "2-1-27-1_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "c5d1e9", "f9feff"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "2-1-27-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4eee4", "fffffc"]
+   ]
+  },
+  {
+   "name": "net",
+   "file": "2-1-27-1_net.png",
+   "fabric": ".",
+   "colors": [
+    [0, "net", "1b1826", "3c3850"]
+   ]
+  }
+ ]
+}

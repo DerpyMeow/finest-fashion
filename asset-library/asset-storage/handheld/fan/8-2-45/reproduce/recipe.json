@@ -1,0 +1,92 @@
+{
+ "outfit": "zephyrs",
+ "recipe": "outfits/ga1/zephyrs.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "zephyrs",
+   "part": "heart_fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "zephyrs",
+   "part": "heart_handle",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "velvet": {
+   "kind": "zp_heart",
+   "color": "#8c1a2f",
+   "deep": "#430713",
+   "lit": "#cc5a68",
+   "accent": "#d9b766",
+   "petal": "#e9a9a6"
+  },
+  "silk": {
+   "kind": "at_cloth",
+   "color": "#c9848a",
+   "deep": "#844a51",
+   "lit": "#eebfc0",
+   "shadow": "#66363d"
+  },
+  "lace": {
+   "kind": "zp_heartlace_vine",
+   "color": "#f4ead8",
+   "deep": "#c2b295",
+   "lit": "#ffffff",
+   "accent": "#000000",
+   "petal": "#000000"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#a32a3e",
+   "deep": "#58101d",
+   "lit": "#dc7280",
+   "shadow": "#3e0a14"
+  },
+  "cord": {
+   "kind": "at_cloth",
+   "color": "#c49a55",
+   "deep": "#77572a",
+   "lit": "#eed39a",
+   "shadow": "#59401d"
+  },
+  "ebony": {
+   "kind": "at_cloth",
+   "color": "#2c1a18",
+   "deep": "#120908",
+   "lit": "#6e4a44",
+   "shadow": "#0a0504"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#c0213c",
+   "deep": "#560a18",
+   "lit": "#ffc4cc"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "velvet": "velvet",
+  "silk": "silk",
+  "lace": "linen",
+  "ribbon": "satin",
+  "cord": "satin",
+  "ebony": "lacquer",
+  "gold": "metal"
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "id": "8-3-11-1",
+ "name": "The Lavender Matelassé",
+ "type": "handbag",
+ "place": "handbag",
+ "panels": [
+  {
+   "name": "body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 10843,
+   "faces": 7408
+  },
+  {
+   "name": "strap",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 9042,
+   "faces": 6600
+  }
+ ],
+ "cloths": [
+  {
+   "name": "quilt",
+   "file": "8-3-11-1_quilt.png",
+   "fabric": "l",
+   "colors": [
+    [0, "quilt", "b1b3dd", "ced0fe"]
+   ]
+  },
+  {
+   "name": "leather",
+   "file": "8-3-11-1_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "b1b3e1", "e7e8fd"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-3-11-1_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "c5caeb", "f2f4fe"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-3-11-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "8879ac", "bfb2de"]
+   ]
+  },
+  {
+   "name": "dark",
+   "file": "8-3-11-1_dark.png",
+   "fabric": "l",
+   "colors": [
+    [0, "dark", "201d21", "48454c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-3-11-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9b076", "f6e8bd"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-3-11-1_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "9373cc", "d6bffb"]
+   ]
+  }
+ ]
+}

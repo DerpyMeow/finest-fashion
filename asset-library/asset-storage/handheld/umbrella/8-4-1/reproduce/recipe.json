@@ -1,31 +1,31 @@
 {
- "outfit": "parasol",
- "recipe": "outfits/ga1/parasol.json",
+ "outfit": "heirlooms",
+ "recipe": "outfits/ga1/heirlooms.json",
  "tile": 512,
  "grid": true,
  "pieces": [
   {
    "id": "stick",
-   "kind": "parasol",
-   "part": "stick",
+   "kind": "heirlooms",
+   "part": "parasol_stick",
    "bone": "umbrella"
   },
   {
    "id": "open",
-   "kind": "parasol",
-   "part": "open",
+   "kind": "heirlooms",
+   "part": "parasol_open",
    "bone": "umbrella"
   },
   {
    "id": "closed",
-   "kind": "parasol",
-   "part": "closed",
+   "kind": "heirlooms",
+   "part": "parasol_closed",
    "bone": "umbrella"
   },
   {
    "id": "tie",
-   "kind": "parasol",
-   "part": "tie",
+   "kind": "heirlooms",
+   "part": "parasol_tie",
    "bone": "umbrella"
   }
  ],
@@ -70,6 +70,60 @@
    "color": "#b8b4ab",
    "deep": "#6a665e",
    "lit": "#f4f1ea"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#f3e6d8",
+   "deep": "#c3ac94",
+   "lit": "#fffaf2",
+   "shadow": "#a8917a"
+  },
+  "sprigs": {
+   "kind": "cp_sprigs_vine",
+   "color": "#d9c7a0",
+   "deep": "#a48d5f",
+   "lit": "#fff6df",
+   "accent": "#c9b48a",
+   "petal": "#f4dcd6"
+  },
+  "beading": {
+   "kind": "cp_beading_vine",
+   "color": "#fbf6ea",
+   "deep": "#cfc3ab",
+   "lit": "#ffffff",
+   "accent": "#dccbb2",
+   "petal": "#dccbb2"
+  },
+  "piping": {
+   "kind": "at_cloth",
+   "color": "#e2d3b6",
+   "deep": "#a8966f",
+   "lit": "#fff6e2",
+   "shadow": "#8b7a57"
+  },
+  "flower": {
+   "kind": "at_petal",
+   "color": "#f7e9e0",
+   "deep": "#c9a698",
+   "lit": "#fffdf8",
+   "accent": "#c3cbb0"
+  },
+  "shaft": {
+   "kind": "at_cloth",
+   "color": "#ddd2b7",
+   "deep": "#a5946f",
+   "lit": "#f6efdc",
+   "shadow": "#8b7a57"
+  },
+  "gilt": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
   }
  },
  "profiles": {},
@@ -78,6 +132,13 @@
   "ribbon": "satin",
   "handle": "lacquer",
   "metal": "metal",
-  "frill": "linen"
+  "frill": "linen",
+  "lining": "silk",
+  "sprigs": "satin",
+  "beading": "linen",
+  "piping": "satin",
+  "flower": "silk",
+  "shaft": "lacquer",
+  "gilt": "metal"
  }
 }

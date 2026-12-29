@@ -25,7 +25,7 @@ public final class FinestFashion {
  public FinestFashion(){
   Mail.open();Mannequin.register();
   // The server list warns players without the mod, because a server with mannequins turns them away. With the mod every server is fine.
-  net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,()->new net.minecraftforge.fml.IExtensionPoint.DisplayTest(()->"2.7.1",(remote,server)->true));
+  net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,()->new net.minecraftforge.fml.IExtensionPoint.DisplayTest(()->"3.0.0",(remote,server)->true));
  }
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
  public static final class Setup {
@@ -281,6 +281,9 @@ public final class FinestFashion {
     for(int i=0;i<n;i++)if(b.get(i)){int j=i*3;float l=1/(float)sqrt(q[j]*q[j]+q[j+1]*q[j+1]+q[j+2]*q[j+2]+1e-9f);q[j]*=l;q[j+1]*=l;q[j+2]*=l;}s=q;}
    face=s;return inner=b;
   }
+  private volatile float[] places;
+  /** Where each point hangs in the net of the skirt. */
+  float[] places(){float[] b=places;return b!=null?b:(places=Sway.places(v));}
   private volatile BitSet sewn;
   /** Bows, ribbon ends and flowers: separate pieces that do not run round the skirt. Bent over a lap or a saddle they need more room than cloth on cloth. */
   BitSet sewn(){
@@ -1453,6 +1456,20 @@ public final class FinestFashion {
    }
   }
   private static float clear(float v,float w){return ease(v/w);}
+  /** How the net of the skirt moves a point, in fx, fy, fz, and how it turns the cloth there, in tilt. lining: 0 for what is worn on top, more for what stands stiffly under it. */
+  private float tiltX,tiltY,tiltZ;
+  private void swing(float[] net,float[] at,int k,float x,float y,float z,float lining){
+   float a=at[k],b=at[k+1],wide=at[k+2];int i=(int)a,j=(int)b;a-=i;b-=j;
+   int o=(j*(Sway.ROUND+1)+i)*2,q=o+(Sway.ROUND+1)*2;
+   float u0=net[o],u1=net[o+2],d0=net[q],d1=net[q+2],top=u0+(u1-u0)*a,end=d0+(d1-d0)*a,out=top+(end-top)*b;
+   float t0=net[o+1]+(net[o+3]-net[o+1])*a,t1=net[q+1]+(net[q+3]-net[q+1])*a,along=(t0+(t1-t0)*b)*wide;
+   // What is worn underneath follows outwards a little less and inwards just as far, so it never comes through.
+   if(out>0)out*=1-lining;
+   float r=(float)sqrt(x*x+z*z)+1e-4f,s=x/r,c=z/r;
+   fx=out*s-along*c;fz=out*c+along*s;fy=-(out*out+along*along)*.034f-.10f*max(0,out);
+   float down=(end-top)*.2344f,round=((u1-u0)+((d1-d0)-(u1-u0))*b)*.32f/wide;
+   tiltY=-down;tiltX=round*c;tiltZ=-round*s;
+  }
   /** On a seat a figure with higher hips stands that much lower, so her waist is where that of the first figure is. How far this has gone, pixels. */
   private float risen(){return build.up*min(1,gait.side+gait.ride+gait.chair);}
   /** The gown of a rider, or of somebody who swims or glides: where a point of the standing skirt goes. In and out in fx, fy, fz, pixels. */
@@ -2045,6 +2062,7 @@ public final class FinestFashion {
    // On a close skirt it is the same with every stone, whichever panel it sits on. Larger things bend with the cloth, for no lap is flat.
    if(draped&&legged&&!metal&&gait.side+gait.ride+gait.chair>0)sewn=mesh.pieces(10.4f-build.up,2.1f);
    over=slot!=5||metal;BitSet swag=draped&&!this.close&&gait.side+gait.ride+gait.chair>0&&(mesh==meshes[8]||mesh==meshes[14])?mesh.below(mesh==meshes[14]):null;airing=(swag!=null?.34f:.20f)+.24f*(gait==null?0:gait.chair);perched=gait==null?0:.30f*gait.chair;BitSet lining=legged?mesh.lining():null;float lapped=draped&&!this.close&&shape!=null?ease(max(gait.chair,gait.side+gait.ride)):0;
+   float[] net=skirt&&!draped&&gait!=null&&gait.live?gait.net:null,places=net==null?null:mesh.places();float stiff=late>0?.22f:0;
    kTrail=trail;kTrain=trainLag;kMid=midTurn;kHem=hemTurn;kTop=topTurn;kLateral=lateral;kSide=sideLag;
    boolean odd=slim||block||close>0||hinge!=0||fittedCap||custom!=null&&(custom.streamer||custom.wrap)||custom==null&&slot==6&&shoulderDrop>0||slot==5&&Events.wearingGrand()||!furOn()&&mesh.gather!=null&&(grips[0]>0||grips[1]>0);
    for(int i=from,j=i*8,t=i*6;i<to&&j<v.length;i++,j+=8,t+=6){
@@ -2058,6 +2076,7 @@ public final class FinestFashion {
     float ribbonLength=0,nX=v[j+5],nY=v[j+6],nZ=v[j+7];
     if(odd){shaped(mesh,custom,slot,v,i,j,x,y,z,w,close,hinge,hingeC,hingeUp,fittedCap);x=sx;y=sy;z=sz;w=sw;nX=snx;nY=sny;nZ=snz;ribbonLength=ribbon;}
     if(gown){billow(x*16,y*16,z*16);x=fx/16;y=fy/16;z=fz/16;nX+=fold*x*3;nZ+=fold*z*3;}
+    if(places!=null&&y>.7f){swing(net,places,i*3,x,y,z,stiff);x+=fx/16;y+=fy/16;z+=fz/16;nX+=tiltX;nY+=tiltY;nZ+=tiltZ;}
     float inset=(slot==3||slot==4)?(slot==3?1:-1)*.33f/16*(1-ease((y*16-6.05f)/4.21f)):0;
     mat.transformPosition(x-inset,y,z,p);
     nm.transform(nX,nY,nZ,n);

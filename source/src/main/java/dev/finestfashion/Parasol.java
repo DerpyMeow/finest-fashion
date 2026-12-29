@@ -102,14 +102,18 @@ final class Parasol {
     void palm(int i,Vector3f world){inverse.transformPosition(world.x,world.y,world.z,arm[i]).mul(16);}
 
     // ------------------------------------------------------------------ the room it needs
-    /** Measures of an umbrella, read from its mesh. */
-    private record Cut(float hub,float wide,float deep,float tip){}
+    /** Measures of an umbrella, read from its mesh. low: how much further than a plain dome the cloth, its ribs and trims hang, for each pixel from the stick. A pagoda or a bell needs more room than a dome. */
+    private record Cut(float hub,float wide,float deep,float tip,float[] low){}
     private static final Map<Part[],Cut> cuts=Collections.synchronizedMap(new WeakHashMap<>());
     private static Cut cut(Part[] parts){
         return cuts.computeIfAbsent(parts,k->{
             float tip=0,wide=0,rim=0,top=0;
             for(Part p:k){float[] v=p.mesh.v;for(int j=0;j<v.length;j+=8){float y=v[j+1]*16,r=(float)hypot(v[j],v[j+2])*16;if(p.limb==STICK)tip=min(tip,y);if(p.limb==OPEN){top=min(top,y);if(r>wide){wide=r;rim=y;}}}}
-            return new Cut(top,wide,max(.5f,rim-top),tip);
+            float deep=max(.5f,rim-top);float[] low=new float[(int)wide+2];
+            // Close to the stick are only the runner and its struts, which no head reaches.
+            if(wide>3)for(Part p:k)if(p.limb==OPEN){float[] v=p.mesh.v;for(int j=0;j<v.length;j+=8){float r=(float)hypot(v[j],v[j+2])*16;if(r>=3)low[(int)r]=max(low[(int)r],v[j+1]*16-top-deep*(r/wide)*(r/wide));}}
+            for(int j=0;j<3&&j<low.length;j++)low[j]=low.length>3?low[3]:0;
+            return new Cut(top,wide,deep,tip,low);
         });
     }
     /** The outermost points of hair, hat and shoulders. */
@@ -122,7 +126,7 @@ final class Parasol {
             if(p.alpha||!p.visible(w.flags))continue;boolean h=p.slot==1||p.slot==6||p.slot==7,s=p.slot==2||p.slot==9||p.slot>=13&&p.slot<=15;if(!h&&!s)continue;float[] v=p.mesh.v;
             for(int j=0;j<v.length;j+=8){float y=v[j+1]*16;if(h&&y<.5f)head.take(v[j]*16,y,v[j+2]*16);else if(s&&y<2.2f)body.take(v[j]*16,y,v[j+2]*16);}
         }
-        crowns.put(w.parts,k=new Crown(head.points(),body.points()));return k;
+        crowns.put(w.parts,k=new Crown(solid(head.points()),body.points()));return k;
     }
     /** Points that lie furthest out, one for each of many directions. */
     private static final class Hull {
@@ -133,9 +137,15 @@ final class Parasol {
         void box(float x,float y0,float y1,float z0,float z1){for(int i=0;i<8;i++)take((i&1)==0?-x:x,(i&2)==0?y0:y1,(i&4)==0?z0:z1);}
         float[] points(){if(far[0]<-90)return new float[0];return p;}
     }
-    private static final Crown BARE;static{var h=new Hull();h.box(4.35f,-8.9f,-.2f,-3.9f,4.1f);BARE=new Crown(h.points(),new float[0]);}
+    private static final Crown BARE;static{var h=new Hull();h.box(4.35f,-8.9f,-.2f,-3.9f,4.1f);BARE=new Crown(solid(h.points()),new float[0]);}
+    /** The head is a block. A rim could reach in between its corners, so the middles of its edges and sides count as well. */
+    private static float[] solid(float[] p){
+        float[] q=Arrays.copyOf(p,p.length+294);int n=p.length;
+        for(int i=0;i<125;i++){int a=i%5-2,b=i/5%5-2,c=i/25-2;if(max(abs(a),max(abs(b),abs(c)))<2)continue;q[n++]=a*2.1f;q[n++]=-4.5f+b*2.1f;q[n++]=c*2f;}
+        return q;
+    }
 
-    private final Vector3f stand=new Vector3f(),down=new Vector3f(),at=new Vector3f(),dir=new Vector3f(),t0=new Vector3f(),t1=new Vector3f();
+    private float length=18.7f;private final Vector3f stand=new Vector3f(),down=new Vector3f(),at=new Vector3f(),dir=new Vector3f(),t0=new Vector3f(),t1=new Vector3f();
     /** The direction from the grip to the tip, and where the grip is. e: how far it gives way, from 0 to 1. */
     private void aim(Gait g,float e,float closed,Vector3f to){
         Vector3f palm=arm[side>0?0:1];
@@ -143,7 +153,7 @@ final class Parasol {
         to.x+=b;to.z+=a;torso.transformDirection(to);
         if(closed>0){
             // Forward and down, and never through the ground.
-            sky.transformPosition(palm.x/16,palm.y/16,palm.z/16,t1);float room=(22.4f-g.sunk-t1.y*16)/18.7f,down=max(-.2f,min(.80f,room)),flat=(float)sqrt(1-down*down),turn=.10f+1.25f*e;t0.set(side*(float)sin(turn)*flat,down,-(float)cos(turn)*flat);t0.z+=.5f*a;earth.transformDirection(t0);
+            sky.transformPosition(palm.x/16,palm.y/16,palm.z/16,t1);float room=(22.4f-g.sunk-t1.y*16)/max(18.7f,length+.2f),down=max(-.2f,min(.80f,room)),flat=(float)sqrt(1-down*down),turn=.10f+1.25f*e;t0.set(side*(float)sin(turn)*flat,down,-(float)cos(turn)*flat);t0.z+=.5f*a;earth.transformDirection(t0);
             to.lerp(t0,closed);if(to.lengthSquared()<.04f)to.set(side*.8f,-.2f,-.5f);
         }
         // Under a tall hat it is also held a little higher, further down the handle.
@@ -163,13 +173,13 @@ final class Parasol {
             m.transformPosition(p[j]/16,p[j+1]/16,p[j+2]/16,t1).mul(16).sub(at);float along=t1.dot(d);if(along<0)continue;t1.sub(d.x*along,d.y*along,d.z*along);float r=t1.length();
             if(along<-k.hub&&r<.45f)return true;
             // Below the cloth it is a dome. fold draws it in.
-            float wide=k.wide*(1-.85f*fold)+.5f,below=-k.hub-along;if(r<wide&&below>-2.5f&&below<k.deep*(r/wide)*(r/wide)*(1+1.6f*fold)+.45f)return true;
+            float wide=k.wide*(1-.85f*fold)+.5f,below=-k.hub-along;if(r<wide&&below>-2.5f&&below<k.deep*(r/wide)*(r/wide)*(1+1.6f*fold)+.45f+k.low[min(k.low.length-1,(int)(r*k.wide/wide))])return true;
         }
         return false;
     }
     private void place(Avatar v,Cut k){
         Gait g=v.gait;float closed=mode==CLOSED?ease(fold*1.4f):0;Crown w=crown(v.outfit());Purse.Contour body=Purse.Contour.of(v.outfit());
-        float e=0;aim(g,0,closed,dir);
+        float e=0;length=-k.tip;aim(g,0,closed,dir);
         if(hits(dir,k,w,body,closed)){float lo=0,hi=1;for(int i=0;i<7;i++){float m=(lo+hi)/2;aim(g,m,closed,dir);if(hits(dir,k,w,body,closed))lo=m;else hi=m;}e=hi;}
         // It gives way within three ticks and comes back slowly, so neither a turning head nor a swinging skirt makes it tremble.
         need=e;tight=e>=1&&hits(dir,k,w,body,closed);if(settle||g.pose!=0){extra=lean=wasLean=e;settle=false;}aim(g,extra,closed,dir);

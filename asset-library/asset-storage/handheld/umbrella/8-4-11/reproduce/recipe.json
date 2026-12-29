@@ -1,0 +1,123 @@
+{
+ "outfit": "canopies",
+ "recipe": "outfits/ga1/canopies.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "stick",
+   "kind": "canopies",
+   "part": "cage_stick",
+   "bone": "umbrella"
+  },
+  {
+   "id": "open",
+   "kind": "canopies",
+   "part": "cage_open",
+   "bone": "umbrella"
+  },
+  {
+   "id": "closed",
+   "kind": "canopies",
+   "part": "cage_closed",
+   "bone": "umbrella"
+  },
+  {
+   "id": "tie",
+   "kind": "canopies",
+   "part": "cage_tie",
+   "bone": "umbrella"
+  }
+ ],
+ "materials": {
+  "canopy": {
+   "kind": "at_cloth",
+   "color": "#d3dccb",
+   "deep": "#98a68c",
+   "lit": "#f2f7ec",
+   "shadow": "#7e8c73"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#eae4d2",
+   "deep": "#b7ad95",
+   "lit": "#fdfaf0",
+   "shadow": "#9b917a"
+  },
+  "net": {
+   "kind": "cp_net_vine",
+   "color": "#f1efe4",
+   "deep": "#bdb9a8",
+   "lit": "#ffffff"
+  },
+  "hem": {
+   "kind": "cp_hem_vine",
+   "color": "#6f8661",
+   "deep": "#42533a",
+   "lit": "#eef2dc",
+   "petal": "#cf8f8a"
+  },
+  "edging": {
+   "kind": "cp_edging_vine",
+   "color": "#f6f3e8",
+   "deep": "#c5bfad",
+   "lit": "#ffffff"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#8fa783",
+   "deep": "#566b4c",
+   "lit": "#c9dabd",
+   "shadow": "#425539"
+  },
+  "piping": {
+   "kind": "at_cloth",
+   "color": "#f0ecdc",
+   "deep": "#b9b29c",
+   "lit": "#fffdf4",
+   "shadow": "#9e9781"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f5f0e4"
+  },
+  "bird": {
+   "kind": "at_cloth",
+   "color": "#6f97b8",
+   "deep": "#3b5c78",
+   "lit": "#bfdcf0",
+   "shadow": "#2b4559"
+  },
+  "shaft": {
+   "kind": "at_cloth",
+   "color": "#e6e2d2",
+   "deep": "#a8a28d",
+   "lit": "#fdfbf1",
+   "shadow": "#8d8773"
+  },
+  "handle": {
+   "kind": "at_cloth",
+   "color": "#dfe5d6",
+   "deep": "#9fab92",
+   "lit": "#fafdf5",
+   "shadow": "#86937a"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#c9ad72",
+   "deep": "#7d6335",
+   "lit": "#f5e5ba"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "canopy": "silk",
+  "lining": "silk",
+  "ribbon": "satin",
+  "piping": "satin",
+  "bird": "satin",
+  "shaft": "lacquer",
+  "handle": "lacquer",
+  "metal": "metal"
+ }
+}

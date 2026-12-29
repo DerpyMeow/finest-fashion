@@ -1,0 +1,81 @@
+{
+ "outfit": "milliner",
+ "recipe": "outfits/ga1/milliner.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "tricorne",
+   "kind": "milliner",
+   "part": "tricorne",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "velvet": {
+   "kind": "at_cloth",
+   "color": "#26324f",
+   "deep": "#0f1629",
+   "lit": "#5a6c97",
+   "shadow": "#080c18"
+  },
+  "galloon": {
+   "kind": "ml_galloon",
+   "color": "#c69c4b",
+   "deep": "#6d4c1b",
+   "lit": "#f7dfa1",
+   "accent": "#ffffff",
+   "petal": "#ffffff"
+  },
+  "down": {
+   "kind": "at_feather_vine",
+   "color": "#f3ecdc",
+   "deep": "#b9ad93",
+   "lit": "#ffffff"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#c98a2c",
+   "deep": "#7a4c10",
+   "lit": "#f2c46e",
+   "shadow": "#56340a"
+  },
+  "feather": {
+   "kind": "at_feather_vine",
+   "color": "#f3ecdc",
+   "deep": "#b9ad93",
+   "lit": "#ffffff"
+  },
+  "quill": {
+   "kind": "at_cloth",
+   "color": "#e6dcc6",
+   "deep": "#a7997a",
+   "lit": "#fffaf0"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#d58a24",
+   "deep": "#6d3d08",
+   "lit": "#ffe9b8"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "velvet": "velvet",
+  "galloon": "metal",
+  "down": "fur",
+  "ribbon": "satin",
+  "feather": "fur",
+  "gold": "metal"
+ }
+}

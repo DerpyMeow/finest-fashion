@@ -4,7 +4,7 @@
   "1-1": 5,
   "1-2": 29,
   "1-3": 92,
-  "2-1": 24,
+  "2-1": 34,
   "2-2": 6,
   "2-3": 30,
   "3-1": 37,
@@ -24,12 +24,12 @@
   "7-2": 13,
   "7-3": 3,
   "8-1": 10,
-  "8-2": 42,
-  "8-3": 6,
+  "8-2": 52,
+  "8-3": 18,
   "9-1": 49,
   "9-2": 6,
   "9-3": 5,
-  "8-4": 4
+  "8-4": 14
  },
  "assets": {
   "1-1-1": {
@@ -1512,6 +1512,116 @@
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
+   }
+  },
+  "2-1-24": {
+   "name": "Poppy Field Cartwheel",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten hats. Passed the hat fit over all hairstyles, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "2-1-25": {
+   "name": "Ribboned Silk Calash",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten hats. Passed the hat fit over all hairstyles, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "2-1-26": {
+   "name": "Marigold Tricorne",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten hats. Passed the hat fit over all hairstyles, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "2-1-27": {
+   "name": "Comet Cocktail Hat",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten hats. Passed the hat fit over all hairstyles, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "2-1-28": {
+   "name": "Harvest Diadem",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten hats. Passed the hat fit over all hairstyles, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "2-1-29": {
+   "name": "Pearled Heart Attifet",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten hats. Passed the hat fit over all hairstyles, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "2-1-30": {
+   "name": "Lace Dormeuse Cap",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten hats. Passed the hat fit over all hairstyles, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "2-1-31": {
+   "name": "Slashed Velvet Beret",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten hats. Passed the hat fit over all hairstyles, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "2-1-32": {
+   "name": "Grand Salon Headbow",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten hats. Passed the hat fit over all hairstyles, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "2-1-33": {
+   "name": "Midsummer Rose Wreath",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten hats. Passed the hat fit over all hairstyles, compat.py on all presets, and pictures in the game."
    }
   },
   "2-2-1": {
@@ -5533,6 +5643,116 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
   },
+  "8-2-42": {
+   "name": "Dragonfly Wing Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "fan",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten fans. Passed all fan checks, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-2-43": {
+   "name": "Cranes over the Sea Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "fan",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten fans. Passed all fan checks, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-2-44": {
+   "name": "Masquerade Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "fan",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten fans. Passed all fan checks, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-2-45": {
+   "name": "Velvet Heart Screen",
+   "version": 1,
+   "status": "approved",
+   "source": "fan",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten fans. Passed all fan checks, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-2-46": {
+   "name": "Clockmaker's Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "fan",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten fans. Passed all fan checks, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-2-47": {
+   "name": "Conservatory Fern Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "fan",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten fans. Passed all fan checks, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-2-48": {
+   "name": "Woven Ribbon Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "fan",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten fans. Passed all fan checks, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-2-49": {
+   "name": "Luna Moth Screen",
+   "version": 1,
+   "status": "approved",
+   "source": "fan",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten fans. Passed all fan checks, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-2-50": {
+   "name": "Hoarfrost Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "fan",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten fans. Passed all fan checks, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-2-51": {
+   "name": "Gilded Lacquer Fan",
+   "version": 1,
+   "status": "approved",
+   "source": "fan",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten fans. Passed all fan checks, compat.py on all presets, and pictures in the game."
+   }
+  },
   "8-3-1": {
    "name": "The Vesper Flap",
    "version": 1,
@@ -5573,37 +5793,282 @@
    "form": "birdkin",
    "presets": []
   },
+  "8-3-6": {
+   "name": "The Polestar Velvet",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of twelve handbags after the owner's photos. Passed HandbagCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-3-7": {
+   "name": "The Acorn Crescent",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of twelve handbags after the owner's photos. Passed HandbagCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-3-8": {
+   "name": "The Harbour Denim",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of twelve handbags after the owner's photos. Passed HandbagCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-3-9": {
+   "name": "The Lyre Baguette",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of twelve handbags after the owner's photos. Passed HandbagCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-3-10": {
+   "name": "The Palatine Croco",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of twelve handbags after the owner's photos. Passed HandbagCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-3-11": {
+   "name": "The Lavender Matelassé",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of twelve handbags after the owner's photos. Passed HandbagCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-3-12": {
+   "name": "The Night Owl Tote",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of twelve handbags after the owner's photos. Passed HandbagCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-3-13": {
+   "name": "The Regatta",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of twelve handbags after the owner's photos. Passed HandbagCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-3-14": {
+   "name": "The Folding Screen",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of twelve handbags after the owner's photos. Passed HandbagCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-3-15": {
+   "name": "The Rose Palace Duet",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of twelve handbags after the owner's photos. Passed HandbagCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-3-16": {
+   "name": "The Admiral",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of twelve handbags after the owner's photos. Passed HandbagCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-3-17": {
+   "name": "The Sealed Letter",
+   "version": 1,
+   "status": "approved",
+   "source": "handbag",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of twelve handbags after the owner's photos. Passed HandbagCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
   "8-4-1": {
    "name": "Ivory Lace Parasol",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "umbrella",
    "form": "",
    "presets": [],
    "history": {
-    "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving."
+    "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving.",
+    "2": "2026-12-29: 3.0, made again at the level of the fans, with lining, embroidery, carved shaft and jewels. First cloths in their old order. Passed UmbrellaCheck in every way of carrying and pictures in the game."
    }
   },
   "8-4-2": {
    "name": "Midnight Pagoda Umbrella",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "umbrella",
    "form": "",
    "presets": [],
    "history": {
-    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
+    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
+    "2": "2026-12-29: 3.0, made again at the level of the fans, with lining, embroidery, carved shaft and jewels. First cloths in their old order. Passed UmbrellaCheck in every way of carrying and pictures in the game."
    }
   },
   "8-4-3": {
    "name": "Wisteria Oiled-Paper Umbrella",
+   "version": 2,
+   "status": "approved",
+   "source": "umbrella",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
+    "2": "2026-12-29: 3.0, made again at the level of the fans, with lining, embroidery, carved shaft and jewels. First cloths in their old order. Passed UmbrellaCheck in every way of carrying and pictures in the game."
+   }
+  },
+  "8-4-4": {
+   "name": "Rose Arbour Parasol",
    "version": 1,
    "status": "approved",
    "source": "umbrella",
    "form": "",
    "presets": [],
    "history": {
-    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
+    "1": "2026-12-29: 3.0, one of ten umbrellas. Passed UmbrellaCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-4-5": {
+   "name": "Black Chantilly Parasol",
+   "version": 1,
+   "status": "approved",
+   "source": "umbrella",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten umbrellas. Passed UmbrellaCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-4-6": {
+   "name": "Swan Lake Parasol",
+   "version": 1,
+   "status": "approved",
+   "source": "umbrella",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten umbrellas. Passed UmbrellaCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-4-7": {
+   "name": "Two-Tier Court Umbrella",
+   "version": 1,
+   "status": "approved",
+   "source": "umbrella",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten umbrellas. Passed UmbrellaCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-4-8": {
+   "name": "Malacca Walking Umbrella",
+   "version": 1,
+   "status": "approved",
+   "source": "umbrella",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten umbrellas. Passed UmbrellaCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-4-9": {
+   "name": "Papillon Parasol",
+   "version": 1,
+   "status": "approved",
+   "source": "umbrella",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten umbrellas. Passed UmbrellaCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-4-10": {
+   "name": "Celestial Atlas Umbrella",
+   "version": 1,
+   "status": "approved",
+   "source": "umbrella",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten umbrellas. Passed UmbrellaCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-4-11": {
+   "name": "Birdcage Dome Parasol",
+   "version": 1,
+   "status": "approved",
+   "source": "umbrella",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten umbrellas. Passed UmbrellaCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-4-12": {
+   "name": "Sugar Ruffle Parasol",
+   "version": 1,
+   "status": "approved",
+   "source": "umbrella",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten umbrellas. Passed UmbrellaCheck in every way of carrying, compat.py on all presets, and pictures in the game."
+   }
+  },
+  "8-4-13": {
+   "name": "Maple Bough Umbrella",
+   "version": 1,
+   "status": "approved",
+   "source": "umbrella",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-29: 3.0, one of ten umbrellas. Passed UmbrellaCheck in every way of carrying, compat.py on all presets, and pictures in the game."
    }
   },
   "9-1-1": {

@@ -1,0 +1,113 @@
+{
+ "outfit": "canopies",
+ "recipe": "outfits/ga1/canopies.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "stick",
+   "kind": "canopies",
+   "part": "sky_stick",
+   "bone": "umbrella"
+  },
+  {
+   "id": "open",
+   "kind": "canopies",
+   "part": "sky_open",
+   "bone": "umbrella"
+  },
+  {
+   "id": "closed",
+   "kind": "canopies",
+   "part": "sky_closed",
+   "bone": "umbrella"
+  },
+  {
+   "id": "tie",
+   "kind": "canopies",
+   "part": "sky_tie",
+   "bone": "umbrella"
+  }
+ ],
+ "materials": {
+  "canopy": {
+   "kind": "at_cloth",
+   "color": "#1f2b52",
+   "deep": "#0b1128",
+   "lit": "#566aa6",
+   "shadow": "#070a1a"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#6d7bb0",
+   "deep": "#3a4577",
+   "lit": "#a9b6e0",
+   "shadow": "#2a335c"
+  },
+  "stars": {
+   "kind": "cp_stars_vine",
+   "color": "#d6b873",
+   "deep": "#8a6c33",
+   "lit": "#fff6da",
+   "petal": "#e9d6a4"
+  },
+  "zodiac": {
+   "kind": "cp_zodiac",
+   "color": "#141b38",
+   "deep": "#070a18",
+   "lit": "#fff3cf",
+   "accent": "#d8b970"
+  },
+  "cord": {
+   "kind": "at_cloth",
+   "color": "#c7a55e",
+   "deep": "#7c6030",
+   "lit": "#efdaa8",
+   "shadow": "#5f4820"
+  },
+  "crystal": {
+   "kind": "at_gem",
+   "color": "#dbe6ff",
+   "deep": "#7a92cf",
+   "lit": "#ffffff"
+  },
+  "shaft": {
+   "kind": "at_cloth",
+   "color": "#1c2138",
+   "deep": "#0a0c18",
+   "lit": "#5b6489",
+   "shadow": "#06070f"
+  },
+  "handle": {
+   "kind": "at_cloth",
+   "color": "#232a49",
+   "deep": "#0d1020",
+   "lit": "#6b769f",
+   "shadow": "#080a15"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#c2a05a",
+   "deep": "#725525",
+   "lit": "#f0dba2"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#33437a",
+   "deep": "#161f42",
+   "lit": "#7587c0",
+   "shadow": "#0e142d"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "canopy": "silk",
+  "lining": "silk",
+  "zodiac": "satin",
+  "cord": "satin",
+  "shaft": "lacquer",
+  "handle": "lacquer",
+  "ribbon": "satin",
+  "metal": "metal"
+ }
+}

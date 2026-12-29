@@ -1,0 +1,170 @@
+{
+ "id": "8-4-11-1",
+ "name": "Birdcage Dome Parasol",
+ "type": "umbrella",
+ "place": "umbrella",
+ "panels": [
+  {
+   "name": "stick",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2170,
+   "faces": 1581
+  },
+  {
+   "name": "open",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 15809,
+   "faces": 10658
+  },
+  {
+   "name": "closed",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 15809,
+   "faces": 10658
+  },
+  {
+   "name": "tie",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 667,
+   "faces": 476
+  }
+ ],
+ "cloths": [
+  {
+   "name": "canopy",
+   "file": "8-4-11-1_canopy.png",
+   "fabric": "t",
+   "colors": [
+    [0, "canopy", "cbd4c2", "f0f6ea"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-4-11-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "e2dcc9", "fdfaee"]
+   ]
+  },
+  {
+   "name": "net",
+   "file": "8-4-11-1_net.png",
+   "fabric": ".",
+   "colors": [
+    [0, "net", "f1efe4", "f8f7f3"]
+   ]
+  },
+  {
+   "name": "hem",
+   "file": "8-4-11-1_hem.png",
+   "fabric": ".",
+   "colors": [
+    [0, "hem", "9c8e77", "eef2dc"]
+   ]
+  },
+  {
+   "name": "edging",
+   "file": "8-4-11-1_edging.png",
+   "fabric": ".",
+   "colors": [
+    [0, "edging", "eeeadf", "fcfbf7"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "8-4-11-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "89a07d", "c3d5b7"]
+   ]
+  },
+  {
+   "name": "piping",
+   "file": "8-4-11-1_piping.png",
+   "fabric": "s",
+   "colors": [
+    [0, "piping", "e7e3d3", "fffdf3"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "8-4-11-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f5f0e4", "fffffc"]
+   ]
+  },
+  {
+   "name": "bird",
+   "file": "8-4-11-1_bird.png",
+   "fabric": "s",
+   "colors": [
+    [0, "bird", "6b91b0", "b6d5ea"]
+   ]
+  },
+  {
+   "name": "shaft",
+   "file": "8-4-11-1_shaft.png",
+   "fabric": "l",
+   "colors": [
+    [0, "shaft", "ddd9c8", "fcfaef"]
+   ]
+  },
+  {
+   "name": "handle",
+   "file": "8-4-11-1_handle.png",
+   "fabric": "l",
+   "colors": [
+    [0, "handle", "d6dccc", "f9fcf3"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "8-4-11-1_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "c9ad72", "eedcae"]
+   ]
+  }
+ ]
+}

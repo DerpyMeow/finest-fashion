@@ -1,0 +1,90 @@
+{
+ "outfit": "milliner",
+ "recipe": "outfits/ga1/milliner.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "wreath",
+   "kind": "milliner",
+   "part": "wreath",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "stem": {
+   "kind": "at_cloth",
+   "color": "#6a5a37",
+   "deep": "#33290f",
+   "lit": "#a8955f"
+  },
+  "leaf": {
+   "kind": "at_petal",
+   "color": "#7a9a63",
+   "deep": "#40592f",
+   "lit": "#c3d9a6",
+   "accent": "#5f8a4c"
+  },
+  "sage": {
+   "kind": "at_petal",
+   "color": "#a9b79a",
+   "deep": "#66765a",
+   "lit": "#dfe8d2",
+   "accent": "#8fa586"
+  },
+  "rose": {
+   "kind": "at_petal",
+   "color": "#d98b93",
+   "deep": "#8d4453",
+   "lit": "#fcd3d1",
+   "accent": "#5f8a4c"
+  },
+  "cream": {
+   "kind": "at_petal",
+   "color": "#f4e6cf",
+   "deep": "#c2a884",
+   "lit": "#fffaf0",
+   "accent": "#5f8a4c"
+  },
+  "sky": {
+   "kind": "at_petal",
+   "color": "#8fa9d6",
+   "deep": "#4c659a",
+   "lit": "#d5e3fb",
+   "accent": "#5f8a4c"
+  },
+  "berry": {
+   "kind": "at_cloth",
+   "color": "#a32c3a",
+   "deep": "#4c0c16",
+   "lit": "#e87f84"
+  },
+  "gold": {
+   "kind": "at_cloth",
+   "color": "#dcb04e",
+   "deep": "#8f6a1e",
+   "lit": "#ffe6a0"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#a9b79a",
+   "deep": "#66765a",
+   "lit": "#e3ecd6",
+   "shadow": "#4c5b42"
+  },
+  "silk": {
+   "kind": "at_cloth",
+   "color": "#e6b3b2",
+   "deep": "#a06a6d",
+   "lit": "#ffe2de",
+   "shadow": "#7d4e52"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "berry": "lacquer",
+  "gold": "metal",
+  "ribbon": "satin",
+  "silk": "silk"
+ }
+}

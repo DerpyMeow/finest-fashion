@@ -1,0 +1,55 @@
+{
+ "outfit": "zephyrs",
+ "recipe": "outfits/ga1/zephyrs.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "zephyrs",
+   "part": "dragonfly_fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "zephyrs",
+   "part": "dragonfly_handle",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "wing": {
+   "kind": "zp_wing",
+   "color": "#a9d3cf",
+   "deep": "#5d8f98",
+   "lit": "#f2fbf4",
+   "accent": "#37565c",
+   "petal": "#c9b6dd"
+  },
+  "vein": {
+   "kind": "at_cloth",
+   "color": "#3d6169",
+   "deep": "#1c3238",
+   "lit": "#86aeb2",
+   "shadow": "#122226"
+  },
+  "silver": {
+   "kind": "at_plate",
+   "color": "#bfc2c9",
+   "deep": "#666a73",
+   "lit": "#f6f8fb"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#2f8f8a",
+   "deep": "#0f4346",
+   "lit": "#c9fff2"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "wing": "silk",
+  "vein": "metal",
+  "silver": "metal"
+ }
+}

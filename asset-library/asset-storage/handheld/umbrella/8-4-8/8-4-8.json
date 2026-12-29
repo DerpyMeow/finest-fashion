@@ -1,0 +1,147 @@
+{
+ "id": "8-4-8",
+ "name": "Malacca Walking Umbrella",
+ "type": "umbrella",
+ "place": "umbrella",
+ "version": 1,
+ "panels": [
+  {
+   "name": "stick",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1281,
+   "faces": 1003
+  },
+  {
+   "name": "open",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 9695,
+   "faces": 6402
+  },
+  {
+   "name": "closed",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 9695,
+   "faces": 6402
+  },
+  {
+   "name": "tie",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 961,
+   "faces": 348
+  }
+ ],
+ "cloths": [
+  {
+   "name": "canopy",
+   "file": "8-4-8_canopy.png",
+   "fabric": "t",
+   "colors": [
+    [0, "canopy", "2d3d35", "5b7267"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-4-8_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "857b63", "baaf93"]
+   ]
+  },
+  {
+   "name": "check",
+   "file": "8-4-8_check.png",
+   "fabric": ".",
+   "colors": [
+    [0, "check", "405045", "928866"]
+   ]
+  },
+  {
+   "name": "piping",
+   "file": "8-4-8_piping.png",
+   "fabric": "s",
+   "colors": [
+    [0, "piping", "9e7442", "d3ac77"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-4-8_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "bf9e6c", "ecd4a7"]
+   ]
+  },
+  {
+   "name": "leather",
+   "file": "8-4-8_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "734829", "8c5d3a"]
+   ]
+  },
+  {
+   "name": "shaft",
+   "file": "8-4-8_shaft.png",
+   "fabric": "l",
+   "colors": [
+    [0, "shaft", "382418", "74543e"]
+   ]
+  },
+  {
+   "name": "handle",
+   "file": "8-4-8_handle.png",
+   "fabric": "l",
+   "colors": [
+    [0, "handle", "9f6935", "dba669"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "8-4-8_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "c4beb0", "f1eee4"]
+   ]
+  }
+ ]
+}

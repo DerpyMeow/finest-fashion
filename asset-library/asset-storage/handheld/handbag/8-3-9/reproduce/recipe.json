@@ -1,0 +1,84 @@
+{
+ "outfit": "purses",
+ "recipe": "outfits/ga1/purses.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "body",
+   "kind": "purses",
+   "part": "serenade_body",
+   "bone": "handbag"
+  },
+  {
+   "id": "charm",
+   "kind": "purses",
+   "part": "serenade_charm",
+   "bone": "handbag"
+  },
+  {
+   "id": "strap",
+   "kind": "purses",
+   "part": "serenade_strap",
+   "bone": "handbag"
+  }
+ ],
+ "materials": {
+  "patent": {
+   "kind": "at_cloth",
+   "color": "#6b1420",
+   "deep": "#28050b",
+   "lit": "#e58a94",
+   "shadow": "#160205"
+  },
+  "patentside": {
+   "kind": "at_cloth",
+   "color": "#5c111c",
+   "deep": "#240409",
+   "lit": "#c06872",
+   "shadow": "#140204"
+  },
+  "edge": {
+   "kind": "at_cloth",
+   "color": "#4a0d17",
+   "deep": "#1d0307",
+   "lit": "#a45660",
+   "shadow": "#100103"
+  },
+  "thread": {
+   "kind": "at_cloth",
+   "color": "#93303c",
+   "deep": "#4c121b",
+   "lit": "#d47d86",
+   "shadow": "#360a11"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#b99a7c",
+   "deep": "#745b43",
+   "lit": "#e6cfb6",
+   "shadow": "#574330"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#cda45a",
+   "deep": "#6b4a1c",
+   "lit": "#ffedbb"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#c22a40",
+   "deep": "#4d0713",
+   "lit": "#ffc0c8"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "patent": "lacquer",
+  "patentside": "lacquer",
+  "edge": "lacquer",
+  "thread": "satin",
+  "lining": "silk",
+  "gold": "metal"
+ }
+}

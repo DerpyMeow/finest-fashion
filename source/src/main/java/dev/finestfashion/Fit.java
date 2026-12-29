@@ -340,14 +340,17 @@ final class Fit {
         // A deep crown has a wall nearly all round. Pins, combs and flat hats have none, there only the thorough fit touches the hair.
         int wall=0;for(int k=0;k<8;k++){double a=k*Math.PI/4;if(hat.first(0,-8.6f,.3f,(float)Math.sin(a),0,(float)Math.cos(a),2.5f,8.5f)!=Cast.MISS)wall++;}
         if(wall<5&&!l.measured)return;
+        // Under a closed crown a whole bun lies down. A wreath or a tiara is open above, there it stands through the middle.
+        int roof=0;for(int k=0;k<5;k++)if(hat.first(k==1?-1.6f:k==2?1.6f:0,-8.2f,k==3?-1.6f:k==4?1.6f:0,0,-1,0,0,9f)!=Cast.MISS)roof++;
+        float reach=wall>=5&&roof>=4?5.5f:1.7f;
         for(int i=0;i<list.size();i++){Part p=list.get(i);if(!hair(l,p)||p.slot!=1&&wall<5)continue;
             Mesh r=null;float[] v=p.mesh.v;
             for(int j=0;j<v.length;j+=8){
                 float x=v[j]*16,y=v[j+1]*16,z=v[j+2]*16;if(y>-6.5f)continue;
-                float down=hat.first(x,y,z,0,1,0,0,1.7f);if(down==Cast.MISS)continue;
+                float down=hat.first(x,y,z,0,1,0,0,reach);if(down==Cast.MISS)continue;
                 // Under the lowest shell of the hat, not between its two sides.
                 float more=hat.first(x,y+down+.05f,z,0,1,0,0,.7f);if(more!=Cast.MISS)down+=more+.05f;
-                if(r==null)r=p.mesh.retile(1);r.v[j+1]+=Math.min(1.9f,down+.12f)/16;
+                if(r==null)r=p.mesh.retile(1);r.v[j+1]+=Math.min(reach+.2f,down+.12f)/16;
             }
             if(r!=null)replace(list,i,r);}
         if(wall>4)under(l,list,hat);
@@ -477,7 +480,8 @@ final class Fit {
         // Only what rests on top of the head. Combs and clips at the back keep their place.
         float low=99;for(Part p:hats)for(int j=1;j<p.mesh.v.length;j+=8)low=Math.min(low,p.mesh.v[j]*16);
         if(low>-9.2f)return;
-        float a=crown(Composer.hair(hat,1,true,false,0),hats),b=crown(list.stream().filter(p->p.component.equals("hair")).toList(),hats);
+        // A hat that is an asset by itself brings no hair of its own. It was made on the middle height of all of them. The court headdress of 2.4 keeps its seat.
+        float a=Catalog.single(hat)&&!hat.equals("a2_1_22")?CROWN:crown(Composer.hair(hat,1,true,false,0),hats),b=crown(list.stream().filter(p->p.component.equals("hair")).toList(),hats);
         // A hat sinks a little into ordinary hair. On a tower of hair, higher than 2.45, it goes all the way up, but ribbons stay tied below the chin.
         float d=b-a,lift=Math.max(-1.1f,Math.min(1.4f,d)),more=Math.max(0,Math.min(5.5f,Math.min(d,1.4f+(d-2.45f)*2.05f))-lift);
         if(Math.abs(lift)<.06f)return;
@@ -487,6 +491,7 @@ final class Fit {
             Part q=new Part(p,m,p.cloth,true);list.set(i,q);
         }
     }
+    private static final float CROWN=9.4f;
     /** How high hair stands under a hat, in pixels above the scalp line. */
     private static float crown(List<Part> hair,List<Part> hats){
         float[] top=new float[81];Arrays.fill(top,-99);

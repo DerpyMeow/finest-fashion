@@ -82,6 +82,24 @@ def atlas(materials,res):
         elif spec["kind"].startswith("um_"):
             from .umbrellas import paint
             piece=paint(res=res-8,**spec)
+        elif spec["kind"].startswith("zp_"):
+            from .zephyrs import paint
+            piece=paint(res=res-8,**spec)
+        elif spec["kind"].startswith("ml_"):
+            from .milliner import paint
+            piece=paint(res=res-8,**spec)
+        elif spec["kind"].startswith("hl_"):
+            from .heirlooms import paint
+            piece=paint(res=res-8,**spec)
+        elif spec["kind"].startswith("cp_"):
+            from .canopies import paint
+            piece=paint(res=res-8,**spec)
+        elif spec["kind"].startswith("bg_"):
+            from .purses import paint
+            piece=paint(res=res-8,**spec)
+        elif spec["kind"].startswith("hb_"):
+            from .handbags import textile
+            piece=textile(res=res-8,**spec)
         elif spec["kind"].startswith("st_"):
             from .styles import textile
             piece=textile(res=res-8,**spec)

@@ -1,0 +1,115 @@
+{
+ "id": "8-3-14",
+ "name": "The Folding Screen",
+ "type": "handbag",
+ "place": "handbag",
+ "version": 1,
+ "panels": [
+  {
+   "name": "body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6792,
+   "faces": 5260
+  },
+  {
+   "name": "handle",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1470,
+   "faces": 1030
+  },
+  {
+   "name": "strap",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8316,
+   "faces": 6072
+  }
+ ],
+ "cloths": [
+  {
+   "name": "leather",
+   "file": "8-3-14_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "d09c9f", "f8d6d6"]
+   ]
+  },
+  {
+   "name": "edge",
+   "file": "8-3-14_edge.png",
+   "fabric": "l",
+   "colors": [
+    [0, "edge", "231d20", "62555a"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-3-14_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "e6bebe", "fee9e8"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-3-14_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "ac7449", "dfab82"]
+   ]
+  },
+  {
+   "name": "dark",
+   "file": "8-3-14_dark.png",
+   "fabric": "l",
+   "colors": [
+    [0, "dark", "784c50", "ac7b7f"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-3-14_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "cda45a", "f7e1ab"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "8-3-14_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f8f0ea", "ffffff"]
+   ]
+  }
+ ]
+}

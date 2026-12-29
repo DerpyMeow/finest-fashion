@@ -60,7 +60,7 @@ public final class Stress{
   for(FutureTask<?> j;(j=jobs.poll())!=null;)j.run();
  }
  @SubscribeEvent public static void draw(TickEvent.RenderTickEvent e){
-  if(e.phase==TickEvent.Phase.END)drawn++;
+  if(e.phase==TickEvent.Phase.END){drawn++;try{shoot();}catch(Throwable t){stop(t);}}
   if(stage<2)return;long now=System.nanoTime();
   if(e.phase==TickEvent.Phase.START){
    if(on&&last!=0&&n<MAX){gap[n]=now-last;if(n>0&&gap[n]>50_000_000L&&!pressed.isEmpty())late.merge(touched+" "+pressed,1,Integer::sum);if(SPIKES&&n>0&&gap[n]>40_000_000L)spikes.add(new long[]{last,now});}last=now;began=now;alloc0=threads().getThreadAllocatedBytes(Thread.currentThread().getId());
@@ -69,6 +69,24 @@ public final class Stress{
    GL33.glQueryCounter(q[(qi%16)*2],GL33.GL_TIMESTAMP);
   }else if(began!=0){GL33.glQueryCounter(q[(qi%16)*2+1],GL33.GL_TIMESTAMP);qi++;if(on&&n<MAX){cpu[n++]=now-began;bytes+=threads().getThreadAllocatedBytes(Thread.currentThread().getId())-alloc0;}}
  }
+ /** A camera beside the wearer that goes along with them: from which side in the world, how steep, how far, how high it aims. */
+ static volatile float[] orbit;
+ @SubscribeEvent public static void side(net.minecraftforge.client.event.ViewportEvent.ComputeCameraAngles e)throws Exception{
+  var o=orbit;if(o==null||mc.f_91074_==null)return;var p=mc.f_91074_.m_20318_((float)e.getPartialTick());double a=Math.toRadians(o[0]),b=Math.toRadians(o[1]);
+  var put=net.minecraft.client.Camera.class.getDeclaredMethod("m_90584_",double.class,double.class,double.class);put.setAccessible(true);
+  put.invoke(e.getCamera(),p.f_82479_+Math.sin(a)*Math.cos(b)*o[2],p.f_82480_+o[3]+Math.sin(b)*o[2],p.f_82481_-Math.cos(a)*Math.cos(b)*o[2]);e.setYaw(o[0]);e.setPitch(o[1]);
+ }
+ static volatile String reel;static int taken,wanted;static long every,due;static final ExecutorService paper=Executors.newSingleThreadExecutor(r->{var t=new Thread(r,"stress pictures");t.setDaemon(true);return t;});
+ /** One picture of a series, straight from the frame that was drawn. Moments of the clock, not frames, so a series shows the real pace. */
+ static void shoot()throws Exception{
+  if(reel==null||System.nanoTime()<due)return;due=Math.max(due+every,System.nanoTime()-every);var t=mc.m_91385_();int w=t.f_83915_,h=t.f_83916_;var b=org.lwjgl.BufferUtils.createByteBuffer(w*h*4);
+  GL30.glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER,t.f_83920_);GL15.glBindBuffer(GL21.GL_PIXEL_PACK_BUFFER,0);GL11.glPixelStorei(GL11.GL_PACK_ALIGNMENT,4);GL11.glPixelStorei(GL11.GL_PACK_ROW_LENGTH,0);
+  GL11.glReadPixels(0,0,w,h,GL11.GL_RGBA,GL11.GL_UNSIGNED_BYTE,b);String to=String.format(Locale.ROOT,"shots/%s_%03d_%d_%d.rgba",reel,taken++,w,h);if(taken>=wanted)reel=null;
+  paper.submit(()->{byte[] d=new byte[w*h*4];b.get(0,d);Files.createDirectories(Path.of("shots"));return Files.write(Path.of(to),d);});
+ }
+ /** Holds these keys of the player and lets go of all others. */
+ static void keys(Collection<String> held)throws Exception{String[] all={"forward","left","back","right","jump","sneak","sprint"};
+  run(()->{for(int i=0;i<all.length;i++)((net.minecraft.client.KeyMapping)f(net.minecraft.client.Options.class,"f_"+(92085+i)+"_").get(mc.f_91066_)).m_7249_(held.contains(all[i]));return null;});}
  static long[] gc(){long c=0,t=0;for(var b:ManagementFactory.getGarbageCollectorMXBeans()){c+=b.getCollectionCount();t+=b.getCollectionTime();}return new long[]{c,t};}
  static void start()throws Exception{run(()->{n=g=0;bytes=0;last=0;gc0=gc();t0=System.nanoTime();on=true;return null;});}
  static String ms(long[] a,int c,double p){if(c==0)return "-";long[] b=Arrays.copyOf(a,c);Arrays.sort(b);return String.format(Locale.ROOT,"%.2f",b[(int)Math.min(c-1,p*c)]/1e6);}
@@ -107,8 +125,16 @@ public final class Stress{
     case "camera"->run(()->{mc.f_91066_.m_92157_(net.minecraft.client.CameraType.values()[Integer.parseInt(a[1])]);return null;});
     case "size"->run(()->{var w=mc.m_91268_();f(w.getClass(),"f_85361_").setInt(w,Integer.parseInt(a[1]));f(w.getClass(),"f_85362_").setInt(w,Integer.parseInt(a[2]));mc.m_5741_();return null;});
     case "command"->command(line.trim().substring(8));
+    // from which side of the world, how steep, how far, how high. Without numbers the camera of the game is back.
+    case "orbit"->{float[] o=new float[4];for(int i=0;i<4&&a.length>4;i++)o[i]=Float.parseFloat(a[i+1]);orbit=a.length>4?o:null;}
+    // forward left back right jump sneak sprint, held until the next line of keys
+    case "keys"->keys(List.of(a));
+    // degrees, milliseconds: the player turns like with the mouse, while the plan goes on
+    case "spin"->{float by=Float.parseFloat(a[1]);long time=Long.parseLong(a[2]);var t=new Thread(()->{try{long from=System.nanoTime();float[] done={0};while(done[0]!=by){float to=by*(float)Math.min(1,(System.nanoTime()-from)/1e6/time);run(()->{mc.f_91074_.m_146922_(mc.f_91074_.m_146908_()+to-done[0]);return null;});done[0]=to;Thread.sleep(6);}}catch(Throwable x){stop(x);}},"stress spin");t.setDaemon(true);t.start();}
+    // name, pictures, milliseconds between two
+    case "reel"->{every=(long)(1e6*Double.parseDouble(a[3]));wanted=Integer.parseInt(a[2]);taken=0;due=System.nanoTime();reel=a[1];while(reel!=null)Thread.sleep(5);paper.submit(()->null).get();log("reel "+a[1]);}
     case "bare"->{run(()->{m(k("Avatar"),"wear",k("Look")).invoke(self(),(Object)null);return null;});}
-    case "wear"->{wear(a[1]);ready();Thread.sleep(2500);}
+    case "wear"->{wear(line.trim().substring(5));ready();Thread.sleep(2500);}
     case "sleep"->Thread.sleep(Long.parseLong(a[1]));
     // seconds
     case "watch"->{start();Thread.sleep((long)(1000*Double.parseDouble(a[2])));end(name);}

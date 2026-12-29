@@ -1,0 +1,935 @@
+{
+ "id": "purses",
+ "recipe": "outfits/ga1/purses.json",
+ "assets": {
+  "vauclair": {
+   "type": "8-3",
+   "name": "The Polestar Velvet",
+   "pieces": [
+    {
+     "id": "body",
+     "kind": "purses",
+     "part": "vauclair_body",
+     "bone": "handbag"
+    },
+    {
+     "id": "strap",
+     "kind": "purses",
+     "part": "vauclair_strap",
+     "bone": "handbag"
+    }
+   ],
+   "materials": {
+    "velvet": {
+     "kind": "bg_chevron",
+     "color": "#1f2a78",
+     "deep": "#0b0f38",
+     "lit": "#7d8fe6",
+     "petal": "#33409c",
+     "style": "velvet"
+    },
+    "side": {
+     "kind": "at_cloth",
+     "color": "#28347f",
+     "deep": "#10163f",
+     "lit": "#5c6bc4",
+     "shadow": "#0a0e2a"
+    },
+    "edge": {
+     "kind": "at_cloth",
+     "color": "#1b2360",
+     "deep": "#0a0d2b",
+     "lit": "#5361b4",
+     "shadow": "#060820"
+    },
+    "thread": {
+     "kind": "at_cloth",
+     "color": "#5a68c0",
+     "deep": "#2b3678",
+     "lit": "#a8b3f2",
+     "shadow": "#1c2455"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#8a7ab0",
+     "deep": "#4a3e6e",
+     "lit": "#c2b5e0",
+     "shadow": "#33294f"
+    },
+    "dark": {
+     "kind": "at_cloth",
+     "color": "#221f22",
+     "deep": "#0c0b0d",
+     "lit": "#4d4a52",
+     "shadow": "#050506"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#cda45a",
+     "deep": "#6b4a1c",
+     "lit": "#ffedbb"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#cfe0ff",
+     "deep": "#6f8fd8",
+     "lit": "#ffffff"
+    }
+   },
+   "surfaces": {
+    "velvet": "velvet",
+    "side": "satin",
+    "edge": "satin",
+    "thread": "satin",
+    "lining": "silk",
+    "dark": "lacquer",
+    "gold": "metal"
+   }
+  },
+  "lunette": {
+   "type": "8-3",
+   "name": "The Acorn Crescent",
+   "pieces": [
+    {
+     "id": "body",
+     "kind": "purses",
+     "part": "lunette_body",
+     "bone": "handbag"
+    },
+    {
+     "id": "charm",
+     "kind": "purses",
+     "part": "lunette_charm",
+     "bone": "handbag"
+    },
+    {
+     "id": "strap",
+     "kind": "purses",
+     "part": "lunette_strap",
+     "bone": "handbag"
+    }
+   ],
+   "materials": {
+    "canvas": {
+     "kind": "bg_canvas",
+     "color": "#6d5138",
+     "deep": "#3a2817",
+     "lit": "#a98a66",
+     "accent": "#b7986d"
+    },
+    "leather": {
+     "kind": "at_cloth",
+     "color": "#7a4a2b",
+     "deep": "#3f2312",
+     "lit": "#b98258",
+     "shadow": "#2b170b"
+    },
+    "edge": {
+     "kind": "at_cloth",
+     "color": "#5a341d",
+     "deep": "#2e190c",
+     "lit": "#94653f",
+     "shadow": "#1e1007"
+    },
+    "thread": {
+     "kind": "at_cloth",
+     "color": "#d9b98a",
+     "deep": "#94744a",
+     "lit": "#f7e3c0",
+     "shadow": "#6f5633"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#cda45a",
+     "deep": "#6b4a1c",
+     "lit": "#ffedbb"
+    }
+   },
+   "surfaces": {
+    "canvas": "linen",
+    "leather": "lacquer",
+    "edge": "lacquer",
+    "thread": "satin",
+    "gold": "metal"
+   }
+  },
+  "marlowe": {
+   "type": "8-3",
+   "name": "The Harbour Denim",
+   "pieces": [
+    {
+     "id": "body",
+     "kind": "purses",
+     "part": "marlowe_body",
+     "bone": "handbag"
+    },
+    {
+     "id": "handle",
+     "kind": "purses",
+     "part": "marlowe_handle",
+     "bone": "handbag"
+    },
+    {
+     "id": "charm",
+     "kind": "purses",
+     "part": "marlowe_charm",
+     "bone": "handbag"
+    },
+    {
+     "id": "strap",
+     "kind": "purses",
+     "part": "marlowe_strap",
+     "bone": "handbag"
+    }
+   ],
+   "materials": {
+    "denim": {
+     "kind": "bg_denim",
+     "color": "#33506f",
+     "deep": "#17283c",
+     "lit": "#7d9cba",
+     "accent": "#c5cdbd"
+    },
+    "denimdark": {
+     "kind": "at_cloth",
+     "color": "#2a435f",
+     "deep": "#13212f",
+     "lit": "#627f9d",
+     "shadow": "#0c1621"
+    },
+    "thread": {
+     "kind": "at_cloth",
+     "color": "#d3a15a",
+     "deep": "#8c6430",
+     "lit": "#f4d49c",
+     "shadow": "#664821"
+    },
+    "coral": {
+     "kind": "at_gem",
+     "color": "#d8553f",
+     "deep": "#7a1f14",
+     "lit": "#ffd0c2"
+    },
+    "dark": {
+     "kind": "at_cloth",
+     "color": "#221f22",
+     "deep": "#0c0b0d",
+     "lit": "#4d4a52",
+     "shadow": "#050506"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#cda45a",
+     "deep": "#6b4a1c",
+     "lit": "#ffedbb"
+    }
+   },
+   "surfaces": {
+    "denim": "linen",
+    "denimdark": "linen",
+    "thread": "satin",
+    "dark": "lacquer",
+    "gold": "metal"
+   }
+  },
+  "serenade": {
+   "type": "8-3",
+   "name": "The Lyre Baguette",
+   "pieces": [
+    {
+     "id": "body",
+     "kind": "purses",
+     "part": "serenade_body",
+     "bone": "handbag"
+    },
+    {
+     "id": "charm",
+     "kind": "purses",
+     "part": "serenade_charm",
+     "bone": "handbag"
+    },
+    {
+     "id": "strap",
+     "kind": "purses",
+     "part": "serenade_strap",
+     "bone": "handbag"
+    }
+   ],
+   "materials": {
+    "patent": {
+     "kind": "at_cloth",
+     "color": "#6b1420",
+     "deep": "#28050b",
+     "lit": "#e58a94",
+     "shadow": "#160205"
+    },
+    "patentside": {
+     "kind": "at_cloth",
+     "color": "#5c111c",
+     "deep": "#240409",
+     "lit": "#c06872",
+     "shadow": "#140204"
+    },
+    "edge": {
+     "kind": "at_cloth",
+     "color": "#4a0d17",
+     "deep": "#1d0307",
+     "lit": "#a45660",
+     "shadow": "#100103"
+    },
+    "thread": {
+     "kind": "at_cloth",
+     "color": "#93303c",
+     "deep": "#4c121b",
+     "lit": "#d47d86",
+     "shadow": "#360a11"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#b99a7c",
+     "deep": "#745b43",
+     "lit": "#e6cfb6",
+     "shadow": "#574330"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#cda45a",
+     "deep": "#6b4a1c",
+     "lit": "#ffedbb"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#c22a40",
+     "deep": "#4d0713",
+     "lit": "#ffc0c8"
+    }
+   },
+   "surfaces": {
+    "patent": "lacquer",
+    "patentside": "lacquer",
+    "edge": "lacquer",
+    "thread": "satin",
+    "lining": "silk",
+    "gold": "metal"
+   }
+  },
+  "palatine": {
+   "type": "8-3",
+   "name": "The Palatine Croco",
+   "pieces": [
+    {
+     "id": "body",
+     "kind": "purses",
+     "part": "palatine_body",
+     "bone": "handbag"
+    },
+    {
+     "id": "handle",
+     "kind": "purses",
+     "part": "palatine_handle",
+     "bone": "handbag"
+    },
+    {
+     "id": "charm",
+     "kind": "purses",
+     "part": "palatine_charm",
+     "bone": "handbag"
+    }
+   ],
+   "materials": {
+    "croc": {
+     "kind": "bg_croc",
+     "color": "#c01569",
+     "deep": "#4f0428",
+     "lit": "#ff9ccb"
+    },
+    "leather": {
+     "kind": "at_cloth",
+     "color": "#b8145f",
+     "deep": "#5a062e",
+     "lit": "#f277ad",
+     "shadow": "#3b031d"
+    },
+    "edge": {
+     "kind": "at_cloth",
+     "color": "#8f0d48",
+     "deep": "#430421",
+     "lit": "#d5588f",
+     "shadow": "#2c0215"
+    },
+    "thread": {
+     "kind": "at_cloth",
+     "color": "#e67eb2",
+     "deep": "#9a3a69",
+     "lit": "#ffcbe2",
+     "shadow": "#74264c"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#d99ab8",
+     "deep": "#91567a",
+     "lit": "#f7d2e3",
+     "shadow": "#6d3d59"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#cda45a",
+     "deep": "#6b4a1c",
+     "lit": "#ffedbb"
+    }
+   },
+   "surfaces": {
+    "croc": "lacquer",
+    "leather": "lacquer",
+    "edge": "lacquer",
+    "thread": "satin",
+    "lining": "silk",
+    "gold": "metal"
+   }
+  },
+  "violaine": {
+   "type": "8-3",
+   "name": "The Lavender Matelassé",
+   "pieces": [
+    {
+     "id": "body",
+     "kind": "purses",
+     "part": "violaine_body",
+     "bone": "handbag"
+    },
+    {
+     "id": "strap",
+     "kind": "purses",
+     "part": "violaine_strap",
+     "bone": "handbag"
+    }
+   ],
+   "materials": {
+    "quilt": {
+     "kind": "hb_quilt",
+     "style": "pebble",
+     "color": "#bdbfec",
+     "deep": "#7f80b4",
+     "lit": "#f6f5ff",
+     "petal": "#d3d4f6"
+    },
+    "leather": {
+     "kind": "at_cloth",
+     "color": "#b9bbe9",
+     "deep": "#7a7cb0",
+     "lit": "#ecedff",
+     "shadow": "#5e6090"
+    },
+    "thread": {
+     "kind": "at_cloth",
+     "color": "#cdd2f3",
+     "deep": "#8d93c2",
+     "lit": "#f6f7ff",
+     "shadow": "#6d73a0"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#8f7fb4",
+     "deep": "#544672",
+     "lit": "#c5b8e2",
+     "shadow": "#3d3256"
+    },
+    "dark": {
+     "kind": "at_cloth",
+     "color": "#221f22",
+     "deep": "#0c0b0d",
+     "lit": "#4d4a52",
+     "shadow": "#050506"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9b076",
+     "deep": "#6b5727",
+     "lit": "#fff3cb"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#9a78d6",
+     "deep": "#452c7c",
+     "lit": "#eadcff"
+    }
+   },
+   "surfaces": {
+    "quilt": "lacquer",
+    "leather": "lacquer",
+    "thread": "satin",
+    "lining": "silk",
+    "dark": "lacquer",
+    "gold": "metal"
+   }
+  },
+  "noctelle": {
+   "type": "8-3",
+   "name": "The Night Owl Tote",
+   "pieces": [
+    {
+     "id": "body",
+     "kind": "purses",
+     "part": "noctelle_body",
+     "bone": "handbag"
+    },
+    {
+     "id": "handle",
+     "kind": "purses",
+     "part": "noctelle_handle",
+     "bone": "handbag"
+    },
+    {
+     "id": "charm",
+     "kind": "purses",
+     "part": "noctelle_charm",
+     "bone": "handbag"
+    }
+   ],
+   "materials": {
+    "quilt": {
+     "kind": "hb_quilt",
+     "style": "pebble",
+     "color": "#252329",
+     "deep": "#0b0a0d",
+     "lit": "#8f8c99",
+     "petal": "#3c3942"
+    },
+    "leather": {
+     "kind": "at_cloth",
+     "color": "#28262c",
+     "deep": "#0d0c10",
+     "lit": "#77747f",
+     "shadow": "#070608"
+    },
+    "thread": {
+     "kind": "at_cloth",
+     "color": "#4a4751",
+     "deep": "#1f1d24",
+     "lit": "#85818f",
+     "shadow": "#131217"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#7a2436",
+     "deep": "#3d0d18",
+     "lit": "#b85a6c",
+     "shadow": "#29070f"
+    },
+    "dark": {
+     "kind": "at_cloth",
+     "color": "#221f22",
+     "deep": "#0c0b0d",
+     "lit": "#4d4a52",
+     "shadow": "#050506"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#d6bd86",
+     "deep": "#7a6331",
+     "lit": "#fff6d8"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#f0b43c",
+     "deep": "#84530d",
+     "lit": "#fff0bf"
+    }
+   },
+   "surfaces": {
+    "quilt": "lacquer",
+    "leather": "lacquer",
+    "thread": "satin",
+    "lining": "silk",
+    "dark": "lacquer",
+    "gold": "metal"
+   }
+  },
+  "belrive": {
+   "type": "8-3",
+   "name": "The Regatta",
+   "pieces": [
+    {
+     "id": "body",
+     "kind": "purses",
+     "part": "belrive_body",
+     "bone": "handbag"
+    },
+    {
+     "id": "handle",
+     "kind": "purses",
+     "part": "belrive_handle",
+     "bone": "handbag"
+    },
+    {
+     "id": "strap",
+     "kind": "purses",
+     "part": "belrive_strap",
+     "bone": "handbag"
+    }
+   ],
+   "materials": {
+    "quilt": {
+     "kind": "bg_diagonal",
+     "color": "#efe8d6",
+     "deep": "#b8ab8c",
+     "lit": "#ffffff",
+     "petal": "#cfc3a5"
+    },
+    "cream": {
+     "kind": "at_cloth",
+     "color": "#efe7d4",
+     "deep": "#b6a887",
+     "lit": "#fffcf3",
+     "shadow": "#97896a"
+    },
+    "navy": {
+     "kind": "at_cloth",
+     "color": "#1f3157",
+     "deep": "#0c1529",
+     "lit": "#5b75ab",
+     "shadow": "#070d1b"
+    },
+    "thread": {
+     "kind": "at_cloth",
+     "color": "#c9b98f",
+     "deep": "#8a7a52",
+     "lit": "#f3e8c8",
+     "shadow": "#685b3a"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#6f8fb5",
+     "deep": "#3d5776",
+     "lit": "#adc7e3",
+     "shadow": "#2a3e57"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#b98f45",
+     "deep": "#5e4015",
+     "lit": "#f3d796"
+    }
+   },
+   "surfaces": {
+    "quilt": "lacquer",
+    "cream": "lacquer",
+    "navy": "lacquer",
+    "thread": "satin",
+    "lining": "silk",
+    "gold": "metal"
+   }
+  },
+  "paravent": {
+   "type": "8-3",
+   "name": "The Folding Screen",
+   "pieces": [
+    {
+     "id": "body",
+     "kind": "purses",
+     "part": "paravent_body",
+     "bone": "handbag"
+    },
+    {
+     "id": "handle",
+     "kind": "purses",
+     "part": "paravent_handle",
+     "bone": "handbag"
+    },
+    {
+     "id": "strap",
+     "kind": "purses",
+     "part": "paravent_strap",
+     "bone": "handbag"
+    }
+   ],
+   "materials": {
+    "leather": {
+     "kind": "at_cloth",
+     "color": "#d9a3a6",
+     "deep": "#956468",
+     "lit": "#fbdcdb",
+     "shadow": "#754a4e"
+    },
+    "edge": {
+     "kind": "at_cloth",
+     "color": "#241d20",
+     "deep": "#0d0a0c",
+     "lit": "#6a5c62",
+     "shadow": "#070506"
+    },
+    "thread": {
+     "kind": "at_cloth",
+     "color": "#f0c8c8",
+     "deep": "#b07f82",
+     "lit": "#ffeceb",
+     "shadow": "#8c6164"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#b57a4c",
+     "deep": "#6e4526",
+     "lit": "#e4b189",
+     "shadow": "#503018"
+    },
+    "dark": {
+     "kind": "at_cloth",
+     "color": "#7f5054",
+     "deep": "#452a2d",
+     "lit": "#b18084",
+     "shadow": "#2f1b1d"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#cda45a",
+     "deep": "#6b4a1c",
+     "lit": "#ffedbb"
+    },
+    "pearl": {
+     "kind": "pearl",
+     "color": "#f8f0ea"
+    }
+   },
+   "surfaces": {
+    "leather": "lacquer",
+    "edge": "lacquer",
+    "thread": "satin",
+    "lining": "silk",
+    "dark": "lacquer",
+    "gold": "metal"
+   }
+  },
+  "rosepalais": {
+   "type": "8-3",
+   "name": "The Rose Palace Duet",
+   "pieces": [
+    {
+     "id": "body",
+     "kind": "purses",
+     "part": "rosepalais_body",
+     "bone": "handbag"
+    },
+    {
+     "id": "handle",
+     "kind": "purses",
+     "part": "rosepalais_handle",
+     "bone": "handbag"
+    },
+    {
+     "id": "charm",
+     "kind": "purses",
+     "part": "rosepalais_charm",
+     "bone": "handbag"
+    }
+   ],
+   "materials": {
+    "rose": {
+     "kind": "at_cloth",
+     "color": "#efaeb4",
+     "deep": "#b5727a",
+     "lit": "#ffe3e3",
+     "shadow": "#925861"
+    },
+    "cream": {
+     "kind": "at_cloth",
+     "color": "#f0e6cd",
+     "deep": "#b7a880",
+     "lit": "#fffbee",
+     "shadow": "#978962"
+    },
+    "thread": {
+     "kind": "at_cloth",
+     "color": "#dccdab",
+     "deep": "#9d8d66",
+     "lit": "#fbf2da",
+     "shadow": "#7b6d4a"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#d98f98",
+     "deep": "#935660",
+     "lit": "#f8cbd0",
+     "shadow": "#6e3d46"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#cda45a",
+     "deep": "#6b4a1c",
+     "lit": "#ffedbb"
+    }
+   },
+   "surfaces": {
+    "rose": "lacquer",
+    "cream": "lacquer",
+    "thread": "satin",
+    "lining": "silk",
+    "gold": "metal"
+   }
+  },
+  "amirale": {
+   "type": "8-3",
+   "name": "The Admiral",
+   "pieces": [
+    {
+     "id": "body",
+     "kind": "purses",
+     "part": "amirale_body",
+     "bone": "handbag"
+    },
+    {
+     "id": "handle",
+     "kind": "purses",
+     "part": "amirale_handle",
+     "bone": "handbag"
+    },
+    {
+     "id": "charm",
+     "kind": "purses",
+     "part": "amirale_charm",
+     "bone": "handbag"
+    },
+    {
+     "id": "strap",
+     "kind": "purses",
+     "part": "amirale_strap",
+     "bone": "handbag"
+    }
+   ],
+   "materials": {
+    "navy": {
+     "kind": "bg_pebble",
+     "color": "#23304f",
+     "deep": "#0d1424",
+     "lit": "#6f83b4"
+    },
+    "smooth": {
+     "kind": "at_cloth",
+     "color": "#24324f",
+     "deep": "#0e1524",
+     "lit": "#6377a3",
+     "shadow": "#080d18"
+    },
+    "edge": {
+     "kind": "at_cloth",
+     "color": "#1a2540",
+     "deep": "#0a101e",
+     "lit": "#52648d",
+     "shadow": "#060a14"
+    },
+    "thread": {
+     "kind": "at_cloth",
+     "color": "#7f90b8",
+     "deep": "#43527a",
+     "lit": "#c3cfec",
+     "shadow": "#2f3b5b"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#a3763f",
+     "deep": "#5e3f1b",
+     "lit": "#dcb47b",
+     "shadow": "#432c10"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#b48a48",
+     "deep": "#5c3f18",
+     "lit": "#f2d698"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#d6e6ff",
+     "deep": "#7996d6",
+     "lit": "#ffffff"
+    }
+   },
+   "surfaces": {
+    "navy": "lacquer",
+    "smooth": "lacquer",
+    "edge": "lacquer",
+    "thread": "satin",
+    "lining": "silk",
+    "gold": "metal"
+   }
+  },
+  "cachet": {
+   "type": "8-3",
+   "name": "The Sealed Letter",
+   "pieces": [
+    {
+     "id": "body",
+     "kind": "purses",
+     "part": "cachet_body",
+     "bone": "handbag"
+    },
+    {
+     "id": "strap",
+     "kind": "purses",
+     "part": "cachet_strap",
+     "bone": "handbag"
+    }
+   ],
+   "materials": {
+    "quilt": {
+     "kind": "bg_chevron",
+     "color": "#571a27",
+     "deep": "#22070d",
+     "lit": "#bd6a78",
+     "petal": "#7c3442",
+     "style": "gloss"
+    },
+    "leather": {
+     "kind": "at_cloth",
+     "color": "#5a1b28",
+     "deep": "#24080e",
+     "lit": "#a9545f",
+     "shadow": "#160408"
+    },
+    "thread": {
+     "kind": "at_cloth",
+     "color": "#8a3b49",
+     "deep": "#451721",
+     "lit": "#c87a86",
+     "shadow": "#2e0d14"
+    },
+    "wax": {
+     "kind": "at_cloth",
+     "color": "#a3182a",
+     "deep": "#480610",
+     "lit": "#ee7580",
+     "shadow": "#2d0309"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#c7a987",
+     "deep": "#80664a",
+     "lit": "#efd9c0",
+     "shadow": "#5f4a33"
+    },
+    "dark": {
+     "kind": "at_cloth",
+     "color": "#221f22",
+     "deep": "#0c0b0d",
+     "lit": "#4d4a52",
+     "shadow": "#050506"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#cda45a",
+     "deep": "#6b4a1c",
+     "lit": "#ffedbb"
+    }
+   },
+   "surfaces": {
+    "quilt": "lacquer",
+    "leather": "lacquer",
+    "thread": "satin",
+    "wax": "lacquer",
+    "lining": "silk",
+    "dark": "lacquer",
+    "gold": "metal"
+   }
+  }
+ },
+ "profiles": {}
+}

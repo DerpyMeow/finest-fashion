@@ -1,0 +1,107 @@
+{
+ "id": "8-3-10",
+ "name": "The Palatine Croco",
+ "type": "handbag",
+ "place": "handbag",
+ "version": 1,
+ "panels": [
+  {
+   "name": "body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5926,
+   "faces": 3968
+  },
+  {
+   "name": "handle",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2018,
+   "faces": 1324
+  },
+  {
+   "name": "charm",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1080,
+   "faces": 701
+  }
+ ],
+ "cloths": [
+  {
+   "name": "croc",
+   "file": "8-3-10_croc.png",
+   "fabric": "l",
+   "colors": [
+    [0, "croc", "bf1a6b", "e15d9d"]
+   ]
+  },
+  {
+   "name": "leather",
+   "file": "8-3-10_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "ac165b", "ec6ca4"]
+   ]
+  },
+  {
+   "name": "edge",
+   "file": "8-3-10_edge.png",
+   "fabric": "l",
+   "colors": [
+    [0, "edge", "860f45", "cd4f87"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-3-10_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "db77a9", "fcc3dd"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-3-10_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "cf92b0", "f5ccdf"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-3-10_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "cda45a", "f7e1ab"]
+   ]
+  }
+ ]
+}

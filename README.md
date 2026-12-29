@@ -57,13 +57,14 @@ Five of the winter coats come with a fur muff to warm her hands in.
 
 ## Pieces for every outfit
 
-Ninety-seven more designs belong to no outfit. Find them in the salon and wear them with anything:
+A hundred and thirty-nine more designs belong to no outfit. Find them in the salon and wear them with anything:
 
 - **Fifty hairstyles.** Long centre-parted sheen, siren waves and ringlets, box braids, locs, twists and cornrows, a rounded afro and a high curly puff, bobs, a pixie and finger-waved crops, a ballet bun, a French twist, victory rolls, a Gibson pouf, plaits and halo braids, and a powdered rococo pompadour that carries your hat on top.
 - **Twenty faces**, from Odette and Maeve to Adaeze and Imani, in many skin tones, with their own eyes, brows, lips and temper. The skin of the whole figure follows the face.
 - **Fifteen pairs of shoes**: Louis heels, slingbacks, dance shoes, ribbon-laced sandals, ballet flats, loafers, Mary Janes, swansdown mules, and boots from buttoned gaiters and plain Chelseas to fur cuffs, riding boots and cavalier tops.
-- **Ten fans.** Eight fold and open leaf by leaf: pleated silk, painted vellum, pierced sandalwood, needle lace, starlit net, ostrich plumes, a scallop shell and cathedral glass. A plum blossom moon fan and a peacock screen are carried as they are.
-- **Two umbrellas**, described below.
+- **Twenty fans.** Pleated silk, painted vellum, pierced sandalwood, needle lace, starlit net, ostrich plumes, a scallop shell, cathedral glass, a plum blossom moon fan and a peacock screen. With them now a dragonfly's wings, cranes over a stormy sea, a carnival mask, a clockmaker's fan with turning wheels painted in brass, a fern house under glass, woven ribbons, hoarfrost, black and gold lacquer, a velvet heart and a luna moth. Most fold and open leaf by leaf, the stiff ones are carried as they are.
+- **Ten hats and headpieces**: a cartwheel of a day hat full of poppies, a ribboned silk calash, a marigold tricorne, a cocktail hat with a comet, a diadem of golden wheat, a pearled attifet shaped like a heart, a lace dormeuse cap, a slashed velvet beret, a grand headbow and a wreath of midsummer roses. Each sits on the hair she wears, low on a sleek bun and high on a tower of curls.
+- **Thirteen umbrellas and seventeen handbags**, described below.
 
 ## The ladies
 
@@ -105,23 +106,50 @@ Odette runs the house. She walks to the racks and brings what you choose, takes 
 
 ## Handbags
 
-Five bags from five invented houses:
+Seventeen bags from seventeen invented houses:
 
 - **The Vesper Flap** by Chandelle
 - **The Lagoon Flap** by Coquelle
 - **The Minou Bow** by Channoir
 - **The Bouclé Flap** by Chenille
 - **The Birdkin Jardin** by Hermine
+- **The Polestar Velvet** by Vauclair, midnight velvet in padded chevrons with a star for a clasp
+- **The Acorn Crescent** by Lunette, a crescent of coated canvas with oak leaves, a zip and an acorn tag
+- **The Harbour Denim** by Marlowe, woven indigo with a great belt buckle
+- **The Lyre Baguette** by Serenade, burgundy patent leather with a golden lyre
+- **The Palatine Croco** by Palatine, fuchsia crocodile with two rolled handles, padlock and key bell
+- **The Lavender Matelassé** by Violaine, puffed diamonds under a double flap
+- **The Night Owl Tote** by Noctelle, an open tote on four chains, watched over by an owl
+- **The Regatta** by Belrive, cream leather with navy piping and a ship's wheel
+- **The Folding Screen** by Paravent, rose leather that folds like a screen, its edges in black
+- **The Rose Palace Duet** by Rosepalais, rose and cream with a rose window for a lock
+- **The Admiral** by Amirale, navy with a compass rose and a long strap
+- **The Sealed Letter** by Cachet, a burgundy envelope closed with red wax
 
-No outfit brings one, so a bag is always your own choice. Dye it, set the length of its strap, and carry it in the hand, in the crook of the arm, on the shoulder, across the body or as a clutch, on either side. It sways as she walks and goes along on horseback, in water and in the air.
+No outfit brings one, so a bag is always your own choice. Leather, lining, edges, stitches, metal and stones each take a color of their own. Dye it, set the length of its strap, and carry it in the hand, in the crook of the arm, on the shoulder, across the body or as a clutch, on either side. It sways as she walks and goes along on horseback, in water and in the air.
 
 A hand that holds a real item always comes first, so the bag changes to the other arm. If you like, she swings the bag when you strike with an empty hand. Only the movement changes, never damage or speed.
 
 ## Umbrellas
 
-**The Ivory Lace Parasol** has a domed silk canopy on ten ribs, two rows of lace with a ruffled edge, a pale wooden shaft and a ribbon that holds it when it is closed. Canopy, lace, frill, ribbon, handle and metal each take a color of their own.
+**The Ivory Lace Parasol** has a domed silk canopy on ten ribs, two rows of lace with a ruffled edge, embroidered sprigs and beading between them, flowers at the crown, a carved shaft and a ribbon that holds it when it is closed.
 
-**The Midnight Pagoda Umbrella** has eight ribs with upturned tips, midnight silk with an embroidered gold border and small drops along the edge. **The Wisteria Oiled-Paper Umbrella** spreads flat on twelve bamboo ribs and is painted with hanging wisteria.
+**The Midnight Pagoda Umbrella** has eight ribs with upturned tips, midnight silk with a border of golden clouds and fretwork, enamelled fittings and small drops along the edge. **The Wisteria Oiled-Paper Umbrella** spreads flat on twelve bamboo ribs laced with silk thread and is painted with hanging wisteria, touched with gold.
+
+Ten more hang beside them:
+
+- **Rose Arbour Parasol**, climbing roses over pale silk and a porcelain handle
+- **Black Chantilly Parasol**, black lace over blush silk with a deep flounce
+- **Swan Lake Parasol**, white silk edged in feathers, with a swan's head to hold it by
+- **Two-Tier Court Umbrella**, brocade in two storeys with gold fringe
+- **Malacca Walking Umbrella**, plain and exact, with a cane crook, a check border and a leather strap
+- **Papillon Parasol**, eight great wings with silk butterflies resting on them
+- **Celestial Atlas Umbrella**, a night sky with its constellations and the zodiac round the edge
+- **Birdcage Dome Parasol**, a deep dome of net with a small bird inside
+- **Sugar Ruffle Parasol**, small and round, ruffle over ruffle
+- **Maple Bough Umbrella**, a canopy of autumn leaves on a branch
+
+Canopy, lining, lace, pattern, edging, ribs, shaft, handle, ribbon and jewels each take a color of their own.
 
 Carry any of them open over the shoulder, open above her head, or closed at her side, in either hand or simply in the free one. It leans away from tall hats and wide collars by itself, turns a little as she walks, and folds and opens rib by rib.
 
@@ -135,7 +163,8 @@ Every outfit has its own cut and emblem. The visor can stay open, closed, or clo
 
 ## How she moves
 
-- **Walking and running** like a lady on a runway. She gathers a wide gown as she runs.
+- **Walking** in long easy steps, or slow and stately if you choose that for a look: hips and shoulders answer each other, the head stays level and the arms follow late.
+- **Running** like a lady on a runway, tall, with long arms and open hands, while the gown streams beside her. Or let her gather her skirts in both hands.
 - **At rest** she folds her hands, shifts her weight and looks around. A folding fan can rest, open, hide her face or stir the air.
 - **In a fight** she takes up a guard, and lowers it when the danger is over.
 - **With others** she can curtsy to people near her.
@@ -143,7 +172,7 @@ Every outfit has its own cut and emblem. The visor can stay open, closed, or clo
 - **On a chair or in a boat** the gown settles over her knees and her hands rest in her lap.
 - **In water and in the air** skirts and trains stream behind her. Elytra keep their normal look and lie on her back clear of hair and gown.
 
-Skirts, trains, ribbons, veils and long hair sway, trail and settle by themselves, and each outfit has its own weight and temper.
+Skirts, trains, ribbons, veils and long hair sway, trail and settle by themselves. A skirt swings from hip to hip as she walks, runs on for a moment when she stops, opens like a bell when she turns or jumps, and comes to rest exactly as it was cut. Velvet and long trains take their time, satin follows smoothly, tulle and lace answer at once.
 
 ## Cloth and figure
 

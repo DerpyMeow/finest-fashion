@@ -14,7 +14,7 @@ final class Catalog {
     static final int WHOLE=99;
     /** Components that are chosen by kind and not by outfit. */
     static final Map<String,List<String>> OPTIONS=Map.of("hosiery",List.of("silk","sheer","net","wool","pearl"),"nails",List.of("natural","matte","gloss","pearl"),
-        "handbag",List.of("chandelle","coquelle","channoir","chenille","birdkin"));
+        "handbag",new ArrayList<>(List.of("chandelle","coquelle","channoir","chenille","birdkin")));
     /** One cloth of an outfit. number: a tile, or 100+4*tile+quarter, or WHOLE. */
     record Cloth(int number,String name,char fabric,int color,int light){}
     record Panel(int index,String slot,String piece){}
@@ -55,7 +55,9 @@ final class Catalog {
         // What every preset wears, and assets that belong to none: identity|outfit|place|form|name|traits
         for(String[] a:rows("assets.txt",5)){
             var one=new Asset(a[0],a[1],a[2],a[3],a[4]);assets.computeIfAbsent(a[0],k->new ArrayList<>()).add(one);worn.computeIfAbsent(a[1]+"/"+a[2],k->new ArrayList<>()).add(one);
-            if(!cards.containsKey(a[1])&&!OPTIONS.containsKey(a[2]))singles.put(a[1],new Card(a[1],0,a[4],2,a[4],a[4],""));traits(a,5);
+            // The first five handbags share one file and go by a name. All later ones are single assets like a hat.
+            boolean bag=a[2].equals("handbag")&&!OPTIONS.get(a[2]).contains(a[1]);if(bag)OPTIONS.get(a[2]).add(a[1]);
+            if(!cards.containsKey(a[1])&&(bag||!OPTIONS.containsKey(a[2])))singles.put(a[1],new Card(a[1],0,a[4],2,a[4],a[4],""));traits(a,5);
         }
         for(String[] a:rows("fittings.txt",5))fittings.computeIfAbsent(a[0],k->new ArrayList<>()).add(new Fitting(a[1],three(a[2]),three(a[3]),three(a[4])));
         // Figures: identity|name|habits|seven measures|body|arm|leg. The first one needs no measures.

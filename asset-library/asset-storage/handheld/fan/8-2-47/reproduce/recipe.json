@@ -1,0 +1,78 @@
+{
+ "outfit": "zephyrs",
+ "recipe": "outfits/ga1/zephyrs.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "zephyrs",
+   "part": "conservatory_fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "zephyrs",
+   "part": "conservatory_handle",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "fern": {
+   "kind": "at_petal",
+   "color": "#5f8f57",
+   "deep": "#2f5130",
+   "lit": "#bfdca0",
+   "accent": "#4f7f4b"
+  },
+  "frond": {
+   "kind": "at_petal",
+   "color": "#7fa86a",
+   "deep": "#48693d",
+   "lit": "#d7ebb4",
+   "accent": "#86ad62"
+  },
+  "orchid": {
+   "kind": "at_petal",
+   "color": "#e2b3d6",
+   "deep": "#9a5c93",
+   "lit": "#fff0fb",
+   "accent": "#7fa86a"
+  },
+  "lip": {
+   "kind": "at_petal",
+   "color": "#a32f74",
+   "deep": "#560f3a",
+   "lit": "#f0a3cf",
+   "accent": "#7fa86a"
+  },
+  "stem": {
+   "kind": "at_cloth",
+   "color": "#6b5a34",
+   "deep": "#352b15",
+   "lit": "#a8955f",
+   "shadow": "#221b0c"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "dew": {
+   "kind": "at_gem",
+   "color": "#a9e0cf",
+   "deep": "#4f9a88",
+   "lit": "#ffffff"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "fern": "silk",
+  "frond": "silk",
+  "orchid": "silk",
+  "lip": "velvet",
+  "stem": "lacquer",
+  "gold": "metal"
+ }
+}

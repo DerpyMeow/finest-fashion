@@ -1,0 +1,77 @@
+{
+ "outfit": "purses",
+ "recipe": "outfits/ga1/purses.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "body",
+   "kind": "purses",
+   "part": "palatine_body",
+   "bone": "handbag"
+  },
+  {
+   "id": "handle",
+   "kind": "purses",
+   "part": "palatine_handle",
+   "bone": "handbag"
+  },
+  {
+   "id": "charm",
+   "kind": "purses",
+   "part": "palatine_charm",
+   "bone": "handbag"
+  }
+ ],
+ "materials": {
+  "croc": {
+   "kind": "bg_croc",
+   "color": "#c01569",
+   "deep": "#4f0428",
+   "lit": "#ff9ccb"
+  },
+  "leather": {
+   "kind": "at_cloth",
+   "color": "#b8145f",
+   "deep": "#5a062e",
+   "lit": "#f277ad",
+   "shadow": "#3b031d"
+  },
+  "edge": {
+   "kind": "at_cloth",
+   "color": "#8f0d48",
+   "deep": "#430421",
+   "lit": "#d5588f",
+   "shadow": "#2c0215"
+  },
+  "thread": {
+   "kind": "at_cloth",
+   "color": "#e67eb2",
+   "deep": "#9a3a69",
+   "lit": "#ffcbe2",
+   "shadow": "#74264c"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#d99ab8",
+   "deep": "#91567a",
+   "lit": "#f7d2e3",
+   "shadow": "#6d3d59"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#cda45a",
+   "deep": "#6b4a1c",
+   "lit": "#ffedbb"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "croc": "lacquer",
+  "leather": "lacquer",
+  "edge": "lacquer",
+  "thread": "satin",
+  "lining": "silk",
+  "gold": "metal"
+ }
+}

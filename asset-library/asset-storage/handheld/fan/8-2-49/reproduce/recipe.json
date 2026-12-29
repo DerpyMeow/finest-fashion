@@ -1,0 +1,75 @@
+{
+ "outfit": "zephyrs",
+ "recipe": "outfits/ga1/zephyrs.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "zephyrs",
+   "part": "luna_fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "zephyrs",
+   "part": "luna_handle",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "wing": {
+   "kind": "zp_luna",
+   "color": "#a9d59b",
+   "deep": "#5f9468",
+   "lit": "#f2f8d8",
+   "accent": "#7a3f63",
+   "petal": "#e8c46a"
+  },
+  "edge": {
+   "kind": "at_cloth",
+   "color": "#7b4a6a",
+   "deep": "#3d2134",
+   "lit": "#b98aa8",
+   "shadow": "#291422"
+  },
+  "fur": {
+   "kind": "at_cloth",
+   "color": "#f1ead9",
+   "deep": "#bfb296",
+   "lit": "#ffffff",
+   "shadow": "#a2957a"
+  },
+  "handle": {
+   "kind": "at_cloth",
+   "color": "#5b7f5c",
+   "deep": "#2c4530",
+   "lit": "#a5c7a0",
+   "shadow": "#1c3020"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#8d5a86",
+   "deep": "#43213f",
+   "lit": "#f3d2ee"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "wing": "silk",
+  "edge": "satin",
+  "fur": "fur",
+  "handle": "lacquer",
+  "gold": "metal"
+ }
+}

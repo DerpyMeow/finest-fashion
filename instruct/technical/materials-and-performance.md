@@ -36,3 +36,5 @@ Since 2.7 the work on one point lies in five smaller methods: `shaped` for every
 Large pictures reach the graphics card in rows, four megabytes a frame (`Weave.raise`, `LOAD`). An outfit is only shown once all its rows are there (`ready`). The step `pictures` of `stress.py` reads them back from the card and compares.
 
 `stress.py --spikes` tells what the drawing thread did in slow frames. `--jvm` and `--log` pass options to Java, for example `-XX:+PrintCompilation`.
+
+Movement is judged in the world, not in the salon. With `--shots FOLDER` a plan can film: `orbit YAW PITCH FAR HIGH` sets a camera that goes along beside her, `keys forward sprint` holds keys until the next `keys`, `spin DEGREES MS` turns her, `command …` runs a command of the game, and `reel NAME COUNT MS` keeps pictures in a row. `wear` takes a whole look as JSON. For real gliding she has to be in survival, wear elytra and jump while she falls. In creative she only flies.

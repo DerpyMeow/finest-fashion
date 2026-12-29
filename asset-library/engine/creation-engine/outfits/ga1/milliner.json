@@ -1,0 +1,671 @@
+{
+ "id": "milliner",
+ "recipe": "outfits/ga1/milliner.json",
+ "assets": {
+  "cartwheel": {
+   "type": "2-1",
+   "name": "Poppy Field Cartwheel",
+   "pieces": [
+    {
+     "id": "cartwheel",
+     "kind": "milliner",
+     "part": "cartwheel",
+     "bone": "head"
+    }
+   ],
+   "materials": {
+    "crin": {
+     "kind": "ml_crin_vine",
+     "color": "#f0e4c9",
+     "deep": "#b79f74",
+     "lit": "#fffaf0",
+     "accent": "#ffffff",
+     "petal": "#ffffff"
+    },
+    "satin": {
+     "kind": "at_cloth",
+     "color": "#e9dcc0",
+     "deep": "#a8946c",
+     "lit": "#fff9ea",
+     "shadow": "#8a7750"
+    },
+    "silk": {
+     "kind": "at_cloth",
+     "color": "#f2e8d2",
+     "deep": "#b7a47f",
+     "lit": "#fffbf0",
+     "shadow": "#9a8763"
+    },
+    "wire": {
+     "kind": "at_cloth",
+     "color": "#cdb88c",
+     "deep": "#8a7447",
+     "lit": "#f3e6c4"
+    },
+    "poppy": {
+     "kind": "at_petal",
+     "color": "#c4372f",
+     "deep": "#5e0f10",
+     "lit": "#f28a72",
+     "accent": "#7f9a4e"
+    },
+    "corn": {
+     "kind": "at_petal",
+     "color": "#5470b8",
+     "deep": "#26366f",
+     "lit": "#a9bdf0",
+     "accent": "#7f9a4e"
+    },
+    "daisy": {
+     "kind": "at_petal",
+     "color": "#f7f1e2",
+     "deep": "#c9bd9e",
+     "lit": "#ffffff",
+     "accent": "#7f9a4e"
+    },
+    "seed": {
+     "kind": "at_cloth",
+     "color": "#2c2a2a",
+     "deep": "#0f0e0e",
+     "lit": "#5c5753"
+    },
+    "gold": {
+     "kind": "at_cloth",
+     "color": "#e3b545",
+     "deep": "#9a701c",
+     "lit": "#ffe59a"
+    },
+    "wheat": {
+     "kind": "at_cloth",
+     "color": "#d8b56c",
+     "deep": "#8f6d30",
+     "lit": "#f8e3ad"
+    }
+   },
+   "surfaces": {
+    "crin": "linen",
+    "satin": "satin",
+    "silk": "silk",
+    "wire": "metal",
+    "gold": "metal"
+   }
+  },
+  "calash": {
+   "type": "2-1",
+   "name": "Ribboned Silk Calash",
+   "pieces": [
+    {
+     "id": "calash",
+     "kind": "milliner",
+     "part": "calash",
+     "bone": "head"
+    }
+   ],
+   "materials": {
+    "silk": {
+     "kind": "at_cloth",
+     "color": "#6f8d80",
+     "deep": "#36503f",
+     "lit": "#b4cdbf",
+     "shadow": "#25392d"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#e6c9bd",
+     "deep": "#a88478",
+     "lit": "#fbeae2",
+     "shadow": "#8a675c"
+    },
+    "cane": {
+     "kind": "at_cloth",
+     "color": "#c8a46a",
+     "deep": "#7d5c2f",
+     "lit": "#f0d8a4"
+    },
+    "ribbon": {
+     "kind": "at_cloth",
+     "color": "#dba99a",
+     "deep": "#965f52",
+     "lit": "#f8d8cc",
+     "shadow": "#75463b"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "pearl": {
+     "kind": "pearl",
+     "color": "#f4eee4"
+    }
+   },
+   "surfaces": {
+    "silk": "silk",
+    "lining": "silk",
+    "cane": "lacquer",
+    "ribbon": "satin",
+    "gold": "metal"
+   }
+  },
+  "tricorne": {
+   "type": "2-1",
+   "name": "Marigold Tricorne",
+   "pieces": [
+    {
+     "id": "tricorne",
+     "kind": "milliner",
+     "part": "tricorne",
+     "bone": "head"
+    }
+   ],
+   "materials": {
+    "velvet": {
+     "kind": "at_cloth",
+     "color": "#26324f",
+     "deep": "#0f1629",
+     "lit": "#5a6c97",
+     "shadow": "#080c18"
+    },
+    "galloon": {
+     "kind": "ml_galloon",
+     "color": "#c69c4b",
+     "deep": "#6d4c1b",
+     "lit": "#f7dfa1",
+     "accent": "#ffffff",
+     "petal": "#ffffff"
+    },
+    "down": {
+     "kind": "at_feather_vine",
+     "color": "#f3ecdc",
+     "deep": "#b9ad93",
+     "lit": "#ffffff"
+    },
+    "ribbon": {
+     "kind": "at_cloth",
+     "color": "#c98a2c",
+     "deep": "#7a4c10",
+     "lit": "#f2c46e",
+     "shadow": "#56340a"
+    },
+    "feather": {
+     "kind": "at_feather_vine",
+     "color": "#f3ecdc",
+     "deep": "#b9ad93",
+     "lit": "#ffffff"
+    },
+    "quill": {
+     "kind": "at_cloth",
+     "color": "#e6dcc6",
+     "deep": "#a7997a",
+     "lit": "#fffaf0"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "pearl": {
+     "kind": "pearl",
+     "color": "#f4eee4"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#d58a24",
+     "deep": "#6d3d08",
+     "lit": "#ffe9b8"
+    }
+   },
+   "surfaces": {
+    "velvet": "velvet",
+    "galloon": "metal",
+    "down": "fur",
+    "ribbon": "satin",
+    "feather": "fur",
+    "gold": "metal"
+   }
+  },
+  "comet": {
+   "type": "2-1",
+   "name": "Comet Cocktail Hat",
+   "pieces": [
+    {
+     "id": "comet",
+     "kind": "milliner",
+     "part": "comet",
+     "bone": "head"
+    }
+   ],
+   "materials": {
+    "velvet": {
+     "kind": "at_cloth",
+     "color": "#1f1c2b",
+     "deep": "#0a0912",
+     "lit": "#4f4a66",
+     "shadow": "#050409"
+    },
+    "silk": {
+     "kind": "at_cloth",
+     "color": "#2c2740",
+     "deep": "#131020",
+     "lit": "#625a80"
+    },
+    "silver": {
+     "kind": "at_plate",
+     "color": "#bfc2c9",
+     "deep": "#666a73",
+     "lit": "#f6f8fb"
+    },
+    "feather": {
+     "kind": "at_feather_vine",
+     "color": "#2a2540",
+     "deep": "#0d0a18",
+     "lit": "#746a9c"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#cfdcf6",
+     "deep": "#7588b4",
+     "lit": "#ffffff"
+    },
+    "pearl": {
+     "kind": "pearl",
+     "color": "#f4eee4"
+    },
+    "net": {
+     "kind": "cp_net_vine",
+     "color": "#1b1826",
+     "deep": "#08070e",
+     "lit": "#565070",
+     "accent": "#ffffff",
+     "petal": "#ffffff"
+    }
+   },
+   "surfaces": {
+    "velvet": "velvet",
+    "silk": "silk",
+    "silver": "metal",
+    "feather": "fur",
+    "net": "linen"
+   }
+  },
+  "diadem": {
+   "type": "2-1",
+   "name": "Harvest Diadem",
+   "pieces": [
+    {
+     "id": "diadem",
+     "kind": "milliner",
+     "part": "diadem",
+     "bone": "head"
+    }
+   ],
+   "materials": {
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "crystal": {
+     "kind": "at_gem",
+     "color": "#eef4fb",
+     "deep": "#9fb0c4",
+     "lit": "#ffffff"
+    },
+    "pearl": {
+     "kind": "pearl",
+     "color": "#f4eee4"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#2f8a63",
+     "deep": "#0d3f2a",
+     "lit": "#c9ffe4"
+    }
+   },
+   "surfaces": {
+    "gold": "metal"
+   }
+  },
+  "attifet": {
+   "type": "2-1",
+   "name": "Pearled Heart Attifet",
+   "pieces": [
+    {
+     "id": "attifet",
+     "kind": "milliner",
+     "part": "attifet",
+     "bone": "head"
+    }
+   ],
+   "materials": {
+    "velvet": {
+     "kind": "at_cloth",
+     "color": "#5a1730",
+     "deep": "#270813",
+     "lit": "#97415d",
+     "shadow": "#180409"
+    },
+    "silk": {
+     "kind": "at_cloth",
+     "color": "#c9a27e",
+     "deep": "#7f5c3d",
+     "lit": "#f1d8b8",
+     "shadow": "#61432a"
+    },
+    "lace": {
+     "kind": "cp_edging_vine",
+     "color": "#f5ecda",
+     "deep": "#c3b494",
+     "lit": "#ffffff",
+     "accent": "#ffffff",
+     "petal": "#ffffff"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "pearl": {
+     "kind": "pearl",
+     "color": "#f4eee4"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#a0203c",
+     "deep": "#440a16",
+     "lit": "#ffc6d0"
+    }
+   },
+   "surfaces": {
+    "velvet": "velvet",
+    "silk": "silk",
+    "lace": "linen",
+    "gold": "metal"
+   }
+  },
+  "dormeuse": {
+   "type": "2-1",
+   "name": "Lace Dormeuse Cap",
+   "pieces": [
+    {
+     "id": "dormeuse",
+     "kind": "milliner",
+     "part": "dormeuse",
+     "bone": "head"
+    }
+   ],
+   "materials": {
+    "lawn": {
+     "kind": "at_cloth",
+     "color": "#f3ede0",
+     "deep": "#bfb39b",
+     "lit": "#ffffff",
+     "shadow": "#a3967c"
+    },
+    "lace": {
+     "kind": "cp_flounce_vine",
+     "color": "#f8f2e6",
+     "deep": "#c9bca2",
+     "lit": "#ffffff",
+     "accent": "#ffffff",
+     "petal": "#ffffff"
+    },
+    "insert": {
+     "kind": "cp_beading_vine",
+     "color": "#f8f2e6",
+     "deep": "#c9bca2",
+     "lit": "#ffffff",
+     "accent": "#9db4cf",
+     "petal": "#9db4cf"
+    },
+    "ribbon": {
+     "kind": "at_cloth",
+     "color": "#9db4cf",
+     "deep": "#5a7292",
+     "lit": "#dbe8f6",
+     "shadow": "#435872"
+    },
+    "rose": {
+     "kind": "at_petal",
+     "color": "#e6a8ad",
+     "deep": "#a45d68",
+     "lit": "#ffe0de",
+     "accent": "#8aa37a"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    }
+   },
+   "surfaces": {
+    "lawn": "linen",
+    "lace": "linen",
+    "insert": "linen",
+    "ribbon": "satin",
+    "gold": "metal"
+   }
+  },
+  "beret": {
+   "type": "2-1",
+   "name": "Slashed Velvet Beret",
+   "pieces": [
+    {
+     "id": "beret",
+     "kind": "milliner",
+     "part": "beret",
+     "bone": "head"
+    }
+   ],
+   "materials": {
+    "velvet": {
+     "kind": "at_cloth",
+     "color": "#3d2a5c",
+     "deep": "#1a1029",
+     "lit": "#7660a0",
+     "shadow": "#10091b"
+    },
+    "silk": {
+     "kind": "at_cloth",
+     "color": "#e3c46f",
+     "deep": "#96752c",
+     "lit": "#fbeab4",
+     "shadow": "#745819"
+    },
+    "band": {
+     "kind": "ml_band",
+     "color": "#3d2a5c",
+     "deep": "#1a1029",
+     "lit": "#7660a0",
+     "accent": "#d8b45e",
+     "petal": "#b8344a"
+    },
+    "feather": {
+     "kind": "at_feather_vine",
+     "color": "#f1e6cf",
+     "deep": "#b5a27c",
+     "lit": "#ffffff"
+    },
+    "quill": {
+     "kind": "at_cloth",
+     "color": "#e3d5b8",
+     "deep": "#a38f69",
+     "lit": "#fff7e6"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "pearl": {
+     "kind": "pearl",
+     "color": "#f4eee4"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#b8344a",
+     "deep": "#54101c",
+     "lit": "#ffd0d6"
+    }
+   },
+   "surfaces": {
+    "velvet": "velvet",
+    "silk": "silk",
+    "band": "velvet",
+    "feather": "fur",
+    "gold": "metal"
+   }
+  },
+  "headbow": {
+   "type": "2-1",
+   "name": "Grand Salon Headbow",
+   "pieces": [
+    {
+     "id": "headbow",
+     "kind": "milliner",
+     "part": "headbow",
+     "bone": "head"
+    }
+   ],
+   "materials": {
+    "satin": {
+     "kind": "at_cloth",
+     "color": "#c2546e",
+     "deep": "#6f2036",
+     "lit": "#f3a8b6",
+     "shadow": "#511425"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#e9b5bd",
+     "deep": "#a86a77",
+     "lit": "#ffe3e6",
+     "shadow": "#864d5a"
+    },
+    "sheer": {
+     "kind": "at_cloth",
+     "color": "#f3cdd2",
+     "deep": "#b77f8a",
+     "lit": "#fff1f2",
+     "shadow": "#94606b"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "pearl": {
+     "kind": "pearl",
+     "color": "#f4eee4"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#e8c7d0",
+     "deep": "#96606f",
+     "lit": "#ffffff"
+    }
+   },
+   "surfaces": {
+    "satin": "satin",
+    "lining": "silk",
+    "sheer": "silk",
+    "gold": "metal"
+   }
+  },
+  "wreath": {
+   "type": "2-1",
+   "name": "Midsummer Rose Wreath",
+   "pieces": [
+    {
+     "id": "wreath",
+     "kind": "milliner",
+     "part": "wreath",
+     "bone": "head"
+    }
+   ],
+   "materials": {
+    "stem": {
+     "kind": "at_cloth",
+     "color": "#6a5a37",
+     "deep": "#33290f",
+     "lit": "#a8955f"
+    },
+    "leaf": {
+     "kind": "at_petal",
+     "color": "#7a9a63",
+     "deep": "#40592f",
+     "lit": "#c3d9a6",
+     "accent": "#5f8a4c"
+    },
+    "sage": {
+     "kind": "at_petal",
+     "color": "#a9b79a",
+     "deep": "#66765a",
+     "lit": "#dfe8d2",
+     "accent": "#8fa586"
+    },
+    "rose": {
+     "kind": "at_petal",
+     "color": "#d98b93",
+     "deep": "#8d4453",
+     "lit": "#fcd3d1",
+     "accent": "#5f8a4c"
+    },
+    "cream": {
+     "kind": "at_petal",
+     "color": "#f4e6cf",
+     "deep": "#c2a884",
+     "lit": "#fffaf0",
+     "accent": "#5f8a4c"
+    },
+    "sky": {
+     "kind": "at_petal",
+     "color": "#8fa9d6",
+     "deep": "#4c659a",
+     "lit": "#d5e3fb",
+     "accent": "#5f8a4c"
+    },
+    "berry": {
+     "kind": "at_cloth",
+     "color": "#a32c3a",
+     "deep": "#4c0c16",
+     "lit": "#e87f84"
+    },
+    "gold": {
+     "kind": "at_cloth",
+     "color": "#dcb04e",
+     "deep": "#8f6a1e",
+     "lit": "#ffe6a0"
+    },
+    "ribbon": {
+     "kind": "at_cloth",
+     "color": "#a9b79a",
+     "deep": "#66765a",
+     "lit": "#e3ecd6",
+     "shadow": "#4c5b42"
+    },
+    "silk": {
+     "kind": "at_cloth",
+     "color": "#e6b3b2",
+     "deep": "#a06a6d",
+     "lit": "#ffe2de",
+     "shadow": "#7d4e52"
+    }
+   },
+   "surfaces": {
+    "berry": "lacquer",
+    "gold": "metal",
+    "ribbon": "satin",
+    "silk": "silk"
+   }
+  }
+ },
+ "profiles": {}
+}

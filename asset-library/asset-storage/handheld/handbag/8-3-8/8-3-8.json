@@ -1,0 +1,123 @@
+{
+ "id": "8-3-8",
+ "name": "The Harbour Denim",
+ "type": "handbag",
+ "place": "handbag",
+ "version": 1,
+ "panels": [
+  {
+   "name": "body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6661,
+   "faces": 4602
+  },
+  {
+   "name": "handle",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1579,
+   "faces": 1308
+  },
+  {
+   "name": "charm",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 758,
+   "faces": 480
+  },
+  {
+   "name": "strap",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5980,
+   "faces": 3882
+  }
+ ],
+ "cloths": [
+  {
+   "name": "denim",
+   "file": "8-3-8_denim.png",
+   "fabric": ".",
+   "colors": [
+    [0, "denim", "3b5671", "b5bfb3"]
+   ]
+  },
+  {
+   "name": "denimdark",
+   "file": "8-3-8_denimdark.png",
+   "fabric": ".",
+   "colors": [
+    [0, "denimdark", "29405a", "5c7896"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-3-8_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "c99a56", "f1cf94"]
+   ]
+  },
+  {
+   "name": "coral",
+   "file": "8-3-8_coral.png",
+   "fabric": "g",
+   "colors": [
+    [0, "coral", "cd513c", "fcaa98"]
+   ]
+  },
+  {
+   "name": "dark",
+   "file": "8-3-8_dark.png",
+   "fabric": "l",
+   "colors": [
+    [0, "dark", "201d21", "48454c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-3-8_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "cda45a", "f7e1ab"]
+   ]
+  }
+ ]
+}

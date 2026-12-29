@@ -1,0 +1,74 @@
+{
+ "outfit": "milliner",
+ "recipe": "outfits/ga1/milliner.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "beret",
+   "kind": "milliner",
+   "part": "beret",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "velvet": {
+   "kind": "at_cloth",
+   "color": "#3d2a5c",
+   "deep": "#1a1029",
+   "lit": "#7660a0",
+   "shadow": "#10091b"
+  },
+  "silk": {
+   "kind": "at_cloth",
+   "color": "#e3c46f",
+   "deep": "#96752c",
+   "lit": "#fbeab4",
+   "shadow": "#745819"
+  },
+  "band": {
+   "kind": "ml_band",
+   "color": "#3d2a5c",
+   "deep": "#1a1029",
+   "lit": "#7660a0",
+   "accent": "#d8b45e",
+   "petal": "#b8344a"
+  },
+  "feather": {
+   "kind": "at_feather_vine",
+   "color": "#f1e6cf",
+   "deep": "#b5a27c",
+   "lit": "#ffffff"
+  },
+  "quill": {
+   "kind": "at_cloth",
+   "color": "#e3d5b8",
+   "deep": "#a38f69",
+   "lit": "#fff7e6"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#b8344a",
+   "deep": "#54101c",
+   "lit": "#ffd0d6"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "velvet": "velvet",
+  "silk": "silk",
+  "band": "velvet",
+  "feather": "fur",
+  "gold": "metal"
+ }
+}

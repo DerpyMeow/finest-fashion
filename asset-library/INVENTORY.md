@@ -2,14 +2,14 @@
 
 Written by `preset.py pages`. Do not edit it by hand.
 
-556 approved assets, 116 that rest in `unintegrated`, 26 presets.
+598 approved assets, 116 that rest in `unintegrated`, 26 presets.
 
 | Type | Name | Approved | Resting | In work |
 |---|---|---|---|---|
 | 1-1 | character, base model shape | 3 | 1 | 0 |
 | 1-2 | character, face | 25 | 3 | 0 |
 | 1-3 | character, hair | 80 | 10 | 1 |
-| 2-1 | headwear, hats | 21 | 2 | 0 |
+| 2-1 | headwear, hats | 31 | 2 | 0 |
 | 2-2 | headwear, veils | 2 | 3 | 0 |
 | 2-3 | headwear, earrings | 20 | 9 | 0 |
 | 3-1 | upper body, bodice | 26 | 10 | 0 |
@@ -29,20 +29,20 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 7-2 | decorations, bow | 11 | 1 | 0 |
 | 7-3 | decorations, ribbons | 2 | 0 | 0 |
 | 8-1 | handheld, handpiece | 6 | 3 | 0 |
-| 8-2 | handheld, fan | 32 | 9 | 0 |
-| 8-3 | handheld, handbag | 5 | 0 | 0 |
-| 8-4 | handheld, umbrella | 3 | 0 | 0 |
+| 8-2 | handheld, fan | 42 | 9 | 0 |
+| 8-3 | handheld, handbag | 17 | 0 | 0 |
+| 8-4 | handheld, umbrella | 13 | 0 | 0 |
 | 9-1 | finishing, shoes | 38 | 10 | 0 |
 | 9-2 | finishing, hosiery | 5 | 0 | 0 |
 | 9-3 | finishing, nails | 4 | 0 | 0 |
-| | **All** | **556** | **116** | **1** |
+| | **All** | **598** | **116** | **1** |
 
 ## 1-1 Base model shape
 
 | ID | Name | Version | Worn by |
 |---|---|---|---|
 | 1-1-1 | Classic Court Figure | 2 | Violet Aristocrat, Crimson Noblewoman, Winter Duchess, Rose Princess, Emerald Heiress, Celestial Duchess, The Accused Duchess, The Crimson Empress, The Rose Couturière, Sapphire Aristocrat, Porcelain Duchess, Rosé Empress, Porcelain Reverie, Midnight Rosarium, Nocturne Brocade, Verdant Estate, Rosewood Mourning, Woodland Heiress, Imperial Burgundy, Winter Sovereign, Sapphire Frost, Winter Blossom, Ivory Promenade, Scarlet Regent |
-| 1-1-3 | Promenade Figure | 1 | Mayfair Check |
+| 1-1-3 | Promenade Figure | 2 | Mayfair Check |
 | 1-1-4 | Regent Figure | 1 | Scarlet Regent, Stately |
 
 ## 1-2 Face
@@ -111,53 +111,53 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 1-3-40 | Auburn Smooth Court Coil | 1 | Scarlet Regent, Scarlet Regent, Stately |
 | 1-3-41 | Court Lady Straight Cut | 2 | chosen by the player |
 | 1-3-42 | Tapered Short Coils | 2 | chosen by the player |
-| 1-3-44 | Long Centre-Parted Sheen | 2 | chosen by the player |
-| 1-3-45 | Screen Waves over One Shoulder | 2 | chosen by the player |
-| 1-3-46 | Feathered Layers with a Curtain Fringe | 2 | chosen by the player |
-| 1-3-47 | Siren Waves | 2 | chosen by the player |
-| 1-3-48 | Long Ringlet Fall | 2 | chosen by the player |
+| 1-3-44 | Long Centre-Parted Sheen | 3 | chosen by the player |
+| 1-3-45 | Screen Waves over One Shoulder | 3 | chosen by the player |
+| 1-3-46 | Feathered Layers with a Curtain Fringe | 3 | chosen by the player |
+| 1-3-47 | Siren Waves | 3 | chosen by the player |
+| 1-3-48 | Long Ringlet Fall | 3 | chosen by the player |
 | 1-3-49 | Lioness Coils | 3 | chosen by the player |
-| 1-3-50 | Long Box Braids | 2 | chosen by the player |
+| 1-3-50 | Long Box Braids | 3 | chosen by the player |
 | 1-3-51 | Half-Tied Long Locs | 2 | chosen by the player |
-| 1-3-52 | Rope-Twist Crown with Loose Waves | 2 | chosen by the player |
+| 1-3-52 | Rope-Twist Crown with Loose Waves | 3 | chosen by the player |
 | 1-3-53 | Half-Up Top Knot | 2 | chosen by the player |
 | 1-3-54 | Slicked-Back Long Hair | 2 | chosen by the player |
 | 1-3-55 | Long Wolf Shag | 2 | chosen by the player |
-| 1-3-56 | Pinned-Side Spiral Curls | 2 | chosen by the player |
-| 1-3-57 | Rolled Butterfly Blow-Out | 2 | chosen by the player |
-| 1-3-58 | Collarbone Blunt Cut | 2 | chosen by the player |
+| 1-3-56 | Pinned-Side Spiral Curls | 3 | chosen by the player |
+| 1-3-57 | Rolled Butterfly Blow-Out | 3 | chosen by the player |
+| 1-3-58 | Collarbone Blunt Cut | 3 | chosen by the player |
 | 1-3-59 | Page-Boy with a Full Fringe | 2 | chosen by the player |
-| 1-3-60 | Deep-Parted Shoulder Waves | 2 | chosen by the player |
+| 1-3-60 | Deep-Parted Shoulder Waves | 3 | chosen by the player |
 | 1-3-61 | Curly Shag with Curled Fringe | 2 | chosen by the player |
 | 1-3-62 | Shoulder Twist-Out | 2 | chosen by the player |
 | 1-3-63 | Bouffant Flip | 2 | chosen by the player |
 | 1-3-64 | Rounded Cloud Afro | 2 | chosen by the player |
-| 1-3-65 | Winged Mid-Length Sweep | 2 | chosen by the player |
-| 1-3-66 | Twin-Twist Half-Up Waves | 2 | chosen by the player |
+| 1-3-65 | Winged Mid-Length Sweep | 3 | chosen by the player |
+| 1-3-66 | Twin-Twist Half-Up Waves | 3 | chosen by the player |
 | 1-3-67 | Shoulder Locs Swept Aside | 2 | chosen by the player |
-| 1-3-68 | Long-Fringed Pixie | 2 | chosen by the player |
+| 1-3-68 | Long-Fringed Pixie | 3 | chosen by the player |
 | 1-3-69 | Tousled Crop | 2 | chosen by the player |
 | 1-3-70 | Paris Bob | 2 | chosen by the player |
-| 1-3-71 | Swept A-Line Bob | 2 | chosen by the player |
+| 1-3-71 | Swept A-Line Bob | 3 | chosen by the player |
 | 1-3-72 | Finger-Waved Crop | 2 | chosen by the player |
 | 1-3-73 | Round Curled Bob | 3 | chosen by the player |
-| 1-3-74 | Asymmetric Tucked Bob | 2 | chosen by the player |
+| 1-3-74 | Asymmetric Tucked Bob | 3 | chosen by the player |
 | 1-3-75 | Soft Nape-Length Cut | 3 | chosen by the player |
 | 1-3-76 | Slicked Side-Parted Crop | 2 | chosen by the player |
 | 1-3-77 | French Twist | 2 | chosen by the player |
 | 1-3-78 | Gibson Pouf | 2 | chosen by the player |
 | 1-3-79 | Victory Rolls | 2 | chosen by the player |
-| 1-3-80 | High Straight Ponytail | 2 | chosen by the player |
-| 1-3-81 | Low Ribbon-Wrapped Tail | 2 | chosen by the player |
+| 1-3-80 | High Straight Ponytail | 3 | chosen by the player |
+| 1-3-81 | Low Ribbon-Wrapped Tail | 3 | chosen by the player |
 | 1-3-82 | Twin Buns with a Fringe | 2 | chosen by the player |
 | 1-3-83 | Regency Curls | 2 | chosen by the player |
 | 1-3-84 | High Curly Puff | 2 | chosen by the player |
 | 1-3-85 | Powdered Rococo Pompadour | 2 | chosen by the player |
-| 1-3-86 | Heavy Braid over the Shoulder | 2 | chosen by the player |
-| 1-3-87 | Twin Plaits | 2 | chosen by the player |
+| 1-3-86 | Heavy Braid over the Shoulder | 3 | chosen by the player |
+| 1-3-87 | Twin Plaits | 3 | chosen by the player |
 | 1-3-88 | Halo Braid | 2 | chosen by the player |
 | 1-3-89 | Cornrows to a Low Knot | 2 | chosen by the player |
-| 1-3-90 | Looped Court Braids | 2 | chosen by the player |
+| 1-3-90 | Looped Court Braids | 3 | chosen by the player |
 | 1-3-91 | High Ballet Bun | 2 | chosen by the player |
 
 ## 2-1 Hats
@@ -185,6 +185,16 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 2-1-21 | Cream Promenade Hat | 2 | Ivory Promenade |
 | 2-1-22 | Scarlet Padded Court Headdress | 1 | chosen by the player |
 | 2-1-23 | Royal Scarlet Court Headdress | 2 | Scarlet Regent, Scarlet Regent, Stately |
+| 2-1-24 | Poppy Field Cartwheel | 1 | chosen by the player |
+| 2-1-25 | Ribboned Silk Calash | 1 | chosen by the player |
+| 2-1-26 | Marigold Tricorne | 1 | chosen by the player |
+| 2-1-27 | Comet Cocktail Hat | 1 | chosen by the player |
+| 2-1-28 | Harvest Diadem | 1 | chosen by the player |
+| 2-1-29 | Pearled Heart Attifet | 1 | chosen by the player |
+| 2-1-30 | Lace Dormeuse Cap | 1 | chosen by the player |
+| 2-1-31 | Slashed Velvet Beret | 1 | chosen by the player |
+| 2-1-32 | Grand Salon Headbow | 1 | chosen by the player |
+| 2-1-33 | Midsummer Rose Wreath | 1 | chosen by the player |
 
 ## 2-2 Veils
 
@@ -381,32 +391,32 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-1-7 | Grand Near-Black Gown Lining | 1 | The Crimson Empress |
 | 5-1-8 | Couture Taffeta Underskirt | 1 | The Rose Couturière |
 | 5-1-9 | Grand Couture Taffeta Underskirt | 1 | The Rose Couturière |
-| 5-1-10 | Embroidered Ivory Front | 1 | Sapphire Aristocrat |
-| 5-1-11 | Grand Embroidered Ivory Front | 1 | Sapphire Aristocrat |
+| 5-1-10 | Embroidered Ivory Front | 3 | Sapphire Aristocrat |
+| 5-1-11 | Grand Embroidered Ivory Front | 3 | Sapphire Aristocrat |
 | 5-1-12 | Ivory Porcelain Underskirt | 1 | Porcelain Duchess |
 | 5-1-13 | Grand Ivory Porcelain Underskirt | 1 | Porcelain Duchess |
-| 5-1-14 | Rosé Embroidered Front | 1 | Rosé Empress |
-| 5-1-15 | Grand Rosé Embroidered Front | 1 | Rosé Empress |
+| 5-1-14 | Rosé Embroidered Front | 2 | Rosé Empress |
+| 5-1-15 | Grand Rosé Embroidered Front | 2 | Rosé Empress |
 | 5-1-16 | Reverie Lace Underskirt | 1 | Porcelain Reverie |
-| 5-1-17 | Grand Reverie Lace Underskirt | 1 | Porcelain Reverie |
+| 5-1-17 | Grand Reverie Lace Underskirt | 2 | Porcelain Reverie |
 | 5-1-18 | Rosarium Black Underskirt | 1 | Midnight Rosarium |
-| 5-1-19 | Grand Rosarium Black Underskirt | 1 | Midnight Rosarium |
+| 5-1-19 | Grand Rosarium Black Underskirt | 2 | Midnight Rosarium |
 | 5-1-20 | Nocturne Black Underskirt | 1 | Nocturne Brocade |
 | 5-1-21 | Grand Nocturne Black Underskirt | 1 | Nocturne Brocade |
-| 5-1-22 | Pleated Ivory Estate Front | 1 | Verdant Estate |
-| 5-1-23 | Grand Pleated Ivory Estate Front | 1 | Verdant Estate |
+| 5-1-22 | Pleated Ivory Estate Front | 3 | Verdant Estate |
+| 5-1-23 | Grand Pleated Ivory Estate Front | 3 | Verdant Estate |
 | 5-1-24 | Antique Lace Underskirt | 1 | Rosewood Mourning |
 | 5-1-25 | Grand Antique Lace Underskirt | 1 | Rosewood Mourning |
-| 5-1-26 | Pinstriped Underskirt | 1 | Woodland Heiress |
-| 5-1-27 | Grand Pinstriped Underskirt | 1 | Woodland Heiress |
-| 5-1-28 | Patterned Burgundy Underskirt | 1 | Imperial Burgundy |
-| 5-1-29 | Grand Patterned Burgundy Underskirt | 1 | Imperial Burgundy |
-| 5-1-30 | Sovereign Dark Underskirt | 1 | Winter Sovereign |
-| 5-1-31 | Grand Sovereign Dark Underskirt | 1 | Winter Sovereign |
-| 5-1-32 | Pale Blue Pleated Underskirt | 1 | Sapphire Frost |
-| 5-1-33 | Grand Pale Blue Pleated Underskirt | 1 | Sapphire Frost |
-| 5-1-34 | Cream Blossom Underskirt | 1 | Winter Blossom |
-| 5-1-35 | Grand Cream Blossom Underskirt | 1 | Winter Blossom |
+| 5-1-26 | Pinstriped Underskirt | 5 | Woodland Heiress |
+| 5-1-27 | Grand Pinstriped Underskirt | 5 | Woodland Heiress |
+| 5-1-28 | Patterned Burgundy Underskirt | 5 | Imperial Burgundy |
+| 5-1-29 | Grand Patterned Burgundy Underskirt | 5 | Imperial Burgundy |
+| 5-1-30 | Sovereign Dark Underskirt | 3 | Winter Sovereign |
+| 5-1-31 | Grand Sovereign Dark Underskirt | 3 | Winter Sovereign |
+| 5-1-32 | Pale Blue Pleated Underskirt | 2 | Sapphire Frost |
+| 5-1-33 | Grand Pale Blue Pleated Underskirt | 3 | Sapphire Frost |
+| 5-1-34 | Cream Blossom Underskirt | 2 | Winter Blossom |
+| 5-1-35 | Grand Cream Blossom Underskirt | 3 | Winter Blossom |
 | 5-1-36 | Ivory Promenade Underskirt | 1 | Ivory Promenade |
 | 5-1-37 | Ivory Promenade Underskirt with Sweep | 1 | Ivory Promenade |
 | 5-1-38 | Dark Regent Underskirt | 1 | chosen by the player |
@@ -438,20 +448,20 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-2-18 | Grand Tiered Organza Skirt | 1 | The Rose Couturière |
 | 5-2-19 | Open Navy Court Skirt | 1 | Sapphire Aristocrat |
 | 5-2-20 | Grand Open Navy Court Skirt | 1 | Sapphire Aristocrat |
-| 5-2-21 | Plain Ivory Long Skirt | 1 | Porcelain Duchess |
-| 5-2-22 | Grand Plain Ivory Long Skirt | 1 | Porcelain Duchess |
-| 5-2-23 | Pink-Lined Ball Skirt | 1 | Rosé Empress |
-| 5-2-24 | Grand Pink-Lined Ball Skirt | 1 | Rosé Empress |
-| 5-2-25 | Powder Blue Satin Skirt | 1 | Porcelain Reverie |
-| 5-2-26 | Grand Powder Blue Satin Skirt | 1 | Porcelain Reverie |
-| 5-2-27 | Black Ruffled Skirt | 1 | Midnight Rosarium |
-| 5-2-28 | Grand Black Ruffled Skirt | 1 | Midnight Rosarium |
-| 5-2-29 | Pleated Damask Skirt | 1 | Nocturne Brocade |
-| 5-2-30 | Grand Pleated Damask Skirt | 1 | Nocturne Brocade |
-| 5-2-31 | Verdant Estate Skirt | 1 | Verdant Estate |
-| 5-2-32 | Grand Verdant Estate Skirt | 1 | Verdant Estate |
-| 5-2-33 | Blue-Black Panelled Skirt | 1 | Rosewood Mourning |
-| 5-2-34 | Grand Blue-Black Panelled Skirt | 1 | Rosewood Mourning |
+| 5-2-21 | Plain Ivory Long Skirt | 2 | Porcelain Duchess |
+| 5-2-22 | Grand Plain Ivory Long Skirt | 2 | Porcelain Duchess |
+| 5-2-23 | Pink-Lined Ball Skirt | 2 | Rosé Empress |
+| 5-2-24 | Grand Pink-Lined Ball Skirt | 4 | Rosé Empress |
+| 5-2-25 | Powder Blue Satin Skirt | 3 | Porcelain Reverie |
+| 5-2-26 | Grand Powder Blue Satin Skirt | 3 | Porcelain Reverie |
+| 5-2-27 | Black Ruffled Skirt | 2 | Midnight Rosarium |
+| 5-2-28 | Grand Black Ruffled Skirt | 3 | Midnight Rosarium |
+| 5-2-29 | Pleated Damask Skirt | 3 | Nocturne Brocade |
+| 5-2-30 | Grand Pleated Damask Skirt | 3 | Nocturne Brocade |
+| 5-2-31 | Verdant Estate Skirt | 3 | Verdant Estate |
+| 5-2-32 | Grand Verdant Estate Skirt | 2 | Verdant Estate |
+| 5-2-33 | Blue-Black Panelled Skirt | 3 | Rosewood Mourning |
+| 5-2-34 | Grand Blue-Black Panelled Skirt | 2 | Rosewood Mourning |
 | 5-2-35 | Olive Wool Coat Skirt | 1 | Woodland Heiress |
 | 5-2-36 | Grand Olive Wool Coat Skirt | 1 | Woodland Heiress |
 | 5-2-37 | Wine Velvet Coat Skirt | 1 | Imperial Burgundy |
@@ -484,10 +494,10 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-3-8 | Navy Gold-Trimmed Basque | 1 | Sapphire Aristocrat |
 | 5-3-9 | Uneven Ivory Lace Tiers | 1 | Porcelain Reverie |
 | 5-3-10 | Grand Uneven Ivory Lace Tiers | 1 | Porcelain Reverie |
-| 5-3-11 | Deep Teal Train | 1 | Midnight Rosarium |
-| 5-3-12 | Grand Deep Teal Train | 1 | Midnight Rosarium |
-| 5-3-13 | Nocturne Flounces and Train | 1 | Nocturne Brocade |
-| 5-3-14 | Grand Nocturne Flounces and Train | 1 | Nocturne Brocade |
+| 5-3-11 | Deep Teal Train | 2 | Midnight Rosarium |
+| 5-3-12 | Grand Deep Teal Train | 2 | Midnight Rosarium |
+| 5-3-13 | Nocturne Flounces and Train | 3 | Nocturne Brocade |
+| 5-3-14 | Grand Nocturne Flounces and Train | 3 | Nocturne Brocade |
 | 5-3-15 | Green Country Overskirt | 1 | Verdant Estate |
 | 5-3-16 | Grand Green Country Overskirt | 1 | Verdant Estate |
 | 5-3-17 | Blue-Black Silk Overskirt | 1 | Rosewood Mourning |
@@ -657,6 +667,16 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 8-2-39 | Scallop Shell Fan | 1 | chosen by the player |
 | 8-2-40 | Peacock Court Screen | 1 | chosen by the player |
 | 8-2-41 | Cathedral Window Fan | 1 | chosen by the player |
+| 8-2-42 | Dragonfly Wing Fan | 1 | chosen by the player |
+| 8-2-43 | Cranes over the Sea Fan | 1 | chosen by the player |
+| 8-2-44 | Masquerade Fan | 1 | chosen by the player |
+| 8-2-45 | Velvet Heart Screen | 1 | chosen by the player |
+| 8-2-46 | Clockmaker's Fan | 1 | chosen by the player |
+| 8-2-47 | Conservatory Fern Fan | 1 | chosen by the player |
+| 8-2-48 | Woven Ribbon Fan | 1 | chosen by the player |
+| 8-2-49 | Luna Moth Screen | 1 | chosen by the player |
+| 8-2-50 | Hoarfrost Fan | 1 | chosen by the player |
+| 8-2-51 | Gilded Lacquer Fan | 1 | chosen by the player |
 
 ## 8-3 Handbag
 
@@ -667,14 +687,36 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 8-3-3 | The Minou Bow | 1 | chosen by the player |
 | 8-3-4 | The Bouclé Flap | 1 | chosen by the player |
 | 8-3-5 | The Birdkin Jardin | 1 | chosen by the player |
+| 8-3-6 | The Polestar Velvet | 1 | chosen by the player |
+| 8-3-7 | The Acorn Crescent | 1 | chosen by the player |
+| 8-3-8 | The Harbour Denim | 1 | chosen by the player |
+| 8-3-9 | The Lyre Baguette | 1 | chosen by the player |
+| 8-3-10 | The Palatine Croco | 1 | chosen by the player |
+| 8-3-11 | The Lavender Matelassé | 1 | chosen by the player |
+| 8-3-12 | The Night Owl Tote | 1 | chosen by the player |
+| 8-3-13 | The Regatta | 1 | chosen by the player |
+| 8-3-14 | The Folding Screen | 1 | chosen by the player |
+| 8-3-15 | The Rose Palace Duet | 1 | chosen by the player |
+| 8-3-16 | The Admiral | 1 | chosen by the player |
+| 8-3-17 | The Sealed Letter | 1 | chosen by the player |
 
 ## 8-4 Umbrella
 
 | ID | Name | Version | Worn by |
 |---|---|---|---|
-| 8-4-1 | Ivory Lace Parasol | 1 | chosen by the player |
-| 8-4-2 | Midnight Pagoda Umbrella | 1 | chosen by the player |
-| 8-4-3 | Wisteria Oiled-Paper Umbrella | 1 | chosen by the player |
+| 8-4-1 | Ivory Lace Parasol | 2 | chosen by the player |
+| 8-4-2 | Midnight Pagoda Umbrella | 2 | chosen by the player |
+| 8-4-3 | Wisteria Oiled-Paper Umbrella | 2 | chosen by the player |
+| 8-4-4 | Rose Arbour Parasol | 1 | chosen by the player |
+| 8-4-5 | Black Chantilly Parasol | 1 | chosen by the player |
+| 8-4-6 | Swan Lake Parasol | 1 | chosen by the player |
+| 8-4-7 | Two-Tier Court Umbrella | 1 | chosen by the player |
+| 8-4-8 | Malacca Walking Umbrella | 1 | chosen by the player |
+| 8-4-9 | Papillon Parasol | 1 | chosen by the player |
+| 8-4-10 | Celestial Atlas Umbrella | 1 | chosen by the player |
+| 8-4-11 | Birdcage Dome Parasol | 1 | chosen by the player |
+| 8-4-12 | Sugar Ruffle Parasol | 1 | chosen by the player |
+| 8-4-13 | Maple Bough Umbrella | 1 | chosen by the player |
 
 ## 9-1 Shoes
 

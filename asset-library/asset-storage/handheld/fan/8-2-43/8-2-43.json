@@ -1,0 +1,83 @@
+{
+ "id": "8-2-43",
+ "name": "Cranes over the Sea Fan",
+ "type": "fan",
+ "place": "fan",
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3935,
+   "faces": 2012
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1253,
+   "faces": 504
+  }
+ ],
+ "cloths": [
+  {
+   "name": "painting",
+   "file": "8-2-43_painting.png",
+   "fabric": "t",
+   "colors": [
+    [0, "painting", "cfb1a0", "fcf4e2"]
+   ]
+  },
+  {
+   "name": "lacquer",
+   "file": "8-2-43_lacquer.png",
+   "fabric": "l",
+   "colors": [
+    [0, "lacquer", "551e19", "985044"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-43_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "sun",
+   "file": "8-2-43_sun.png",
+   "fabric": "g",
+   "colors": [
+    [0, "sun", "be422d", "f6a491"]
+   ]
+  },
+  {
+   "name": "cord",
+   "file": "8-2-43_cord.png",
+   "fabric": "s",
+   "colors": [
+    [0, "cord", "ab3d2c", "de7965"]
+   ]
+  }
+ ]
+}

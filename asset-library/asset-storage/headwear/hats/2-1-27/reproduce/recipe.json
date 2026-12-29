@@ -1,0 +1,67 @@
+{
+ "outfit": "milliner",
+ "recipe": "outfits/ga1/milliner.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "comet",
+   "kind": "milliner",
+   "part": "comet",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "velvet": {
+   "kind": "at_cloth",
+   "color": "#1f1c2b",
+   "deep": "#0a0912",
+   "lit": "#4f4a66",
+   "shadow": "#050409"
+  },
+  "silk": {
+   "kind": "at_cloth",
+   "color": "#2c2740",
+   "deep": "#131020",
+   "lit": "#625a80"
+  },
+  "silver": {
+   "kind": "at_plate",
+   "color": "#bfc2c9",
+   "deep": "#666a73",
+   "lit": "#f6f8fb"
+  },
+  "feather": {
+   "kind": "at_feather_vine",
+   "color": "#2a2540",
+   "deep": "#0d0a18",
+   "lit": "#746a9c"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#cfdcf6",
+   "deep": "#7588b4",
+   "lit": "#ffffff"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  },
+  "net": {
+   "kind": "cp_net_vine",
+   "color": "#1b1826",
+   "deep": "#08070e",
+   "lit": "#565070",
+   "accent": "#ffffff",
+   "petal": "#ffffff"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "velvet": "velvet",
+  "silk": "silk",
+  "silver": "metal",
+  "feather": "fur",
+  "net": "linen"
+ }
+}

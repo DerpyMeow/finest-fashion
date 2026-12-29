@@ -1,0 +1,63 @@
+{
+ "outfit": "zephyrs",
+ "recipe": "outfits/ga1/zephyrs.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "zephyrs",
+   "part": "cranes_fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "zephyrs",
+   "part": "cranes_handle",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "painting": {
+   "kind": "zp_cranes",
+   "color": "#e9c7a4",
+   "deep": "#234a63",
+   "lit": "#fff6e4",
+   "accent": "#c8452f",
+   "petal": "#e39a86"
+  },
+  "lacquer": {
+   "kind": "at_cloth",
+   "color": "#5a1f1a",
+   "deep": "#2a0c0a",
+   "lit": "#a0564a",
+   "shadow": "#1a0605"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "sun": {
+   "kind": "at_gem",
+   "color": "#c8452f",
+   "deep": "#6a1a10",
+   "lit": "#ffd2c2"
+  },
+  "cord": {
+   "kind": "at_cloth",
+   "color": "#b5402e",
+   "deep": "#661c12",
+   "lit": "#e2806c",
+   "shadow": "#4a120b"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "painting": "silk",
+  "lacquer": "lacquer",
+  "cord": "satin",
+  "gold": "metal"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "outfit": "purses",
+ "recipe": "outfits/ga1/purses.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "body",
+   "kind": "purses",
+   "part": "marlowe_body",
+   "bone": "handbag"
+  },
+  {
+   "id": "handle",
+   "kind": "purses",
+   "part": "marlowe_handle",
+   "bone": "handbag"
+  },
+  {
+   "id": "charm",
+   "kind": "purses",
+   "part": "marlowe_charm",
+   "bone": "handbag"
+  },
+  {
+   "id": "strap",
+   "kind": "purses",
+   "part": "marlowe_strap",
+   "bone": "handbag"
+  }
+ ],
+ "materials": {
+  "denim": {
+   "kind": "bg_denim",
+   "color": "#33506f",
+   "deep": "#17283c",
+   "lit": "#7d9cba",
+   "accent": "#c5cdbd"
+  },
+  "denimdark": {
+   "kind": "at_cloth",
+   "color": "#2a435f",
+   "deep": "#13212f",
+   "lit": "#627f9d",
+   "shadow": "#0c1621"
+  },
+  "thread": {
+   "kind": "at_cloth",
+   "color": "#d3a15a",
+   "deep": "#8c6430",
+   "lit": "#f4d49c",
+   "shadow": "#664821"
+  },
+  "coral": {
+   "kind": "at_gem",
+   "color": "#d8553f",
+   "deep": "#7a1f14",
+   "lit": "#ffd0c2"
+  },
+  "dark": {
+   "kind": "at_cloth",
+   "color": "#221f22",
+   "deep": "#0c0b0d",
+   "lit": "#4d4a52",
+   "shadow": "#050506"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#cda45a",
+   "deep": "#6b4a1c",
+   "lit": "#ffedbb"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "denim": "linen",
+  "denimdark": "linen",
+  "thread": "satin",
+  "dark": "lacquer",
+  "gold": "metal"
+ }
+}

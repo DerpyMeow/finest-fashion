@@ -1,0 +1,155 @@
+{
+ "id": "8-4-10",
+ "name": "Celestial Atlas Umbrella",
+ "type": "umbrella",
+ "place": "umbrella",
+ "version": 1,
+ "panels": [
+  {
+   "name": "stick",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3226,
+   "faces": 1761
+  },
+  {
+   "name": "open",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 12569,
+   "faces": 6790
+  },
+  {
+   "name": "closed",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 12569,
+   "faces": 6790
+  },
+  {
+   "name": "tie",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 961,
+   "faces": 348
+  }
+ ],
+ "cloths": [
+  {
+   "name": "canopy",
+   "file": "8-4-10_canopy.png",
+   "fabric": "t",
+   "colors": [
+    [0, "canopy", "1e2a4f", "50639d"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-4-10_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "6875a9", "a2b0db"]
+   ]
+  },
+  {
+   "name": "stars",
+   "file": "8-4-10_stars.png",
+   "fabric": "m",
+   "colors": [
+    [0, "stars", "c0ac7c", "fff6da"]
+   ]
+  },
+  {
+   "name": "zodiac",
+   "file": "8-4-10_zodiac.png",
+   "fabric": "s",
+   "colors": [
+    [0, "zodiac", "141b37", "e2ca8e"]
+   ]
+  },
+  {
+   "name": "cord",
+   "file": "8-4-10_cord.png",
+   "fabric": "s",
+   "colors": [
+    [0, "cord", "bd9c5a", "ecd59f"]
+   ]
+  },
+  {
+   "name": "crystal",
+   "file": "8-4-10_crystal.png",
+   "fabric": "g",
+   "colors": [
+    [0, "crystal", "d0daf1", "fdffff"]
+   ]
+  },
+  {
+   "name": "shaft",
+   "file": "8-4-10_shaft.png",
+   "fabric": "l",
+   "colors": [
+    [0, "shaft", "1c2137", "545c80"]
+   ]
+  },
+  {
+   "name": "handle",
+   "file": "8-4-10_handle.png",
+   "fabric": "l",
+   "colors": [
+    [0, "handle", "232947", "636d95"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "8-4-10_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "c2a05a", "e9d196"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "8-4-10_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "314075", "6e7fb8"]
+   ]
+  }
+ ]
+}

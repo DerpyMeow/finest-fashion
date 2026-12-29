@@ -3,7 +3,7 @@
  "name": "Wisteria Oiled-Paper Umbrella",
  "type": "umbrella",
  "place": "umbrella",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "stick",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 1501,
-   "faces": 1252
+   "vertices": 2777,
+   "faces": 2172
   },
   {
    "name": "open",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 3685,
-   "faces": 2772
+   "vertices": 7870,
+   "faces": 5796
   },
   {
    "name": "closed",
@@ -50,8 +50,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 3685,
-   "faces": 2772
+   "vertices": 7870,
+   "faces": 5796
   },
   {
    "name": "tie",
@@ -66,8 +66,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 667,
-   "faces": 476
+   "vertices": 1020,
+   "faces": 748
   }
  ],
  "cloths": [
@@ -125,6 +125,46 @@
    "fabric": ".",
    "colors": [
     [0, "cane", "ceb27d", "f2dfb4"]
+   ]
+  },
+  {
+   "name": "gilding",
+   "file": "8-4-3_gilding.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gilding", "d3ae5d", "e8cd8b"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-4-3_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "silkthread",
+   "file": "8-4-3_silkthread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "silkthread", "bf5b68", "eea3aa"]
+   ]
+  },
+  {
+   "name": "shaft",
+   "file": "8-4-3_shaft.png",
+   "fabric": "l",
+   "colors": [
+    [0, "shaft", "c09e65", "edd39e"]
+   ]
+  },
+  {
+   "name": "jade",
+   "file": "8-4-3_jade.png",
+   "fabric": "g",
+   "colors": [
+    [0, "jade", "79ac93", "c6e8d6"]
    ]
   }
  ]

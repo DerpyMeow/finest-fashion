@@ -1,0 +1,63 @@
+{
+ "outfit": "zephyrs",
+ "recipe": "outfits/ga1/zephyrs.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "zephyrs",
+   "part": "clockwork_fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "zephyrs",
+   "part": "clockwork_handle",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "dial": {
+   "kind": "zp_dial",
+   "color": "#efe6d1",
+   "deep": "#c4b491",
+   "lit": "#fffaf0",
+   "accent": "#2e2620",
+   "petal": "#9c6c3a"
+  },
+  "face": {
+   "kind": "zp_face",
+   "color": "#f4eee0",
+   "deep": "#cabd9f",
+   "lit": "#ffffff",
+   "accent": "#2e2620",
+   "petal": "#b8863f"
+  },
+  "brass": {
+   "kind": "at_plate",
+   "color": "#c08a45",
+   "deep": "#5e3c16",
+   "lit": "#f6d596"
+  },
+  "steel": {
+   "kind": "at_plate",
+   "color": "#8d97a3",
+   "deep": "#434b55",
+   "lit": "#dfe7ef"
+  },
+  "ruby": {
+   "kind": "at_gem",
+   "color": "#b01f34",
+   "deep": "#4c0913",
+   "lit": "#ffc2ca"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "dial": "silk",
+  "face": "lacquer",
+  "brass": "metal",
+  "steel": "metal"
+ }
+}

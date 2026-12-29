@@ -1,0 +1,123 @@
+{
+ "outfit": "canopies",
+ "recipe": "outfits/ga1/canopies.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "stick",
+   "kind": "canopies",
+   "part": "swan_stick",
+   "bone": "umbrella"
+  },
+  {
+   "id": "open",
+   "kind": "canopies",
+   "part": "swan_open",
+   "bone": "umbrella"
+  },
+  {
+   "id": "closed",
+   "kind": "canopies",
+   "part": "swan_closed",
+   "bone": "umbrella"
+  },
+  {
+   "id": "tie",
+   "kind": "canopies",
+   "part": "swan_tie",
+   "bone": "umbrella"
+  }
+ ],
+ "materials": {
+  "canopy": {
+   "kind": "at_cloth",
+   "color": "#eef2f7",
+   "deep": "#b1bccb",
+   "lit": "#ffffff",
+   "shadow": "#96a2b3"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#c9d6e6",
+   "deep": "#8c9db4",
+   "lit": "#eef5fc",
+   "shadow": "#73849c"
+  },
+  "beading": {
+   "kind": "cp_beading_vine",
+   "color": "#e6e2da",
+   "deep": "#a29d95",
+   "lit": "#ffffff",
+   "petal": "#cfd9e8"
+  },
+  "feather": {
+   "kind": "at_feather_vine",
+   "color": "#fafaf7",
+   "deep": "#b9c0c9",
+   "lit": "#ffffff"
+  },
+  "cord": {
+   "kind": "at_cloth",
+   "color": "#dfe5ec",
+   "deep": "#a3aebb",
+   "lit": "#ffffff",
+   "shadow": "#8894a3"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4f1ec"
+  },
+  "shaft": {
+   "kind": "at_cloth",
+   "color": "#e9edf1",
+   "deep": "#a8b1bc",
+   "lit": "#ffffff",
+   "shadow": "#8e98a5"
+  },
+  "handle": {
+   "kind": "at_cloth",
+   "color": "#f8f8f5",
+   "deep": "#bcc3cb",
+   "lit": "#ffffff",
+   "shadow": "#a1a9b3"
+  },
+  "beak": {
+   "kind": "at_cloth",
+   "color": "#d9a24c",
+   "deep": "#8c5f20",
+   "lit": "#f7d99c",
+   "shadow": "#6d4815"
+  },
+  "jet": {
+   "kind": "at_gem",
+   "color": "#23222a",
+   "deep": "#08080b",
+   "lit": "#b9bbd0"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#c3c7cd",
+   "deep": "#737a84",
+   "lit": "#ffffff"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#bccde2",
+   "deep": "#7e93ae",
+   "lit": "#e9f2fb",
+   "shadow": "#677c97"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "canopy": "silk",
+  "lining": "silk",
+  "cord": "satin",
+  "shaft": "lacquer",
+  "handle": "lacquer",
+  "beak": "lacquer",
+  "ribbon": "satin",
+  "metal": "metal"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "id": "2-1-25",
+ "name": "Ribboned Silk Calash",
+ "type": "hats",
+ "place": "headwear",
+ "version": 1,
+ "panels": [
+  {
+   "name": "calash",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 20264,
+   "faces": 16779
+  }
+ ],
+ "cloths": [
+  {
+   "name": "silk",
+   "file": "2-1-25_silk.png",
+   "fabric": "t",
+   "colors": [
+    [0, "silk", "698779", "acc6b8"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "2-1-25_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "ddbfb4", "fbe8df"]
+   ]
+  },
+  {
+   "name": "cane",
+   "file": "2-1-25_cane.png",
+   "fabric": "l",
+   "colors": [
+    [0, "cane", "be9b63", "edd39d"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "2-1-25_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "d1a091", "f6d3c7"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "2-1-25_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "2-1-25_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4eee4", "fffffc"]
+   ]
+  }
+ ]
+}

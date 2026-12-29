@@ -1,0 +1,107 @@
+{
+ "id": "2-1-33",
+ "name": "Midsummer Rose Wreath",
+ "type": "hats",
+ "place": "headwear",
+ "version": 1,
+ "panels": [
+  {
+   "name": "wreath",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 14790,
+   "faces": 9524
+  }
+ ],
+ "cloths": [
+  {
+   "name": "stem",
+   "file": "2-1-33_stem.png",
+   "fabric": "s",
+   "colors": [
+    [0, "stem", "645533", "a18e5a"]
+   ]
+  },
+  {
+   "name": "leaf",
+   "file": "2-1-33_leaf.png",
+   "fabric": ".",
+   "colors": [
+    [0, "leaf", "5c8149", "b3cc98"]
+   ]
+  },
+  {
+   "name": "sage",
+   "file": "2-1-33_sage.png",
+   "fabric": ".",
+   "colors": [
+    [0, "sage", "889b7e", "d3dec6"]
+   ]
+  },
+  {
+   "name": "rose",
+   "file": "2-1-33_rose.png",
+   "fabric": ".",
+   "colors": [
+    [0, "rose", "737c54", "f5c4c4"]
+   ]
+  },
+  {
+   "name": "cream",
+   "file": "2-1-33_cream.png",
+   "fabric": ".",
+   "colors": [
+    [0, "cream", "949f6f", "fef7e9"]
+   ]
+  },
+  {
+   "name": "sky",
+   "file": "2-1-33_sky.png",
+   "fabric": ".",
+   "colors": [
+    [0, "sky", "60846e", "c6d7f3"]
+   ]
+  },
+  {
+   "name": "berry",
+   "file": "2-1-33_berry.png",
+   "fabric": "l",
+   "colors": [
+    [0, "berry", "992b38", "e1767c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "2-1-33_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "d1a74b", "fce196"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "2-1-33_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "a1af93", "dde7d0"]
+   ]
+  },
+  {
+   "name": "silk",
+   "file": "2-1-33_silk.png",
+   "fabric": "t",
+   "colors": [
+    [0, "silk", "dcaaa9", "fdddda"]
+   ]
+  }
+ ]
+}

@@ -1,30 +1,30 @@
 {
- "outfit": "umbrellas",
- "recipe": "outfits/ga1/umbrellas.json",
+ "outfit": "heirlooms",
+ "recipe": "outfits/ga1/heirlooms.json",
  "tile": 512,
  "grid": true,
  "pieces": [
   {
    "id": "stick",
-   "kind": "umbrellas",
+   "kind": "heirlooms",
    "part": "paper_stick",
    "bone": "umbrella"
   },
   {
    "id": "open",
-   "kind": "umbrellas",
+   "kind": "heirlooms",
    "part": "paper_open",
    "bone": "umbrella"
   },
   {
    "id": "closed",
-   "kind": "umbrellas",
+   "kind": "heirlooms",
    "part": "paper_closed",
    "bone": "umbrella"
   },
   {
    "id": "tie",
-   "kind": "umbrellas",
+   "kind": "heirlooms",
    "part": "paper_tie",
    "bone": "umbrella"
   }
@@ -79,6 +79,40 @@
    "deep": "#94753f",
    "lit": "#f4e2ba",
    "shadow": "#745a2e"
+  },
+  "gilding": {
+   "kind": "hl_gilding_vine",
+   "color": "#d2ac58",
+   "deep": "#8c6a28",
+   "lit": "#fbe9b4",
+   "accent": "#ffffff",
+   "petal": "#ffffff"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "silkthread": {
+   "kind": "at_cloth",
+   "color": "#c95f6d",
+   "deep": "#7c2c38",
+   "lit": "#f2abb1",
+   "shadow": "#5e1f2a"
+  },
+  "shaft": {
+   "kind": "at_cloth",
+   "color": "#c8a56a",
+   "deep": "#8c6b38",
+   "lit": "#f0d8a4",
+   "shadow": "#6f5228"
+  },
+  "jade": {
+   "kind": "at_gem",
+   "color": "#7fb59a",
+   "deep": "#3b6a55",
+   "lit": "#e2f6ea"
   }
  },
  "profiles": {},
@@ -89,6 +123,10 @@
   "bamboo": "lacquer",
   "lacquer": "lacquer",
   "thread": "satin",
-  "cane": "linen"
+  "cane": "linen",
+  "gilding": "metal",
+  "gold": "metal",
+  "silkthread": "satin",
+  "shaft": "lacquer"
  }
 }

@@ -1,0 +1,154 @@
+{
+ "id": "8-4-9-1",
+ "name": "Papillon Parasol",
+ "type": "umbrella",
+ "place": "umbrella",
+ "panels": [
+  {
+   "name": "stick",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2404,
+   "faces": 1538
+  },
+  {
+   "name": "open",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 23437,
+   "faces": 11772
+  },
+  {
+   "name": "closed",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 23437,
+   "faces": 11772
+  },
+  {
+   "name": "tie",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 961,
+   "faces": 348
+  }
+ ],
+ "cloths": [
+  {
+   "name": "canopy",
+   "file": "8-4-9-1_canopy.png",
+   "fabric": "t",
+   "colors": [
+    [0, "canopy", "d98c56", "f9cc9c"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-4-9-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "e8bf93", "fee6c7"]
+   ]
+  },
+  {
+   "name": "wing",
+   "file": "8-4-9-1_wing.png",
+   "fabric": "s",
+   "colors": [
+    [0, "wing", "2b1a1c", "715a52"]
+   ]
+  },
+  {
+   "name": "binding",
+   "file": "8-4-9-1_binding.png",
+   "fabric": "s",
+   "colors": [
+    [0, "binding", "2e1c1e", "6f4f51"]
+   ]
+  },
+  {
+   "name": "wings",
+   "file": "8-4-9-1_wings.png",
+   "fabric": "s",
+   "colors": [
+    [0, "wings", "362120", "f7deba"]
+   ]
+  },
+  {
+   "name": "crystal",
+   "file": "8-4-9-1_crystal.png",
+   "fabric": "g",
+   "colors": [
+    [0, "crystal", "e4a765", "ffe5b8"]
+   ]
+  },
+  {
+   "name": "shaft",
+   "file": "8-4-9-1_shaft.png",
+   "fabric": "l",
+   "colors": [
+    [0, "shaft", "36211e", "75544c"]
+   ]
+  },
+  {
+   "name": "handle",
+   "file": "8-4-9-1_handle.png",
+   "fabric": "l",
+   "colors": [
+    [0, "handle", "482a23", "895e50"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "8-4-9-1_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "cfa65c", "f1d8a0"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "8-4-9-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "c06438", "eda678"]
+   ]
+  }
+ ]
+}

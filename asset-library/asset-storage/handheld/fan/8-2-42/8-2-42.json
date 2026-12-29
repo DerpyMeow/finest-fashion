@@ -1,0 +1,75 @@
+{
+ "id": "8-2-42",
+ "name": "Dragonfly Wing Fan",
+ "type": "fan",
+ "place": "fan",
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7993,
+   "faces": 3514
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3017,
+   "faces": 1281
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wing",
+   "file": "8-2-42_wing.png",
+   "fabric": "t",
+   "colors": [
+    [0, "wing", "8caaab", "d5eae5"]
+   ]
+  },
+  {
+   "name": "vein",
+   "file": "8-2-42_vein.png",
+   "fabric": "m",
+   "colors": [
+    [0, "vein", "3b5d65", "7ea5aa"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "8-2-42_silver.png",
+   "fabric": "m",
+   "colors": [
+    [0, "silver", "bfc2c9", "edeff3"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-2-42_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "2d8883", "96dfd5"]
+   ]
+  }
+ ]
+}

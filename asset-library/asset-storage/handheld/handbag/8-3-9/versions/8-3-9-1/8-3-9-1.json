@@ -1,0 +1,114 @@
+{
+ "id": "8-3-9-1",
+ "name": "The Lyre Baguette",
+ "type": "handbag",
+ "place": "handbag",
+ "panels": [
+  {
+   "name": "body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7297,
+   "faces": 5458
+  },
+  {
+   "name": "charm",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 435,
+   "faces": 230
+  },
+  {
+   "name": "strap",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5980,
+   "faces": 3882
+  }
+ ],
+ "cloths": [
+  {
+   "name": "patent",
+   "file": "8-3-9-1_patent.png",
+   "fabric": "l",
+   "colors": [
+    [0, "patent", "661722", "d87d87"]
+   ]
+  },
+  {
+   "name": "patentside",
+   "file": "8-3-9-1_patentside.png",
+   "fabric": "l",
+   "colors": [
+    [0, "patentside", "58131d", "b55e68"]
+   ]
+  },
+  {
+   "name": "edge",
+   "file": "8-3-9-1_edge.png",
+   "fabric": "l",
+   "colors": [
+    [0, "edge", "470f18", "9a4e58"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-3-9-1_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "8b2f3a", "cd747e"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-3-9-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "b09276", "e2cab0"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-3-9-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "cda45a", "f7e1ab"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-3-9-1_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "b9283d", "f48e9c"]
+   ]
+  }
+ ]
+}

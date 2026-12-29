@@ -1,0 +1,107 @@
+{
+ "outfit": "canopies",
+ "recipe": "outfits/ga1/canopies.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "stick",
+   "kind": "canopies",
+   "part": "walk_stick",
+   "bone": "umbrella"
+  },
+  {
+   "id": "open",
+   "kind": "canopies",
+   "part": "walk_open",
+   "bone": "umbrella"
+  },
+  {
+   "id": "closed",
+   "kind": "canopies",
+   "part": "walk_closed",
+   "bone": "umbrella"
+  },
+  {
+   "id": "tie",
+   "kind": "canopies",
+   "part": "walk_tie",
+   "bone": "umbrella"
+  }
+ ],
+ "materials": {
+  "canopy": {
+   "kind": "at_cloth",
+   "color": "#2f4038",
+   "deep": "#141e19",
+   "lit": "#61786d",
+   "shadow": "#0c130f"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#8b8168",
+   "deep": "#544c39",
+   "lit": "#bfb498",
+   "shadow": "#3f3829"
+  },
+  "check": {
+   "kind": "cp_check",
+   "color": "#54685c",
+   "deep": "#24332b",
+   "lit": "#c9c6a8",
+   "accent": "#b58545"
+  },
+  "piping": {
+   "kind": "at_cloth",
+   "color": "#a67a45",
+   "deep": "#654521",
+   "lit": "#d8b27d",
+   "shadow": "#4b3216"
+  },
+  "thread": {
+   "kind": "at_cloth",
+   "color": "#c8a672",
+   "deep": "#83643a",
+   "lit": "#efd9ae",
+   "shadow": "#664c29"
+  },
+  "leather": {
+   "kind": "at_leather",
+   "color": "#7a4c2b",
+   "deep": "#3f2412",
+   "lit": "#c48f63"
+  },
+  "shaft": {
+   "kind": "at_cloth",
+   "color": "#3a2519",
+   "deep": "#1a0f09",
+   "lit": "#7b5a43",
+   "shadow": "#100805"
+  },
+  "handle": {
+   "kind": "at_cloth",
+   "color": "#a86f38",
+   "deep": "#5f3715",
+   "lit": "#e1ad6f",
+   "shadow": "#46270d"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#c4beb0",
+   "deep": "#6f6a5e",
+   "lit": "#faf7ee"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "canopy": "silk",
+  "lining": "silk",
+  "check": "linen",
+  "piping": "satin",
+  "thread": "satin",
+  "leather": "lacquer",
+  "shaft": "lacquer",
+  "handle": "lacquer",
+  "metal": "metal"
+ }
+}

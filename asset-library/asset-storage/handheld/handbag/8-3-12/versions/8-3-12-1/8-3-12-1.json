@@ -1,0 +1,114 @@
+{
+ "id": "8-3-12-1",
+ "name": "The Night Owl Tote",
+ "type": "handbag",
+ "place": "handbag",
+ "panels": [
+  {
+   "name": "body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 11088,
+   "faces": 8536
+  },
+  {
+   "name": "handle",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2572,
+   "faces": 1932
+  },
+  {
+   "name": "charm",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1122,
+   "faces": 665
+  }
+ ],
+ "cloths": [
+  {
+   "name": "quilt",
+   "file": "8-3-12-1_quilt.png",
+   "fabric": "l",
+   "colors": [
+    [0, "quilt", "232127", "2f2d33"]
+   ]
+  },
+  {
+   "name": "leather",
+   "file": "8-3-12-1_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "28262c", "6e6b75"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-3-12-1_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "46434d", "7e7a88"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-3-12-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "732334", "b15466"]
+   ]
+  },
+  {
+   "name": "dark",
+   "file": "8-3-12-1_dark.png",
+   "fabric": "l",
+   "colors": [
+    [0, "dark", "201d21", "48454c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-3-12-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "d6bd86", "f8edcb"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-3-12-1_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "e4ab3a", "ffe494"]
+   ]
+  }
+ ]
+}

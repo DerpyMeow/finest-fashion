@@ -1,0 +1,81 @@
+{
+ "outfit": "purses",
+ "recipe": "outfits/ga1/purses.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "body",
+   "kind": "purses",
+   "part": "cachet_body",
+   "bone": "handbag"
+  },
+  {
+   "id": "strap",
+   "kind": "purses",
+   "part": "cachet_strap",
+   "bone": "handbag"
+  }
+ ],
+ "materials": {
+  "quilt": {
+   "kind": "bg_chevron",
+   "color": "#571a27",
+   "deep": "#22070d",
+   "lit": "#bd6a78",
+   "petal": "#7c3442",
+   "style": "gloss"
+  },
+  "leather": {
+   "kind": "at_cloth",
+   "color": "#5a1b28",
+   "deep": "#24080e",
+   "lit": "#a9545f",
+   "shadow": "#160408"
+  },
+  "thread": {
+   "kind": "at_cloth",
+   "color": "#8a3b49",
+   "deep": "#451721",
+   "lit": "#c87a86",
+   "shadow": "#2e0d14"
+  },
+  "wax": {
+   "kind": "at_cloth",
+   "color": "#a3182a",
+   "deep": "#480610",
+   "lit": "#ee7580",
+   "shadow": "#2d0309"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#c7a987",
+   "deep": "#80664a",
+   "lit": "#efd9c0",
+   "shadow": "#5f4a33"
+  },
+  "dark": {
+   "kind": "at_cloth",
+   "color": "#221f22",
+   "deep": "#0c0b0d",
+   "lit": "#4d4a52",
+   "shadow": "#050506"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#cda45a",
+   "deep": "#6b4a1c",
+   "lit": "#ffedbb"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "quilt": "lacquer",
+  "leather": "lacquer",
+  "thread": "satin",
+  "wax": "lacquer",
+  "lining": "silk",
+  "dark": "lacquer",
+  "gold": "metal"
+ }
+}

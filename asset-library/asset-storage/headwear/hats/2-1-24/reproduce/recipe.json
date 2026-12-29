@@ -1,0 +1,91 @@
+{
+ "outfit": "milliner",
+ "recipe": "outfits/ga1/milliner.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "cartwheel",
+   "kind": "milliner",
+   "part": "cartwheel",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "crin": {
+   "kind": "ml_crin_vine",
+   "color": "#f0e4c9",
+   "deep": "#b79f74",
+   "lit": "#fffaf0",
+   "accent": "#ffffff",
+   "petal": "#ffffff"
+  },
+  "satin": {
+   "kind": "at_cloth",
+   "color": "#e9dcc0",
+   "deep": "#a8946c",
+   "lit": "#fff9ea",
+   "shadow": "#8a7750"
+  },
+  "silk": {
+   "kind": "at_cloth",
+   "color": "#f2e8d2",
+   "deep": "#b7a47f",
+   "lit": "#fffbf0",
+   "shadow": "#9a8763"
+  },
+  "wire": {
+   "kind": "at_cloth",
+   "color": "#cdb88c",
+   "deep": "#8a7447",
+   "lit": "#f3e6c4"
+  },
+  "poppy": {
+   "kind": "at_petal",
+   "color": "#c4372f",
+   "deep": "#5e0f10",
+   "lit": "#f28a72",
+   "accent": "#7f9a4e"
+  },
+  "corn": {
+   "kind": "at_petal",
+   "color": "#5470b8",
+   "deep": "#26366f",
+   "lit": "#a9bdf0",
+   "accent": "#7f9a4e"
+  },
+  "daisy": {
+   "kind": "at_petal",
+   "color": "#f7f1e2",
+   "deep": "#c9bd9e",
+   "lit": "#ffffff",
+   "accent": "#7f9a4e"
+  },
+  "seed": {
+   "kind": "at_cloth",
+   "color": "#2c2a2a",
+   "deep": "#0f0e0e",
+   "lit": "#5c5753"
+  },
+  "gold": {
+   "kind": "at_cloth",
+   "color": "#e3b545",
+   "deep": "#9a701c",
+   "lit": "#ffe59a"
+  },
+  "wheat": {
+   "kind": "at_cloth",
+   "color": "#d8b56c",
+   "deep": "#8f6d30",
+   "lit": "#f8e3ad"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "crin": "linen",
+  "satin": "satin",
+  "silk": "silk",
+  "wire": "metal",
+  "gold": "metal"
+ }
+}

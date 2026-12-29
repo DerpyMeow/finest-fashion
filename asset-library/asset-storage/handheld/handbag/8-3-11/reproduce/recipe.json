@@ -1,0 +1,79 @@
+{
+ "outfit": "purses",
+ "recipe": "outfits/ga1/purses.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "body",
+   "kind": "purses",
+   "part": "violaine_body",
+   "bone": "handbag"
+  },
+  {
+   "id": "strap",
+   "kind": "purses",
+   "part": "violaine_strap",
+   "bone": "handbag"
+  }
+ ],
+ "materials": {
+  "quilt": {
+   "kind": "hb_quilt",
+   "style": "pebble",
+   "color": "#bdbfec",
+   "deep": "#7f80b4",
+   "lit": "#f6f5ff",
+   "petal": "#d3d4f6"
+  },
+  "leather": {
+   "kind": "at_cloth",
+   "color": "#b9bbe9",
+   "deep": "#7a7cb0",
+   "lit": "#ecedff",
+   "shadow": "#5e6090"
+  },
+  "thread": {
+   "kind": "at_cloth",
+   "color": "#cdd2f3",
+   "deep": "#8d93c2",
+   "lit": "#f6f7ff",
+   "shadow": "#6d73a0"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#8f7fb4",
+   "deep": "#544672",
+   "lit": "#c5b8e2",
+   "shadow": "#3d3256"
+  },
+  "dark": {
+   "kind": "at_cloth",
+   "color": "#221f22",
+   "deep": "#0c0b0d",
+   "lit": "#4d4a52",
+   "shadow": "#050506"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9b076",
+   "deep": "#6b5727",
+   "lit": "#fff3cb"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#9a78d6",
+   "deep": "#452c7c",
+   "lit": "#eadcff"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "quilt": "lacquer",
+  "leather": "lacquer",
+  "thread": "satin",
+  "lining": "silk",
+  "dark": "lacquer",
+  "gold": "metal"
+ }
+}

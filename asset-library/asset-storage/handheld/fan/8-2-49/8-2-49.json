@@ -1,0 +1,99 @@
+{
+ "id": "8-2-49",
+ "name": "Luna Moth Screen",
+ "type": "fan",
+ "place": "fan",
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 160,
+   "faces": 40
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8528,
+   "faces": 6352
+  }
+ ],
+ "cloths": [
+  {
+   "name": "wing",
+   "file": "8-2-49_wing.png",
+   "fabric": "t",
+   "colors": [
+    [0, "wing", "9ec890", "b8d598"]
+   ]
+  },
+  {
+   "name": "edge",
+   "file": "8-2-49_edge.png",
+   "fabric": "s",
+   "colors": [
+    [0, "edge", "744664", "b283a1"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "8-2-49_fur.png",
+   "fabric": "u",
+   "colors": [
+    [0, "fur", "e9e1d0", "fffefb"]
+   ]
+  },
+  {
+   "name": "handle",
+   "file": "8-2-49_handle.png",
+   "fabric": "l",
+   "colors": [
+    [0, "handle", "577958", "9dbf98"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-49_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "8-2-49_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4eee4", "fffffc"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-2-49_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "865680", "d7add1"]
+   ]
+  }
+ ]
+}

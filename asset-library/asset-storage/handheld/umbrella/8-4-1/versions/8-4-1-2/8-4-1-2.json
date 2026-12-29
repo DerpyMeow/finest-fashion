@@ -1,0 +1,186 @@
+{
+ "id": "8-4-1-2",
+ "name": "Ivory Lace Parasol",
+ "type": "umbrella",
+ "place": "umbrella",
+ "panels": [
+  {
+   "name": "stick",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2593,
+   "faces": 1918
+  },
+  {
+   "name": "open",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 27505,
+   "faces": 18634
+  },
+  {
+   "name": "closed",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 27505,
+   "faces": 18634
+  },
+  {
+   "name": "tie",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3678,
+   "faces": 1296
+  }
+ ],
+ "cloths": [
+  {
+   "name": "canopy",
+   "file": "8-4-1-2_canopy.png",
+   "fabric": "t",
+   "colors": [
+    [0, "canopy", "e5dfd2", "fefcf5"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "8-4-1-2_lace.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lace", "e2dfd6", "f9f8f6"]
+   ]
+  },
+  {
+   "name": "frill",
+   "file": "8-4-1-2_frill.png",
+   "fabric": ".",
+   "colors": [
+    [0, "frill", "eeeae0", "fffffd"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "8-4-1-2_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "e6dccc", "fefaef"]
+   ]
+  },
+  {
+   "name": "handle",
+   "file": "8-4-1-2_handle.png",
+   "fabric": "l",
+   "colors": [
+    [0, "handle", "d5c9ad", "f5edd9"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "8-4-1-2_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "b8b4ab", "eae7e0"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-4-1-2_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "ebddce", "fffaf1"]
+   ]
+  },
+  {
+   "name": "sprigs",
+   "file": "8-4-1-2_sprigs.png",
+   "fabric": "s",
+   "colors": [
+    [0, "sprigs", "e9d4c0", "fff6df"]
+   ]
+  },
+  {
+   "name": "beading",
+   "file": "8-4-1-2_beading.png",
+   "fabric": ".",
+   "colors": [
+    [0, "beading", "d8d4cb", "ffffff"]
+   ]
+  },
+  {
+   "name": "piping",
+   "file": "8-4-1-2_piping.png",
+   "fabric": "s",
+   "colors": [
+    [0, "piping", "dacbad", "fdf3de"]
+   ]
+  },
+  {
+   "name": "flower",
+   "file": "8-4-1-2_flower.png",
+   "fabric": "t",
+   "colors": [
+    [0, "flower", "cac3ae", "fefaf3"]
+   ]
+  },
+  {
+   "name": "shaft",
+   "file": "8-4-1-2_shaft.png",
+   "fabric": "l",
+   "colors": [
+    [0, "shaft", "d5c9ad", "f5edd9"]
+   ]
+  },
+  {
+   "name": "gilt",
+   "file": "8-4-1-2_gilt.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gilt", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "8-4-1-2_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4eee4", "fffffc"]
+   ]
+  }
+ ]
+}

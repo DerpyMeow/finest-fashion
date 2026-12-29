@@ -1,0 +1,106 @@
+{
+ "id": "8-2-44-1",
+ "name": "Masquerade Fan",
+ "type": "fan",
+ "place": "fan",
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5735,
+   "faces": 4254
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 959,
+   "faces": 570
+  }
+ ],
+ "cloths": [
+  {
+   "name": "silk",
+   "file": "8-2-44-1_silk.png",
+   "fabric": "t",
+   "colors": [
+    [0, "silk", "e6dbc6", "fefaed"]
+   ]
+  },
+  {
+   "name": "lozenge",
+   "file": "8-2-44-1_lozenge.png",
+   "fabric": "s",
+   "colors": [
+    [0, "lozenge", "852c4a", "d5b165"]
+   ]
+  },
+  {
+   "name": "mask",
+   "file": "8-2-44-1_mask.png",
+   "fabric": "s",
+   "colors": [
+    [0, "mask", "3e3747", "cdac65"]
+   ]
+  },
+  {
+   "name": "plume",
+   "file": "8-2-44-1_plume.png",
+   "fabric": "u",
+   "colors": [
+    [0, "plume", "862d4b", "b7637e"]
+   ]
+  },
+  {
+   "name": "band",
+   "file": "8-2-44-1_band.png",
+   "fabric": "s",
+   "colors": [
+    [0, "band", "73203d", "b05372"]
+   ]
+  },
+  {
+   "name": "ebony",
+   "file": "8-2-44-1_ebony.png",
+   "fabric": "l",
+   "colors": [
+    [0, "ebony", "201b1f", "554b52"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-44-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "8-2-44-1_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4eee4", "fffffc"]
+   ]
+  }
+ ]
+}

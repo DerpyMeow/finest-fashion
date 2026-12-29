@@ -1,0 +1,99 @@
+{
+ "id": "8-3-17",
+ "name": "The Sealed Letter",
+ "type": "handbag",
+ "place": "handbag",
+ "version": 1,
+ "panels": [
+  {
+   "name": "body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6704,
+   "faces": 5657
+  },
+  {
+   "name": "strap",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 18360,
+   "faces": 13770
+  }
+ ],
+ "cloths": [
+  {
+   "name": "quilt",
+   "file": "8-3-17_quilt.png",
+   "fabric": "l",
+   "colors": [
+    [0, "quilt", "581a27", "853a49"]
+   ]
+  },
+  {
+   "name": "leather",
+   "file": "8-3-17_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "551a26", "a04d59"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-3-17_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "823845", "c1737f"]
+   ]
+  },
+  {
+   "name": "wax",
+   "file": "8-3-17_wax.png",
+   "fabric": "l",
+   "colors": [
+    [0, "wax", "98192a", "e66a76"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-3-17_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "bda080", "ecd4ba"]
+   ]
+  },
+  {
+   "name": "dark",
+   "file": "8-3-17_dark.png",
+   "fabric": "l",
+   "colors": [
+    [0, "dark", "201d21", "48454c"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-3-17_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "cda45a", "f7e1ab"]
+   ]
+  }
+ ]
+}

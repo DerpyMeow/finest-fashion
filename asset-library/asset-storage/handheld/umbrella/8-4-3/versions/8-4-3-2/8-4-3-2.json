@@ -1,0 +1,170 @@
+{
+ "id": "8-4-3-2",
+ "name": "Wisteria Oiled-Paper Umbrella",
+ "type": "umbrella",
+ "place": "umbrella",
+ "panels": [
+  {
+   "name": "stick",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2777,
+   "faces": 2172
+  },
+  {
+   "name": "open",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7870,
+   "faces": 5796
+  },
+  {
+   "name": "closed",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7870,
+   "faces": 5796
+  },
+  {
+   "name": "tie",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1020,
+   "faces": 748
+  }
+ ],
+ "cloths": [
+  {
+   "name": "painting",
+   "file": "8-4-3-2_painting.png",
+   "fabric": ".",
+   "colors": [
+    [0, "painting", "ecdcbb", "f3e6c8"]
+   ]
+  },
+  {
+   "name": "paper",
+   "file": "8-4-3-2_paper.png",
+   "fabric": ".",
+   "colors": [
+    [0, "paper", "dfcca3", "f9ebcc"]
+   ]
+  },
+  {
+   "name": "binding",
+   "file": "8-4-3-2_binding.png",
+   "fabric": "l",
+   "colors": [
+    [0, "binding", "573c63", "896a96"]
+   ]
+  },
+  {
+   "name": "bamboo",
+   "file": "8-4-3-2_bamboo.png",
+   "fabric": "l",
+   "colors": [
+    [0, "bamboo", "bf9c62", "e9ce99"]
+   ]
+  },
+  {
+   "name": "lacquer",
+   "file": "8-4-3-2_lacquer.png",
+   "fabric": "l",
+   "colors": [
+    [0, "lacquer", "482b52", "866392"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-4-3-2_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "84679e", "bda4d6"]
+   ]
+  },
+  {
+   "name": "cane",
+   "file": "8-4-3-2_cane.png",
+   "fabric": ".",
+   "colors": [
+    [0, "cane", "ceb27d", "f2dfb4"]
+   ]
+  },
+  {
+   "name": "gilding",
+   "file": "8-4-3-2_gilding.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gilding", "d3ae5d", "e8cd8b"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-4-3-2_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "silkthread",
+   "file": "8-4-3-2_silkthread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "silkthread", "bf5b68", "eea3aa"]
+   ]
+  },
+  {
+   "name": "shaft",
+   "file": "8-4-3-2_shaft.png",
+   "fabric": "l",
+   "colors": [
+    [0, "shaft", "c09e65", "edd39e"]
+   ]
+  },
+  {
+   "name": "jade",
+   "file": "8-4-3-2_jade.png",
+   "fabric": "g",
+   "colors": [
+    [0, "jade", "79ac93", "c6e8d6"]
+   ]
+  }
+ ]
+}

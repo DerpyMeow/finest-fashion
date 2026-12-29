@@ -1,0 +1,99 @@
+{
+ "id": "8-3-15",
+ "name": "The Rose Palace Duet",
+ "type": "handbag",
+ "place": "handbag",
+ "version": 1,
+ "panels": [
+  {
+   "name": "body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 10104,
+   "faces": 7568
+  },
+  {
+   "name": "handle",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2366,
+   "faces": 1580
+  },
+  {
+   "name": "charm",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1660,
+   "faces": 1157
+  }
+ ],
+ "cloths": [
+  {
+   "name": "rose",
+   "file": "8-3-15_rose.png",
+   "fabric": "l",
+   "colors": [
+    [0, "rose", "e6a7ad", "fedede"]
+   ]
+  },
+  {
+   "name": "cream",
+   "file": "8-3-15_cream.png",
+   "fabric": "l",
+   "colors": [
+    [0, "cream", "e7ddc2", "fffbeb"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-3-15_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "d3c4a2", "f9efd5"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-3-15_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "cf8992", "f6c5ca"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-3-15_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "cda45a", "f7e1ab"]
+   ]
+  }
+ ]
+}

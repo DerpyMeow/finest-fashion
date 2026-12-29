@@ -1,0 +1,89 @@
+{
+ "outfit": "purses",
+ "recipe": "outfits/ga1/purses.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "body",
+   "kind": "purses",
+   "part": "amirale_body",
+   "bone": "handbag"
+  },
+  {
+   "id": "handle",
+   "kind": "purses",
+   "part": "amirale_handle",
+   "bone": "handbag"
+  },
+  {
+   "id": "charm",
+   "kind": "purses",
+   "part": "amirale_charm",
+   "bone": "handbag"
+  },
+  {
+   "id": "strap",
+   "kind": "purses",
+   "part": "amirale_strap",
+   "bone": "handbag"
+  }
+ ],
+ "materials": {
+  "navy": {
+   "kind": "bg_pebble",
+   "color": "#23304f",
+   "deep": "#0d1424",
+   "lit": "#6f83b4"
+  },
+  "smooth": {
+   "kind": "at_cloth",
+   "color": "#24324f",
+   "deep": "#0e1524",
+   "lit": "#6377a3",
+   "shadow": "#080d18"
+  },
+  "edge": {
+   "kind": "at_cloth",
+   "color": "#1a2540",
+   "deep": "#0a101e",
+   "lit": "#52648d",
+   "shadow": "#060a14"
+  },
+  "thread": {
+   "kind": "at_cloth",
+   "color": "#7f90b8",
+   "deep": "#43527a",
+   "lit": "#c3cfec",
+   "shadow": "#2f3b5b"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#a3763f",
+   "deep": "#5e3f1b",
+   "lit": "#dcb47b",
+   "shadow": "#432c10"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#b48a48",
+   "deep": "#5c3f18",
+   "lit": "#f2d698"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#d6e6ff",
+   "deep": "#7996d6",
+   "lit": "#ffffff"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "navy": "lacquer",
+  "smooth": "lacquer",
+  "edge": "lacquer",
+  "thread": "satin",
+  "lining": "silk",
+  "gold": "metal"
+ }
+}

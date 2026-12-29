@@ -1,0 +1,154 @@
+{
+ "id": "8-4-5-1",
+ "name": "Black Chantilly Parasol",
+ "type": "umbrella",
+ "place": "umbrella",
+ "panels": [
+  {
+   "name": "stick",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2188,
+   "faces": 1420
+  },
+  {
+   "name": "open",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 21664,
+   "faces": 10574
+  },
+  {
+   "name": "closed",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 21664,
+   "faces": 10574
+  },
+  {
+   "name": "tie",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 961,
+   "faces": 348
+  }
+ ],
+ "cloths": [
+  {
+   "name": "canopy",
+   "file": "8-4-5-1_canopy.png",
+   "fabric": "t",
+   "colors": [
+    [0, "canopy", "c1ab9c", "e9d8cb"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-4-5-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "b08e84", "dbbeb3"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "8-4-5-1_lace.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lace", "131216", "4d4a55"]
+   ]
+  },
+  {
+   "name": "flounce",
+   "file": "8-4-5-1_flounce.png",
+   "fabric": ".",
+   "colors": [
+    [0, "flounce", "151318", "4b4853"]
+   ]
+  },
+  {
+   "name": "cord",
+   "file": "8-4-5-1_cord.png",
+   "fabric": "s",
+   "colors": [
+    [0, "cord", "1d1a20", "55505b"]
+   ]
+  },
+  {
+   "name": "jet",
+   "file": "8-4-5-1_jet.png",
+   "fabric": "g",
+   "colors": [
+    [0, "jet", "1a1921", "78788b"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "8-4-5-1_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "201d24", "5d5766"]
+   ]
+  },
+  {
+   "name": "shaft",
+   "file": "8-4-5-1_shaft.png",
+   "fabric": "l",
+   "colors": [
+    [0, "shaft", "1d1718", "574848"]
+   ]
+  },
+  {
+   "name": "handle",
+   "file": "8-4-5-1_handle.png",
+   "fabric": "l",
+   "colors": [
+    [0, "handle", "241a1a", "715b59"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "8-4-5-1_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "b9b4aa", "ece9e1"]
+   ]
+  }
+ ]
+}

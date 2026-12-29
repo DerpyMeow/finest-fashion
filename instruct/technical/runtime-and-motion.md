@@ -21,6 +21,16 @@ Slot 18 holds a rope that belongs to neither arm. Only a recipe with bone `rope`
 * `Dress.knot` poses one point per wrist with the same steps as sleeve vertices. `Dress.rope` bends the baked unit tube between those points after both arms are done. KNOT_X, KNOT_Y and KNOT_Z must match the knot centre in `accused.wraps`. AccusedCheck fails if they drift.
 * `Wardrobe.slim` is also limited to this outfit. It moves the sprint hands to the narrow skirt and pushes hip-length hair clear of the gown in a crouch.
 
+## Cloth that follows (3.0)
+
+`Sway` is a net of sixteen places round the hem at three heights, hung from the hips. `Gait` advances it once a tick with her speed, turn, step and landing. A frame blends the last ticks, so it is smooth at any frame rate and the same for every wearer who does the same.
+
+* It only adds to the pose. While she stands still the net is empty and the gown is the approved one to the last point. Never store a resting shape in it.
+* Every layer reads the same net, so no layer comes through another. Stones, lace and bows go where their cloth goes.
+* `weight` decides the character: 0 is tulle, quick and light, 1 is velvet with a train, late and deliberate. `OUT`, `IN` and `ALONG` are the furthest a place may go. The nearer it comes, the less it gives. It never jumps there.
+* On a seat, on a horse and in water `free` is 0, because the cloth lies there. After a teleport or a change of world the net starts empty.
+* `SwayCheck` plays 30,000 random ticks for three weights and fails on a point that goes too far, a jump, two wearers who differ, or cloth that does not come to rest. After a change of the numbers also run `GaitCheck` whole.
+
 ## First-person arm
 
 `Events.arm` cancels Forge's RenderArmEvent for the wearer. `Dress.firstPerson` repeats vanilla's straight arm pose and draws the current outfit's slot 3 or 4 panels, so new outfits need no extra work. The third-person fan, sprint and rope poses do not apply. Rope wraps still show while the rope pose is active. Ribbons use a fixed screen-down pose.

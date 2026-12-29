@@ -1,0 +1,99 @@
+{
+ "id": "8-2-48",
+ "name": "Woven Ribbon Fan",
+ "type": "fan",
+ "place": "fan",
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7396,
+   "faces": 4914
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 837,
+   "faces": 454
+  }
+ ],
+ "cloths": [
+  {
+   "name": "ribbona",
+   "file": "8-2-48_ribbona.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbona", "bb7286", "ecb1bf"]
+   ]
+  },
+  {
+   "name": "ribbonb",
+   "file": "8-2-48_ribbonb.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbonb", "e6d7bc", "fef9ea"]
+   ]
+  },
+  {
+   "name": "ribbonc",
+   "file": "8-2-48_ribbonc.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbonc", "798eb1", "b9cae5"]
+   ]
+  },
+  {
+   "name": "lacebraid",
+   "file": "8-2-48_lacebraid.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lacebraid", "ebe1d0", "fffefb"]
+   ]
+  },
+  {
+   "name": "ivory",
+   "file": "8-2-48_ivory.png",
+   "fabric": "l",
+   "colors": [
+    [0, "ivory", "e7dac1", "fffae9"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-48_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "8-2-48_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4eee4", "fffffc"]
+   ]
+  }
+ ]
+}

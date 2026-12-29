@@ -4,7 +4,7 @@ import net.minecraftforge.client.event.*;
 import java.util.*;
 
 /**
- * The five handbags. No preset brings one, what is chosen survives being saved, and in every way of moving the bag stays with its wearer,
+ * The handbags: five that share a file, and those that are assets by themselves. No preset brings one, what is chosen survives being saved, and in every way of moving the bag stays with its wearer,
  * can be seen, moves without jumps, and gives way to whatever the hands really hold. A blow with it changes nothing but the picture.
  */
 public class HandbagCheck extends KneeCheck {
@@ -41,9 +41,9 @@ public class HandbagCheck extends KneeCheck {
  @Override void verify(){
   // Saving and choosing.
   for(String id:Catalog.ids())assert Purse.kind(Look.preset(id))==null&&!Look.preset(id).text().contains("handbag"):id+" brings a handbag";
-  assert Purse.KINDS.size()==5&&Catalog.OPTIONS.get("handbag").equals(List.copyOf(Purse.KINDS.keySet()));
+  assert Purse.KINDS.size()>=5&&Catalog.OPTIONS.get("handbag").equals(List.copyOf(Purse.KINDS.keySet())):"a handbag without measures, or measures without a handbag: "+Catalog.OPTIONS.get("handbag")+" "+Purse.KINDS.keySet();
   var houses=new HashSet<String>();for(var k:Purse.KINDS.values()){houses.add(k.house());assert k.ways().contains(k.usual());assert !Purse.parts(k.id()).isEmpty();int q=0;for(var x:Purse.parts(k.id())){for(float v:x.mesh.v)assert Float.isFinite(v):k.id()+" has a broken point";for(int j=3;j<x.mesh.v.length;j+=8)assert x.mesh.v[j]>=-.001&&x.mesh.v[j]<=1.001&&x.mesh.v[j+1]>=-.001&&x.mesh.v[j+1]<=1.001:k.id()+" leaves its page";double g=ArmorCheck.turned(x.mesh);assert g>.97:k.id()+" "+x.limb+" is lit from the wrong side in shader packs "+g;q+=x.mesh.index.length/4;}assert q>1500&&q<30000:k.id()+" has "+q+" quads";}
-  assert houses.size()==5;
+  assert houses.size()==Purse.KINDS.size();for(var k:Purse.KINDS.values()){int limbs=0;for(var x:Purse.parts(k.id())){assert x.limb>=0&&x.limb<4&&x.component.equals("handbag"):k.id()+" has a piece without a place";limbs|=1<<x.limb;}assert (limbs&1)!=0&&((limbs&8)!=0)==(k.eyeX()>0)&&(k.grip()==0||(limbs&2)!=0||k.id().equals("channoir")):k.id()+" is not made as it is measured";assert !k.words().isBlank()&&!k.words().contains("null");}
   for(String id:List.of("violet","rosempress"))for(var k:Purse.KINDS.values())for(int way=0;way<6;way++){
    Look l=Look.preset(id);l.edit("handbag").from=k.id();l.edit("handbag").dye.put(0,0x336699);l.edit("handbag").size=1.1f;l.carry=way;l.arm=way%3;l.strap=.7f+way*.1f;l.strike=way%2==1;
    Look m=Look.parse(l.text(),true);assert m.equals(l)&&m.carry==l.carry&&m.arm==l.arm&&Math.abs(m.strap-l.strap)<.006&&m.strike==l.strike&&m.piece("handbag").dye.equals(l.piece("handbag").dye):"lost while saving: "+l.text();

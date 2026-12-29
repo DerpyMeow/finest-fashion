@@ -1,0 +1,130 @@
+{
+ "id": "8-3-16-1",
+ "name": "The Admiral",
+ "type": "handbag",
+ "place": "handbag",
+ "panels": [
+  {
+   "name": "body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 9225,
+   "faces": 6215
+  },
+  {
+   "name": "handle",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2326,
+   "faces": 1570
+  },
+  {
+   "name": "charm",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1748,
+   "faces": 1120
+  },
+  {
+   "name": "strap",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5980,
+   "faces": 3882
+  }
+ ],
+ "cloths": [
+  {
+   "name": "navy",
+   "file": "8-3-16-1_navy.png",
+   "fabric": "l",
+   "colors": [
+    [0, "navy", "233150", "2b3a5b"]
+   ]
+  },
+  {
+   "name": "smooth",
+   "file": "8-3-16-1_smooth.png",
+   "fabric": "l",
+   "colors": [
+    [0, "smooth", "23304c", "5c6f99"]
+   ]
+  },
+  {
+   "name": "edge",
+   "file": "8-3-16-1_edge.png",
+   "fabric": "l",
+   "colors": [
+    [0, "edge", "1a243e", "4c5d84"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-3-16-1_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "7989b1", "bcc8e7"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-3-16-1_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "9b703c", "d6ad74"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-3-16-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "b48a48", "e8ca8b"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "8-3-16-1_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "cbdaf1", "fbffff"]
+   ]
+  }
+ ]
+}

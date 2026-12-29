@@ -1,30 +1,30 @@
 {
- "outfit": "umbrellas",
- "recipe": "outfits/ga1/umbrellas.json",
+ "outfit": "heirlooms",
+ "recipe": "outfits/ga1/heirlooms.json",
  "tile": 512,
  "grid": true,
  "pieces": [
   {
    "id": "stick",
-   "kind": "umbrellas",
+   "kind": "heirlooms",
    "part": "pagoda_stick",
    "bone": "umbrella"
   },
   {
    "id": "open",
-   "kind": "umbrellas",
+   "kind": "heirlooms",
    "part": "pagoda_open",
    "bone": "umbrella"
   },
   {
    "id": "closed",
-   "kind": "umbrellas",
+   "kind": "heirlooms",
    "part": "pagoda_closed",
    "bone": "umbrella"
   },
   {
    "id": "tie",
-   "kind": "umbrellas",
+   "kind": "heirlooms",
    "part": "pagoda_tie",
    "bone": "umbrella"
   }
@@ -90,6 +90,56 @@
    "color": "#7187c9",
    "deep": "#26346b",
    "lit": "#e9efff"
+  },
+  "clouds": {
+   "kind": "hl_clouds_vine",
+   "color": "#c2a05a",
+   "deep": "#77592a",
+   "lit": "#f3dfa6",
+   "accent": "#a9b8e6",
+   "petal": "#ffffff"
+  },
+  "fret": {
+   "kind": "hl_fret_vine",
+   "color": "#c9a863",
+   "deep": "#7a5c2b",
+   "lit": "#f6e2ab",
+   "accent": "#ffffff",
+   "petal": "#ffffff"
+  },
+  "seam": {
+   "kind": "at_cloth",
+   "color": "#8d9ccf",
+   "deep": "#4a578a",
+   "lit": "#cdd7f6",
+   "shadow": "#38446f"
+  },
+  "shaft": {
+   "kind": "at_cloth",
+   "color": "#3a2420",
+   "deep": "#1c0f0d",
+   "lit": "#7c564b",
+   "shadow": "#120908"
+  },
+  "rib": {
+   "kind": "at_plate",
+   "color": "#8b8f9e",
+   "deep": "#424654",
+   "lit": "#dfe3ee"
+  },
+  "enamel": {
+   "kind": "at_cloth",
+   "color": "#2f6f8c",
+   "deep": "#123548",
+   "lit": "#8ec7de",
+   "shadow": "#0b2532"
+  },
+  "tassel": {
+   "kind": "at_cloth",
+   "color": "#4a5790",
+   "deep": "#232c54",
+   "lit": "#98a5da",
+   "shadow": "#181f3d"
   }
  },
  "profiles": {},
@@ -100,6 +150,13 @@
   "band_silk": "satin",
   "cord": "satin",
   "wood": "lacquer",
-  "metal": "metal"
+  "metal": "metal",
+  "clouds": "satin",
+  "fret": "satin",
+  "seam": "satin",
+  "shaft": "lacquer",
+  "rib": "metal",
+  "enamel": "lacquer",
+  "tassel": "satin"
  }
 }

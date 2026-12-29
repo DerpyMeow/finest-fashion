@@ -1,0 +1,75 @@
+{
+ "id": "2-1-30",
+ "name": "Lace Dormeuse Cap",
+ "type": "hats",
+ "place": "headwear",
+ "version": 1,
+ "panels": [
+  {
+   "name": "dormeuse",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 23793,
+   "faces": 20257
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lawn",
+   "file": "2-1-30_lawn.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lawn", "eae4d6", "fffefc"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "2-1-30_lace.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lace", "efe8d9", "fdfbf9"]
+   ]
+  },
+  {
+   "name": "insert",
+   "file": "2-1-30_insert.png",
+   "fabric": ".",
+   "colors": [
+    [0, "insert", "d5d1c8", "ffffff"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "2-1-30_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "95acc7", "d4e3f3"]
+   ]
+  },
+  {
+   "name": "rose",
+   "file": "2-1-30_rose.png",
+   "fabric": ".",
+   "colors": [
+    [0, "rose", "97947b", "fad4d4"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "2-1-30_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "outfit": "purses",
+ "recipe": "outfits/ga1/purses.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "body",
+   "kind": "purses",
+   "part": "belrive_body",
+   "bone": "handbag"
+  },
+  {
+   "id": "handle",
+   "kind": "purses",
+   "part": "belrive_handle",
+   "bone": "handbag"
+  },
+  {
+   "id": "strap",
+   "kind": "purses",
+   "part": "belrive_strap",
+   "bone": "handbag"
+  }
+ ],
+ "materials": {
+  "quilt": {
+   "kind": "bg_diagonal",
+   "color": "#efe8d6",
+   "deep": "#b8ab8c",
+   "lit": "#ffffff",
+   "petal": "#cfc3a5"
+  },
+  "cream": {
+   "kind": "at_cloth",
+   "color": "#efe7d4",
+   "deep": "#b6a887",
+   "lit": "#fffcf3",
+   "shadow": "#97896a"
+  },
+  "navy": {
+   "kind": "at_cloth",
+   "color": "#1f3157",
+   "deep": "#0c1529",
+   "lit": "#5b75ab",
+   "shadow": "#070d1b"
+  },
+  "thread": {
+   "kind": "at_cloth",
+   "color": "#c9b98f",
+   "deep": "#8a7a52",
+   "lit": "#f3e8c8",
+   "shadow": "#685b3a"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#6f8fb5",
+   "deep": "#3d5776",
+   "lit": "#adc7e3",
+   "shadow": "#2a3e57"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#b98f45",
+   "deep": "#5e4015",
+   "lit": "#f3d796"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "quilt": "lacquer",
+  "cream": "lacquer",
+  "navy": "lacquer",
+  "thread": "satin",
+  "lining": "silk",
+  "gold": "metal"
+ }
+}

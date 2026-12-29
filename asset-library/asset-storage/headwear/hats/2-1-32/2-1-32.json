@@ -1,0 +1,75 @@
+{
+ "id": "2-1-32",
+ "name": "Grand Salon Headbow",
+ "type": "hats",
+ "place": "headwear",
+ "version": 1,
+ "panels": [
+  {
+   "name": "headbow",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 9585,
+   "faces": 7936
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "2-1-32_satin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "satin", "b75069", "ee9fae"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "2-1-32_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "dfabb4", "fddfe2"]
+   ]
+  },
+  {
+   "name": "sheer",
+   "file": "2-1-32_sheer.png",
+   "fabric": "t",
+   "colors": [
+    [0, "sheer", "e9c2c8", "feeef0"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "2-1-32_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "2-1-32_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4eee4", "fffffc"]
+   ]
+  },
+  {
+   "name": "stone",
+   "file": "2-1-32_stone.png",
+   "fabric": "g",
+   "colors": [
+    [0, "stone", "dcbdc6", "fff6f9"]
+   ]
+  }
+ ]
+}

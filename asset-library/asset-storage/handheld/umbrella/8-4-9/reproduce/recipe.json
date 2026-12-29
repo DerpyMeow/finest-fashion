@@ -1,0 +1,114 @@
+{
+ "outfit": "canopies",
+ "recipe": "outfits/ga1/canopies.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "stick",
+   "kind": "canopies",
+   "part": "papillon_stick",
+   "bone": "umbrella"
+  },
+  {
+   "id": "open",
+   "kind": "canopies",
+   "part": "papillon_open",
+   "bone": "umbrella"
+  },
+  {
+   "id": "closed",
+   "kind": "canopies",
+   "part": "papillon_closed",
+   "bone": "umbrella"
+  },
+  {
+   "id": "tie",
+   "kind": "canopies",
+   "part": "papillon_tie",
+   "bone": "umbrella"
+  }
+ ],
+ "materials": {
+  "canopy": {
+   "kind": "at_cloth",
+   "color": "#e2935a",
+   "deep": "#a4552a",
+   "lit": "#fbd3a4",
+   "shadow": "#7f3d1c"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#f0c79b",
+   "deep": "#bb8a5b",
+   "lit": "#ffe9cd",
+   "shadow": "#9b6e43"
+  },
+  "wing": {
+   "kind": "cp_wing_vine",
+   "color": "#2b1a1c",
+   "deep": "#120a0b",
+   "lit": "#8d6a5b",
+   "petal": "#fbeeda"
+  },
+  "binding": {
+   "kind": "at_cloth",
+   "color": "#2f1d1f",
+   "deep": "#130b0c",
+   "lit": "#775557",
+   "shadow": "#0b0606"
+  },
+  "wings": {
+   "kind": "cp_wings",
+   "color": "#c4572f",
+   "deep": "#2a1719",
+   "lit": "#fdf1da",
+   "accent": "#5a86b8",
+   "petal": "#f0a658"
+  },
+  "crystal": {
+   "kind": "at_gem",
+   "color": "#f1b06a",
+   "deep": "#a55a22",
+   "lit": "#fff3da"
+  },
+  "shaft": {
+   "kind": "at_cloth",
+   "color": "#38221f",
+   "deep": "#180d0b",
+   "lit": "#7d5a52",
+   "shadow": "#0f0706"
+  },
+  "handle": {
+   "kind": "at_cloth",
+   "color": "#4b2c24",
+   "deep": "#22110d",
+   "lit": "#916556",
+   "shadow": "#160a07"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#cfa65c",
+   "deep": "#7e5b28",
+   "lit": "#f8e2ad"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#c9683a",
+   "deep": "#83391b",
+   "lit": "#f1ae80",
+   "shadow": "#672a12"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "canopy": "silk",
+  "lining": "silk",
+  "binding": "satin",
+  "wings": "satin",
+  "shaft": "lacquer",
+  "handle": "lacquer",
+  "ribbon": "satin",
+  "metal": "metal"
+ }
+}

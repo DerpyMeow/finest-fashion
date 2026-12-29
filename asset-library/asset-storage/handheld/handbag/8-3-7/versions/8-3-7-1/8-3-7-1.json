@@ -1,0 +1,98 @@
+{
+ "id": "8-3-7-1",
+ "name": "The Acorn Crescent",
+ "type": "handbag",
+ "place": "handbag",
+ "panels": [
+  {
+   "name": "body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5661,
+   "faces": 4035
+  },
+  {
+   "name": "charm",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1016,
+   "faces": 672
+  },
+  {
+   "name": "strap",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 10465,
+   "faces": 8280
+  }
+ ],
+ "cloths": [
+  {
+   "name": "canvas",
+   "file": "8-3-7-1_canvas.png",
+   "fabric": ".",
+   "colors": [
+    [0, "canvas", "6b4f37", "b09268"]
+   ]
+  },
+  {
+   "name": "leather",
+   "file": "8-3-7-1_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "734629", "b27c53"]
+   ]
+  },
+  {
+   "name": "edge",
+   "file": "8-3-7-1_edge.png",
+   "fabric": "l",
+   "colors": [
+    [0, "edge", "56321c", "8d5f3b"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-3-7-1_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "cfb083", "f5dfba"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-3-7-1_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "cda45a", "f7e1ab"]
+   ]
+  }
+ ]
+}

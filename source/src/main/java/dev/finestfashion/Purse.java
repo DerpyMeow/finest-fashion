@@ -17,28 +17,44 @@ import static java.lang.Math.*;
 final class Purse {
     static final int SLOT=20;
     /** Ways to carry. The first six are the names in Look.CARRIES. In a lap and on show nobody chooses them. */
-    static final int USUAL=0,HAND=1,ELBOW=2,SHOULDER=3,CROSS=4,CLUTCH=5,LAP=6,SHOW=7;
+    static final int USUAL=0,HAND=1,ELBOW=2,SHOULDER=3,CROSS=4,CLUTCH=5,LAP=6,SHOW=7,/** On her lap while her hands do something else. */ASIDE=8;
     /**
      * wide, high, deep: size of the body. eyeX, eyeY, eyeZ: where the strap leaves it. grip: how high its own handles reach, or 0.
-     * usual: the way it is carried unless something else is chosen. ways: all of them.
+     * usual: the way it is carried unless something else is chosen. ways: all of them. charm: where its pendant hangs from.
      */
-    record Kind(String id,String house,String title,float wide,float high,float deep,float eyeX,float eyeY,float eyeZ,float grip,int usual,List<Integer> ways){
+    record Kind(String id,String house,String title,float wide,float high,float deep,float eyeX,float eyeY,float eyeZ,float grip,int usual,List<Integer> ways,float[] charm,String says){
         /** What the salon says about it. */
-        String words(){return "House of "+house+". "+switch(id){
+        String words(){return "House of "+house+". "+(says!=null?says:switch(id){
             case "chandelle"->"Diamond quilting in burgundy leather, gold chain laced with leather, and a flame between two crescents.";
             case "coquelle"->"Hand-set beads and roses on lagoon blue inside a braided border, closed with a scallop shell.";
             case "channoir"->"A great bow in black patent leather with two short handles, a slender chain and a cat that watches over it.";
             case "chenille"->"Ivory bouclé quilted into diamonds, a soft gold chain and a butterfly for a clasp.";
-            default->"A rose garden painted on blush leather, with belt, padlock, key bell and two rolled handles.";};}
+            default->"A rose garden painted on blush leather, with belt, padlock, key bell and two rolled handles.";});}
     }
     static final Map<String,Kind> KINDS=new LinkedHashMap<>();
-    private static void kind(String id,String house,String title,float w,float h,float d,float ex,float ey,float ez,float grip,int usual,Integer... ways){KINDS.put(id,new Kind(id,house,title,w,h,d,ex,ey,ez,grip,usual,List.of(ways)));}
+    private static void kind(String id,String house,String title,float w,float h,float d,float ex,float ey,float ez,float grip,int usual,Integer... ways){KINDS.put(id,new Kind(id,house,title,w,h,d,ex,ey,ez,grip,usual,List.of(ways),PENDANT,null));}
+    private static final float[] PENDANT={-.98f,.36f,-.86f};
+    /** A bag that is an asset by itself. m: the seven measures of Kind. It is only offered if the library brought it. */
+    private static void single(String id,String house,String title,float[] m,float[] charm,int usual,String says,Integer... ways){if(Catalog.OPTIONS.get("handbag").contains(id))KINDS.put(id,new Kind(id,house,title,m[0],m[1],m[2],m[3],m[4],m[5],m[6],usual,List.of(ways),charm==null?PENDANT:charm,says));}
     static{
         kind("chandelle","Chandelle","The Vesper Flap",5.7f,3.6f,1.9f,2.18f,-.10f,.24f,0,SHOULDER,SHOULDER,CROSS,HAND,ELBOW,CLUTCH);
         kind("coquelle","Coquelle","The Lagoon Flap",5.3f,3.5f,1.9f,1.98f,-.10f,.26f,0,CROSS,CROSS,SHOULDER,HAND,ELBOW,CLUTCH);
         kind("channoir","Channoir","The Minou Bow",5.9f,3.4f,1.7f,2.86f,.32f,0,1.20f,HAND,HAND,ELBOW,SHOULDER,CROSS,CLUTCH);
         kind("chenille","Chenille","The Bouclé Flap",5.4f,3.5f,2.2f,2.00f,-.10f,.28f,0,SHOULDER,SHOULDER,CROSS,HAND,ELBOW,CLUTCH);
         kind("birdkin","Hermine","The Birdkin Jardin",5.9f,4.6f,2.6f,0,0,0,2.74f,ELBOW,ELBOW,HAND);
+        // Twelve of 3.0, one for each picture its owner chose. Rings at the sides or eyelets in the flap decide where the strap leaves.
+        single("a8_3_6","Vauclair","The Polestar Velvet",new float[]{5.80f,3.40f,1.90f,2.23f,-.10f,.24f,.00f},null,SHOULDER,"Midnight velvet in padded chevrons, a heavy gold chain with a velvet shoulder strap, and a star for a clasp.",SHOULDER,CROSS,HAND,ELBOW,CLUTCH);
+        single("a8_3_7","Lunette","The Acorn Crescent",new float[]{6.20f,3.60f,1.80f,2.98f,-.24f,.00f,.00f},new float[]{-2.72f,.20f,-.22f},SHOULDER,"A crescent of coated canvas with oak leaves and acorns, closed with a zip, on a chain and a leather strap.",SHOULDER,CROSS,HAND,ELBOW);
+        single("a8_3_8","Marlowe","The Harbour Denim",new float[]{6.00f,3.20f,1.90f,2.46f,-.18f,.00f,2.55f},new float[]{-2.42f,.10f,-.30f},SHOULDER,"Indigo denim woven with tendrils and buds, a belt with a great buckle, a short handle on clips and a long strap.",SHOULDER,CROSS,HAND,ELBOW);
+        single("a8_3_9","Serenade","The Lyre Baguette",new float[]{6.00f,2.70f,1.80f,2.62f,.04f,.00f,.00f},new float[]{.00f,2.12f,-1.08f},SHOULDER,"A slender baguette in mirror-bright burgundy, with a golden lyre that carries a drop of ruby glass.",SHOULDER,HAND,ELBOW,CROSS,CLUTCH);
+        single("a8_3_10","Palatine","The Palatine Croco",new float[]{6.00f,4.60f,2.60f,.00f,.00f,.00f,2.70f},new float[]{-.93f,.36f,-.90f},ELBOW,"Fuchsia crocodile with two rolled handles, a belt with a sunburst lock, padlock, key bell and golden feet.",ELBOW,HAND);
+        single("a8_3_11","Violaine","The Lavender Matelassé",new float[]{5.90f,3.60f,1.90f,2.33f,-.10f,.24f,.00f},null,SHOULDER,"Lavender leather in puffed diamonds under a double flap, a chain laced with leather and a sprig for a clasp.",SHOULDER,CROSS,HAND,ELBOW,CLUTCH);
+        single("a8_3_12","Noctelle","The Night Owl Tote",new float[]{6.00f,4.20f,2.40f,.00f,.00f,.00f,2.72f},new float[]{-1.62f,.24f,-1.10f},ELBOW,"An open tote in black diamonds, two pairs of chain handles in great rings, and an owl that keeps watch.",ELBOW,HAND);
+        single("a8_3_13","Belrive","The Regatta",new float[]{5.40f,3.50f,1.90f,2.65f,.12f,.00f,1.16f},null,HAND,"Cream leather in slanting channels, navy piping, handle and strap, and a ship's wheel to close it.",HAND,ELBOW,SHOULDER,CROSS);
+        single("a8_3_14","Paravent","The Folding Screen",new float[]{5.70f,3.60f,2.40f,2.77f,.20f,.00f,1.24f},null,HAND,"Rose leather that folds like a screen, every edge in black, with two crossed squares set with pearls.",HAND,ELBOW,SHOULDER,CROSS);
+        single("a8_3_15","Rosepalais","The Rose Palace Duet",new float[]{6.00f,4.40f,2.60f,.00f,.00f,.00f,2.55f},new float[]{-.92f,.36f,-.88f},ELBOW,"Rose and cream leather in two tones, rolled handles, a belt with a rose window, padlock and key bell.",ELBOW,HAND);
+        single("a8_3_16","Amirale","The Admiral",new float[]{6.00f,4.20f,2.50f,2.85f,.28f,.00f,2.30f},new float[]{-1.08f,.36f,-.96f},ELBOW,"Navy pebbled leather with a compass rose, two rolled handles, a long strap and a padlock on its fob.",ELBOW,HAND,SHOULDER,CROSS);
+        single("a8_3_17","Cachet","The Sealed Letter",new float[]{6.10f,3.30f,1.70f,2.43f,-.10f,.24f,.00f},null,SHOULDER,"A burgundy envelope in glossy chevrons, sealed with red wax and a quill, on two chains with a leather rest.",SHOULDER,CROSS,HAND,ELBOW,CLUTCH);
     }
     static Kind kind(Look l){Look.Piece p=l==null?null:l.piece("handbag");return p==null||p.from==null?null:KINDS.get(p.from);}
     static int way(Look l,Kind k){return k.ways.contains(l.carry)?l.carry:k.usual;}
@@ -46,16 +62,22 @@ final class Purse {
     // ------------------------------------------------------------------ the meshes
     static final Atelier.Sheet SHEET=Atelier.sheet("wardrobe/handbags.png",Atelier.letters("handbags"));
     static final int BODY=0,HANDLE=1,CHARM=2,STRAP=3;
-    private static Map<String,List<Part>> shelf;
+    private static Map<String,List<Part>> shelf;private static final Map<String,List<Part>> alone=new HashMap<>();
+    static final List<String> LIMBS=List.of("body","handle","charm","strap");
     /** The pieces of a bag as they were made. */
     static synchronized List<Part> parts(String id){
+        if(Catalog.single(id))return alone.computeIfAbsent(id,k->{
+            var out=new ArrayList<Part>();var names=Catalog.entry(k).panels;int i=0;
+            for(Part p:Composer.whole(k)){Part q=new Part(p,p.mesh,p.cloth,true);q.component="handbag";q.limb=LIMBS.indexOf(names.get(i++).piece());out.add(q);}
+            return out;
+        });
         if(shelf==null){
             var m=new HashMap<String,List<Part>>();
             try(var in=new DataInputStream(Wardrobe.read("handbags.bin"))){
                 int format=in.readInt();in.readInt();in.readUnsignedShort();int n=in.readUnsignedShort();var names=Catalog.entry("handbags").panels;
                 for(int i=0;i<n;i++){
                     Part p=new Part(in,format==0x52573032);String[] a=names.get(i).piece().split("_");p.cloth=SHEET.solid;p.component="handbag";
-                    p.limb=List.of("body","handle","charm","strap").indexOf(a[1]);m.computeIfAbsent(a[0],k->new ArrayList<>()).add(p);
+                    p.limb=LIMBS.indexOf(a[1]);m.computeIfAbsent(a[0],k->new ArrayList<>()).add(p);
                 }
             }catch(IOException e){throw new UncheckedIOException(e);}
             shelf=m;
@@ -108,7 +130,7 @@ final class Purse {
         if(m!=SHOULDER&&m!=CROSS){
             if((!free(p,s)||shade==s)&&free(p,-s)&&fan!=-s&&shade!=-s)s=-s;
             boolean hand=free(p,s)&&!both&&fan!=s&&shade!=s;
-            if(p.riding&&hand)m=LAP;else if(!hand||p.climbing)m=ELBOW;else if((p.swimming||p.gliding)&&m!=HAND)m=HAND;
+            if(p.riding)m=hand?LAP:ASIDE;else if(!hand||p.climbing)m=ELBOW;else if((p.swimming||p.gliding)&&m!=HAND)m=HAND;
         }
         nextWay=m;nextSide=s;
     }
@@ -168,7 +190,7 @@ final class Purse {
             }
             case SHOULDER->{
                 if(busy(v,s)||p.climbing||p.swimming||p.gliding)return;
-                float[] q=beside(k,v.look,body);
+                float[] q=beside(k,v.look,body);q[1]=raised(g,v,q[1],k.high);
                 to(g,i,s*(q[0]+.35f),min(10.2f,q[1]+2.5f),-3.5f-.2f*step,1.05f,.75f,w*(p.riding?.7f:1));holds[i]=max(holds[i],w);clasps[i]=max(clasps[i],.30f*w);
             }
             case CROSS->{
@@ -193,11 +215,17 @@ final class Purse {
     private static final float LAPS=11.0f;
     /** How far the knees of the slender figure come up before her in a crouch, from 0 to 1. */
     private static float knees(Gait g){return g.sunk/2.1f*min(1,g.build.up/2);}
-    /** What a lap lies higher under several layers, and with a waist that sits higher. */
-    private static float lap(Gait g,Avatar v){return g.chair*Gait.Shape.of(v).crest+Gait.THIGH*g.build.up*max(g.chair,max(g.side,g.ride));}
+    /** What a lap lies higher under several layers and a wide skirt, and with a waist that sits higher. */
+    private static float lap(Gait g,Avatar v){return max(g.chair,.85f*max(g.side,g.ride))*(Gait.Shape.of(v).crest+puff(v))+Gait.THIGH*g.build.up*max(g.chair,max(g.side,g.ride));}
+    /** A full skirt bulges over the knees. A bag stands on the cloth, not in it. */
+    private static float puff(Avatar v){return 1.35f*ease((Contour.of(v.outfit()).radius(1.5f,11,15)-6.2f)/2.4f);}
     /** Under the arm: distance of the middle from the body, height of the upper edge, how much further out the lower edge is. */
     private static float[] beside(Kind k,Look l,Contour body){
         float top=body.shoulder(4.3f),y=max(4.4f,min(12.5f,top+6.9f*l.strap)),r=body.radius(1.55f,y,y+1.6f),low=max(r,body.radius(1.55f,y+k.high-1.4f,y+k.high));return new float[]{r+.5f*k.deep+.10f,y,low-r};
+    }
+    /** Seated, the skirt comes up round her hips, and in the water it streams along them. A bag under the arm stays above it, and in the water below a wide sleeve. */
+    private static float raised(Gait g,Avatar v,float y,float high){
+        y=mix(y,min(y,LAPS-lap(g,v)-high+1.3f),ease(min(1,g.side+g.ride+g.chair)));return max(2.6f,mix(y,max(8f,min(y,12f-high)),g.stream));
     }
     /** Before the hip: distance of the back, height of the upper edge, and where round the body, from the front. */
     private static float[] before(Kind k,Look l,Contour body){
@@ -286,16 +314,16 @@ final class Purse {
                 if(k.eyeX>0){if(own)hangingLoop(h,k,size,l.strap);else loops(h,k,size,at,radius,2);}else h.end();
             }
             case SHOULDER->{
-                float[] q=beside(k,l,body);float x=min(q[0],limit+deep*.5f),lean=limit<99?0:min(.42f,max(0,q[2])/k.high);
+                float[] q=beside(k,l,body);q[1]=raised(g,v,q[1],high);float x=min(q[0],limit+deep*.5f),lean=limit<99?0:min(.42f,max(0,q[2])/k.high);
                 torso.transformPosition(t0.set(s*x/16,q[1]/16,.35f/16)).mul(16);t1.set(down.x+s*lean+b*.35f,down.y,down.z+.45f*a+.05f*pace*(float)sin(beat+.5)).normalize();
                 orient(h,piece,t1,-s*((float)PI/2+.04f)+.35f*c,s);h.at.set(t0);shift(h,piece,s);over(h,k,size,body,s,limit,2);
             }
             case CROSS->{
-                float[] q=before(k,l,body);float r=min(q[0],limit)+deep*.5f+.05f,low=body.radius(q[2],q[1]+k.high-1,q[1]+k.high),lean=limit<99?0:min(.45f,max(0,low-q[0])/k.high),sx=s*(float)sin(q[2]),sz=-(float)cos(q[2]);
+                float[] q=before(k,l,body);q[1]=mix(q[1],min(q[1],10.4f-high),g.stream);float r=min(q[0],limit)+deep*.5f+.05f,low=body.radius(q[2],q[1]+k.high-1,q[1]+k.high),lean=limit<99?0:min(.45f,max(0,low-q[0])/k.high),sx=s*(float)sin(q[2]),sz=-(float)cos(q[2]);
                 torso.transformPosition(t0.set(sx*r/16,q[1]/16,sz*r/16)).mul(16);float beatLag=.06f*pace*(float)sin(beat+.4);t1.set(down.x+sx*(lean+max(0,.4f*b*s)),down.y,down.z+sz*(lean+max(0,.4f*beatLag-.3f*a))).normalize();
                 // Seated it stands on her lap, beyond the hands.
                 float sit=ease(min(1,g.side+g.ride+g.chair));
-                if(sit>0){t0.lerp(t3.set(s*2.6f,LAPS-Gait.Shape.of(v).crest-high,-7.1f-.5f*deep),sit);t1.lerp(t3.set(0,1,-.12f),sit).normalize();}
+                if(sit>0){t0.lerp(t3.set(s*2.6f,LAPS-Gait.Shape.of(v).crest-puff(v)-high,-7.1f-.5f*deep),sit);t1.lerp(t3.set(0,1,-.12f),sit).normalize();}
                 orient(h,piece,t1,-s*mix(q[2],.22f,sit)+.3f*c*(1-sit),s);h.at.set(t0);shift(h,piece,s);across(h,k,size,body,s,limit,l.strap);
             }
             case CLUTCH->{
@@ -305,8 +333,8 @@ final class Purse {
                 t0.add(0,-1.5f*knees(g),-1.5f*knees(g));
                 t1.set(down).normalize();orient(h,piece,t1,-s*t,s);h.turn.rotateZ(-s*.10f);h.at.set(t0);shift(h,piece,s);h.end();
             }
-            case LAP->{
-                t1.set(0,1,-.10f).normalize();orient(h,piece,t1,-s*.16f,s);h.at.set(s*1.3f,LAPS-lap(g,v)-high,-5.7f);shift(h,piece,s);
+            case LAP,ASIDE->{
+                boolean aside=m==ASIDE;t1.set(0,1,-.10f).normalize();orient(h,piece,t1,-s*(aside?.30f:.16f),s);h.at.set(s*(aside?2.9f:1.3f),LAPS-lap(g,v)-high,aside?-7.1f-.4f*deep:-5.7f);shift(h,piece,s);
                 if(k.eyeX>0){
                     // The strap has sunk behind the bag.
                     h.turn.transform(face.set(0,0,-1));h.begin();
@@ -393,7 +421,7 @@ final class Purse {
             if(p.limb==STRAP&&!h.strap)continue;
             Mesh m=p.limb==STRAP?cut.computeIfAbsent(p,w->trim(w.mesh,measured/16)):p.mesh;if(m.index.length==0)continue;
             Matrix4f to=mat;Matrix3f tn=nm;
-            if(p.limb==CHARM){float t=max(-.10f,min(.5f,-.9f*d+.5f*abs(b)));to=new Matrix4f(mat).translate(-.98f/16,.36f/16,-.86f/16).rotateX(-t).rotateZ(.6f*b).translate(.98f/16,-.36f/16,.86f/16);tn=new Matrix3f(nm).rotateX(-t).rotateZ(.6f*b);}
+            if(p.limb==CHARM){float t=max(-.10f,min(.5f,-.9f*d+.5f*abs(b)));float[] o=k.charm;to=new Matrix4f(mat).translate(o[0]/16,o[1]/16,o[2]/16).rotateX(-t).rotateZ(.6f*b).translate(-o[0]/16,-o[1]/16,-o[2]/16);tn=new Matrix3f(nm).rotateX(-t).rotateZ(.6f*b);}
             var out=buffers.m_6299_(p.cloth);Matrix4f f=to;Matrix3f fn=tn;boolean strap=p.limb==STRAP;Matrix4f world=strap?new Matrix4f(base):null;Matrix3f wn=strap?new Matrix3f(normal):null;
             if(out instanceof Loom.Strand s){
                 s.slot(SLOT);var bolt=s.reserve(m,light,0);

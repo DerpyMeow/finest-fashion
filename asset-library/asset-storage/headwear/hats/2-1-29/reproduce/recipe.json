@@ -1,0 +1,61 @@
+{
+ "outfit": "milliner",
+ "recipe": "outfits/ga1/milliner.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "attifet",
+   "kind": "milliner",
+   "part": "attifet",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "velvet": {
+   "kind": "at_cloth",
+   "color": "#5a1730",
+   "deep": "#270813",
+   "lit": "#97415d",
+   "shadow": "#180409"
+  },
+  "silk": {
+   "kind": "at_cloth",
+   "color": "#c9a27e",
+   "deep": "#7f5c3d",
+   "lit": "#f1d8b8",
+   "shadow": "#61432a"
+  },
+  "lace": {
+   "kind": "cp_edging_vine",
+   "color": "#f5ecda",
+   "deep": "#c3b494",
+   "lit": "#ffffff",
+   "accent": "#ffffff",
+   "petal": "#ffffff"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  },
+  "stone": {
+   "kind": "at_gem",
+   "color": "#a0203c",
+   "deep": "#440a16",
+   "lit": "#ffc6d0"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "velvet": "velvet",
+  "silk": "silk",
+  "lace": "linen",
+  "gold": "metal"
+ }
+}

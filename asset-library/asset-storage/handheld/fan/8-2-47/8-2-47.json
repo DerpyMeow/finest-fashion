@@ -1,0 +1,99 @@
+{
+ "id": "8-2-47",
+ "name": "Conservatory Fern Fan",
+ "type": "fan",
+ "place": "fan",
+ "version": 1,
+ "panels": [
+  {
+   "name": "fan",
+   "bone": "fan",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8086,
+   "faces": 3822
+  },
+  {
+   "name": "handle",
+   "bone": "handle",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 989,
+   "faces": 529
+  }
+ ],
+ "cloths": [
+  {
+   "name": "fern",
+   "file": "8-2-47_fern.png",
+   "fabric": "t",
+   "colors": [
+    [0, "fern", "4b7747", "abcc90"]
+   ]
+  },
+  {
+   "name": "frond",
+   "file": "8-2-47_frond.png",
+   "fabric": "t",
+   "colors": [
+    [0, "frond", "789d5c", "c4dda4"]
+   ]
+  },
+  {
+   "name": "orchid",
+   "file": "8-2-47_orchid.png",
+   "fabric": "t",
+   "colors": [
+    [0, "orchid", "8d997c", "f9e3f3"]
+   ]
+  },
+  {
+   "name": "lip",
+   "file": "8-2-47_lip.png",
+   "fabric": "v",
+   "colors": [
+    [0, "lip", "7a7d63", "d099af"]
+   ]
+  },
+  {
+   "name": "stem",
+   "file": "8-2-47_stem.png",
+   "fabric": "l",
+   "colors": [
+    [0, "stem", "655531", "a18e5a"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-2-47_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c9a55a", "ecd69a"]
+   ]
+  },
+  {
+   "name": "dew",
+   "file": "8-2-47_dew.png",
+   "fabric": "g",
+   "colors": [
+    [0, "dew", "a1d5c5", "eafff9"]
+   ]
+  }
+ ]
+}

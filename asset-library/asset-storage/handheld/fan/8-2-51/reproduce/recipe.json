@@ -1,0 +1,65 @@
+{
+ "outfit": "zephyrs",
+ "recipe": "outfits/ga1/zephyrs.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "zephyrs",
+   "part": "lacquer_fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "zephyrs",
+   "part": "lacquer_handle",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "picture": {
+   "kind": "zp_lacquer",
+   "color": "#231614",
+   "deep": "#0c0606",
+   "lit": "#fbe6ae",
+   "accent": "#cfa24e",
+   "petal": "#6e3a1c"
+  },
+  "lacquer": {
+   "kind": "at_cloth",
+   "color": "#2a1512",
+   "deep": "#110706",
+   "lit": "#70473d",
+   "shadow": "#080303"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "coral": {
+   "kind": "at_cloth",
+   "color": "#c2452f",
+   "deep": "#6b1c10",
+   "lit": "#ee9379",
+   "shadow": "#4c1209"
+  },
+  "cord": {
+   "kind": "at_cloth",
+   "color": "#b23a2c",
+   "deep": "#631a11",
+   "lit": "#e07c69",
+   "shadow": "#47110a"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "picture": "lacquer",
+  "lacquer": "lacquer",
+  "coral": "lacquer",
+  "cord": "satin",
+  "gold": "metal"
+ }
+}

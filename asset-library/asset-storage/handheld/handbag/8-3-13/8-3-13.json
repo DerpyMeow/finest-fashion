@@ -1,0 +1,107 @@
+{
+ "id": "8-3-13",
+ "name": "The Regatta",
+ "type": "handbag",
+ "place": "handbag",
+ "version": 1,
+ "panels": [
+  {
+   "name": "body",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 9211,
+   "faces": 7655
+  },
+  {
+   "name": "handle",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1454,
+   "faces": 1026
+  },
+  {
+   "name": "strap",
+   "bone": "handbag",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5980,
+   "faces": 3882
+  }
+ ],
+ "cloths": [
+  {
+   "name": "quilt",
+   "file": "8-3-13_quilt.png",
+   "fabric": "l",
+   "colors": [
+    [0, "quilt", "efe8d7", "fffff8"]
+   ]
+  },
+  {
+   "name": "cream",
+   "file": "8-3-13_cream.png",
+   "fabric": "l",
+   "colors": [
+    [0, "cream", "e6ddc9", "fefcf1"]
+   ]
+  },
+  {
+   "name": "navy",
+   "file": "8-3-13_navy.png",
+   "fabric": "l",
+   "colors": [
+    [0, "navy", "1f3054", "546da2"]
+   ]
+  },
+  {
+   "name": "thread",
+   "file": "8-3-13_thread.png",
+   "fabric": "s",
+   "colors": [
+    [0, "thread", "c1b188", "efe4c2"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-3-13_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "6a89ad", "a6c1df"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "8-3-13_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "b98f45", "eacb89"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "outfit": "purses",
+ "recipe": "outfits/ga1/purses.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "body",
+   "kind": "purses",
+   "part": "paravent_body",
+   "bone": "handbag"
+  },
+  {
+   "id": "handle",
+   "kind": "purses",
+   "part": "paravent_handle",
+   "bone": "handbag"
+  },
+  {
+   "id": "strap",
+   "kind": "purses",
+   "part": "paravent_strap",
+   "bone": "handbag"
+  }
+ ],
+ "materials": {
+  "leather": {
+   "kind": "at_cloth",
+   "color": "#d9a3a6",
+   "deep": "#956468",
+   "lit": "#fbdcdb",
+   "shadow": "#754a4e"
+  },
+  "edge": {
+   "kind": "at_cloth",
+   "color": "#241d20",
+   "deep": "#0d0a0c",
+   "lit": "#6a5c62",
+   "shadow": "#070506"
+  },
+  "thread": {
+   "kind": "at_cloth",
+   "color": "#f0c8c8",
+   "deep": "#b07f82",
+   "lit": "#ffeceb",
+   "shadow": "#8c6164"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#b57a4c",
+   "deep": "#6e4526",
+   "lit": "#e4b189",
+   "shadow": "#503018"
+  },
+  "dark": {
+   "kind": "at_cloth",
+   "color": "#7f5054",
+   "deep": "#452a2d",
+   "lit": "#b18084",
+   "shadow": "#2f1b1d"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#cda45a",
+   "deep": "#6b4a1c",
+   "lit": "#ffedbb"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f8f0ea"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "leather": "lacquer",
+  "edge": "lacquer",
+  "thread": "satin",
+  "lining": "silk",
+  "dark": "lacquer",
+  "gold": "metal"
+ }
+}

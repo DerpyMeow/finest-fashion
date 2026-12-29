@@ -6,7 +6,9 @@ The game runs in a temporary folder with a world of its own and a hidden window.
 --spikes tells what the drawing thread did during slow frames. The times themselves come from runs without it.
 --mods copies the other mods of an installed game beside the JAR, --shader one of its shader packs, so its owner's setup can be measured.
 Steps of a plan: camera N, bare, wear LOOK, watch NAME SECONDS, cycle ROUNDS MS, state NAME, crowd N, clear, salon, choose ROUNDS MS, mixed MS, portraits, leave, reload, quit,
-visit (every page of the salon and its controls), press COUNT SEED (controls of the salon by chance), size W H.
+visit (every page of the salon and its controls), press COUNT SEED (controls of the salon by chance), size W H,
+orbit YAW PITCH FAR HIGH (a camera that goes along beside the player), keys forward sprint ... (held until the next line), spin DEGREES MS, reel NAME COUNT MS (pictures in a row, kept with --shots FOLDER),
+command ANYTHING (a command of the game). LOOK is a preset or a look as it is saved, in one line.
 """
 from pathlib import Path
 import argparse,shutil,subprocess,sys,tempfile,time,zipfile
@@ -55,7 +57,7 @@ def helper(work):
         z.writestr('META-INF/mods.toml','modLoader="javafml"\nloaderVersion="[47,)"\nlicense="none"\n[[mods]]\nmodId="finest_stress"\nversion="1"\ndisplayName="Stress"\n');z.writestr('pack.mcmeta','{"pack":{"pack_format":15,"description":"stress"}}')
     return jar
 def main():
-    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('--jar',type=Path,default=root/'latest-jar/Finest-Fashion.jar');p.add_argument('--plan',default='short');p.add_argument('--spikes',action='store_true');p.add_argument('--jvm',default='',help='more switches for Java, for example -XX:+PrintCompilation');p.add_argument('--log',type=Path,help='keeps everything the game wrote');p.add_argument('--looks',type=int,default=40,help='mixed looks');p.add_argument('--mods',type=Path);p.add_argument('--shader');p.add_argument('-o','--output',type=Path);o=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('--jar',type=Path,default=root/'latest-jar/Finest-Fashion.jar');p.add_argument('--plan',default='short');p.add_argument('--looks-of',type=Path,help='takes the mixed looks from this JAR, so that two versions wear the same');p.add_argument('--shots',type=Path,help='keeps the pictures of reel here');p.add_argument('--spikes',action='store_true');p.add_argument('--jvm',default='',help='more switches for Java, for example -XX:+PrintCompilation');p.add_argument('--log',type=Path,help='keeps everything the game wrote');p.add_argument('--looks',type=int,default=40,help='mixed looks');p.add_argument('--mods',type=Path);p.add_argument('--shader');p.add_argument('-o','--output',type=Path);o=p.parse_args()
     import compat
     plan={'short':SHORT,'long':LONG}.get(o.plan) or Path(o.plan).read_text(encoding='utf8')
     with zipfile.ZipFile(o.jar) as z:ids=[l.split('|')[0].split()[0] for l in z.read('assets/finest_fashion/wardrobe/presets.txt').decode().splitlines() if l.strip() and l[0]!='#'] if 'assets/finest_fashion/wardrobe/presets.txt' in z.namelist() else []
@@ -63,7 +65,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='stress',ignore_cleanup_errors=True) as t:
         work=Path(t);jar=helper(work);make=subprocess.Popen
         def ready(cmd,cwd,**k):
-            (cwd/'plan.txt').write_text(plan,encoding='utf8');(cwd/'presets.txt').write_text(' '.join(ids));(cwd/'looks.txt').write_text('\n'.join(compat.texts(o.jar.resolve(),o.looks,7).values()),encoding='utf8')
+            (cwd/'plan.txt').write_text(plan,encoding='utf8');(cwd/'presets.txt').write_text(' '.join(ids));(cwd/'looks.txt').write_text('\n'.join(compat.texts((o.looks_of or o.jar).resolve(),o.looks,7).values()),encoding='utf8')
             if o.mods:
                 for f in o.mods.glob('*.jar'):
                     if 'finest' not in f.name.lower():shutil.copy(f,cwd/'mods')
@@ -80,6 +82,7 @@ def main():
             if run.poll() is None:run.kill();run.wait()
         log=(game/'log.txt').read_text(errors='replace');rows=[l[l.index('STRESS ')+7:] for l in log.splitlines() if 'STRESS ' in l];crash=[f.read_text(errors='replace')[:6000] for f in [*game.glob('crash-reports/*'),*game.glob('hs_err*')]]
         text='\n'.join(rows)+f'\nended={run.returncode} seconds={time.time()-begin:.0f}\n'+'\n'.join(crash)
+        if o.shots and (game/'shots').is_dir():o.shots.mkdir(parents=True,exist_ok=True);[shutil.copy(f,o.shots) for f in (game/'shots').glob('*.rgba')]
         if o.output:o.output.write_text(text,encoding='utf8')
         if o.log:o.log.write_text(log,encoding='utf8')
         print(text)

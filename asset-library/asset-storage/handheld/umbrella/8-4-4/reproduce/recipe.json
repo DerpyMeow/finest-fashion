@@ -1,0 +1,118 @@
+{
+ "outfit": "canopies",
+ "recipe": "outfits/ga1/canopies.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "stick",
+   "kind": "canopies",
+   "part": "rosearbour_stick",
+   "bone": "umbrella"
+  },
+  {
+   "id": "open",
+   "kind": "canopies",
+   "part": "rosearbour_open",
+   "bone": "umbrella"
+  },
+  {
+   "id": "closed",
+   "kind": "canopies",
+   "part": "rosearbour_closed",
+   "bone": "umbrella"
+  },
+  {
+   "id": "tie",
+   "kind": "canopies",
+   "part": "rosearbour_tie",
+   "bone": "umbrella"
+  }
+ ],
+ "materials": {
+  "canopy": {
+   "kind": "at_cloth",
+   "color": "#f3e4dc",
+   "deep": "#c9a99e",
+   "lit": "#fffaf5",
+   "shadow": "#ad8c82"
+  },
+  "lining": {
+   "kind": "at_cloth",
+   "color": "#dfb3b4",
+   "deep": "#a87b80",
+   "lit": "#f7dcda",
+   "shadow": "#8c6268"
+  },
+  "sprigs": {
+   "kind": "cp_sprigs_vine",
+   "color": "#7f9468",
+   "deep": "#47573a",
+   "lit": "#dfe7c4",
+   "petal": "#cf7f8a"
+  },
+  "frill": {
+   "kind": "at_cloth",
+   "color": "#ecc7c4",
+   "deep": "#b98a8b",
+   "lit": "#fdeae6",
+   "shadow": "#9b6f72"
+  },
+  "piping": {
+   "kind": "at_cloth",
+   "color": "#a9b58d",
+   "deep": "#6b774f",
+   "lit": "#dce5c6",
+   "shadow": "#525d3b"
+  },
+  "petal": {
+   "kind": "at_petal",
+   "color": "#d9737f",
+   "deep": "#8e2f40",
+   "lit": "#f8cfd0",
+   "accent": "#6f8a55"
+  },
+  "bead": {
+   "kind": "pearl",
+   "color": "#f7efe2"
+  },
+  "shaft": {
+   "kind": "at_cloth",
+   "color": "#efe7da",
+   "deep": "#b7a893",
+   "lit": "#fffdf7",
+   "shadow": "#9b8c78"
+  },
+  "porcelain": {
+   "kind": "at_cloth",
+   "color": "#f7f1ea",
+   "deep": "#c6b8ac",
+   "lit": "#ffffff",
+   "shadow": "#ab9d92"
+  },
+  "metal": {
+   "kind": "at_plate",
+   "color": "#cda76a",
+   "deep": "#7d5c2f",
+   "lit": "#f6e2b5"
+  },
+  "ribbon": {
+   "kind": "at_cloth",
+   "color": "#cd8089",
+   "deep": "#8c454f",
+   "lit": "#f0bcc0",
+   "shadow": "#6f323c"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "canopy": "silk",
+  "lining": "silk",
+  "frill": "silk",
+  "piping": "satin",
+  "shaft": "lacquer",
+  "porcelain": "lacquer",
+  "ribbon": "satin",
+  "metal": "metal"
+ }
+}

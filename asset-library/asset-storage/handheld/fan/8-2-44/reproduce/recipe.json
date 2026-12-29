@@ -1,0 +1,83 @@
+{
+ "outfit": "zephyrs",
+ "recipe": "outfits/ga1/zephyrs.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fan",
+   "kind": "zephyrs",
+   "part": "masquerade_fan",
+   "bone": "fan"
+  },
+  {
+   "id": "handle",
+   "kind": "zephyrs",
+   "part": "masquerade_handle",
+   "bone": "handle"
+  }
+ ],
+ "materials": {
+  "silk": {
+   "kind": "at_cloth",
+   "color": "#efe4cf",
+   "deep": "#b9a98a",
+   "lit": "#fffaf0",
+   "shadow": "#9a8a6c"
+  },
+  "lozenge": {
+   "kind": "zp_lozenge_vine",
+   "color": "#7a2140",
+   "deep": "#3c0c1d",
+   "lit": "#b75a78",
+   "accent": "#d8b566",
+   "petal": "#000000"
+  },
+  "mask": {
+   "kind": "zp_mask_vine",
+   "color": "#2b2533",
+   "deep": "#100d15",
+   "lit": "#6d6480",
+   "accent": "#dcb968",
+   "petal": "#000000"
+  },
+  "plume": {
+   "kind": "at_feather_vine",
+   "color": "#8a2a4b",
+   "deep": "#46101f",
+   "lit": "#d98aa2"
+  },
+  "band": {
+   "kind": "at_cloth",
+   "color": "#7a2140",
+   "deep": "#3c0c1d",
+   "lit": "#b75a78",
+   "shadow": "#2a0713"
+  },
+  "ebony": {
+   "kind": "at_cloth",
+   "color": "#211b20",
+   "deep": "#0d0a0c",
+   "lit": "#5c5158",
+   "shadow": "#070506"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#c9a55a",
+   "deep": "#7a5a26",
+   "lit": "#f3dfa6"
+  },
+  "pearl": {
+   "kind": "pearl",
+   "color": "#f4eee4"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "silk": "silk",
+  "plume": "fur",
+  "band": "satin",
+  "ebony": "lacquer",
+  "gold": "metal"
+ }
+}

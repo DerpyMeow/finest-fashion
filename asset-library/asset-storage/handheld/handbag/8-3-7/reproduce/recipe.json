@@ -1,0 +1,70 @@
+{
+ "outfit": "purses",
+ "recipe": "outfits/ga1/purses.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "body",
+   "kind": "purses",
+   "part": "lunette_body",
+   "bone": "handbag"
+  },
+  {
+   "id": "charm",
+   "kind": "purses",
+   "part": "lunette_charm",
+   "bone": "handbag"
+  },
+  {
+   "id": "strap",
+   "kind": "purses",
+   "part": "lunette_strap",
+   "bone": "handbag"
+  }
+ ],
+ "materials": {
+  "canvas": {
+   "kind": "bg_canvas",
+   "color": "#6d5138",
+   "deep": "#3a2817",
+   "lit": "#a98a66",
+   "accent": "#b7986d"
+  },
+  "leather": {
+   "kind": "at_cloth",
+   "color": "#7a4a2b",
+   "deep": "#3f2312",
+   "lit": "#b98258",
+   "shadow": "#2b170b"
+  },
+  "edge": {
+   "kind": "at_cloth",
+   "color": "#5a341d",
+   "deep": "#2e190c",
+   "lit": "#94653f",
+   "shadow": "#1e1007"
+  },
+  "thread": {
+   "kind": "at_cloth",
+   "color": "#d9b98a",
+   "deep": "#94744a",
+   "lit": "#f7e3c0",
+   "shadow": "#6f5633"
+  },
+  "gold": {
+   "kind": "at_plate",
+   "color": "#cda45a",
+   "deep": "#6b4a1c",
+   "lit": "#ffedbb"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "canvas": "linen",
+  "leather": "lacquer",
+  "edge": "lacquer",
+  "thread": "satin",
+  "gold": "metal"
+ }
+}

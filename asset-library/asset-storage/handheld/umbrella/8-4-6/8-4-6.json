@@ -1,0 +1,171 @@
+{
+ "id": "8-4-6",
+ "name": "Swan Lake Parasol",
+ "type": "umbrella",
+ "place": "umbrella",
+ "version": 1,
+ "panels": [
+  {
+   "name": "stick",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2705,
+   "faces": 1685
+  },
+  {
+   "name": "open",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 41144,
+   "faces": 17250
+  },
+  {
+   "name": "closed",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 41144,
+   "faces": 17250
+  },
+  {
+   "name": "tie",
+   "bone": "umbrella",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 961,
+   "faces": 348
+  }
+ ],
+ "cloths": [
+  {
+   "name": "canopy",
+   "file": "8-4-6_canopy.png",
+   "fabric": "t",
+   "colors": [
+    [0, "canopy", "e4e9ef", "feffff"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "8-4-6_lining.png",
+   "fabric": "t",
+   "colors": [
+    [0, "lining", "c1cede", "ebf3fb"]
+   ]
+  },
+  {
+   "name": "beading",
+   "file": "8-4-6_beading.png",
+   "fabric": "p",
+   "colors": [
+    [0, "beading", "cdcac4", "ffffff"]
+   ]
+  },
+  {
+   "name": "feather",
+   "file": "8-4-6_feather.png",
+   "fabric": "u",
+   "colors": [
+    [0, "feather", "eff0f0", "fdfcfa"]
+   ]
+  },
+  {
+   "name": "cord",
+   "file": "8-4-6_cord.png",
+   "fabric": "s",
+   "colors": [
+    [0, "cord", "d7dde4", "fcfdfe"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "8-4-6_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "f4f1ec", "ffffff"]
+   ]
+  },
+  {
+   "name": "shaft",
+   "file": "8-4-6_shaft.png",
+   "fabric": "l",
+   "colors": [
+    [0, "shaft", "dfe4e8", "fefeff"]
+   ]
+  },
+  {
+   "name": "handle",
+   "file": "8-4-6_handle.png",
+   "fabric": "l",
+   "colors": [
+    [0, "handle", "edeeed", "ffffff"]
+   ]
+  },
+  {
+   "name": "beak",
+   "file": "8-4-6_beak.png",
+   "fabric": "l",
+   "colors": [
+    [0, "beak", "ce9a49", "f5d393"]
+   ]
+  },
+  {
+   "name": "jet",
+   "file": "8-4-6_jet.png",
+   "fabric": "g",
+   "colors": [
+    [0, "jet", "212128", "878798"]
+   ]
+  },
+  {
+   "name": "metal",
+   "file": "8-4-6_metal.png",
+   "fabric": "m",
+   "colors": [
+    [0, "metal", "c3c7cd", "f5f6f7"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "8-4-6_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "b4c5da", "e5effa"]
+   ]
+  }
+ ]
+}

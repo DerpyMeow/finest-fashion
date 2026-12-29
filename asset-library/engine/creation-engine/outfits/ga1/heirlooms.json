@@ -1,0 +1,436 @@
+{
+ "id": "heirlooms",
+ "recipe": "outfits/ga1/heirlooms.json",
+ "assets": {
+  "parasol": {
+   "type": "8-4",
+   "name": "Ivory Lace Parasol",
+   "pieces": [
+    {
+     "id": "stick",
+     "kind": "heirlooms",
+     "part": "parasol_stick",
+     "bone": "umbrella"
+    },
+    {
+     "id": "open",
+     "kind": "heirlooms",
+     "part": "parasol_open",
+     "bone": "umbrella"
+    },
+    {
+     "id": "closed",
+     "kind": "heirlooms",
+     "part": "parasol_closed",
+     "bone": "umbrella"
+    },
+    {
+     "id": "tie",
+     "kind": "heirlooms",
+     "part": "parasol_tie",
+     "bone": "umbrella"
+    }
+   ],
+   "materials": {
+    "canopy": {
+     "kind": "at_cloth",
+     "color": "#eee8db",
+     "deep": "#b9ae9a",
+     "lit": "#fffdf6",
+     "shadow": "#a0947e"
+    },
+    "lace": {
+     "kind": "nd_lace_vine",
+     "color": "#f8f4ea",
+     "deep": "#cfc6b4",
+     "lit": "#ffffff",
+     "style": "point"
+    },
+    "frill": {
+     "kind": "at_cloth",
+     "color": "#f8f4ea",
+     "deep": "#c4bba8",
+     "lit": "#ffffff",
+     "shadow": "#aea48f"
+    },
+    "ribbon": {
+     "kind": "at_cloth",
+     "color": "#efe6d6",
+     "deep": "#b5a78f",
+     "lit": "#fffaf0",
+     "shadow": "#9c8e76"
+    },
+    "handle": {
+     "kind": "at_cloth",
+     "color": "#ddd2b7",
+     "deep": "#a5946f",
+     "lit": "#f6efdc",
+     "shadow": "#8b7a57"
+    },
+    "metal": {
+     "kind": "at_plate",
+     "color": "#b8b4ab",
+     "deep": "#6a665e",
+     "lit": "#f4f1ea"
+    },
+    "lining": {
+     "kind": "at_cloth",
+     "color": "#f3e6d8",
+     "deep": "#c3ac94",
+     "lit": "#fffaf2",
+     "shadow": "#a8917a"
+    },
+    "sprigs": {
+     "kind": "cp_sprigs_vine",
+     "color": "#d9c7a0",
+     "deep": "#a48d5f",
+     "lit": "#fff6df",
+     "accent": "#c9b48a",
+     "petal": "#f4dcd6"
+    },
+    "beading": {
+     "kind": "cp_beading_vine",
+     "color": "#fbf6ea",
+     "deep": "#cfc3ab",
+     "lit": "#ffffff",
+     "accent": "#dccbb2",
+     "petal": "#dccbb2"
+    },
+    "piping": {
+     "kind": "at_cloth",
+     "color": "#e2d3b6",
+     "deep": "#a8966f",
+     "lit": "#fff6e2",
+     "shadow": "#8b7a57"
+    },
+    "flower": {
+     "kind": "at_petal",
+     "color": "#f7e9e0",
+     "deep": "#c9a698",
+     "lit": "#fffdf8",
+     "accent": "#c3cbb0"
+    },
+    "shaft": {
+     "kind": "at_cloth",
+     "color": "#ddd2b7",
+     "deep": "#a5946f",
+     "lit": "#f6efdc",
+     "shadow": "#8b7a57"
+    },
+    "gilt": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "pearl": {
+     "kind": "pearl",
+     "color": "#f4eee4"
+    }
+   },
+   "surfaces": {
+    "canopy": "silk",
+    "ribbon": "satin",
+    "handle": "lacquer",
+    "metal": "metal",
+    "frill": "linen",
+    "lining": "silk",
+    "sprigs": "satin",
+    "beading": "linen",
+    "piping": "satin",
+    "flower": "silk",
+    "shaft": "lacquer",
+    "gilt": "metal"
+   }
+  },
+  "pagoda": {
+   "type": "8-4",
+   "name": "Midnight Pagoda Umbrella",
+   "pieces": [
+    {
+     "id": "stick",
+     "kind": "heirlooms",
+     "part": "pagoda_stick",
+     "bone": "umbrella"
+    },
+    {
+     "id": "open",
+     "kind": "heirlooms",
+     "part": "pagoda_open",
+     "bone": "umbrella"
+    },
+    {
+     "id": "closed",
+     "kind": "heirlooms",
+     "part": "pagoda_closed",
+     "bone": "umbrella"
+    },
+    {
+     "id": "tie",
+     "kind": "heirlooms",
+     "part": "pagoda_tie",
+     "bone": "umbrella"
+    }
+   ],
+   "materials": {
+    "silk": {
+     "kind": "at_cloth",
+     "color": "#2c3350",
+     "deep": "#12162a",
+     "lit": "#6a7499",
+     "shadow": "#0a0d1b"
+    },
+    "inner": {
+     "kind": "at_cloth",
+     "color": "#5c4a66",
+     "deep": "#33273b",
+     "lit": "#94809f",
+     "shadow": "#221927"
+    },
+    "band": {
+     "kind": "um_umbrella_band",
+     "color": "#20253d",
+     "deep": "#0f1222",
+     "lit": "#fbeec4",
+     "accent": "#8a6a30",
+     "petal": "#d2ad62"
+    },
+    "band_silk": {
+     "kind": "at_cloth",
+     "color": "#3a4266",
+     "deep": "#1a1f36",
+     "lit": "#7c86ad",
+     "shadow": "#10142a"
+    },
+    "cord": {
+     "kind": "at_cloth",
+     "color": "#c5a25c",
+     "deep": "#7f6330",
+     "lit": "#efdba6",
+     "shadow": "#604a22"
+    },
+    "metal": {
+     "kind": "at_plate",
+     "color": "#c2a05a",
+     "deep": "#725525",
+     "lit": "#f0dba2"
+    },
+    "wood": {
+     "kind": "at_cloth",
+     "color": "#33201c",
+     "deep": "#170d0b",
+     "lit": "#775248",
+     "shadow": "#0e0706"
+    },
+    "bead": {
+     "kind": "at_gem",
+     "color": "#28304f",
+     "deep": "#0b0e1d",
+     "lit": "#c3cdf2"
+    },
+    "stone": {
+     "kind": "at_gem",
+     "color": "#7187c9",
+     "deep": "#26346b",
+     "lit": "#e9efff"
+    },
+    "clouds": {
+     "kind": "hl_clouds_vine",
+     "color": "#c2a05a",
+     "deep": "#77592a",
+     "lit": "#f3dfa6",
+     "accent": "#a9b8e6",
+     "petal": "#ffffff"
+    },
+    "fret": {
+     "kind": "hl_fret_vine",
+     "color": "#c9a863",
+     "deep": "#7a5c2b",
+     "lit": "#f6e2ab",
+     "accent": "#ffffff",
+     "petal": "#ffffff"
+    },
+    "seam": {
+     "kind": "at_cloth",
+     "color": "#8d9ccf",
+     "deep": "#4a578a",
+     "lit": "#cdd7f6",
+     "shadow": "#38446f"
+    },
+    "shaft": {
+     "kind": "at_cloth",
+     "color": "#3a2420",
+     "deep": "#1c0f0d",
+     "lit": "#7c564b",
+     "shadow": "#120908"
+    },
+    "rib": {
+     "kind": "at_plate",
+     "color": "#8b8f9e",
+     "deep": "#424654",
+     "lit": "#dfe3ee"
+    },
+    "enamel": {
+     "kind": "at_cloth",
+     "color": "#2f6f8c",
+     "deep": "#123548",
+     "lit": "#8ec7de",
+     "shadow": "#0b2532"
+    },
+    "tassel": {
+     "kind": "at_cloth",
+     "color": "#4a5790",
+     "deep": "#232c54",
+     "lit": "#98a5da",
+     "shadow": "#181f3d"
+    }
+   },
+   "surfaces": {
+    "silk": "silk",
+    "inner": "silk",
+    "band": "satin",
+    "band_silk": "satin",
+    "cord": "satin",
+    "wood": "lacquer",
+    "metal": "metal",
+    "clouds": "satin",
+    "fret": "satin",
+    "seam": "satin",
+    "shaft": "lacquer",
+    "rib": "metal",
+    "enamel": "lacquer",
+    "tassel": "satin"
+   }
+  },
+  "paper": {
+   "type": "8-4",
+   "name": "Wisteria Oiled-Paper Umbrella",
+   "pieces": [
+    {
+     "id": "stick",
+     "kind": "heirlooms",
+     "part": "paper_stick",
+     "bone": "umbrella"
+    },
+    {
+     "id": "open",
+     "kind": "heirlooms",
+     "part": "paper_open",
+     "bone": "umbrella"
+    },
+    {
+     "id": "closed",
+     "kind": "heirlooms",
+     "part": "paper_closed",
+     "bone": "umbrella"
+    },
+    {
+     "id": "tie",
+     "kind": "heirlooms",
+     "part": "paper_tie",
+     "bone": "umbrella"
+    }
+   ],
+   "materials": {
+    "painting": {
+     "kind": "um_paper",
+     "color": "#eedfbd",
+     "deep": "#c4ab7c",
+     "lit": "#fcf3dc",
+     "accent": "#6b4a78",
+     "petal": "#8268a8"
+    },
+    "paper": {
+     "kind": "at_cloth",
+     "color": "#e8d5ab",
+     "deep": "#b2976a",
+     "lit": "#f8ecd0",
+     "shadow": "#94794f"
+    },
+    "binding": {
+     "kind": "at_cloth",
+     "color": "#5c3f68",
+     "deep": "#32203a",
+     "lit": "#8f6f9c",
+     "shadow": "#241629"
+    },
+    "bamboo": {
+     "kind": "at_cloth",
+     "color": "#c9a468",
+     "deep": "#83622f",
+     "lit": "#ecd39f",
+     "shadow": "#664a22"
+    },
+    "lacquer": {
+     "kind": "at_cloth",
+     "color": "#4b2c56",
+     "deep": "#25132c",
+     "lit": "#8d6a9a",
+     "shadow": "#190c1e"
+    },
+    "thread": {
+     "kind": "at_cloth",
+     "color": "#8a6ca6",
+     "deep": "#503a66",
+     "lit": "#c3abdb",
+     "shadow": "#3b294d"
+    },
+    "cane": {
+     "kind": "at_cloth",
+     "color": "#d8bc86",
+     "deep": "#94753f",
+     "lit": "#f4e2ba",
+     "shadow": "#745a2e"
+    },
+    "gilding": {
+     "kind": "hl_gilding_vine",
+     "color": "#d2ac58",
+     "deep": "#8c6a28",
+     "lit": "#fbe9b4",
+     "accent": "#ffffff",
+     "petal": "#ffffff"
+    },
+    "gold": {
+     "kind": "at_plate",
+     "color": "#c9a55a",
+     "deep": "#7a5a26",
+     "lit": "#f3dfa6"
+    },
+    "silkthread": {
+     "kind": "at_cloth",
+     "color": "#c95f6d",
+     "deep": "#7c2c38",
+     "lit": "#f2abb1",
+     "shadow": "#5e1f2a"
+    },
+    "shaft": {
+     "kind": "at_cloth",
+     "color": "#c8a56a",
+     "deep": "#8c6b38",
+     "lit": "#f0d8a4",
+     "shadow": "#6f5228"
+    },
+    "jade": {
+     "kind": "at_gem",
+     "color": "#7fb59a",
+     "deep": "#3b6a55",
+     "lit": "#e2f6ea"
+    }
+   },
+   "surfaces": {
+    "painting": "linen",
+    "paper": "linen",
+    "binding": "lacquer",
+    "bamboo": "lacquer",
+    "lacquer": "lacquer",
+    "thread": "satin",
+    "cane": "linen",
+    "gilding": "metal",
+    "gold": "metal",
+    "silkthread": "satin",
+    "shaft": "lacquer"
+   }
+  }
+ },
+ "profiles": {}
+}
