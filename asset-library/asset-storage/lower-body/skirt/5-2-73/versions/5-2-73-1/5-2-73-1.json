@@ -1,0 +1,37 @@
+{
+ "id": "5-2-73-1",
+ "name": "Rose Sheath with a Chiffon Train",
+ "type": "skirt",
+ "place": "skirt",
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 9210,
+   "faces": 8368
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-2-73-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "cb8da2", "f4cad7"],
+    [101, "cloths_2", "c48499", "eebdcc"],
+    [102, "cloths_3", "d69eb0", "f9d6e0"],
+    [103, "cloths_4", "d69eb0", "f8d6e0"]
+   ]
+  }
+ ]
+}

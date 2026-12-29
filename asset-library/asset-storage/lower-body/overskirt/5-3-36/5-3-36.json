@@ -1,0 +1,38 @@
+{
+ "id": "5-3-36",
+ "name": "Taffeta Hip Poufs",
+ "type": "overskirt",
+ "place": "overskirt",
+ "version": 1,
+ "panels": [
+  {
+   "name": "overskirt",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 10268,
+   "faces": 9300
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-3-36_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "171419", "403744"],
+    [101, "cloths_2", "211c26", "52485a"],
+    [102, "cloths_3", "a98a77", "dabdaa"],
+    [103, "cloths_4", "393037", "80707b"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "4-1-40",
+ "name": "Crimson Balloon Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4901,
+   "faces": 4318
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4901,
+   "faces": 4318
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "4-1-40_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "7a121d", "c43d3b"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "4-1-40_fur.png",
+   "fabric": "u",
+   "colors": [
+    [0, "fur", "3c251b", "5f4030"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "4-1-40_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [0, "tuft", "513326", "674534"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "4-1-40_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "e7ddca", "fffdf3"],
+    [101, "cloths_2", "c49342", "edca80"],
+    [102, "cloths_3", "ba212b", "ea655f"],
+    [103, "cloths_4", "6b131f", "a5303a"]
+   ]
+  }
+ ]
+}

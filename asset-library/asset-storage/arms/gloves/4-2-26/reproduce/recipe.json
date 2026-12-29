@@ -1,0 +1,58 @@
+{
+ "outfit": "masquerade",
+ "recipe": "outfits/ga1/masquerade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "left_glove",
+   "kind": "masquerade",
+   "part": "glove",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "right_glove",
+   "kind": "masquerade",
+   "part": "glove",
+   "bone": "right",
+   "side": -1
+  }
+ ],
+ "materials": {
+  "silks": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#efe3c4",
+     "deep": "#b39f6f",
+     "lit": "#fffaec",
+     "shadow": "#48443b"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#f4f1ea",
+     "deep": "#b9b3a6",
+     "lit": "#ffffff",
+     "shadow": "#494846"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#f4f1ea",
+     "deep": "#b9b3a6",
+     "lit": "#ffffff",
+     "shadow": "#494846"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#f4f1ea",
+     "deep": "#b9b3a6",
+     "lit": "#ffffff",
+     "shadow": "#494846"
+    }
+   ]
+  }
+ },
+ "profiles": {}
+}

@@ -1,0 +1,58 @@
+{
+ "outfit": "midnightarcade",
+ "recipe": "outfits/ga1/midnightarcade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "under",
+   "kind": "midnightarcade",
+   "part": "under",
+   "bone": "skirt",
+   "motion": "gala",
+   "span": [9.8, 23.7],
+   "grand": 1
+  }
+ ],
+ "materials": {
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#15121a",
+     "deep": "#08070b",
+     "lit": "#4c4657",
+     "shadow": "#030304"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#1f1a22",
+     "deep": "#0d0a0f",
+     "lit": "#5e5464",
+     "shadow": "#060406"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#252138",
+     "deep": "#110e1d",
+     "lit": "#6d6792",
+     "shadow": "#080611"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#474e80",
+     "deep": "#232848",
+     "lit": "#8b94c8",
+     "shadow": "#14172c"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ },
+ "surfaces": {
+  "cloths": "satin"
+ }
+}

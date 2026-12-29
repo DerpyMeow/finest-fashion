@@ -1,0 +1,95 @@
+{
+ "outfit": "glacial",
+ "recipe": "outfits/ga1/glacial.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shoulders",
+   "kind": "glacial",
+   "part": "skin",
+   "bone": "body"
+  },
+  {
+   "id": "bodice",
+   "kind": "glacial",
+   "part": "bodice",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#f7e5dc"
+  },
+  "scroll": {
+   "kind": "nd_scroll_vine",
+   "color": "#c9b27a",
+   "deep": "#8c7443",
+   "lit": "#f3e8c6"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#a9c2da",
+     "deep": "#6d8aa8",
+     "lit": "#e6f0f9",
+     "shadow": "#4a6480"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#5c7da0",
+     "deep": "#38536f",
+     "lit": "#9dbad6",
+     "shadow": "#263c53"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#5c7da0",
+     "deep": "#38536f",
+     "lit": "#9dbad6",
+     "shadow": "#263c53"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#5c7da0",
+     "deep": "#38536f",
+     "lit": "#9dbad6",
+     "shadow": "#263c53"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#c7a75f",
+     "deep": "#6d5c34",
+     "lit": "#ffde8b"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2551a8",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#eef5ff",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#eef5ff",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "cloths": "satin"
+ }
+}

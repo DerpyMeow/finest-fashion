@@ -1,0 +1,29 @@
+{
+ "outfit": "evergreen",
+ "recipe": "outfits/ga1/evergreen.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "veil",
+   "kind": "evergreen",
+   "part": "veil",
+   "bone": "hair"
+  }
+ ],
+ "materials": {
+  "edge": {
+   "kind": "nd_lace_vine",
+   "color": "#efe4cb",
+   "deep": "#b3a17a",
+   "lit": "#fffcf0",
+   "style": "edge"
+  },
+  "tulle": {
+   "kind": "organza",
+   "color": "#f1ead9",
+   "opacity": 0.38
+  }
+ },
+ "profiles": {}
+}

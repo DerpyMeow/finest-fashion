@@ -70,17 +70,20 @@ public final class Look {
     /** Who wears it: 0 somebody alive, 1 a wooden figure, 2 a wooden figure without any clothes, 3 nobody: the handbag or the umbrella alone. Never written down. */
     int wood;
 
-    static Look preset(String id){Look l=new Look();l.base=id;Catalog.Card c=Catalog.card(id);l.name=c.title();l.state=c.defaults();return l;}
+    static Look preset(String id){Look l=new Look();l.base=id;Catalog.Card c=Catalog.card(id);l.name=c.title();l.state=c.defaults();Catalog.colors(id).forEach((s,d)->l.edit(s).dye.putAll(d));return l;}
     boolean custom(){return !id.isEmpty();}
     /** Whether any component differs from the preset. Otherwise the original drawing path is used. */
     boolean altered(){return !pieces.isEmpty()||mood!=0||measured||shape!=null;}
     Piece piece(String slot){return pieces.get(slot);}
     Piece edit(String slot){return pieces.computeIfAbsent(slot,s->new Piece());}
+    /** Gives a place of the preset the colors it came with. */
+    void retint(String slot){Piece p=edit(slot);p.dye.clear();if(p.from==null)p.dye.putAll(Catalog.colors(base).getOrDefault(slot,Map.of()));}
     void tidy(){pieces.values().removeIf(Piece::plain);}
     boolean on(int bit){return (state&bit)!=0;}
     Look copy(){Look l=parse(text(),true);l.wood=wood;return l;}
     /** Outfit that supplies a component, or null if it is left off. */
-    String source(String slot){Piece p=pieces.get(slot);return p==null||p.from==null?Catalog.home(base,slot):p.from.equals(NONE)?null:Catalog.home(p.from,slot);}
+    String source(String slot){Piece p=pieces.get(slot);return p==null||p.from==null?home(base,slot,p):p.from.equals(NONE)?null:home(p.from,slot,p);}
+    private String home(String of,String slot,Piece p){return Catalog.home(of,slot,on(GRAND),on(GLOVES),p!=null&&p.style>=0?p.style:!of.equals(base)?1:on(of.equals("empress")||of.equals("couturiere")?HAT:HAIR)?1:0);}
     /** The outfit whose skin and seams serve where nothing is worn. */
     String mould(){return Catalog.mixed(base)?"violet":base;}
     /** Whether a place is as the preset has it. */

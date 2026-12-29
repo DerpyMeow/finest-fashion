@@ -1,0 +1,46 @@
+{
+ "id": "5-2-81-1",
+ "name": "Bias Tartan Mini Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "traits": ["mini"],
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.189999998,
+    "drag": 0.569999993,
+    "flex": 1.0,
+    "flutter": 0.649999976,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 3988,
+   "faces": 3561
+  }
+ ],
+ "cloths": [
+  {
+   "name": "tartan",
+   "file": "5-2-81-1_tartan.png",
+   "fabric": ".",
+   "colors": [
+    [0, "tartan", "b4986f", "f2ebda"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-81-1_cloths.png",
+   "fabric": ".",
+   "colors": [
+    [100, "cloths_1", "b6916f", "d9bc9d"],
+    [101, "cloths_2", "86654d", "af906c"],
+    [102, "cloths_3", "856746", "a88862"],
+    [103, "cloths_4", "2a2321", "5a504c"]
+   ]
+  }
+ ]
+}

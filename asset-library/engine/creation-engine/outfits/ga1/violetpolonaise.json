@@ -1,0 +1,303 @@
+{
+ "id": "violetpolonaise",
+ "recipe": "outfits/ga1/violetpolonaise.json",
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#f7e5dc"
+  },
+  "brocade": {
+   "kind": "nd_damask",
+   "color": "#533775",
+   "deep": "#2f1c47",
+   "lit": "#8565a8",
+   "petal": "#1b1520",
+   "accent": "#1b1520",
+   "shadow": "#0d0a10"
+  },
+  "figure": {
+   "kind": "nd_damask",
+   "color": "#3a3340",
+   "deep": "#1d1922",
+   "lit": "#6b6173",
+   "petal": "#141116",
+   "accent": "#141116",
+   "shadow": "#08070a"
+  },
+  "lace": {
+   "kind": "md_lace_vine",
+   "color": "#2a242d",
+   "deep": "#100d12",
+   "lit": "#6a6070"
+  },
+  "laces": {
+   "kind": "at_lace_vine",
+   "color": "#242028",
+   "deep": "#0d0b0f",
+   "lit": "#5c5463"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#1c1920",
+     "deep": "#0a090c",
+     "lit": "#4a4552",
+     "shadow": "#050406"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#a4a3ad",
+     "deep": "#5a5a5f",
+     "lit": "#dbd9e5"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#1a171e",
+     "lit": "#cfcbd8"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#1a171e",
+     "lit": "#cfcbd8"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#1a171e",
+     "lit": "#cfcbd8"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [
+   1.18,
+   0.205,
+   0.6,
+   0.86,
+   0.34
+  ]
+ },
+ "surfaces": {
+  "cloths": "satin",
+  "brocade": "silk",
+  "figure": "silk"
+ },
+ "assets": {
+  "underskirt_day": {
+   "type": "underskirt",
+   "form": "day",
+   "name": "Black Walking Petticoat",
+   "pieces": [
+    {
+     "id": "under",
+     "kind": "violetpolonaise",
+     "part": "under",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "underskirt_grand": {
+   "type": "underskirt",
+   "form": "grand",
+   "name": "Grand Black Walking Petticoat",
+   "pieces": [
+    {
+     "id": "under",
+     "kind": "violetpolonaise",
+     "part": "under",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "skirt_day": {
+   "type": "skirt",
+   "form": "day",
+   "name": "Flounced Black Skirt with Brocade Panel",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "violetpolonaise",
+     "part": "skirt",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "skirt_grand": {
+   "type": "skirt",
+   "form": "grand",
+   "name": "Grand Flounced Black Skirt with Brocade Panel",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "violetpolonaise",
+     "part": "skirt",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "overskirt_day": {
+   "type": "overskirt",
+   "form": "day",
+   "name": "Violet Polonaise with Ruffled Edges",
+   "pieces": [
+    {
+     "id": "overskirt",
+     "kind": "violetpolonaise",
+     "part": "overskirt",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "overskirt_grand": {
+   "type": "overskirt",
+   "form": "grand",
+   "name": "Grand Violet Polonaise with Ruffled Edges",
+   "pieces": [
+    {
+     "id": "overskirt",
+     "kind": "violetpolonaise",
+     "part": "overskirt",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "bodice": {
+   "type": "bodice",
+   "name": "Brocade Jacket Bodice over Lace",
+   "pieces": [
+    {
+     "id": "shoulders",
+     "kind": "violetpolonaise",
+     "part": "skin",
+     "bone": "body"
+    },
+    {
+     "id": "bodice",
+     "kind": "violetpolonaise",
+     "part": "bodice",
+     "bone": "body"
+    }
+   ]
+  },
+  "collar": {
+   "type": "collar",
+   "name": "Ruffled Black Collar",
+   "pieces": [
+    {
+     "id": "collar",
+     "kind": "violetpolonaise",
+     "part": "collar",
+     "bone": "body"
+    }
+   ]
+  },
+  "sleeves": {
+   "type": "sleeves",
+   "name": "Brocade Sleeves with Lace Falls",
+   "pieces": [
+    {
+     "id": "left_sleeve",
+     "kind": "violetpolonaise",
+     "part": "sleeve",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "right_sleeve",
+     "kind": "violetpolonaise",
+     "part": "sleeve",
+     "bone": "right",
+     "side": -1
+    }
+   ]
+  },
+  "necklace": {
+   "type": "necklace",
+   "name": "Jet Pendant Choker",
+   "pieces": [
+    {
+     "id": "necklace",
+     "kind": "violetpolonaise",
+     "part": "necklace",
+     "bone": "body"
+    }
+   ]
+  },
+  "earrings": {
+   "type": "earrings",
+   "name": "Silver and Jet Drops",
+   "pieces": [
+    {
+     "id": "earrings",
+     "kind": "violetpolonaise",
+     "part": "earrings",
+     "bone": "head"
+    }
+   ]
+  }
+ }
+}

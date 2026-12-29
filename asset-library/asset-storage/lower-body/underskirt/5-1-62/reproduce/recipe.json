@@ -1,0 +1,58 @@
+{
+ "outfit": "tealmedallion",
+ "recipe": "outfits/ga1/tealmedallion.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "under",
+   "kind": "tealmedallion",
+   "part": "under",
+   "bone": "skirt",
+   "motion": "gala",
+   "span": [9.8, 23.7],
+   "grand": 0
+  }
+ ],
+ "materials": {
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#22786c",
+     "deep": "#0f4640",
+     "lit": "#6cbcae",
+     "shadow": "#0a322e"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#b08a4a",
+     "deep": "#735526",
+     "lit": "#e3c688",
+     "shadow": "#523b18"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#0c2623",
+     "deep": "#061412",
+     "lit": "#2a5751",
+     "shadow": "#030b0a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#0c2623",
+     "deep": "#061412",
+     "lit": "#2a5751",
+     "shadow": "#030b0a"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ },
+ "surfaces": {
+  "cloths": "satin"
+ }
+}

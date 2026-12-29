@@ -1,0 +1,73 @@
+{
+ "id": "2-1-41",
+ "name": "Silver Fur Hood",
+ "type": "hats",
+ "place": "headwear",
+ "version": 1,
+ "panels": [
+  {
+   "name": "hood",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6264,
+   "faces": 5291
+  }
+ ],
+ "cloths": [
+  {
+   "name": "brocade",
+   "file": "2-1-41_brocade.png",
+   "fabric": "s",
+   "colors": [
+    [0, "brocade", "8cabc8", "b2cade"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "2-1-41_fur.png",
+   "fabric": "u",
+   "colors": [
+    [0, "fur", "c9ccd2", "e6e8ec"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "2-1-41_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [0, "tuft", "d9dce0", "e6e8ec"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "2-1-41_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "a1bad2", "e0ecf7"],
+    [101, "cloths_2", "587899", "97b4d1"],
+    [102, "cloths_3", "5a7a9c", "99b6d3"],
+    [103, "cloths_4", "5a7a9c", "99b6d3"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-41_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c7a75f", "f6d584"],
+    [101, "trims_2", "244ea0", "b6c7e9"],
+    [102, "trims_3", "e2e8f1", "ffffff"],
+    [103, "trims_4", "e2e8f1", "ffffff"]
+   ]
+  }
+ ]
+}

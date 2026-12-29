@@ -1,0 +1,49 @@
+{
+ "outfit": "masquerade",
+ "recipe": "outfits/ga1/masquerade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "mask",
+   "kind": "masquerade",
+   "part": "mask",
+   "bone": "face"
+  },
+  {
+   "id": "tiara",
+   "kind": "masquerade",
+   "part": "tiara",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#c79a42",
+     "deep": "#6d5524",
+     "lit": "#ffcf6a"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2449ad",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2449ad",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {}
+}

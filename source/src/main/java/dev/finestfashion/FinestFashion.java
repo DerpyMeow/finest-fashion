@@ -25,7 +25,7 @@ public final class FinestFashion {
  public FinestFashion(){
   Mail.open();Mannequin.register();
   // The server list warns players without the mod, because a server with mannequins turns them away. With the mod every server is fine.
-  net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,()->new net.minecraftforge.fml.IExtensionPoint.DisplayTest(()->"3.0.1",(remote,server)->true));
+  net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.IExtensionPoint.DisplayTest.class,()->new net.minecraftforge.fml.IExtensionPoint.DisplayTest(()->"3.1.0",(remote,server)->true));
  }
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
  public static final class Setup {
@@ -1253,7 +1253,7 @@ public final class FinestFashion {
     root.m_252922_().invert(hips).mul(body.m_252922_());
     fence=null;if(kit!=null&&kit.purse!=null){Avatar.at.purse.begin(chest,body);fence=Avatar.at.purse.fence(Avatar.at,chest);}
     if(kit!=null&&kit.parasol!=null)Avatar.at.parasol.begin(chest,body,root);
-    close=kit!=null&&kit.close;stance(root,stride,move,who);strides(kit,who);
+    close=kit!=null&&kit.close;trousers=kit!=null&&kit.trousers;stance(root,stride,move,who);strides(kit,who);
     if(flow!=null)flow.locate(root,body,flow.torso);
     shoulderDrop=riding?0:crouchDrop(chest,body);
     if(shoulderDrop==0&&!riding&&who.crouching)shoulderDrop=3.2f;
@@ -1303,7 +1303,7 @@ public final class FinestFashion {
     draw(7,head,chest,buf,light,false);
     }
    }finally{stack.m_85849_();}
-   boolean shoulderLace=kit!=null&&kit.capelet&&(Wardrobe.state()&Wardrobe.OUTER)!=0;
+   boolean shoulderLace=kit!=null&&kit.capelet&&(kit.hangs||(Wardrobe.state()&Wardrobe.OUTER)!=0);
    for(int k=3;k<5;k++){
     stack.m_85836_();
     try{
@@ -1473,6 +1473,7 @@ public final class FinestFashion {
   /** On a seat a figure with higher hips stands that much lower, so her waist is where that of the first figure is. How far this has gone, pixels. */
   private float risen(){return build.up*min(1,gait.side+gait.ride+gait.chair);}
   /** The gown of a rider, or of somebody who swims or glides: where a point of the standing skirt goes. In and out in fx, fy, fz, pixels. */
+  private static final float KNEES=5.2f;
   private void drape(float x,float y,float z){
    Gait g=gait;fx=x;fy=y+risen();fz=z;float t=max(0,y-10.2f+build.up);if(t==0)return;
    float r=(float)sqrt(x*x+z*z),out=clamp(r-(3.4f+.66f*t),-2.2f,3.2f),s=clear(t,6);
@@ -1480,6 +1481,14 @@ public final class FinestFashion {
     // Water and wind draw the cloth along the legs. A slow wave runs through it.
     // It never gets narrower than the legs and the stretched feet, and what hangs further out stays further out.
     float k=g.stream*ease(t/9),wave=k*(.55f+.05f*t),room=mix(3.5f,4.3f,ease((y-18)/4)),tight=1-k*(.46f+.14f*max(0,z/(r+1e-4f))),f=r<=room?1:(room+(r-room)*tight)/r;
+    // The knees reach further forward than a narrow skirt stands off. It is let out over them, all layers by the same measure.
+    if(strait&&shape!=null&&z<0&&y>9.8f){
+     // The bulge begins and ends in a soft curve, or the wide meshes of the inner skirts would cut its corners and come through.
+     float lies=shape.hug(z/(r+1e-4f),y),low=lies<=room?lies:room+(lies-room)*tight,more=KNEES*ease((y-9.8f)/5.2f)*(1-.38f*ease((y-15.5f)/8.5f))-low+.8f;
+     if(more>0){
+      more=more<1.6f?more*more/3.2f:more-.8f;
+      // Stretched over a knee the layers keep all of their distance and a little more.
+      float deep=max(0,r-lies),apart=ease(more/.5f);more+=apart*(deep-max(0,r*f-low)+.30f*ease(deep/.35f)-.30f-(inward?.20f:0));f+=g.stream*more*ease(-z/(r+1e-4f)/.7f)/(r+1e-4f);}}
     fx=x*f+wave*(float)sin(g.time*.24f-y*.42f+z*.2f);fz=z*f+wave*.7f*(float)cos(g.time*.21f-y*.37f);
    }
    float w=g.side+g.ride+g.chair;if(w<=0)return;
@@ -1517,9 +1526,9 @@ public final class FinestFashion {
   private static final int LANES=39;private static final float LANE=8.5f;
   /** Where the legs are in this frame, for a wide skirt: how far each one reaches forwards and backwards at every half pixel of height, and how far it stands from the middle there. */
   private float[][][] lanes=new float[2][2][LANES];private float[][] lanesX=new float[2][LANES];
-  private Gait.Shape shape;private boolean strides;
+  private Gait.Shape shape;private boolean strides,strait;
   private void strides(Wardrobe kit,Actor who){
-   strides=false;shape=kit==null?null:Gait.Shape.of(Avatar.at);
+   strides=false;shape=kit==null?null:Gait.Shape.of(Avatar.at);strait=kit!=null&&kit.narrow;
    if(kit==null||kit.close||gait==null||gait.side+gait.ride+gait.chair+gait.stream>.6f)return;strides=true;
    for(int i=0;i<2;i++){
     float[] a=limbs[i];float hx=a[9],hy=a[10],hz=a[11],kx=a[21],ky=a[22],kz=a[23],ax=a[33],ay=a[34],az=a[35];
@@ -1630,6 +1639,31 @@ public final class FinestFashion {
   private static final float PLATED=.42f;
   /** A close skirt is worn: the legs carry it. */
   private boolean close;
+  /** Trousers are worn, and the panel that is posed belongs to them. */
+  private boolean trousers,pants;
+  /**
+   * Trousers. Each leg of cloth goes with the leg inside it: with the hips above, with the thigh to the knee, and below it with the shin, a little behind it as cloth
+   * is. At the crotch, where both meet, a point belongs to both. The hem follows the shin and not the foot, so a shoe moves freely in it.
+   * (x, y, z) is the place on the standing figure in pixels, and the result is in p and n.
+   */
+  private void trouser(float x,float y,float z,float nx,float ny,float nz,Matrix4f base,Matrix3f normal){
+   float crotch=build.hip+1.25f,down=ease((y-crotch)/1.3f),near=.5f+.5f*clamp(x/.9f,-1,1),part=near+((x>0?1:0)-near)*down,heels=gait!=null&&gait.live?gait.heels:0;
+   // What is cut for the floor still reaches it on heels. The seat goes round the hips of somebody who sits before it follows the thighs.
+   float gone=y+max(0,heels-.1f)*ease((y-14)/8),bent=part*(1-limbs[0][4])+(1-part)*(1-limbs[1][4]),round=2.9f*ease(bent*1.5f)*ease((z+.9f)/2.2f),hip=1-ease((y-(build.hip-1.3f)-round)/3.1f),shin=ease((y-(build.knee-1.5f))/3),u=max(0,gone-build.knee);
+   float gx=0,gy=0,gz=0,qx=0,qy=0,qz=0;
+   if(hip>0){hips.transformPosition(x/16,y/16,z/16,joint);gx=hip*joint.x*16;gy=hip*joint.y*16;gz=hip*joint.z*16;hips.transformDirection(nx,ny,nz,joint);qx=hip*joint.x;qy=hip*joint.y;qz=hip*joint.z;}
+   for(int i=0;i<2;i++){
+    float w=(i==0?part:1-part)*(1-hip);if(w<=0)continue;float[] a=limbs[i];float ex=x-(i==0?1:-1)*build.out,t=w*(1-shin),s=w*shin,v=y-build.hip,k=gone-build.knee,lag=.13f*u;
+    gx+=t*(a[0]*ex+a[1]*v+a[2]*z+a[9])+s*(a[12]*ex+a[13]*(k-lag)+a[14]*z+a[21]);
+    gy+=t*(a[3]*ex+a[4]*v+a[5]*z+a[10])+s*(a[15]*ex+a[16]*(k-lag)+a[17]*z+a[22]+lag);
+    gz+=t*(a[6]*ex+a[7]*v+a[8]*z+a[11])+s*(a[18]*ex+a[19]*(k-lag)+a[20]*z+a[23]);
+    qx+=t*(a[0]*nx+a[1]*ny+a[2]*nz)+s*(a[12]*nx+a[13]*ny+a[14]*nz);qy+=t*(a[3]*nx+a[4]*ny+a[5]*nz)+s*(a[15]*nx+a[16]*ny+a[17]*nz);qz+=t*(a[6]*nx+a[7]*ny+a[8]*nz)+s*(a[18]*nx+a[19]*ny+a[20]*nz);
+   }
+   float seat=gait==null?0:gait.side+gait.ride+gait.chair+gait.stream;
+   if(seat<=0){float floor=23.94f-(gait==null?0:gait.sunk);if(gy>floor)gy=floor;}
+   else if(gait.stream>0){float wave=gait.stream*.045f*u;gx+=wave*(float)sin(gait.time*.21f-y*.34f+(x>0?1.1f:0));gz+=wave*(float)cos(gait.time*.24f-y*.31f+(x>0?1.1f:0));}
+   base.transformPosition(gx/16,gy/16,gz/16,p);normal.transform(qx,qy,qz,n);if(n.lengthSquared()<1e-9f)normal.transform(nx,ny,nz,n);n.normalize();
+  }
   private float girth(float y){return build.girth(y);}
   /**
    * Skirts that are cut close, and short ones. Where the cloth lies near a leg it goes with it, between the legs it is stretched from one to the other,
@@ -1645,6 +1679,7 @@ public final class FinestFashion {
    float q=(float)sqrt(x*x+z*z)+1e-4f;return q<4?0:(1-(4+1.1f*(1-(float)exp((4-q)/3)))/q)*gait.chair*ease((y-waist+1.9f)/2)*ease((z/q+.35f)/.5f);
   }
   private void follow(float[] face,int at,float loose,float x,float y,float z,float nx,float ny,float nz,Matrix4f in,Matrix4f base,Matrix3f normal){
+   if(pants){trouser(x,y,z,nx,ny,nz,base,normal);return;}
    boolean lining=face!=null;
    // Somebody who sits has the front of a short skirt on her thighs. Its back hangs from the hips.
    float brief=!longCloth&&gait!=null&&gait.live?min(1,gait.side+gait.ride+gait.chair):0;
@@ -1721,7 +1756,7 @@ public final class FinestFashion {
      int o=min(b,2)*12;float ax=a[9+o],ay=a[10+o],az=a[11+o],bx,by,bz,y0=b==0?build.hip:b==1?build.knee:build.ankle,y1=b==0?build.knee:b==1?build.ankle:23;
      if(b<2){bx=a[21+b*12]-ax;by=a[22+b*12]-ay;bz=a[23+b*12]-az;}else if(b==3){float e=1.9f+gait.heels;bx=a[25]*e+a[26]*.6f;by=a[28]*e+a[29]*.6f;bz=a[31]*e+a[32]*.6f;}else{float e=1+gait.heels;bx=a[25]*e-a[26]*2.3f;by=a[28]*e-a[29]*2.3f;bz=a[31]*e-a[32]*2.3f;}
      float m=((gx-ax)*bx+(gy-ay)*by+(gz-az)*bz)/(bx*bx+by*by+bz*bz);if(m<-.35f||m>1.35f)continue;m=clamp(m,0,1);
-     float R=b==2?.92f:b==3?.45f:girth(mix(y0,y1,m)),need=R+.11f;need=rest<need?max(rest,R*.7f):need+(rest-need<.6f?rest-need:min(1.5f,.6f+.38f*(rest-need-.6f)));need=max(inside?.15f*R:R*.6f,need-under);
+     float R=b==2?.92f:b==3?.45f:girth(mix(y0,y1,m))+(trousers?.9f:0),need=R+.11f;need=rest<need?max(rest,R*.7f):need+(rest-need<.6f?rest-need:min(1.5f,.6f+.38f*(rest-need-.6f)));need=max(inside?.15f*R:R*.6f,need-under);
      // Off a raised thigh the way out is up, however the cloth faced at the hip.
      float ux=wx,uy=wy,uz=wz,turn=b==0?ease((1-a[4])*2.5f):0;if(turn>0){ux+=(a[0]*ox+a[2]*oz-ux)*turn;uy+=(a[3]*ox+a[5]*oz-uy)*turn;uz+=(a[6]*ox+a[8]*oz-uz)*turn;float e=1/(float)sqrt(ux*ux+uy*uy+uz*uz+1e-9f);ux*=e;uy*=e;uz*=e;}
      float dx=gx-ax-m*bx,dy=gy-ay-m*by,dz=gz-az-m*bz,out=dx*ux+dy*uy+dz*uz,off=dx*dx+dy*dy+dz*dz-out*out;
@@ -1839,10 +1874,12 @@ public final class FinestFashion {
   private void cape(Wardrobe.Part custom,float[] v,int j,float x,float y,float z,float w,Matrix4f baseMat,Matrix3f baseNormal){
    // Pin the neckline to the torso. Ease the drape onto the active upper arm
    // using the four sleeve samples collected after the fan and sprint poses.
-   float bind=ease((abs(x)*16-3.2f*build.broad)/(2.58f*build.broad));
+   float bind=ease((abs(x)*16-3.2f*build.broad)/(2.58f*build.broad));if(custom.hangs)bind*=1-.94f*ease((y*16-3.6f)/7);
    float side=x<0?-1:1;
    Vector3f[] a=anchors[x<0?1:0];
    float ax=x*16-side*build.axis,ay=y*16-4.95f,az=z*16;
+   // How far the elbow is in front decides how much of a long cape it leaves behind.
+   if(custom.flows)bind*=1-.75f*ease(-(a[0].z+3*a[2].z)*6)*ease((az+1.2f)/3.4f)*ease((y*16-.8f)/3.2f);
    baseMat.transformPosition(x,y,z,other);
    p.x=mix(p.x,other.x+a[0].x+ax*a[1].x+ay*a[2].x+az*a[3].x,bind);
    p.y=mix(p.y,other.y+a[0].y+ax*a[1].y+ay*a[2].y+az*a[3].y,bind);
@@ -2057,6 +2094,8 @@ public final class FinestFashion {
    float taller=gait!=null&&!this.close&&(slot==5||slot==8||slot>=13&&slot<=15)?gait.heels-gait.sunk:0;
    boolean skirt=slot==5||slot==8||slot>=13&&slot<=15,legged=this.close&&skirt,yields=skirt&&strides&&!draped;late=custom!=null&&custom.component.equals("underskirt")?.7f:0;Matrix4f ground=legged||yields?baseMat.invert(new Matrix4f()):null;
    if(legged){longCloth=Wardrobe.current!=null&&Wardrobe.current.cut>0;shoeless=longCloth&&gait!=null?Wardrobe.current.cut-gait.heels+gait.sunk:0;metal=custom!=null&&custom.component.startsWith("armor");}
+   // Trousers need no lap and no saddle of their own: the legs carry them there as well.
+   pants=legged&&trousers&&(slot==5||metal);if(pants)draped=false;
    lifted=legged&&longCloth&&gait!=null&&gait.live&&gait.side+gait.ride+gait.chair<.01f?(gait.heels-.12f)*(1-gait.stream):0;if(!legged)metal=skirt&&custom!=null&&custom.component.startsWith("armor");
    BitSet trims=draped&&!this.close&&!metal&&slot!=5&&gait.side+gait.ride+gait.chair>0?mesh.sewn():null;int[] sewn=trims!=null&&shape!=null?mesh.pieces(10.4f-build.up,99):null;held=-9;
    // On a close skirt it is the same with every stone, whichever panel it sits on. Larger things bend with the cloth, for no lap is flat.

@@ -4,24 +4,24 @@
   "1-1": 5,
   "1-2": 29,
   "1-3": 92,
-  "2-1": 34,
-  "2-2": 6,
-  "2-3": 30,
-  "3-1": 37,
-  "3-2": 17,
-  "3-3": 16,
-  "3-4": 11,
+  "2-1": 43,
+  "2-2": 7,
+  "2-3": 46,
+  "3-1": 54,
+  "3-2": 25,
+  "3-3": 25,
+  "3-4": 12,
   "3-5": 17,
-  "4-1": 34,
-  "4-2": 22,
-  "5-1": 42,
-  "5-2": 64,
-  "5-3": 32,
-  "5-4": 31,
-  "6-1": 17,
-  "6-2": 5,
-  "7-1": 33,
-  "7-2": 13,
+  "4-1": 49,
+  "4-2": 27,
+  "5-1": 70,
+  "5-2": 96,
+  "5-3": 60,
+  "5-4": 35,
+  "6-1": 20,
+  "6-2": 6,
+  "7-1": 37,
+  "7-2": 14,
   "7-3": 3,
   "8-1": 10,
   "8-2": 52,
@@ -38,7 +38,7 @@
    "status": "approved",
    "source": "body",
    "form": "figure",
-   "presets": ["Violet Aristocrat", "Crimson Noblewoman", "Winter Duchess", "Rose Princess", "Emerald Heiress", "Celestial Duchess", "The Accused Duchess", "The Crimson Empress", "The Rose Couturière", "Sapphire Aristocrat", "Porcelain Duchess", "Rosé Empress", "Porcelain Reverie", "Midnight Rosarium", "Nocturne Brocade", "Verdant Estate", "Rosewood Mourning", "Woodland Heiress", "Imperial Burgundy", "Winter Sovereign", "Sapphire Frost", "Winter Blossom", "Ivory Promenade", "Scarlet Regent"],
+   "presets": ["Violet Aristocrat", "Crimson Noblewoman", "Winter Duchess", "Rose Princess", "Emerald Heiress", "Celestial Duchess", "The Accused Duchess", "The Crimson Empress", "The Rose Couturière", "Sapphire Aristocrat", "Porcelain Duchess", "Rosé Empress", "Porcelain Reverie", "Midnight Rosarium", "Nocturne Brocade", "Verdant Estate", "Rosewood Mourning", "Woodland Heiress", "Imperial Burgundy", "Winter Sovereign", "Sapphire Frost", "Winter Blossom", "Ivory Promenade", "Scarlet Regent", "Pearl Regalia", "Antique Taffeta", "Raven Rosette", "Wine Cascade", "Houndstooth Atelier", "Rose Soiree", "Evergreen Winter Ball", "Crimson Opera Robe", "Violet Polonaise", "Gilded Meadow", "Moonwater Satin", "Teal Medallion", "Sunset Cascade", "Midnight Arcade", "Glacial Procession", "Royal Masquerade"],
    "history": {
     "2": "2026-12-27: The throat is closed: nobody can look into the neck when she looks straight up"
    }
@@ -57,7 +57,7 @@
    "status": "approved",
    "source": "body",
    "form": "",
-   "presets": ["Mayfair Check"],
+   "presets": ["Mayfair Check", "Camel Tartan"],
    "history": {
     "1": "2026-12-28: Longer legs, higher hips, a slightly smaller head and slimmer arms, for outfits that show the legs. A map from 1-1-1",
     "2": "2026-12-28: The hem of short skirts reaches a little further down the longer thigh, so it covers her when she crouches, sits and rides."
@@ -144,7 +144,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Sunset Cascade"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -155,7 +155,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Crimson Opera Robe"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -166,7 +166,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Raven Rosette"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -177,7 +177,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Pearl Regalia"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -188,7 +188,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Rose Soiree"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -199,7 +199,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Midnight Arcade"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -210,7 +210,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Gilded Meadow"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -221,7 +221,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Evergreen Winter Ball"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -232,7 +232,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Antique Taffeta"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -243,7 +243,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Violet Polonaise"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -254,7 +254,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Royal Masquerade"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -276,7 +276,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Teal Medallion"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -298,7 +298,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Wine Cascade"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -309,7 +309,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Camel Tartan"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -320,7 +320,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Houndstooth Atelier"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -331,7 +331,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Moonwater Satin"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -342,7 +342,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Glacial Procession"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -682,7 +682,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
+   "presets": ["Scarlet Regent", "Scarlet Regent, Stately", "Pearl Regalia"],
    "history": {
     "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving."
    }
@@ -725,7 +725,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Wine Cascade", "Camel Tartan", "Midnight Arcade", "Glacial Procession"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
@@ -738,7 +738,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Sunset Cascade"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
@@ -751,7 +751,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Sunset Cascade"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
@@ -764,7 +764,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Houndstooth Atelier", "Midnight Arcade"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
@@ -777,7 +777,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Rose Soiree"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
@@ -790,7 +790,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Moonwater Satin"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: Locks lie closer to the head and no longer stand away in loops",
@@ -828,7 +828,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Wine Cascade", "Gilded Meadow"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
@@ -853,7 +853,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Raven Rosette", "Houndstooth Atelier", "Teal Medallion"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
@@ -877,7 +877,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Moonwater Satin"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
@@ -890,7 +890,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Rose Soiree"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
@@ -928,7 +928,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Camel Tartan"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
@@ -1002,7 +1002,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Evergreen Winter Ball"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
@@ -1140,7 +1140,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Antique Taffeta", "Teal Medallion"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
@@ -1152,7 +1152,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Antique Taffeta", "Evergreen Winter Ball", "Crimson Opera Robe", "Royal Masquerade"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
@@ -1214,7 +1214,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Crimson Opera Robe", "Violet Polonaise", "Royal Masquerade"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
@@ -1250,7 +1250,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Violet Polonaise"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
@@ -1276,7 +1276,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Gilded Meadow", "Glacial Procession"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
@@ -1300,7 +1300,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Pearl Regalia"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
@@ -1313,7 +1313,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Raven Rosette"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
@@ -1624,6 +1624,105 @@
     "1": "2026-12-29: 3.0, one of ten hats. Passed the hat fit over all hairstyles, compat.py on all presets, and pictures in the game."
    }
   },
+  "2-1-34": {
+   "name": "Rolled Red Felt Hat",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": ["Houndstooth Atelier"],
+   "history": {
+    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0"
+   }
+  },
+  "2-1-35": {
+   "name": "Puckered Cap with Pearl Pins",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": ["Pearl Regalia"],
+   "history": {
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+   }
+  },
+  "2-1-36": {
+   "name": "Wire Coil Headpiece",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": ["Raven Rosette"],
+   "history": {
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+   }
+  },
+  "2-1-37": {
+   "name": "Halo Bonnet with Roses and Gold Leaves",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": ["Evergreen Winter Ball"],
+   "history": {
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+   }
+  },
+  "2-1-38": {
+   "name": "Tall Silver Lattice Crown",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": ["Crimson Opera Robe"],
+   "history": {
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+   }
+  },
+  "2-1-39": {
+   "name": "Garnet Brow Band",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": ["Gilded Meadow"],
+   "history": {
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+   }
+  },
+  "2-1-40": {
+   "name": "Wide Midnight Hat with Dusk Flowers",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": ["Midnight Arcade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+   }
+  },
+  "2-1-41": {
+   "name": "Silver Fur Hood",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": ["Glacial Procession"],
+   "history": {
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+   }
+  },
+  "2-1-42": {
+   "name": "Gold Filigree Mask and Tiara",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": ["Royal Masquerade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+   }
+  },
   "2-2-1": {
    "name": "Blush Rose Veil",
    "version": 1,
@@ -1666,6 +1765,17 @@
    "history": {
     "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving.",
     "2": "2026-12-27: Follows version 2 of the hat 2-1-21."
+   }
+  },
+  "2-2-6": {
+   "name": "Lace-Edged Bonnet Veil",
+   "version": 1,
+   "status": "approved",
+   "source": "veil",
+   "form": "",
+   "presets": ["Evergreen Winter Ball"],
+   "history": {
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
    }
   },
   "2-3-1": {
@@ -1904,6 +2014,182 @@
    "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving."
+   }
+  },
+  "2-3-30": {
+   "name": "Polished Gold Hoops",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Houndstooth Atelier"],
+   "history": {
+    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0"
+   }
+  },
+  "2-3-31": {
+   "name": "Pear Pearl Drops",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Pearl Regalia"],
+   "history": {
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+   }
+  },
+  "2-3-32": {
+   "name": "Jet Drops in Old Gold",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Antique Taffeta"],
+   "history": {
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+   }
+  },
+  "2-3-33": {
+   "name": "Single Jet Lace Drop",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Raven Rosette"],
+   "history": {
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+   }
+  },
+  "2-3-34": {
+   "name": "Small Crystal Chandeliers",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Rose Soiree"],
+   "history": {
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+   }
+  },
+  "2-3-35": {
+   "name": "Long Pearl Drops",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Evergreen Winter Ball"],
+   "history": {
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+   }
+  },
+  "2-3-36": {
+   "name": "Long Crystal Chandeliers",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Crimson Opera Robe"],
+   "history": {
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+   }
+  },
+  "2-3-37": {
+   "name": "Silver and Jet Drops",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Violet Polonaise"],
+   "history": {
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+   }
+  },
+  "2-3-38": {
+   "name": "Broad Gold Hoops",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Camel Tartan"],
+   "history": {
+    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0"
+   }
+  },
+  "2-3-39": {
+   "name": "Garnet Drops",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Gilded Meadow"],
+   "history": {
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+   }
+  },
+  "2-3-40": {
+   "name": "Long Silver Drops",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Moonwater Satin"],
+   "history": {
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+   }
+  },
+  "2-3-41": {
+   "name": "Emerald and Gold Chandeliers",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Teal Medallion"],
+   "history": {
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+   }
+  },
+  "2-3-42": {
+   "name": "Little Gold Drops",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Sunset Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0"
+   }
+  },
+  "2-3-43": {
+   "name": "Tiered Crystal Drops",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Midnight Arcade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+   }
+  },
+  "2-3-44": {
+   "name": "Three-Drop Sapphire Earrings",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Glacial Procession"],
+   "history": {
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+   }
+  },
+  "2-3-45": {
+   "name": "Sapphire Trefoil Drops",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Royal Masquerade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
    }
   },
   "3-1-1": {
@@ -2207,6 +2493,193 @@
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
    }
   },
+  "3-1-37": {
+   "name": "Houndstooth Bandeau",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Houndstooth Atelier"],
+   "history": {
+    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0"
+   }
+  },
+  "3-1-38": {
+   "name": "Clasped Black Court Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Pearl Regalia"],
+   "history": {
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+   }
+  },
+  "3-1-39": {
+   "name": "Striped Corset with Black Scrolls",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Antique Taffeta"],
+   "history": {
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+   }
+  },
+  "3-1-40": {
+   "name": "Nude Corset in Black Bands",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Raven Rosette"],
+   "history": {
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+   }
+  },
+  "3-1-41": {
+   "name": "Ruched Dusk Corset",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Wine Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+   }
+  },
+  "3-1-42": {
+   "name": "Feathered Rose Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Rose Soiree"],
+   "history": {
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+   }
+  },
+  "3-1-43": {
+   "name": "Evergreen Velvet Bodice with Jabot",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Evergreen Winter Ball"],
+   "history": {
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+   }
+  },
+  "3-1-44": {
+   "name": "Gold Embroidered Ivory Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Crimson Opera Robe"],
+   "history": {
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+   }
+  },
+  "3-1-45": {
+   "name": "Brocade Jacket Bodice over Lace",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Violet Polonaise"],
+   "history": {
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+   }
+  },
+  "3-1-46": {
+   "name": "Belted Camel Jacket",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Camel Tartan"],
+   "history": {
+    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0"
+   }
+  },
+  "3-1-47": {
+   "name": "Blossoming Golden Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Gilded Meadow"],
+   "history": {
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+   }
+  },
+  "3-1-48": {
+   "name": "Gathered Satin Halter",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Moonwater Satin"],
+   "history": {
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+   }
+  },
+  "3-1-49": {
+   "name": "Interlaced Teal Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Teal Medallion"],
+   "history": {
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+   }
+  },
+  "3-1-50": {
+   "name": "Two-Colour Pleated V Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Sunset Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0"
+   }
+  },
+  "3-1-51": {
+   "name": "Black Velvet Bodice with Gold Leaves",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Midnight Arcade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+   }
+  },
+  "3-1-52": {
+   "name": "Jewelled Ice-Blue Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Glacial Procession"],
+   "history": {
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+   }
+  },
+  "3-1-53": {
+   "name": "Royal Blue Laced Bodice",
+   "version": 1,
+   "status": "approved",
+   "source": "bodice",
+   "form": "",
+   "presets": ["Royal Masquerade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+   }
+  },
   "3-2-1": {
    "name": "Ruffled Ivory Jabot",
    "version": 1,
@@ -2345,6 +2818,94 @@
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
    }
   },
+  "3-2-17": {
+   "name": "Ruff of Lace Petals",
+   "version": 1,
+   "status": "approved",
+   "source": "collar",
+   "form": "",
+   "presets": ["Pearl Regalia"],
+   "history": {
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+   }
+  },
+  "3-2-18": {
+   "name": "Rose Lace Yoke Collar",
+   "version": 1,
+   "status": "approved",
+   "source": "collar",
+   "form": "",
+   "presets": ["Antique Taffeta"],
+   "history": {
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+   }
+  },
+  "3-2-19": {
+   "name": "High Lace Collar with Emerald",
+   "version": 1,
+   "status": "approved",
+   "source": "collar",
+   "form": "",
+   "presets": ["Evergreen Winter Ball"],
+   "history": {
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+   }
+  },
+  "3-2-20": {
+   "name": "Ruffled Black Collar",
+   "version": 1,
+   "status": "approved",
+   "source": "collar",
+   "form": "",
+   "presets": ["Violet Polonaise"],
+   "history": {
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+   }
+  },
+  "3-2-21": {
+   "name": "Camel Collar with Scarf Bow",
+   "version": 1,
+   "status": "approved",
+   "source": "collar",
+   "form": "",
+   "presets": ["Camel Tartan"],
+   "history": {
+    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0"
+   }
+  },
+  "3-2-22": {
+   "name": "Beaded Yoke Collar",
+   "version": 1,
+   "status": "approved",
+   "source": "collar",
+   "form": "",
+   "presets": ["Teal Medallion"],
+   "history": {
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+   }
+  },
+  "3-2-23": {
+   "name": "Dusk Satin Bertha with Gold Clasp",
+   "version": 1,
+   "status": "approved",
+   "source": "collar",
+   "form": "",
+   "presets": ["Midnight Arcade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+   }
+  },
+  "3-2-24": {
+   "name": "Pleated Fan Ruff",
+   "version": 1,
+   "status": "approved",
+   "source": "collar",
+   "form": "",
+   "presets": ["Royal Masquerade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+   }
+  },
   "3-3-1": {
    "name": "Celestial Pendant",
    "version": 1,
@@ -2472,6 +3033,105 @@
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
    }
   },
+  "3-3-16": {
+   "name": "Pearl Ropes with a Red Heart",
+   "version": 1,
+   "status": "approved",
+   "source": "necklace",
+   "form": "",
+   "presets": ["Pearl Regalia"],
+   "history": {
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+   }
+  },
+  "3-3-17": {
+   "name": "Jet Velvet Choker",
+   "version": 1,
+   "status": "approved",
+   "source": "necklace",
+   "form": "",
+   "presets": ["Raven Rosette"],
+   "history": {
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+   }
+  },
+  "3-3-18": {
+   "name": "Dark Cord with a Silver Bell",
+   "version": 1,
+   "status": "approved",
+   "source": "necklace",
+   "form": "",
+   "presets": ["Wine Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+   }
+  },
+  "3-3-19": {
+   "name": "Crystal Collar with a Drop",
+   "version": 1,
+   "status": "approved",
+   "source": "necklace",
+   "form": "",
+   "presets": ["Rose Soiree"],
+   "history": {
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+   }
+  },
+  "3-3-20": {
+   "name": "Crystal and Ruby Collar",
+   "version": 1,
+   "status": "approved",
+   "source": "necklace",
+   "form": "",
+   "presets": ["Crimson Opera Robe"],
+   "history": {
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+   }
+  },
+  "3-3-21": {
+   "name": "Jet Pendant Choker",
+   "version": 1,
+   "status": "approved",
+   "source": "necklace",
+   "form": "",
+   "presets": ["Violet Polonaise"],
+   "history": {
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+   }
+  },
+  "3-3-22": {
+   "name": "Velvet Choker with Crystal Drops",
+   "version": 1,
+   "status": "approved",
+   "source": "necklace",
+   "form": "",
+   "presets": ["Midnight Arcade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+   }
+  },
+  "3-3-23": {
+   "name": "Sapphire Cascade Necklace",
+   "version": 1,
+   "status": "approved",
+   "source": "necklace",
+   "form": "",
+   "presets": ["Glacial Procession"],
+   "history": {
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+   }
+  },
+  "3-3-24": {
+   "name": "Velvet Choker with Pearl Swags",
+   "version": 1,
+   "status": "approved",
+   "source": "necklace",
+   "form": "",
+   "presets": ["Royal Masquerade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+   }
+  },
   "3-4-1": {
    "name": "Ivory Rose Sash",
    "version": 1,
@@ -2553,6 +3213,17 @@
    "presets": ["Ivory Promenade"],
    "history": {
     "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving."
+   }
+  },
+  "3-4-11": {
+   "name": "Twisted Two-Colour Sash",
+   "version": 1,
+   "status": "approved",
+   "source": "waist",
+   "form": "",
+   "presets": ["Sunset Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0"
    }
   },
   "3-5-1": {
@@ -2964,6 +3635,171 @@
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
    }
   },
+  "4-1-34": {
+   "name": "Hanging Court Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Pearl Regalia"],
+   "history": {
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+   }
+  },
+  "4-1-35": {
+   "name": "Crumpled Taffeta Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Antique Taffeta"],
+   "history": {
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+   }
+  },
+  "4-1-36": {
+   "name": "Black Taffeta Rosettes",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Raven Rosette"],
+   "history": {
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+   }
+  },
+  "4-1-37": {
+   "name": "Crushed Wine Puffs",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Wine Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+   }
+  },
+  "4-1-38": {
+   "name": "Single Feathered Shoulder",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Rose Soiree"],
+   "history": {
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+   }
+  },
+  "4-1-39": {
+   "name": "Lace Puffs with Velvet Bells",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Evergreen Winter Ball"],
+   "history": {
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+   }
+  },
+  "4-1-40": {
+   "name": "Crimson Balloon Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Crimson Opera Robe"],
+   "history": {
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+   }
+  },
+  "4-1-41": {
+   "name": "Brocade Sleeves with Lace Falls",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Violet Polonaise"],
+   "history": {
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+   }
+  },
+  "4-1-42": {
+   "name": "Camel Sleeves with Button Tabs",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Camel Tartan"],
+   "history": {
+    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0"
+   }
+  },
+  "4-1-43": {
+   "name": "Floating Tulle Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Gilded Meadow"],
+   "history": {
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+   }
+  },
+  "4-1-44": {
+   "name": "Silver Bead Armlets",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Moonwater Satin"],
+   "history": {
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+   }
+  },
+  "4-1-45": {
+   "name": "Teal Sleeves with Beaded Cuffs",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Teal Medallion"],
+   "history": {
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+   }
+  },
+  "4-1-46": {
+   "name": "Buttoned Velvet Sleeves with Tulle Falls",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Midnight Arcade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+   }
+  },
+  "4-1-47": {
+   "name": "Fur-Edged Hanging Sleeves",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Glacial Procession"],
+   "history": {
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+   }
+  },
+  "4-1-48": {
+   "name": "Velvet Sleeves with Silk Puffs",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Royal Masquerade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+   }
+  },
   "4-2-1": {
    "name": "Midnight Opera Gloves",
    "version": 1,
@@ -3131,6 +3967,61 @@
    "source": "chapel",
    "form": "",
    "presets": ["The Chapel Satin"]
+  },
+  "4-2-22": {
+   "name": "White Gloves with Red Palms",
+   "version": 1,
+   "status": "approved",
+   "source": "gloves",
+   "form": "",
+   "presets": ["Houndstooth Atelier"],
+   "history": {
+    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0"
+   }
+  },
+  "4-2-23": {
+   "name": "Crushed Black Long Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "gloves",
+   "form": "",
+   "presets": ["Raven Rosette"],
+   "history": {
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+   }
+  },
+  "4-2-24": {
+   "name": "Crushed Wine Long Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "gloves",
+   "form": "",
+   "presets": ["Wine Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+   }
+  },
+  "4-2-25": {
+   "name": "Black Leather Day Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "gloves",
+   "form": "",
+   "presets": ["Camel Tartan"],
+   "history": {
+    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0"
+   }
+  },
+  "4-2-26": {
+   "name": "White Masquerade Gloves",
+   "version": 1,
+   "status": "approved",
+   "source": "gloves",
+   "form": "",
+   "presets": ["Royal Masquerade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+   }
   },
   "5-1-1": {
    "name": "Ivory Lace Underskirt",
@@ -3554,6 +4445,314 @@
    "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: Dark underskirt of the refined Scarlet Regent"
+   }
+  },
+  "5-1-42": {
+   "name": "Black Court Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Pearl Regalia"],
+   "history": {
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+   }
+  },
+  "5-1-43": {
+   "name": "Grand Black Court Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Pearl Regalia"],
+   "history": {
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+   }
+  },
+  "5-1-44": {
+   "name": "Bronze Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Antique Taffeta"],
+   "history": {
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+   }
+  },
+  "5-1-45": {
+   "name": "Grand Bronze Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Antique Taffeta"],
+   "history": {
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+   }
+  },
+  "5-1-46": {
+   "name": "Black Taffeta Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Raven Rosette"],
+   "history": {
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+   }
+  },
+  "5-1-47": {
+   "name": "Grand Black Taffeta Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Raven Rosette"],
+   "history": {
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+   }
+  },
+  "5-1-48": {
+   "name": "Charcoal Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Wine Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+   }
+  },
+  "5-1-49": {
+   "name": "Grand Charcoal Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Wine Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+   }
+  },
+  "5-1-50": {
+   "name": "Rose Silk Slip Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Rose Soiree"],
+   "history": {
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+   }
+  },
+  "5-1-51": {
+   "name": "Grand Rose Silk Slip Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Rose Soiree"],
+   "history": {
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+   }
+  },
+  "5-1-52": {
+   "name": "Deep Green Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Evergreen Winter Ball"],
+   "history": {
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+   }
+  },
+  "5-1-53": {
+   "name": "Grand Deep Green Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Evergreen Winter Ball"],
+   "history": {
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+   }
+  },
+  "5-1-54": {
+   "name": "Ivory Silk Slip Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Crimson Opera Robe"],
+   "history": {
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+   }
+  },
+  "5-1-55": {
+   "name": "Grand Ivory Silk Slip Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Crimson Opera Robe"],
+   "history": {
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+   }
+  },
+  "5-1-56": {
+   "name": "Black Walking Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Violet Polonaise"],
+   "history": {
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+   }
+  },
+  "5-1-57": {
+   "name": "Grand Black Walking Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Violet Polonaise"],
+   "history": {
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+   }
+  },
+  "5-1-58": {
+   "name": "Golden Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Gilded Meadow"],
+   "history": {
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+   }
+  },
+  "5-1-59": {
+   "name": "Grand Golden Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Gilded Meadow"],
+   "history": {
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+   }
+  },
+  "5-1-60": {
+   "name": "Blue Satin Slip Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Moonwater Satin"],
+   "history": {
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+   }
+  },
+  "5-1-61": {
+   "name": "Grand Blue Satin Slip Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Moonwater Satin"],
+   "history": {
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+   }
+  },
+  "5-1-62": {
+   "name": "Teal Satin Slip Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Teal Medallion"],
+   "history": {
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+   }
+  },
+  "5-1-63": {
+   "name": "Grand Teal Satin Slip Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Teal Medallion"],
+   "history": {
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+   }
+  },
+  "5-1-64": {
+   "name": "Ink Satin Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Midnight Arcade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+   }
+  },
+  "5-1-65": {
+   "name": "Grand Ink Satin Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Midnight Arcade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+   }
+  },
+  "5-1-66": {
+   "name": "Powder-Blue Satin Slip Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Glacial Procession"],
+   "history": {
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+   }
+  },
+  "5-1-67": {
+   "name": "Grand Powder-Blue Satin Slip Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Glacial Procession"],
+   "history": {
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+   }
+  },
+  "5-1-68": {
+   "name": "Ivory Masquerade Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Royal Masquerade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+   }
+  },
+  "5-1-69": {
+   "name": "Grand Ivory Masquerade Petticoat",
+   "version": 1,
+   "status": "approved",
+   "source": "underskirt",
+   "form": "",
+   "presets": ["Royal Masquerade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
    }
   },
   "5-2-1": {
@@ -4136,6 +5335,358 @@
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
    }
   },
+  "5-2-64": {
+   "name": "Wide Houndstooth Trousers",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Houndstooth Atelier"],
+   "history": {
+    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0"
+   }
+  },
+  "5-2-65": {
+   "name": "Ivory Skirt with Gold Brocade Bands",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Pearl Regalia"],
+   "history": {
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+   }
+  },
+  "5-2-66": {
+   "name": "Grand Ivory Skirt with Gold Brocade Bands",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Pearl Regalia"],
+   "history": {
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+   }
+  },
+  "5-2-67": {
+   "name": "Warm Bronze Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Antique Taffeta"],
+   "history": {
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+   }
+  },
+  "5-2-68": {
+   "name": "Grand Warm Bronze Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Antique Taffeta"],
+   "history": {
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+   }
+  },
+  "5-2-69": {
+   "name": "Black Skirt with Scrolled Panel",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Raven Rosette"],
+   "history": {
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+   }
+  },
+  "5-2-70": {
+   "name": "Grand Black Skirt with Scrolled Panel",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Raven Rosette"],
+   "history": {
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+   }
+  },
+  "5-2-71": {
+   "name": "Wine Skirt with Torn Lace",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Wine Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+   }
+  },
+  "5-2-72": {
+   "name": "Grand Wine Skirt with Torn Lace",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Wine Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+   }
+  },
+  "5-2-73": {
+   "name": "Rose Sheath with a Chiffon Train",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Rose Soiree"],
+   "history": {
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+   }
+  },
+  "5-2-74": {
+   "name": "Grand Rose Sheath with a Chiffon Train",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Rose Soiree"],
+   "history": {
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+   }
+  },
+  "5-2-75": {
+   "name": "White Embroidered Velvet Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Evergreen Winter Ball"],
+   "history": {
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+   }
+  },
+  "5-2-76": {
+   "name": "Grand White Embroidered Velvet Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Evergreen Winter Ball"],
+   "history": {
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+   }
+  },
+  "5-2-77": {
+   "name": "Poppy Embroidered Ivory Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Crimson Opera Robe"],
+   "history": {
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+   }
+  },
+  "5-2-78": {
+   "name": "Grand Poppy Embroidered Ivory Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Crimson Opera Robe"],
+   "history": {
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+   }
+  },
+  "5-2-79": {
+   "name": "Flounced Black Skirt with Brocade Panel",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Violet Polonaise"],
+   "history": {
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+   }
+  },
+  "5-2-80": {
+   "name": "Grand Flounced Black Skirt with Brocade Panel",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Violet Polonaise"],
+   "history": {
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+   }
+  },
+  "5-2-81": {
+   "name": "Bias Tartan Mini Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Camel Tartan"],
+   "history": {
+    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0"
+   }
+  },
+  "5-2-82": {
+   "name": "Pleated Golden Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Gilded Meadow"],
+   "history": {
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+   }
+  },
+  "5-2-83": {
+   "name": "Grand Pleated Golden Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Gilded Meadow"],
+   "history": {
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+   }
+  },
+  "5-2-84": {
+   "name": "Bias Satin Column Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Moonwater Satin"],
+   "history": {
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+   }
+  },
+  "5-2-85": {
+   "name": "Grand Bias Satin Column Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Moonwater Satin"],
+   "history": {
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+   }
+  },
+  "5-2-86": {
+   "name": "Teal Column with Gold Scrollwork",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Teal Medallion"],
+   "history": {
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+   }
+  },
+  "5-2-87": {
+   "name": "Grand Teal Column with Gold Scrollwork",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Teal Medallion"],
+   "history": {
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+   }
+  },
+  "5-2-88": {
+   "name": "Two-Colour High and Low Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Sunset Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0"
+   }
+  },
+  "5-2-89": {
+   "name": "Grand Two-Colour High and Low Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Sunset Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0"
+   }
+  },
+  "5-2-90": {
+   "name": "Black Knife-Pleated Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Midnight Arcade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+   }
+  },
+  "5-2-91": {
+   "name": "Grand Black Knife-Pleated Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Midnight Arcade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+   }
+  },
+  "5-2-92": {
+   "name": "Blue Satin Skirt with a Sapphire Band",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Glacial Procession"],
+   "history": {
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+   }
+  },
+  "5-2-93": {
+   "name": "Grand Blue Satin Skirt with a Sapphire Band",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Glacial Procession"],
+   "history": {
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+   }
+  },
+  "5-2-94": {
+   "name": "Ivory Pleats with a Yellow Satin Hem",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Royal Masquerade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+   }
+  },
+  "5-2-95": {
+   "name": "Grand Ivory Pleats with a Yellow Satin Hem",
+   "version": 1,
+   "status": "approved",
+   "source": "skirt",
+   "form": "",
+   "presets": ["Royal Masquerade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+   }
+  },
   "5-3-1": {
    "name": "Lilac Embroidered Overskirt",
    "version": 1,
@@ -4418,6 +5969,314 @@
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
    }
   },
+  "5-3-32": {
+   "name": "Open Robe with Pearl Clasps",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Pearl Regalia"],
+   "history": {
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+   }
+  },
+  "5-3-33": {
+   "name": "Grand Open Robe with Pearl Clasps",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Pearl Regalia"],
+   "history": {
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+   }
+  },
+  "5-3-34": {
+   "name": "Sheer Black Veil Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Antique Taffeta"],
+   "history": {
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+   }
+  },
+  "5-3-35": {
+   "name": "Grand Sheer Black Veil Skirt",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Antique Taffeta"],
+   "history": {
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+   }
+  },
+  "5-3-36": {
+   "name": "Taffeta Hip Poufs",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Raven Rosette"],
+   "history": {
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+   }
+  },
+  "5-3-37": {
+   "name": "Grand Taffeta Hip Poufs",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Raven Rosette"],
+   "history": {
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+   }
+  },
+  "5-3-38": {
+   "name": "Cowled Wine Apron and Scarves",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Wine Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+   }
+  },
+  "5-3-39": {
+   "name": "Grand Cowled Wine Apron and Scarves",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Wine Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+   }
+  },
+  "5-3-40": {
+   "name": "Feathered Rows with Crystal Scrolls",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Rose Soiree"],
+   "history": {
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+   }
+  },
+  "5-3-41": {
+   "name": "Grand Feathered Rows with Crystal Scrolls",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Rose Soiree"],
+   "history": {
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+   }
+  },
+  "5-3-42": {
+   "name": "Tiered Winter Lace Robe",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Evergreen Winter Ball"],
+   "history": {
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+   }
+  },
+  "5-3-43": {
+   "name": "Grand Tiered Winter Lace Robe",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Evergreen Winter Ball"],
+   "history": {
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+   }
+  },
+  "5-3-44": {
+   "name": "Crimson Velvet Opera Robe",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Crimson Opera Robe"],
+   "history": {
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+   }
+  },
+  "5-3-45": {
+   "name": "Grand Crimson Velvet Opera Robe",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Crimson Opera Robe"],
+   "history": {
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+   }
+  },
+  "5-3-46": {
+   "name": "Violet Polonaise with Ruffled Edges",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Violet Polonaise"],
+   "history": {
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+   }
+  },
+  "5-3-47": {
+   "name": "Grand Violet Polonaise with Ruffled Edges",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Violet Polonaise"],
+   "history": {
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+   }
+  },
+  "5-3-48": {
+   "name": "Meadow Tulle",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Gilded Meadow"],
+   "history": {
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+   }
+  },
+  "5-3-49": {
+   "name": "Grand Meadow Tulle",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Gilded Meadow"],
+   "history": {
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+   }
+  },
+  "5-3-50": {
+   "name": "Medallion Cape Train",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Teal Medallion"],
+   "history": {
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+   }
+  },
+  "5-3-51": {
+   "name": "Grand Medallion Cape Train",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Teal Medallion"],
+   "history": {
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+   }
+  },
+  "5-3-52": {
+   "name": "Cascading Edge Ruffles",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Sunset Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0"
+   }
+  },
+  "5-3-53": {
+   "name": "Grand Cascading Edge Ruffles",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Sunset Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0"
+   }
+  },
+  "5-3-54": {
+   "name": "Gilded Arcade Overskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Midnight Arcade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+   }
+  },
+  "5-3-55": {
+   "name": "Grand Gilded Arcade Overskirt",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Midnight Arcade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+   }
+  },
+  "5-3-56": {
+   "name": "Glacial Brocade Train",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Glacial Procession"],
+   "history": {
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+   }
+  },
+  "5-3-57": {
+   "name": "Grand Glacial Brocade Train",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Glacial Procession"],
+   "history": {
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+   }
+  },
+  "5-3-58": {
+   "name": "Royal Velvet Robe in Gold Lace",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Royal Masquerade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+   }
+  },
+  "5-3-59": {
+   "name": "Grand Royal Velvet Robe in Gold Lace",
+   "version": 1,
+   "status": "approved",
+   "source": "overskirt",
+   "form": "",
+   "presets": ["Royal Masquerade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+   }
+  },
   "5-4-1": {
    "name": "Violet Satin Back Drape",
    "version": 1,
@@ -4678,6 +6537,50 @@
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
    }
   },
+  "5-4-31": {
+   "name": "Champagne Swags with Roses and Pearls",
+   "version": 1,
+   "status": "approved",
+   "source": "drapery",
+   "form": "",
+   "presets": ["Evergreen Winter Ball"],
+   "history": {
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+   }
+  },
+  "5-4-32": {
+   "name": "Grand Champagne Swags with Roses and Pearls",
+   "version": 1,
+   "status": "approved",
+   "source": "drapery",
+   "form": "",
+   "presets": ["Evergreen Winter Ball"],
+   "history": {
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+   }
+  },
+  "5-4-33": {
+   "name": "Twice Pinned Back Drape",
+   "version": 1,
+   "status": "approved",
+   "source": "drapery",
+   "form": "",
+   "presets": ["Moonwater Satin"],
+   "history": {
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+   }
+  },
+  "5-4-34": {
+   "name": "Grand Twice Pinned Back Drape",
+   "version": 1,
+   "status": "approved",
+   "source": "drapery",
+   "form": "",
+   "presets": ["Moonwater Satin"],
+   "history": {
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+   }
+  },
   "6-1-1": {
    "name": "Aubergine Lace Stole",
    "version": 1,
@@ -4806,6 +6709,39 @@
    "form": "",
    "presets": ["The Swan Vow"]
   },
+  "6-1-17": {
+   "name": "Opera Robe Shoulders with Dark Fur",
+   "version": 1,
+   "status": "approved",
+   "source": "stole",
+   "form": "",
+   "presets": ["Crimson Opera Robe"],
+   "history": {
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+   }
+  },
+  "6-1-18": {
+   "name": "Crossed Teal Cape",
+   "version": 1,
+   "status": "approved",
+   "source": "stole",
+   "form": "",
+   "presets": ["Teal Medallion"],
+   "history": {
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+   }
+  },
+  "6-1-19": {
+   "name": "Silver Fur Mantle over Brocade",
+   "version": 1,
+   "status": "approved",
+   "source": "stole",
+   "form": "",
+   "presets": ["Glacial Procession"],
+   "history": {
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+   }
+  },
   "6-2-1": {
    "name": "Cropped Ivory Tweed Jacket",
    "version": 1,
@@ -4839,6 +6775,17 @@
    "presets": ["Mayfair Check"],
    "history": {
     "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving."
+   }
+  },
+  "6-2-5": {
+   "name": "Cropped Houndstooth Jacket",
+   "version": 1,
+   "status": "approved",
+   "source": "jacket",
+   "form": "",
+   "presets": ["Houndstooth Atelier"],
+   "history": {
+    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0"
    }
   },
   "7-1-1": {
@@ -5105,6 +7052,50 @@
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
    }
   },
+  "7-1-33": {
+   "name": "Rolled Silk Roses",
+   "version": 1,
+   "status": "approved",
+   "source": "flourish",
+   "form": "",
+   "presets": ["Wine Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+   }
+  },
+  "7-1-34": {
+   "name": "Grand Rolled Silk Roses",
+   "version": 1,
+   "status": "approved",
+   "source": "flourish",
+   "form": "",
+   "presets": ["Wine Cascade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+   }
+  },
+  "7-1-35": {
+   "name": "Fans of Dusk Tulle",
+   "version": 1,
+   "status": "approved",
+   "source": "flourish",
+   "form": "",
+   "presets": ["Midnight Arcade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+   }
+  },
+  "7-1-36": {
+   "name": "Grand Fans of Dusk Tulle",
+   "version": 1,
+   "status": "approved",
+   "source": "flourish",
+   "form": "",
+   "presets": ["Midnight Arcade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+   }
+  },
   "7-2-1": {
    "name": "Navy Rear Sash",
    "version": 1,
@@ -5213,6 +7204,17 @@
    "history": {
     "1": "2026-12-27: Royal finish of Scarlet Regent. The owner ordered it to be made, committed, pushed and released on 2026-12-27.",
     "2": "2026-12-27: The refinement of 2.5: deeper maroon, dark contrast, three shoulder tiers, longer grand train. The stone of the back bow is unchanged"
+   }
+  },
+  "7-2-13": {
+   "name": "Great Gold Satin Waist Bow",
+   "version": 1,
+   "status": "approved",
+   "source": "bow",
+   "form": "",
+   "presets": ["Royal Masquerade"],
+   "history": {
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
    }
   },
   "7-3-1": {
@@ -5689,7 +7691,7 @@
    "status": "approved",
    "source": "fan",
    "form": "",
-   "presets": [],
+   "presets": ["Royal Masquerade"],
    "history": {
     "1": "2026-12-29: 3.0, one of ten fans. Passed all fan checks, compat.py on all presets, and pictures in the game."
    }
@@ -6362,7 +8364,7 @@
    "status": "approved",
    "source": "shoes",
    "form": "",
-   "presets": [],
+   "presets": ["Pearl Regalia", "Antique Taffeta", "Houndstooth Atelier", "Evergreen Winter Ball", "Crimson Opera Robe", "Glacial Procession", "Royal Masquerade"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -6395,7 +8397,7 @@
    "status": "approved",
    "source": "shoes",
    "form": "",
-   "presets": [],
+   "presets": ["Rose Soiree", "Moonwater Satin", "Teal Medallion"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -6406,7 +8408,7 @@
    "status": "approved",
    "source": "shoes",
    "form": "",
-   "presets": [],
+   "presets": ["Gilded Meadow"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -6472,7 +8474,7 @@
    "status": "approved",
    "source": "shoes",
    "form": "",
-   "presets": [],
+   "presets": ["Camel Tartan"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -6483,7 +8485,7 @@
    "status": "approved",
    "source": "shoes",
    "form": "",
-   "presets": [],
+   "presets": ["Raven Rosette", "Wine Cascade", "Violet Polonaise", "Midnight Arcade"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -6505,7 +8507,7 @@
    "status": "approved",
    "source": "shoes",
    "form": "",
-   "presets": [],
+   "presets": ["Sunset Cascade"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }

@@ -1,0 +1,44 @@
+{
+ "outfit": "operarobe",
+ "recipe": "outfits/ga1/operarobe.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "crown",
+   "kind": "operarobe",
+   "part": "crown",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#c59a45",
+     "deep": "#6c5526",
+     "lit": "#ffcf6d"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#c3c5cc",
+     "deep": "#6b6c70",
+     "lit": "#feffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#b3172a",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f2f4fa",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {}
+}

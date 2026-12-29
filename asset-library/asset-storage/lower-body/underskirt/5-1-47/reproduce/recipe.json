@@ -1,0 +1,58 @@
+{
+ "outfit": "ravenrosette",
+ "recipe": "outfits/ga1/ravenrosette.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "under",
+   "kind": "ravenrosette",
+   "part": "under",
+   "bone": "skirt",
+   "motion": "gala",
+   "span": [9.8, 23.7],
+   "grand": 1
+  }
+ ],
+ "materials": {
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#19151b",
+     "deep": "#080609",
+     "lit": "#453b49",
+     "shadow": "#040304"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#231e28",
+     "deep": "#0c0a0e",
+     "lit": "#574d60",
+     "shadow": "#060507"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#b08f7c",
+     "deep": "#74594a",
+     "lit": "#dcc0ad",
+     "shadow": "#553f33"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#3a3139",
+     "deep": "#161216",
+     "lit": "#85747f",
+     "shadow": "#0c090c"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ },
+ "surfaces": {
+  "cloths": "satin"
+ }
+}

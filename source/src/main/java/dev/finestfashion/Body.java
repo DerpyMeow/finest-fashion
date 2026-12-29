@@ -133,7 +133,7 @@ final class Body {
         String gown=l.source("skirt");boolean close=plain(gown);
         if(!wood){
             // Nobody is bare under a gown: linen closes the body from below, and the legs wear drawers, or fitted ones under what is cut close.
-            out.add(piece("briefs"));out.add(piece(!close||!skirt?"drawers":Couturier.SHORT.contains(gown)?"shorts":"longshorts"));
+            out.add(piece("briefs"));out.add(piece(!skirt||!close&&!Couturier.SHORT.contains(gown)?"drawers":Couturier.SHORT.contains(gown)?"shorts":"longshorts"));
         }
         var h=l.piece("hosiery");String kind=h==null||h.from==null?null:h.from;boolean bare=Look.NONE.equals(kind)||kind==null&&close&&!Couturier.HOSE.containsKey(gown);
         if(legs){limb(out,dyes,"leg",skin,bark);if(foot)limb(out,dyes,"foot"+step,skin,bark);}

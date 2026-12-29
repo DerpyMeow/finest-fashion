@@ -1,0 +1,116 @@
+{
+ "id": "5-3-54",
+ "name": "Gilded Arcade Overskirt",
+ "type": "overskirt",
+ "place": "overskirt",
+ "version": 1,
+ "panels": [
+  {
+   "name": "robe",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 10281,
+   "faces": 7671
+  },
+  {
+   "name": "arcade",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 23047,
+   "faces": 17416
+  },
+  {
+   "name": "chains",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 7762,
+   "faces": 6363
+  },
+  {
+   "name": "peplum",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 12587,
+   "faces": 10823
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lace",
+   "file": "5-3-54_lace.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lace", "978eb1", "d8d1e8"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-3-54_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "15121a", "464051"],
+    [101, "cloths_2", "1e1921", "574e5d"],
+    [102, "cloths_3", "262239", "68638c"],
+    [103, "cloths_4", "454c7c", "8790c4"]
+   ]
+  },
+  {
+   "name": "silks",
+   "file": "5-3-54_silks.png",
+   "fabric": "s",
+   "colors": [
+    [100, "silks_1", "a999bc", "e7dcf1"],
+    [101, "silks_2", "706584", "b3a7c5"],
+    [102, "silks_3", "9eaad7", "e6ecfd"],
+    [103, "silks_4", "656fb1", "afb9ed"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-54_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "trims_1", "bf9a55", "f0c679"],
+    [101, "trims_2", "b9bccb", "e9ecf6"],
+    [102, "trims_3", "dbe0f2", "ffffff"],
+    [103, "trims_4", "dae0f1", "ffffff"]
+   ]
+  }
+ ]
+}

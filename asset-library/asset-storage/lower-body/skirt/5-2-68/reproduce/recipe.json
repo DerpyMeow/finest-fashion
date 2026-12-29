@@ -1,0 +1,58 @@
+{
+ "outfit": "antiquetaffeta",
+ "recipe": "outfits/ga1/antiquetaffeta.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "skirt",
+   "kind": "antiquetaffeta",
+   "part": "skirt",
+   "bone": "skirt",
+   "motion": "gala",
+   "span": [9.8, 23.7],
+   "grand": 1
+  }
+ ],
+ "materials": {
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#96704e",
+     "deep": "#553c28",
+     "lit": "#cfa67d",
+     "shadow": "#3a291d"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#191314",
+     "deep": "#0a0707",
+     "lit": "#4a3c3a",
+     "shadow": "#050303"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#d9a593",
+     "deep": "#a57a6a",
+     "lit": "#f5ddce",
+     "shadow": "#85604f"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#85734f",
+     "deep": "#4b3f29",
+     "lit": "#bfab7f",
+     "shadow": "#352c1c"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ },
+ "surfaces": {
+  "cloths": "satin"
+ }
+}

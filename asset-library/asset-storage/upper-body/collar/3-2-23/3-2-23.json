@@ -1,0 +1,57 @@
+{
+ "id": "3-2-23",
+ "name": "Dusk Satin Bertha with Gold Clasp",
+ "type": "collar",
+ "place": "collar",
+ "version": 1,
+ "panels": [
+  {
+   "name": "collar",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7026,
+   "faces": 6004
+  }
+ ],
+ "cloths": [
+  {
+   "name": "lace",
+   "file": "3-2-23_lace.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lace", "978eb1", "d8d1e8"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-2-23_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "15121a", "464051"],
+    [101, "cloths_2", "1e1921", "574e5d"],
+    [102, "cloths_3", "262239", "68638c"],
+    [103, "cloths_4", "454c7c", "8790c4"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-2-23_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "trims_1", "bf9a55", "f0c679"],
+    [101, "trims_2", "b9bccb", "e9ecf6"],
+    [102, "trims_3", "dbe0f2", "ffffff"],
+    [103, "trims_4", "dae0f1", "ffffff"]
+   ]
+  }
+ ]
+}

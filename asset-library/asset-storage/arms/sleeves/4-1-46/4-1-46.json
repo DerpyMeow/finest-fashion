@@ -1,0 +1,73 @@
+{
+ "id": "4-1-46",
+ "name": "Buttoned Velvet Sleeves with Tulle Falls",
+ "type": "sleeves",
+ "place": "sleeves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3917,
+   "faces": 3231
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3917,
+   "faces": 3231
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "4-1-46_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "1b161f", "50445b"]
+   ]
+  },
+  {
+   "name": "silks",
+   "file": "4-1-46_silks.png",
+   "fabric": "s",
+   "colors": [
+    [100, "silks_1", "a999bc", "e7dcf1"],
+    [101, "silks_2", "706584", "b3a7c5"],
+    [102, "silks_3", "9eaad7", "e6ecfd"],
+    [103, "silks_4", "656fb1", "afb9ed"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-46_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "trims_1", "bf9a55", "f0c679"],
+    [101, "trims_2", "b9bccb", "e9ecf6"],
+    [102, "trims_3", "dbe0f2", "ffffff"],
+    [103, "trims_4", "dae0f1", "ffffff"]
+   ]
+  }
+ ]
+}

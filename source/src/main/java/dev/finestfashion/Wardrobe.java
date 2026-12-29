@@ -48,7 +48,7 @@ final class Wardrobe {
     /** Whose figure the clothes are on. */
     Stature build=Stature.CLASSIC;
     /** The skirt is cut close or short, so the legs carry it. */
-    boolean close;
+    boolean close,trousers,narrow;
     /** Put together from parts of several outfits, or recoloured. Its parts are all worn, whatever the switches say. */
     boolean composed;
     /** The violet lace stole hangs from both elbows. Only a composed look can wear it with another gown. */
@@ -64,6 +64,8 @@ final class Wardrobe {
     /** The umbrella, drawn by Parasol. */
     Part[] parasol;
     boolean capelet;
+    /** Whether some of what lies over the arms are sleeves. */
+    boolean hangs;
     Part[] parts;
     final RenderType solid,transparent;
     int largest;
@@ -75,6 +77,10 @@ final class Wardrobe {
         RenderType cloth;
         /** Component name, set when an outfit is taken apart. */
         String component="";
+        /** Sleeves that hang from the shoulder to the knee. */
+        boolean hangs;
+        /** A cape that reaches below the elbows. Its back stays behind when the arms go forward. */
+        boolean flows;
         /** Openwork that is cut out, so the skin behind it shows. */
         boolean open;
         /** A dyed face keeps its closed eyes on another place of the page. */
@@ -113,7 +119,7 @@ final class Wardrobe {
         Part(Part p,Mesh mesh,RenderType cloth,boolean always){this(p,mesh,cloth,always,p.slot>=13&&p.slot<=15&&always?8:p.slot);}
         Part(Part p,Mesh mesh,RenderType cloth,boolean always,int slot){
             this.slot=slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;hinge=p.hinge;stands=p.stands;limb=p.limb;fist=p.fist;near=p.near;hidden=p.hidden;shut=p.shut;shutCloth=p.shutCloth;
-            stiffness=p.stiffness;drag=p.drag;flex=p.flex;flutter=p.flutter;this.cloth=cloth;component=p.component;open=p.open;palm=p.palm;
+            stiffness=p.stiffness;drag=p.drag;flex=p.flex;flutter=p.flutter;this.cloth=cloth;component=p.component;hangs=p.hangs;flows=p.flows;open=p.open;palm=p.palm;
         }
         /** A panel of the two outfits that predate the catalog. motion: mass, stiffness, drag, flex, flutter. */
         Part(int slot,Mesh mesh,int on,int off,boolean alpha,RenderType cloth,String component,float... motion){
@@ -137,7 +143,7 @@ final class Wardrobe {
     Wardrobe(String id){
         this.id=id;
         winter="winter".equals(id);slim="accused".equals(id);empress="empress".equals(id);paired="couturiere".equals(id);
-        waves="porcelain".equals(id);styled=STYLED.contains(id);coat=COATS.contains(id);gala=coat||GOWNS.contains(id);close=Couturier.CLOSE.contains(id);cut=Couturier.COLUMNS.contains(id)?Couturier.HEELS.get(id):0;bouquet=BOUQUETS.contains(id);coat|=bouquet;
+        waves="porcelain".equals(id);styled=STYLED.contains(id);coat=COATS.contains(id);gala=coat||GOWNS.contains(id);close=Couturier.CLOSE.contains(id);trousers=Couturier.TROUSERS.contains(id);narrow=Couturier.NARROW.contains(id);cut=Couturier.COLUMNS.contains(id)?Couturier.HEELS.get(id):0;bouquet=BOUQUETS.contains(id);coat|=bouquet;
         if(!id.matches("[a-z][a-z0-9_]{0,39}"))throw new IllegalArgumentException(id);
         try(var in=new DataInputStream(read(id+".bin"))){
             int format=in.readInt();if(format!=0x52573031&&format!=0x52573032)throw new IOException("Invalid data for "+id);
@@ -167,8 +173,8 @@ final class Wardrobe {
     }
     /** The same outfit for another figure. Meshes and pictures are shared, motion and switches are not. */
     private Wardrobe(Wardrobe w){
-        purse=w.purse;parasol=w.parasol;close=w.close;build=w.build;cut=w.cut;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;bouquet=w.bouquet;
-        composed=w.composed;lace=w.lace;stoleCloth=w.stoleCloth;stoleMesh=w.stoleMesh;capelet=w.capelet;solid=w.solid;transparent=w.transparent;largest=w.largest;
+        purse=w.purse;parasol=w.parasol;close=w.close;trousers=w.trousers;narrow=w.narrow;build=w.build;cut=w.cut;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;bouquet=w.bouquet;
+        composed=w.composed;lace=w.lace;stoleCloth=w.stoleCloth;stoleMesh=w.stoleMesh;capelet=w.capelet;hangs=w.hangs;solid=w.solid;transparent=w.transparent;largest=w.largest;
         parts=new Part[w.parts.length];Part cord=null;
         for(int i=0;i<parts.length;i++){parts[i]=new Part(w.parts[i],w.parts[i].mesh,w.parts[i].cloth,false);if(w.parts[i]==w.rope)cord=parts[i];}
         rope=cord;
@@ -290,6 +296,8 @@ final class Wardrobe {
     /** Whether a collar is worn that leans back with the head. */
     boolean standing(){for(Part p:parts)if(p.stands)return true;return false;}
     boolean hair(FinestFashion.Mesh m){for(Part p:parts)if(p.mesh==m)return p.component.equals("hair");return false;}
+    /** Long open sleeves swing with the arms. Hair is not laid over them. */
+    boolean hangs(FinestFashion.Mesh m){for(Part p:parts)if(p.hangs&&p.mesh==m)return true;return false;}
     boolean stands(FinestFashion.Mesh m){for(Part p:parts)if(p.stands&&p.mesh==m)return true;return false;}
     void render(Dress d,int slot,PoseStack.Pose pose,PoseStack.Pose root,MultiBufferSource buffers,int light){
         int state=state();

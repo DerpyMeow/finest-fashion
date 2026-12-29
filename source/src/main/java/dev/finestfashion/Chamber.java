@@ -42,8 +42,8 @@ final class Chamber {
             int n=d.getInt(),q=d.getInt(),g=d.getInt();float[] glass={d.getFloat(),d.getFloat(),d.getFloat()};var groups=new ArrayList<Group>();
             for(int i=0;i<g;i++)groups.add(new Group(d.getInt(),d.getInt(),d.getInt(),d.getFloat(),d.getFloat(),d.getFloat(),d.getFloat()));
             int at=d.position();ByteBuffer v=MemoryUtil.memAlloc(n*32);v.put(b,at,n*32).flip();ByteBuffer e=triangles(d,at+n*32,q);
-            byte[] c=robes.readAllBytes();ByteBuffer r=ByteBuffer.wrap(c).order(ByteOrder.LITTLE_ENDIAN);if(r.getInt()!=0x31524646)throw new IOException("Unknown racks");
-            int m=r.getInt(),h=r.getInt(),from=0;var hooks=new ArrayList<Hook>();byte[] name=new byte[16];
+            byte[] c=robes.readAllBytes();ByteBuffer r=ByteBuffer.wrap(c).order(ByteOrder.LITTLE_ENDIAN);if(r.getInt()!=0x32524646)throw new IOException("Unknown racks");
+            int m=r.getInt(),h=r.getInt(),from=0;var hooks=new ArrayList<Hook>();byte[] name=new byte[24];
             for(int i=0;i<h;i++){r.get(name);int k=r.getInt();hooks.add(new Hook(new String(name,java.nio.charset.StandardCharsets.US_ASCII).trim(),from,k,r.getFloat(),r.getFloat(),r.getFloat(),r.getFloat(),r.getInt()));from+=k;}
             int start=r.position();ByteBuffer rv=MemoryUtil.memAlloc(m*32);rv.put(c,start,m*32).flip();
             return new Data(v,e,List.copyOf(groups),NativeImage.m_85058_(png),rv,triangles(r,start+m*32,from),List.copyOf(hooks),NativeImage.m_85058_(cloth),glass);

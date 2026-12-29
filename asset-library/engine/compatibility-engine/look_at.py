@@ -20,7 +20,7 @@ VIEWS=dict(front='0 4 4.8 1.0 0',back='180 5 4.85 1.0 0',right='-90 4 5.1 1.0 0'
 BITS=dict(grand=1,hair=2,gloves=4,stole=8,headwear=16,jewelry=32,fan=64,extra=128)
 def look(text):
     if text.startswith('{'):return text
-    base,*rest=text.split();import assemble;state=next(p['defaults'] for p in assemble.presets(True) if p['id']==base);parts={};more={}
+    base,*rest=text.split();import assemble;own=next(p for p in assemble.presets(True) if p['id']==base);state=own['defaults'];parts={k:{'dye':v} for k,v in own.get('dyes',{}).items()};more={}
     for x in rest:
         if x[0] in '+-':state=state|BITS[x[1:]] if x[0]=='+' else state&~BITS[x[1:]]
         elif x.split('=')[0] in('bag','parasol'):k,v=x.split('=');v=v.split(',');more[k]=dict(zip(('carry','arm' if k=='bag' else 'hand'),v))

@@ -1,0 +1,53 @@
+{
+ "id": "3-2-21-1",
+ "name": "Camel Collar with Scarf Bow",
+ "type": "collar",
+ "place": "collar",
+ "panels": [
+  {
+   "name": "collar",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2117,
+   "faces": 1784
+  },
+  {
+   "name": "bow",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2431,
+   "faces": 2028
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "3-2-21-1_cloths.png",
+   "fabric": ".",
+   "colors": [
+    [100, "cloths_1", "b6916f", "d9bc9d"],
+    [101, "cloths_2", "86654d", "af906c"],
+    [102, "cloths_3", "856746", "a88862"],
+    [103, "cloths_4", "2a2321", "5a504c"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "6-1-17",
+ "name": "Opera Robe Shoulders with Dark Fur",
+ "type": "stole",
+ "place": "stole",
+ "version": 1,
+ "panels": [
+  {
+   "name": "upper",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4490,
+   "faces": 4128
+  },
+  {
+   "name": "collar",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3708,
+   "faces": 3126
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "6-1-17_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "7a121d", "c43d3b"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "6-1-17_fur.png",
+   "fabric": "u",
+   "colors": [
+    [0, "fur", "3c251b", "5f4030"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "6-1-17_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [0, "tuft", "513326", "674534"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "6-1-17_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "e7ddca", "fffdf3"],
+    [101, "cloths_2", "c49342", "edca80"],
+    [102, "cloths_3", "ba212b", "ea655f"],
+    [103, "cloths_4", "6b131f", "a5303a"]
+   ]
+  }
+ ]
+}

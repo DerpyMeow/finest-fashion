@@ -1,0 +1,37 @@
+{
+ "id": "5-2-91-1",
+ "name": "Grand Black Knife-Pleated Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 9150,
+   "faces": 8080
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-2-91-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "15121a", "464051"],
+    [101, "cloths_2", "1e1921", "574e5d"],
+    [102, "cloths_3", "262239", "68638c"],
+    [103, "cloths_4", "454c7c", "8790c4"]
+   ]
+  }
+ ]
+}

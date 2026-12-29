@@ -1,0 +1,37 @@
+{
+ "id": "5-1-68-1",
+ "name": "Ivory Masquerade Petticoat",
+ "type": "underskirt",
+ "place": "underskirt",
+ "panels": [
+  {
+   "name": "under",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 748,
+   "faces": 640
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-1-68-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "e7e0d2", "fffef7"],
+    [101, "cloths_2", "d3a440", "f9dc91"],
+    [102, "cloths_3", "26469d", "7290dc"],
+    [103, "cloths_4", "182e72", "435fad"]
+   ]
+  }
+ ]
+}

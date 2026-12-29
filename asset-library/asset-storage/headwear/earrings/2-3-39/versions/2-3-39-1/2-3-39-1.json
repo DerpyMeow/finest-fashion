@@ -1,0 +1,48 @@
+{
+ "id": "2-3-39-1",
+ "name": "Garnet Drops",
+ "type": "earrings",
+ "place": "earrings",
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1422,
+   "faces": 560
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "2-3-39-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "d1a958", "f7dc9b"],
+    [101, "cloths_2", "b68a39", "eccc80"],
+    [102, "cloths_3", "88853f", "bfba6f"],
+    [103, "cloths_4", "6b7d46", "a4b577"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-3-39-1_trims.png",
+   "fabric": "ggmm",
+   "colors": [
+    [100, "trims_1", "e7e0d4", "ffffff"],
+    [101, "trims_2", "862945", "deb8c4"],
+    [102, "trims_3", "c59a45", "f6c666"],
+    [103, "trims_4", "c59a45", "f6c666"]
+   ]
+  }
+ ]
+}

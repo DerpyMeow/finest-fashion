@@ -1,0 +1,51 @@
+{
+ "id": "4-1-35",
+ "name": "Crumpled Taffeta Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3441,
+   "faces": 3148
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3441,
+   "faces": 3148
+  }
+ ],
+ "cloths": [
+  {
+   "name": "taffeta",
+   "file": "4-1-35_taffeta.png",
+   "fabric": "s",
+   "colors": [
+    [0, "taffeta", "3a2d27", "674f41"]
+   ]
+  }
+ ]
+}

@@ -15,7 +15,7 @@ public class LookCheck extends WardrobeCheck.Scenario {
    var list=Catalog.entry(id).panels;assert list.size()==Wardrobe.source(id).parts.length:"Components of "+id;
    for(var c:Catalog.entry(id).panels)assert Look.SLOT.contains(c.slot()):c.slot();
   }
-  for(String id:Catalog.ids()){Look l=Look.preset(id);assert !l.altered()&&!l.custom();trip(l);}
+  for(String id:Catalog.ids()){Look l=Look.preset(id);assert(!l.altered()||!Catalog.colors(id).isEmpty())&&!l.custom():id+" is not as it comes";trip(l);}
   // Everything a look can hold survives a trip through its text.
   Random r=new Random(7);
   for(int i=0;i<400;i++){

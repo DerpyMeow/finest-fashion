@@ -1,0 +1,84 @@
+{
+ "outfit": "moonwater",
+ "recipe": "outfits/ga1/moonwater.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "drape",
+   "kind": "moonwater",
+   "part": "drape",
+   "bone": "overskirt",
+   "motion": "gala",
+   "span": [9.8, 23.7],
+   "grand": 1
+  }
+ ],
+ "materials": {
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#8c9fc0",
+     "deep": "#4d5d80",
+     "lit": "#d5dff0",
+     "shadow": "#374564"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#66799c",
+     "deep": "#37455f",
+     "lit": "#a5b5d2",
+     "shadow": "#283349"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#66799c",
+     "deep": "#37455f",
+     "lit": "#a5b5d2",
+     "shadow": "#283349"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#66799c",
+     "deep": "#37455f",
+     "lit": "#a5b5d2",
+     "shadow": "#283349"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b5bac6",
+     "deep": "#64666d",
+     "lit": "#eef4ff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dbe6f6",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dbe6f6",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dbe6f6",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ },
+ "surfaces": {
+  "cloths": "satin"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "id": "3-1-45-1",
+ "name": "Brocade Jacket Bodice over Lace",
+ "type": "bodice",
+ "place": "bodice",
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 14322,
+   "faces": 10988
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-45-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "brocade",
+   "file": "3-1-45-1_brocade.png",
+   "fabric": "t",
+   "colors": [
+    [0, "brocade", "4b3268", "563e71"]
+   ]
+  },
+  {
+   "name": "lace",
+   "file": "3-1-45-1_lace.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lace", "39323c", "695f6f"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-45-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "1a181e", "45404d"],
+    [101, "cloths_2", "4a3266", "8869ac"],
+    [102, "cloths_3", "4b3368", "8a6bae"],
+    [103, "cloths_4", "4b3368", "8a6bae"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-45-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "a4a3ad", "d2d0dc"],
+    [101, "trims_2", "19161d", "928e99"],
+    [102, "trims_3", "19161d", "928e99"],
+    [103, "trims_4", "19161d", "928e99"]
+   ]
+  }
+ ]
+}

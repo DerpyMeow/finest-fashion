@@ -1,0 +1,59 @@
+{
+ "id": "2-2-6",
+ "name": "Lace-Edged Bonnet Veil",
+ "type": "veils",
+ "place": "veil",
+ "version": 1,
+ "panels": [
+  {
+   "name": "veil",
+   "bone": "hair",
+   "see_through": true,
+   "motion": {
+    "mass": 0.899999976,
+    "stiffness": 0.200000003,
+    "drag": 0.610000014,
+    "flex": 0.829999983,
+    "flutter": 0.75,
+    "start": -3.0,
+    "end": 10.0
+   },
+   "vertices": 2482,
+   "faces": 2304
+  },
+  {
+   "name": "veil_2",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.899999976,
+    "stiffness": 0.200000003,
+    "drag": 0.610000014,
+    "flex": 0.829999983,
+    "flutter": 0.75,
+    "start": -3.0,
+    "end": 10.0
+   },
+   "vertices": 775,
+   "faces": 576
+  }
+ ],
+ "cloths": [
+  {
+   "name": "edge",
+   "file": "2-2-6_edge.png",
+   "fabric": ".",
+   "colors": [
+    [0, "edge", "d7cdb7", "f8f4e6"]
+   ]
+  },
+  {
+   "name": "tulle",
+   "file": "2-2-6_tulle.png",
+   "fabric": "o",
+   "colors": [
+    [0, "tulle", "e4decd", "fffffa"]
+   ]
+  }
+ ]
+}

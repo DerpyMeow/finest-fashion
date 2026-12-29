@@ -1,0 +1,58 @@
+{
+ "outfit": "gildedmeadow",
+ "recipe": "outfits/ga1/gildedmeadow.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "under",
+   "kind": "gildedmeadow",
+   "part": "under",
+   "bone": "skirt",
+   "motion": "gala",
+   "span": [9.8, 23.7],
+   "grand": 0
+  }
+ ],
+ "materials": {
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#dcb35d",
+     "deep": "#9a7230",
+     "lit": "#f8e0a2",
+     "shadow": "#775521"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#c1923b",
+     "deep": "#785420",
+     "lit": "#f0d288",
+     "shadow": "#543914"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#8d8a41",
+     "deep": "#565424",
+     "lit": "#c2bd72",
+     "shadow": "#3c3a17"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#6f8248",
+     "deep": "#3f4d26",
+     "lit": "#a7b87a",
+     "shadow": "#2b3518"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ },
+ "surfaces": {
+  "cloths": "satin"
+ }
+}

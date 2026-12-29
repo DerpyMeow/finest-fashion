@@ -1,0 +1,63 @@
+{
+ "outfit": "midnightarcade",
+ "recipe": "outfits/ga1/midnightarcade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shoulders",
+   "kind": "midnightarcade",
+   "part": "skin",
+   "bone": "body"
+  },
+  {
+   "id": "bodice",
+   "kind": "midnightarcade",
+   "part": "bodice",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#f7e5dc"
+  },
+  "velvet": {
+   "kind": "nd_velvet",
+   "color": "#1b161f",
+   "deep": "#0b080e",
+   "lit": "#574a63"
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#bf9a55",
+     "deep": "#69552f",
+     "lit": "#facf80"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#b9bccb",
+     "deep": "#666770",
+     "lit": "#f3f6ff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#e6ecff",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#e6ecff",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "velvet": "velvet"
+ }
+}

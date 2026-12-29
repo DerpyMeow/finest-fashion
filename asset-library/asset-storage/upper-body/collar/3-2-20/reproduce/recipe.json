@@ -1,0 +1,53 @@
+{
+ "outfit": "violetpolonaise",
+ "recipe": "outfits/ga1/violetpolonaise.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "collar",
+   "kind": "violetpolonaise",
+   "part": "collar",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#1c1920",
+     "deep": "#0a090c",
+     "lit": "#4a4552",
+     "shadow": "#050406"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    }
+   ]
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "cloths": "satin"
+ }
+}

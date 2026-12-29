@@ -1,0 +1,77 @@
+{
+ "outfit": "violetpolonaise",
+ "recipe": "outfits/ga1/violetpolonaise.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "left_sleeve",
+   "kind": "violetpolonaise",
+   "part": "sleeve",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "right_sleeve",
+   "kind": "violetpolonaise",
+   "part": "sleeve",
+   "bone": "right",
+   "side": -1
+  }
+ ],
+ "materials": {
+  "brocade": {
+   "kind": "nd_damask",
+   "color": "#533775",
+   "deep": "#2f1c47",
+   "lit": "#8565a8",
+   "petal": "#1b1520",
+   "accent": "#1b1520",
+   "shadow": "#0d0a10"
+  },
+  "laces": {
+   "kind": "at_lace_vine",
+   "color": "#242028",
+   "deep": "#0d0b0f",
+   "lit": "#5c5463"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#1c1920",
+     "deep": "#0a090c",
+     "lit": "#4a4552",
+     "shadow": "#050406"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    }
+   ]
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "cloths": "satin",
+  "brocade": "silk"
+ }
+}

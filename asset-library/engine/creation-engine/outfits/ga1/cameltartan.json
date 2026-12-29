@@ -1,0 +1,203 @@
+{
+ "id": "cameltartan",
+ "recipe": "outfits/ga1/cameltartan.json",
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#f7e5dc"
+  },
+  "tartan": {
+   "kind": "sn_tartan",
+   "style": "bias",
+   "color": "#c3a57c",
+   "deep": "#2b2523",
+   "petal": "#f1e9d8",
+   "accent": "#c9a43c",
+   "count": 10
+  },
+  "leather": {
+   "kind": "at_leather",
+   "color": "#241f1e",
+   "deep": "#0c0a0a",
+   "lit": "#5a5250"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "sn_felt",
+     "color": "#c09a74",
+     "deep": "#80604a",
+     "lit": "#dcc0a2",
+     "shadow": "#644937"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#8d6a52",
+     "deep": "#5c4631",
+     "lit": "#b2946f",
+     "shadow": "#443323"
+    },
+    {
+     "kind": "sn_felt",
+     "color": "#8a6b49",
+     "deep": "#5a432b",
+     "lit": "#ab8a64",
+     "shadow": "#432f1d"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#2b2422",
+     "deep": "#110e0d",
+     "lit": "#5d534f",
+     "shadow": "#080706"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#cba04a",
+     "deep": "#705829",
+     "lit": "#ffd673"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#3b2a20",
+     "deep": "#17100c",
+     "lit": "#7d6350"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#3b2a20",
+     "deep": "#17100c",
+     "lit": "#7d6350"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#3b2a20",
+     "deep": "#17100c",
+     "lit": "#7d6350"
+    }
+   ]
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "cloths": "linen",
+  "tartan": "linen"
+ },
+ "assets": {
+  "skirt": {
+   "type": "skirt",
+   "name": "Bias Tartan Mini Skirt",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "cameltartan",
+     "part": "skirt",
+     "bone": "skirt"
+    }
+   ],
+   "traits": [
+    "mini"
+   ]
+  },
+  "bodice": {
+   "type": "bodice",
+   "name": "Belted Camel Jacket",
+   "pieces": [
+    {
+     "id": "shoulders",
+     "kind": "cameltartan",
+     "part": "skin",
+     "bone": "body"
+    },
+    {
+     "id": "jacket",
+     "kind": "cameltartan",
+     "part": "jacket",
+     "bone": "body"
+    },
+    {
+     "id": "belt",
+     "kind": "cameltartan",
+     "part": "belt",
+     "bone": "body"
+    }
+   ]
+  },
+  "collar": {
+   "type": "collar",
+   "name": "Camel Collar with Scarf Bow",
+   "pieces": [
+    {
+     "id": "collar",
+     "kind": "cameltartan",
+     "part": "collar",
+     "bone": "body"
+    },
+    {
+     "id": "bow",
+     "kind": "cameltartan",
+     "part": "bow",
+     "bone": "body"
+    }
+   ]
+  },
+  "sleeves": {
+   "type": "sleeves",
+   "name": "Camel Sleeves with Button Tabs",
+   "pieces": [
+    {
+     "id": "left_sleeve",
+     "kind": "cameltartan",
+     "part": "sleeve",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "right_sleeve",
+     "kind": "cameltartan",
+     "part": "sleeve",
+     "bone": "right",
+     "side": -1
+    }
+   ]
+  },
+  "gloves": {
+   "type": "gloves",
+   "name": "Black Leather Day Gloves",
+   "pieces": [
+    {
+     "id": "left_glove",
+     "kind": "cameltartan",
+     "part": "glove",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "right_glove",
+     "kind": "cameltartan",
+     "part": "glove",
+     "bone": "right",
+     "side": -1
+    }
+   ]
+  },
+  "earrings": {
+   "type": "earrings",
+   "name": "Broad Gold Hoops",
+   "pieces": [
+    {
+     "id": "rings",
+     "kind": "cameltartan",
+     "part": "rings",
+     "bone": "head"
+    }
+   ]
+  }
+ }
+}

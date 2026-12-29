@@ -1,0 +1,35 @@
+{
+ "outfit": "antiquetaffeta",
+ "recipe": "outfits/ga1/antiquetaffeta.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "left_sleeve",
+   "kind": "antiquetaffeta",
+   "part": "sleeve",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "right_sleeve",
+   "kind": "antiquetaffeta",
+   "part": "sleeve",
+   "bone": "right",
+   "side": -1
+  }
+ ],
+ "materials": {
+  "taffeta": {
+   "kind": "sn_crumple",
+   "color": "#3a2d28",
+   "deep": "#1c1412",
+   "lit": "#7a5d4c",
+   "shadow": "#120c0a"
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "taffeta": "satin"
+ }
+}

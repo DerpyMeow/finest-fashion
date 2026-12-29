@@ -1,0 +1,43 @@
+{
+ "outfit": "sunsetcascade",
+ "recipe": "outfits/ga1/sunsetcascade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "earrings",
+   "kind": "sunsetcascade",
+   "part": "earrings",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#cba04a",
+     "deep": "#705829",
+     "lit": "#ffd673"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ead6",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ead6",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ead6",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {}
+}

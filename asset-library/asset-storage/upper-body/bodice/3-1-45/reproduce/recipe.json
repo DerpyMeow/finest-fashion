@@ -1,0 +1,105 @@
+{
+ "outfit": "violetpolonaise",
+ "recipe": "outfits/ga1/violetpolonaise.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "shoulders",
+   "kind": "violetpolonaise",
+   "part": "skin",
+   "bone": "body"
+  },
+  {
+   "id": "bodice",
+   "kind": "violetpolonaise",
+   "part": "bodice",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#f7e5dc"
+  },
+  "brocade": {
+   "kind": "nd_damask",
+   "color": "#533775",
+   "deep": "#2f1c47",
+   "lit": "#8565a8",
+   "petal": "#1b1520",
+   "accent": "#1b1520",
+   "shadow": "#0d0a10"
+  },
+  "lace": {
+   "kind": "md_lace_vine",
+   "color": "#2a242d",
+   "deep": "#100d12",
+   "lit": "#6a6070"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#1c1920",
+     "deep": "#0a090c",
+     "lit": "#4a4552",
+     "shadow": "#050406"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#a4a3ad",
+     "deep": "#5a5a5f",
+     "lit": "#dbd9e5"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#1a171e",
+     "lit": "#cfcbd8"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#1a171e",
+     "lit": "#cfcbd8"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#1a171e",
+     "lit": "#cfcbd8"
+    }
+   ]
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "cloths": "satin",
+  "brocade": "silk"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "2-3-41",
+ "name": "Emerald and Gold Chandeliers",
+ "type": "earrings",
+ "place": "earrings",
+ "version": 1,
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2546,
+   "faces": 984
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-41_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "trims_1", "c39a49", "f4c66b"],
+    [101, "trims_2", "bcbcc0", "ececf1"],
+    [102, "trims_3", "1e836d", "b4ded4"],
+    [103, "trims_4", "e3dccd", "fffffc"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "outfit": "violetpolonaise",
+ "recipe": "outfits/ga1/violetpolonaise.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "overskirt",
+   "kind": "violetpolonaise",
+   "part": "overskirt",
+   "bone": "overskirt",
+   "motion": "gala",
+   "span": [9.8, 23.7],
+   "grand": 1
+  }
+ ],
+ "materials": {
+  "brocade": {
+   "kind": "nd_damask",
+   "color": "#533775",
+   "deep": "#2f1c47",
+   "lit": "#8565a8",
+   "petal": "#1b1520",
+   "accent": "#1b1520",
+   "shadow": "#0d0a10"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#1c1920",
+     "deep": "#0a090c",
+     "lit": "#4a4552",
+     "shadow": "#050406"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#4d346b",
+     "deep": "#2b1a40",
+     "lit": "#8e6fb3",
+     "shadow": "#1b102a"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ },
+ "surfaces": {
+  "cloths": "satin",
+  "brocade": "silk"
+ }
+}

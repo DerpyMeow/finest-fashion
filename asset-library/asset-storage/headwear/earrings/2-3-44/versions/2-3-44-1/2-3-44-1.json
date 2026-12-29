@@ -1,0 +1,37 @@
+{
+ "id": "2-3-44-1",
+ "name": "Three-Drop Sapphire Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1974,
+   "faces": 768
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-44-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c7a75f", "f6d584"],
+    [101, "trims_2", "244ea0", "b6c7e9"],
+    [102, "trims_3", "e2e8f1", "ffffff"],
+    [103, "trims_4", "e2e8f1", "ffffff"]
+   ]
+  }
+ ]
+}

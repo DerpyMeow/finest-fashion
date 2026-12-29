@@ -11,8 +11,9 @@ public class HairCheck extends WardrobeCheck.Scenario {
  static final int TURN=360,ROWS=270;final float[] map=new float[TURN*ROWS];float[] mid;
  static int cell(float x,float z){return Math.floorMod((int)(Math.toDegrees(Math.atan2(x,z))+360),360);}
  void cloth(Loom l){
+  // Open sleeves that hang from the shoulder keep away from the back. Hair falls behind them, not over them.
   Arrays.fill(map,0);mid=Puppet.axis(l,p.crouch,ROWS);
-  for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null||!(c.slot==2||c.slot==5||c.slot==8||c.slot==9||c.slot>=13&&c.slot<=15))continue;
+  for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null||!(c.slot==2||c.slot==5||c.slot==8||c.slot==9&&!(l.kit!=null&&l.kit.hangs(c.mesh))||c.slot>=13&&c.slot<=15))continue;
    for(int f=0;f<c.mesh.index.length;f+=4)for(int i=0;i<=3;i++)for(int k=0;k<=3;k++){
     float u=i/3f,v=k/3f;float[] q=new float[3];for(int a=0;a<3;a++){float q0=c.data[c.mesh.index[f]*6+a],q1=c.data[c.mesh.index[f+1]*6+a],q2=c.data[c.mesh.index[f+2]*6+a],q3=c.data[c.mesh.index[f+3]*6+a];q[a]=16*((1-u)*(1-v)*q0+u*(1-v)*q1+u*v*q2+(1-u)*v*q3);}
     int h=(int)((q[1]+1)*10);if(h<0||h>=ROWS)continue;q[2]-=mid[h];int t=cell(q[0],q[2]);float r=(float)Math.hypot(q[0],q[2]);map[h*TURN+t]=Math.max(map[h*TURN+t],r);

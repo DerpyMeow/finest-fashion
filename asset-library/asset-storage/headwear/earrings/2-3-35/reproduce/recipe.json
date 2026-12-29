@@ -1,0 +1,43 @@
+{
+ "outfit": "evergreen",
+ "recipe": "outfits/ga1/evergreen.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "earrings",
+   "kind": "evergreen",
+   "part": "earrings",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#c9a557",
+     "deep": "#6f5b30",
+     "lit": "#ffdc82"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#1d6b4b",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#1d6b4b",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {}
+}

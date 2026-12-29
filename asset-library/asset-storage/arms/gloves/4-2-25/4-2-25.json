@@ -1,0 +1,51 @@
+{
+ "id": "4-2-25",
+ "name": "Black Leather Day Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 797,
+   "faces": 696
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 797,
+   "faces": 696
+  }
+ ],
+ "cloths": [
+  {
+   "name": "leather",
+   "file": "4-2-25_leather.png",
+   "fabric": "l",
+   "colors": [
+    [0, "leather", "221e1d", "322d2b"]
+   ]
+  }
+ ]
+}

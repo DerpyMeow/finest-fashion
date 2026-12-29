@@ -1,0 +1,91 @@
+{
+ "outfit": "evergreen",
+ "recipe": "outfits/ga1/evergreen.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "swags",
+   "kind": "evergreen",
+   "part": "swags",
+   "bone": "overskirt",
+   "motion": "gala",
+   "span": [9.8, 23.7],
+   "grand": 1
+  }
+ ],
+ "materials": {
+  "rose": {
+   "kind": "at_petal",
+   "color": "#f4efe4",
+   "deep": "#c3b79d",
+   "lit": "#ffffff",
+   "accent": "#8a9a72"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#123f30",
+     "deep": "#082319",
+     "lit": "#3f8066",
+     "shadow": "#041510"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#dcc49b",
+     "deep": "#9a8157",
+     "lit": "#fbeed1",
+     "shadow": "#6f5b3a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#efe6d2",
+     "deep": "#b5a582",
+     "lit": "#fffcf2",
+     "shadow": "#85775a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#b9b1a4",
+     "deep": "#716a5e",
+     "lit": "#ece7dd",
+     "shadow": "#4b463d"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#c9a557",
+     "deep": "#6f5b30",
+     "lit": "#ffdc82"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#1d6b4b",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#1d6b4b",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ },
+ "surfaces": {
+  "cloths": "satin"
+ }
+}

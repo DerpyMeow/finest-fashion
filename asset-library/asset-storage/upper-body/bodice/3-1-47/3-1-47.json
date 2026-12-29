@@ -1,0 +1,108 @@
+{
+ "id": "3-1-47",
+ "name": "Blossoming Golden Bodice",
+ "type": "bodice",
+ "place": "bodice",
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 32758,
+   "faces": 13092
+  },
+  {
+   "name": "bodice_2",
+   "bone": "body",
+   "see_through": true,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1853,
+   "faces": 1728
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-47_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "tulle",
+   "file": "3-1-47_tulle.png",
+   "fabric": "o",
+   "colors": [
+    [0, "tulle", "dfc07c", "ffea97"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "3-1-47_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petals_1", "b17c53", "dfadb8"],
+    [101, "petals_2", "a36f4a", "d5975a"],
+    [102, "petals_3", "b27d53", "dfaeba"],
+    [103, "petals_4", "b27d52", "dfadb8"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-47_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "d1a958", "f7dc9b"],
+    [101, "cloths_2", "b68a39", "eccc80"],
+    [102, "cloths_3", "88853f", "bfba6f"],
+    [103, "cloths_4", "6b7d46", "a4b577"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-47_trims.png",
+   "fabric": "ggmm",
+   "colors": [
+    [100, "trims_1", "e7e0d4", "ffffff"],
+    [101, "trims_2", "862945", "deb8c4"],
+    [102, "trims_3", "c59a45", "f6c666"],
+    [103, "trims_4", "c59a45", "f6c666"]
+   ]
+  }
+ ]
+}

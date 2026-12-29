@@ -1,0 +1,104 @@
+{
+ "id": "3-1-48-1",
+ "name": "Gathered Satin Halter",
+ "type": "bodice",
+ "place": "bodice",
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 13809,
+   "faces": 11050
+  },
+  {
+   "name": "straps",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1267,
+   "faces": 1032
+  },
+  {
+   "name": "nape",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3638,
+   "faces": 2644
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-48-1_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-48-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "8496b7", "ced9ec"],
+    [101, "cloths_2", "607293", "9fafcd"],
+    [102, "cloths_3", "627496", "a1b1cf"],
+    [103, "cloths_4", "627496", "a1b1cf"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-48-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "b5bac6", "e5ebf6"],
+    [101, "trims_2", "d0dae9", "fdffff"],
+    [102, "trims_3", "d0dae9", "fdffff"],
+    [103, "trims_4", "d0dae9", "fdffff"]
+   ]
+  }
+ ]
+}

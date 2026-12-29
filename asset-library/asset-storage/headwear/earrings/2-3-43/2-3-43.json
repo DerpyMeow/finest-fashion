@@ -1,0 +1,38 @@
+{
+ "id": "2-3-43",
+ "name": "Tiered Crystal Drops",
+ "type": "earrings",
+ "place": "earrings",
+ "version": 1,
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2546,
+   "faces": 984
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-43_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "trims_1", "bf9a55", "f0c679"],
+    [101, "trims_2", "b9bccb", "e9ecf6"],
+    [102, "trims_3", "dbe0f2", "ffffff"],
+    [103, "trims_4", "dae0f1", "ffffff"]
+   ]
+  }
+ ]
+}

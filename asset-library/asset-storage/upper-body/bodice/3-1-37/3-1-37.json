@@ -1,0 +1,78 @@
+{
+ "id": "3-1-37",
+ "name": "Houndstooth Bandeau",
+ "type": "bodice",
+ "place": "bodice",
+ "version": 1,
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bandeau",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7112,
+   "faces": 5664
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-37_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "check",
+   "file": "3-1-37_check.png",
+   "fabric": ".",
+   "colors": [
+    [0, "check", "5f5d5c", "fdfaf3"]
+   ]
+  },
+  {
+   "name": "tape",
+   "file": "3-1-37_tape.png",
+   "fabric": ".",
+   "colors": [
+    [0, "tape", "ddd9d2", "efebe3"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-37_cloths.png",
+   "fabric": ".",
+   "colors": [
+    [100, "cloths_1", "e4e1da", "fffdf8"],
+    [101, "cloths_2", "1b1a1d", "46454b"],
+    [102, "cloths_3", "252327", "48454b"],
+    [103, "cloths_4", "a9222a", "db5659"]
+   ]
+  }
+ ]
+}

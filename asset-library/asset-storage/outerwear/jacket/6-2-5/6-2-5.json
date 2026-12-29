@@ -1,0 +1,129 @@
+{
+ "id": "6-2-5",
+ "name": "Cropped Houndstooth Jacket",
+ "type": "jacket",
+ "place": "jacket",
+ "version": 1,
+ "panels": [
+  {
+   "name": "shell",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 11895,
+   "faces": 9642
+  },
+  {
+   "name": "collar",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 8624,
+   "faces": 6998
+  },
+  {
+   "name": "buttons",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 498,
+   "faces": 366
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2943,
+   "faces": 2154
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2943,
+   "faces": 2154
+  }
+ ],
+ "cloths": [
+  {
+   "name": "check",
+   "file": "6-2-5_check.png",
+   "fabric": ".",
+   "colors": [
+    [0, "check", "5f5d5c", "fdfaf3"]
+   ]
+  },
+  {
+   "name": "tape",
+   "file": "6-2-5_tape.png",
+   "fabric": ".",
+   "colors": [
+    [0, "tape", "ddd9d2", "efebe3"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "6-2-5_cloths.png",
+   "fabric": ".",
+   "colors": [
+    [100, "cloths_1", "e4e1da", "fffdf8"],
+    [101, "cloths_2", "1b1a1d", "46454b"],
+    [102, "cloths_3", "252327", "48454b"],
+    [103, "cloths_4", "a9222a", "db5659"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "6-2-5_trims.png",
+   "fabric": "msss",
+   "colors": [
+    [100, "trims_1", "c8a24c", "f6cf6e"],
+    [101, "trims_2", "18171b", "616069"],
+    [102, "trims_3", "19181c", "65636c"],
+    [103, "trims_4", "19181c", "65636c"]
+   ]
+  }
+ ]
+}

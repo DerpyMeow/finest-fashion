@@ -22,6 +22,8 @@ public class GaitCheck extends HairCheck {
   for(int b=0;b<l.used;b++){var c=l.bolts.get(b);sizes[b]=c.mesh==null?0:c.mesh.weight.length;before[b]=new float[sizes[b]*3];for(int i=0;i<sizes[b];i++)for(int k=0;k<3;k++)before[b][i*3+k]=c.data[i*6+k];}
   return Math.sqrt(worst)*16;
  }
+ /** Under a cape that reaches below the elbows both hands gather the skirt. */
+ static boolean draped(Look l){var s=l.asset("stole");return (l.state&Look.OUTER)!=0&&s!=null&&Ruff.FLOWING.contains(s.id());}
  double feet(){double y=-99;Loom l=Avatar.at.loom;for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh!=null&&c.slot==12)for(int i=0;i<c.mesh.weight.length;i++)y=Math.max(y,c.data[i*6+1]*16);}return y;}
  private static final int SPAN=120;private final float[] roof=new float[SPAN*SPAN];
  private static int spot(float a){return Math.round(a*3)+SPAN/2;}
@@ -87,9 +89,10 @@ public class GaitCheck extends HairCheck {
      boolean stands=!Set.of("leap","ride","saddle","stairs","swim","glide","climb","crouch").contains(m),free=!Set.of("swim","glide").contains(m);
      fastest=Math.max(fastest,fast);if(free)inside=Math.max(inside,in);
      if(exact)System.out.printf("BITS %s %s fan %d %s %016x%n",id,l.shape,fan,m,bits);
+    // There is no floor under somebody who swims or glides, and the pointed toe of a flat shoe reaches 25.31 there.
     String s=String.format("%-10s fan %d %-8s fastest %.2f px  feet %.2f to %.2f  hands under cloth %.0f%%  in face %d  (%s)",id,fan,m,fast,low,high,in*100,face,where);
      if(only!=null)System.out.println(s);
-     if(fast>(LONG_GOWNS.contains(id)?7.5:6.5)&&!p.glide&&!p.swim||stands&&low<22.6||high>25.3||free&&face>0||free&&in>(m.equals("curtsy")?LONG_GOWNS.contains(id)?.99:.95:m.equals("gathered")?.85:p.ride?.08:.45))bad.add(s);
+     if(fast>(LONG_GOWNS.contains(id)?7.5:6.5)&&!p.glide&&!p.swim||stands&&low<22.6||high>(free?25.3:25.4)||free&&face>0||free&&in>(m.equals("curtsy")?LONG_GOWNS.contains(id)?.99:.95:m.equals("gathered")?draped(l)?.99:.85:p.ride?.08:.45))bad.add(s);
     }
    }
    // The classic choice: nothing of this may touch the pose.

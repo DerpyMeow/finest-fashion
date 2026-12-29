@@ -665,18 +665,20 @@ final class Salon extends Screen {
     private static String same(String o,int style){
         if(style==0&&(o.equals("couturiere")||Wardrobe.STYLED.contains(o))||style==1&&o.equals("porcelain"))return "crimson1";
         if(style==0&&(o.equals("winter")||o.equals("rose")||o.equals("crimson")))return "violet0";
+        // Hair with a file of its own is shown there.
+        var one=Catalog.known(o)?Catalog.asset(o,"hair",false,false,style):null;if(one!=null&&one.home()!=null)return same(one.home(),Catalog.single(one.home())?1:style);
         // Presets put together from assets may wear the same hair.
         if(Catalog.mixed(o)){var a=Catalog.asset(o,"hair",false,false,style);if(a!=null)for(var b:Catalog.asset(a.id()))if(Catalog.known(b.outfit())&&!b.outfit().equals(o)&&Catalog.ids().indexOf(b.outfit())<Catalog.ids().indexOf(o))return same(b.outfit(),b.form().contains("style0")?0:1);}
         return o+style;
     }
     private double hair(float x,float y,float w){
         if(!figure.ready())return wait(x,y);if(now.part.equals("Fit"))return fit("hair",x,y,w)+10;String from=l().source("hair");
-        if(now.part.equals("Style")){var c0=Catalog.card(l().base);b.text("Made for this outfit",x+2,y+16,17,ITALIC,SOFT);y+=26;y+=chips("style",new String[]{c0.hairOn(),c0.hairOff()},i->Composer.style(l())==1-i&&l().base.equals(l().source("hair")),i->change("",()->{var p=l().edit("hair");p.from=null;p.style=-1;int bit=Composer.paired(l().base)?Look.HAT:Look.HAIR;if(i==0)l().state|=bit;else l().state&=~bit;}),x,y,w)+4;var list=new LinkedHashSet<String>();
+        if(now.part.equals("Style")){var c0=Catalog.card(l().base);b.text("Made for this outfit",x+2,y+16,17,ITALIC,SOFT);y+=26;y+=chips("style",new String[]{c0.hairOn(),c0.hairOff()},i->Composer.style(l())==1-i&&l().own("hair"),i->change("",()->{var p=l().edit("hair");p.from=null;p.style=-1;l().retint("hair");int bit=Composer.paired(l().base)?Look.HAT:Look.HAIR;if(i==0)l().state|=bit;else l().state&=~bit;}),x,y,w)+4;var list=new LinkedHashSet<String>();
         for(int k=1;k>=0;k--)for(String o:Catalog.sources())if(Catalog.known(o)&&(!Catalog.mixed(o)||Composer.offers(o,"hair"))||k==1&&Composer.offers(o,"hair"))list.add(same(o,k));String chosen=from==null?"":same(from,Composer.style(l()));
         Function<String,String> name=s->{var c=Catalog.card(s.substring(0,s.length()-1));return s.endsWith("1")?c.hairOn():c.hairOff();};var found=sift(new ArrayList<>(list),name,x,y,w);y+=48;
         return y+10+gallery("hair",found,s->{String o=s.substring(0,s.length()-1);Look p=sample("hair",o);int bit=Composer.paired(o)?Look.HAT:Look.HAIR;if(s.endsWith("1"))p.state|=bit;else p.state&=~bit;return p;},s->s.equals(chosen),
             name,
-            s->change("",()->{var p=l().edit("hair");String o=s.substring(0,s.length()-1);p.from=o.equals(l().base)?null:o;p.style=s.charAt(s.length()-1)-'0';p.dye.clear();}),"hair",x,y,w);}
+            s->change("",()->{var p=l().edit("hair");String o=s.substring(0,s.length()-1);p.from=o.equals(l().base)?null:o;p.style=s.charAt(s.length()-1)-'0';l().retint("hair");}),"hair",x,y,w);}
         var seen=new HashSet<Integer>();
         if(from!=null&&figure.ready())for(var c:cloths("hair")){if(c.fabric()!='h'&&c.fabric()!='g'&&c.fabric()!='m'&&c.fabric()!='p'&&c.fabric()!='s'||!seen.add(c.number()))continue;
             y=dye("hair",c.number(),label("hair",c),c.color(),x,y,w);if(c.fabric()=='h'){int base=l().piece("hair")!=null&&l().piece("hair").dye.containsKey(c.number())?-2:c.light();if(l().piece("hair")!=null&&l().piece("hair").dye.containsKey(c.number()))y=dye("hair",1000+c.number(),"   Highlights",c.light(),x,y,w);}}
@@ -761,7 +763,7 @@ final class Salon extends Screen {
         if(slot.equals("shoes"))y=peeking(x,y,w);
         var list=new ArrayList<String>();if(Composer.offers(l().base,slot))list.add(l().base);for(String o:Catalog.sources())if(!o.equals(l().base)&&Composer.offers(o,slot))list.add(o);String from=l().source(slot);
         Function<String,String> name=o->Catalog.card(o).title();boolean many=list.size()>9;if(!many)now.find="";var found=many?sift(list,name,x,y,w):list;if(many)y+=48;
-        return y+10+gallery("from"+slot,found,o->sample(slot,o),o->on&&o.equals(from),name,o->change("",()->{var p=l().edit(slot);boolean own=o.equals(l().base);if(!o.equals(from))p.dye.clear();p.from=own?null:o;if(slot.equals("skirt"))lining(o);if(slot.equals("fan"))l().state|=Look.FAN;else if(own&&!worn(slot))put(slot,true);}),slot,x,y,w);
+        return y+10+gallery("from"+slot,found,o->sample(slot,o),o->on&&o.equals(from),name,o->change("",()->{var p=l().edit(slot);boolean own=o.equals(l().base);p.from=own?null:o;if(!o.equals(from))l().retint(slot);if(slot.equals("skirt"))lining(o);if(slot.equals("fan"))l().state|=Look.FAN;else if(own&&!worn(slot))put(slot,true);}),slot,x,y,w);
     }
     private static final String[] HOSENAME={"as the gown has them","silk","sheer tights","net","wool","pearled","none"},FINISHNAME={"natural","matte","glossy","pearl","none"};
     private static final List<String> HOSE=Arrays.asList(null,"silk","sheer","net","wool","pearl",Look.NONE),FINISH=List.of("natural","matte","gloss","pearl",Look.NONE);

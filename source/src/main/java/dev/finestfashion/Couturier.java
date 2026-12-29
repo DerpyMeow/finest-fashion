@@ -9,7 +9,11 @@ final class Couturier {
     /** Close skirts and short ones: no gathered linen, tights instead of stockings, and legs that carry the cloth. */
     static final Set<String> SLENDER=Catalog.trait("slender",Set.of("maison","olive","ermine","peony","camellia","glacier","gobelin","chapel","swan","organza"));
     /** All skirts the legs carry: the close ones, and minis, which are cut for the first figure. */
-    static final Set<String> CLOSE=Catalog.trait("mini",SLENDER);
+    static final Set<String> CLOSE=Catalog.trait("trousers",Catalog.trait("mini",SLENDER));
+    /** Two legs of cloth. Each one goes with the leg inside it, and nothing hangs round both. */
+    static final Set<String> TROUSERS=Catalog.trait("trousers",Set.of());
+    /** Full gowns that stand off so little that the knees of somebody who swims reach further. They are let out over them. */
+    static final Set<String> NARROW=Catalog.trait("narrow",Set.of());
     /** Color of the sheer tights an outfit is shown with. */
     static final Map<String,Integer> HOSE=new HashMap<>(Map.of("maison",0xe6bc9c,"olive",0x6a4a3e,"camellia",0xb98a68,"ermine",0xe6c4ae));
     /** Outfits whose tights carry small pearls. */

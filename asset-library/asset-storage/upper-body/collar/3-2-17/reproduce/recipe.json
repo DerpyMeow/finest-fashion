@@ -1,0 +1,92 @@
+{
+ "outfit": "pearlregalia",
+ "recipe": "outfits/ga1/pearlregalia.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "collar",
+   "kind": "pearlregalia",
+   "part": "collar",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "petal": {
+   "kind": "sn_petal_vine",
+   "color": "#f1e8d8",
+   "deep": "#b9a88c",
+   "lit": "#fffaf0"
+  },
+  "edge": {
+   "kind": "nd_lace_vine",
+   "color": "#efe5d3",
+   "deep": "#b9a88c",
+   "lit": "#fffaf0",
+   "style": "edge"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#eee6d6",
+     "deep": "#b3a48a",
+     "lit": "#fffcf4",
+     "shadow": "#7f725c"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#f0e8d6",
+     "deep": "#bfae8e",
+     "lit": "#fffcf2",
+     "shadow": "#8c7d62"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#1f181c",
+     "deep": "#0c080a",
+     "lit": "#57494e",
+     "shadow": "#050304"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#1f181c",
+     "deep": "#0c080a",
+     "lit": "#57494e",
+     "shadow": "#050304"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#bf9544",
+     "deep": "#695225",
+     "lit": "#fac96c"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#a3202b",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2c4a86",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "cloths": "satin"
+ }
+}

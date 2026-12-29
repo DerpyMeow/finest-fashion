@@ -1,0 +1,51 @@
+{
+ "outfit": "moonwater",
+ "recipe": "outfits/ga1/moonwater.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "left_beads",
+   "kind": "moonwater",
+   "part": "beads",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "right_beads",
+   "kind": "moonwater",
+   "part": "beads",
+   "bone": "right",
+   "side": -1
+  }
+ ],
+ "materials": {
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b5bac6",
+     "deep": "#64666d",
+     "lit": "#eef4ff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dbe6f6",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dbe6f6",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dbe6f6",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {}
+}

@@ -1,0 +1,295 @@
+{
+ "id": "antiquetaffeta",
+ "recipe": "outfits/ga1/antiquetaffeta.json",
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#f7e5dc"
+  },
+  "stripe": {
+   "kind": "nd_stripe",
+   "color": "#8d7950",
+   "deep": "#54452b",
+   "lit": "#cdb887",
+   "accent": "#6e5f45",
+   "petal": "#6a5b41",
+   "shadow": "#3a2f1d"
+  },
+  "taffeta": {
+   "kind": "sn_crumple",
+   "color": "#3a2d28",
+   "deep": "#1c1412",
+   "lit": "#7a5d4c",
+   "shadow": "#120c0a"
+  },
+  "gauze": {
+   "kind": "organza",
+   "color": "#1c1716",
+   "opacity": 0.42
+  },
+  "thread": {
+   "kind": "at_damask_vine",
+   "color": "#171111",
+   "deep": "#0a0707",
+   "lit": "#4a3a36",
+   "petal": "#241a19",
+   "accent": "#171111"
+  },
+  "yoke": {
+   "kind": "md_lace_vine",
+   "color": "#f4e6d2",
+   "deep": "#c9ac93",
+   "lit": "#fffaf0"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#96704e",
+     "deep": "#553c28",
+     "lit": "#cfa67d",
+     "shadow": "#3a291d"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#191314",
+     "deep": "#0a0707",
+     "lit": "#4a3c3a",
+     "shadow": "#050303"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#d9a593",
+     "deep": "#a57a6a",
+     "lit": "#f5ddce",
+     "shadow": "#85604f"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#85734f",
+     "deep": "#4b3f29",
+     "lit": "#bfab7f",
+     "shadow": "#352c1c"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b8924c",
+     "deep": "#65502a",
+     "lit": "#f2c675"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [
+   1.18,
+   0.205,
+   0.6,
+   0.86,
+   0.34
+  ]
+ },
+ "surfaces": {
+  "taffeta": "satin",
+  "cloths": "satin"
+ },
+ "assets": {
+  "underskirt_day": {
+   "type": "underskirt",
+   "form": "day",
+   "name": "Bronze Petticoat",
+   "pieces": [
+    {
+     "id": "under",
+     "kind": "antiquetaffeta",
+     "part": "under",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "underskirt_grand": {
+   "type": "underskirt",
+   "form": "grand",
+   "name": "Grand Bronze Petticoat",
+   "pieces": [
+    {
+     "id": "under",
+     "kind": "antiquetaffeta",
+     "part": "under",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "skirt_day": {
+   "type": "skirt",
+   "form": "day",
+   "name": "Warm Bronze Skirt",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "antiquetaffeta",
+     "part": "skirt",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "skirt_grand": {
+   "type": "skirt",
+   "form": "grand",
+   "name": "Grand Warm Bronze Skirt",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "antiquetaffeta",
+     "part": "skirt",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "overskirt_day": {
+   "type": "overskirt",
+   "form": "day",
+   "name": "Sheer Black Veil Skirt",
+   "pieces": [
+    {
+     "id": "overskirt",
+     "kind": "antiquetaffeta",
+     "part": "overskirt",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "overskirt_grand": {
+   "type": "overskirt",
+   "form": "grand",
+   "name": "Grand Sheer Black Veil Skirt",
+   "pieces": [
+    {
+     "id": "overskirt",
+     "kind": "antiquetaffeta",
+     "part": "overskirt",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "bodice": {
+   "type": "bodice",
+   "name": "Striped Corset with Black Scrolls",
+   "pieces": [
+    {
+     "id": "shoulders",
+     "kind": "antiquetaffeta",
+     "part": "skin",
+     "bone": "body"
+    },
+    {
+     "id": "bodice",
+     "kind": "antiquetaffeta",
+     "part": "bodice",
+     "bone": "body"
+    }
+   ]
+  },
+  "collar": {
+   "type": "collar",
+   "name": "Rose Lace Yoke Collar",
+   "pieces": [
+    {
+     "id": "collar",
+     "kind": "antiquetaffeta",
+     "part": "collar",
+     "bone": "body"
+    }
+   ]
+  },
+  "sleeves": {
+   "type": "sleeves",
+   "name": "Crumpled Taffeta Sleeves",
+   "pieces": [
+    {
+     "id": "left_sleeve",
+     "kind": "antiquetaffeta",
+     "part": "sleeve",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "right_sleeve",
+     "kind": "antiquetaffeta",
+     "part": "sleeve",
+     "bone": "right",
+     "side": -1
+    }
+   ]
+  },
+  "earrings": {
+   "type": "earrings",
+   "name": "Jet Drops in Old Gold",
+   "pieces": [
+    {
+     "id": "earrings",
+     "kind": "antiquetaffeta",
+     "part": "earrings",
+     "bone": "head"
+    }
+   ]
+  }
+ }
+}

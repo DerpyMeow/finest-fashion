@@ -133,7 +133,7 @@ final class Composer {
     static List<Part> dress(String preset){
         if(!Catalog.mixed(preset))return parts(preset);
         var all=new ArrayList<Part>();
-        for(String slot:Look.SLOTS){String from=Catalog.has(preset,slot)?Catalog.home(preset,slot):null;if(from!=null&&!Catalog.OPTIONS.containsKey(slot))for(Part p:parts(from))if(p.component.equals(slot))all.add(p);}
+        for(String slot:Look.SLOTS)if(Catalog.has(preset,slot)&&!Catalog.OPTIONS.containsKey(slot))for(String from:Catalog.homes(preset,slot))for(Part p:parts(from))if(p.component.equals(slot))all.add(p);
         return all;
     }
     /** Outfits whose two hairstyles belong to the hat switch. */
@@ -187,7 +187,8 @@ final class Composer {
     }
     /** Whether an outfit has anything to offer for a component, apart from the switches. */
     static boolean offers(String outfit,String slot){
-        if(Catalog.single(outfit)||Catalog.mixed(outfit))return Catalog.has(outfit,slot)&&outfit.equals(Catalog.home(outfit,slot));
+        if(Catalog.single(outfit)||Catalog.mixed(outfit))return Catalog.has(outfit,slot)&&!Catalog.borrows(outfit,slot)&&outfit.equals(Catalog.home(outfit,slot));
+        if(Catalog.borrows(outfit,slot))return false;
         if(slot.equals("stole")&&(outfit.equals("violet")||outfit.equals("crimson")||outfit.equals("empress")))return true;
         if(slot.equals("earrings")&&outfit.equals("violet"))return true;
         if(slot.equals("face"))return !Set.of("crimson","winter","rose","couturiere","porcelain","reverie","verdant","woodland","glacier","chapel").contains(outfit);
@@ -328,13 +329,19 @@ final class Composer {
             // It also covers what another bodice drapes round the arms.
             String from=l.source("jacket");list=new ArrayList<>(list.stream().filter(p->!p.component.equals("sleeves")&&((p.slot!=3&&p.slot!=4)||!Set.of("bodice","ornament","collar","flourish","bow").contains(p.component)||Objects.equals(origin.get(p),from))).toList());
         }
+        // Nothing gathered fits into the legs of trousers.
+        if(skirt!=null&&Couturier.TROUSERS.contains(skirt))list.removeIf(p->p.component.equals("underskirt"));
         hems(list);list=Fit.adapt(l,list,origin);Body.tuck(list);list=Armory.dress(l,list,gear);
         // Everything is cut and layered on one figure, then carried onto the one that wears it.
         Stature build=Stature.of(l);list=build.wear(list);
-        var collar=l.asset("collar");if(collar!=null&&Ruff.STANDING.contains(collar.id()))for(Part p:list)if(p.slot==2&&p.component.equals("collar"))p.stands=true;
-        var w=new Wardrobe(list,VESPERS.solid,VESPERS.glass);
+        for(String place:new String[]{"collar","stole"}){var collar=l.asset(place);if(collar!=null&&Ruff.STANDING.contains(collar.id()))for(Part p:list)if(p.slot==2&&p.component.equals(place))p.stands=true;}
+        // Sleeves that hang from the shoulder are there without a stole as well.
+        boolean hangs=false;for(Part p:list)if(p.slot==9&&p.component.equals("sleeves"))hangs=p.hangs=true;
+        if(hangs&&!wrapped)list.removeIf(p->p.slot==9&&!p.hangs);
+        var cape=l.asset("stole");if(cape!=null&&Ruff.FLOWING.contains(cape.id()))for(Part p:list)if(p.slot==9&&p.component.equals("stole"))p.flows=true;
+        var w=new Wardrobe(list,VESPERS.solid,VESPERS.glass);w.hangs=hangs;
         w.build=build;
-        w.gala=skirt!=null&&(Wardrobe.GOWNS.contains(skirt)||Wardrobe.COATS.contains(skirt));w.slim="accused".equals(skirt);w.close=skirt!=null&&Couturier.CLOSE.contains(skirt);w.cut=skirt!=null&&Couturier.COLUMNS.contains(skirt)?Couturier.HEELS.get(skirt):0;w.empress=false;w.paired="couturiere".equals(skirt);
+        w.gala=skirt!=null&&(Wardrobe.GOWNS.contains(skirt)||Wardrobe.COATS.contains(skirt));w.slim="accused".equals(skirt);w.close=skirt!=null&&Couturier.CLOSE.contains(skirt);w.trousers=skirt!=null&&Couturier.TROUSERS.contains(skirt);w.narrow=skirt!=null&&Couturier.NARROW.contains(skirt);w.cut=skirt!=null&&Couturier.COLUMNS.contains(skirt)?Couturier.HEELS.get(skirt):0;w.empress=false;w.paired="couturiere".equals(skirt);
         w.coat=w.rope!=null&&hand!=null&&(Wardrobe.COATS.contains(hand)||Wardrobe.BOUQUETS.contains(hand));w.bouquet=w.coat&&Wardrobe.BOUQUETS.contains(hand);w.fur=fur||lace;w.lace=lace;
         if(fur||lace){
             boolean black=stole.equals("empress");var s=lace?AUBERGINE:black?Atelier.sheet("textures/noir_fur.png","u"):CRIMSON;

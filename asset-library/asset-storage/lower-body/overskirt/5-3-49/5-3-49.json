@@ -1,0 +1,84 @@
+{
+ "id": "5-3-49",
+ "name": "Grand Meadow Tulle",
+ "type": "overskirt",
+ "place": "overskirt",
+ "version": 1,
+ "panels": [
+  {
+   "name": "meadow",
+   "bone": "overskirt",
+   "see_through": true,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 6870,
+   "faces": 6384
+  },
+  {
+   "name": "meadow_2",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 49767,
+   "faces": 32496
+  }
+ ],
+ "cloths": [
+  {
+   "name": "tulle",
+   "file": "5-3-49_tulle.png",
+   "fabric": "o",
+   "colors": [
+    [0, "tulle", "dfc07c", "ffea97"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "5-3-49_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petals_1", "b17c53", "dfadb8"],
+    [101, "petals_2", "a36f4a", "d5975a"],
+    [102, "petals_3", "b27d53", "dfaeba"],
+    [103, "petals_4", "b27d52", "dfadb8"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-3-49_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "d1a958", "f7dc9b"],
+    [101, "cloths_2", "b68a39", "eccc80"],
+    [102, "cloths_3", "88853f", "bfba6f"],
+    [103, "cloths_4", "6b7d46", "a4b577"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-49_trims.png",
+   "fabric": "ggmm",
+   "colors": [
+    [100, "trims_1", "e7e0d4", "ffffff"],
+    [101, "trims_2", "862945", "deb8c4"],
+    [102, "trims_3", "c59a45", "f6c666"],
+    [103, "trims_4", "c59a45", "f6c666"]
+   ]
+  }
+ ]
+}

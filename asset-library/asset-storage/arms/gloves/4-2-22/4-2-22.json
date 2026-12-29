@@ -1,0 +1,54 @@
+{
+ "id": "4-2-22",
+ "name": "White Gloves with Red Palms",
+ "type": "gloves",
+ "place": "gloves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3072,
+   "faces": 784
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3076,
+   "faces": 787
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "4-2-22_cloths.png",
+   "fabric": ".",
+   "colors": [
+    [100, "cloths_1", "e4e1da", "fffdf8"],
+    [101, "cloths_2", "1b1a1d", "46454b"],
+    [102, "cloths_3", "252327", "48454b"],
+    [103, "cloths_4", "a9222a", "db5659"]
+   ]
+  }
+ ]
+}

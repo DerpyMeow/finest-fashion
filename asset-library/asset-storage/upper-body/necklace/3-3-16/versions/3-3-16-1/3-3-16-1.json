@@ -1,0 +1,37 @@
+{
+ "id": "3-3-16-1",
+ "name": "Pearl Ropes with a Red Heart",
+ "type": "necklace",
+ "place": "necklace",
+ "panels": [
+  {
+   "name": "necklace",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 35043,
+   "faces": 8960
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "3-3-16-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "bf9544", "f0c065"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "9c1f2a", "e7b4b8"],
+    [103, "trims_4", "2a4780", "b9c4dc"]
+   ]
+  }
+ ]
+}

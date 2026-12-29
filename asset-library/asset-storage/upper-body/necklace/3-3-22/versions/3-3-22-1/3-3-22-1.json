@@ -1,0 +1,45 @@
+{
+ "id": "3-3-22-1",
+ "name": "Velvet Choker with Crystal Drops",
+ "type": "necklace",
+ "place": "necklace",
+ "panels": [
+  {
+   "name": "necklace",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2411,
+   "faces": 1314
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "3-3-22-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "1b161f", "50445b"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-3-22-1_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "trims_1", "bf9a55", "f0c679"],
+    [101, "trims_2", "b9bccb", "e9ecf6"],
+    [102, "trims_3", "dbe0f2", "ffffff"],
+    [103, "trims_4", "dae0f1", "ffffff"]
+   ]
+  }
+ ]
+}

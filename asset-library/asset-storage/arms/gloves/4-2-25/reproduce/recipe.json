@@ -1,0 +1,31 @@
+{
+ "outfit": "cameltartan",
+ "recipe": "outfits/ga1/cameltartan.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "left_glove",
+   "kind": "cameltartan",
+   "part": "glove",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "right_glove",
+   "kind": "cameltartan",
+   "part": "glove",
+   "bone": "right",
+   "side": -1
+  }
+ ],
+ "materials": {
+  "leather": {
+   "kind": "at_leather",
+   "color": "#241f1e",
+   "deep": "#0c0a0a",
+   "lit": "#5a5250"
+  }
+ },
+ "profiles": {}
+}

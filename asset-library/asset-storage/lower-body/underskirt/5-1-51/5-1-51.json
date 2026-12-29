@@ -1,0 +1,38 @@
+{
+ "id": "5-1-51",
+ "name": "Grand Rose Silk Slip Skirt",
+ "type": "underskirt",
+ "place": "underskirt",
+ "version": 1,
+ "panels": [
+  {
+   "name": "under",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 748,
+   "faces": 640
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-1-51_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "cb8da2", "f4cad7"],
+    [101, "cloths_2", "c48499", "eebdcc"],
+    [102, "cloths_3", "d69eb0", "f9d6e0"],
+    [103, "cloths_4", "d69eb0", "f8d6e0"]
+   ]
+  }
+ ]
+}

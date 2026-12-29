@@ -135,12 +135,16 @@ def single(lib,ident):
         on,off=bits(p.when);out.append(dict(bone=p.bone,effect=p.effect,on=on|HABIT.get(slot,0),off=off,alpha=p.alpha,motion=p.motion,v=placed(a,ident,p,side,at),f=p.faces));lines.append(f'p {len(out)-1} {slot} {p.name}')
     return write_container(dict(replace=0,defaults=2,style=0),out),full,letters(facts,side),lines+swatches(facts)
 HABIT={'gloves':4,'headwear':16,'veil':16,'earrings':32,'necklace':32,'stole':8,'handpiece':8,'jacket':8}
-def exclusive(lib,p,alone,whole):
+def settled():
+    """Assets that were released with a file of their own. They keep it whoever wears them later, because saved looks name the file and count its cloths."""
+    f=OTHERS/'own-files.json';return set(json.loads(f.read_text(encoding='utf8'))) if f.is_file() else set()
+def exclusive(lib,p,alone,whole,own=()):
     """The assets only this preset wears, with the switches of their form: [(asset, on, off)]. What finds no place among sixteen cloths stays in a file of its own.
     A place takes all its forms from one file. Forms that no other outfit has together are therefore put in as well. whole: the forms every planned outfit has."""
     out=[];seen=[];mark={'grand':(1,0),'day':(0,1),'style1':(2,0),'style0':(0,2),'gloved':(4,0),'bare':(0,4)}
-    for kind,forms in sorted(p['wears'].items(),key=lambda x:order(x[0])):
-        if not all(i in alone for i in forms.values()) and (len(set(forms.values()))<2 or (kind,forms) in whole):continue
+    for kind,full in sorted(p['wears'].items(),key=lambda x:order(x[0])):
+        forms={f:i for f,i in full.items() if i not in own}
+        if not forms or not all(i in alone for i in forms.values()) and (len(set(full.values()))<2 or (kind,full) in whole):continue
         more=list(seen)
         for i in dict.fromkeys(forms.values()):more+=[c.pixels for c in lib.get(i).cloths if not any(c.pixels.shape==q.shape and np.array_equal(c.pixels,q) for q in more)]
         if len(more)>16:continue
@@ -190,14 +194,14 @@ def build(lib=None,only=None,pending=False):
         data,full,l,li=made[n];files[W+n+'.bin']=data;files[W+n+'.png']=full;letters_.append(f'{l} {n}');lines+=li;content[n]=(data,full)
     # Mixed presets have no plan. What only they wear lies in files of its own.
     planned={*ids,'renewal','vespers','crimson','figure','handbags'};plans=[json.loads(f.read_text(encoding='utf8')) for f in ASSEMBLY.glob('*.json') if f.stem in planned];inside={h[0] for d in plans for x in d.get('panels',[])+d.get('meshes',[]) for h in x.get('of',())}|{i for p in order_ if p['id'] in planned or p['id'] in('violet','crimson') for f in p['wears'].values() for i in f.values() if i not in lib.pending}
-    alone=[k for k in lib.live() if k not in inside and lib.assets[k]['source']!='body' and not offered(lib.assets[k])]
+    dressed={i for p in order_ for f in p['wears'].values() for i in f.values()};own=settled()|{k for k in inside if k not in dressed and lib.assets[k]['status']=='approved' and not offered(lib.assets[k])};alone=[k for k in lib.live() if (k in own or k not in inside) and lib.assets[k]['source']!='body' and not offered(lib.assets[k])]
     if only is not None:alone=[]
     many={i for i in alone if len({(k,*sorted(f.items())) for q in order_ for k,f in q['wears'].items() if i in f.values()})>1};habits={};whole=[(k,f) for q in order_ if q['id'] in planned or q['id'] in('violet','crimson') for k,f in q['wears'].items()]
     for p in order_:
         if p['id'] in planned or p['id'] in('violet','crimson') or not alone:continue
-        worn=exclusive(lib,p,[i for i in alone if i not in many],whole)
+        worn=exclusive(lib,p,[i for i in alone if i not in many and i not in own],whole,own)
         if not worn:continue
-        data,full,l,li=partly(lib,p,worn);n=p['id'];files[W+n+'.bin']=data;files[W+n+'.png']=full;letters_.append(f'{l} {n}');lines+=li;content[n]=(data,full);taken={i for i,_,_ in worn};alone=[i for i in alone if i not in taken]
+        data,full,l,li=partly(lib,p,worn);n=p['id'];files[W+n+'.bin']=data;files[W+n+'.png']=full;letters_.append(f'{l} {n}');lines+=li;content[n]=(data,full);taken={i for i,_,_ in worn};alone=[i for i in alone if i not in taken or i in own]
         # Another preset that wears the same in the same forms borrows it from this file.
         whole+=[(k,f) for k,f in p['wears'].items() if set(f.values())<=taken]
         habits[n]={t for i in taken for t in lib.get(i).facts.get('traits',[])}
@@ -209,16 +213,17 @@ def build(lib=None,only=None,pending=False):
         a,ident,q=shared(lib,x,'renewal');out.append(dict(bone=q.bone,effect=q.effect,on=x['on'],off=x['off'],alpha=q.alpha,motion=q.motion,v=to_atlas(q.vertices,lib.seat(ident)[q.cloth],4),f=q.faces));li.append(f"p {len(out)-1} {x['place']} {x['name']}")
     files[W+'renewal.bin']=write_container(r['head'],out);lines+=li
     files[W+'index.txt']=''.join(n+'\n' for n in ids).encode();files[W+'surfaces.txt']=''.join(l+'\n' for l in letters_).encode();files[W+'components.txt']=('\n'.join(lines)+'\n').encode()
-    files[W+'presets.txt']=''.join('|'.join([p['id'],str(p['person']),p['title'],str(p['defaults']),*p['hair'],p['mood'],' '.join(dict.fromkeys([*p.get('traits',[]),*sorted(habits.get(p['id'],()))]))])+'\n' for p in order_).encode()
-    rows=[]
+    files[W+'presets.txt']=''.join('|'.join([p['id'],str(p['person']),p['title'],str(p['defaults']),*p['hair'],p['mood'],' '.join(dict.fromkeys([*p.get('traits',[]),*sorted(habits.get(p['id'],()))])),*([tints(p)] if p.get('dyes') else [])])+'\n' for p in order_).encode()
+    rows=[];lone=set(alone)
     for p in order_:
         for kind,forms in sorted(p['wears'].items(),key=lambda x:order(x[0])):
-            for form,ident in forms.items():rows.append(f"{ident}|{p['id']}|{TYPES[kind]['slot']}|{form}|{lib.assets[ident]['name']}")
+            for form,ident in forms.items():rows.append(f"{ident}|{p['id']}|{TYPES[kind]['slot']}|{form}|{lib.assets[ident]['name']}"+(f"||{key_of(ident)}" if ident in lone else f"||{p['lent'][ident]}" if ident in p.get('lent',{}) else ''))
     for k,v in lib.assets.items():
         if v['status']=='approved' and offered(v):rows.append(f"{k}|{v['form']}|{v['source']}||{v['name']}")
     for ident in alone:rows.append(f"{ident}|{key_of(ident)}|{TYPES[parse(ident)[0]]['slot']}||{lib.assets[ident]['name']}|{' '.join(lib.get(ident).facts.get('traits',[]))}")
     files[W+'figures.txt']=figures(lib);files[W+'assets.txt']=('\n'.join(rows)+'\n').encode();files[W+'fittings.txt']=fittings(lib,order_);files[W+'retired.txt']=''.join('|'.join((r['id'],r['title'],' '.join(r['heirs'])))+'\n' for r in json.loads((OTHERS/'retired.json').read_text(encoding='utf8'))).encode()
     return files,content
+def tints(p):return ';'.join(k+':'+','.join(f"{n}={c.lstrip('#')}" for n,c in d.items()) for k,d in p['dyes'].items())
 def figures(lib):
     """One line for each figure: asset | name | habits | seven measures | body | arm | leg. All but the first are a map from it, see Stature."""
     out=[];row=lambda r:' '.join('%g'%x for x in r)

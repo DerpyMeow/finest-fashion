@@ -1,0 +1,130 @@
+{
+ "id": "5-2-64",
+ "name": "Wide Houndstooth Trousers",
+ "type": "skirt",
+ "place": "skirt",
+ "traits": ["trousers"],
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_leg",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.189999998,
+    "drag": 0.569999993,
+    "flex": 1.0,
+    "flutter": 0.649999976,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 5039,
+   "faces": 4044
+  },
+  {
+   "name": "right_leg",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.189999998,
+    "drag": 0.569999993,
+    "flex": 1.0,
+    "flutter": 0.649999976,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 5039,
+   "faces": 4044
+  },
+  {
+   "name": "rise",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.189999998,
+    "drag": 0.569999993,
+    "flex": 1.0,
+    "flutter": 0.649999976,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 258,
+   "faces": 186
+  },
+  {
+   "name": "waistband",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.189999998,
+    "drag": 0.569999993,
+    "flex": 1.0,
+    "flutter": 0.649999976,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 2855,
+   "faces": 2222
+  },
+  {
+   "name": "chain",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.189999998,
+    "drag": 0.569999993,
+    "flex": 1.0,
+    "flutter": 0.649999976,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 2225,
+   "faces": 1632
+  }
+ ],
+ "cloths": [
+  {
+   "name": "check",
+   "file": "5-2-64_check.png",
+   "fabric": ".",
+   "colors": [
+    [0, "check", "5f5d5c", "fdfaf3"]
+   ]
+  },
+  {
+   "name": "small",
+   "file": "5-2-64_small.png",
+   "fabric": ".",
+   "colors": [
+    [0, "small", "6a696a", "f3f0eb"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-64_cloths.png",
+   "fabric": ".",
+   "colors": [
+    [100, "cloths_1", "e4e1da", "fffdf8"],
+    [101, "cloths_2", "1b1a1d", "46454b"],
+    [102, "cloths_3", "252327", "48454b"],
+    [103, "cloths_4", "a9222a", "db5659"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-2-64_trims.png",
+   "fabric": "msss",
+   "colors": [
+    [100, "trims_1", "c8a24c", "f6cf6e"],
+    [101, "trims_2", "18171b", "616069"],
+    [102, "trims_3", "19181c", "65636c"],
+    [103, "trims_4", "19181c", "65636c"]
+   ]
+  }
+ ]
+}

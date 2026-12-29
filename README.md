@@ -2,7 +2,7 @@
 
 **A wardrobe of fine gowns for Minecraft Java 1.20.1.**
 
-Finest Fashion turns your player into an elegantly dressed manhwa lady. She keeps the square head of Minecraft and wears everything else a court could wish for: brocade and tulle, trains and bustles, fur, pearls, opera gloves and towering hats. There are twenty-six detailed outfits for five characters, nearly a hundred single pieces to add to them, five handbags, three umbrellas, a dressing salon with its own stylist where you combine and dye everything, armor that is cut to fit every gown, and wooden mannequins that display your looks.
+Finest Fashion turns your player into an elegantly dressed manhwa lady. She keeps the square head of Minecraft and wears everything else a court could wish for: brocade and tulle, trains and bustles, fur, pearls, opera gloves and towering hats. There are forty-three detailed outfits for twenty-two characters, well over a hundred single pieces to add to them, seventeen handbags, thirteen umbrellas, a dressing salon with its own stylist where you combine and dye everything, armor that is cut to fit every gown, and wooden mannequins that display your looks.
 
 She is no costume on a stiff figure. She walks, runs, turns, crouches, swims, glides and rides with you, and her skirts, sleeves and hair follow. It is best seen in third person (**F5**). In first person your hand wears the matching sleeve, glove or gauntlet.
 
@@ -42,6 +42,30 @@ Every outfit has its own cut, its own cloth, its own jewelry and its own way of 
 | **Ivory Promenade** | Isolde | Ivory walking dress with a pleated front and full sleeves, a sage brocade corset and swept overskirt, a cascade of ribbons at one hip and a straw hat with flowers and a long veil |
 | **Mayfair Check** | Isolde | A short outfit for town: cropped double-breasted jacket in black and sand check, pleated olive skirt, long legs, bare or in stockings, soft suede ankle boots and long loose curls |
 
+### The new season
+
+Seventeen outfits, each with a lady of its own.
+
+| Outfit | Character | Look |
+|---|---|---|
+| **Pearl Regalia** | Beatrice | Crinkled black silk over ivory with bands of gold brocade, clasped with pearls from neck to hem. Long lace petals stand round the head, sleeves hang to the knee, and ropes of pearls hold a red heart |
+| **Antique Taffeta** | Elena | A rose lace yoke over a corset in stripes with black scrolls, crumpled sleeves of brown-black taffeta and a sheer dark skirt over warm bronze |
+| **Raven Rosette** | Katya | A nude corset caged in black bands, taffeta puffs over embossed scrollwork, black rosettes at the shoulders, crushed long gloves and a towering headpiece of wire coils |
+| **Wine Cascade** | Inez | A dusk-violet corset ruched towards its buttons, a wine red apron that falls in deep folds between ragged charcoal scarves, long crushed gloves and a spray of rolled roses |
+| **Houndstooth Atelier** | Josephine | Wide houndstooth trousers with a cropped jacket over a bandeau, white gloves with red palms, gold hoops and a red felt hat. Two real legs of cloth that stride, sit and ride with her |
+| **Rose Soiree** | Freya | A close evening dress in dusty pink under rows of cut feathers, with crystal scrolls, ruched panels at the hips and a pleated chiffon train |
+| **Evergreen Winter Ball** | Noor | Dark green velvet with white embroidery and tiers of ivory lace, champagne swags, pearls, white roses and gold snowflakes, under a halo bonnet with a veil |
+| **Crimson Opera Robe** | Maeve | An ivory gown embroidered with poppies inside a vast robe of crimson velvet with balloon sleeves, dark fur and a tall silver crown |
+| **Violet Polonaise** | Mei | A jacket of purple and black brocade over black lace, side drapes edged in ruffles, an apron of crushed silk and a ruffled black collar |
+| **Camel Tartan** | Adaeze | A belted camel wool jacket with a pleated peplum and a great scarf bow, over a short skirt in tartan cut on the bias, with leather gloves and laced boots |
+| **Gilded Meadow** | Lucia | A golden gown off the shoulder under sheer tulle, with mauve blossoms on green and gold stalks, long airy sleeves and a garnet band across the brow |
+| **Moonwater Satin** | Zuri | Ice-blue satin gathered to a silver brooch, thin cords to the neck, strings of beads round both arms and a drape behind that is pinned twice |
+| **Teal Medallion** | Leila | A column of teal satin with a plaited gold front, a beaded collar, a crossed cape lined in gold and a train with cut-out rings and coins |
+| **Sunset Cascade** | Odette | Half amber, half rose. The pleated skirt is short in front, long behind, and ruffled along its whole edge |
+| **Midnight Arcade** | Hana | Black pleats and dusk-blue satin under a gilded arcade that runs round the skirt, fans of tulle at one hip, pale flowers and a wide hat |
+| **Glacial Procession** | Celeste | Powder-blue brocade with sapphires in gold down every edge, hanging sleeves bordered in silver fur, a long train and a fur hood |
+| **Royal Masquerade** | Priya | Royal blue velvet in gold lace over ivory pleats and yellow satin, a fan ruff, a great satin bow and a mask of gold filigree with a small tiara |
+
 ### Winter
 
 | Outfit | Character | Look |
@@ -57,7 +81,7 @@ Five of the winter coats come with a fur muff to warm her hands in.
 
 ## Pieces for every outfit
 
-A hundred and thirty-nine more designs belong to no outfit. Find them in the salon and wear them with anything:
+These designs come singly. Find them in the salon and wear them with anything:
 
 - **Fifty hairstyles.** Long centre-parted sheen, siren waves and ringlets, box braids, locs, twists and cornrows, a rounded afro and a high curly puff, bobs, a pixie and finger-waved crops, a ballet bun, a French twist, victory rolls, a Gibson pouf, plaits and halo braids, and a powdered rococo pompadour that carries your hat on top.
 - **Twenty faces**, from Odette and Maeve to Adaeze and Imani, in many skin tones, with their own eyes, brows, lips and temper. The skin of the whole figure follows the face.
@@ -68,9 +92,9 @@ A hundred and thirty-nine more designs belong to no outfit. Find them in the sal
 
 ## The ladies
 
-Five characters wear the collection: **Rudbeckia** with her golden waves, **Penelope** with her crimson-pink hair and green eyes, black-haired **Seraphina** with a red gaze, dark and cool **Isolde**, and **Rosalie** in pink. Each has a painted face of her own. She blinks, turns her head where you look, and can be serene, smiling, stern or wistful.
+Five characters wear the first collection: **Rudbeckia** with her golden waves, **Penelope** with her crimson-pink hair and green eyes, black-haired **Seraphina** with a red gaze, dark and cool **Isolde**, and **Rosalie** in pink. Each has a painted face of her own. She blinks, turns her head where you look, and can be serene, smiling, stern or wistful.
 
-Any face goes with any outfit, also the twenty that belong to nobody yet, and hair, eyes, lips, skin and nails take whatever color you like.
+Seventeen more ladies wear the new season, from **Odette** to **Celeste**. Any face goes with any outfit, and hair, eyes, lips, skin and nails take whatever color you like.
 
 ## The dressing salon
 

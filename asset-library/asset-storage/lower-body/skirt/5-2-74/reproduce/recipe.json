@@ -1,0 +1,58 @@
+{
+ "outfit": "rosesoiree",
+ "recipe": "outfits/ga1/rosesoiree.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "skirt",
+   "kind": "rosesoiree",
+   "part": "skirt",
+   "bone": "skirt",
+   "motion": "gala",
+   "span": [9.8, 23.7],
+   "grand": 1
+  }
+ ],
+ "materials": {
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#d596ab",
+     "deep": "#94586c",
+     "lit": "#f6cfdb",
+     "shadow": "#744254"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#cf8ca2",
+     "deep": "#8c5065",
+     "lit": "#f0c2d0",
+     "shadow": "#6c3b4c"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#dda3b6",
+     "deep": "#a56b7f",
+     "lit": "#f9d9e2",
+     "shadow": "#825062"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#dda3b6",
+     "deep": "#a56b7f",
+     "lit": "#f9d9e2",
+     "shadow": "#825062"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ },
+ "surfaces": {
+  "cloths": "satin"
+ }
+}

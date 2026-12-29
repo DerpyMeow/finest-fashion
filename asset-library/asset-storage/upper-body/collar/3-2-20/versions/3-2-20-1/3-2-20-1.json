@@ -1,0 +1,37 @@
+{
+ "id": "3-2-20-1",
+ "name": "Ruffled Black Collar",
+ "type": "collar",
+ "place": "collar",
+ "panels": [
+  {
+   "name": "collar",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7695,
+   "faces": 6144
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "3-2-20-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "1a181e", "45404d"],
+    [101, "cloths_2", "4a3266", "8869ac"],
+    [102, "cloths_3", "4b3368", "8a6bae"],
+    [103, "cloths_4", "4b3368", "8a6bae"]
+   ]
+  }
+ ]
+}

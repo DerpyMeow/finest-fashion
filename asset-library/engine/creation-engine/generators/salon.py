@@ -202,7 +202,7 @@ def hooks():
     out=[(-2.32+.05+(k+.5)*(4.64-.1)/5,1.60,BACK+.42,0,'front',0) for k in range(5)]
     for x,z,deg,prop in RACKS:
         a=np.radians(deg);d=np.array([np.cos(a),-np.sin(a)])
-        for k in range(8):t=(k-3.5)*.255;out.append((x+d[0]*t,1.60,z+d[1]*t,deg+90,'rail',prop))
+        for k in range(12):t=(k-5.5)*.186;out.append((x+d[0]*t,1.60,z+d[1]*t,deg+90,'rail',prop))
     return out+[(x,1.40,z,deg,'form',prop) for x,z,deg,prop in FORMS]
 def rack(R,x,z,deg,prop):
     """A rail of brass tube on iron feet with wheels, a shelf with hat boxes above and shoes below."""

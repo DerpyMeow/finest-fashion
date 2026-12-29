@@ -1,0 +1,43 @@
+{
+ "id": "5-3-52",
+ "name": "Cascading Edge Ruffles",
+ "type": "overskirt",
+ "place": "overskirt",
+ "version": 1,
+ "panels": [
+  {
+   "name": "ruffles",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 25970,
+   "faces": 20728
+  }
+ ],
+ "cloths": [
+  {
+   "name": "rose",
+   "file": "5-3-52_rose.png",
+   "fabric": "s",
+   "colors": [
+    [0, "rose", "d75289", "fe99ca"]
+   ]
+  },
+  {
+   "name": "amber",
+   "file": "5-3-52_amber.png",
+   "fabric": "s",
+   "colors": [
+    [0, "amber", "d96d2c", "fec64d"]
+   ]
+  }
+ ]
+}

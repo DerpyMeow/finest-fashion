@@ -1,0 +1,54 @@
+{
+ "outfit": "rosesoiree",
+ "recipe": "outfits/ga1/rosesoiree.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "fringe",
+   "kind": "rosesoiree",
+   "part": "fringe",
+   "bone": "overskirt",
+   "motion": "gala",
+   "span": [9.8, 23.7],
+   "grand": 0
+  }
+ ],
+ "materials": {
+  "plume": {
+   "kind": "sn_fringe_vine",
+   "color": "#e3b2c2",
+   "deep": "#a86a80",
+   "lit": "#fbe3ea"
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b9bcc6",
+     "deep": "#66676d",
+     "lit": "#f3f6ff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dfe8f4",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dfe8f4",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dfe8f4",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ }
+}

@@ -29,10 +29,15 @@ public class KneeCheck extends GaitCheck {
    }
   }
  }
+ /** In trousers the foot of one leg passes before the cloth of the other. Only the legs themselves have to stay inside. */
+ static boolean shoe(Loom l,FinestFashion.Mesh m){
+  if(l.kit==null||!l.kit.trousers)return false;for(var q:l.kit.parts)if(q.mesh==m&&q.component.equals("shoes"))return true;
+  float top=99;for(int i=1;i<m.v.length;i+=8)top=Math.min(top,m.v[i]*16);return top>21.5f;
+ }
  /** Area of leg in front of cloth that goes on below it, square pixels of the model. */
  double through(int view){
   double sy=0,sz=0;  Arrays.fill(skirt,99);Arrays.fill(leg,99);Arrays.fill(body,99);Loom l=Avatar.at.loom;
-  for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null)continue;int s=c.slot;if(s==12)paint(leg,c,view);else if(s==2)paint(body,c,view);else if(s==5||s==8||s>=13&&s<=15)paint(skirt,c,view);}
+  for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null||shoe(l,c.mesh))continue;int s=c.slot;if(s==12)paint(leg,c,view);else if(s==2)paint(body,c,view);else if(s==5||s==8||s>=13&&s<=15)paint(skirt,c,view);}
   int n=0;
   for(int x=0;x<W;x++){float cloth=99;int gap=0;
    for(int y=H-1;y>=0;y--){int i=y*W+x;boolean s=skirt[i]<98,g=leg[i]<Math.min(skirt[i],body[i])-.05f;if(s&&!g){cloth=skirt[i];gap=0;}else if(g&&cloth<leg[i]+2){n++;sy+=y*CELL/.75+3;sz+=(x-W/2f)*CELL;}else if(!g&&++gap>12)cloth=99;}}
@@ -41,10 +46,11 @@ public class KneeCheck extends GaitCheck {
  /** From behind: how much of the legs and shoes, and how much lining, comes out through the back of the skirt. */
  double[] behind(){
   Arrays.fill(skirt,99);Arrays.fill(leg,99);Arrays.fill(body,99);Loom l=Avatar.at.loom;double[] to=new double[6];
-  for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null)continue;int s=c.slot;if(s==12)paint(leg,c,3);else if(s==5||s==8){paint(skirt,c,3,1);paint(body,c,3,2);}}
+  for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null||shoe(l,c.mesh))continue;int s=c.slot;if(s==12)paint(leg,c,3);else if(s==5||s==8){paint(skirt,c,3,1);paint(body,c,3,2);}}
   // The last half pixel above the floor belongs to the heels.
   int low=p.swim||p.glide?H:(int)((23.4-3)/CELL*.75);for(int x=0;x<W;x++)for(int y=0;y<low;y++){int i=y*W+x;if(skirt[i]>98)continue;
-   if(leg[i]<Math.min(skirt[i],body[i])-.03f&&skirt[i]-leg[i]<3){to[0]++;to[2]+=x;to[3]+=y;}if(body[i]<skirt[i]-.03f&&skirt[i]-body[i]<3){to[1]++;to[4]+=x;to[5]+=y;}}
+   // Cloth before her middle is the inside of the front, seen under a hem that swings up behind. A foot before it goes through nothing.
+   if((p.swim||p.glide||skirt[i]<0)&&leg[i]<Math.min(skirt[i],body[i])-.03f&&skirt[i]-leg[i]<3){to[0]++;to[2]+=x;to[3]+=y;}if(body[i]<skirt[i]-.03f&&skirt[i]-body[i]<3){to[1]++;to[4]+=x;to[5]+=y;}}
   for(int k=0;k<2;k++)if(to[k]>0){to[2+2*k]=(to[2+2*k]/to[k]-W/2f)*CELL;to[3+2*k]=to[3+2*k]/to[k]*CELL/.75+3;to[k]*=CELL*CELL/.75;}return to;
  }
  /**
@@ -80,7 +86,7 @@ public class KneeCheck extends GaitCheck {
     Look l=Look.preset(id);l.state=l.state&~(Look.FAN|Look.OUTER);if(grand==0){if((l.state&Look.GRAND)==0)continue;l.state&=~Look.GRAND;}
     Avatar.self.look=l;Avatar.self.shown=null;Avatar.self.change(true);p.f_20883_=0;p.x=p.y=p.z=0;Events.motion.reset(p);Avatar.self.gait.reset();for(int i=0;i<30;i++)step();
     double[] rest=new double[3];
-    for(String m:new String[]{"idle","walk","runway","leap","landing","crouch","ride","saddle"}){
+    for(String m:new String[]{"idle","walk","runway","leap","landing","crouch","ride","saddle","swim","glide"}){
      double[] worst=new double[3];Arrays.fill(high,0);Arrays.fill(where,"");
      for(int t=0;t<26;t++){act(m,t);if(t<6||t%2==1&&!m.equals("leap"))continue;show(0,p.run?1:m.equals("walk")?.8f:0);frames++;if(System.getProperty("look")!=null)System.out.printf("%s %d lap %.2f %.2f: %.2f %.2f%n",m,t,Avatar.at.gait.chair,Avatar.at.gait.sink,through(0),through(1));for(int v=0;v<(m.equals("saddle")?2:3);v++)worst[v]=Math.max(worst[v],through(v));}
      if(m.equals("idle"))rest=worst.clone();
@@ -101,7 +107,7 @@ public class KneeCheck extends GaitCheck {
      double[] top=new double[6];
      for(int t=0;t<26;t++){act(m,t);if(t<8||t%3!=0)continue;show(0,p.run?1:m.equals("walk")?.8f:0);double[] q=behind();for(int k=0;k<2;k++)if(q[k]>top[k]){top[k]=q[k];top[2+2*k]=q[2+2*k];top[3+2*k]=q[3+2*k];}}
      String s=String.format("%-10s skirt %d %-8s from behind, square px: legs %.2f at %.1f/%.1f  lining %.2f at %.1f/%.1f",id,grand,m,top[0],top[2],top[3],top[1],top[4],top[5]);
-     if(only!=null||Boolean.getBoolean("tell"))System.out.println(s);if(top[0]>.6&&!OPEN.contains(id)||top[1]>2.4)bad.add(s);
+     if(only!=null||Boolean.getBoolean("tell"))System.out.println(s);if(top[0]>.6&&!OPEN.contains(id)||top[1]>(RUFFLED.contains(id)?7:2.4))bad.add(s);
      p.run=p.crouch=p.swim=p.glide=false;p.ground=true;
     }
     p.run=p.crouch=p.climb=p.ride=p.swim=p.glide=false;p.seat=null;p.ground=true;
@@ -110,6 +116,8 @@ public class KneeCheck extends GaitCheck {
   for(String s:bad)System.out.println(s);assert bad.isEmpty():bad.size()+" skirts with a leg through them";
   System.out.printf("Knees: %d frames of %d outfits, at most %.2f square px of a leg in front of its skirt%n",frames,(n+of-1)/of,most);
  }
+ /** Rows of free ruffles along the hem. They curl, so their own undersides show between the waves. The skirt itself has no lining that could come through. */
+ static final Set<String> RUFFLED=Set.of("sunsetcascade");
  /** Short skirts and a slit: in a wide step a leg belongs before the cloth. */
  static final Set<String> OPEN=Set.of("ermine","peony","camellia","olive","maison");
  public static void main(String[] a){new KneeCheck().verify();}

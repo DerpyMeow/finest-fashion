@@ -1,0 +1,129 @@
+{
+ "id": "4-1-47",
+ "name": "Fur-Edged Hanging Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_cap",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4268,
+   "faces": 3688
+  },
+  {
+   "name": "right_cap",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4268,
+   "faces": 3688
+  },
+  {
+   "name": "left_hanging",
+   "bone": "capelet",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 4.5,
+    "end": 20.0
+   },
+   "vertices": 2609,
+   "faces": 2072
+  },
+  {
+   "name": "right_hanging",
+   "bone": "capelet",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 4.5,
+    "end": 20.0
+   },
+   "vertices": 2612,
+   "faces": 2072
+  }
+ ],
+ "cloths": [
+  {
+   "name": "brocade",
+   "file": "4-1-47_brocade.png",
+   "fabric": "s",
+   "colors": [
+    [0, "brocade", "8cabc8", "b2cade"]
+   ]
+  },
+  {
+   "name": "scroll",
+   "file": "4-1-47_scroll.png",
+   "fabric": "m",
+   "colors": [
+    [0, "scroll", "c2af7e", "ede1bd"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "4-1-47_fur.png",
+   "fabric": "u",
+   "colors": [
+    [0, "fur", "c9ccd2", "e6e8ec"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "4-1-47_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [0, "tuft", "d9dce0", "e6e8ec"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "4-1-47_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "a1bad2", "e0ecf7"],
+    [101, "cloths_2", "587899", "97b4d1"],
+    [102, "cloths_3", "5a7a9c", "99b6d3"],
+    [103, "cloths_4", "5a7a9c", "99b6d3"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-47_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c7a75f", "f6d584"],
+    [101, "trims_2", "244ea0", "b6c7e9"],
+    [102, "trims_3", "e2e8f1", "ffffff"],
+    [103, "trims_4", "e2e8f1", "ffffff"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,368 @@
+{
+ "id": "pearlregalia",
+ "recipe": "outfits/ga1/pearlregalia.json",
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#f7e5dc"
+  },
+  "crinkle": {
+   "kind": "sn_crumple",
+   "color": "#2a2126",
+   "deep": "#1a1418",
+   "lit": "#4d4147",
+   "shadow": "#130e12"
+  },
+  "scroll": {
+   "kind": "nd_scroll_vine",
+   "color": "#c08f36",
+   "deep": "#8a5f1c",
+   "lit": "#e9c877"
+  },
+  "band": {
+   "kind": "nd_orphrey",
+   "color": "#f1e6cc",
+   "deep": "#9a6d22",
+   "lit": "#dcae52"
+  },
+  "sprig": {
+   "kind": "nd_briar",
+   "color": "#c9993f",
+   "deep": "#8a5f1c",
+   "lit": "#e6c26f",
+   "accent": "#c9a860",
+   "petal": "#f2e9d6"
+  },
+  "petal": {
+   "kind": "sn_petal_vine",
+   "color": "#f1e8d8",
+   "deep": "#b9a88c",
+   "lit": "#fffaf0"
+  },
+  "edge": {
+   "kind": "nd_lace_vine",
+   "color": "#efe5d3",
+   "deep": "#b9a88c",
+   "lit": "#fffaf0",
+   "style": "edge"
+  },
+  "lace": {
+   "kind": "at_lace_vine",
+   "color": "#efe5d3",
+   "deep": "#b9a88c",
+   "lit": "#fffaf0"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#eee6d6",
+     "deep": "#b3a48a",
+     "lit": "#fffcf4",
+     "shadow": "#7f725c"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#f0e8d6",
+     "deep": "#bfae8e",
+     "lit": "#fffcf2",
+     "shadow": "#8c7d62"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#1f181c",
+     "deep": "#0c080a",
+     "lit": "#57494e",
+     "shadow": "#050304"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#1f181c",
+     "deep": "#0c080a",
+     "lit": "#57494e",
+     "shadow": "#050304"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#bf9544",
+     "deep": "#695225",
+     "lit": "#fac96c"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#a3202b",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2c4a86",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [
+   1.18,
+   0.205,
+   0.6,
+   0.86,
+   0.34
+  ]
+ },
+ "surfaces": {
+  "crinkle": "satin",
+  "cloths": "satin"
+ },
+ "assets": {
+  "underskirt_day": {
+   "type": "underskirt",
+   "form": "day",
+   "name": "Black Court Petticoat",
+   "pieces": [
+    {
+     "id": "under",
+     "kind": "pearlregalia",
+     "part": "under",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "underskirt_grand": {
+   "type": "underskirt",
+   "form": "grand",
+   "name": "Grand Black Court Petticoat",
+   "pieces": [
+    {
+     "id": "under",
+     "kind": "pearlregalia",
+     "part": "under",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "skirt_day": {
+   "type": "skirt",
+   "form": "day",
+   "name": "Ivory Skirt with Gold Brocade Bands",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "pearlregalia",
+     "part": "skirt",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "skirt_grand": {
+   "type": "skirt",
+   "form": "grand",
+   "name": "Grand Ivory Skirt with Gold Brocade Bands",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "pearlregalia",
+     "part": "skirt",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "overskirt_day": {
+   "type": "overskirt",
+   "form": "day",
+   "name": "Open Robe with Pearl Clasps",
+   "pieces": [
+    {
+     "id": "overskirt",
+     "kind": "pearlregalia",
+     "part": "overskirt",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "overskirt_grand": {
+   "type": "overskirt",
+   "form": "grand",
+   "name": "Grand Open Robe with Pearl Clasps",
+   "pieces": [
+    {
+     "id": "overskirt",
+     "kind": "pearlregalia",
+     "part": "overskirt",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "bodice": {
+   "type": "bodice",
+   "name": "Clasped Black Court Bodice",
+   "pieces": [
+    {
+     "id": "shoulders",
+     "kind": "pearlregalia",
+     "part": "skin",
+     "bone": "body"
+    },
+    {
+     "id": "bodice",
+     "kind": "pearlregalia",
+     "part": "bodice",
+     "bone": "body"
+    }
+   ]
+  },
+  "collar": {
+   "type": "collar",
+   "name": "Ruff of Lace Petals",
+   "pieces": [
+    {
+     "id": "collar",
+     "kind": "pearlregalia",
+     "part": "collar",
+     "bone": "body"
+    }
+   ]
+  },
+  "necklace": {
+   "type": "necklace",
+   "name": "Pearl Ropes with a Red Heart",
+   "pieces": [
+    {
+     "id": "necklace",
+     "kind": "pearlregalia",
+     "part": "necklace",
+     "bone": "body"
+    }
+   ]
+  },
+  "sleeves": {
+   "type": "sleeves",
+   "name": "Hanging Court Sleeves",
+   "pieces": [
+    {
+     "id": "left_cap",
+     "kind": "pearlregalia",
+     "part": "cap",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "left_sleeve",
+     "kind": "pearlregalia",
+     "part": "sleeve",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "right_cap",
+     "kind": "pearlregalia",
+     "part": "cap",
+     "bone": "right",
+     "side": -1
+    },
+    {
+     "id": "right_sleeve",
+     "kind": "pearlregalia",
+     "part": "sleeve",
+     "bone": "right",
+     "side": -1
+    },
+    {
+     "id": "left_hanging",
+     "kind": "pearlregalia",
+     "part": "hanging",
+     "bone": "capelet",
+     "side": 1,
+     "motion": "gala",
+     "span": [
+      4.5,
+      18.6
+     ]
+    },
+    {
+     "id": "right_hanging",
+     "kind": "pearlregalia",
+     "part": "hanging",
+     "bone": "capelet",
+     "side": -1,
+     "motion": "gala",
+     "span": [
+      4.5,
+      18.6
+     ]
+    }
+   ]
+  },
+  "headdress": {
+   "type": "hat",
+   "name": "Puckered Cap with Pearl Pins",
+   "pieces": [
+    {
+     "id": "headdress",
+     "kind": "pearlregalia",
+     "part": "headdress",
+     "bone": "head"
+    }
+   ]
+  },
+  "earrings": {
+   "type": "earrings",
+   "name": "Pear Pearl Drops",
+   "pieces": [
+    {
+     "id": "earrings",
+     "kind": "pearlregalia",
+     "part": "earrings",
+     "bone": "head"
+    }
+   ]
+  }
+ }
+}

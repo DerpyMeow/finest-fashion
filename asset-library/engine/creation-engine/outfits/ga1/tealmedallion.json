@@ -1,0 +1,278 @@
+{
+ "id": "tealmedallion",
+ "recipe": "outfits/ga1/tealmedallion.json",
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#f7e5dc"
+  },
+  "beadfringe": {
+   "kind": "at_trim_vine",
+   "color": "#b9924a",
+   "deep": "#6b4f22",
+   "lit": "#ead296"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#22786c",
+     "deep": "#0f4640",
+     "lit": "#6cbcae",
+     "shadow": "#0a322e"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#b08a4a",
+     "deep": "#735526",
+     "lit": "#e3c688",
+     "shadow": "#523b18"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#0c2623",
+     "deep": "#061412",
+     "lit": "#2a5751",
+     "shadow": "#030b0a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#0c2623",
+     "deep": "#061412",
+     "lit": "#2a5751",
+     "shadow": "#030b0a"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#c39a49",
+     "deep": "#6b5528",
+     "lit": "#fecf72"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#bcbcc0",
+     "deep": "#67676a",
+     "lit": "#f6f6fb"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#1f8a72",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#efe8d8",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [
+   1.18,
+   0.205,
+   0.6,
+   0.86,
+   0.34
+  ]
+ },
+ "surfaces": {
+  "cloths": "satin"
+ },
+ "assets": {
+  "underskirt_day": {
+   "type": "underskirt",
+   "form": "day",
+   "name": "Teal Satin Slip Skirt",
+   "pieces": [
+    {
+     "id": "under",
+     "kind": "tealmedallion",
+     "part": "under",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "underskirt_grand": {
+   "type": "underskirt",
+   "form": "grand",
+   "name": "Grand Teal Satin Slip Skirt",
+   "pieces": [
+    {
+     "id": "under",
+     "kind": "tealmedallion",
+     "part": "under",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "skirt_day": {
+   "type": "skirt",
+   "form": "day",
+   "name": "Teal Column with Gold Scrollwork",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "tealmedallion",
+     "part": "skirt",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "skirt_grand": {
+   "type": "skirt",
+   "form": "grand",
+   "name": "Grand Teal Column with Gold Scrollwork",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "tealmedallion",
+     "part": "skirt",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "overskirt_day": {
+   "type": "overskirt",
+   "form": "day",
+   "name": "Medallion Cape Train",
+   "pieces": [
+    {
+     "id": "cape",
+     "kind": "tealmedallion",
+     "part": "cape",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "overskirt_grand": {
+   "type": "overskirt",
+   "form": "grand",
+   "name": "Grand Medallion Cape Train",
+   "pieces": [
+    {
+     "id": "cape",
+     "kind": "tealmedallion",
+     "part": "cape",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "bodice": {
+   "type": "bodice",
+   "name": "Interlaced Teal Bodice",
+   "pieces": [
+    {
+     "id": "shoulders",
+     "kind": "tealmedallion",
+     "part": "skin",
+     "bone": "body"
+    },
+    {
+     "id": "bodice",
+     "kind": "tealmedallion",
+     "part": "bodice",
+     "bone": "body"
+    }
+   ]
+  },
+  "collar": {
+   "type": "collar",
+   "name": "Beaded Yoke Collar",
+   "pieces": [
+    {
+     "id": "collar",
+     "kind": "tealmedallion",
+     "part": "collar",
+     "bone": "body"
+    }
+   ]
+  },
+  "stole": {
+   "type": "stole",
+   "name": "Crossed Teal Cape",
+   "pieces": [
+    {
+     "id": "mantle",
+     "kind": "tealmedallion",
+     "part": "mantle",
+     "bone": "capelet"
+    }
+   ]
+  },
+  "sleeves": {
+   "type": "sleeves",
+   "name": "Teal Sleeves with Beaded Cuffs",
+   "pieces": [
+    {
+     "id": "left_sleeve",
+     "kind": "tealmedallion",
+     "part": "sleeve",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "right_sleeve",
+     "kind": "tealmedallion",
+     "part": "sleeve",
+     "bone": "right",
+     "side": -1
+    }
+   ]
+  },
+  "earrings": {
+   "type": "earrings",
+   "name": "Emerald and Gold Chandeliers",
+   "pieces": [
+    {
+     "id": "earrings",
+     "kind": "tealmedallion",
+     "part": "earrings",
+     "bone": "head"
+    }
+   ]
+  }
+ }
+}

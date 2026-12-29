@@ -1,0 +1,259 @@
+{
+ "id": "moonwater",
+ "recipe": "outfits/ga1/moonwater.json",
+ "materials": {
+  "skin": {
+   "kind": "skin",
+   "color": "#f7e5dc"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#8c9fc0",
+     "deep": "#4d5d80",
+     "lit": "#d5dff0",
+     "shadow": "#374564"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#66799c",
+     "deep": "#37455f",
+     "lit": "#a5b5d2",
+     "shadow": "#283349"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#66799c",
+     "deep": "#37455f",
+     "lit": "#a5b5d2",
+     "shadow": "#283349"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#66799c",
+     "deep": "#37455f",
+     "lit": "#a5b5d2",
+     "shadow": "#283349"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b5bac6",
+     "deep": "#64666d",
+     "lit": "#eef4ff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dbe6f6",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dbe6f6",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dbe6f6",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [
+   1.18,
+   0.205,
+   0.6,
+   0.86,
+   0.34
+  ]
+ },
+ "surfaces": {
+  "cloths": "satin"
+ },
+ "assets": {
+  "underskirt_day": {
+   "type": "underskirt",
+   "form": "day",
+   "name": "Blue Satin Slip Skirt",
+   "pieces": [
+    {
+     "id": "under",
+     "kind": "moonwater",
+     "part": "under",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "underskirt_grand": {
+   "type": "underskirt",
+   "form": "grand",
+   "name": "Grand Blue Satin Slip Skirt",
+   "pieces": [
+    {
+     "id": "under",
+     "kind": "moonwater",
+     "part": "under",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "skirt_day": {
+   "type": "skirt",
+   "form": "day",
+   "name": "Bias Satin Column Skirt",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "moonwater",
+     "part": "skirt",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "skirt_grand": {
+   "type": "skirt",
+   "form": "grand",
+   "name": "Grand Bias Satin Column Skirt",
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "moonwater",
+     "part": "skirt",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "overskirt_day": {
+   "type": "drapery",
+   "form": "day",
+   "name": "Twice Pinned Back Drape",
+   "pieces": [
+    {
+     "id": "drape",
+     "kind": "moonwater",
+     "part": "drape",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
+    }
+   ]
+  },
+  "overskirt_grand": {
+   "type": "drapery",
+   "form": "grand",
+   "name": "Grand Twice Pinned Back Drape",
+   "pieces": [
+    {
+     "id": "drape",
+     "kind": "moonwater",
+     "part": "drape",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    }
+   ]
+  },
+  "bodice": {
+   "type": "bodice",
+   "name": "Gathered Satin Halter",
+   "pieces": [
+    {
+     "id": "shoulders",
+     "kind": "moonwater",
+     "part": "skin",
+     "bone": "body"
+    },
+    {
+     "id": "bodice",
+     "kind": "moonwater",
+     "part": "bodice",
+     "bone": "body"
+    },
+    {
+     "id": "straps",
+     "kind": "moonwater",
+     "part": "straps",
+     "bone": "body"
+    },
+    {
+     "id": "nape",
+     "kind": "moonwater",
+     "part": "nape",
+     "bone": "body"
+    }
+   ]
+  },
+  "sleeves": {
+   "type": "sleeves",
+   "name": "Silver Bead Armlets",
+   "pieces": [
+    {
+     "id": "left_beads",
+     "kind": "moonwater",
+     "part": "beads",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "right_beads",
+     "kind": "moonwater",
+     "part": "beads",
+     "bone": "right",
+     "side": -1
+    }
+   ]
+  },
+  "earrings": {
+   "type": "earrings",
+   "name": "Long Silver Drops",
+   "pieces": [
+    {
+     "id": "earrings",
+     "kind": "moonwater",
+     "part": "earrings",
+     "bone": "head"
+    }
+   ]
+  }
+ }
+}

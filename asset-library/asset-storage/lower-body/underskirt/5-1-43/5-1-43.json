@@ -1,0 +1,38 @@
+{
+ "id": "5-1-43",
+ "name": "Grand Black Court Petticoat",
+ "type": "underskirt",
+ "place": "underskirt",
+ "version": 1,
+ "panels": [
+  {
+   "name": "under",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 748,
+   "faces": 640
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-1-43_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "e3dbca", "fefcf2"],
+    [101, "cloths_2", "e7deca", "fffcf0"],
+    [102, "cloths_3", "1f181c", "53464b"],
+    [103, "cloths_4", "1f181c", "53464b"]
+   ]
+  }
+ ]
+}

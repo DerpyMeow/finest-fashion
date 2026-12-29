@@ -1,0 +1,44 @@
+{
+ "outfit": "tealmedallion",
+ "recipe": "outfits/ga1/tealmedallion.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "earrings",
+   "kind": "tealmedallion",
+   "part": "earrings",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#c39a49",
+     "deep": "#6b5528",
+     "lit": "#fecf72"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#bcbcc0",
+     "deep": "#67676a",
+     "lit": "#f6f6fb"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#1f8a72",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#efe8d8",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {}
+}

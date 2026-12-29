@@ -1,0 +1,37 @@
+{
+ "id": "5-2-67-1",
+ "name": "Warm Bronze Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 3780,
+   "faces": 3572
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-2-67-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "8d6949", "caa178"],
+    [101, "cloths_2", "181213", "453836"],
+    [102, "cloths_3", "d2a290", "f4dacb"],
+    [103, "cloths_4", "7f6e4c", "bca87c"]
+   ]
+  }
+ ]
+}

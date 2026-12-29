@@ -1,0 +1,64 @@
+{
+ "id": "5-3-57-1",
+ "name": "Grand Glacial Brocade Train",
+ "type": "overskirt",
+ "place": "overskirt",
+ "panels": [
+  {
+   "name": "robe",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 45030,
+   "faces": 26249
+  }
+ ],
+ "cloths": [
+  {
+   "name": "brocade",
+   "file": "5-3-57-1_brocade.png",
+   "fabric": "s",
+   "colors": [
+    [0, "brocade", "8cabc8", "b2cade"]
+   ]
+  },
+  {
+   "name": "scroll",
+   "file": "5-3-57-1_scroll.png",
+   "fabric": "m",
+   "colors": [
+    [0, "scroll", "c2af7e", "ede1bd"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-3-57-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "a1bad2", "e0ecf7"],
+    [101, "cloths_2", "587899", "97b4d1"],
+    [102, "cloths_3", "5a7a9c", "99b6d3"],
+    [103, "cloths_4", "5a7a9c", "99b6d3"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-57-1_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c7a75f", "f6d584"],
+    [101, "trims_2", "244ea0", "b6c7e9"],
+    [102, "trims_3", "e2e8f1", "ffffff"],
+    [103, "trims_4", "e2e8f1", "ffffff"]
+   ]
+  }
+ ]
+}

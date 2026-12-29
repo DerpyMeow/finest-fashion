@@ -517,7 +517,7 @@ final class Purse {
         static synchronized Contour of(Wardrobe w){
             if(w==null)return PLAIN;Contour c=known.get(w.parts);if(c!=null)return c;c=new Contour();
             for(var p:w.parts){
-                if(!(p.slot==2||p.slot==5||p.slot==8||p.slot==9||p.slot==11||p.slot>=13&&p.slot<=15)||p.slot!=9&&!p.visible(w.flags)||p.slot==9&&(w.flags&Look.OUTER)==0)continue;float[] v=p.mesh.v;
+                if(!(p.slot==2||p.slot==5||p.slot==8||p.slot==9||p.slot==11||p.slot>=13&&p.slot<=15)||p.slot!=9&&!p.visible(w.flags)||p.slot==9&&!p.hangs&&(w.flags&Look.OUTER)==0)continue;float[] v=p.mesh.v;
                 for(int j=0;j<v.length;j+=8)c.take(v[j]*16,v[j+1]*16,v[j+2]*16);
                 for(int f=0;f<p.mesh.index.length;f+=4){int a=p.mesh.index[f]*8,b=p.mesh.index[f+2]*8;c.take((v[a]+v[b])*8,(v[a+1]+v[b+1])*8,(v[a+2]+v[b+2])*8);}
             }

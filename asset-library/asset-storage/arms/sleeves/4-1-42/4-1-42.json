@@ -1,0 +1,65 @@
+{
+ "id": "4-1-42",
+ "name": "Camel Sleeves with Button Tabs",
+ "type": "sleeves",
+ "place": "sleeves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3313,
+   "faces": 2846
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3313,
+   "faces": 2846
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "4-1-42_cloths.png",
+   "fabric": ".",
+   "colors": [
+    [100, "cloths_1", "b6916f", "d9bc9d"],
+    [101, "cloths_2", "86654d", "af906c"],
+    [102, "cloths_3", "856746", "a88862"],
+    [103, "cloths_4", "2a2321", "5a504c"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-42_trims.png",
+   "fabric": "m",
+   "colors": [
+    [100, "trims_1", "cba04a", "f6cd6c"],
+    [101, "trims_2", "3b2a20", "725948"],
+    [102, "trims_3", "3b2a20", "725948"],
+    [103, "trims_4", "3b2a20", "725948"]
+   ]
+  }
+ ]
+}

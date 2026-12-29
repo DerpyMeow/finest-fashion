@@ -1,0 +1,37 @@
+{
+ "id": "2-3-38-1",
+ "name": "Broad Gold Hoops",
+ "type": "earrings",
+ "place": "earrings",
+ "panels": [
+  {
+   "name": "rings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 464,
+   "faces": 392
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-38-1_trims.png",
+   "fabric": "m",
+   "colors": [
+    [100, "trims_1", "cba04a", "f6cd6c"],
+    [101, "trims_2", "3b2a20", "725948"],
+    [102, "trims_3", "3b2a20", "725948"],
+    [103, "trims_4", "3b2a20", "725948"]
+   ]
+  }
+ ]
+}

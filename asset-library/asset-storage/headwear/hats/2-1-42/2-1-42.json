@@ -1,0 +1,54 @@
+{
+ "id": "2-1-42",
+ "name": "Gold Filigree Mask and Tiara",
+ "type": "hats",
+ "place": "headwear",
+ "version": 1,
+ "panels": [
+  {
+   "name": "mask",
+   "bone": "face",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5778,
+   "faces": 3532
+  },
+  {
+   "name": "tiara",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7350,
+   "faces": 3676
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-1-42_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c79a42", "f6c663"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "2346a5", "b6c4eb"],
+    [103, "trims_4", "2346a5", "b6c4eb"]
+   ]
+  }
+ ]
+}

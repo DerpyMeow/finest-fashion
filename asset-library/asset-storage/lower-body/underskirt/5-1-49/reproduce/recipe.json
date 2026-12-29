@@ -1,0 +1,58 @@
+{
+ "outfit": "winecascade",
+ "recipe": "outfits/ga1/winecascade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "under",
+   "kind": "winecascade",
+   "part": "under",
+   "bone": "skirt",
+   "motion": "gala",
+   "span": [9.8, 23.7],
+   "grand": 1
+  }
+ ],
+ "materials": {
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#5e242b",
+     "deep": "#2c0d12",
+     "lit": "#96525a",
+     "shadow": "#1b070b"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#322c33",
+     "deep": "#151116",
+     "lit": "#5f5660",
+     "shadow": "#0b080c"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#5a5167",
+     "deep": "#2f293a",
+     "lit": "#8d829c",
+     "shadow": "#1f1b28"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#5a5167",
+     "deep": "#2f293a",
+     "lit": "#8d829c",
+     "shadow": "#1f1b28"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ },
+ "surfaces": {
+  "cloths": "satin"
+ }
+}

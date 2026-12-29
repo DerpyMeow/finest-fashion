@@ -1,0 +1,97 @@
+{
+ "outfit": "masquerade",
+ "recipe": "outfits/ga1/masquerade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "overskirt",
+   "kind": "masquerade",
+   "part": "overskirt",
+   "bone": "overskirt",
+   "motion": "gala",
+   "span": [9.8, 23.7],
+   "grand": 0
+  }
+ ],
+ "materials": {
+  "velvet": {
+   "kind": "nd_velvet",
+   "color": "#1b3683",
+   "deep": "#0c1a4c",
+   "lit": "#5374c4"
+  },
+  "guipure": {
+   "kind": "nd_guipure_vine",
+   "color": "#c9993f",
+   "deep": "#8a5f1c",
+   "lit": "#f0d38c"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#f2ecdf",
+     "deep": "#b8ab92",
+     "lit": "#fffef8",
+     "shadow": "#877b64"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#dfae43",
+     "deep": "#97691c",
+     "lit": "#fae09a",
+     "shadow": "#6a4711"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#2447a3",
+     "deep": "#122868",
+     "lit": "#7795df",
+     "shadow": "#0b1a47"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#182f78",
+     "deep": "#0b1740",
+     "lit": "#4662b0",
+     "shadow": "#070f2b"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#c79a42",
+     "deep": "#6d5524",
+     "lit": "#ffcf6a"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2449ad",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2449ad",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ },
+ "surfaces": {
+  "cloths": "satin",
+  "velvet": "velvet"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "outfit": "houndstooth",
+ "recipe": "outfits/ga1/houndstooth.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "left_leg",
+   "kind": "houndstooth",
+   "part": "leg",
+   "bone": "skirt",
+   "side": 1
+  },
+  {
+   "id": "right_leg",
+   "kind": "houndstooth",
+   "part": "leg",
+   "bone": "skirt",
+   "side": -1
+  },
+  {
+   "id": "rise",
+   "kind": "houndstooth",
+   "part": "rise",
+   "bone": "skirt"
+  },
+  {
+   "id": "waistband",
+   "kind": "houndstooth",
+   "part": "waistband",
+   "bone": "skirt"
+  },
+  {
+   "id": "chain",
+   "kind": "houndstooth",
+   "part": "chain",
+   "bone": "skirt"
+  }
+ ],
+ "materials": {
+  "check": {
+   "kind": "sn_hound",
+   "color": "#efebe3",
+   "deep": "#19181b",
+   "count": 6
+  },
+  "small": {
+   "kind": "sn_hound",
+   "color": "#e4e1dc",
+   "deep": "#26262b",
+   "count": 10
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#efece5",
+     "deep": "#b4afa6",
+     "lit": "#fffdf8",
+     "shadow": "#918c84"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#1c1b1e",
+     "deep": "#0c0c0d",
+     "lit": "#4b4a50",
+     "shadow": "#060607"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#262428",
+     "deep": "#141316",
+     "lit": "#4a474e",
+     "shadow": "#0b0b0c"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#b3222b",
+     "deep": "#5e0f16",
+     "lit": "#dd5a5c",
+     "shadow": "#360a0d"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#c8a24c",
+     "deep": "#6e592a",
+     "lit": "#ffd875"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#17161a",
+     "deep": "#08080a",
+     "lit": "#6a6872",
+     "shadow": "#070708"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#17161a",
+     "deep": "#08080a",
+     "lit": "#6a6872",
+     "shadow": "#070708"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#17161a",
+     "deep": "#08080a",
+     "lit": "#6a6872",
+     "shadow": "#070708"
+    }
+   ]
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "check": "linen",
+  "small": "linen",
+  "cloths": "linen"
+ },
+ "traits": ["trousers"]
+}

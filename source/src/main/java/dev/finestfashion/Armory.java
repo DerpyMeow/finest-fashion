@@ -648,7 +648,7 @@ final class Armory {
         Shape shin=(u,v,p)->{float a=u*1.75f,y=17.9f+4.0f*v,q=1.58f-.22f*v+.22f*bell(a,.3f)+.18f*sin(PI*Math.min(1,v*1.3f));p[0]=q*sin(a);p[1]=y;p[2]=-q*cos(a);};
         Shape thigh=(u,v,p)->{float a=u*1.9f,y=12.6f+3.9f*v,q=1.95f-.25f*v;p[0]=q*sin(a);p[1]=y;p[2]=-q*cos(a);};
         // Under a closed narrow gown there is no room for them, and nobody would see them.
-        String gown=l.source("skirt");if(gown!=null&&Couturier.COLUMNS.contains(gown)&&!gown.equals("ermine"))return;
+        String gown=l.source("skirt");if(gown!=null&&(Couturier.COLUMNS.contains(gown)&&!gown.equals("ermine")||Couturier.TROUSERS.contains(gown)))return;
         k.plate(thigh,12,5,false,Smith.BOTTOM,.6f,false,false);k.plate(shin,12,6,true,Smith.ALL,.7f,true,false);k.plate(knee,12,5,false,Smith.ALL,.6f,true,false);
         deliver(k,made,"armor_legs",List.of());
     }
@@ -671,7 +671,7 @@ final class Armory {
         }
         Shape heel=(u,v,p)->{float a=PI+u*1.7f,y=24-(1-v)*3.0f,q=1.42f;p[0]=(w.apply(back-.4f)+.22f)*sin(a);p[1]=y;p[2]=.35f-(back+.02f-.35f+.18f)*cos(a);};
         s.plate(heel,12,4,false,Smith.TOP,.3f,false,false);
-        String gown=l.source("skirt");float top=gown!=null&&Couturier.COLUMNS.contains(gown)&&!gown.equals("ermine")?Math.max(st.shaft,20.2f):st.shaft;s.inside(0,20,0,true);
+        String gown=l.source("skirt");float top=gown!=null&&(Couturier.COLUMNS.contains(gown)&&!gown.equals("ermine")||Couturier.TROUSERS.contains(gown))?Math.max(st.shaft,20.2f):st.shaft;s.inside(0,20,0,true);
         Shape shaft=(u,v,p)->{float a=u*PI,y=top+(21.9f-top)*v-.7f*bell(a,.5f)*(1-v),q=1.62f-.16f*v+.34f*(1-v)*(1-v)*(metal.kind()==Gear.LEATHER?.6f:1);p[0]=q*sin(a);p[1]=y;p[2]=-q*cos(a)*1.04f;};
         s.plate(shaft,18,6,true,Smith.ENDS,.6f,true,false);
         if(metal.kind()==Gear.LEATHER||metal.kind()==Gear.MAIL)for(int i=0;i<3;i++){float y=top+1.0f+i*1.7f;s.strap((u,v,p)->{shaft.at(u,(y-top)/(21.9f-top),p);p[0]*=1.05f;p[2]*=1.05f;},16,.20f);}

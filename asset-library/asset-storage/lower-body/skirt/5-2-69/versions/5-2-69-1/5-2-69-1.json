@@ -1,0 +1,45 @@
+{
+ "id": "5-2-69-1",
+ "name": "Black Skirt with Scrolled Panel",
+ "type": "skirt",
+ "place": "skirt",
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 15619,
+   "faces": 11972
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "5-2-69-1_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "1a151b", "3b323e"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-69-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "171419", "403744"],
+    [101, "cloths_2", "211c26", "52485a"],
+    [102, "cloths_3", "a98a77", "dabdaa"],
+    [103, "cloths_4", "393037", "80707b"]
+   ]
+  }
+ ]
+}

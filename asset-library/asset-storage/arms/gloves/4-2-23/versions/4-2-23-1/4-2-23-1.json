@@ -1,0 +1,53 @@
+{
+ "id": "4-2-23-1",
+ "name": "Crushed Black Long Gloves",
+ "type": "gloves",
+ "place": "gloves",
+ "panels": [
+  {
+   "name": "left_glove",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3065,
+   "faces": 2860
+  },
+  {
+   "name": "right_glove",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3065,
+   "faces": 2860
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "4-2-23-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "171419", "403744"],
+    [101, "cloths_2", "211c26", "52485a"],
+    [102, "cloths_3", "a98a77", "dabdaa"],
+    [103, "cloths_4", "393037", "80707b"]
+   ]
+  }
+ ]
+}

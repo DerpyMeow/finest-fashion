@@ -1,0 +1,49 @@
+{
+ "id": "2-3-33",
+ "name": "Single Jet Lace Drop",
+ "type": "earrings",
+ "place": "earrings",
+ "version": 1,
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1339,
+   "faces": 564
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "2-3-33_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "171419", "403744"],
+    [101, "cloths_2", "211c26", "52485a"],
+    [102, "cloths_3", "a98a77", "dabdaa"],
+    [103, "cloths_4", "393037", "80707b"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-3-33_trims.png",
+   "fabric": "gmss",
+   "colors": [
+    [100, "trims_1", "16131a", "91899b"],
+    [101, "trims_2", "a9a6b0", "d7d4df"],
+    [102, "trims_3", "18141b", "48404f"],
+    [103, "trims_4", "18141b", "48404f"]
+   ]
+  }
+ ]
+}

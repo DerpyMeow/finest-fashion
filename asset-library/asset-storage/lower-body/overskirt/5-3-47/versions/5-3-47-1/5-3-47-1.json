@@ -1,0 +1,45 @@
+{
+ "id": "5-3-47-1",
+ "name": "Grand Violet Polonaise with Ruffled Edges",
+ "type": "overskirt",
+ "place": "overskirt",
+ "panels": [
+  {
+   "name": "overskirt",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 22535,
+   "faces": 18988
+  }
+ ],
+ "cloths": [
+  {
+   "name": "brocade",
+   "file": "5-3-47-1_brocade.png",
+   "fabric": "t",
+   "colors": [
+    [0, "brocade", "4b3268", "563e71"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-3-47-1_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "1a181e", "45404d"],
+    [101, "cloths_2", "4a3266", "8869ac"],
+    [102, "cloths_3", "4b3368", "8a6bae"],
+    [103, "cloths_4", "4b3368", "8a6bae"]
+   ]
+  }
+ ]
+}

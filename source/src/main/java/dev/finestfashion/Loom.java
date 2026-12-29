@@ -116,7 +116,7 @@ final class Loom implements MultiBufferSource {
         if(!loose){if(kit!=null&&kit.standing()){comb.begin(lean,tilt);drape();}return;}
         comb.begin(lean,tilt);comb.seated(raised);
         if(crouch){comb.crouch();for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==2||b.slot==5))comb.front(b.data,b.mesh.weight.length);}comb.found();}
-        for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==2||b.slot==5||b.slot==8||b.slot==9||b.slot>=13&&b.slot<=15||b.slot==11))comb.add(false,b.data,b.mesh.weight.length);else if(b.mesh!=null&&(b.slot==6||b.slot==7))comb.add(true,b.data,b.mesh.weight.length);}
+        for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==2||b.slot==5||b.slot==8||b.slot==9&&!(kit!=null&&kit.hangs(b.mesh))||b.slot>=13&&b.slot<=15||b.slot==11))comb.add(false,b.data,b.mesh.weight.length);else if(b.mesh!=null&&(b.slot==6||b.slot==7))comb.add(true,b.data,b.mesh.weight.length);}
         comb.garments();comb.ready();
         // Bent over, hair has a long way to go. What the first round leaves is found by the second.
         for(int round=crouch?2:1;round>0;round--){

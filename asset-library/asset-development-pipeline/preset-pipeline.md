@@ -23,6 +23,10 @@ A preset is a list of asset IDs. It has no geometry of its own. `P` stands for `
 8. `python instruct/showcase/showcase.py moonlitheiress --presets` takes the six pictures, `P pages` writes the page again.
 9. Update the README of the repository, the history and the build log, then `python source/build.py`.
 
-A preset without gaps wears at least figure, face, hair, bodice, skirt and shoes. If the mod must know something about it, name it as a trait, `P set moonlitheiress traits="gown"`. Possible are `gown` (wide, hands rest on the hips in a run), `coat` (hands in a muff), `column` and `slender` (close skirt), `short`, and `mini` (a skirt above the knee: legs walk freely, no cloth is gathered, she sits without a lap of cloth).
+A preset without gaps wears at least figure, face, hair, bodice, skirt and shoes. If the mod must know something about it, name it as a trait, `P set moonlitheiress traits="gown"`. Possible are `gown` (wide, hands rest on the hips in a run), `coat` (hands in a muff), `column` and `slender` (close skirt), `short`, `mini` (a skirt above the knee: legs walk freely, no cloth is gathered, she sits without a lap of cloth), and `trousers` (each leg of the cloth goes with the leg inside it, nothing is worn under it, and leg armor ends above the hem).
+
+**An approved asset in another color.** A preset may name colors of its own: `"dyes": {"hair": {"0": "#8a3a22"}}` in its JSON, the place, then the number of the cloth as the salon counts it. The player sees them as the plain state of the outfit and can dye over them. So a new hair color never needs a new asset.
+
+**An asset that several presets wear.** It is stored once. `asset-library/other/own-files.json` lists assets that were released before any preset wore them. They keep a file of their own for good, since saved looks may name them that way. After a release add its assets that no preset wears.
 
 Handbags and umbrellas belong to no preset. They are chosen by the player.

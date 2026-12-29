@@ -1,0 +1,58 @@
+{
+ "outfit": "operarobe",
+ "recipe": "outfits/ga1/operarobe.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "under",
+   "kind": "operarobe",
+   "part": "under",
+   "bone": "skirt",
+   "motion": "gala",
+   "span": [9.8, 23.7],
+   "grand": 0
+  }
+ ],
+ "materials": {
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#f1e8d6",
+     "deep": "#b9a88a",
+     "lit": "#fffdf5",
+     "shadow": "#86775c"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#cf9c45",
+     "deep": "#8a5f22",
+     "lit": "#efcf87",
+     "shadow": "#614117"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#c3202b",
+     "deep": "#7a0f18",
+     "lit": "#ec6a63",
+     "shadow": "#50080f"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#6f1320",
+     "deep": "#3f0810",
+     "lit": "#a8323c",
+     "shadow": "#29050a"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ },
+ "surfaces": {
+  "cloths": "satin"
+ }
+}

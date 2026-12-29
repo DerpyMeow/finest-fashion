@@ -22,7 +22,7 @@ import assemble
 PAGES=LIBRARY/'full-outfit-presets/outfit-presets';PICTURES=LIBRARY/'full-outfit-presets/outfit-preset-pictures';WORK=assemble.PENDING_PRESETS
 FORMS=dict(day='day skirt',grand='grand skirt',bare='without gloves',gloved='with gloves',style1='first hairstyle',style0='second hairstyle')
 SWITCHES=((1,'grand skirt'),(2,'first hairstyle'),(4,'gloves'),(8,'stole and handpiece'),(16,'headwear'),(32,'jewelry'),(64,'fan'),(128,'extra'))
-PEOPLE=('Rudbeckia','Penelope','Seraphina','Anok','Isolde','Rosalie','Vivienne','Amara','Marcelle')
+PEOPLE=('Rudbeckia','Penelope','Seraphina','Anok','Isolde','Rosalie','Vivienne','Amara','Marcelle','Odette','Maeve','Katya','Beatrice','Freya','Hana','Lucia','Noor','Elena','Mei','Priya','Marisol','Leila','Tala','Inez','Adaeze','Josephine','Zuri','Celeste','Imani')
 def stop(x):raise SystemExit(x)
 def kind_of(t):
     k=next((k for k,v in TYPES.items() if t.lower() in(k,v['slot'],v['type'])),None);return k or stop(f'{t} is no type')

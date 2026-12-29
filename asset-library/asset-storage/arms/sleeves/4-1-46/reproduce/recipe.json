@@ -1,0 +1,95 @@
+{
+ "outfit": "midnightarcade",
+ "recipe": "outfits/ga1/midnightarcade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "left_sleeve",
+   "kind": "midnightarcade",
+   "part": "sleeve",
+   "bone": "left",
+   "side": 1
+  },
+  {
+   "id": "right_sleeve",
+   "kind": "midnightarcade",
+   "part": "sleeve",
+   "bone": "right",
+   "side": -1
+  }
+ ],
+ "materials": {
+  "velvet": {
+   "kind": "nd_velvet",
+   "color": "#1b161f",
+   "deep": "#0b080e",
+   "lit": "#574a63"
+  },
+  "silks": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#b3a3c6",
+     "deep": "#6c5c82",
+     "lit": "#ece2f5",
+     "shadow": "#36313b"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#776b8c",
+     "deep": "#403852",
+     "lit": "#b9aecb",
+     "shadow": "#24202a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#a5b2e0",
+     "deep": "#5b679b",
+     "lit": "#eaefff",
+     "shadow": "#323543"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#6873b8",
+     "deep": "#363e74",
+     "lit": "#b4bdf0",
+     "shadow": "#1f2237"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#bf9a55",
+     "deep": "#69552f",
+     "lit": "#facf80"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#b9bccb",
+     "deep": "#666770",
+     "lit": "#f3f6ff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#e6ecff",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#e6ecff",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "velvet": "velvet",
+  "silks": "satin"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "outfit": "masquerade",
+ "recipe": "outfits/ga1/masquerade.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "necklace",
+   "kind": "masquerade",
+   "part": "necklace",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "velvet": {
+   "kind": "nd_velvet",
+   "color": "#1b3683",
+   "deep": "#0c1a4c",
+   "lit": "#5374c4"
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#c79a42",
+     "deep": "#6d5524",
+     "lit": "#ffcf6a"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2449ad",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#2449ad",
+     "lit": "#ffffff"
+    }
+   ]
+  }
+ },
+ "profiles": {},
+ "surfaces": {
+  "velvet": "velvet"
+ }
+}

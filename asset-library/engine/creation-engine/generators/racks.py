@@ -9,7 +9,7 @@ from pathlib import Path
 from .core import TAU,unit
 from .materials import encoded
 HERE=Path(__file__).parent
-CELL,COLS,ROWS=256,4,8
+CELL,COLS,ROWS=256,4,11
 SIDES,LEVELS,ARM,JOINTS=40,30,12,9
 Y0,Y1=.0,23.6
 PX=.9375/16
@@ -111,7 +111,7 @@ def shape(radii,mode):
     sheets=[];a=np.linspace(0,TAU,SIDES+1)-np.pi;y=np.linspace(Y0,Y1,LEVELS);r=radii[0].copy();free=np.clip((y-9.6)/14,0,1)[:,None]
     # A gown without its wearer falls together. The hips sink in and the hem hangs in long soft folds.
     if mode!='form':r=r*(1-.36*np.clip((y-9.)/3.,0,1)[:,None])+.55*free*np.cos(a*9)[None]
-    x=r*np.sin(a);z=-r*np.cos(a);z=z*{'rail':.30,'front':.38,'form':.96}[mode];x=x*{'rail':.80,'front':.78,'form':.96}[mode]
+    x=r*np.sin(a);z=-r*np.cos(a);z=z*{'rail':.235,'front':.38,'form':.96}[mode];x=x*{'rail':.80,'front':.78,'form':.96}[mode]
     sheets.append((np.stack((x,np.broadcast_to(y[:,None],x.shape),z),2),(0,0,1,.75)))
     b=np.linspace(0,TAU,ARM+1)-np.pi;h=np.linspace(.3,9.4,JOINTS);t=((h-.3)/9.1)[:,None]
     for k,s in enumerate((1,-1)):
@@ -119,7 +119,7 @@ def shape(radii,mode):
         if not r.any():continue
         x=r*np.sin(b);z=-r*np.cos(b)
         if mode=='form':X=s*5.35+x*.9;Z=z*.9
-        else:X=s*(4.0-.4*t)*.92+x*.62;Z=z*{'rail':.42,'front':.5}[mode]+.4
+        else:X=s*(4.0-.4*t)*.92+x*.62;Z=z*{'rail':.33,'front':.5}[mode]+.4
         sheets.append((np.stack((X,np.broadcast_to(h[:,None],x.shape)+.35,Z),2),(k*.5,.75,(k+1)*.5,1)))
     P=[];N=[];T=[];Q=[];n0=0
     for p,(u0,v0,u1,v1) in sheets:
@@ -146,5 +146,5 @@ def files(content,places,light):
         k=i-len(got);r,p=got[i][1:] if k<0 else got[second[k]][1:] if k<len(second) else filler(i);sheet[i//COLS*CELL:i//COLS*CELL+CELL,i%COLS*CELL:i%COLS*CELL+CELL]=p;P,N,T,Q=shape(r,mode);full=len(shape(generic(),mode)[0]);L=light[i][:len(P)] if len(P)<=full else np.resize(light[i],(len(P),4))
         a=np.radians(deg);R=np.array([[np.cos(a),0,np.sin(a)],[0,1,0],[-np.sin(a),0,np.cos(a)]]);P=P@R.T+[x,top,z];N=N@R.T;v=np.zeros(len(P),np.dtype([('p','<f4',3),('c','u1',4),('t','<f4',2),('m','<i2',2),('n','i1',4)]))
         v['p']=P;v['t']=(T+[i%COLS,i//COLS])/[COLS,ROWS];v['m'][:,0]=26+32*4;v['n'][:,:3]=np.rint(N*127);v['c']=L;points.append(v.tobytes());quads.append((Q+count).astype('<i4').tobytes());head.append((names[i] if i<len(got) else '',len(Q),x,top,z,deg,prop));count+=len(P)
-    b=struct.pack('<4sii',b'FFR1',count,len(head))+b''.join(struct.pack('<16siffffi',n.encode(),q,x,t,z,d,g) for n,q,x,t,z,d,g in head)+b''.join(points)+b''.join(quads)
+    b=struct.pack('<4sii',b'FFR2',count,len(head))+b''.join(struct.pack('<24siffffi',n.encode(),q,x,t,z,d,g) for n,q,x,t,z,d,g in head)+b''.join(points)+b''.join(quads)
     return {'racks.bin':b,'racks.png':encoded(np.dstack((sheet,np.full(sheet.shape[:2],255,np.uint8))))}
