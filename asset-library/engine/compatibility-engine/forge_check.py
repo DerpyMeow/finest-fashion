@@ -5,16 +5,34 @@ method that the JAR names must then be named in exactly the same way. A stand-in
 type passes all offline checks and would still stop the game. Constants are copied into the classes, so
 the compiled bytes are compared as well.
 
-Libraries are only read. Set FINEST_FASHION_LIBRARIES to another libraries folder if needed.
+Libraries are only read. The game's own version files say which ones belong to the newest installed Forge 47,
+so other versions of Minecraft on the same computer do no harm. Set FINEST_FASHION_LIBRARIES to another libraries folder if needed.
 """
-import os,struct,subprocess,sys,tempfile
+import json,os,struct,subprocess,sys,tempfile
 from pathlib import Path
 from zipfile import ZipFile
 root=Path(__file__).resolve().parents[3]
 def folder():return Path(os.getenv('FINEST_FASHION_LIBRARIES') or Path(os.getenv('APPDATA','.'))/'.minecraft/libraries')
-def libraries():
+def forges():
+    """Installed versions of Forge 47 with their version files, the newest last."""
+    where=folder().parent/'versions'
+    names=[p.parent.name for p in where.glob('1.20.1-forge-47.*/*.json') if p.stem==p.parent.name]
+    return sorted((n.removeprefix('1.20.1-forge-') for n in names),key=lambda v:[int(x) if x.isdigit() else 0 for x in v.split('.')])
+def listed(name):
+    """What the launcher loads for a version and for the one it builds on."""
+    j=json.loads((folder().parent/'versions'/name/f'{name}.json').read_text(encoding='utf8'))
+    own=[folder()/l['downloads']['artifact']['path'] for l in j['libraries'] if 'artifact' in l.get('downloads',{})]
+    return own+(listed(j['inheritsFrom']) if 'inheritsFrom' in j else [])
+def libraries(forge=None):
     where=folder();found=[]
     if not where.is_dir():return []
+    for v in [forge] if forge else forges()[::-1]:
+        # Forge finds its own parts and the renamed game by itself, so the version file does not name all of them.
+        own=sorted(where.glob(f'net/minecraftforge/*/1.20.1-{v}/*.jar'));game=sorted(where.glob('net/minecraft/client/1.20.1-*/*-srg.jar'))
+        try:rest=listed('1.20.1-forge-'+v)
+        except (OSError,ValueError,KeyError):continue
+        if any(p.name.endswith('-client.jar') for p in own) and game:return list(dict.fromkeys(p for p in own+game+rest if p.is_file()))
+    # Without version files, for example in a folder of its own, everything that may belong to 1.20.1 is taken.
     for p in where.rglob('*.jar'):
         s=p.as_posix()
         if any(x in s for x in ('neoforge','1.21')):continue
