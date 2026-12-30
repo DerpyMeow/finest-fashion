@@ -1,0 +1,1 @@
+package net.minecraft.world.phys; public class AABB{public final double f_82288_,f_82289_,f_82290_,f_82291_,f_82292_,f_82293_;public AABB(double a,double b,double c,double d,double e,double f){f_82288_=a;f_82289_=b;f_82290_=c;f_82291_=d;f_82292_=e;f_82293_=f;}}

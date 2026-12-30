@@ -88,6 +88,8 @@ final class Gait {
     void play(int g){if(g==SALUTE){gesture=g;clock=0;}}
     boolean busy(){return gesture!=0;}
     private static float go(float a,boolean on,float up,float down){return max(0,min(1,a+(on?up:-down)));}
+    /** How much she floats, 0 to 1. */
+    float floating(){return hover;}
     void reset(){known=false;hover=oldHover=stately=oldStately=0;Arrays.fill(now,0);Arrays.fill(was,0);beat=oldBeat=0;pace=oldPace=rise=oldRise=dip=oldDip=dipRate=turn=oldTurn=0;gesture=0;airborne=0;cloth.reset();net=null;aloft=false;}
     /** Whether a hand is free for a pose, softly. */
     float able(int i){return ease(mix(wasAble[i],able[i],part));}private float part;

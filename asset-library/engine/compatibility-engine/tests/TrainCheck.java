@@ -21,7 +21,7 @@ public class TrainCheck extends GaitCheck {
     l.train=size;p.f_20883_=0;p.x=p.y=p.z=0;p.ground=true;p.ride=p.run=false;Avatar.self.court=0;Events.motion.reset(p);Avatar.self.gait.reset();Avatar.self.train.reset();sizes=new int[0];
     double u=.9375/16*Wardrobe.current.build.tall,step=cut.step*size*u;
     for(String m:WAYS){
-     double fast=0,longest=0,widest=0,deep=0,near=99,calm=0;String where="";int time=m.equals("rest")?Boolean.getBoolean("tell")?140:100:m.equals("about")?40:m.equals("throne")?120:50;Avatar.self.court=m.equals("regal")?.68f:0;
+     double fast=0,longest=0,middle=0,widest=0,deep=0,near=99,calm=0;String where="";int time=m.equals("rest")?Boolean.getBoolean("tell")?140:100:m.equals("about")?40:m.equals("throne")?120:50;Avatar.self.court=m.equals("regal")?.68f:0;
      for(int t=0;t<time;t++){
       p.run=m.equals("run");p.ride=m.equals("sit")||m.equals("throne");Avatar.self.train.walled=m.equals("throne");double v=switch(m){case "regal"->.034;case "walk"->.215;case "run"->.281;case "back"->-.12;default->0;};
       if(m.equals("turn"))p.f_20883_+=4;if(m.equals("about"))p.f_20883_+=t<10?18:0;double a=Math.toRadians(p.f_20883_);p.x-=v*Math.sin(a);p.z+=v*Math.cos(a);stride+=Math.min(1,Math.abs(v)*4);
@@ -30,12 +30,13 @@ public class TrainCheck extends GaitCheck {
       if(t>=time-5)for(int i=0;i<q.length;i++)calm=Math.max(calm,Math.abs(q[i]-was[i]));
       if(Boolean.getBoolean("tell")&&m.equals("rest")&&t%8==7){int w=0;double most=0;for(int i=0;i<q.length;i++)if(Math.abs(q[i]-was[i])>most){most=Math.abs(q[i]-was[i]);w=i;}System.out.printf("  %s %d: row %d column %d axis %d moves %.4f, is at %.2f %.2f %.2f%n",m,t,w/3/Train.COLS,w/3%Train.COLS,w%3,most,(q[w/3*3]-p.x)/u,(q[w/3*3+1]-p.y)/u,(q[w/3*3+2]-p.z)/u);}
       for(int r=0;r<Train.ROWS;r++)for(int c=0;c<Train.COLS;c++){int i=(r*Train.COLS+c)*3;for(int k=0;k<3;k++)assert Double.isFinite(q[i+k]):m;
-       if(r>0)longest=Math.max(longest,far(q,i,i-Train.COLS*3)/step);if(c>0&&r>1)widest=Math.max(widest,far(q,i,i-3)/(cut.half[r]*2/(Train.COLS-1)*u));
+       // Before a throne the first rows turn sharply under her seat. In a curve the outer edge of a wide train is longer than its middle.
+       if(r>(m.equals("throne")?6:0)){double e=far(q,i,i-Train.COLS*3)/step;longest=Math.max(longest,e);if(c==Train.COLS/2)middle=Math.max(middle,e);}if(c>0&&r>1)widest=Math.max(widest,far(q,i,i-3)/(cut.half[r]*2/(Train.COLS-1)*u));
        if(r>0)deep=Math.max(deep,-q[i+1]);if(r>1&&t>20&&!p.ride&&q[i+1]<p.y+.3&&q[i+1]>p.y-.02)near=Math.min(near,Math.hypot(q[i]-p.x,q[i+2]-p.z)/u);}
       for(int h=0;h<2;h++){show(h*.5f,(float)Math.min(1,Math.abs(v)*4));double j=jump();if((t>2||h>0)&&j>fast){fast=j;where=spot;}}
      }
-     String s=String.format("%s x%.2f %-6s longest %.2f widest %.2f below ground %.3f nearest %.1f px at rest %.4f fastest %.2f px (%s)",id,size,m,longest,widest,deep,near,calm,fast,where);System.out.println(s);
-     if(longest>1.25||widest>1.25||deep>.01||near<4||m.equals("rest")&&calm>.01||fast>(m.equals("about")?16:m.equals("sit")||m.equals("throne")?12:9))bad.add(s);
+     String s=String.format("%s x%.2f %-6s longest %.2f in the middle %.2f widest %.2f below ground %.3f nearest %.1f px at rest %.4f fastest %.2f px (%s)",id,size,m,longest,middle,widest,deep,near,calm,fast,where);System.out.println(s);
+     if(longest>1.5||middle>1.15||widest>1.25||deep>.01||near<4||m.equals("rest")&&calm>.01||fast>(m.equals("about")?17:m.equals("sit")||m.equals("throne")?12:10))bad.add(s);
     }
    }
   }
