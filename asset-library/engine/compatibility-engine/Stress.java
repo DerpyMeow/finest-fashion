@@ -208,6 +208,11 @@ public final class Stress{
     case "put"->{String t=line.trim().substring(3).trim();run(()->{m(k("Closet"),"wear",k("Look")).invoke(null,t.isEmpty()?null:look(t));return null;});if(!t.isEmpty())ready();}
     case "regal"->{int pace=Integer.parseInt(a[1]);run(()->{m(k("Closet"),"regal",boolean.class,int.class).invoke(null,pace>0,pace>0?pace:68);return null;});}
     case "fly"->run(()->{var b=mc.f_91074_.m_150110_();b.f_35935_=a[1].equals("on");mc.f_91074_.m_6885_();return null;});
+    case "net"->log(name+" "+run(()->{
+      // The ribbon of her train, each row as left, middle and right point from where she stands.
+      var self=f(k("Avatar"),"self").get(null);var train=f(k("Avatar"),"train").get(self);var q=(double[])f(k("Train"),"now").get(train);double x=mc.f_91074_.m_20185_(),y=mc.f_91074_.m_20186_(),z=mc.f_91074_.m_20189_();
+      var b=new StringBuilder(String.format(Locale.ROOT,"yaw %.2f body %.2f still %d",f(k("Train"),"yaw").getFloat(train),mc.f_91074_.f_20883_,f(k("Train"),"still").getInt(train)));
+      for(int r=0;r<q.length/15;r++){b.append(" |").append(r);for(int c=0;c<5;c+=2)b.append(String.format(Locale.ROOT," %.2f,%.2f,%.2f",q[r*15+c*3]-x,q[r*15+c*3+1]-y,q[r*15+c*3+2]-z));}return b.toString();}));
     case "where"->log(name+" "+run(()->String.format(Locale.ROOT,"%.3f %.3f %.3f",mc.f_91074_.m_20185_(),mc.f_91074_.m_20186_(),mc.f_91074_.m_20189_())));
     case "gesture"->{int g=Integer.parseInt(a[1]);run(()->{m(k("Closet"),"gesture",int.class).invoke(null,g);return null;});}
     // this look, bare or nobody must be what this game shows of the other player within ten seconds

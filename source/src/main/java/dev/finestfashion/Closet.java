@@ -56,7 +56,8 @@ final class Closet {
             }
             case Mail.WALK->{
                 var me=Minecraft.m_91087_().f_91074_;if(me!=null&&m.who().equals(me.m_20148_())){Regal.set(trunk,m.number());Avatar.self.court=court(m.number());dirty();return;}
-                Avatar.others.computeIfAbsent(m.who(),k->new Avatar()).court=court(m.number());
+                // Someone who wears nothing needs no entry only to hear that the walk is off.
+                float pace=court(m.number());var a=pace>0?Avatar.others.computeIfAbsent(m.who(),k->new Avatar()):Avatar.others.get(m.who());if(a!=null)a.court=pace;
             }
             case Mail.MOVE->{var a=Avatar.others.get(m.who());if(a!=null)a.gait.play(m.number());}
             default->{}

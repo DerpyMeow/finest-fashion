@@ -48,7 +48,7 @@ final class Train {
     private final double[] mid=new double[ROWS*3],old=new double[ROWS*3],ax=new double[ROWS],az=new double[ROWS],wide=new double[ROWS],floor=new double[ROWS],lift=new double[ROWS];
     /** How far the pose of the gown has moved the points of the hem that hold the net, pixels. Written by a frame and read by the next tick. */
     private final float[] pin=new float[COLS*3];
-    private Cut cut;private boolean known;private int still,clock,glide,hand=1;private double x,y,z,oldX,oldY,oldZ;private float yaw,oldYaw,size=1,length=1,seat,sweep,swing;
+    private Cut cut;private boolean known;private int still,clock,glide,hand=1;private double x,y,z,oldX,oldY,oldZ;private float yaw,oldYaw,size=1,length=1,seat,sweep,swing,air;
     /** Whether something solid stands behind her seat. */
     boolean walled;
     private final double[] to=new double[3];
@@ -97,26 +97,31 @@ final class Train {
     void tick(Avatar a){
         Actor who=a.actor;Cut c=Atelier.on?worn(a.outfit()):null;if(c==null){cut=null;known=false;return;}
         double dx=who.x-x,dy=who.y-y,dz=who.z-z;boolean fresh=!known||c!=cut||dx*dx+dz*dz>2.25||abs(dy)>2.6;Level level=who.player==null?null:who.player.m_9236_();
-        oldX=x;oldY=y;oldZ=z;oldYaw=yaw;x=who.x;y=who.y;z=who.z;yaw=who.yaw;size=a.outfit().build.tall;float want=a.look==null?1:max(LEAST,min(MOST,a.look.train));length=fresh?want:length+(want-length)*.2f;cut=c;
+        oldX=x;oldY=y;oldZ=z;oldYaw=yaw;x=who.x;y=who.y;z=who.z;yaw=who.drawn();size=a.outfit().build.tall;float want=a.look==null?1:max(LEAST,min(MOST,a.look.train));length=fresh?want:length+(want-length)*.2f;cut=c;
         float was=seat;seat=min(1,a.gait.side+a.gait.ride+a.gait.chair);
         if(fresh){still=glide=0;Arrays.fill(pin,0);oldX=x;oldY=y;oldZ=z;oldYaw=yaw;sweep=0;look(level);if(walled&&seat>.5f)sweep=swing=1;lay(level);known=true;return;}
         still=dx*dx+dy*dy+dz*dz<1e-6&&abs(yaw-oldYaw)<.05f&&abs(seat-was)<.001f&&abs(want-length)<.002f?still+1:0;
         look(level);sweep=walled&&seat>.5f?min(1,sweep+.05f):0;glide=sweep>0?glide+1:0;swing=sweep>0?min(1,swing+.011f):0;if(sweep>0&&swing<1)still=0;
         System.arraycopy(now,0,last,0,now.length);
         // While she floats the cloth hardly weighs anything. It streams out behind her and moves in slow waves.
-        float lively=Taste.motion,air=a.gait.floating();if(air>0){still=0;clock++;}
+        float lively=Taste.motion;air=a.gait.floating();if(air>0){still=0;clock++;}
         // After a while everything has found its place.
         if(still>90){hem();return;}
         double unit=.9375/16*size,step=cut.step*length*unit,way=toRadians(yaw);
-        hem();hold();
+        hem();hold();double ox=mid[0],oy=mid[1],oz=mid[2];
         for(int r=1;r<ROWS;r++){
             int i=r*3;double vx=mid[i]-old[i],vy=mid[i+1]-old[i+1]-lift[r],vz=mid[i+2]-old[i+2];lift[r]=0;System.arraycopy(mid,i,old,i,3);
             // Heavy satin: on the ground it stops at once, in the air it swings on.
-            boolean lies=mid[i+1]<=floor[r]+.03;double keep=lies?.16:mid[i+1]<floor[r]+1.2&&air==0?.35+.2*lively:.80+.12*lively,most=.55,speed=sqrt(vx*vx+vy*vy+vz*vz);if(speed>most)keep*=most/speed;
+            boolean lies=mid[i+1]<=floor[r]+.03;double keep=lies?.16:mid[i+1]<floor[r]+1.2&&air==0?.35+.2*lively:.80+.12*lively-.30*air,most=.55,speed=sqrt(vx*vx+vy*vy+vz*vz);if(speed>most)keep*=most/speed;
             // The rise of a step carries cloth up with it, it does not throw it.
             if(air==0&&vy>0)vy*=.3;
-            mid[i]+=vx*keep;mid[i+1]+=vy*(lies?0:keep)-.034*(1-.62*air);mid[i+2]+=vz*keep;
-            if(air>0){double wave=.0016*r/ROWS*lively*sin(clock*.055-r*.42);mid[i]+=sin(way)*.0125*air+cos(way)*wave;mid[i+2]+=-cos(way)*.0125*air+sin(way)*wave;mid[i+1]+=.0011*air*r/ROWS*lively*sin(clock*.041-r*.55);}
+            mid[i]+=vx*keep;mid[i+1]+=vy*(lies?0:keep)-.034*(1-.9*air);mid[i+2]+=vz*keep;
+            if(air>0){
+                // It is drawn to a long arc behind her that is steep at first and flat at its end. Forces alone needed ten seconds to unfold it.
+                double down=toRadians(60-46*FinestFashion.ease(r/13f))+.16*lively*r/ROWS*sin(clock*.055-r*.42),side=way+.20*lively*r/ROWS*sin(clock*.037-r*.30);
+                ox+=sin(side)*cos(down)*step;oy-=sin(down)*step;oz-=cos(side)*cos(down)*step;double gx=ox-mid[i],gy=oy-mid[i+1],gz=oz-mid[i+2],far=sqrt(gx*gx+gy*gy+gz*gz);
+                if(far>1e-4){double go=min(.06*far,.16)/far*air;mid[i]+=gx*go;mid[i+1]+=gy*go;mid[i+2]+=gz*go;}
+            }
             // Enthroned: the cloth glides to its place before her and then lies still.
             if(sweep>0){aside(r);double gx=to[0]-mid[i],gz=to[2]-mid[i+2],far=sqrt(gx*gx+gz*gz);if(far>.05){double go=min(.22*far,.45)/far*sweep;mid[i]+=gx*go;mid[i+2]+=gz*go;if(far>.4&&glide<160)still=0;}}
             floor[r]=level==null?0:ground(level,mid[i],mid[i+2],max(old[i+1],r>1?old[i-2]:old[i+1])+.35);
@@ -179,6 +184,15 @@ final class Train {
             double edge=now[b+1]+(now[i+1]-now[b+1])*f+up;int first=n>1?i:b,then=n>1?b:i;double part=n>1?f:1-f;
             double go=max(0,min(up/part,edge-now[first+1]));now[first+1]+=go;up-=go*part;if(up>1e-4)now[then+1]=max(now[then+1],min(edge,now[then+1]+up/(1-part)));}
         }
+        // A corner of a block can stand up in the middle of a cell, between all the points.
+        if(w!=null)for(int r=2;r<ROWS;r++)for(int c=0;c+1<COLS;c++){
+            int b=at(r-1,c),i=at(r,c);double top=max(max(now[b+1],now[b+4]),max(now[i+1],now[i+4])),low=min(min(now[b+1],now[b+4]),min(now[i+1],now[i+4]));if(top-low<.05)continue;
+            for(int k=0;k<9;k++){
+                double g=.25+k%3*.25,f=.25+k/3*.25,p=(1-f)*(1-g),q=(1-f)*g,s=f*(1-g),t=f*g,px=now[b]*p+now[b+3]*q+now[i]*s+now[i+3]*t,py=now[b+1]*p+now[b+4]*q+now[i+1]*s+now[i+4]*t,pz=now[b+2]*p+now[b+5]*q+now[i+2]*s+now[i+5]*t;
+                double edge=ground(w,px,pz,py+1.05)+.012;if(edge<=py+.004||solid(w,px,edge+.1,pz))continue;
+                for(int n=0;n<4&&edge>py+.002;n++){double up=(edge-py)/(p*p+q*q+s*s+t*t);now[b+1]=max(now[b+1],min(edge,now[b+1]+up*p));now[b+4]=max(now[b+4],min(edge,now[b+4]+up*q));now[i+1]=max(now[i+1],min(edge,now[i+1]+up*s));now[i+4]=max(now[i+4],min(edge,now[i+4]+up*t));py=now[b+1]*p+now[b+4]*q+now[i+1]*s+now[i+4]*t;}
+            }
+        }
         // Where the ground falls away deeply the cloth spans the gap, it is not torn down into it.
         double most=cut.step*length*unit*1.45;for(int c=0;c<COLS;c++){for(int r=2;r<ROWS;r++)span(at(r-1,c),at(r,c),most);for(int r=ROWS-2;r>0;r--)span(at(r+1,c),at(r,c),most);}
     }
@@ -205,7 +219,7 @@ final class Train {
     /** Neither the ground nor her skirt lets the cloth through. A row that lies under her goes aside as one piece. */
     private void meet(int r,double unit){
         int i=r*3;if(mid[i+1]<floor[r]+.004)mid[i+1]=floor[r]+.004;
-        double high=(mid[i+1]-y)/unit,w=high<-.5||high>14?0:(FROM-2-max(0,high)*.35)*unit*(1-seat),mx=mid[i]-x,mz=mid[i+2]-z,half=cut.half[r]*unit*wide[r];if(w<=0||mx*mx+mz*mz>(w+half)*(w+half))return;
+        double high=(mid[i+1]-y)/unit,w=high<-.5||high>14?0:(FROM-2-max(0,high)*.35)*unit*(1-seat)*(1-air),mx=mid[i]-x,mz=mid[i+2]-z,half=cut.half[r]*unit*wide[r];if(w<=0||mx*mx+mz*mz>(w+half)*(w+half))return;
         // Right below her there is no way out but the one behind her.
         double a=toRadians(yaw),near=FROM*unit,l=sqrt(mx*mx+mz*mz),back=max(0,1-l/near);double ox=mx+sin(a)*near*back,oz=mz-cos(a)*near*back;l=max(1e-6,sqrt(ox*ox+oz*oz));ox/=l;oz/=l;
         double most=0;for(int c=0;c<COLS;c++){double g=(c*2d/(COLS-1)-1)*half,dx=mx+ax[r]*g,dz=mz+az[r]*g,in=w*w-dx*dx-dz*dz;if(in<=0)continue;double b=dx*ox+dz*oz;most=max(most,-b+sqrt(b*b+in));}

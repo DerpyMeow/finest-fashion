@@ -24,6 +24,12 @@ class Actor {
         return free[right?0:1]?-primary:0;
     }
     boolean empty(){return free[0]&&free[1];}
+    /** The way her body is drawn. On a living seat that is the way of the seat, as the game does it, and not her own. */
+    float drawn(){
+        if(player==null||!(player.m_20202_() instanceof net.minecraft.world.entity.LivingEntity seat))return yaw;
+        float head=player.f_20885_,off=(head-seat.f_20883_)%360;if(off>180)off-=360;if(off<-180)off+=360;off=Math.max(-85,Math.min(85,off));
+        return head-off+(off*off>2500?off*.2f:0);
+    }
     Actor of(AbstractClientPlayer p){
         player=p;x=p.m_20185_();y=p.m_20186_();z=p.m_20189_();yaw=p.f_20883_;age=p.f_19797_;
         riding=p.m_20159_();mounted=saddled(p.m_20202_());crouching=p.m_6047_();swimming=p.m_6067_();gliding=p.m_21255_();sprinting=p.m_20142_();ground=p.m_20096_();climbing=p.m_6147_();wet=p.m_20069_();

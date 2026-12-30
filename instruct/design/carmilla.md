@@ -11,7 +11,7 @@ A preset of her own on the `carmilla` branch, begun from Scarlet Regent, which s
 | Figure | `outfits/vq1/figure.json`, with the measures `long`, `slim` and `jaw` for the head |
 | Preview without the game | `compatibility-engine/preview.py OUT.png front,quarter,back,torso,tail vesper` |
 | Regal walk | `Regal.java`, pose in `Gait.java`, key I (the Vampire mod takes off with G) |
-| Train | `Train.java`, check `TrainCheck` |
+| Train | `Train.java`, checks `TrainCheck` and `StepCheck` |
 
 ## Shape
 
@@ -26,13 +26,16 @@ A preset of her own on the `carmilla` branch, begun from Scarlet Regent, which s
 
 ## Train
 
-* The check `TrainCheck` runs in three shares, one for each length.
+* Two checks. `TrainCheck` goes through standing, walking, turning, floating, sitting and the throne on flat ground at all three lengths. `StepCheck` leads her up and down stairs, along a wall and round its corner, and onto a throne with steps. It counts cells that lie on their face and points inside a block. Look at its numbers before looking in the game. Both work with `wardrobe.py check TrainCheck StepCheck --source` without a new JAR.
 * A panel that reaches more than 64 pixels behind her is a ceremonial train. Nothing else in the library comes near (31). `library_check.py` allows it only for a panel named `train`, and only backwards.
-* A net of 20 by 5 points in the world, pinned to the hem. Ground, stairs and her own skirt push it. All points of the panel are laid on it by their place in the cloth, so lining, borders and stones cannot part.
-* Cloth under her is moved aside by whole rows. Point by point it was torn round her when she landed or stood up on it.
+* The train is a ribbon in the world: the middle of each of its 20 rows moves, and every row turns slowly until it lies square to the way the train runs (`across`). The net of 20 by 5 points that is drawn follows from it (`spread`). All points of the panel are laid on that net by their place in the cloth, so lining, borders and stones cannot part.
+* Before that every point of the net moved by itself. On flat ground it was fine, on stairs up to 40 of 68 cells turned over and showed the black lining. No amount of straightening afterwards cured it.
+* On the ground a row only follows the one before it, sideways and forwards but never by height. When a row that climbed a step pulled at the next, every step hauled the whole train up behind her.
+* Edges of steps lift only what is drawn. No point is lifted above the edge itself, and where the ground falls away the cloth spans the gap (`span`).
+* While she floats it weighs little, streams out behind her and moves in slow waves.
 * The lining needs a fifth of a pixel below the satin on the floor, or it shows through between two rows.
 * Walls stop it and it slides along them. A row that is stretched at a corner by more than 30 % comes free, or she would tear her own train.
-* On a seat with something solid behind it the train is swept out from under her to one side and lies before the steps (`aside`). It glides there at most 0.3 blocks a tick. Without a back the train stays behind her. The side is her right, or her left when only that is free.
+* On a seat with something solid behind it the train is swept out from under her to one side and lies before the steps (`aside`). It turns there in an arc within about five seconds. Without a back the train stays behind her. The side is her right, or her left when only that is free.
 * Length 75 to 120 %, in the salon under Movement and saved with the look. `Taste.quality` sets the passes, liveliness how much it swings.
 
 ## With the Vampire mod

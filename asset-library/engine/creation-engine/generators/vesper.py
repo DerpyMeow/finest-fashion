@@ -338,8 +338,8 @@ def pattern(length=100.):
     if length not in _P:_P[length]=Pattern(length)
     return _P[length]
 def train(grand=1,length=100.):
-    """Seven blocks of crimson velvet, lined in black. The satin itself stays plain, so its folds show. A black band and spires run round the edge, and the great device lies near the end."""
-    p=pattern(length);q,m,s,k=p.rim();rows=np.r_[np.linspace(0,p.floor,26)[:-1],np.linspace(p.floor,p.L-15,56)[:-1],p.L-15+15*sin(np.linspace(0,1,20)*pi/2)];half=len(q)//2;Q=q[:half];vm=np.maximum.accumulate(Q[:,1]);wide=np.interp(rows,vm,Q[:,0]);wide=np.where(rows>=vm[-1],.02,wide);wide[0]=1.0;u=np.linspace(-1,1,53)[None];x=wide[:,None]*u;v=np.minimum(rows,vm[-1])[:,None]+0*u;c=p.at(x,v);n=p.face(x,v);yield 'ruby',piece(c,n,np.linspace(.01,.99,53)[None],p.light(x,v));l=p.base(x,v)+p.normal(x,v)*np.where(v<p.down+6,np.maximum(p.fold(x,v)-.45,-.05),-.20)[...,None];l[...,1]=np.minimum(l[...,1],23.80);yield 'dark',piece(l,-p.normal(x,v),np.linspace(.01,.99,53)[None],.5)
+    """Seven blocks of crimson velvet, lined in deep crimson, which shows from below when she floats. The satin itself stays plain, so its folds show. A black band and spires run round the edge, and the great device lies near the end."""
+    p=pattern(length);q,m,s,k=p.rim();rows=np.r_[np.linspace(0,p.floor,26)[:-1],np.linspace(p.floor,p.L-15,56)[:-1],p.L-15+15*sin(np.linspace(0,1,20)*pi/2)];half=len(q)//2;Q=q[:half];vm=np.maximum.accumulate(Q[:,1]);wide=np.interp(rows,vm,Q[:,0]);wide=np.where(rows>=vm[-1],.02,wide);wide[0]=1.0;u=np.linspace(-1,1,53)[None];x=wide[:,None]*u;v=np.minimum(rows,vm[-1])[:,None]+0*u;c=p.at(x,v);n=p.face(x,v);yield 'ruby',piece(c,n,np.linspace(.01,.99,53)[None],p.light(x,v));l=p.base(x,v)+p.normal(x,v)*np.where(v<p.down+6,np.maximum(p.fold(x,v)-.45,-.05),-.20)[...,None];l[...,1]=np.minimum(l[...,1],23.80);yield 'wine',piece(l,-p.normal(x,v),np.linspace(.01,.99,53)[None],.30+.25*p.light(x,v))
     def strip_(d0,d1,mat,width,lo,hi,V=(0,1),k=3,step=.95,off=.055):
         """A border along the outline, d0 to d1 pixels inside it, in whole repeats."""
         L=hi-lo;N=max(1,round(L/width));C=max(4,int(np.ceil(L/N/step)))
