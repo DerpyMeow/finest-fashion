@@ -53,10 +53,10 @@
     },
     {
      "kind": "at_cloth",
-     "color": "#1f181c",
-     "deep": "#0c080a",
-     "lit": "#57494e",
-     "shadow": "#050304"
+     "color": "#5b4a53",
+     "deep": "#2a2026",
+     "lit": "#a08c94",
+     "shadow": "#171115"
     }
    ]
   },

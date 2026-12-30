@@ -3,7 +3,7 @@
  "name": "Grand Flounced Black Skirt with Brocade Panel",
  "type": "skirt",
  "place": "skirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "skirt",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 13945,
-   "faces": 11336
+   "vertices": 25005,
+   "faces": 17369
   }
  ],
  "cloths": [
@@ -40,6 +40,17 @@
     [101, "cloths_2", "4a3266", "8869ac"],
     [102, "cloths_3", "4b3368", "8a6bae"],
     [103, "cloths_4", "4b3368", "8a6bae"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-2-80_trims.png",
+   "fabric": "mgmg",
+   "colors": [
+    [100, "trims_1", "a4a3ad", "d2d0dc"],
+    [101, "trims_2", "19161d", "928e99"],
+    [102, "trims_3", "c39b4a", "f5efe2"],
+    [103, "trims_4", "19161d", "928e99"]
    ]
   }
  ]

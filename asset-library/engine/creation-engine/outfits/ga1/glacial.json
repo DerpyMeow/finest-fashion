@@ -196,6 +196,18 @@
       23.7
      ],
      "grand": 0
+    },
+    {
+     "id": "frostwork",
+     "kind": "glacial",
+     "part": "frostwork",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 0
     }
    ]
   },
@@ -208,6 +220,18 @@
      "id": "robe",
      "kind": "glacial",
      "part": "robe",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ],
+     "grand": 1
+    },
+    {
+     "id": "frostwork",
+     "kind": "glacial",
+     "part": "frostwork",
      "bone": "overskirt",
      "motion": "gala",
      "span": [

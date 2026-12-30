@@ -32,7 +32,8 @@
    "kind": "tr_hair",
    "color": "#8f5b34",
    "deep": "#4a2a13",
-   "lit": "#d6a06b"
+   "lit": "#d6a06b",
+   "rich": 0.6
   }
  },
  "profiles": {

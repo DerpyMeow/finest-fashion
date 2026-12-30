@@ -24,7 +24,7 @@
    "part": "halfknot_hair",
    "bone": "hair",
    "motion": "loose",
-   "span": [-3.8, 7.3]
+   "span": [-3.8, 7.2]
   }
  ],
  "materials": {
@@ -32,7 +32,8 @@
    "kind": "tr_hair",
    "color": "#d8b27a",
    "deep": "#8d6433",
-   "lit": "#fbe9c4"
+   "lit": "#fbe9c4",
+   "rich": 0.6
   }
  },
  "profiles": {

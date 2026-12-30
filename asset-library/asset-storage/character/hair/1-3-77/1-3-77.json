@@ -3,7 +3,7 @@
  "name": "French Twist",
  "type": "hair",
  "place": "hair",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 16143,
-   "faces": 13786
+   "vertices": 23412,
+   "faces": 19291
   }
  ],
  "cloths": [
@@ -28,7 +28,7 @@
    "file": "1-3-77_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "a67448", "cc9a6a"]
+    [0, "hair", "a6754b", "cc9b6c"]
    ]
   }
  ]

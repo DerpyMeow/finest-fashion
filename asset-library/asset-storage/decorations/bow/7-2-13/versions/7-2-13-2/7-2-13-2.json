@@ -1,0 +1,48 @@
+{
+ "id": "7-2-13-2",
+ "name": "Great Gold Satin Waist Bow",
+ "type": "bow",
+ "place": "bow",
+ "panels": [
+  {
+   "name": "sash",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7080,
+   "faces": 4986
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "7-2-13-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "e7e0d2", "fffef7"],
+    [101, "cloths_2", "d3a440", "f9dc91"],
+    [102, "cloths_3", "26469d", "7290dc"],
+    [103, "cloths_4", "182e72", "435fad"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "7-2-13-2_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c79a42", "f6c663"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "2346a5", "b6c4eb"],
+    [103, "trims_4", "2346a5", "b6c4eb"]
+   ]
+  }
+ ]
+}

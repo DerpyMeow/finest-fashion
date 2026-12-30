@@ -1,0 +1,56 @@
+{
+ "id": "5-4-32-2",
+ "name": "Grand Champagne Swags with Roses and Pearls",
+ "type": "drapery",
+ "place": "drapery",
+ "panels": [
+  {
+   "name": "swags",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 36115,
+   "faces": 28730
+  }
+ ],
+ "cloths": [
+  {
+   "name": "rose",
+   "file": "5-4-32-2_rose.png",
+   "fabric": ".",
+   "colors": [
+    [0, "rose", "abae8f", "fefdf9"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-4-32-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "123d2e", "3a7a61"],
+    [101, "cloths_2", "d1ba91", "f9ebcc"],
+    [102, "cloths_3", "e6ddc8", "fffcf1"],
+    [103, "cloths_4", "b1a99d", "e9e4da"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-4-32-2_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c9a557", "f6d37b"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "1c6648", "b3d1c5"],
+    [103, "trims_4", "1c6648", "b3d1c5"]
+   ]
+  }
+ ]
+}

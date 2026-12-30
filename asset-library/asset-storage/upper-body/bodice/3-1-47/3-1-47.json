@@ -3,7 +3,7 @@
  "name": "Blossoming Golden Bodice",
  "type": "bodice",
  "place": "bodice",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "shoulders",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 32758,
-   "faces": 13092
+   "vertices": 24667,
+   "faces": 16412
   },
   {
    "name": "bodice_2",
@@ -50,8 +50,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 1853,
-   "faces": 1728
+   "vertices": 3299,
+   "faces": 2688
   }
  ],
  "cloths": [

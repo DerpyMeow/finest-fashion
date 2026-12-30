@@ -4,7 +4,7 @@
  "type": "skirt",
  "place": "skirt",
  "traits": ["trousers"],
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "left_leg",
@@ -51,8 +51,8 @@
     "start": 9.600000381,
     "end": 23.399999619
    },
-   "vertices": 258,
-   "faces": 186
+   "vertices": 2396,
+   "faces": 1070
   },
   {
    "name": "waistband",
@@ -67,8 +67,8 @@
     "start": 9.600000381,
     "end": 23.399999619
    },
-   "vertices": 2855,
-   "faces": 2222
+   "vertices": 4510,
+   "faces": 3450
   },
   {
    "name": "chain",

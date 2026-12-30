@@ -3,7 +3,7 @@
  "name": "Gold Embroidered Ivory Bodice",
  "type": "bodice",
  "place": "bodice",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "shoulders",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 9519,
-   "faces": 7367
+   "vertices": 26900,
+   "faces": 13367
   }
  ],
  "cloths": [

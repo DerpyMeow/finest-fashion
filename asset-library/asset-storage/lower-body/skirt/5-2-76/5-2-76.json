@@ -3,7 +3,7 @@
  "name": "Grand White Embroidered Velvet Skirt",
  "type": "skirt",
  "place": "skirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "skirt",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 9048,
-   "faces": 5728
+   "vertices": 8136,
+   "faces": 5488
   }
  ],
  "cloths": [

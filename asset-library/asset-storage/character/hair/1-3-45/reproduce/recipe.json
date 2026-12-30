@@ -24,7 +24,7 @@
    "part": "oneside_hair",
    "bone": "hair",
    "motion": "loose",
-   "span": [-3.8, 9.3]
+   "span": [-3.8, 9.4]
   }
  ],
  "materials": {
@@ -32,7 +32,8 @@
    "kind": "tr_hair",
    "color": "#c79a5b",
    "deep": "#7d5527",
-   "lit": "#f3dcaa"
+   "lit": "#f3dcaa",
+   "rich": 0.6
   }
  },
  "profiles": {

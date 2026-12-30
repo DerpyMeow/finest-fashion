@@ -3,7 +3,7 @@
  "name": "Grand Champagne Swags with Roses and Pearls",
  "type": "drapery",
  "place": "drapery",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "swags",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 36072,
-   "faces": 29443
+   "vertices": 36115,
+   "faces": 28730
   }
  ],
  "cloths": [

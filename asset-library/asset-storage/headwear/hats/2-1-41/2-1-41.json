@@ -3,7 +3,7 @@
  "name": "Silver Fur Hood",
  "type": "hats",
  "place": "headwear",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "hood",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 6264,
-   "faces": 5291
+   "vertices": 13759,
+   "faces": 8771
   }
  ],
  "cloths": [

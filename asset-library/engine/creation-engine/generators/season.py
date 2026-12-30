@@ -354,7 +354,7 @@ def bertha(shape,mat,count=0,scallop=.0,lap=9,k0=0.,lo=-.5,hi=.5,cols=145,rows=1
 def beadrow(q,r,mat,n=None,gap=2.1):yield from pearlstring(q,r,mat,gap)
 def frilled(q,out,mat,width,count,depth=.12,rows=4,level=.56,back=None,lift=(0,0,0)):
     """A gathered edge sewn along a line. out: the way it stands off."""
-    q=np.asarray(q,float);L=np.r_[0,np.linalg.norm(np.diff(q,axis=0),axis=1).cumsum()];m=int(count*8)+1;s=np.linspace(0,L[-1],m);c=np.stack([np.interp(s,L,q[:,i]) for i in range(3)],-1);o=np.asarray(out,float);o=np.broadcast_to(o,q.shape);o=unit(np.stack([np.interp(s,L,o[:,i]) for i in range(3)],-1));d=unit(np.gradient(c,axis=0));e=np.cross(d,o);f=pleat(TAU*count*s/L[-1]+.8*sin(s*1.7));k=np.linspace(0,1,rows)[:,None];p=c[None]+o[None]*(width*k*(1+.08*f))[...,None]+e[None]*(depth*k*f)[...,None]+np.asarray(lift,float)*(k**2)[...,None];yield from twosided(p,mat,np.clip(level+.26*f*k-.10*(1-k),.05,.95),.03,back)
+    q=np.asarray(q,float);L=np.r_[0,np.linalg.norm(np.diff(q,axis=0),axis=1).cumsum()];m=int(count*8)+1;s=np.linspace(0,L[-1],m);c=np.stack([np.interp(s,L,q[:,i]) for i in range(3)],-1);o=np.asarray(out,float);o=np.broadcast_to(o,q.shape);o=unit(np.stack([np.interp(s,L,o[:,i]) for i in range(3)],-1));d=unit(np.gradient(c,axis=0));e=np.cross(d,o);f=pleat(TAU*count*s/L[-1]+.8*sin(s*1.7));k=np.linspace(0,1,rows)[:,None];p=frilled.p=c[None]+o[None]*(width*k*(1+.08*f))[...,None]+e[None]*(depth*k*f)[...,None]+np.asarray(lift,float)*(k**2)[...,None];yield from twosided(p,mat,np.clip(level+.26*f*k-.10*(1-k),.05,.95),.03,back)
 def stems(c,count,mat,y0=10.2,y1=23.0,r=.032,seed=0,lo=-180,hi=180,leafy=True,off=.09,skip=None):
     """Loose embroidery: thin stalks that wander down a skirt, with curls and little leaves."""
     g=np.random.default_rng(seed);out=[]
@@ -438,9 +438,5 @@ def blossom_motif(on,d0,y0,size,petal,leaf_,core,seed=0,leaves=5):
     c,e,dn,o=on(d0,y0,.07);g=np.random.default_rng(seed);b=g.uniform(0,TAU);out=[]
     for i in range(leaves):a=b+TAU*i/leaves+g.uniform(-.25,.25);v=e*cos(a)+dn*sin(a);out.append(leaf(c+v*size*.45-o*.03,v,o,size*g.uniform(.9,1.35),leaf_,.32))
     out+=list(flower(c,o,size,((6,1.,.97,.46,.05),(5,.62,.80,.44,.0)),petal,core,b,seed,3,3,3));return merged(out)
-from .atelier import jewel as _jewel
-from .modern import chandelier as _chandelier
-def jewel(*a,**k):
-    """A set stone whose faces all look outwards."""
-    return list(merged(_jewel(*a,**k)))
-def chandelier(*a,**k):return merged(list(_chandelier(*a,**k)))
+# The finishing room of 3.4 has the last word: finer versions of the ornaments above, under the same names.
+from .finery import *

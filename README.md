@@ -1,212 +1,136 @@
-# Finest Fashion
+<p align="center"><img src="source/src/main/resources/finest_fashion.png" width="220" alt="The Finest Fashion logo"></p>
 
-**A wardrobe of fine gowns for Minecraft Java 1.20.1.**
+<h1 align="center">Finest Fashion</h1>
 
-Finest Fashion turns your player into an elegantly dressed manhwa lady. She keeps the square head of Minecraft and wears everything else a court could wish for: brocade and tulle, trains and bustles, fur, pearls, opera gloves and towering hats. There are forty-three detailed outfits for twenty-two characters, well over a hundred single pieces to add to them, seventeen handbags, thirteen umbrellas, a dressing salon with its own stylist where you combine and dye everything, armor that is cut to fit every gown, and wooden mannequins that display your looks.
+<p align="center"><b>A wardrobe of fine outfits for your Minecraft character, with a salon to make them your own.</b><br>
+Minecraft Java 1.20.1 with Forge 47 · by DerpyMeow</p>
 
-She is no costume on a stiff figure. She walks, runs, turns, crouches, swims, glides and rides with you, and her skirts, sleeves and hair follow. It is best seen in third person (**F5**). In first person your hand wears the matching sleeve, glove or gauntlet.
+Finest Fashion turns your player into an elegantly dressed lady. She keeps the square head of Minecraft and wears everything else a court could wish for: brocade and tulle, trains and bustles, fur, pearls, opera gloves and towering hats, but also a tailored trouser suit and a short tartan skirt.
+
+- **43 complete outfits** for 22 characters, each with its own cut, cloth, jewelry and way of moving
+- **25 faces, 80 hairstyles and 3 figures**, which go with every outfit
+- **Hundreds of single pieces** to combine and dye, among them 42 fans, 38 pairs of shoes, 17 handbags and 13 umbrellas
+- **Cloth and hair that move** as she walks, runs, turns, rides, swims and glides
+- **Armor made to fit** every outfit, and **wooden mannequins** to display your looks
 
 The mod is purely cosmetic. Speed, combat, armor values and reach stay exactly as they are.
 
-## The outfits
+## First steps
 
-Every outfit has its own cut, its own cloth, its own jewelry and its own way of moving. Most of them hold more than one look: a second hairstyle, gloves on or off, a stole, a cape or a coat, a hat, a veil, a fan, and often a grander skirt with a train.
+| Key | What it does |
+|---|---|
+| **O** | Opens the dressing salon |
+| **J** | Next outfit |
+| **K** | Previous outfit |
 
-### Court and garden
+You can change all three keys in Minecraft's controls screen, under *Finest Fashion*.
 
-| Outfit | Character | Look |
-|---|---|---|
-| **Violet Aristocrat** | Rudbeckia | Violet gown with a lace stole, pearl headdress and an optional jeweled train |
-| **Crimson Noblewoman** | Rudbeckia | Crimson gown with opera gloves and a rounded crown of dark curls, with a fur stole and braided waves to choose |
-| **Rose Princess** | Rudbeckia | Blush and ivory gown with a floral hair spray and veil |
-| **Emerald Heiress** | Penelope | Cream blouse and green cascading skirt with a dark waist ribbon and optional capelet |
-| **Celestial Duchess** | Penelope | Tiered night-sky gown with twinkling stars, a jeweled comb and golden pinned-up hair |
-| **The Accused Duchess** | Penelope | Black pleated dress with a pinstripe waistcoat, ruffled jabot and long loose waves |
-| **The Crimson Empress** | Seraphina | Strapless crimson gown whose layered folds darken to near-black, with a sculptural headpiece, dark jewelry, opera gloves and an optional black fur stole |
-| **The Rose Couturière** | Rudbeckia | Blush couture gown with a jeweled corset, puffed taffeta sleeves, silver-embroidered drapery on one side, organza tiers on the other and a flowered straw hat |
-| **Porcelain Duchess** | Rudbeckia | Ivory brocade corset and long plain skirt, powder blue hip drapes, white flower bouquets, short black gloves, dark curls pinned up and a black flower clip |
-| **Sapphire Aristocrat** | Isolde | Open navy court gown over an embroidered ivory front, elbow lace, gold trim, spiral curls and a plumed, flowered hat |
-| **Rosé Empress** | Rosalie | Ivory and blush ball gown with a heart emblem, large hip bows, pink-lined panels, a long train and a side ponytail with a bow |
-| **Porcelain Reverie** | Rudbeckia | Powder blue satin under uneven tiers of ivory lace, with trails of small flowers that follow the drapes and the train |
-| **Midnight Rosarium** | Penelope | Deep teal corset and slanting drapes over black ruffles, with wine red roses along the front and train |
-| **Nocturne Brocade** | Seraphina | High-necked black satin with silver damask panels and forearms, gathered sleeves, a bustle and a large patterned bow at one side |
-| **Verdant Estate** | Rudbeckia | Green country jacket over a ruffled ivory jabot and pleated skirt, with a laced brown corset, striped hip bows and a high puff of curls |
-| **Rosewood Mourning** | Isolde | Blue-black silk with antique lace, dark roses and dusty pink sashes, and a wide bonnet lined in rose |
-| **Scarlet Regent** | Seraphina | Deep maroon velvet court gown with a woven pattern, gold lace and embroidered lilies along every hem, over striped panels, jeweled gold bands and a dark underskirt. The grand skirt ends in a long imperial train. Crimson roses trail down the skirt, a garnet bow with long tails closes the back, and a pleated ivory collar edged in gold lace stands open behind the head. With shoulders in three gold-edged tiers, a padded headdress set with garnets, pearls and black gloves |
-| **Scarlet Regent, Stately** | Seraphina | The same regalia on a taller, longer figure with a narrow waist and a high neck, rounded dark curls under the crown |
-
-### Town and promenade
-
-| Outfit | Character | Look |
-|---|---|---|
-| **Ivory Promenade** | Isolde | Ivory walking dress with a pleated front and full sleeves, a sage brocade corset and swept overskirt, a cascade of ribbons at one hip and a straw hat with flowers and a long veil |
-| **Mayfair Check** | Isolde | A short outfit for town: cropped double-breasted jacket in black and sand check, pleated olive skirt, long legs, bare or in stockings, soft suede ankle boots and long loose curls |
-
-### The new season
-
-Seventeen outfits, each with a lady of its own.
-
-| Outfit | Character | Look |
-|---|---|---|
-| **Pearl Regalia** | Beatrice | Crinkled black silk over ivory with bands of gold brocade, clasped with pearls from neck to hem. Long lace petals stand round the head, sleeves hang to the knee, and ropes of pearls hold a red heart |
-| **Antique Taffeta** | Elena | A rose lace yoke over a corset in stripes with black scrolls, crumpled sleeves of brown-black taffeta and a sheer dark skirt over warm bronze |
-| **Raven Rosette** | Katya | A nude corset caged in black bands, taffeta puffs over embossed scrollwork, black rosettes at the shoulders, crushed long gloves and a towering headpiece of wire coils |
-| **Wine Cascade** | Inez | A dusk-violet corset ruched towards its buttons, a wine red apron that falls in deep folds between ragged charcoal scarves, long crushed gloves and a spray of rolled roses |
-| **Houndstooth Atelier** | Josephine | Wide houndstooth trousers with a cropped jacket over a bandeau, white gloves with red palms, gold hoops and a red felt hat. Two real legs of cloth that stride, sit and ride with her |
-| **Rose Soiree** | Freya | A close evening dress in dusty pink under rows of cut feathers, with crystal scrolls, ruched panels at the hips and a pleated chiffon train |
-| **Evergreen Winter Ball** | Noor | Dark green velvet with white embroidery and tiers of ivory lace, champagne swags, pearls, white roses and gold snowflakes, under a halo bonnet with a veil |
-| **Crimson Opera Robe** | Maeve | An ivory gown embroidered with poppies inside a vast robe of crimson velvet with balloon sleeves, dark fur and a tall silver crown |
-| **Violet Polonaise** | Mei | A jacket of purple and black brocade over black lace, side drapes edged in ruffles, an apron of crushed silk and a ruffled black collar |
-| **Camel Tartan** | Adaeze | A belted camel wool jacket with a pleated peplum and a great scarf bow, over a short skirt in tartan cut on the bias, with leather gloves and laced boots |
-| **Gilded Meadow** | Lucia | A golden gown off the shoulder under sheer tulle, with mauve blossoms on green and gold stalks, long airy sleeves and a garnet band across the brow |
-| **Moonwater Satin** | Zuri | Ice-blue satin gathered to a silver brooch, thin cords to the neck, strings of beads round both arms and a drape behind that is pinned twice |
-| **Teal Medallion** | Leila | A column of teal satin with a plaited gold front, a beaded collar, a crossed cape lined in gold and a train with cut-out rings and coins |
-| **Sunset Cascade** | Odette | Half amber, half rose. The pleated skirt is short in front, long behind, and ruffled along its whole edge |
-| **Midnight Arcade** | Hana | Black pleats and dusk-blue satin under a gilded arcade that runs round the skirt, fans of tulle at one hip, pale flowers and a wide hat |
-| **Glacial Procession** | Celeste | Powder-blue brocade with sapphires in gold down every edge, hanging sleeves bordered in silver fur, a long train and a fur hood |
-| **Royal Masquerade** | Priya | Royal blue velvet in gold lace over ivory pleats and yellow satin, a fan ruff, a great satin bow and a mask of gold filigree with a small tiara |
-
-### Winter
-
-| Outfit | Character | Look |
-|---|---|---|
-| **Winter Duchess** | Rudbeckia | Slate blue gown with a fur-trimmed shoulder cape, bonnet and boots |
-| **Woodland Heiress** | Rudbeckia | Olive wool coat with a scalloped, corded closing, brown fur, a pinstriped underskirt, a fur cap and a braid |
-| **Imperial Burgundy** | Penelope | Wine velvet coat with pointed black fur lapels and a draped back, open over a patterned skirt |
-| **Winter Sovereign** | Seraphina | Near-black coat with red piping, a turned-back crimson lining, a long train and a tall hat with roses |
-| **Sapphire Frost** | Isolde | Midnight blue coat with ivory fur, silver embroidery and buttons, over a pale blue pleated skirt |
-| **Winter Blossom** | Rosalie | Dusty rose coat with a rounded, embroidered hem, cream fur, pearl buttons and a ribboned bonnet |
-
-Five of the winter coats come with a fur muff to warm her hands in.
-
-## Pieces for every outfit
-
-These designs come singly. Find them in the salon and wear them with anything:
-
-- **Fifty hairstyles.** Long centre-parted sheen, siren waves and ringlets, box braids, locs, twists and cornrows, a rounded afro and a high curly puff, bobs, a pixie and finger-waved crops, a ballet bun, a French twist, victory rolls, a Gibson pouf, plaits and halo braids, and a powdered rococo pompadour that carries your hat on top.
-- **Twenty faces**, from Odette and Maeve to Adaeze and Imani, in many skin tones, with their own eyes, brows, lips and temper. The skin of the whole figure follows the face.
-- **Fifteen pairs of shoes**: Louis heels, slingbacks, dance shoes, ribbon-laced sandals, ballet flats, loafers, Mary Janes, swansdown mules, and boots from buttoned gaiters and plain Chelseas to fur cuffs, riding boots and cavalier tops.
-- **Twenty fans.** Pleated silk, painted vellum, pierced sandalwood, needle lace, starlit net, ostrich plumes, a scallop shell, cathedral glass, a plum blossom moon fan and a peacock screen. With them now a dragonfly's wings, cranes over a stormy sea, a carnival mask, a clockmaker's fan with turning wheels painted in brass, a fern house under glass, woven ribbons, hoarfrost, black and gold lacquer, a velvet heart and a luna moth. Most fold and open leaf by leaf, the stiff ones are carried as they are.
-- **Ten hats and headpieces**: a cartwheel of a day hat full of poppies, a ribboned silk calash, a marigold tricorne, a cocktail hat with a comet, a diadem of golden wheat, a pearled attifet shaped like a heart, a lace dormeuse cap, a slashed velvet beret, a grand headbow and a wreath of midsummer roses. Each sits on the hair she wears, low on a sleek bun and high on a tower of curls.
-- **Thirteen umbrellas and seventeen handbags**, described below.
-
-## The ladies
-
-Five characters wear the first collection: **Rudbeckia** with her golden waves, **Penelope** with her crimson-pink hair and green eyes, black-haired **Seraphina** with a red gaze, dark and cool **Isolde**, and **Rosalie** in pink. Each has a painted face of her own. She blinks, turns her head where you look, and can be serene, smiling, stern or wistful.
-
-Seventeen more ladies wear the new season, from **Odette** to **Celeste**. Any face goes with any outfit, and hair, eyes, lips, skin and nails take whatever color you like.
+- **Change the outfit:** press **J** or **K**, or press **O**, pick one by its picture and press *Wear this outfit*.
+- **Go back to your own skin:** choose *Wear no outfit* in the salon.
+- **See her properly:** press **F5** for third person. In first person your hand wears the matching sleeve, glove or gauntlet.
 
 ## The dressing salon
 
-Press **O**. You stand in a tall atelier with arched windows, racks of gowns, a workbench, a fireplace and a gilded mirror that shows her from the other side. Whatever you change is on the figure at once.
+You stand in a tall atelier with a figure on a stage and a gilded mirror that shows her from the other side. Every change is on the figure at once, and nothing changes on your player until you decide to wear it. Drag to turn her and use the wheel to come closer.
 
-**Choosing**
+- **Choose.** Browse all outfits by picture, search and filter them, and mark your favorites.
+- **Combine.** Swap any piece for one from another outfit: hair, hats, jewelry, bodices, sleeves, every layer of the skirt, bows, gloves, stoles, shoes and stockings. Pieces are fitted to each other, and *Measure to Fit* goes over the whole look.
+- **Dye.** Color a whole outfit, one piece or a single cloth, down to highlights in the hair and polish on the nails. The skin of the whole figure follows the face, and you can change it too.
+- **Adjust.** Move, turn and resize a piece, lock it so that it stays as it is, and undo or redo any step.
+- **Try it on.** Watch her walk, run, sit, ride and fight, try armor without owning it, and take a photograph in the light you like.
+- **Save.** Keep up to 96 looks of your own, or share one with a friend as text or a file.
+- **Arrange the rotation.** Decide which outfits and looks the two outfit keys go through, and in which order.
 
-- **Browse** all outfits by picture. Search, filter by court, garden, day, night or winter, and mark your favorites.
-- **Arrange the rotation**: the two outfit keys go through the outfits and looks you tick, in your order.
-- **Save** as many as 96 looks of your own, or share them with friends as text or a file.
+Odette, the stylist of the house, fetches what you choose from the racks. If you would rather be alone, send her away in the settings.
 
-**Making it yours**
+## The outfits
 
-- **Find everything in five groups**: *Character* for figure, face and hair, *Clothing*, *Accessories*, *Finishing* for the colors of the whole outfit, armor and your changes, and *Movement*. Two clicks lead to any piece, and a golden dot marks what she wears.
-- **Work on one card**: it shows the piece, where it comes from, a switch to take it off, and its colors to touch. Styles, colors and fit follow right below.
-- **Choose a figure**: the classic one, one with longer legs for short skirts, or a tall and stately one. Every garment is fitted to it.
-- **Combine** pieces of any outfit: hair, hats, veils, jewelry, bodices, collars, sleeves, every layer of the skirt, drapes, bows, gloves, stoles, fans, shoes, stockings, handbags and umbrellas. Hair, layers and armor are fitted to each other, and a comb or a bow keeps its place on a style it was never made for.
-- **Dye** a whole family of cloth or a single one, down to highlights in the hair and nails in matte, gloss or pearl.
-- **Move, turn and resize** every piece, or let **Measure to Fit** go over the whole look. Lock a piece and it stays as it is.
-- **Undo and redo** every step. Nothing changes on your player until you press *Wear*. If something hurts you, the salon closes and keeps your draft.
+Most outfits hold more than one look: a second hairstyle, gloves, a stole or cape, a hat, a veil, a fan, and often a grander skirt with a train.
 
-**Trying it on**
+### Court and garden
 
-- **Watch every movement** on the stage, and pick how she stands, walks, runs and rides, for each look.
-- **Try armor on** in every material, without needing the items.
-- **Take photographs** without any pages in the way: eight poses, five movements, and morning light, candlelight, evening rose or neutral light.
+| Outfit | Look |
+|---|---|
+| **Violet Aristocrat** | Violet gown, lace stole and pearl headdress |
+| **Crimson Noblewoman** | Crimson gown, opera gloves and dark curls |
+| **Rose Princess** | Blush and ivory with a floral spray and veil |
+| **Emerald Heiress** | Cream blouse over a cascading green skirt |
+| **Celestial Duchess** | Tiers of night sky with twinkling stars |
+| **The Accused Duchess** | Black pleats, a pinstripe waistcoat and a jabot |
+| **The Crimson Empress** | Strapless crimson in folds that darken to black |
+| **The Rose Couturière** | Jeweled corset, taffeta sleeves and organza tiers |
+| **Porcelain Duchess** | Ivory brocade with powder blue drapes |
+| **Sapphire Aristocrat** | Open navy court gown over embroidered ivory |
+| **Rosé Empress** | Ivory and blush ball gown with great hip bows |
+| **Porcelain Reverie** | Powder blue satin under ivory lace and small flowers |
+| **Midnight Rosarium** | Deep teal and black ruffles with wine red roses |
+| **Nocturne Brocade** | High-necked black satin with silver damask |
+| **Verdant Estate** | Green country jacket, laced corset and striped bows |
+| **Rosewood Mourning** | Blue-black silk, antique lace and a rose-lined bonnet |
+| **Scarlet Regent** | Maroon velvet and gold with a standing pleated collar |
+| **Scarlet Regent, Stately** | The same regalia on a taller figure |
 
-Drag to turn the figure and use the wheel to come closer. Lute, harp and recorder play softly while you choose.
+### Town and promenade
 
-### Odette, the stylist
+| Outfit | Look |
+|---|---|
+| **Ivory Promenade** | Ivory walking dress, sage corset and a flowered straw hat |
+| **Mayfair Check** | Checked jacket, short pleated skirt and suede boots |
+| **Houndstooth Atelier** | Wide trousers, cropped jacket and a red felt hat |
+| **Camel Tartan** | Belted wool jacket with a scarf bow over short tartan |
 
-Odette runs the house. She walks to the racks and brings what you choose, takes measurements, dresses the figure and tidies up when you are done. She never keeps you waiting: every change is there at once, and a new wish interrupts the old one. If you would rather be alone, send her away in the settings.
+### Evening and masquerade
 
-## Handbags
+| Outfit | Look |
+|---|---|
+| **Pearl Regalia** | Crinkled black silk, gold brocade and ropes of pearls |
+| **Antique Taffeta** | Rose lace yoke, striped corset and sheer dark skirt |
+| **Raven Rosette** | Caged corset, black roses and a headpiece of wire coils |
+| **Wine Cascade** | Dusk violet corset, deep wine red folds and rolled roses |
+| **Rose Soiree** | Close dusty pink dress of cut feathers and crystal |
+| **Violet Polonaise** | Purple and black brocade over black lace |
+| **Gilded Meadow** | Golden gown under tulle, grown over with mauve blossoms |
+| **Moonwater Satin** | Ice-blue satin gathered to a silver brooch |
+| **Teal Medallion** | Teal column, embroidered cape and a cut-out train |
+| **Sunset Cascade** | Half amber, half rose, short in front and long behind |
+| **Midnight Arcade** | Dusk-blue satin under a gilded arcade, and a wide hat |
+| **Royal Masquerade** | Royal blue and gold with a fan ruff and a filigree mask |
 
-Seventeen bags from seventeen invented houses:
+### Winter
 
-- **The Vesper Flap** by Chandelle
-- **The Lagoon Flap** by Coquelle
-- **The Minou Bow** by Channoir
-- **The Bouclé Flap** by Chenille
-- **The Birdkin Jardin** by Hermine
-- **The Polestar Velvet** by Vauclair, midnight velvet in padded chevrons with a star for a clasp
-- **The Acorn Crescent** by Lunette, a crescent of coated canvas with oak leaves, a zip and an acorn tag
-- **The Harbour Denim** by Marlowe, woven indigo with a great belt buckle
-- **The Lyre Baguette** by Serenade, burgundy patent leather with a golden lyre
-- **The Palatine Croco** by Palatine, fuchsia crocodile with two rolled handles, padlock and key bell
-- **The Lavender Matelassé** by Violaine, puffed diamonds under a double flap
-- **The Night Owl Tote** by Noctelle, an open tote on four chains, watched over by an owl
-- **The Regatta** by Belrive, cream leather with navy piping and a ship's wheel
-- **The Folding Screen** by Paravent, rose leather that folds like a screen, its edges in black
-- **The Rose Palace Duet** by Rosepalais, rose and cream with a rose window for a lock
-- **The Admiral** by Amirale, navy with a compass rose and a long strap
-- **The Sealed Letter** by Cachet, a burgundy envelope closed with red wax
+| Outfit | Look |
+|---|---|
+| **Winter Duchess** | Slate blue with a fur cape and bonnet |
+| **Woodland Heiress** | Olive wool, brown fur and a braid |
+| **Imperial Burgundy** | Wine velvet coat with black fur lapels |
+| **Winter Sovereign** | Near-black coat with a crimson lining and a tall hat |
+| **Sapphire Frost** | Midnight blue coat, ivory fur and silver embroidery |
+| **Winter Blossom** | Dusty rose coat, cream fur and a ribboned bonnet |
+| **Evergreen Winter Ball** | Green velvet, ivory lace tiers and a halo bonnet |
+| **Crimson Opera Robe** | Embroidered ivory in a vast crimson robe with fur |
+| **Glacial Procession** | Powder-blue brocade, sapphires and silver fur |
 
-No outfit brings one, so a bag is always your own choice. Leather, lining, edges, stitches, metal and stones each take a color of their own. Dye it, set the length of its strap, and carry it in the hand, in the crook of the arm, on the shoulder, across the body or as a clutch, on either side. It sways as she walks and goes along on horseback, in water and in the air.
+## Accessories
 
-A hand that holds a real item always comes first, so the bag changes to the other arm. If you like, she swings the bag when you strike with an empty hand. Only the movement changes, never damage or speed.
+Fans, handbags and umbrellas are on the page *Handheld* of the salon. No outfit brings a bag or an umbrella by itself, so they are always your own choice.
 
-## Umbrellas
+- **Handbags** come from seventeen invented houses, from a midnight velvet flap to a sealed letter in burgundy leather. Carry one in the hand, in the crook of the arm, on the shoulder, across the body or as a clutch, and set the length of its strap.
+- **Umbrellas** range from an ivory lace parasol to a bough of autumn leaves. Carry one closed, open above her head or over the shoulder. They keep off neither rain nor sun.
+- **Fans** of silk, lace, feathers or carved wood rest in her hand, open, hide her face or stir the air.
 
-**The Ivory Lace Parasol** has a domed silk canopy on ten ribs, two rows of lace with a ruffled edge, embroidered sprigs and beading between them, flowers at the crown, a carved shaft and a ribbon that holds it when it is closed.
+An item that you really hold always comes first. A bag moves to the other arm to make room, and an umbrella is put away while she swims, climbs, glides or fights.
 
-**The Midnight Pagoda Umbrella** has eight ribs with upturned tips, midnight silk with a border of golden clouds and fretwork, enamelled fittings and small drops along the edge. **The Wisteria Oiled-Paper Umbrella** spreads flat on twelve bamboo ribs laced with silk thread and is painted with hanging wisteria, touched with gold.
+## Armor, movement and cloth
 
-Ten more hang beside them:
+**Armor** you wear appears as plates shaped for the outfit: a breastplate over the bodice, tassets on the skirt, gauntlets and a helmet. Leather, chain, iron, gold, diamond and netherite each have their own look, with trims, leather dyes and the glint of enchantments. Armor from other mods takes the netherite cut. A visor can stay open, closed, or close only in combat.
 
-- **Rose Arbour Parasol**, climbing roses over pale silk and a porcelain handle
-- **Black Chantilly Parasol**, black lace over blush silk with a deep flounce
-- **Swan Lake Parasol**, white silk edged in feathers, with a swan's head to hold it by
-- **Two-Tier Court Umbrella**, brocade in two storeys with gold fringe
-- **Malacca Walking Umbrella**, plain and exact, with a cane crook, a check border and a leather strap
-- **Papillon Parasol**, eight great wings with silk butterflies resting on them
-- **Celestial Atlas Umbrella**, a night sky with its constellations and the zodiac round the edge
-- **Birdcage Dome Parasol**, a deep dome of net with a small bird inside
-- **Sugar Ruffle Parasol**, small and round, ruffle over ruffle
-- **Maple Bough Umbrella**, a canopy of autumn leaves on a branch
+**She moves like a lady.** She walks in long easy steps, runs like a model on a runway, folds her hands at rest, takes up a guard in a fight, and can curtsy to people near her. On a horse she rides sidesaddle unless you choose otherwise, and on a chair or in a boat the gown settles over her knees. You choose how she stands, walks, runs and rides for every look.
 
-Canopy, lining, lace, pattern, edging, ribs, shaft, handle, ribbon and jewels each take a color of their own.
-
-Carry any of them open over the shoulder, open above her head, or closed at her side, in either hand or simply in the free one. It leans away from tall hats and wide collars by itself, turns a little as she walks, and folds and opens rib by rib.
-
-Like the handbags they belong to no outfit, and you find them all on the page *Handheld* of the salon. A real item always comes first, then an open fan. A bag moves to the other arm to make room. She puts her umbrella away to swim, climb, glide or fight, and takes it out again afterwards. It keeps off neither rain nor sun nor arrows. It is only beautiful.
-
-## Armor made for the gown
-
-Put on real armor and it appears as plates shaped for the outfit you have on: breastplate over the bodice, shoulders that sit on the sleeves, tassets that lie on the skirt, gauntlets and a helmet. Leather, chain, iron, gold, diamond and netherite each have their own look, with armor trims, leather dyes and the glint of enchantments. Armor from other mods takes the netherite cut.
-
-Every outfit has its own cut and emblem. The visor can stay open, closed, or close only in combat.
-
-## How she moves
-
-- **Walking** in long easy steps, or slow and stately if you choose that for a look: hips and shoulders answer each other, the head stays level and the arms follow late.
-- **Running** like a lady on a runway, tall, with long arms and open hands, while the gown streams beside her. Or let her gather her skirts in both hands.
-- **At rest** she folds her hands, shifts her weight and looks around. A folding fan can rest, open, hide her face or stir the air.
-- **In a fight** she takes up a guard, and lowers it when the danger is over.
-- **With others** she can curtsy to people near her.
-- **On a horse** she rides sidesaddle unless you choose otherwise, and her skirts drape over the saddle.
-- **On a chair or in a boat** the gown settles over her knees and her hands rest in her lap.
-- **In water and in the air** skirts and trains stream behind her. Elytra keep their normal look and lie on her back clear of hair and gown.
-
-Skirts, trains, ribbons, veils and long hair sway, trail and settle by themselves. A skirt swings from hip to hip as she walks, runs on for a moment when she stops, opens like a bell when she turns or jumps, and comes to rest exactly as it was cut. Velvet and long trains take their time, satin follows smoothly, tulle and lace answer at once.
-
-## Cloth and figure
-
-Satin, velvet, fur, lace, tweed, hair, metal and pearls each catch the light in their own way. The Celestial Duchess even wears twinkling stars. No shader pack is needed, and shader packs work.
-
-Under the clothes is a whole figure, one of three to choose from, with proper underclothes, feet in real heels, and hands with five fingers that hold what they carry. Stockings come in silk, sheer, net, wool or dotted with pearls.
+**Cloth and hair follow.** Skirts, trains, ribbons, veils and long hair sway, trail and come to rest again. Velvet takes its time, and tulle answers at once. Elytra keep their normal look.
 
 ## The wooden mannequin
 
-Show your looks at home, or fill a shop window with them. Craft a mannequin from two planks and four sticks:
+Craft one from two planks and four sticks:
 
 | | | |
 |---|---|---|
@@ -214,24 +138,31 @@ Show your looks at home, or fill a shop window with them. Craft a mannequin from
 | Stick | Plank | Stick |
 | Stick | | Stick |
 
-Place it, then right-click to dress it in the salon. It takes every outfit and look you can wear yourself, and has seven poses, armor, things to hold, a stand and a name plate. The clothes and armor on it are for display only.
+Place it and right-click to dress it in the salon. It wears every outfit and look that you can wear, and has seven poses, armor, things to hold, a stand and a name plate. What it wears is for display only.
 
-Sneak and right-click turns it. Two quick blows take it down, and the item remembers its look. A mannequin belongs to whoever placed it, and only they or an operator can change or take it, until they unlock it.
+Sneak and right-click turns it. Two quick blows take it down, and the item remembers its look. Only the player who placed it or an operator can change or take it, until they unlock it.
 
-## Together
+## Playing with others
 
-When a server or LAN world has the mod, players see each other's looks and mannequins, and your wardrobe is kept with the world. On a server without it only you see your look.
+On a server or in a LAN world that has the mod, players see each other's looks and mannequins, and your wardrobe is kept with the world. On a server without it, only you see your look.
 
-## Controls
+## Shader packs
 
-| Key | Action |
-|---|---|
-| **O** | Open the dressing salon |
-| **J** | Next outfit |
-| **K** | Previous outfit |
+No shader pack is needed. The mod is tested without one and with BSL 8.4. Other packs change light and surfaces in their own way, and they have not all been tried.
 
-All keys can be changed in Minecraft's controls screen. To wear your normal skin again, choose *Wear no outfit* in the salon. Pumpkins and mob heads look as they do in the normal game.
+## Update notices
 
-## License
+When a newer version is out, one line in the chat tells you so when you join a world. It shows the two version numbers, opens nothing and downloads nothing. The mod sends no information about you or your world.
 
-Finest Fashion is released into the public domain under [The Unlicense](LICENSE).
+- **Turn it off:** click *[Disable update notifications]* in that line. Only your own computer remembers it.
+- **Turn it on again:** in the settings of the salon, or type `/finest_fashion updates on`. `/finest_fashion updates off` turns it off as well.
+
+## Good to know
+
+- The first time you see an outfit after starting the game, it can take a moment to appear.
+- In rare mixtures of very different skirts, a little of a lower layer can show through in deep poses, such as sitting sidesaddle. *Measure to Fit* or a small adjustment in the salon helps.
+- Pumpkins and mob heads look as they do in the normal game.
+
+## Author and license
+
+Made by **DerpyMeow**. Finest Fashion is released into the public domain under [The Unlicense](LICENSE).

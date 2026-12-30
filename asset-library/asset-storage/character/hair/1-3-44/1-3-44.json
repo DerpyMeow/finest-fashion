@@ -3,7 +3,7 @@
  "name": "Long Centre-Parted Sheen",
  "type": "hair",
  "place": "hair",
- "version": 3,
+ "version": 4,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 4998,
-   "faces": 4276
+   "vertices": 6596,
+   "faces": 5471
   },
   {
    "name": "framing",
@@ -34,8 +34,8 @@
     "start": -3.799999952,
     "end": 3.799999952
    },
-   "vertices": 1449,
-   "faces": 1220
+   "vertices": 2168,
+   "faces": 1765
   },
   {
    "name": "lengths",
@@ -50,8 +50,8 @@
     "start": -3.799999952,
     "end": 12.699999809
    },
-   "vertices": 7038,
-   "faces": 6060
+   "vertices": 11037,
+   "faces": 9199
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-44_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "3f271b", "62422f"]
+    [0, "hair", "422a1d", "63422f"]
    ]
   }
  ]

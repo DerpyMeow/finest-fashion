@@ -69,7 +69,12 @@ final class Avatar {
         // Only the way she moves is different.
         if(shown!=null&&age==Composer.age&&gear().equals(forged)&&Composer.key(look).equals(Composer.key(shown))){with(()->settle(look));shown=look.copy();return;}
         int now=Composer.age;Gear g=gear();var m=Composer.get(look,g,wait);
-        if(m==null)return;
+        if(m!=null)put(m,g,now);
+    }
+    /** For a figure nobody sees: how many points of a panel are posed, or 0 for a real one. Hers are never drawn. */
+    int grain;
+    void rehearse(Composer.Made m,Look l,Gear g){look=l;set=g;put(m,g,Composer.age);}
+    private void put(Composer.Made m,Gear g,int now){
         with(()->{
             boolean fresh=!Events.worn;
             Wardrobe.current=m.wardrobe==null?null:m.wardrobe.own();

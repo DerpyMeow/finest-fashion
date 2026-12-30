@@ -60,6 +60,34 @@
      "shadow": "#352c1c"
     }
    ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b8924c",
+     "deep": "#65502a",
+     "lit": "#f2c675"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#f3e2d3",
+     "deep": "#c39c8b",
+     "lit": "#fffaf2",
+     "shadow": "#96705f"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    }
+   ]
   }
  },
  "profiles": {

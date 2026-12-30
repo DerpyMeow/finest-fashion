@@ -3,7 +3,7 @@
  "name": "Crimson Balloon Sleeves",
  "type": "sleeves",
  "place": "sleeves",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "left_sleeve",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 4901,
-   "faces": 4318
+   "vertices": 9206,
+   "faces": 7189
   },
   {
    "name": "right_sleeve",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 4901,
-   "faces": 4318
+   "vertices": 9206,
+   "faces": 7189
   }
  ],
  "cloths": [
@@ -72,6 +72,28 @@
     [101, "cloths_2", "c49342", "edca80"],
     [102, "cloths_3", "ba212b", "ea655f"],
     [103, "cloths_4", "6b131f", "a5303a"]
+   ]
+  },
+  {
+   "name": "threads",
+   "file": "4-1-40_threads.png",
+   "fabric": "s",
+   "colors": [
+    [100, "threads_1", "a61e28", "db5451"],
+    [101, "threads_2", "c23734", "f28173"],
+    [102, "threads_3", "b28537", "e5c378"],
+    [103, "threads_4", "b18537", "e5c378"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-40_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "trims_1", "c59a45", "f6c666"],
+    [101, "trims_2", "c3c5cc", "f4f5f7"],
+    [102, "trims_3", "ab1729", "eeb1b8"],
+    [103, "trims_4", "e6e8ed", "ffffff"]
    ]
   }
  ]

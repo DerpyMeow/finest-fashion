@@ -38,3 +38,12 @@ Large pictures reach the graphics card in rows, four megabytes a frame (`Weave.r
 `stress.py --spikes` tells what the drawing thread did in slow frames. `--jvm` and `--log` pass options to Java, for example `-XX:+PrintCompilation`.
 
 Movement is judged in the world, not in the salon. With `--shots FOLDER` a plan can film: `orbit YAW PITCH FAR HIGH` sets a camera that goes along beside her, `keys forward sprint` holds keys until the next `keys`, `spin DEGREES MS` turns her, `command …` runs a command of the game, and `reel NAME COUNT MS` keeps pictures in a row. `wear` takes a whole look as JSON. For real gliding she has to be in survival, wear elytra and jump while she falls. In creative she only flies.
+
+## The first look at an outfit, since 3.4
+
+The game stopped for a moment when an outfit was seen for the first time after a start. Measure this with a new process each time (`stress.py`, step `first next 600`). A second round in the same game shows nothing. Give the run four processors (`-XX:ActiveProcessorCount=4`) to see what a smaller computer would do, and never compare runs beside busy programs. What the pauses were made of:
+
+* **Java threw its own work away.** It compiled the pose of a garment for the few kinds of cloth it had met, then a new kind came. `Rehearsal` poses a handful of made-up pieces of every kind on its own thread at the title screen. It loads no outfit and leaves the graphics card alone. `-Dfinest_fashion.unrehearsed=true` turns it off for a comparison. A new branch in `Dress` or `Sway` belongs into the rehearsal too.
+* **Work in the frame that belongs before it.** Everything a mesh needs is made with the loading. A frame only draws.
+* **Reading back from the card** (`Portraits.fetch`) waits a few frames. An immediate read stops everything until the card is done.
+* **Threads with the lowest priority** hold everybody up when the computer is busy: Java can only pause all threads together, so one that gets no turn keeps the game waiting. The helpers run at normal priority (`Hands.CALM`), and there are few of them.

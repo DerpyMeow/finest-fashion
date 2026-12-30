@@ -3,7 +3,7 @@
  "name": "Grand Cascading Edge Ruffles",
  "type": "overskirt",
  "place": "overskirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "ruffles",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 27390,
-   "faces": 21864
+   "vertices": 51732,
+   "faces": 38963
   }
  ],
  "cloths": [
@@ -37,6 +37,17 @@
    "fabric": "s",
    "colors": [
     [0, "amber", "d96d2c", "fec64d"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-3-53_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "cd5284", "f19bbc"],
+    [101, "cloths_2", "d3732e", "f6b76e"],
+    [102, "cloths_3", "e17aa0", "f9bfd4"],
+    [103, "cloths_4", "e19b39", "fbd388"]
    ]
   }
  ]

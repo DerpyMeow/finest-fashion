@@ -3,7 +3,7 @@
  "name": "High Lace Collar with Emerald",
  "type": "collar",
  "place": "collar",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "collar",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 7225,
-   "faces": 5087
+   "vertices": 7233,
+   "faces": 5127
   }
  ],
  "cloths": [

@@ -3,7 +3,7 @@
  "name": "Feathered Rose Bodice",
  "type": "bodice",
  "place": "bodice",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "shoulders",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 25412,
-   "faces": 10822
+   "vertices": 43245,
+   "faces": 16570
   },
   {
    "name": "straps",
@@ -50,8 +50,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 4320,
-   "faces": 1756
+   "vertices": 2415,
+   "faces": 1171
   }
  ],
  "cloths": [

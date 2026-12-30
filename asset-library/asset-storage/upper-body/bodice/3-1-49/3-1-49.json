@@ -3,7 +3,7 @@
  "name": "Interlaced Teal Bodice",
  "type": "bodice",
  "place": "bodice",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "shoulders",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 28328,
-   "faces": 17608
+   "vertices": 27733,
+   "faces": 17613
   }
  ],
  "cloths": [

@@ -3,7 +3,7 @@
  "name": "Garnet Brow Band",
  "type": "hats",
  "place": "headwear",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "headband",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 3925,
-   "faces": 2254
+   "vertices": 5399,
+   "faces": 3225
   }
  ],
  "cloths": [

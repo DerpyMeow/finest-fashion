@@ -1,0 +1,45 @@
+{
+ "id": "5-3-41-2",
+ "name": "Grand Feathered Rows with Crystal Scrolls",
+ "type": "overskirt",
+ "place": "overskirt",
+ "panels": [
+  {
+   "name": "fringe",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 59496,
+   "faces": 15780
+  }
+ ],
+ "cloths": [
+  {
+   "name": "plume",
+   "file": "5-3-41-2_plume.png",
+   "fabric": "s",
+   "colors": [
+    [0, "plume", "e7bbc9", "f8dde5"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-41-2_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "b9bcc6", "eaedf6"],
+    [101, "trims_2", "d4dce8", "ffffff"],
+    [102, "trims_3", "d4dce8", "ffffff"],
+    [103, "trims_4", "d4dce8", "ffffff"]
+   ]
+  }
+ ]
+}

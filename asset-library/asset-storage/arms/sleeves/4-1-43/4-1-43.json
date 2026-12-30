@@ -3,7 +3,7 @@
  "name": "Floating Tulle Sleeves",
  "type": "sleeves",
  "place": "sleeves",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "left_sleeve",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 2482,
-   "faces": 2304
+   "vertices": 3160,
+   "faces": 2752
   },
   {
    "name": "left_sleeve_2",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 2913,
-   "faces": 2125
+   "vertices": 4878,
+   "faces": 3441
   },
   {
    "name": "right_sleeve",
@@ -50,8 +50,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 2482,
-   "faces": 2304
+   "vertices": 3160,
+   "faces": 2752
   },
   {
    "name": "right_sleeve_2",
@@ -66,8 +66,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 2913,
-   "faces": 2125
+   "vertices": 4878,
+   "faces": 3441
   },
   {
    "name": "left_hanging",
@@ -98,8 +98,8 @@
     "start": 4.599999905,
     "end": 20.200000763
    },
-   "vertices": 438,
-   "faces": 360
+   "vertices": 3905,
+   "faces": 2913
   },
   {
    "name": "right_hanging",
@@ -130,8 +130,8 @@
     "start": 4.599999905,
     "end": 20.200000763
    },
-   "vertices": 438,
-   "faces": 360
+   "vertices": 3905,
+   "faces": 2913
   }
  ],
  "cloths": [

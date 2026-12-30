@@ -3,7 +3,7 @@
  "name": "Ruff of Lace Petals",
  "type": "collar",
  "place": "collar",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "collar",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 11272,
-   "faces": 9096
+   "vertices": 15445,
+   "faces": 11904
   }
  ],
  "cloths": [
@@ -47,7 +47,7 @@
     [100, "cloths_1", "e3dbca", "fefcf2"],
     [101, "cloths_2", "e7deca", "fffcf0"],
     [102, "cloths_3", "1f181c", "53464b"],
-    [103, "cloths_4", "1f181c", "53464b"]
+    [103, "cloths_4", "584750", "9c8890"]
    ]
   },
   {

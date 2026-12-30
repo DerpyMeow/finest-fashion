@@ -23,10 +23,15 @@ def overskirt(grand=0):
     p=layers(grand).s['robe'];yield from truesize(G.lined(p,'crinkle','ink',base=.52,up=((.08,.35),(.2,.7)),grand=grand),p,'crinkle',8.,.45)
     for e in(0,1):
         q,m=across(p,.16,2,.02,e,0);yield cord_(q[0]+m[0]*.02,'gold',.050,5);c,o=edgeline(p,away(p),.62,e);c=c+o*.03;d=unit(np.gradient(c,axis=0));t=np.linspace(.05,.965,11);k=np.linspace(0,1,len(c))
-        yield from merged(x for z in t for x in cluster(np.array([np.interp(z,k,c[:,i]) for i in range(3)]),np.array([np.interp(z,k,unit(np.cross(d,o))[:,i]) for i in range(3)])*(1 if e==0 else -1),unit(np.array([np.interp(z,k,o[:,i]) for i in range(3)])),.40,s=1))
+        yield from strung(c+np.cross(o,d)*(.36*(1 if e==0 else -1)),.075,'pearl',2.3,4);yield from merged(x for z in t for x in cluster(np.array([np.interp(z,k,c[:,i]) for i in range(3)]),np.array([np.interp(z,k,unit(np.cross(d,o))[:,i]) for i in range(3)])*(1 if e==0 else -1),unit(np.array([np.interp(z,k,o[:,i]) for i in range(3)])),.40,s=1))
+    # Tone in tone: a running vine in dull gold and jet above the hem, and sprays that climb the folds behind.
+    q,m=along_hem(p,2.3,5,.08,.02,.55);yield from rinceau(Patch(q[:,3:-3],m[:,3:-3]),'gold','inkleaf',('pearl','flower'),5.0,.050,seed=2,petal='inkleaf',ends=(1.5,1.5));h,m=along_hem(p,.30,2,.06);yield from gimp(h[1,1:-1],m[1,1:-1],'gold',.12,.95,.034,'pearl');h,m=along_hem(p,.30,2,.06,rise=2.95);yield cord_(h[0,1:-1]+m[0,1:-1]*.02,'gold',.035,3)
+    c=Cover(G,grand).add(p);on=lambda a,b,h:c.on(a,b,h,3)
+    for i,(d,y,l) in enumerate(((180,20.2,5.2),(150,19.9,4.6),(210,19.9,4.6),(118,19.8,4.),(242,19.8,4.))):yield from spray(on,d,y,-pi/2,l,.25*(-1)**i if d!=180 else 0,'gold','inkleaf','pearlsilk','gold',.62,seed=20+i,r=.040,n=7)
 def bodice():
     """Close and long-waisted. Two rows of pearl clasps run down to the point."""
-    yield from stays(neck,'ink',1.35,'gold');yield from boning(neck,'ink',r=.034);yield from laced(neck,'gold')
+    yield from stays(neck,'ink',1.35,'gold');yield from boning(neck,'ink',r=.034);yield from laced(neck,'gold',placket='gold')
+    for s in(-1,1):yield from spray(onb,s*46,9.1,-pi/2,5.0,-s*.12,'gold','inkleaf','pearlsilk','gold',.40,seed=3+s,r=.030,off=.17);yield from spray(onb,180-s*44,9.1,-pi/2,5.4,s*.5,'gold','inkleaf','pearlsilk','gold',.42,seed=8+s,r=.030,off=.17)
     for s in(-1,1):
         for i,h in enumerate(np.linspace(3.35,9.6,7)):
             t=s*np.interp(h,[3.,9.7],[.052,.012]);c=onbod(t,h,.20);o=unit(onbod(t,h,1.)-c);yield from cluster(c,[s,0,0],o,.36,s=1)
@@ -36,8 +41,17 @@ def collar():
     def row(N,a,k1,wide,bow,k0=.05,grow=1.):
         for i,t in enumerate(np.linspace(a,1-a,N)):
             r=rise(t,k0);e=rise(t,k1*(1+.03*(i%2)));d=unit(rise(t+.01,k1)-rise(t-.01,k1));e=r+(e-r)*grow;o=unit(np.cross(d,e-r));o=o*(1 if o@(e*[1,0,1])>0 else -1);yield from petal(r,e+o*.10*(i%2),o,d,wide*(1+.12*bell(t-.5,.3)),'petal',bow,.32)
-    yield from merged(row(21,.140,1.,2.45,.75,grow=1.38));yield from merged(row(18,.125,.86,2.15,.95,grow=1.12))
+    yield from merged(row(21,.140,1.,2.45,.75,grow=1.38));yield from merged(row(18,.125,.86,2.15,.95,grow=1.12));yield from rims(21,.140,1.,2.45,.75,1.38);yield from rims(18,.125,.86,2.15,.95,1.12)
     a=np.linspace(-.415,.415,121)[None];k=np.linspace(0,1,8)[:,None];z=.5+a;w=np.linspace(0,15,121)[None]%1;p=onbody(z,.60+(1.15+.42*(1-(2*w-1)**2)**.6)*k,.22+.50*k**1.3+.03*cos(TAU*15*(a/.83))*k);n=away(p);yield lit(p,'silk',.74-.10*k,n=n);yield lit(p-n*.05,'silk',.45,n=-n);yield from trim_(p[2:]+n[2:]*.03,'edge',2.4,n[2:]);yield cord_(p[-1],'gold',.030,4);yield cord_(p[0]+n[0]*.03,'silk',.09,6)
+def rims(N,a,k1,wide,bow,grow):
+    """A corded edge with small picots round the upper half of each lace petal, and a pearl on its tip."""
+    out=[]
+    for i,t in enumerate(np.linspace(a,1-a,N)):
+        r=rise(t,.05);e=rise(t,k1*(1+.03*(i%2)));d=unit(rise(t+.01,k1)-rise(t-.01,k1));e=r+(e-r)*grow;o=unit(np.cross(d,e-r));o=o*(1 if o@(e*[1,0,1])>0 else -1);tip=e+o*.10*(i%2);w=wide*(1+.12*bell(t-.5,.3))
+        for z in(-1,1):
+            k=np.linspace(.40,1.,9);y=k;h=np.where(y>.66,np.sqrt(np.clip(1-((y-.66)/.345)**2,0,1))*.94,.43+.51*ease(y/.66));q=r+(tip-r)*y[:,None]+o*(bow*sin(pi*y)+.32*h*h*(.3+.7*y))[:,None]+d*(z*h*w*.5)[:,None];out.append(('silk',tube(q+o*.02,.032,3)))
+        out.append(('pearl',orb(tip+(tip-r)*.012+o*.03,[.075]*3,6,4)))
+    yield from merged(out)
 def necklace():
     """Pearls close to the throat, a double rope that falls to the waist, and a red heart."""
     t=np.linspace(0,1,81);yield from pearlstring(onbody(t,.28+.18*cos(TAU*t),.16),.165,'pearl',2.02,True)
@@ -67,10 +81,10 @@ def headdress():
     az=np.linspace(-pi,pi,97)[None];k=np.linspace(.02,1,17)[:,None];p=capat(brim(az)*k,az,.72+.13*sin(9*az+6*k)*sin(11*k)+.10*sin(23*az)*k);n=away(p);n=normals(p,False);n=n*np.sign((n*(p-[0,-4.2,.4])).sum());yield lit(p,'silk',.60+.22*sin(9*az+6*k)*sin(11*k),n=n)
     for i,(f,h,c) in enumerate(((1.0,.95,26),(.82,.85,22),(.62,.80,17),(.42,.70,12))):
         a=np.linspace(-pi,pi,c*8+1)[None];v=np.linspace(0,1,5)[:,None];w=pleat(c*a+.8*sin(3*a+i));q=capat(brim(a)*f+(.10+.05*w)*(v-.35)*(1 if i==0 else .9),a+.035*w*v,.78+h*v**.8*(1+.18*w)-.0);m=normals(q,False);m=m*np.sign((m@AF).sum()+1e-9)
-        yield 'silk',piece(q,m,.5,np.clip(.40+.42*v+.22*w*v,.05,.96));yield 'silk',piece(q-m*.04,-m,.5,np.clip(.62-.2*w*v,.05,.96));yield 'gold',uv(tube(q[-1],.028,3),None,(.5,.9))
+        yield from (picots(q[-1],unit(q[-1]-q[-2]),'gold',.19,.42,.020) if i<2 else ());yield 'silk',piece(q,m,.5,np.clip(.40+.42*v+.22*w*v,.05,.96));yield 'silk',piece(q-m*.04,-m,.5,np.clip(.62-.2*w*v,.05,.96));yield 'gold',uv(tube(q[-1],.028,3),None,(.5,.9))
     rng=np.random.default_rng(4);G_=[]
     for i,(f,c) in enumerate(((.91,15),(.72,12),(.52,8))):
-        for j in range(c):a=-pi*.78+pi*1.56*(j+.5*(i%2)+.25)/c;q=capat(brim(a)*f,a,1.12);o=unit(q-[0,-4.2,.4]);G_+=[('gold',orb(q,[.19,.19,.19],7,5)),(('ruby','sapphire','pearl')[(i+j)%3],orb(q+o*.12,[.14,.14,.14],7,5,True))]
+        for j in range(c):a=-pi*.78+pi*1.56*(j+.5*(i%2)+.25)/c;q=capat(brim(a)*f,a,1.12);o=unit(q-[0,-4.2,.4]);G_+=[*jewel(q,o,.17,'gold',('ruby','sapphire','pearl')[(i+j)%3])]
     yield from merged(G_);P=[]
     for i,a in enumerate(np.linspace(-1.55,1.55,7)):
         q=capat(brim(a)*.72,a,1.0);o=unit(q-[0,-4.6,.2]);l=2.5+.35*(i%2);P+=[('gold',tube(q+o*np.linspace(0,l*.55,4)[:,None],.045,5)),(('ruby','sapphire')[i%2],orb(q+o*.62*l,[.17]*3,7,5,True)),('pearl',grid(teardrop(q+o*.68*l,o,1.05,.21),True))]
@@ -78,4 +92,4 @@ def headdress():
 def earrings():
     for s in(-1,1):c=np.array([s*4.42,-1.75,-1.95]);yield 'gold',orb(c,[.10,.13,.13],7,5);yield 'pearl',grid(teardrop(c+[s*.04,.15,0],np.array([0,1.,0]),.85,.17),True)
 parts=dict(skin=bare_skin,under=under,skirt=skirt,overskirt=overskirt,bodice=bodice,collar=collar,necklace=necklace,cap=cap_,sleeve=sleeve,hanging=hanging,headdress=headdress,earrings=earrings)
-parts=shared(parts,dict(silk=('cloths',0),ivory=('cloths',1),ink=('cloths',2),gold=("trims",0),metal=("trims",0),pearl=('trims',1),ruby=('trims',2),sapphire=('trims',3)))
+parts=shared(parts,dict(silk=('cloths',0),ivory=('cloths',1),ink=('cloths',2),inkleaf=('cloths',3),pearlsilk=('cloths',0),gold=("trims",0),metal=("trims",0),pearl=('trims',1),ruby=('trims',2),sapphire=('trims',3)))

@@ -34,6 +34,39 @@
    "deep": "#8a641f",
    "lit": "#eed394"
   },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#f2ecdf",
+     "deep": "#b8ab92",
+     "lit": "#fffef8",
+     "shadow": "#877b64"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#dfae43",
+     "deep": "#97691c",
+     "lit": "#fae09a",
+     "shadow": "#6a4711"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#2447a3",
+     "deep": "#122868",
+     "lit": "#7795df",
+     "shadow": "#0b1a47"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#182f78",
+     "deep": "#0b1740",
+     "lit": "#4662b0",
+     "shadow": "#070f2b"
+    }
+   ]
+  },
   "silks": {
    "kind": "at_sheet_vine",
    "cells": [
@@ -96,6 +129,7 @@
  },
  "profiles": {},
  "surfaces": {
+  "cloths": "satin",
   "velvet": "velvet"
  }
 }

@@ -1,0 +1,48 @@
+{
+ "id": "2-1-34-2",
+ "name": "Rolled Red Felt Hat",
+ "type": "hats",
+ "place": "headwear",
+ "panels": [
+  {
+   "name": "hat",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5280,
+   "faces": 3515
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "2-1-34-2_cloths.png",
+   "fabric": ".",
+   "colors": [
+    [100, "cloths_1", "e4e1da", "fffdf8"],
+    [101, "cloths_2", "1b1a1d", "46454b"],
+    [102, "cloths_3", "252327", "48454b"],
+    [103, "cloths_4", "a9222a", "db5659"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-34-2_trims.png",
+   "fabric": "msss",
+   "colors": [
+    [100, "trims_1", "c8a24c", "f6cf6e"],
+    [101, "trims_2", "18171b", "616069"],
+    [102, "trims_3", "19181c", "65636c"],
+    [103, "trims_4", "19181c", "65636c"]
+   ]
+  }
+ ]
+}

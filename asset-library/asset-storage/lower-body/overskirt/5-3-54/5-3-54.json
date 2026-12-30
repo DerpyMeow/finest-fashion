@@ -3,7 +3,7 @@
  "name": "Gilded Arcade Overskirt",
  "type": "overskirt",
  "place": "overskirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "robe",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 10281,
-   "faces": 7671
+   "vertices": 26432,
+   "faces": 18574
   },
   {
    "name": "arcade",
@@ -34,8 +34,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 23047,
-   "faces": 17416
+   "vertices": 39707,
+   "faces": 24111
   },
   {
    "name": "chains",
@@ -50,7 +50,7 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 7762,
+   "vertices": 8406,
    "faces": 6363
   },
   {
@@ -109,7 +109,7 @@
     [100, "trims_1", "bf9a55", "f0c679"],
     [101, "trims_2", "b9bccb", "e9ecf6"],
     [102, "trims_3", "dbe0f2", "ffffff"],
-    [103, "trims_4", "dae0f1", "ffffff"]
+    [103, "trims_4", "576abb", "cbd3f4"]
    ]
   }
  ]

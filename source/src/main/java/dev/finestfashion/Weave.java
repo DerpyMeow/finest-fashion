@@ -82,6 +82,8 @@ final class Weave {
         if(hangs(s))return;synchronized(ahead){if(ahead.containsKey(s))return;}
         try{Ready r=read(s,Minecraft.m_91087_().m_91098_());synchronized(ahead){ahead.put(s,r);}}catch(IOException|RuntimeException e){/* It is read again, and any trouble told, when it is hung. */}
     }
+    /** Whether there is room for pictures that nobody has asked for yet. */
+    static boolean roomy(){long all=0;for(var s:hung)all+=s.room;return all<(long)ROOM*3/4<<20;}
     static boolean prepared(Atelier.Sheet s){if(hangs(s))return true;synchronized(ahead){return ahead.containsKey(s);}}
     private static Ready read(Atelier.Sheet s,ResourceManager from)throws IOException{
         try(InputStream in=from.m_215595_(s.image);NativeImage image=NativeImage.m_85058_(in)){

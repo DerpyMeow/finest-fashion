@@ -3,7 +3,7 @@
  "name": "Fans of Dusk Tulle",
  "type": "flourish",
  "place": "flourish",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "tulle",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 21663,
-   "faces": 16566
+   "vertices": 20844,
+   "faces": 16467
   }
  ],
  "cloths": [
@@ -53,7 +53,7 @@
     [100, "trims_1", "bf9a55", "f0c679"],
     [101, "trims_2", "b9bccb", "e9ecf6"],
     [102, "trims_3", "dbe0f2", "ffffff"],
-    [103, "trims_4", "dae0f1", "ffffff"]
+    [103, "trims_4", "576abb", "cbd3f4"]
    ]
   }
  ]

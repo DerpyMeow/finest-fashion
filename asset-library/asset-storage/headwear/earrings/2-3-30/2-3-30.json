@@ -3,7 +3,7 @@
  "name": "Polished Gold Hoops",
  "type": "earrings",
  "place": "earrings",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "earrings",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 266,
-   "faces": 216
+   "vertices": 1120,
+   "faces": 840
   }
  ],
  "cloths": [

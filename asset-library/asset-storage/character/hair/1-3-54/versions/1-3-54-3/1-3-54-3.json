@@ -1,0 +1,50 @@
+{
+ "id": "1-3-54-3",
+ "name": "Slicked-Back Long Hair",
+ "type": "hair",
+ "place": "hair",
+ "panels": [
+  {
+   "name": "crown",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 10615,
+   "faces": 8692
+  },
+  {
+   "name": "lengths",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -3.799999952,
+    "end": 11.5
+   },
+   "vertices": 9573,
+   "faces": 7949
+  }
+ ],
+ "cloths": [
+  {
+   "name": "hair",
+   "file": "1-3-54-3_hair.png",
+   "fabric": "h",
+   "colors": [
+    [0, "hair", "1c1a20", "37353d"]
+   ]
+  }
+ ]
+}

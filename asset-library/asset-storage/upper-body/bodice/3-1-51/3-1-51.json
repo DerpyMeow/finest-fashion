@@ -3,7 +3,7 @@
  "name": "Black Velvet Bodice with Gold Leaves",
  "type": "bodice",
  "place": "bodice",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "shoulders",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 6866,
-   "faces": 4596
+   "vertices": 10334,
+   "faces": 6933
   }
  ],
  "cloths": [
@@ -56,6 +56,28 @@
    ]
   },
   {
+   "name": "cloths",
+   "file": "3-1-51_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "15121a", "464051"],
+    [101, "cloths_2", "1e1921", "574e5d"],
+    [102, "cloths_3", "262239", "68638c"],
+    [103, "cloths_4", "454c7c", "8790c4"]
+   ]
+  },
+  {
+   "name": "silks",
+   "file": "3-1-51_silks.png",
+   "fabric": "s",
+   "colors": [
+    [100, "silks_1", "a999bc", "e7dcf1"],
+    [101, "silks_2", "706584", "b3a7c5"],
+    [102, "silks_3", "9eaad7", "e6ecfd"],
+    [103, "silks_4", "656fb1", "afb9ed"]
+   ]
+  },
+  {
    "name": "trims",
    "file": "3-1-51_trims.png",
    "fabric": "mmgg",
@@ -63,7 +85,7 @@
     [100, "trims_1", "bf9a55", "f0c679"],
     [101, "trims_2", "b9bccb", "e9ecf6"],
     [102, "trims_3", "dbe0f2", "ffffff"],
-    [103, "trims_4", "dae0f1", "ffffff"]
+    [103, "trims_4", "576abb", "cbd3f4"]
    ]
   }
  ]

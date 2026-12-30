@@ -3,7 +3,7 @@
  "name": "Sapphire Cascade Necklace",
  "type": "necklace",
  "place": "necklace",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "necklace",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 20482,
-   "faces": 7700
+   "vertices": 10838,
+   "faces": 4776
   }
  ],
  "cloths": [

@@ -32,4 +32,11 @@ For color, use deeper roots and narrow directional highlights aligned with the s
 * The crest of a high tail opens where it bends over (`tail(..., crest=)`). Closed, it stands up like an ear.
 * The lengths bend over a span. For short hair it begins at y -3.8 and ends no higher than y 3.2, or there is a fold at the jaw.
 
+In 3.4.0 all fifty were made once more with a second depth of detail, so that they do not look plain beside the outfits. Cut, parting, length and color stayed:
+
+* `parted`: over a broad lock run one to three narrower ones, half sunk into it. Each begins and ends somewhere else and strays a little. This gives combed hair its strands without a uniform grid. More sides on the same lock add weight and no detail.
+* `spring` carries a second, thinner strand beside the first and loosens towards its end, `rope` and `plait` got a finer surface, `veil` a ragged hem.
+* `down` lays a few loose hairs before the ear. Use them where a style is put up, never on a blunt bob.
+* Weight: 1.05 million quads for all fifty instead of 0.79, 29,900 at most (the powdered pompadour).
+
 Look at each style from the front, the side, the back and close by, in the game, beside a hairstyle of an outfit. Fold and gap show close by, silhouette and gloss at walking distance.

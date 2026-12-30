@@ -3,7 +3,7 @@
  "name": "Silver Bead Armlets",
  "type": "sleeves",
  "place": "sleeves",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "left_beads",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 24920,
-   "faces": 6230
+   "vertices": 10039,
+   "faces": 6265
   },
   {
    "name": "right_beads",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 24920,
-   "faces": 6230
+   "vertices": 10039,
+   "faces": 6265
   }
  ],
  "cloths": [

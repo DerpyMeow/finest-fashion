@@ -3,12 +3,14 @@ loaderVersion="[47,)"
 license="The Unlicense"
 [[mods]]
 modId="finest_fashion"
-version="3.3.0"
+version="3.4.0"
 displayName="Finest Fashion"
+authors="DerpyMeow"
+logoFile="finest_fashion.png"
 description='''
-Twenty-two finely made gowns and winter coats for five characters, with moving cloth and hair, fans, muffs and jewelry.
+43 finely made outfits, from court gowns and winter coats to short tartan and tailored trousers, with moving cloth and hair, jewelry, fans, handbags and umbrellas.
 
-Press O for the dressing salon: combine pieces of all outfits, dye them, choose expressions and movements, and save your own looks. Armor is made to fit every gown. Craft a wooden mannequin to put a look on display.
+Press O for the dressing salon: combine pieces of all outfits, dye them, choose a face, a figure, an expression and a way to move, and save your own looks. Armor is made to fit every outfit. Craft a wooden mannequin to put a look on display.
 
 Purely cosmetic. Players on a server with the mod see each other's looks.
 '''

@@ -24,7 +24,7 @@
    "part": "blowout_hair",
    "bone": "hair",
    "motion": "loose",
-   "span": [-3.8, 9.1]
+   "span": [-3.8, 9.2]
   }
  ],
  "materials": {
@@ -32,7 +32,8 @@
    "kind": "tr_hair",
    "color": "#caa06a",
    "deep": "#80582a",
-   "lit": "#f7dfb4"
+   "lit": "#f7dfb4",
+   "rich": 0.6
   }
  },
  "profiles": {

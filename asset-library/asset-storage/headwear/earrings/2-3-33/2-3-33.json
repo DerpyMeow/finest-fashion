@@ -3,7 +3,7 @@
  "name": "Single Jet Lace Drop",
  "type": "earrings",
  "place": "earrings",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "earrings",
@@ -18,7 +18,7 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 1339,
+   "vertices": 1560,
    "faces": 564
   }
  ],

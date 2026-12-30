@@ -1,0 +1,96 @@
+{
+ "id": "3-1-43-2",
+ "name": "Evergreen Velvet Bodice with Jabot",
+ "type": "bodice",
+ "place": "bodice",
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 22887,
+   "faces": 17381
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-43-2_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "3-1-43-2_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "0f392b", "36735a"]
+   ]
+  },
+  {
+   "name": "edge",
+   "file": "3-1-43-2_edge.png",
+   "fabric": ".",
+   "colors": [
+    [0, "edge", "d7cdb7", "f8f4e6"]
+   ]
+  },
+  {
+   "name": "rose",
+   "file": "3-1-43-2_rose.png",
+   "fabric": ".",
+   "colors": [
+    [0, "rose", "abae8f", "fefdf9"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-43-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "123d2e", "3a7a61"],
+    [101, "cloths_2", "d1ba91", "f9ebcc"],
+    [102, "cloths_3", "e6ddc8", "fffcf1"],
+    [103, "cloths_4", "b1a99d", "e9e4da"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-43-2_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c9a557", "f6d37b"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "1c6648", "b3d1c5"],
+    [103, "trims_4", "1c6648", "b3d1c5"]
+   ]
+  }
+ ]
+}

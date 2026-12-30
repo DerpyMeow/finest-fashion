@@ -1,0 +1,64 @@
+{
+ "id": "4-1-45-2",
+ "name": "Teal Sleeves with Beaded Cuffs",
+ "type": "sleeves",
+ "place": "sleeves",
+ "panels": [
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3998,
+   "faces": 3292
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3998,
+   "faces": 3292
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "4-1-45-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "227267", "65b6a8"],
+    [101, "cloths_2", "a78346", "dfc082"],
+    [102, "cloths_3", "0c2623", "28544e"],
+    [103, "cloths_4", "0c2623", "28544e"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-45-2_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "trims_1", "c39a49", "f4c66b"],
+    [101, "trims_2", "bcbcc0", "ececf1"],
+    [102, "trims_3", "1e836d", "b4ded4"],
+    [103, "trims_4", "e3dccd", "fffffc"]
+   ]
+  }
+ ]
+}

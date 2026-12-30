@@ -26,10 +26,72 @@
    "deep": "#1c1412",
    "lit": "#7a5d4c",
    "shadow": "#120c0a"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#96704e",
+     "deep": "#553c28",
+     "lit": "#cfa67d",
+     "shadow": "#3a291d"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#191314",
+     "deep": "#0a0707",
+     "lit": "#4a3c3a",
+     "shadow": "#050303"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#d9a593",
+     "deep": "#a57a6a",
+     "lit": "#f5ddce",
+     "shadow": "#85604f"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#85734f",
+     "deep": "#4b3f29",
+     "lit": "#bfab7f",
+     "shadow": "#352c1c"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b8924c",
+     "deep": "#65502a",
+     "lit": "#f2c675"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#f3e2d3",
+     "deep": "#c39c8b",
+     "lit": "#fffaf2",
+     "shadow": "#96705f"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#f3ecdf",
+     "lit": "#ffffff"
+    }
+   ]
   }
  },
  "profiles": {},
  "surfaces": {
-  "taffeta": "satin"
+  "taffeta": "satin",
+  "cloths": "satin"
  }
 }

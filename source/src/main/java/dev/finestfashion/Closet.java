@@ -20,18 +20,20 @@ final class Closet {
     /** A world was entered or left. */
     static void rejoin(){
         if(wait>0)write();
-        wait=0;linked=ready=false;incoming=null;Avatar.others.clear();Avatar.self.wear(null);Avatar.self.look=null;Avatar.self.shown=null;
+        waiting=null;rest=calm=0;wait=0;linked=ready=false;incoming=null;Avatar.others.clear();Avatar.self.wear(null);Avatar.self.look=null;Avatar.self.shown=null;
         if(!read){read=true;Taste.load();}
         Salon.forget();Vitrine.clear();Composer.clear();Shade.clear();Dye.clear();Weave.clear();if(Minecraft.m_91087_().f_91074_==null)return;
         trunk=load();news.addAll(trunk.rested);
         // The file is changed once, here, with nothing but its own contents. In a world with the mod the trunk of the server replaces this one.
-        if(!trunk.rested.isEmpty()){trunk.rested.clear();if(kept)write();}
-        var line=Minecraft.m_91087_().m_91403_();
+        boolean fresh=trunk.renewed;if(!trunk.rested.isEmpty()){trunk.rested.clear();fresh=kept;}if(fresh)write();
+        Herald.enter();var line=Minecraft.m_91087_().m_91403_();
         linked=line!=null&&Mail.line!=null&&Mail.line.isRemotePresent(line.m_104910_());
         // Until the server answers, nothing is changed. Without the mod on the server the file is all there is.
         if(linked){Look l=trunk.look(trunk.worn);send(Mail.START,0,l==null?"":l.text());}else{ready=true;dress();told();}
     }
     static void tick(){
+        if(rest>0&&--rest==0&&waiting!=null){String s=waiting;waiting=null;worn(s);}
+        ahead();Portraits.fetch();
         Salon.idle();if(++sweep%100==0)Weave.sweep();
         if(wait>0&&--wait==0)write();
         for(var it=Avatar.others.entrySet().iterator();it.hasNext();){
@@ -40,14 +42,23 @@ final class Closet {
             if(p instanceof AbstractClientPlayer q&&e.getValue().dressed()){var a=e.getValue();a.with(()->Events.motion.tick(a.actor.of(q)));a.gait.tick(a);}
         }
     }
-    static void send(int kind,int number,String text){if(linked)Mail.line.sendToServer(new Mail.Up(kind,number,text));}
+    /** The look that others are still to see. Whoever holds a key down changes ten times a second, and only what she stops at matters. */
+    private static String waiting;private static int rest;private static final int PAUSE=5;
+    /** Tells the server what is worn: at once, but not more often than four times a second. The last choice always arrives. */
+    private static void worn(String text){if(rest>0){waiting=text;return;}rest=PAUSE;send(Mail.WEAR,0,text);}
+    /** Sends what still waits. Before anything else is said, and before the world is left. */
+    static void flush(){if(waiting==null)return;String s=waiting;waiting=null;rest=PAUSE;send(Mail.WEAR,0,s);}
+    static void send(int kind,int number,String text){if(kind!=Mail.GESTURE)flush();if(linked)Mail.line.sendToServer(new Mail.Up(kind,number,text));}
     static void receive(Mail.Down m){
         switch(m.kind()){
             case Mail.TRUNK->{
                 if(incoming==null)incoming=new StringBuilder();
                 if(incoming.length()<Trunk.TEXT)incoming.append(m.text());
                 if(m.number()>0)return;
-                Trunk t=Trunk.parse(incoming.toString());incoming=null;if(t!=null){trunk=t;ready=true;dress();told();}
+                Trunk t=Trunk.parse(incoming.toString());incoming=null;if(t!=null){
+                    // A server with an older version forgets which presets were known. Then the rotation on this computer counts, or it would start again with every visit.
+                    if(t.dated&&!trunk.dated)t.turn(trunk);
+                    trunk=t;ready=true;dress();told();}
             }
             case Mail.WORN->{
                 var me=Minecraft.m_91087_().f_91074_;if(me!=null&&m.who().equals(me.m_20148_()))return;
@@ -74,19 +85,33 @@ final class Closet {
     static void wear(Look l){
         if(l==null)trunk.worn="";
         else{if(l.custom())trunk.save(l);else trunk.adjust(l);trunk.worn=Trunk.key(l);}
-        dress();send(Mail.WEAR,0,l==null?"":l.text());dirty();
+        calm=0;dress();worn(l==null?"":l.text());dirty();
     }
     static boolean save(Look l){
         if(l.custom()){if(!trunk.save(l))return false;send(Mail.SAVE,0,l.text());}else{trunk.adjust(l);send(Mail.ADJUST,0,l.text());}
-        if(Trunk.key(l).equals(trunk.worn)){dress();send(Mail.WEAR,0,l.text());}
+        if(Trunk.key(l).equals(trunk.worn)){dress();worn(l.text());}
         dirty();return true;
     }
-    static void delete(String id){boolean on=trunk.worn.equals("my:"+id);trunk.delete(id);send(Mail.DELETE,0,id);if(on){dress();send(Mail.WEAR,0,"");}dirty();}
+    static void delete(String id){boolean on=trunk.worn.equals("my:"+id);trunk.delete(id);send(Mail.DELETE,0,id);if(on){dress();worn("");}dirty();}
     static void lists(){send(Mail.LISTS,0,trunk.lists());dirty();}
     static void gesture(int n){Avatar.self.gait.play(n);send(Mail.GESTURE,n,"");}
+    /** The way the keys were last used, and for how many ticks nothing was changed. */
+    private static int way=1,calm;
+    /** What a key would put on is made before it is pressed: the next outfit in the direction of the last press, then the one the other way. Never more than these two. */
+    private static void ahead(){
+        var me=Avatar.self;if(!ready||Minecraft.m_91087_().f_91074_==null)return;
+        if(me.look!=null&&!me.finished()){calm=0;return;}
+        if(!Composer.lift()||calm>30)return;
+        if(++calm!=6&&calm!=30)return;
+        Look l=neighbour(calm==6?way:-way);if(l!=null)Composer.ahead(l,!l.armor&&l.wood==0?Gear.NONE:me.gear);
+    }
+    private static Look neighbour(int step){
+        var list=trunk.rotation;int n=list.size(),i=list.indexOf(trunk.worn.isEmpty()?"none":trunk.worn);if(n==0)return null;
+        return trunk.look(list.get(i<0?(step>0?0:n-1):Math.floorMod(i+step,n)));
+    }
     /** The next or previous look of the rotation. */
     static void cycle(int step){
-        if(!ready)return;
+        if(!ready)return;way=step<0?-1:1;
         var list=trunk.rotation.stream().filter(k->k.equals("none")||trunk.has(k)).toList();var player=Minecraft.m_91087_().f_91074_;
         if(list.isEmpty()){if(player!=null)Notice.show(null,Component.m_237115_("finest_fashion.rotation.empty").getString(),"Rotation");return;}
         int i=list.indexOf(trunk.worn.isEmpty()?"none":trunk.worn);

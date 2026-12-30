@@ -3,7 +3,7 @@
  "name": "Grand Royal Velvet Robe in Gold Lace",
  "type": "overskirt",
  "place": "overskirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "overskirt",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 21238,
-   "faces": 17695
+   "vertices": 48821,
+   "faces": 34863
   }
  ],
  "cloths": [

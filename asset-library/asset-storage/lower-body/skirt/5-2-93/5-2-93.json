@@ -3,7 +3,7 @@
  "name": "Grand Blue Satin Skirt with a Sapphire Band",
  "type": "skirt",
  "place": "skirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "skirt",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 18037,
-   "faces": 13257
+   "vertices": 63619,
+   "faces": 24356
   }
  ],
  "cloths": [

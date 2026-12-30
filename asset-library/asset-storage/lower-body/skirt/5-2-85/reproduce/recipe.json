@@ -47,6 +47,32 @@
      "shadow": "#283349"
     }
    ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#b5bac6",
+     "deep": "#64666d",
+     "lit": "#eef4ff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dbe6f6",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dbe6f6",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#dbe6f6",
+     "lit": "#ffffff"
+    }
+   ]
   }
  },
  "profiles": {

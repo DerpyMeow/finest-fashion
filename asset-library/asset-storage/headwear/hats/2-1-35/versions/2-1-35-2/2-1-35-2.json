@@ -1,0 +1,48 @@
+{
+ "id": "2-1-35-2",
+ "name": "Puckered Cap with Pearl Pins",
+ "type": "hats",
+ "place": "headwear",
+ "panels": [
+  {
+   "name": "headdress",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 27736,
+   "faces": 18451
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "2-1-35-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "e3dbca", "fefcf2"],
+    [101, "cloths_2", "e7deca", "fffcf0"],
+    [102, "cloths_3", "1f181c", "53464b"],
+    [103, "cloths_4", "584750", "9c8890"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-35-2_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "bf9544", "f0c065"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "9c1f2a", "e7b4b8"],
+    [103, "trims_4", "2a4780", "b9c4dc"]
+   ]
+  }
+ ]
+}

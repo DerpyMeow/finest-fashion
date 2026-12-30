@@ -24,7 +24,7 @@
    "part": "twotwists_hair",
    "bone": "hair",
    "motion": "loose",
-   "span": [-3.8, 4.7]
+   "span": [-3.8, 4.6]
   }
  ],
  "materials": {
@@ -32,7 +32,8 @@
    "kind": "tr_hair",
    "color": "#e0b9a0",
    "deep": "#a1705a",
-   "lit": "#fff0e2"
+   "lit": "#fff0e2",
+   "rich": 0.6
   }
  },
  "profiles": {

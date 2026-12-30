@@ -3,7 +3,7 @@
  "name": "Brocade Jacket Bodice over Lace",
  "type": "bodice",
  "place": "bodice",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "shoulders",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 14322,
-   "faces": 10988
+   "vertices": 30232,
+   "faces": 20718
   }
  ],
  "cloths": [
@@ -77,11 +77,11 @@
   {
    "name": "trims",
    "file": "3-1-45_trims.png",
-   "fabric": "mggg",
+   "fabric": "mgmg",
    "colors": [
     [100, "trims_1", "a4a3ad", "d2d0dc"],
     [101, "trims_2", "19161d", "928e99"],
-    [102, "trims_3", "19161d", "928e99"],
+    [102, "trims_3", "c39b4a", "f5efe2"],
     [103, "trims_4", "19161d", "928e99"]
    ]
   }

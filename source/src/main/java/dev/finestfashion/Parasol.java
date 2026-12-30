@@ -106,28 +106,30 @@ final class Parasol {
     private record Cut(float hub,float wide,float deep,float tip,float[] low){}
     private static final Map<Part[],Cut> cuts=Collections.synchronizedMap(new WeakHashMap<>());
     private static Cut cut(Part[] parts){
-        return cuts.computeIfAbsent(parts,k->{
+        Cut known=cuts.get(parts);if(known!=null)return known;Part[] k=parts;{
             float tip=0,wide=0,rim=0,top=0;
             for(Part p:k){float[] v=p.mesh.v;for(int j=0;j<v.length;j+=8){float y=v[j+1]*16,r=(float)hypot(v[j],v[j+2])*16;if(p.limb==STICK)tip=min(tip,y);if(p.limb==OPEN){top=min(top,y);if(r>wide){wide=r;rim=y;}}}}
             float deep=max(.5f,rim-top);float[] low=new float[(int)wide+2];
             // Close to the stick are only the runner and its struts, which no head reaches.
             if(wide>3)for(Part p:k)if(p.limb==OPEN){float[] v=p.mesh.v;for(int j=0;j<v.length;j+=8){float r=(float)hypot(v[j],v[j+2])*16;if(r>=3)low[(int)r]=max(low[(int)r],v[j+1]*16-top-deep*(r/wide)*(r/wide));}}
             for(int j=0;j<3&&j<low.length;j++)low[j]=low.length>3?low[3]:0;
-            return new Cut(top,wide,deep,tip,low);
-        });
+            cuts.put(parts,known=new Cut(top,wide,deep,tip,low));return known;
+        }
     }
     /** The outermost points of hair, hat and shoulders. */
     private record Crown(float[] head,float[] body){}
-    private static final Map<Object,Crown> crowns=new WeakHashMap<>();
-    private static synchronized Crown crown(Wardrobe w){
-        if(w==null)return BARE;Crown k=crowns.get(w.parts);if(k!=null)return k;
+    private static final Map<Object,Crown> crowns=Collections.synchronizedMap(new WeakHashMap<>());
+    private static Crown crown(Wardrobe w){
+        if(w==null)return BARE;Object key=w.pattern();Crown k=crowns.get(key);if(k!=null)return k;
         var head=new Hull();var body=new Hull();head.box(4.35f,-8.9f,-.2f,-3.9f,4.1f);
         for(Part p:w.parts){
             if(p.alpha||!p.visible(w.flags))continue;boolean h=p.slot==1||p.slot==6||p.slot==7,s=p.slot==2||p.slot==9||p.slot>=13&&p.slot<=15;if(!h&&!s)continue;float[] v=p.mesh.v;
             for(int j=0;j<v.length;j+=8){float y=v[j+1]*16;if(h&&y<.5f)head.take(v[j]*16,y,v[j+2]*16);else if(s&&y<2.2f)body.take(v[j]*16,y,v[j+2]*16);}
         }
-        crowns.put(w.parts,k=new Crown(solid(head.points()),body.points()));return k;
+        crowns.put(key,k=new Crown(solid(head.points()),body.points()));return k;
     }
+    /** Measures everything beside the game, before it is carried. */
+    static void measure(Wardrobe w){crown(w);cut(w.parasol);}
     /** Points that lie furthest out, one for each of many directions. */
     private static final class Hull {
         private static final int N=96;private static final float[] TO=new float[N*3];

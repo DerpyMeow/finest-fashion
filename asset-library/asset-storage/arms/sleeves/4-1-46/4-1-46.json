@@ -3,7 +3,7 @@
  "name": "Buttoned Velvet Sleeves with Tulle Falls",
  "type": "sleeves",
  "place": "sleeves",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "left_sleeve",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 3917,
-   "faces": 3231
+   "vertices": 6305,
+   "faces": 4540
   },
   {
    "name": "right_sleeve",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 3917,
-   "faces": 3231
+   "vertices": 6305,
+   "faces": 4540
   }
  ],
  "cloths": [
@@ -66,7 +66,7 @@
     [100, "trims_1", "bf9a55", "f0c679"],
     [101, "trims_2", "b9bccb", "e9ecf6"],
     [102, "trims_3", "dbe0f2", "ffffff"],
-    [103, "trims_4", "dae0f1", "ffffff"]
+    [103, "trims_4", "576abb", "cbd3f4"]
    ]
   }
  ]

@@ -3,7 +3,7 @@
  "name": "Great Gold Satin Waist Bow",
  "type": "bow",
  "place": "bow",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "sash",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 2896,
-   "faces": 2336
+   "vertices": 7080,
+   "faces": 4986
   }
  ],
  "cloths": [

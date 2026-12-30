@@ -3,7 +3,7 @@
  "name": "Black Taffeta Rosettes",
  "type": "sleeves",
  "place": "sleeves",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "left_rosettes",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 2478,
-   "faces": 1872
+   "vertices": 10390,
+   "faces": 6576
   },
   {
    "name": "right_rosettes",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 2478,
-   "faces": 1872
+   "vertices": 10390,
+   "faces": 6576
   }
  ],
  "cloths": [
@@ -48,6 +48,17 @@
     [101, "cloths_2", "211c26", "52485a"],
     [102, "cloths_3", "a98a77", "dabdaa"],
     [103, "cloths_4", "393037", "80707b"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-36_trims.png",
+   "fabric": "gmss",
+   "colors": [
+    [100, "trims_1", "16131a", "91899b"],
+    [101, "trims_2", "a9a6b0", "d7d4df"],
+    [102, "trims_3", "18141b", "48404f"],
+    [103, "trims_4", "18141b", "48404f"]
    ]
   }
  ]

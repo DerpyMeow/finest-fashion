@@ -3,7 +3,7 @@
  "name": "Evergreen Velvet Bodice with Jabot",
  "type": "bodice",
  "place": "bodice",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "shoulders",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 11399,
-   "faces": 8285
+   "vertices": 22887,
+   "faces": 17381
   }
  ],
  "cloths": [
@@ -61,6 +61,14 @@
    "fabric": ".",
    "colors": [
     [0, "edge", "d7cdb7", "f8f4e6"]
+   ]
+  },
+  {
+   "name": "rose",
+   "file": "3-1-43_rose.png",
+   "fabric": ".",
+   "colors": [
+    [0, "rose", "abae8f", "fefdf9"]
    ]
   },
   {

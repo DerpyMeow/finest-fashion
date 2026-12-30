@@ -1,0 +1,56 @@
+{
+ "id": "5-3-33-2",
+ "name": "Grand Open Robe with Pearl Clasps",
+ "type": "overskirt",
+ "place": "overskirt",
+ "panels": [
+  {
+   "name": "overskirt",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 39592,
+   "faces": 27692
+  }
+ ],
+ "cloths": [
+  {
+   "name": "crinkle",
+   "file": "5-3-33-2_crinkle.png",
+   "fabric": "s",
+   "colors": [
+    [0, "crinkle", "2a2126", "42373d"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-3-33-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "e3dbca", "fefcf2"],
+    [101, "cloths_2", "e7deca", "fffcf0"],
+    [102, "cloths_3", "1f181c", "53464b"],
+    [103, "cloths_4", "584750", "9c8890"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-33-2_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "bf9544", "f0c065"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "9c1f2a", "e7b4b8"],
+    [103, "trims_4", "2a4780", "b9c4dc"]
+   ]
+  }
+ ]
+}

@@ -53,26 +53,35 @@ public class KneeCheck extends GaitCheck {
    if((p.swim||p.glide||skirt[i]<0)&&leg[i]<Math.min(skirt[i],body[i])-.03f&&skirt[i]-leg[i]<3){to[0]++;to[2]+=x;to[3]+=y;}if(body[i]<skirt[i]-.03f&&skirt[i]-body[i]<3){to[1]++;to[4]+=x;to[5]+=y;}}
   for(int k=0;k<2;k++)if(to[k]>0){to[2+2*k]=(to[2+2*k]/to[k]-W/2f)*CELL;to[3+2*k]=to[3+2*k]/to[k]*CELL/.75+3;to[k]*=CELL*CELL/.75;}return to;
  }
+ /** The size of the face a point belongs to, in square pixels. Cloth is counted by its area: a row of stitches has many points and hardly any cloth. */
+ static double area(float[] m,int f){
+  if(f+32>m.length)return 0;double[] a=new double[3],b=new double[3];for(int i=0;i<3;i++){a[i]=(m[f+16+i]-m[f+i])*16;b[i]=(m[f+24+i]-m[f+8+i])*16;}
+  return Math.hypot(Math.hypot(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2]),a[0]*b[1]-a[1]*b[0])/2;
+ }
  /**
   * Where the gown of somebody seated goes, tried directly at every point of the cloth: a step round the skirt, one down and one outwards must lead
   * round, down and outwards in the result as well. Where they don't, layers have changed places or a strip lies folded over. Share in percent.
   */
+ /** How far a point lies outside the innermost line of the gown, with the train unrolled. */
+ void tell(double w,double y,double r,double z){float[] to=new float[3];var g=Gait.Shape.of(Avatar.at);g.unroll((float)(r*Math.sin(w)),(float)y,(float)z,(float)r,to);System.out.printf("  unrolled y %.2f r %.2f, innermost %.2f",to[0],to[1],g.hug((float)(z/r),to[0]));}
  double turned(){
   try{
    var go=Dress.class.getDeclaredMethod("drape",float.class,float.class,float.class);go.setAccessible(true);var out=new java.lang.reflect.Field[3];for(int i=0;i<3;i++){out[i]=Dress.class.getDeclaredField(new String[]{"fx","fy","fz"}[i]);out[i].setAccessible(true);}
-   int bad=0,all=0;double[][] q=new double[4][3];Loom l=Avatar.at.loom;int[] at=new int[36];
+   double bad=0,all=0;double[][] q=new double[4][3];Loom l=Avatar.at.loom;double[] at=new double[36];
    for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null||c.slot!=5&&c.slot!=8&&(c.slot<13||c.slot>15))continue;float[] m=c.mesh.v;
-    for(int j=0;j<m.length;j+=8*7){double x=m[j]*16,y=m[j+1]*16,z=m[j+2]*16,r=Math.hypot(x,z),w=Math.atan2(x,-z);if(y<12.5||r<3)continue;
+    int each=m.length<8*30000?8:56;for(int j=0;j<m.length;j+=each){double x=m[j]*16,y=m[j+1]*16,z=m[j+2]*16,r=Math.hypot(x,z),w=Math.atan2(x,-z);if(y<12.5||r<3)continue;double e=area(m,j/32*32)*each/8;
      for(int k=0;k<4;k++){double t=w+(k==1?.2/r:0),h=y+(k==2?.2:0),g=r+(k==3?.2:0);go.invoke(d,(float)(g*Math.sin(t)),(float)h,(float)(-g*Math.cos(t)));for(int i=0;i<3;i++)q[k][i]=out[i].getFloat(d);}
      double[] u=new double[3],v=new double[3],n=new double[3];for(int i=0;i<3;i++){u[i]=q[1][i]-q[0][i];v[i]=q[2][i]-q[0][i];n[i]=q[3][i]-q[0][i];}
-     double det=n[0]*(u[1]*v[2]-u[2]*v[1])+n[1]*(u[2]*v[0]-u[0]*v[2])+n[2]*(u[0]*v[1]-u[1]*v[0]);all++;if(det*SENSE<-1e-6){bad++;at[((int)Math.floor(w*6/Math.PI)+12)%12*3+(y<15?0:y<19?1:2)]++;}
+     double det=n[0]*(u[1]*v[2]-u[2]*v[1])+n[1]*(u[2]*v[0]-u[0]*v[2])+n[2]*(u[0]*v[1]-u[1]*v[0]);all+=e;if(det*SENSE<-1e-6){if(points)tell(w,y,r,z);if(points)System.out.printf("  %s way %.0f y %.2f r %.2f z %.2f area %.2f to %.2f %.2f %.2f  round %.2f %.2f %.2f down %.2f %.2f %.2f out %.2f %.2f %.2f%n",c.slot+"",Math.toDegrees(w),y,r,z,e,q[0][0],q[0][1],q[0][2],u[0]*5,u[1]*5,u[2]*5,v[0]*5,v[1]*5,v[2]*5,n[0]*5,n[1]*5,n[2]*5);bad+=e;at[((int)Math.floor(w*6/Math.PI)+12)%12*3+(y<15?0:y<19?1:2)]+=e;}
     }
    }
-   if(only)System.out.println("   by hour and height "+Arrays.toString(at)+" of "+all);
-   return 100.*bad/Math.max(1,all);
+   if(only)System.out.println("   by hour and height "+Arrays.toString(Arrays.stream(at).mapToLong(Math::round).toArray())+" of "+Math.round(all));
+   return 100.*bad/Math.max(1e-6,all);
   }catch(ReflectiveOperationException e){throw new AssertionError(e);}
  }
  static final boolean only=System.getProperty("look")!=null;
+ /** -Dseats=true: only whether cloth turns over on a seat, a tenth of the time. With -Dpoints=true it tells where. */
+ static final boolean seats=Boolean.getBoolean("seats"),points=Boolean.getBoolean("points");
  /** The same turn as on the standing figure. */
  static final double SENSE=-1,WRONG=2;
  final double[] high=new double[3];final String[] where={"","",""};
@@ -86,7 +95,7 @@ public class KneeCheck extends GaitCheck {
     Look l=Look.preset(id);l.state=l.state&~(Look.FAN|Look.OUTER);if(grand==0){if((l.state&Look.GRAND)==0)continue;l.state&=~Look.GRAND;}
     Avatar.self.look=l;Avatar.self.shown=null;Avatar.self.change(true);p.f_20883_=0;p.x=p.y=p.z=0;Events.motion.reset(p);Avatar.self.gait.reset();for(int i=0;i<30;i++)step();
     double[] rest=new double[3];
-    for(String m:new String[]{"idle","walk","runway","leap","landing","crouch","ride","saddle","swim","glide"}){
+    if(!seats)for(String m:new String[]{"idle","walk","runway","leap","landing","crouch","ride","saddle","swim","glide"}){
      double[] worst=new double[3];Arrays.fill(high,0);Arrays.fill(where,"");
      for(int t=0;t<26;t++){act(m,t);if(t<6||t%2==1&&!m.equals("leap"))continue;show(0,p.run?1:m.equals("walk")?.8f:0);frames++;if(System.getProperty("look")!=null)System.out.printf("%s %d lap %.2f %.2f: %.2f %.2f%n",m,t,Avatar.at.gait.chair,Avatar.at.gait.sink,through(0),through(1));for(int v=0;v<(m.equals("saddle")?2:3);v++)worst[v]=Math.max(worst[v],through(v));}
      if(m.equals("idle"))rest=worst.clone();
@@ -103,7 +112,7 @@ public class KneeCheck extends GaitCheck {
      p.run=p.crouch=p.swim=p.glide=false;p.ground=true;
     }
     l.ride=0;p.run=p.crouch=p.climb=p.ride=p.swim=p.glide=false;p.seat=null;p.ground=true;
-    for(String m:new String[]{"idle","walk","runway","crouch","swim","glide"}){
+    if(!seats)for(String m:new String[]{"idle","walk","runway","crouch","swim","glide"}){
      double[] top=new double[6];
      for(int t=0;t<26;t++){act(m,t);if(t<8||t%3!=0)continue;show(0,p.run?1:m.equals("walk")?.8f:0);double[] q=behind();for(int k=0;k<2;k++)if(q[k]>top[k]){top[k]=q[k];top[2+2*k]=q[2+2*k];top[3+2*k]=q[3+2*k];}}
      String s=String.format("%-10s skirt %d %-8s from behind, square px: legs %.2f at %.1f/%.1f  lining %.2f at %.1f/%.1f",id,grand,m,top[0],top[2],top[3],top[1],top[4],top[5]);

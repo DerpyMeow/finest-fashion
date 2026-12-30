@@ -3,7 +3,7 @@
  "name": "Velvet Sleeves with Silk Puffs",
  "type": "sleeves",
  "place": "sleeves",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "left_sleeve",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 7032,
-   "faces": 6183
+   "vertices": 11994,
+   "faces": 9932
   },
   {
    "name": "right_sleeve",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 7032,
-   "faces": 6183
+   "vertices": 12024,
+   "faces": 9948
   }
  ],
  "cloths": [

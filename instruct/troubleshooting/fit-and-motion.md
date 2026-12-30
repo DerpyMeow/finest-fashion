@@ -42,6 +42,8 @@ Pieces of one outfit were made for each other. Between two outfits the game has 
 | Over two raised knees a short skirt goes with the thighs, however far it stands out | `FinestFashion.follow` | A long underskirt lay on the lap of a short skirt |
 | The lining of sheer cloth stays with its cloth | `Fit.pushed`, `sheer` | It was pushed back into the skirt below |
 | Long panels that go all round her together are cloth, not trims | `Mesh.sewn` | The panels of `rosempress` and `emerald` rose through every overskirt in the saddle |
+| A cord, a stem or a hem roll moves as one line. Its two sides are never pushed apart | `Mesh.cord`, `draped`, `giveWay` | Raised embroidery turned into flat golden bars across the lap |
+| A train is unrolled away from her in every direction, and an inner skirt never crosses the axis | `Gait.Shape.unroll`, `NEAR` | The ends of the longest trains lay folded over behind the saddle |
 | A necklace is let out only at the neck | `Fit.worn` | It hung free before a wide collar |
 | A bodice never moves as loose cloth | `FinestFashion.emit` | Ruffles and laces slid into the bodice, or through a jacket |
 

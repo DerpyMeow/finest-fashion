@@ -3,7 +3,7 @@
  "name": "Cropped Houndstooth Jacket",
  "type": "jacket",
  "place": "jacket",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "shell",
@@ -50,8 +50,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 498,
-   "faces": 366
+   "vertices": 3641,
+   "faces": 2233
   },
   {
    "name": "left_sleeve",
@@ -66,8 +66,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 2943,
-   "faces": 2154
+   "vertices": 3643,
+   "faces": 2590
   },
   {
    "name": "right_sleeve",
@@ -82,8 +82,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 2943,
-   "faces": 2154
+   "vertices": 3643,
+   "faces": 2590
   }
  ],
  "cloths": [

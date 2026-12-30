@@ -3,7 +3,7 @@
  "name": "Wide Midnight Hat with Dusk Flowers",
  "type": "hats",
  "place": "headwear",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "hat",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 16259,
-   "faces": 12707
+   "vertices": 25561,
+   "faces": 15596
   }
  ],
  "cloths": [
@@ -69,7 +69,7 @@
     [100, "trims_1", "bf9a55", "f0c679"],
     [101, "trims_2", "b9bccb", "e9ecf6"],
     [102, "trims_3", "dbe0f2", "ffffff"],
-    [103, "trims_4", "dae0f1", "ffffff"]
+    [103, "trims_4", "576abb", "cbd3f4"]
    ]
   }
  ]

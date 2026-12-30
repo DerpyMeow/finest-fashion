@@ -3,7 +3,7 @@
  "name": "Feathered Rows with Crystal Scrolls",
  "type": "overskirt",
  "place": "overskirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "fringe",

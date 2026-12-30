@@ -3,7 +3,7 @@
  "name": "Bias Satin Column Skirt",
  "type": "skirt",
  "place": "skirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "skirt",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 3982,
-   "faces": 3780
+   "vertices": 6006,
+   "faces": 5004
   }
  ],
  "cloths": [
@@ -32,6 +32,17 @@
     [101, "cloths_2", "607293", "9fafcd"],
     [102, "cloths_3", "627496", "a1b1cf"],
     [103, "cloths_4", "627496", "a1b1cf"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-2-84_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "b5bac6", "e5ebf6"],
+    [101, "trims_2", "d0dae9", "fdffff"],
+    [102, "trims_3", "d0dae9", "fdffff"],
+    [103, "trims_4", "d0dae9", "fdffff"]
    ]
   }
  ]

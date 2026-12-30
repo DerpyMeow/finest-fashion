@@ -187,8 +187,11 @@ final class Wardrobe {
         composed=w.composed;lace=w.lace;stoleCloth=w.stoleCloth;stoleMesh=w.stoleMesh;capelet=w.capelet;hangs=w.hangs;solid=w.solid;transparent=w.transparent;largest=w.largest;
         parts=new Part[w.parts.length];Part cord=null;
         for(int i=0;i<parts.length;i++){parts[i]=new Part(w.parts[i],w.parts[i].mesh,w.parts[i].cloth,false);if(w.parts[i]==w.rope)cord=parts[i];}
-        rope=cord;
+        rope=cord;patterns=w.patterns;
     }
+    /** Stands for the panels that are visible. What is measured on them once holds for every copy that shows the same ones. */
+    private Map<Integer,Object> patterns=new java.util.concurrent.ConcurrentHashMap<>();
+    Object pattern(){return patterns.computeIfAbsent(flags&~FAN,k->new Object());}
     Wardrobe own(){return new Wardrobe(this);}
     /** An empty stand for a composed look. */
     Wardrobe(List<Part> list,RenderType solid,RenderType transparent){

@@ -24,7 +24,7 @@
    "part": "shag_hair",
    "bone": "hair",
    "motion": "loose",
-   "span": [-3.8, 9.6]
+   "span": [-3.8, 9.5]
   }
  ],
  "materials": {
@@ -32,7 +32,8 @@
    "kind": "tr_hair",
    "color": "#574238",
    "deep": "#2a1c16",
-   "lit": "#9d8070"
+   "lit": "#9d8070",
+   "rich": 0.6
   }
  },
  "profiles": {

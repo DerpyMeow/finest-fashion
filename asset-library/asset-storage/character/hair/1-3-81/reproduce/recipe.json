@@ -24,7 +24,7 @@
    "part": "lowpony_hair",
    "bone": "hair",
    "motion": "loose",
-   "span": [-3.8, 9.4]
+   "span": [-3.8, 9.5]
   }
  ],
  "materials": {
@@ -32,7 +32,8 @@
    "kind": "tr_hair",
    "color": "#b77d4c",
    "deep": "#6b421f",
-   "lit": "#eec494"
+   "lit": "#eec494",
+   "rich": 0.6
   }
  },
  "profiles": {

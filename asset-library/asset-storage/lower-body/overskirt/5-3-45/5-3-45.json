@@ -3,7 +3,7 @@
  "name": "Grand Crimson Velvet Opera Robe",
  "type": "overskirt",
  "place": "overskirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "robe",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 8217,
-   "faces": 6714
+   "vertices": 30329,
+   "faces": 20300
   }
  ],
  "cloths": [
@@ -56,6 +56,28 @@
     [101, "cloths_2", "c49342", "edca80"],
     [102, "cloths_3", "ba212b", "ea655f"],
     [103, "cloths_4", "6b131f", "a5303a"]
+   ]
+  },
+  {
+   "name": "threads",
+   "file": "5-3-45_threads.png",
+   "fabric": "s",
+   "colors": [
+    [100, "threads_1", "a61e28", "db5451"],
+    [101, "threads_2", "c23734", "f28173"],
+    [102, "threads_3", "b28537", "e5c378"],
+    [103, "threads_4", "b18537", "e5c378"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-45_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "trims_1", "c59a45", "f6c666"],
+    [101, "trims_2", "c3c5cc", "f4f5f7"],
+    [102, "trims_3", "ab1729", "eeb1b8"],
+    [103, "trims_4", "e6e8ed", "ffffff"]
    ]
   }
  ]

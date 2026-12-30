@@ -60,9 +60,11 @@
      "lit": "#ffffff"
     },
     {
-     "kind": "at_gem",
-     "color": "#f3ecdf",
-     "lit": "#ffffff"
+     "kind": "at_cloth",
+     "color": "#f3e2d3",
+     "deep": "#c39c8b",
+     "lit": "#fffaf2",
+     "shadow": "#96705f"
     },
     {
      "kind": "at_gem",

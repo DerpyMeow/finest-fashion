@@ -1,0 +1,45 @@
+{
+ "id": "2-1-36-2",
+ "name": "Wire Coil Headpiece",
+ "type": "hats",
+ "place": "headwear",
+ "panels": [
+  {
+   "name": "headpiece",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 15758,
+   "faces": 9976
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "2-1-36-2_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "1a151b", "3b323e"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "2-1-36-2_trims.png",
+   "fabric": "gmss",
+   "colors": [
+    [100, "trims_1", "16131a", "91899b"],
+    [101, "trims_2", "a9a6b0", "d7d4df"],
+    [102, "trims_3", "18141b", "48404f"],
+    [103, "trims_4", "18141b", "48404f"]
+   ]
+  }
+ ]
+}

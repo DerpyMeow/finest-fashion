@@ -3,7 +3,7 @@
  "name": "Grand Twice Pinned Back Drape",
  "type": "drapery",
  "place": "drapery",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "drape",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 5344,
-   "faces": 3288
+   "vertices": 8608,
+   "faces": 4831
   }
  ],
  "cloths": [

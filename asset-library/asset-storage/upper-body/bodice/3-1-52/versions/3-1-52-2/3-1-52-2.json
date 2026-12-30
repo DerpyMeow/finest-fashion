@@ -1,0 +1,80 @@
+{
+ "id": "3-1-52-2",
+ "name": "Jewelled Ice-Blue Bodice",
+ "type": "bodice",
+ "place": "bodice",
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 21788,
+   "faces": 14985
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-52-2_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "scroll",
+   "file": "3-1-52-2_scroll.png",
+   "fabric": "m",
+   "colors": [
+    [0, "scroll", "c2af7e", "ede1bd"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-52-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "a1bad2", "e0ecf7"],
+    [101, "cloths_2", "587899", "97b4d1"],
+    [102, "cloths_3", "5a7a9c", "99b6d3"],
+    [103, "cloths_4", "5a7a9c", "99b6d3"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-52-2_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c7a75f", "f6d584"],
+    [101, "trims_2", "244ea0", "b6c7e9"],
+    [102, "trims_3", "e2e8f1", "ffffff"],
+    [103, "trims_4", "e2e8f1", "ffffff"]
+   ]
+  }
+ ]
+}

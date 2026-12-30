@@ -3,7 +3,7 @@
  "name": "Three-Drop Sapphire Earrings",
  "type": "earrings",
  "place": "earrings",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "earrings",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 1974,
-   "faces": 768
+   "vertices": 1632,
+   "faces": 692
   }
  ],
  "cloths": [

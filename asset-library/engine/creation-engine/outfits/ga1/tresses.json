@@ -39,7 +39,8 @@
     "kind": "tr_hair",
     "color": "#2a2224",
     "deep": "#120d0f",
-    "lit": "#6a5a5e"
+    "lit": "#6a5a5e",
+    "rich": 0.6
    }
   },
   "glass": {
@@ -80,6 +81,7 @@
     "color": "#4b3022",
     "deep": "#23140d",
     "lit": "#9a6c4e",
+    "rich": 0.6,
     "gleam": 1.25
    }
   },
@@ -112,7 +114,7 @@
      "motion": "loose",
      "span": [
       -3.8,
-      9.3
+      9.4
      ]
     }
    ],
@@ -120,7 +122,8 @@
     "kind": "tr_hair",
     "color": "#c79a5b",
     "deep": "#7d5527",
-    "lit": "#f3dcaa"
+    "lit": "#f3dcaa",
+    "rich": 0.6
    }
   },
   "feather": {
@@ -160,7 +163,8 @@
     "kind": "tr_hair",
     "color": "#a9713f",
     "deep": "#5d3718",
-    "lit": "#e5b97f"
+    "lit": "#e5b97f",
+    "rich": 0.6
    }
   },
   "siren": {
@@ -200,7 +204,8 @@
     "kind": "tr_hair",
     "color": "#8e4a2c",
     "deep": "#4a1f10",
-    "lit": "#d98d60"
+    "lit": "#d98d60",
+    "rich": 0.6
    }
   },
   "ringlets": {
@@ -240,7 +245,8 @@
     "kind": "tr_hair",
     "color": "#6b4128",
     "deep": "#34190c",
-    "lit": "#b98258"
+    "lit": "#b98258",
+    "rich": 0.6
    }
   },
   "mane": {
@@ -281,7 +287,8 @@
     "color": "#3a241a",
     "deep": "#170c08",
     "lit": "#7c5540",
-    "style": "coil"
+    "style": "coil",
+    "rich": 0.6
    }
   },
   "boxbraids": {
@@ -322,7 +329,8 @@
     "color": "#2b1d18",
     "deep": "#100907",
     "lit": "#6d4e40",
-    "style": "rope"
+    "style": "plait",
+    "rich": 0.6
    }
   },
   "locs": {
@@ -363,7 +371,8 @@
     "color": "#4a3124",
     "deep": "#20120c",
     "lit": "#8d684f",
-    "style": "rope"
+    "style": "rope",
+    "rich": 0.6
    }
   },
   "twistcrown": {
@@ -403,7 +412,8 @@
     "kind": "tr_hair",
     "color": "#b5803f",
     "deep": "#6a4117",
-    "lit": "#ecc78a"
+    "lit": "#ecc78a",
+    "rich": 0.6
    }
   },
   "halfknot": {
@@ -435,7 +445,7 @@
      "motion": "loose",
      "span": [
       -3.8,
-      7.3
+      7.2
      ]
     }
    ],
@@ -443,7 +453,8 @@
     "kind": "tr_hair",
     "color": "#d8b27a",
     "deep": "#8d6433",
-    "lit": "#fbe9c4"
+    "lit": "#fbe9c4",
+    "rich": 0.6
    }
   },
   "wetback": {
@@ -473,6 +484,7 @@
     "color": "#1f1c22",
     "deep": "#0a090c",
     "lit": "#6e6b7a",
+    "rich": 0.6,
     "gleam": 1.15
    }
   },
@@ -505,7 +517,7 @@
      "motion": "loose",
      "span": [
       -3.8,
-      9.6
+      9.5
      ]
     }
    ],
@@ -513,7 +525,8 @@
     "kind": "tr_hair",
     "color": "#574238",
     "deep": "#2a1c16",
-    "lit": "#9d8070"
+    "lit": "#9d8070",
+    "rich": 0.6
    }
   },
   "pinned": {
@@ -553,7 +566,8 @@
     "kind": "tr_hair",
     "color": "#7a2f2a",
     "deep": "#3a100f",
-    "lit": "#c96f60"
+    "lit": "#c96f60",
+    "rich": 0.6
    }
   },
   "blowout": {
@@ -585,7 +599,7 @@
      "motion": "loose",
      "span": [
       -3.8,
-      9.1
+      9.2
      ]
     }
    ],
@@ -593,7 +607,8 @@
     "kind": "tr_hair",
     "color": "#caa06a",
     "deep": "#80582a",
-    "lit": "#f7dfb4"
+    "lit": "#f7dfb4",
+    "rich": 0.6
    }
   },
   "lob": {
@@ -633,7 +648,8 @@
     "kind": "tr_hair",
     "color": "#3b2a26",
     "deep": "#1a100e",
-    "lit": "#84675c"
+    "lit": "#84675c",
+    "rich": 0.6
    }
   },
   "pageboy": {
@@ -673,7 +689,8 @@
     "kind": "tr_hair",
     "color": "#d9b987",
     "deep": "#95703f",
-    "lit": "#fdf0d2"
+    "lit": "#fdf0d2",
+    "rich": 0.6
    }
   },
   "sidewave": {
@@ -713,7 +730,8 @@
     "kind": "tr_hair",
     "color": "#6e4a33",
     "deep": "#362014",
-    "lit": "#b98d6a"
+    "lit": "#b98d6a",
+    "rich": 0.6
    }
   },
   "curlshag": {
@@ -753,7 +771,8 @@
     "kind": "tr_hair",
     "color": "#8f5b34",
     "deep": "#4a2a13",
-    "lit": "#d6a06b"
+    "lit": "#d6a06b",
+    "rich": 0.6
    }
   },
   "twistout": {
@@ -794,7 +813,8 @@
     "color": "#2d1c15",
     "deep": "#100806",
     "lit": "#6b4837",
-    "style": "coil"
+    "style": "coil",
+    "rich": 0.6
    }
   },
   "bouffant": {
@@ -834,7 +854,8 @@
     "kind": "tr_hair",
     "color": "#a34a2a",
     "deep": "#561d0c",
-    "lit": "#e69a72"
+    "lit": "#e69a72",
+    "rich": 0.6
    }
   },
   "roundafro": {
@@ -853,7 +874,8 @@
     "color": "#33211a",
     "deep": "#130a07",
     "lit": "#765242",
-    "style": "coil"
+    "style": "coil",
+    "rich": 0.6
    }
   },
   "winged": {
@@ -882,7 +904,8 @@
     "kind": "tr_hair",
     "color": "#7b5a45",
     "deep": "#3e2a1d",
-    "lit": "#c7a386"
+    "lit": "#c7a386",
+    "rich": 0.6
    }
   },
   "twotwists": {
@@ -914,7 +937,7 @@
      "motion": "loose",
      "span": [
       -3.8,
-      4.7
+      4.6
      ]
     }
    ],
@@ -922,7 +945,8 @@
     "kind": "tr_hair",
     "color": "#e0b9a0",
     "deep": "#a1705a",
-    "lit": "#fff0e2"
+    "lit": "#fff0e2",
+    "rich": 0.6
    }
   },
   "shortlocs": {
@@ -963,7 +987,8 @@
     "color": "#5c4030",
     "deep": "#2b1a11",
     "lit": "#a07c60",
-    "style": "rope"
+    "style": "rope",
+    "rich": 0.6
    }
   },
   "sidepixie": {
@@ -981,7 +1006,8 @@
     "kind": "tr_hair",
     "color": "#b98a55",
     "deep": "#6d4a22",
-    "lit": "#f0d3a2"
+    "lit": "#f0d3a2",
+    "rich": 0.6
    }
   },
   "spiky": {
@@ -999,7 +1025,8 @@
     "kind": "tr_hair",
     "color": "#5a4a45",
     "deep": "#29201d",
-    "lit": "#a5928a"
+    "lit": "#a5928a",
+    "rich": 0.6
    }
   },
   "frenchbob": {
@@ -1039,7 +1066,8 @@
     "kind": "tr_hair",
     "color": "#241d1f",
     "deep": "#0d090a",
-    "lit": "#6c5d62"
+    "lit": "#6c5d62",
+    "rich": 0.6
    }
   },
   "aline": {
@@ -1079,7 +1107,8 @@
     "kind": "tr_hair",
     "color": "#c9c2c4",
     "deep": "#7f7a86",
-    "lit": "#ffffff"
+    "lit": "#ffffff",
+    "rich": 0.6
    }
   },
   "fingerwave": {
@@ -1097,7 +1126,8 @@
     "kind": "tr_hair",
     "color": "#3a2320",
     "deep": "#180c0a",
-    "lit": "#94655c"
+    "lit": "#94655c",
+    "rich": 0.6
    }
   },
   "twa": {
@@ -1116,7 +1146,8 @@
     "color": "#2a1a14",
     "deep": "#0e0705",
     "lit": "#684a3b",
-    "style": "coil"
+    "style": "coil",
+    "rich": 0.6
    }
   },
   "curlbob": {
@@ -1156,7 +1187,8 @@
     "kind": "tr_hair",
     "color": "#9c3f2f",
     "deep": "#52190f",
-    "lit": "#e08a70"
+    "lit": "#e08a70",
+    "rich": 0.6
    }
   },
   "asym": {
@@ -1196,7 +1228,8 @@
     "kind": "tr_hair",
     "color": "#5b3a5c",
     "deep": "#2a162b",
-    "lit": "#a87fa9"
+    "lit": "#a87fa9",
+    "rich": 0.6
    }
   },
   "softmullet": {
@@ -1236,7 +1269,8 @@
     "kind": "tr_hair",
     "color": "#8d7a6a",
     "deep": "#4b3c30",
-    "lit": "#d8c7b5"
+    "lit": "#d8c7b5",
+    "rich": 0.6
    }
   },
   "garconne": {
@@ -1255,6 +1289,7 @@
     "color": "#1d1a1c",
     "deep": "#080708",
     "lit": "#7a747c",
+    "rich": 0.6,
     "gleam": 1.15
    }
   },
@@ -1273,7 +1308,8 @@
     "kind": "tr_hair",
     "color": "#4a3328",
     "deep": "#22140d",
-    "lit": "#967562"
+    "lit": "#967562",
+    "rich": 0.6
    }
   },
   "frenchtwist": {
@@ -1291,7 +1327,8 @@
     "kind": "tr_hair",
     "color": "#c08a5a",
     "deep": "#744824",
-    "lit": "#f2cfa3"
+    "lit": "#f2cfa3",
+    "rich": 0.6
    }
   },
   "gibson": {
@@ -1320,7 +1357,8 @@
     "kind": "tr_hair",
     "color": "#7d5334",
     "deep": "#3f2413",
-    "lit": "#c99a70"
+    "lit": "#c99a70",
+    "rich": 0.6
    }
   },
   "victory": {
@@ -1338,7 +1376,8 @@
     "kind": "tr_hair",
     "color": "#8c2f22",
     "deep": "#44100a",
-    "lit": "#dd7b63"
+    "lit": "#dd7b63",
+    "rich": 0.6
    }
   },
   "highpony": {
@@ -1367,7 +1406,8 @@
     "kind": "tr_hair",
     "color": "#2c2120",
     "deep": "#120b0b",
-    "lit": "#7c6462"
+    "lit": "#7c6462",
+    "rich": 0.6
    }
   },
   "lowpony": {
@@ -1399,7 +1439,7 @@
      "motion": "loose",
      "span": [
       -3.8,
-      9.4
+      9.5
      ]
     }
    ],
@@ -1407,7 +1447,8 @@
     "kind": "tr_hair",
     "color": "#b77d4c",
     "deep": "#6b421f",
-    "lit": "#eec494"
+    "lit": "#eec494",
+    "rich": 0.6
    }
   },
   "spacebuns": {
@@ -1436,7 +1477,8 @@
     "kind": "tr_hair",
     "color": "#e4a7b4",
     "deep": "#a4606f",
-    "lit": "#ffe6ea"
+    "lit": "#ffe6ea",
+    "rich": 0.6
    }
   },
   "regency": {
@@ -1465,7 +1507,8 @@
     "kind": "tr_hair",
     "color": "#a87447",
     "deep": "#5e3a1b",
-    "lit": "#e7bd8c"
+    "lit": "#e7bd8c",
+    "rich": 0.6
    }
   },
   "pineapple": {
@@ -1495,7 +1538,8 @@
     "color": "#4b2d20",
     "deep": "#1e0f09",
     "lit": "#916450",
-    "style": "coil"
+    "style": "coil",
+    "rich": 0.6
    }
   },
   "pompadour": {
@@ -1524,7 +1568,8 @@
     "kind": "tr_hair",
     "color": "#e9e3da",
     "deep": "#a89e96",
-    "lit": "#ffffff"
+    "lit": "#ffffff",
+    "rich": 0.6
    }
   },
   "sidebraid": {
@@ -1553,7 +1598,8 @@
     "kind": "tr_hair",
     "color": "#c49356",
     "deep": "#76501f",
-    "lit": "#f5d9a5"
+    "lit": "#f5d9a5",
+    "rich": 0.6
    }
   },
   "twinbraids": {
@@ -1582,7 +1628,8 @@
     "kind": "tr_hair",
     "color": "#5f3a26",
     "deep": "#2d180d",
-    "lit": "#ad7c5b"
+    "lit": "#ad7c5b",
+    "rich": 0.6
    }
   },
   "halo": {
@@ -1611,7 +1658,8 @@
     "kind": "tr_hair",
     "color": "#e2c08c",
     "deep": "#9d7440",
-    "lit": "#fff2d2"
+    "lit": "#fff2d2",
+    "rich": 0.6
    }
   },
   "cornrows": {
@@ -1630,7 +1678,8 @@
     "color": "#3a251c",
     "deep": "#140a07",
     "lit": "#8a644e",
-    "style": "rope"
+    "style": "plait",
+    "rich": 0.6
    }
   },
   "loops": {
@@ -1659,7 +1708,8 @@
     "kind": "tr_hair",
     "color": "#93451f",
     "deep": "#4a1c08",
-    "lit": "#dd8d5a"
+    "lit": "#dd8d5a",
+    "rich": 0.6
    }
   }
  },

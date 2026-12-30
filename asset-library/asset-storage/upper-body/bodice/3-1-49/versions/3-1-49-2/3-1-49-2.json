@@ -1,0 +1,72 @@
+{
+ "id": "3-1-49-2",
+ "name": "Interlaced Teal Bodice",
+ "type": "bodice",
+ "place": "bodice",
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 27733,
+   "faces": 17613
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-49-2_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-49-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "227267", "65b6a8"],
+    [101, "cloths_2", "a78346", "dfc082"],
+    [102, "cloths_3", "0c2623", "28544e"],
+    [103, "cloths_4", "0c2623", "28544e"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-49-2_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "trims_1", "c39a49", "f4c66b"],
+    [101, "trims_2", "bcbcc0", "ececf1"],
+    [102, "trims_3", "1e836d", "b4ded4"],
+    [103, "trims_4", "e3dccd", "fffffc"]
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@
  "name": "Tall Silver Lattice Crown",
  "type": "hats",
  "place": "headwear",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 16998,
-   "faces": 9196
+   "vertices": 19554,
+   "faces": 10588
   }
  ],
  "cloths": [

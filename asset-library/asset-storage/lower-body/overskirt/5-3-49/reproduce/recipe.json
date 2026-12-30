@@ -12,6 +12,15 @@
    "motion": "gala",
    "span": [9.8, 23.7],
    "grand": 1
+  },
+  {
+   "id": "border",
+   "kind": "gildedmeadow",
+   "part": "border",
+   "bone": "overskirt",
+   "motion": "gala",
+   "span": [9.8, 23.7],
+   "grand": 1
   }
  ],
  "materials": {

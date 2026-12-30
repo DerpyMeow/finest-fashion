@@ -22,7 +22,7 @@ final class Portraits {
     /** Changes whenever pictures of older versions no longer fit. */
     /** Height of the middle of a handbag or an umbrella on show. */
     private static final float BAG=1.0f;
-    private static final String EDITION="3.3.0-1";
+    private static final String EDITION="3.4.0-1";
     record Cell(int texture,float u0,float v0,float u1,float v1){
         /** A part of the picture, from 0 to 1. */
         Cell crop(float a,float b,float c,float d){return new Cell(texture,u0+(u1-u0)*a,v0+(v1-v0)*b,u0+(u1-u0)*c,v0+(v1-v0)*d);}
@@ -33,7 +33,7 @@ final class Portraits {
     private static final LinkedHashMap<String,Look> wanted=new LinkedHashMap<>();
     private static final Set<String> lost=new HashSet<>();
     private static final Easel easel=new Easel();
-    private static Figure sitter;private static String busy;private static int patience;
+    private static Figure sitter;private static String busy;private static int patience;private static boolean poised;
     private static final Map<String,String> names=new HashMap<>();
 
     private static String key(Look l){
@@ -55,12 +55,13 @@ final class Portraits {
                 var first=wanted.entrySet().iterator().next();busy=first.getKey();Look l=first.getValue();
                 if(fromDisk(busy)){wanted.remove(busy);busy=null;return;}
                 if(sitter==null){sitter=new Figure();sitter.yaw=sitter.oldYaw=14;}
-                sitter.avatar.wear(l);patience=600;
+                sitter.avatar.wear(l);patience=600;poised=false;
             }
             if(sitter.avatar.look==null){busy=null;return;}
             sitter.avatar.refresh();
             if(!sitter.ready()){if(--patience<0){lost.add(busy);wanted.remove(busy);busy=null;}return;}
-            for(int i=0;i<26;i++)sitter.tick();
+            // Her cloth comes to rest in one frame and she is painted in the next.
+            if(!poised){for(int i=0;i<26;i++)sitter.tick();poised=true;return;}
             paint(busy);wanted.remove(busy);busy=null;
         }catch(RuntimeException e){
             System.err.println("Finest Fashion: a portrait could not be painted, "+e);if(busy!=null)lost.add(busy);wanted.remove(busy);busy=null;Easel.window();
@@ -104,13 +105,25 @@ final class Portraits {
         GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER,middleFrame);GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER,frame);
         GL30.glBlitFramebuffer(0,0,w,h,x,y,x+W,y+H,GL11.GL_COLOR_BUFFER_BIT,GL11.GL_LINEAR);
         // A copy for the next time.
-        GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER,frame);ByteBuffer d=MemoryUtil.memAlloc(W*H*4);GL11.glPixelStorei(GL11.GL_PACK_ALIGNMENT,4);GL11.glPixelStorei(GL11.GL_PACK_ROW_LENGTH,0);GL11.glReadPixels(x,y,W,H,GL11.GL_RGBA,GL11.GL_UNSIGNED_BYTE,d);
-        Easel.window();Path f=file(k);
+        GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER,frame);GL11.glPixelStorei(GL11.GL_PACK_ALIGNMENT,4);GL11.glPixelStorei(GL11.GL_PACK_ROW_LENGTH,0);
+        // The graphics card puts it aside and it is fetched a few frames later. Asked for at once, it held up the game until everything before it was drawn.
+        int store=GL15.glGenBuffers();GL15.glBindBuffer(GL21.GL_PIXEL_PACK_BUFFER,store);GL15.glBufferData(GL21.GL_PIXEL_PACK_BUFFER,W*H*4L,GL15.GL_STREAM_READ);GL11.glReadPixels(x,y,W,H,GL11.GL_RGBA,GL11.GL_UNSIGNED_BYTE,0L);
+        GL15.glBindBuffer(GL21.GL_PIXEL_PACK_BUFFER,0);copies.add(new Copy(k,store,GL32.glFenceSync(GL32.GL_SYNC_GPU_COMMANDS_COMPLETE,0)));Easel.window();
+    }
+    /** A finished portrait on its way from the graphics card to the disk. */
+    private record Copy(String name,int store,long fence){}
+    private static final ArrayDeque<Copy> copies=new ArrayDeque<>();
+    /** Fetches what the graphics card has finished, one portrait a tick. */
+    static void fetch(){
+        Copy c=copies.peek();if(c==null)return;int s=GL32.glClientWaitSync(c.fence,0,0);if(s==GL32.GL_TIMEOUT_EXPIRED)return;copies.remove();
+        ByteBuffer d=MemoryUtil.memAlloc(W*H*4);GL15.glBindBuffer(GL21.GL_PIXEL_PACK_BUFFER,c.store);GL15.glGetBufferSubData(GL21.GL_PIXEL_PACK_BUFFER,0,d);GL15.glBindBuffer(GL21.GL_PIXEL_PACK_BUFFER,0);drop(c);
+        String k=c.name;Path f=file(k);
         ForkJoinPool.commonPool().execute(()->{
             try(NativeImage out=new NativeImage(W,H,false)){for(int j=0;j<W*H;j++)out.m_84988_(j%W,H-1-j/W,d.getInt(j*4));if(f!=null){Files.createDirectories(f.getParent());tidy(f.getParent());Path t=f.resolveSibling(k+".new");out.m_85066_(t);Files.move(t,f,StandardCopyOption.REPLACE_EXISTING);}}
             catch(IOException|RuntimeException e){/* It is painted again next time. */}finally{MemoryUtil.memFree(d);}
         });
     }
+    private static void drop(Copy c){GL32.glDeleteSync(c.fence);GL15.glDeleteBuffers(c.store);}
     private static Path file(String k){Path f=Taste.folder();return f==null?null:f.resolve("portraits").resolve(k+".png");}
     /** The folder holds only pictures that can be painted again. The oldest go first. */
     private static void tidy(Path folder)throws IOException{
@@ -132,6 +145,7 @@ final class Portraits {
         }catch(IOException|RuntimeException e){return false;}
     }
     static void close(){
+        for(Copy c:copies)drop(c);copies.clear();
         for(int i=0;i<PAGES;i++)if(pages[i]!=0){GlStateManager._deleteTexture(pages[i]);pages[i]=0;}
         if(frame!=0)GL30.glDeleteFramebuffers(frame);if(middleFrame!=0)GL30.glDeleteFramebuffers(middleFrame);if(middle!=0)GlStateManager._deleteTexture(middle);
         frame=middle=middleFrame=0;places.clear();used.clear();wanted.clear();lost.clear();busy=null;sitter=null;easel.close();

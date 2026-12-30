@@ -1,0 +1,91 @@
+{
+ "id": "3-1-44-2",
+ "name": "Gold Embroidered Ivory Bodice",
+ "type": "bodice",
+ "place": "bodice",
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 26900,
+   "faces": 13367
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-44-2_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "scroll",
+   "file": "3-1-44-2_scroll.png",
+   "fabric": "m",
+   "colors": [
+    [0, "scroll", "9d7028", "ddb35e"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-44-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "e7ddca", "fffdf3"],
+    [101, "cloths_2", "c49342", "edca80"],
+    [102, "cloths_3", "ba212b", "ea655f"],
+    [103, "cloths_4", "6b131f", "a5303a"]
+   ]
+  },
+  {
+   "name": "threads",
+   "file": "3-1-44-2_threads.png",
+   "fabric": "s",
+   "colors": [
+    [100, "threads_1", "a61e28", "db5451"],
+    [101, "threads_2", "c23734", "f28173"],
+    [102, "threads_3", "b28537", "e5c378"],
+    [103, "threads_4", "b18537", "e5c378"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-44-2_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "trims_1", "c59a45", "f6c666"],
+    [101, "trims_2", "c3c5cc", "f4f5f7"],
+    [102, "trims_3", "ab1729", "eeb1b8"],
+    [103, "trims_4", "e6e8ed", "ffffff"]
+   ]
+  }
+ ]
+}

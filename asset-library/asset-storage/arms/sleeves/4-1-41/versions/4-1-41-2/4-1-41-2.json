@@ -1,0 +1,80 @@
+{
+ "id": "4-1-41-2",
+ "name": "Brocade Sleeves with Lace Falls",
+ "type": "sleeves",
+ "place": "sleeves",
+ "panels": [
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7305,
+   "faces": 5020
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 7305,
+   "faces": 5020
+  }
+ ],
+ "cloths": [
+  {
+   "name": "brocade",
+   "file": "4-1-41-2_brocade.png",
+   "fabric": "t",
+   "colors": [
+    [0, "brocade", "4b3268", "563e71"]
+   ]
+  },
+  {
+   "name": "laces",
+   "file": "4-1-41-2_laces.png",
+   "fabric": ".",
+   "colors": [
+    [0, "laces", "221e25", "5b5362"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "4-1-41-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "1a181e", "45404d"],
+    [101, "cloths_2", "4a3266", "8869ac"],
+    [102, "cloths_3", "4b3368", "8a6bae"],
+    [103, "cloths_4", "4b3368", "8a6bae"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-41-2_trims.png",
+   "fabric": "mgmg",
+   "colors": [
+    [100, "trims_1", "a4a3ad", "d2d0dc"],
+    [101, "trims_2", "19161d", "928e99"],
+    [102, "trims_3", "c39b4a", "f5efe2"],
+    [103, "trims_4", "19161d", "928e99"]
+   ]
+  }
+ ]
+}

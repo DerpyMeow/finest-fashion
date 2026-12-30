@@ -387,7 +387,7 @@ final class Gait {
 
     /** The outline of a gown where hands pass it: front, and its radius all round at two heights. */
     static final class Shape {
-        private static final Map<Object,Shape> known=new WeakHashMap<>();
+        private static final Map<Object,Shape> known=Collections.synchronizedMap(new WeakHashMap<>());
         private static final int BINS=13;
         static final Shape PLAIN=new Shape();
         float front=3.3f,side=5.9f,brim=8,hem=23;
@@ -421,7 +421,7 @@ final class Gait {
             // What stands out farthest, like the loop of a bow, does not carry a hand.
             float sum=0;int k=23;for(;k>0&&all>0;k--)if((sum+=deep[k])>.12f*all)break;crest=min(1.9f,.46f*max(0,k/6f-.3f));lined=k>=5;
         }
-        private static final int ROUND=9,DOWN=34;private float[][] hug=new float[ROUND][DOWN];
+        private static final float NEAR=2.4f;private static final int ROUND=9,DOWN=34;private float[][] hug=new float[ROUND][DOWN];
         /** How far the innermost layer hangs from the axis in this direction and at this height, with the train unrolled. */
         float hug(float back,float y){
             float a=(1+back)*.5f*(ROUND-1.001f),f=max(0,min(hug[0].length-1.01f,y-10+up));int i=(int)a,j=(int)f;a-=i;f-=j;float[] u=hug[i],v=hug[i+1];
@@ -430,7 +430,10 @@ final class Gait {
         /** The way down from the waist and the distance from the axis when a train hangs straight. */
         void unroll(float x,float y,float z,float r,float[] to){
             float on=trained&&y>11?ease((z/r-.35f)/.5f)*ease((y-11)/3):0;if(on<=0){to[0]=y;to[1]=r;return;}
-            stream(y,z,to);y+=(to[0]-y)*on;z+=(to[1]-z)*on;to[0]=y;to[1]=(float)sqrt(x*x+z*z)+1e-3f;
+            // In every direction it is unrolled away from her. Unrolled straight backwards, its sides were bent more sharply than they stand off and lay folded.
+            stream(y,r,to);y+=(to[0]-y)*on;r+=(to[1]-r)*on;
+            // The inner skirts lie deep under the end of a long train. They come close to the axis but never beyond it, or they would count as further out again.
+            if(r<NEAR)r=NEAR*(float)exp(r/NEAR-1);to[0]=y;to[1]=r;
         }
         private void hug(Wardrobe w){
             int rows=hug[0].length;for(float[] h:hug)Arrays.fill(h,99);float[] to=new float[3];
@@ -444,8 +447,10 @@ final class Gait {
             for(int n=0;n<2;n++)for(int j=0;j<rows;j++){float a=hug[0][j];for(int i=1;i<ROUND-1;i++){float b=hug[i][j];hug[i][j]=.25f*a+.5f*b+.25f*hug[i+1][j];a=b;}}
         }
         static Shape of(Avatar a){
-            Wardrobe w=a.outfit();if(w==null)return PLAIN;
-            Shape s=known.get(w.parts);if(s!=null)return s;
+            return of(a.outfit());
+        }
+        static Shape of(Wardrobe w){
+            if(w==null)return PLAIN;Object key=w.pattern();Shape s=known.get(key);if(s!=null)return s;
             s=new Shape();s.front=2.6f;s.side=4.6f;s.brim=5;s.hem=10;
             for(var p:w.parts){
                 if(p.slot!=2&&p.slot!=5&&p.slot!=8||p.component.equals("stole")||!p.visible(w.flags))continue;float[] v=p.mesh.v;
@@ -460,7 +465,7 @@ final class Gait {
                     if(y<9.6f)s.high[k]=max(s.high[k],r);if(y>8.8f)s.low[k]=max(s.low[k],r);
                 }
             }
-            s.fold(w);s.core(w);s.rail(w);s.hug(w);float all=0,thin=0;for(var p:w.parts)if((p.slot==5||p.slot==8||p.slot>=13&&p.slot<=15)&&p.visible(w.flags)){int n=p.mesh.weight.length;all+=n;if(p.alpha)thin+=n;}s.airy=all==0?0:(s.trained?.10f:0)-.40f*thin/all;known.put(w.parts,s);return s;
+            s.fold(w);s.core(w);s.rail(w);s.hug(w);float all=0,thin=0;for(var p:w.parts)if((p.slot==5||p.slot==8||p.slot>=13&&p.slot<=15)&&p.visible(w.flags)){int n=p.mesh.weight.length;all+=n;if(p.alpha)thin+=n;}s.airy=all==0?0:(s.trained?.10f:0)-.40f*thin/all;known.put(key,s);return s;
         }
         /** The middle of the train behind her as a curve, one point for each pixel of y + z from 12 on, and the same curve when the train streams along her legs. */
         private static final int RAIL=54;private final float[] railY=new float[RAIL],railZ=new float[RAIL],flowY=new float[RAIL],flowZ=new float[RAIL],bend=new float[RAIL];

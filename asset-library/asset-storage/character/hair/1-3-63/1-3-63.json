@@ -3,7 +3,7 @@
  "name": "Bouffant Flip",
  "type": "hair",
  "place": "hair",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 7790,
-   "faces": 6686
+   "vertices": 12145,
+   "faces": 9991
   },
   {
    "name": "framing",
@@ -34,8 +34,8 @@
     "start": -3.799999952,
     "end": 3.200000048
    },
-   "vertices": 1578,
-   "faces": 1352
+   "vertices": 2435,
+   "faces": 2007
   },
   {
    "name": "lengths",
@@ -50,8 +50,8 @@
     "start": -3.799999952,
     "end": 3.200000048
    },
-   "vertices": 6195,
-   "faces": 5362
+   "vertices": 9802,
+   "faces": 8112
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-63_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "893c21", "b25c3b"]
+    [0, "hair", "8a3e24", "b35e3d"]
    ]
   }
  ]

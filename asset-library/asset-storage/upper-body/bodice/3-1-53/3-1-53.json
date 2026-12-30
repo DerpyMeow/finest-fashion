@@ -3,7 +3,7 @@
  "name": "Royal Blue Laced Bodice",
  "type": "bodice",
  "place": "bodice",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "shoulders",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 8501,
-   "faces": 6372
+   "vertices": 15170,
+   "faces": 10659
   }
  ],
  "cloths": [
@@ -61,6 +61,17 @@
    "fabric": ".",
    "colors": [
     [0, "laceall", "d0a757", "eed292"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-53_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "e7e0d2", "fffef7"],
+    [101, "cloths_2", "d3a440", "f9dc91"],
+    [102, "cloths_3", "26469d", "7290dc"],
+    [103, "cloths_4", "182e72", "435fad"]
    ]
   },
   {

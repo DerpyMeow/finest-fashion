@@ -3,7 +3,7 @@
  "name": "Tiered Winter Lace Robe",
  "type": "overskirt",
  "place": "overskirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "overskirt",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 27622,
-   "faces": 15883
+   "vertices": 20554,
+   "faces": 11519
   },
   {
    "name": "tiers",
@@ -34,8 +34,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 40092,
-   "faces": 30121
+   "vertices": 39412,
+   "faces": 28400
   }
  ],
  "cloths": [
@@ -53,6 +53,14 @@
    "fabric": ".",
    "colors": [
     [0, "chantilly", "d2c7ae", "f8f2e0"]
+   ]
+  },
+  {
+   "name": "rose",
+   "file": "5-3-42_rose.png",
+   "fabric": ".",
+   "colors": [
+    [0, "rose", "abae8f", "fefdf9"]
    ]
   },
   {

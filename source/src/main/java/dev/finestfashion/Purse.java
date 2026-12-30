@@ -510,19 +510,19 @@ final class Purse {
     // ------------------------------------------------------------------ the gown it lies on
     /** The outline of the clothes: their radius all round at every height, and how high they are on the shoulder. */
     static final class Contour {
-        private static final int TURNS=17,ROWS=27;private static final Map<Object,Contour> known=new WeakHashMap<>();
+        private static final int TURNS=17,ROWS=27;private static final Map<Object,Contour> known=Collections.synchronizedMap(new WeakHashMap<>());
         private static final Contour PLAIN=new Contour();
         private final float[] far=new float[TURNS*ROWS],top=new float[8];
         {Arrays.fill(top,-.1f);for(int i=0;i<far.length;i++){double t=PI*(i%TURNS)/(TURNS-1);far[i]=(float)(1/sqrt(pow(sin(t)/4.3,2)+pow(cos(t)/2.4,2)));}}
-        static synchronized Contour of(Wardrobe w){
-            if(w==null)return PLAIN;Contour c=known.get(w.parts);if(c!=null)return c;c=new Contour();
+        static Contour of(Wardrobe w){
+            if(w==null)return PLAIN;Object key=w.pattern();Contour c=known.get(key);if(c!=null)return c;c=new Contour();
             for(var p:w.parts){
                 if(!(p.slot==2||p.slot==5||p.slot==8||p.slot==9||p.slot==11||p.slot>=13&&p.slot<=15)||p.slot!=9&&!p.visible(w.flags)||p.slot==9&&!p.hangs&&(w.flags&Look.OUTER)==0)continue;float[] v=p.mesh.v;
                 for(int j=0;j<v.length;j+=8)c.take(v[j]*16,v[j+1]*16,v[j+2]*16);
                 for(int f=0;f<p.mesh.index.length;f+=4){int a=p.mesh.index[f]*8,b=p.mesh.index[f+2]*8;c.take((v[a]+v[b])*8,(v[a+1]+v[b+1])*8,(v[a+2]+v[b+2])*8);}
             }
             if(w.fur&&!w.lace)for(int i=0;i<8;i++)c.top[i]-=1.3f;
-            known.put(w.parts,c);return c;
+            known.put(key,c);return c;
         }
         private void take(float x,float y,float z){
             x=abs(x);int row=(int)floor(y)+1;if(abs(z)<1.8f&&y<3.5f){int k=min(7,(int)x);if(x<6)top[k]=min(top[k],y);}

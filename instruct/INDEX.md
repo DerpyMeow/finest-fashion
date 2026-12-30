@@ -22,7 +22,7 @@ Read [current state](history/current-state.md) first. Choose a task below. Paths
 | Trimming a finished gown: gold lace, embroidery, woven patterns | [The royal finish of Scarlet Regent](design/royal-regent.md) |
 | Single pieces that belong to no outfit: 50 hairstyles, 20 faces, 15 pairs of shoes, 10 fans, 2 umbrellas | [The collection of 2.5](design/collection-2.5.md), [list](../build-log/claude-029-assets.md), [the hair since 2.5.1](../build-log/claude-030-hair.md) |
 | Bags, umbrellas, fans and hats of 3.0 | [The pieces of 3.0](design/collection-3.0.md) |
-| The seventeen outfits of 3.1 and the kit of the season | [Outfits of 3.1](design/outfits-3.1.md) |
+| The seventeen outfits of 3.1, the kit of the season and their finish of 3.4 | [Outfits of 3.1](design/outfits-3.1.md) |
 | Crashes, frame time and memory | [Atlas and performance](technical/materials-and-performance.md#textures-in-the-running-game) |
 | Generator | [Full schema](technical/AUTHORING.md), [binary format](technical/geometry-and-format.md), [atlas and budget](technical/materials-and-performance.md) |
 | Looks, salon, armor, movement, mannequin, network | [The Grand Atelier](technical/grand-atelier.md) |

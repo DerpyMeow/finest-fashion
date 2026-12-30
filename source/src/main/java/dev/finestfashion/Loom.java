@@ -51,6 +51,8 @@ final class Loom implements MultiBufferSource {
             }
         }
     }
+    /** Prepares a mesh for its first picture. Any thread may do it, the result is always the same. */
+    static void prepare(Mesh m,Atelier.Sheet sheet){if(m!=null&&m.cut==null)m.cut=new Cut(m,sheet);}
     static long pair(float a,float b){return Float.floatToRawIntBits(a)&0xffffffffL|(long)Float.floatToRawIntBits(b)<<32;}
 
     /** Stands in for the vertex buffer of one render type while the outfit is being posed. */
@@ -104,7 +106,9 @@ final class Loom implements MultiBufferSource {
     private final ArrayList<Runnable> jobs=new ArrayList<>();
     void clear(){used=0;key=null;jobs.clear();shade.begin();}
     /** Poses every panel that was put off. */
-    void sew(){try{Hands.all(jobs);}finally{jobs.clear();}}
+    void sew(){try{if(alone)for(var j:jobs)j.run();else Hands.all(jobs);}finally{jobs.clear();}}
+    /** Works without the helpers. */
+    boolean alone;
     private final Fit.Comb comb=new Fit.Comb();
     /** How much higher than on the first figure the gown lies while she sits, in pixels. */
     float raised;

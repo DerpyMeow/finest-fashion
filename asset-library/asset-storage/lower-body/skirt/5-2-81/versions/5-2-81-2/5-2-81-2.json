@@ -1,0 +1,57 @@
+{
+ "id": "5-2-81-2",
+ "name": "Bias Tartan Mini Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "traits": ["mini"],
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.189999998,
+    "drag": 0.569999993,
+    "flex": 1.0,
+    "flutter": 0.649999976,
+    "start": 9.600000381,
+    "end": 23.399999619
+   },
+   "vertices": 5652,
+   "faces": 4228
+  }
+ ],
+ "cloths": [
+  {
+   "name": "tartan",
+   "file": "5-2-81-2_tartan.png",
+   "fabric": ".",
+   "colors": [
+    [0, "tartan", "b4986f", "f2ebda"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-81-2_cloths.png",
+   "fabric": ".",
+   "colors": [
+    [100, "cloths_1", "b6916f", "d9bc9d"],
+    [101, "cloths_2", "86654d", "af906c"],
+    [102, "cloths_3", "856746", "a88862"],
+    [103, "cloths_4", "2a2321", "5a504c"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-2-81-2_trims.png",
+   "fabric": "m",
+   "colors": [
+    [100, "trims_1", "cba04a", "f6cd6c"],
+    [101, "trims_2", "3b2a20", "725948"],
+    [102, "trims_3", "3b2a20", "725948"],
+    [103, "trims_4", "3b2a20", "725948"]
+   ]
+  }
+ ]
+}

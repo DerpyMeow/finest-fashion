@@ -3,7 +3,7 @@
  "name": "Page-Boy with a Full Fringe",
  "type": "hair",
  "place": "hair",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 4598,
-   "faces": 3900
+   "vertices": 7117,
+   "faces": 5770
   },
   {
    "name": "framing",
@@ -34,8 +34,8 @@
     "start": -3.799999952,
     "end": 3.200000048
    },
-   "vertices": 2005,
-   "faces": 1690
+   "vertices": 3114,
+   "faces": 2535
   },
   {
    "name": "lengths",
@@ -50,8 +50,8 @@
     "start": -3.799999952,
     "end": 3.200000048
    },
-   "vertices": 5661,
-   "faces": 4872
+   "vertices": 9064,
+   "faces": 7564
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-59_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "c1a06f", "e3c698"]
+    [0, "hair", "c0a071", "e2c799"]
    ]
   }
  ]

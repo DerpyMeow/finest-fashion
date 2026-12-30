@@ -3,7 +3,7 @@
  "name": "Camel Sleeves with Button Tabs",
  "type": "sleeves",
  "place": "sleeves",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "left_sleeve",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 3313,
-   "faces": 2846
+   "vertices": 3857,
+   "faces": 3041
   },
   {
    "name": "right_sleeve",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 3313,
-   "faces": 2846
+   "vertices": 3857,
+   "faces": 3041
   }
  ],
  "cloths": [

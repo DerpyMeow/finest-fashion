@@ -124,9 +124,9 @@ final class Fit {
             for(int i=from,j=from*6;i<points;i++,j+=6){
                 float y=d[j+1]*16;if(y<.6f||y>25.8f)continue;
                 float x=d[j]*16,z=d[j+2]*16-axis(y),r=(float)Math.sqrt(x*x+z*z),t=push.turn(x,z),need=cloth.at(t,y);
-                // Points far inside the body are roots or the far side of a lock that lies in front.
+                // Points far inside the body are roots or the far side of a lock that lies in front. They are let go little by little, or a lock would jump when an arm lifts the cape above it.
                 if(need<=0||r>=need+GAP||r<need-(z>-1?reach:front))continue;
-                float k=need+GAP-r;if(front>5.5f)k*=Math.min(1,(r-need+(z>-1?reach:front))/2.5f);push.most(x,y,z,k*ease((y-.6f)/2.6f));any=true;
+                float k=need+GAP-r;k*=Math.min(1,(r-need+(z>-1?reach:front))/(front>5.5f?2.5f:1.5f));push.most(x,y,z,k*ease((y-.6f)/2.6f));any=true;
             }
             return any;
         }

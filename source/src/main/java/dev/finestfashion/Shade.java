@@ -14,7 +14,7 @@ final class Shade {
     static final float CELL=.4f;
     static final int DARKEST=112;
     private static final ExecutorService worker=Executors.newSingleThreadExecutor(r->{
-        Thread t=new Thread(r,"Finest Fashion shadows");t.setDaemon(true);t.setPriority(Thread.MIN_PRIORITY);return t;});
+        Thread t=new Thread(r,"Finest Fashion shadows");t.setDaemon(true);t.setPriority(Hands.CALM);return t;});
     private static final int KEEP=24;
     private static final Map<Set<Mesh>,Future<Map<Mesh,byte[]>>> done=new LinkedHashMap<>(16,.75f,true){
         @Override protected boolean removeEldestEntry(Map.Entry<Set<Mesh>,Future<Map<Mesh,byte[]>>> e){return size()>KEEP;}

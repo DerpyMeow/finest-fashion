@@ -3,7 +3,7 @@
  "name": "Beaded Yoke Collar",
  "type": "collar",
  "place": "collar",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "collar",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 51677,
-   "faces": 34273
+   "vertices": 31654,
+   "faces": 22219
   }
  ],
  "cloths": [

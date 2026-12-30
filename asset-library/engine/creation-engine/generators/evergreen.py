@@ -24,16 +24,16 @@ def snow(f,r,mat='gold',mid='pearl'):
     """A star of six points sewn from gold lace."""
     c,e,dn,o=f;out=[]
     for i in range(6):
-        a=TAU*i/6+pi/6;v=e*cos(a)+dn*sin(a);w=np.cross(o,v);out.append(leaf(c+v*r*.18,v,o,r*.55,mat,.34));out.append((mat,tube(np.stack([c+v*r*.6,c+v*r]),r*.05,4)))
+        a=TAU*i/6+pi/6;v=e*cos(a)+dn*sin(a);w=np.cross(o,v);out.append(leaf(c+v*r*.18,v,o,r*.55,mat,.34));out.append((mat,tube(np.stack([c+v*r*.6,c+v*r]),r*.05,3)))
         for s in(-1,1):out.append((mat,tube(np.stack([c+v*r*.62,c+v*r*.88+w*s*r*.24]),r*.045,3)))
-        out.append((mid,orb(c+v*r,[r*.09]*3,6,4,True)))
+        out.append((mid,orb(c+v*r,[r*.09]*3,5,3,True)))
     out.append((mid,orb(c+o*.04,[r*.16]*3,7,5,True)));return merged(out)
 def overskirt(grand=0):
     """The robe of velvet. Its open edges are ruched, and snowflakes in gold lace are sewn over the hips."""
     L=layers(grand);p=L.s['robe'];yield from G.lined(p,'velvet','green',base=.52,gap=.2,up=((.07,.35),(.2,.7)),grand=grand);n=away(p)
     for j in(0,-1):
         q=path(p[:,j]+n[:,j]*.10,121);m=path(n[:,j],121);d=unit(p[len(p)//2,1 if j==0 else -2]-p[len(p)//2,j])
-        for s in(-1,1):yield from frilled(q,m*.55+d*s,'champagne',.42,40,.13,4,.60)
+        for s in(-1,1):yield from frilled(q,m*.55+d*s,'champagne',.42,32,.13,3,.60)
     c=Cover(G,grand).add(p)
     # Gold snowflakes lie on the plain velvet between waist and first tier.
     for z,y,r in((24,11.6,.62),(46,12.0,.85),(72,11.3,.66),(98,12.1,.90),(128,11.5,.70),(158,12.1,.85),(180,11.2,.55),(202,12.1,.85),(232,11.5,.70),(262,12.1,.90),(288,11.3,.66),(314,12.0,.85),(336,11.6,.62)):yield from snow(c.on(z,y,.10,2),r)
@@ -45,8 +45,10 @@ def tiers(grand=0):
         h,m=[],[]
         for z in np.linspace(a,360-a,241):x,e,dn,o=c.on(z,y,.14,2);h.append(x);m.append(o)
         h,m=np.array(h),np.array(m)
-        for s in(-1,1):yield from frilled(h,m*.45+[0,s*1.,0],'champagne',.40,int(k*1.15),.11,3,.60)
-        yield from strung(h+m*.12,.085,'pearl')
+        for s in(-1,1):yield from frilled(h,m*.45+[0,s*1.,0],'champagne',.40,int(k*.80),.12,3,.60)
+        yield from strung(h+m*.12,.085,'pearl',2.3,4)
+    # A gold vine with pearls and small white flowers runs round the plain velvet above the last tier.
+    f=lambda y:[c.on(float(z),y,.10,2) for z in np.linspace(opening(L,20)+4.,356-opening(L,20),181)];A=[f(y) for y in(18.95,19.35,19.75)];P=Patch(np.array([[q[0] for q in r] for r in A]),np.array([[q[3] for q in r] for r in A]));yield from rinceau(P,'gold','gold',('flower','pearl'),4.4,.042,seed=3,off=.03,petal='rose',core='gold',size=1.25)
 SWAGS=((24,76,14.0,16.9),(76,130,14.2,17.4),(130,180,14.2,17.2),(180,230,14.2,17.2),(230,284,14.2,17.4),(284,336,14.0,16.9))
 def swags(grand=0):
     """Champagne silk hangs in shallow swags between roses and bows, and pearls follow every curve."""
@@ -56,13 +58,13 @@ def swags(grand=0):
         for r in(.55,.95):
             t=np.linspace(0,1,41);q=[]
             for z in t:x,e,dn,o=c.on(a+w*z,y+.35+(l+.2-y)*(1+.62*r)*(1-(2*z-1)**2)**.85*r/.95,.62,2);q.append(x)
-            yield from strung(np.array(q),.10,'pearl')
+            yield from strung(np.array(q),.10,'pearl',2.2,4)
     for i,(a,y) in enumerate(((24,14.0),(76,14.1),(130,14.2),(180,14.2),(230,14.2),(284,14.1),(336,14.0))):
         x,e,dn,o=c.on(a,y,.55,2);side=i%2==0
         if side:
             for d,(u,v,s) in enumerate(((0,0,.85),(-.95,.35,.62),(.85,.45,.58))):yield from flower(x+e*u+dn*v,unit(o+e*u*.3+dn*v*.2),s,ROSES,'rose','pearl',.5*d,20+i+d,1,4,3)
             for v in(-.9,.0,.9):out.append(leaf(x-o*.12+e*v*.9+dn*(.7-.2*abs(v)),unit(e*v+dn*.5),o,.85,'gold',.30))
-        else:yield from knotbow(x,(e,dn,o),1.35,.82,'silver',((-.45,2.6,.34),(.5,3.1,.36)),.42,.12,i);yield from jewel(x+o*.42,o,.18,'gold','pearl')
+        else:yield from knotbow(x,(e,dn,o),1.35,.82,'silver',((-.45,2.6,.34),(.5,3.1,.36)),.42,.12,i);yield from jewel(x+o*.42,o,.20,'gold','emerald',(1,1.2),'pearl');out+=pear(x+o*.44+dn*.28,dn,.75,.13,'pearl','gold')
     # Long ribbons with pearls hang from the roses at both hips.
     for a,g in((24,1),(336,-1)):
         for u,l in((g*2.,20.8),(g*7.,22.6)):
@@ -73,8 +75,15 @@ def bodice():
     yield from corset(neck,'velvet',1.0,shaded=panels(.52));t=np.linspace(-.085,.085,25)[None];k=np.linspace(0,1,21)[:,None];y=.62+9.3*k;p=onbod(t*(1-.55*k),y,.17);n=away(p);yield lit(p,'ivory',.60,n=n);yield from trim_(p.transpose(1,0,2)[:13]+n.transpose(1,0,2)[:13]*.03,'edge',2.4,n.transpose(1,0,2)[:13]);yield from trim_(p.transpose(1,0,2)[:11:-1]+n.transpose(1,0,2)[:11:-1]*.03,'edge',2.4,n.transpose(1,0,2)[:11:-1])
     for j in(0,-1):q=p[:,j]+n[:,j]*.05;yield from frilled(q,n[:,j]*.45+np.array([1.,0,0])*(1 if j else -1),'champagne',.48,17,.11,4,.60)
     yield from merged([z for y in np.linspace(3.6,9.3,8) for z in jewel(onbod(0.,y,.26),[0,-.03,-1.],.13,'gold','pearl')])
-    for i,(y,w,l) in enumerate(((2.75,.052,1.5),(1.75,.046,1.45),(.85,.038,1.35))):a=np.linspace(-w,w,31);q=onbod(a,y+0*a,.34+.05*i);yield from frilled(q,np.array([0,1.,-.34]),'ivory',l,3.2,.30,6,.60)
-    yield from laced(neck,'gold');q=onbod(np.linspace(-.5,.5,97),9.45+.75*bell(TAU*np.linspace(-.5,.5,97),.35),.22);yield from strung(q,.095,'pearl')
+    for i,(y,w,l) in enumerate(((3.05,.060,1.95),(1.95,.052,1.85),(.85,.042,1.75))):
+        # One fall of the jabot: soft flutes that open towards a rounded, corded edge.
+        a=np.linspace(-1,1,97)[None];r=np.linspace(0,1,9)[:,None];f=pleat(TAU*3.5*a+.5*sin(5*a+i)+i);h=l*r*(1-.42*abs(a)**2.4)+.10*f*r;q=onbod(a*w*(.78+.42*r),y+h,.20+.03*i+.34*r**.8+.20*f*r**.8);m=normals(q,False);m=m*(1 if m[...,2].sum()<0 else -1);yield lit(q,'ivory',np.clip(.58+.24*f*r-.14*(1-r),.05,.95),n=m);yield lit(q-m*.04,'ivory',.40,n=-m);yield cord_(q[-1],'ivory',.032,4);z=q[-1,4:-4];yield from picots(z,unit(q[-1,4:-4]-q[-3,4:-4]),'ivory',.17,.21,.020)
+    z=np.linspace(-.044,.044,25);q=onbod(z,.86+0*z,.34);yield from cable(q,'champagne',.075,.42,4)
+    yield from laced(neck,'gold',placket='champagne')
+    # Gold sprays climb over the velvet on both sides, in front and behind, and silk is worked over the ends of the bones.
+    for s in(-1,1):yield from spray(onb,s*47,9.0,-pi/2-s*.05,4.9,-s*.45,'gold','gold','rose','pearl',.40,seed=2+s,r=.032,off=.17);yield from spray(onb,180-s*40,9.0,-pi/2-s*.05,5.4,s*.45,'gold','gold','rose','pearl',.42,seed=7+s,r=.032,off=.17)
+    yield from flossing(onb,[(s*d,9.0,-1) for s in(-1,1) for d in(38,62,118,152)],'gold',.36)
+    q=onbod(np.linspace(-.5,.5,97),9.45+.75*bell(TAU*np.linspace(-.5,.5,97),.35),.22);yield from strung(q,.095,'pearl')
 def collar():
     """A high collar of lace with a small ruffle at the jaw and a cameo."""
     yield from highneck('ivory',-.75,1.25,.14,.60);t=np.linspace(0,1,97);q=np.array([throat(a,-.62,.16)[0] for a in t]);o=np.array([throat(a,-.62,.16)[1] for a in t]);yield from frilled(q,o*.8-[0,.62,0],'ivory',.50,27,.10,4,.62)
@@ -87,10 +96,13 @@ def sleeve(side=1):
     yield from slim(side,'ivory',8.8,.12);yield from balloon(side,'ivory',[(.80,.16,.02),(1.6,1.05,.16),(2.7,1.25,.20),(3.7,.75,.12),(4.3,.28,.04)],11,.7,3,.05,inner=.5)
     q=armat(side,np.linspace(0,TAU,61),np.full(61,4.25),np.full(61,.36));o=unit((q-[5.95*side,0,0])*[1,0,1])
     for s in(-1,1):yield from frilled(q,o*.55+[0,s*1.,0],'champagne',.42,17,.11,3,.60)
-    yield from strung(q+o*.10,.085,'pearl')
-    a=np.linspace(0,TAU,73)[None];k=np.linspace(0,1,15)[:,None];f=pleat(5*a+.7*sin(2*a));y=4.3+(5.0+1.0*(.5-.5*cos(a+pi/2*side*0))*0)*k;r=.30+.10*k+1.55*np.clip((k-.35)/.65,0,1)**1.5+.22*f*k**2;p=armat(side,a,y,r);n=outwards(p,True,(5.95*side,0));yield lit(p,'velvet',np.clip(.52+.20*f*k,.05,.95),n=n);yield lit(p-n*.08,'green',.42,n=-n);yield from trim_(p[-4:]+n[-4:]*.05,'vine',2.6,n[-4:])
-    for i,(h,w,b) in enumerate(((13,1.25,.50),(11,1.20,.30))):q=p[h]-n[h]*(.16+.1*i);o=n[h];yield from frilled(q,o*.35+[0,1.,0],'ivory',w,13,.17,5,.60)
-    yield from strung(p[-1]+n[-1]*.05,.08,'pearl')
+    yield from strung(q+o*.10,.085,'pearl',2.3,4)
+    a=np.linspace(0,TAU,73)[None];k=np.linspace(0,1,15)[:,None];f=pleat(5*a+.7*sin(2*a));y=4.3+(5.0+1.0*(.5-.5*cos(a+pi/2*side*0))*0)*k;r=.30+.10*k+1.55*np.clip((k-.35)/.65,0,1)**1.5+.22*f*k**2;p=armat(side,a,y,r);n=outwards(p,True,(5.95*side,0));yield lit(p,'velvet',np.clip(.52+.20*f*k,.05,.95),n=n);yield lit(p-n*.08,'green',.42,n=-n);yield from trim_(p[-4:]+n[-4:]*.05,'vine',2.6,n[-4:]);yield cord_(p[-4]+n[-4]*.05,'gold',.032,3,closed=True);A=np.linspace(0,1,9)
+    for b in(8,28):
+        q=p[4:11,b*1+4]+n[4:11,b+4]*.05;yield 'gold',tube(q,.030,3)
+        yield from merged([leaf(q[i],unit((q[i]-q[i-1])*-1+(p[4+i,b+5]-p[4+i,b+3])*s*2.2),n[4+i,b+4],.50,'gold',.32) for i in range(1,7) for s in(-1,1)]);yield from flower(q[0]+n[4,b+4]*.05,n[4,b+4],.40,((6,1.,.95,.46,.05),(5,.6,.76,.44,0)),'rose','pearl',b,b,3)
+    for i,(h,w,b) in enumerate(((13,1.25,.50),(11,1.20,.30))):q=p[h]-n[h]*(.16+.1*i);o=n[h];yield from frilled(q,o*.35+[0,1.,0],'ivory',w,13,.17,4,.60)
+    yield from strung(p[-1]+n[-1]*.05,.08,'pearl',2.4,4)
 def earrings():
     for s in(-1,1):yield from chandelier(s,((.45,.0,1),(1.0,.0,1)),'gold','pearl')
 def halo():

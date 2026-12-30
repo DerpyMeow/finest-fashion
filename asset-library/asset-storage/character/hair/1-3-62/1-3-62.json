@@ -3,7 +3,7 @@
  "name": "Shoulder Twist-Out",
  "type": "hair",
  "place": "hair",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 5547,
-   "faces": 4603
+   "vertices": 7407,
+   "faces": 6008
   },
   {
    "name": "framing",
@@ -50,8 +50,8 @@
     "start": -3.799999952,
     "end": 3.200000048
    },
-   "vertices": 11658,
-   "faces": 9355
+   "vertices": 12106,
+   "faces": 9775
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-62_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "251611", "38231b"]
+    [0, "hair", "271812", "3b261c"]
    ]
   }
  ]

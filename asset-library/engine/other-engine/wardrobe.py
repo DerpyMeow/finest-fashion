@@ -177,7 +177,7 @@ def compare(work,classes,empty):
 
 def checks(ids):
     """Name, class and options of every check of a release. The long ones are cut into shares that run side by side."""
-    jobs=[('WardrobeCheck','-Dprobe=true'),('LoadCheck',),('ArmCheck',),('LookCheck','-Dgame=.'),('OwnerCheck',),('BlinkCheck',),('RestCheck',),('TimberCheck',),('ServerCheck',),('SwayCheck',),('RuffCheck',),('RuffCheck','-Dneck=true')]
+    jobs=[('WardrobeCheck','-Dprobe=true'),('LoadCheck',),('ArmCheck',),('LookCheck','-Dgame=.'),('OwnerCheck',),('BlinkCheck',),('RestCheck',),('RotationCheck',),('UpdateCheck',),('TimberCheck',),('ServerCheck',),('SwayCheck',),('RuffCheck',),('RuffCheck','-Dneck=true')]
     jobs+=[('FigureCheck',f'-Dshare={i}','-Dof=3') for i in range(3)]
     for n in('HairCheck','GaitCheck','ArmorCheck','KneeCheck','HandbagCheck','UmbrellaCheck'):jobs+=[(n,f'-Dshare={i}','-Dof=6') for i in range(6)]
     jobs+=[('AtelierCheck',f'-Dshare={i}/4') for i in range(4)]
@@ -185,7 +185,7 @@ def checks(ids):
     jobs+=[('GaitCheck','-Dlook='+n,'-Dfigure='+f) for n,f in(('rosarium','1-1-3'),('verdant','1-1-4'))]
     own=dict(winter='WinterWardrobeTest',rose='RoseCheck',emerald='PenelopeCheck',celestial='CelestialCheck',accused='AccusedCheck',empress='EmpressCheck',couturiere='CouturiereCheck')
     return jobs+[(own[n],) for n in ids if n in own]+[('GalaCheck','-Dlook='+n) for n in GALA+COUTURE+WINTER if n in ids]
-QUICK=('SwayCheck','WardrobeCheck','ServerCheck','TimberCheck','RestCheck')
+QUICK=('SwayCheck','WardrobeCheck','ServerCheck','TimberCheck','RestCheck','RotationCheck','UpdateCheck')
 def run(jar,cl,work,wanted=None):
     with ZipFile(jar) as z:ids=z.read('assets/finest_fashion/wardrobe/index.txt').decode().split()
     jobs=[j for j in checks(ids) if not wanted or j[0] in wanted or j[-1].removeprefix('-Dlook=') in wanted]

@@ -34,11 +34,11 @@ public class RestCheck {
   String box="{\"finest_fashion_wardrobe\":2,\"worn\":\"swan\",\"looks\":["+old("abcd1234","Sunday","swan","")+"],\"presets\":["+mine+","+heirs+","+old("","The Swan Vow","swan","")+","+old("","The Olive Promenade","olive","")+",{\"finest_fashion\":1,\"base\":\"not_yet_made\",\"switches\":77}],\"rotation\":[\"swan\",\"winter\",\"my:abcd1234\"],\"favorites\":[\"olive\",\"rose\"]}";
   Trunk t=Trunk.parse(box);
   assert t.worn.equals("rosempress")&&t.look("rosempress").state==1&&t.look("violet").state==9&&t.adjusted.keySet().equals(Set.of("violet","rosempress")):t.text();
-  assert t.saved.get("abcd1234").base.equals("rosempress")&&t.saved.get("abcd1234").name.equals("Sunday")&&t.rotation.equals(List.of("winter","my:abcd1234"))&&t.favorites.equals(Set.of("rose"))&&t.rested.size()==2:t.text()+t.rested;
+  assert t.saved.get("abcd1234").base.equals("rosempress")&&t.saved.get("abcd1234").name.equals("Sunday")&&t.rotation.subList(0,Catalog.ids().size()).equals(Catalog.ids())&&t.rotation.get(t.rotation.size()-1).equals("my:abcd1234")&&t.favorites.equals(Set.of("rose"))&&t.rested.size()==2:t.text()+t.rested;
   // The player hears of it once, also through a server, and afterwards nothing of it is left in the text.
   Trunk u=Trunk.parse(t.text());assert u.rested.equals(t.rested);u.rested.clear();String clean=u.text();for(String g:GONE)assert !clean.contains("\""+g+"\"");assert Trunk.parse(clean).rested.isEmpty()&&Trunk.parse(clean).text().equals(clean);
   assert Trunk.parse("{\"finest_fashion_wardrobe\":2,\"worn\":\"\",\"rotation\":[\"swan\",\"olive\"],\"favorites\":[]}").rotation.equals(Catalog.ids());
-  assert Trunk.parse("{\"finest_fashion_wardrobe\":2,\"worn\":\"\",\"rotation\":[],\"favorites\":[]}").rotation.isEmpty();
+  assert Trunk.parse("{\"finest_fashion_wardrobe\":2,\"worn\":\"\",\"rotation\":[],\"known\":[\"violet\"],\"favorites\":[]}").rotation.isEmpty();
   // An older game on a new server wears such an outfit.
   var n=new Look.Notes();Look worn=Look.parse(old("","The Swan Vow","swan",""),true,n);assert t.wear(worn,n)&&t.look("rosempress").state==1&&t.worn.equals("rosempress");
 

@@ -3,7 +3,7 @@
  "name": "Grand Taffeta Hip Poufs",
  "type": "overskirt",
  "place": "overskirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "overskirt",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 10268,
-   "faces": 9300
+   "vertices": 55755,
+   "faces": 28223
   }
  ],
  "cloths": [
@@ -32,6 +32,17 @@
     [101, "cloths_2", "211c26", "52485a"],
     [102, "cloths_3", "a98a77", "dabdaa"],
     [103, "cloths_4", "393037", "80707b"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-37_trims.png",
+   "fabric": "gmss",
+   "colors": [
+    [100, "trims_1", "16131a", "91899b"],
+    [101, "trims_2", "a9a6b0", "d7d4df"],
+    [102, "trims_3", "18141b", "48404f"],
+    [103, "trims_4", "18141b", "48404f"]
    ]
   }
  ]

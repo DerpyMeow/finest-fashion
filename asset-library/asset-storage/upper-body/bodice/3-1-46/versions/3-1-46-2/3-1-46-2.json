@@ -1,0 +1,88 @@
+{
+ "id": "3-1-46-2",
+ "name": "Belted Camel Jacket",
+ "type": "bodice",
+ "place": "bodice",
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "jacket",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 12209,
+   "faces": 9198
+  },
+  {
+   "name": "belt",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 3523,
+   "faces": 2310
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-46-2_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-46-2_cloths.png",
+   "fabric": ".",
+   "colors": [
+    [100, "cloths_1", "b6916f", "d9bc9d"],
+    [101, "cloths_2", "86654d", "af906c"],
+    [102, "cloths_3", "856746", "a88862"],
+    [103, "cloths_4", "2a2321", "5a504c"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-46-2_trims.png",
+   "fabric": "m",
+   "colors": [
+    [100, "trims_1", "cba04a", "f6cd6c"],
+    [101, "trims_2", "3b2a20", "725948"],
+    [102, "trims_3", "3b2a20", "725948"],
+    [103, "trims_4", "3b2a20", "725948"]
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@
  "name": "High Curly Puff",
  "type": "hair",
  "place": "hair",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 28549,
-   "faces": 23279
+   "vertices": 34913,
+   "faces": 28189
   },
   {
    "name": "framing",
@@ -44,7 +44,7 @@
    "file": "1-3-84_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "3e241a", "583728"]
+    [0, "hair", "40261b", "5b392b"]
    ]
   }
  ]

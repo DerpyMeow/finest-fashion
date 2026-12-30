@@ -3,7 +3,7 @@
  "name": "Silver and Jet Drops",
  "type": "earrings",
  "place": "earrings",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "earrings",
@@ -18,19 +18,19 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 1994,
-   "faces": 776
+   "vertices": 2214,
+   "faces": 912
   }
  ],
  "cloths": [
   {
    "name": "trims",
    "file": "2-3-37_trims.png",
-   "fabric": "mggg",
+   "fabric": "mgmg",
    "colors": [
     [100, "trims_1", "a4a3ad", "d2d0dc"],
     [101, "trims_2", "19161d", "928e99"],
-    [102, "trims_3", "19161d", "928e99"],
+    [102, "trims_3", "c39b4a", "f5efe2"],
     [103, "trims_4", "19161d", "928e99"]
    ]
   }

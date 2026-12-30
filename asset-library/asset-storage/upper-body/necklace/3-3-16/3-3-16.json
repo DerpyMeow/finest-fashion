@@ -3,7 +3,7 @@
  "name": "Pearl Ropes with a Red Heart",
  "type": "necklace",
  "place": "necklace",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "necklace",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 35043,
-   "faces": 8960
+   "vertices": 10840,
+   "faces": 7252
   }
  ],
  "cloths": [

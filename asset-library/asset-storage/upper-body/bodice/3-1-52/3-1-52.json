@@ -3,7 +3,7 @@
  "name": "Jewelled Ice-Blue Bodice",
  "type": "bodice",
  "place": "bodice",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "shoulders",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 23810,
-   "faces": 15042
+   "vertices": 21788,
+   "faces": 14985
   }
  ],
  "cloths": [

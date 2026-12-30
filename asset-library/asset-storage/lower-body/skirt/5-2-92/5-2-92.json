@@ -3,7 +3,7 @@
  "name": "Blue Satin Skirt with a Sapphire Band",
  "type": "skirt",
  "place": "skirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "skirt",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 17927,
-   "faces": 13182
+   "vertices": 59303,
+   "faces": 23009
   }
  ],
  "cloths": [

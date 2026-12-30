@@ -3,7 +3,7 @@
  "name": "Grand Poppy Embroidered Ivory Skirt",
  "type": "skirt",
  "place": "skirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "skirt",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 17509,
-   "faces": 12619
+   "vertices": 32926,
+   "faces": 23346
   },
   {
    "name": "peplum",
@@ -34,8 +34,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 2774,
-   "faces": 2320
+   "vertices": 3854,
+   "faces": 2995
   }
  ],
  "cloths": [

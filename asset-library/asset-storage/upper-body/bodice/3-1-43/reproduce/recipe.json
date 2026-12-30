@@ -35,6 +35,13 @@
    "lit": "#fffcf0",
    "style": "edge"
   },
+  "rose": {
+   "kind": "at_petal",
+   "color": "#f4efe4",
+   "deep": "#c3b79d",
+   "lit": "#ffffff",
+   "accent": "#8a9a72"
+  },
   "cloths": {
    "kind": "at_sheet_vine",
    "cells": [

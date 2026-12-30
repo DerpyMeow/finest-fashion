@@ -1,0 +1,80 @@
+{
+ "id": "4-1-48-2",
+ "name": "Velvet Sleeves with Silk Puffs",
+ "type": "sleeves",
+ "place": "sleeves",
+ "panels": [
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 11994,
+   "faces": 9932
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 12024,
+   "faces": 9948
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "4-1-48-2_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "1b347d", "4d6dbe"]
+   ]
+  },
+  {
+   "name": "lacefall",
+   "file": "4-1-48-2_lacefall.png",
+   "fabric": ".",
+   "colors": [
+    [0, "lacefall", "ddd7cc", "faf9f7"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "4-1-48-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "e7e0d2", "fffef7"],
+    [101, "cloths_2", "d3a440", "f9dc91"],
+    [102, "cloths_3", "26469d", "7290dc"],
+    [103, "cloths_4", "182e72", "435fad"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-48-2_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c79a42", "f6c663"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "2346a5", "b6c4eb"],
+    [103, "trims_4", "2346a5", "b6c4eb"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "5-2-79-2",
+ "name": "Flounced Black Skirt with Brocade Panel",
+ "type": "skirt",
+ "place": "skirt",
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 23817,
+   "faces": 16808
+  }
+ ],
+ "cloths": [
+  {
+   "name": "figure",
+   "file": "5-2-79-2_figure.png",
+   "fabric": "t",
+   "colors": [
+    [0, "figure", "352e3a", "423c48"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-79-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "1a181e", "45404d"],
+    [101, "cloths_2", "4a3266", "8869ac"],
+    [102, "cloths_3", "4b3368", "8a6bae"],
+    [103, "cloths_4", "4b3368", "8a6bae"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-2-79-2_trims.png",
+   "fabric": "mgmg",
+   "colors": [
+    [100, "trims_1", "a4a3ad", "d2d0dc"],
+    [101, "trims_2", "19161d", "928e99"],
+    [102, "trims_3", "c39b4a", "f5efe2"],
+    [103, "trims_4", "19161d", "928e99"]
+   ]
+  }
+ ]
+}

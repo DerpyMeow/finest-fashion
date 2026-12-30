@@ -3,7 +3,7 @@
  "name": "Grand Black Skirt with Scrolled Panel",
  "type": "skirt",
  "place": "skirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "skirt",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 15619,
-   "faces": 11972
+   "vertices": 16779,
+   "faces": 12900
   }
  ],
  "cloths": [

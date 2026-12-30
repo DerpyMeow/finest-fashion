@@ -17,7 +17,8 @@
    "color": "#2a1a14",
    "deep": "#0e0705",
    "lit": "#684a3b",
-   "style": "coil"
+   "style": "coil",
+   "rich": 0.6
   }
  },
  "profiles": {}

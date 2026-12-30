@@ -3,7 +3,7 @@
  "name": "Crystal Collar with a Drop",
  "type": "necklace",
  "place": "necklace",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "necklace",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 19517,
-   "faces": 7380
+   "vertices": 11389,
+   "faces": 5112
   }
  ],
  "cloths": [

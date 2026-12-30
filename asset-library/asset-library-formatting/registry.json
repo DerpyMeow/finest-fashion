@@ -689,26 +689,28 @@
   },
   "1-3-41": {
    "name": "Court Lady Straight Cut",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": [],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; uneven strands in the fringe; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10578 quads before, 15955 now"
    }
   },
   "1-3-42": {
    "name": "Tapered Short Coils",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": [],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: more small coils of mixed size at the outline. Same cut, length and color. 17272 quads before, 23032 now"
    }
   },
   "1-3-43": {
@@ -721,7 +723,7 @@
   },
   "1-3-44": {
    "name": "Long Centre-Parted Sheen",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -729,12 +731,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths; a few loose hairs before the ears. Same cut, length and color. 11556 quads before, 16435 now"
    }
   },
   "1-3-45": {
    "name": "Screen Waves over One Shoulder",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -742,12 +745,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown. Same cut, length and color. 15918 quads before, 23052 now"
    }
   },
   "1-3-46": {
    "name": "Feathered Layers with a Curtain Fringe",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -755,12 +759,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 16030 quads before, 22687 now"
    }
   },
   "1-3-47": {
    "name": "Siren Waves",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -768,12 +773,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 19456 quads before, 26287 now"
    }
   },
   "1-3-48": {
    "name": "Long Ringlet Fall",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -781,12 +787,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: finer strands round every curl; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 21658 quads before, 27992 now"
    }
   },
   "1-3-49": {
    "name": "Lioness Coils",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -794,11 +801,26 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: Locks lie closer to the head and no longer stand away in loops",
-    "3": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "3": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "4": "2026-12-30: Finish of 3.4.0: finer strands round every curl; more small coils of mixed size at the outline; narrower locks half sunk into the broad ones, each with its own course. Same cut, length and color. 24441 quads before, 28503 now"
    }
   },
   "1-3-50": {
    "name": "Long Box Braids",
+   "version": 4,
+   "status": "approved",
+   "source": "hair",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: finer winding in every twist, with loose hairs; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 24095 quads before, 25428 now"
+   }
+  },
+  "1-3-51": {
+   "name": "Half-Tied Long Locs",
    "version": 3,
    "status": "approved",
    "source": "hair",
@@ -807,24 +829,12 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
-   }
-  },
-  "1-3-51": {
-   "name": "Half-Tied Long Locs",
-   "version": 2,
-   "status": "approved",
-   "source": "hair",
-   "form": "",
-   "presets": [],
-   "history": {
-    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "3": "2026-12-30: Finish of 3.4.0: finer winding in every twist, with loose hairs; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 23195 quads before, 24122 now"
    }
   },
   "1-3-52": {
    "name": "Rope-Twist Crown with Loose Waves",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -832,48 +842,52 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 19890 quads before, 26024 now"
    }
   },
   "1-3-53": {
    "name": "Half-Up Top Knot",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": [],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: combed strands on the knot; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 17424 quads before, 25705 now"
    }
   },
   "1-3-54": {
    "name": "Slicked-Back Long Hair",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": ["Raven Rosette", "Houndstooth Atelier", "Teal Medallion"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10734 quads before, 16641 now"
    }
   },
   "1-3-55": {
    "name": "Long Wolf Shag",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": [],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; finer locks over the layers; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 18332 quads before, 25353 now"
    }
   },
   "1-3-56": {
    "name": "Pinned-Side Spiral Curls",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -881,12 +895,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: finer strands round every curl; narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown. Same cut, length and color. 22314 quads before, 27923 now"
    }
   },
   "1-3-57": {
    "name": "Rolled Butterfly Blow-Out",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -894,11 +909,26 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 16010 quads before, 23421 now"
    }
   },
   "1-3-58": {
    "name": "Collarbone Blunt Cut",
+   "version": 4,
+   "status": "approved",
+   "source": "hair",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10042 quads before, 13878 now"
+   }
+  },
+  "1-3-59": {
+   "name": "Page-Boy with a Full Fringe",
    "version": 3,
    "status": "approved",
    "source": "hair",
@@ -907,24 +937,12 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
-   }
-  },
-  "1-3-59": {
-   "name": "Page-Boy with a Full Fringe",
-   "version": 2,
-   "status": "approved",
-   "source": "hair",
-   "form": "",
-   "presets": [],
-   "history": {
-    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10462 quads before, 15869 now"
    }
   },
   "1-3-60": {
    "name": "Deep-Parted Shoulder Waves",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -932,59 +950,12 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 15416 quads before, 22047 now"
    }
   },
   "1-3-61": {
    "name": "Curly Shag with Curled Fringe",
-   "version": 2,
-   "status": "approved",
-   "source": "hair",
-   "form": "",
-   "presets": [],
-   "history": {
-    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
-   }
-  },
-  "1-3-62": {
-   "name": "Shoulder Twist-Out",
-   "version": 2,
-   "status": "approved",
-   "source": "hair",
-   "form": "",
-   "presets": [],
-   "history": {
-    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
-   }
-  },
-  "1-3-63": {
-   "name": "Bouffant Flip",
-   "version": 2,
-   "status": "approved",
-   "source": "hair",
-   "form": "",
-   "presets": [],
-   "history": {
-    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
-   }
-  },
-  "1-3-64": {
-   "name": "Rounded Cloud Afro",
-   "version": 2,
-   "status": "approved",
-   "source": "hair",
-   "form": "",
-   "presets": ["Crimson Noblewoman", "Scarlet Regent, Stately"],
-   "history": {
-    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
-   }
-  },
-  "1-3-65": {
-   "name": "Winged Mid-Length Sweep",
    "version": 3,
    "status": "approved",
    "source": "hair",
@@ -993,12 +964,65 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-30: Finish of 3.4.0: finer strands round every curl; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 21260 quads before, 28187 now"
+   }
+  },
+  "1-3-62": {
+   "name": "Shoulder Twist-Out",
+   "version": 3,
+   "status": "approved",
+   "source": "hair",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 17243 quads before, 19068 now"
+   }
+  },
+  "1-3-63": {
+   "name": "Bouffant Flip",
+   "version": 3,
+   "status": "approved",
+   "source": "hair",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 13400 quads before, 20110 now"
+   }
+  },
+  "1-3-64": {
+   "name": "Rounded Cloud Afro",
+   "version": 3,
+   "status": "approved",
+   "source": "hair",
+   "form": "",
+   "presets": ["Crimson Noblewoman", "Scarlet Regent, Stately"],
+   "history": {
+    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: more small coils of mixed size at the outline. Same cut, length and color. 21147 quads before, 26872 now"
+   }
+  },
+  "1-3-65": {
+   "name": "Winged Mid-Length Sweep",
+   "version": 4,
+   "status": "approved",
+   "source": "hair",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 11490 quads before, 17182 now"
    }
   },
   "1-3-66": {
    "name": "Twin-Twist Half-Up Waves",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1006,24 +1030,26 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: combed strands on the knot; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 15978 quads before, 21296 now"
    }
   },
   "1-3-67": {
    "name": "Shoulder Locs Swept Aside",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": [],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: finer winding in every twist, with loose hairs; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 17380 quads before, 18824 now"
    }
   },
   "1-3-68": {
    "name": "Long-Fringed Pixie",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1031,36 +1057,39 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks along the combed crown. Same cut, length and color. 11600 quads before, 16204 now"
    }
   },
   "1-3-69": {
    "name": "Tousled Crop",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": [],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown. Same cut, length and color. 12562 quads before, 17246 now"
    }
   },
   "1-3-70": {
    "name": "Paris Bob",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": [],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; uneven strands in the fringe; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10786 quads before, 15195 now"
    }
   },
   "1-3-71": {
    "name": "Swept A-Line Bob",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1068,36 +1097,12 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 15028 quads before, 20925 now"
    }
   },
   "1-3-72": {
    "name": "Finger-Waved Crop",
-   "version": 2,
-   "status": "approved",
-   "source": "hair",
-   "form": "",
-   "presets": [],
-   "history": {
-    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
-   }
-  },
-  "1-3-73": {
-   "name": "Round Curled Bob",
-   "version": 3,
-   "status": "approved",
-   "source": "hair",
-   "form": "",
-   "presets": [],
-   "history": {
-    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: Locks lie closer to the head and no longer stand away in loops",
-    "3": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
-   }
-  },
-  "1-3-74": {
-   "name": "Asymmetric Tucked Bob",
    "version": 3,
    "status": "approved",
    "source": "hair",
@@ -1106,12 +1111,12 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-30: Finish of 3.4.0: finer strands. Same cut, length and color. 12480 quads before, 13715 now"
    }
   },
-  "1-3-75": {
-   "name": "Soft Nape-Length Cut",
-   "version": 3,
+  "1-3-73": {
+   "name": "Round Curled Bob",
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1119,60 +1124,93 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: Locks lie closer to the head and no longer stand away in loops",
-    "3": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "3": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "4": "2026-12-30: Finish of 3.4.0: finer strands round every curl; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 22872 quads before, 28527 now"
    }
   },
-  "1-3-76": {
-   "name": "Slicked Side-Parted Crop",
-   "version": 2,
+  "1-3-74": {
+   "name": "Asymmetric Tucked Bob",
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": [],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 11318 quads before, 15493 now"
+   }
+  },
+  "1-3-75": {
+   "name": "Soft Nape-Length Cut",
+   "version": 4,
+   "status": "approved",
+   "source": "hair",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
+    "2": "2026-12-27: Locks lie closer to the head and no longer stand away in loops",
+    "3": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; finer locks over the layers; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 13698 quads before, 20015 now"
+   }
+  },
+  "1-3-76": {
+   "name": "Slicked Side-Parted Crop",
+   "version": 3,
+   "status": "approved",
+   "source": "hair",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks along the combed crown. Same cut, length and color. 6720 quads before, 9864 now"
    }
   },
   "1-3-77": {
    "name": "French Twist",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": ["Antique Taffeta", "Teal Medallion"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks along the combed crown; a few loose hairs before the ears. Same cut, length and color. 13786 quads before, 19291 now"
    }
   },
   "1-3-78": {
    "name": "Gibson Pouf",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": ["Antique Taffeta", "Evergreen Winter Ball", "Crimson Opera Robe", "Royal Masquerade"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: combed strands on the knot. Same cut, length and color. 12264 quads before, 18534 now"
    }
   },
   "1-3-79": {
    "name": "Victory Rolls",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": [],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: combed strands on the rolls; narrower locks along the combed crown. Same cut, length and color. 14090 quads before, 17230 now"
    }
   },
   "1-3-80": {
    "name": "High Straight Ponytail",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1180,11 +1218,26 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Crest of the tail opened for 2.7.0: the locks part where the tail bends over, instead of standing up in one point. Cut, length, dyes and movement as before."
+    "3": "2026-12-29: Crest of the tail opened for 2.7.0: the locks part where the tail bends over, instead of standing up in one point. Cut, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: a few loose hairs before the ears. Same cut, length and color. 14962 quads before, 22022 now"
    }
   },
   "1-3-81": {
    "name": "Low Ribbon-Wrapped Tail",
+   "version": 4,
+   "status": "approved",
+   "source": "hair",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks along the combed crown. Same cut, length and color. 18182 quads before, 25732 now"
+   }
+  },
+  "1-3-82": {
+   "name": "Twin Buns with a Fringe",
    "version": 3,
    "status": "approved",
    "source": "hair",
@@ -1193,60 +1246,51 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
-   }
-  },
-  "1-3-82": {
-   "name": "Twin Buns with a Fringe",
-   "version": 2,
-   "status": "approved",
-   "source": "hair",
-   "form": "",
-   "presets": [],
-   "history": {
-    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "3": "2026-12-30: Finish of 3.4.0: combed strands on the knot; narrower locks half sunk into the broad ones, each with its own course; finer locks over the layers. Same cut, length and color. 15904 quads before, 22741 now"
    }
   },
   "1-3-83": {
    "name": "Regency Curls",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": ["Crimson Opera Robe", "Violet Polonaise", "Royal Masquerade"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: finer strands round every curl; a second, finer strand in every ringlet and looser ends; finer strands and light on every crossing of the braids. Same cut, length and color. 18173 quads before, 23827 now"
    }
   },
   "1-3-84": {
    "name": "High Curly Puff",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": ["Verdant Estate"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: livelier coils of uneven width; more small coils of mixed size at the outline. Same cut, length and color. 23674 quads before, 28584 now"
    }
   },
   "1-3-85": {
    "name": "Powdered Rococo Pompadour",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": [],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: finer strands round every curl; combed strands on the rolls; combed strands on the knot. Same cut, length and color. 25990 quads before, 29925 now"
    }
   },
   "1-3-86": {
    "name": "Heavy Braid over the Shoulder",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1254,11 +1298,39 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: finer strands and light on every crossing of the braids; narrower locks along the combed crown. Same cut, length and color. 10309 quads before, 12517 now"
    }
   },
   "1-3-87": {
    "name": "Twin Plaits",
+   "version": 4,
+   "status": "approved",
+   "source": "hair",
+   "form": "",
+   "presets": [],
+   "history": {
+    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: finer strands and light on every crossing of the braids; narrower locks along the combed crown. Same cut, length and color. 11728 quads before, 14643 now"
+   }
+  },
+  "1-3-88": {
+   "name": "Halo Braid",
+   "version": 3,
+   "status": "approved",
+   "source": "hair",
+   "form": "",
+   "presets": ["Gilded Meadow", "Glacial Procession"],
+   "history": {
+    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: finer strands and light on every crossing of the braids; narrower locks along the combed crown. Same cut, length and color. 14783 quads before, 18908 now"
+   }
+  },
+  "1-3-89": {
+   "name": "Cornrows to a Low Knot",
    "version": 3,
    "status": "approved",
    "source": "hair",
@@ -1267,36 +1339,12 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
-   }
-  },
-  "1-3-88": {
-   "name": "Halo Braid",
-   "version": 2,
-   "status": "approved",
-   "source": "hair",
-   "form": "",
-   "presets": ["Gilded Meadow", "Glacial Procession"],
-   "history": {
-    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
-   }
-  },
-  "1-3-89": {
-   "name": "Cornrows to a Low Knot",
-   "version": 2,
-   "status": "approved",
-   "source": "hair",
-   "form": "",
-   "presets": [],
-   "history": {
-    "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "3": "2026-12-30: Finish of 3.4.0: finer winding in every twist, with loose hairs; combed strands on the knot. Same cut, length and color. 10716 quads before, 18565 now"
    }
   },
   "1-3-90": {
    "name": "Looped Court Braids",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1304,19 +1352,21 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before."
+    "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
+    "4": "2026-12-30: Finish of 3.4.0: finer strands and light on every crossing of the braids; combed strands on the knot; narrower locks along the combed crown. Same cut, length and color. 14162 quads before, 18092 now"
    }
   },
   "1-3-91": {
    "name": "High Ballet Bun",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "hair",
    "form": "",
    "presets": ["Raven Rosette"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
-    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
+    "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
+    "3": "2026-12-30: Finish of 3.4.0: combed strands on the knot; narrower locks along the combed crown; a few loose hairs before the ears. Same cut, length and color. 13046 quads before, 18301 now"
    }
   },
   "2-1-1": {
@@ -1626,101 +1676,110 @@
   },
   "2-1-34": {
    "name": "Rolled Red Felt Hat",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "headwear",
    "form": "",
    "presets": ["Houndstooth Atelier"],
    "history": {
-    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0"
+    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: stitched brim, bound ribbon with a pin"
    }
   },
   "2-1-35": {
    "name": "Puckered Cap with Pearl Pins",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "headwear",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
-    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: stones, bound rims and picots on the pleated headdress"
    }
   },
   "2-1-36": {
    "name": "Wire Coil Headpiece",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "headwear",
    "form": "",
    "presets": ["Raven Rosette"],
    "history": {
-    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: more and finer coils with jet at their ends"
    }
   },
   "2-1-37": {
    "name": "Halo Bonnet with Roses and Gold Leaves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "headwear",
    "form": "",
    "presets": ["Evergreen Winter Ball"],
    "history": {
-    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer roses, leaves and pearls"
    }
   },
   "2-1-38": {
    "name": "Tall Silver Lattice Crown",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "headwear",
    "form": "",
    "presets": ["Crimson Opera Robe"],
    "history": {
-    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: leaves, drops in the arches, rubies"
    }
   },
   "2-1-39": {
    "name": "Garnet Brow Band",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "headwear",
    "form": "",
    "presets": ["Gilded Meadow"],
    "history": {
-    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold leaves, fine arches and garnet drop"
    }
   },
   "2-1-40": {
    "name": "Wide Midnight Hat with Dusk Flowers",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "headwear",
    "form": "",
    "presets": ["Midnight Arcade"],
    "history": {
-    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: braid with crystals round the crown, finer flowers"
    }
   },
   "2-1-41": {
    "name": "Silver Fur Hood",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "headwear",
    "form": "",
    "presets": ["Glacial Procession"],
    "history": {
-    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: jewelled band, great star on the back of the head, denser fur"
    }
   },
   "2-1-42": {
    "name": "Gold Filigree Mask and Tiara",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "headwear",
    "form": "",
    "presets": ["Royal Masquerade"],
    "history": {
-    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: second row of filigree, palmette and pearl drop"
    }
   },
   "2-2-1": {
@@ -2018,178 +2077,194 @@
   },
   "2-3-30": {
    "name": "Polished Gold Hoops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Houndstooth Atelier"],
    "history": {
-    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0"
+    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: turned rib on the hoop"
    }
   },
   "2-3-31": {
    "name": "Pear Pearl Drops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
-    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
    }
   },
   "2-3-32": {
    "name": "Jet Drops in Old Gold",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Antique Taffeta"],
    "history": {
-    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
    }
   },
   "2-3-33": {
    "name": "Single Jet Lace Drop",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Raven Rosette"],
    "history": {
-    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
    }
   },
   "2-3-34": {
    "name": "Small Crystal Chandeliers",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Rose Soiree"],
    "history": {
-    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
    }
   },
   "2-3-35": {
    "name": "Long Pearl Drops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Evergreen Winter Ball"],
    "history": {
-    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
    }
   },
   "2-3-36": {
    "name": "Long Crystal Chandeliers",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Crimson Opera Robe"],
    "history": {
-    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
    }
   },
   "2-3-37": {
    "name": "Silver and Jet Drops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Violet Polonaise"],
    "history": {
-    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
    }
   },
   "2-3-38": {
    "name": "Broad Gold Hoops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Camel Tartan"],
    "history": {
-    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0"
+    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: turned ribs on the hoops"
    }
   },
   "2-3-39": {
    "name": "Garnet Drops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Gilded Meadow"],
    "history": {
-    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
    }
   },
   "2-3-40": {
    "name": "Long Silver Drops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Moonwater Satin"],
    "history": {
-    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
    }
   },
   "2-3-41": {
    "name": "Emerald and Gold Chandeliers",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Teal Medallion"],
    "history": {
-    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
    }
   },
   "2-3-42": {
    "name": "Little Gold Drops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Sunset Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
    }
   },
   "2-3-43": {
    "name": "Tiered Crystal Drops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Midnight Arcade"],
    "history": {
-    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
    }
   },
   "2-3-44": {
    "name": "Three-Drop Sapphire Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Glacial Procession"],
    "history": {
-    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
    }
   },
   "2-3-45": {
    "name": "Sapphire Trefoil Drops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Royal Masquerade"],
    "history": {
-    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
    }
   },
   "3-1-1": {
@@ -2506,178 +2581,194 @@
   },
   "3-1-38": {
    "name": "Clasped Black Court Bodice",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
-    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: raised sprays in front and behind, lacing with eyelets and placket, worked bone ends"
    }
   },
   "3-1-39": {
    "name": "Striped Corset with Black Scrolls",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Antique Taffeta"],
    "history": {
-    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gilt busk clasps, worked bone ends, stitched seams, buttons with loops behind, two-colored waist cord"
    }
   },
   "3-1-40": {
    "name": "Nude Corset in Black Bands",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Raven Rosette"],
    "history": {
-    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: black lace sprays between the bands, worked bone ends, finer straps"
    }
   },
   "3-1-41": {
    "name": "Ruched Dusk Corset",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: small sprays, bone ends, finer frill, lacing with placket"
    }
   },
   "3-1-42": {
    "name": "Feathered Rose Bodice",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Rose Soiree"],
    "history": {
-    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: two sprays of cut petals, beaded and looped neckline"
    }
   },
   "3-1-43": {
    "name": "Evergreen Velvet Bodice with Jabot",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Evergreen Winter Ball"],
    "history": {
-    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: jabot in three corded falls, gold sprays in front and behind, lacing with placket"
    }
   },
   "3-1-44": {
    "name": "Gold Embroidered Ivory Bodice",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Crimson Opera Robe"],
    "history": {
-    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: ruby clasp, crystals and loops along the worked gold, side sprays"
    }
   },
   "3-1-45": {
    "name": "Brocade Jacket Bodice over Lace",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Violet Polonaise"],
    "history": {
-    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: six frogs of gold cord across the lace, braid down the back seams, jet buttons"
    }
   },
   "3-1-46": {
    "name": "Belted Camel Jacket",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Camel Tartan"],
    "history": {
-    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0"
+    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: stitched seams, horn buttons in worked buttonholes, flap pockets, belt with prong, keeper and eyelets"
    }
   },
   "3-1-47": {
    "name": "Blossoming Golden Bodice",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Gilded Meadow"],
    "history": {
-    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: sheer frill at the edge, layered blossoms, placket"
    }
   },
   "3-1-48": {
    "name": "Gathered Satin Halter",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Moonwater Satin"],
    "history": {
-    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: brooch with halo, leaves and five drops, row of fine beads, twisted cords"
    }
   },
   "3-1-49": {
    "name": "Interlaced Teal Bodice",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Teal Medallion"],
    "history": {
-    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: pearls and stones in settings"
    }
   },
   "3-1-50": {
    "name": "Two-Colour Pleated V Bodice",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Sunset Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold beads and stitches along the V, small stones at the shoulders"
    }
   },
   "3-1-51": {
    "name": "Black Velvet Bodice with Gold Leaves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Midnight Arcade"],
    "history": {
-    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: silver sprays with lilac flowers, worked bone ends, leaves with stones"
    }
   },
   "3-1-52": {
    "name": "Jewelled Ice-Blue Bodice",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Glacial Procession"],
    "history": {
-    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: faceted sapphires, thread loops at the edge"
    }
   },
   "3-1-53": {
    "name": "Royal Blue Laced Bodice",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Royal Masquerade"],
    "history": {
-    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold sprays, thread loops, worked bone ends, lacing with placket"
    }
   },
   "3-2-1": {
@@ -2820,35 +2911,38 @@
   },
   "3-2-17": {
    "name": "Ruff of Lace Petals",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "collar",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
-    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: every petal corded and beaded at its rim"
    }
   },
   "3-2-18": {
    "name": "Rose Lace Yoke Collar",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "collar",
    "form": "",
    "presets": ["Antique Taffeta"],
    "history": {
-    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: raised ivory roses with pearls on the lace yoke, bound scallops"
    }
   },
   "3-2-19": {
    "name": "High Lace Collar with Emerald",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "collar",
    "form": "",
    "presets": ["Evergreen Winter Ball"],
    "history": {
-    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: cameo in a new setting"
    }
   },
   "3-2-20": {
@@ -2864,46 +2958,50 @@
   },
   "3-2-21": {
    "name": "Camel Collar with Scarf Bow",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "collar",
    "form": "",
    "presets": ["Camel Tartan"],
    "history": {
-    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0"
+    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: stitched edges, the bow no longer covers the buckle"
    }
   },
   "3-2-22": {
    "name": "Beaded Yoke Collar",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "collar",
    "form": "",
    "presets": ["Teal Medallion"],
    "history": {
-    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer beads and faceted stones"
    }
   },
   "3-2-23": {
    "name": "Dusk Satin Bertha with Gold Clasp",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "collar",
    "form": "",
    "presets": ["Midnight Arcade"],
    "history": {
-    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: new clasp with leaves and drop, edged lace"
    }
   },
   "3-2-24": {
    "name": "Pleated Fan Ruff",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "collar",
    "form": "",
    "presets": ["Royal Masquerade"],
    "history": {
-    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: ribs and stones in the fan ruff, beaded edge"
    }
   },
   "3-3-1": {
@@ -3035,101 +3133,110 @@
   },
   "3-3-16": {
    "name": "Pearl Ropes with a Red Heart",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "necklace",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
-    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: rounder pearls, faceted heart in a setting"
    }
   },
   "3-3-17": {
    "name": "Jet Velvet Choker",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "necklace",
    "form": "",
    "presets": ["Raven Rosette"],
    "history": {
-    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: halo, drops and lace edge"
    }
   },
   "3-3-18": {
    "name": "Dark Cord with a Silver Bell",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "necklace",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: twisted chain with leaves and a drop"
    }
   },
   "3-3-19": {
    "name": "Crystal Collar with a Drop",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "necklace",
    "form": "",
    "presets": ["Rose Soiree"],
    "history": {
-    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: faceted crystals in settings, pear drop"
    }
   },
   "3-3-20": {
    "name": "Crystal and Ruby Collar",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "necklace",
    "form": "",
    "presets": ["Crimson Opera Robe"],
    "history": {
-    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: faceted stones"
    }
   },
   "3-3-21": {
    "name": "Jet Pendant Choker",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "necklace",
    "form": "",
    "presets": ["Violet Polonaise"],
    "history": {
-    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: faceted jet with a halo and drop"
    }
   },
   "3-3-22": {
    "name": "Velvet Choker with Crystal Drops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "necklace",
    "form": "",
    "presets": ["Midnight Arcade"],
    "history": {
-    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: faceted drops"
    }
   },
   "3-3-23": {
    "name": "Sapphire Cascade Necklace",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "necklace",
    "form": "",
    "presets": ["Glacial Procession"],
    "history": {
-    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: faceted stones"
    }
   },
   "3-3-24": {
    "name": "Velvet Choker with Pearl Swags",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "necklace",
    "form": "",
    "presets": ["Royal Masquerade"],
    "history": {
-    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: halo and pearl drop"
    }
   },
   "3-4-1": {
@@ -3217,13 +3324,14 @@
   },
   "3-4-11": {
    "name": "Twisted Two-Colour Sash",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "waist",
    "form": "",
    "presets": ["Sunset Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold buckle of leaves and two tassels, row of beads"
    }
   },
   "3-5-1": {
@@ -3637,35 +3745,38 @@
   },
   "4-1-34": {
    "name": "Hanging Court Sleeves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sleeves",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
-    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold edges and embroidered brocade on the hanging sleeve"
    }
   },
   "4-1-35": {
    "name": "Crumpled Taffeta Sleeves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sleeves",
    "form": "",
    "presets": ["Antique Taffeta"],
    "history": {
-    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: buttons, scrolls and thread loops at the wrist, deeper creases"
    }
   },
   "4-1-36": {
    "name": "Black Taffeta Rosettes",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sleeves",
    "form": "",
    "presets": ["Raven Rosette"],
    "history": {
-    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: sculpted roses with leaves and jet at the shoulders"
    }
   },
   "4-1-37": {
@@ -3692,112 +3803,122 @@
   },
   "4-1-39": {
    "name": "Lace Puffs with Velvet Bells",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sleeves",
    "form": "",
    "presets": ["Evergreen Winter Ball"],
    "history": {
-    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold branch with a rose on the bell"
    }
   },
   "4-1-40": {
    "name": "Crimson Balloon Sleeves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sleeves",
    "form": "",
    "presets": ["Crimson Opera Robe"],
    "history": {
-    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: three gold branches with blossoms on each sleeve, twisted cord at the wrist"
    }
   },
   "4-1-41": {
    "name": "Brocade Sleeves with Lace Falls",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sleeves",
    "form": "",
    "presets": ["Violet Polonaise"],
    "history": {
-    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: two bands of braid, jet buttons"
    }
   },
   "4-1-42": {
    "name": "Camel Sleeves with Button Tabs",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sleeves",
    "form": "",
    "presets": ["Camel Tartan"],
    "history": {
-    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0"
+    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: stitched cuff and seam"
    }
   },
   "4-1-43": {
    "name": "Floating Tulle Sleeves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sleeves",
    "form": "",
    "presets": ["Gilded Meadow"],
    "history": {
-    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: sheer frill, gold loops with pearls, embroidered hanging length edged in pearls"
    }
   },
   "4-1-44": {
    "name": "Silver Bead Armlets",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sleeves",
    "form": "",
    "presets": ["Moonwater Satin"],
    "history": {
-    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: small stones between the beads"
    }
   },
   "4-1-45": {
    "name": "Teal Sleeves with Beaded Cuffs",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sleeves",
    "form": "",
    "presets": ["Teal Medallion"],
    "history": {
-    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer beads"
    }
   },
   "4-1-46": {
    "name": "Buttoned Velvet Sleeves with Tulle Falls",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sleeves",
    "form": "",
    "presets": ["Midnight Arcade"],
    "history": {
-    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold scrolls, braided cuff"
    }
   },
   "4-1-47": {
    "name": "Fur-Edged Hanging Sleeves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sleeves",
    "form": "",
    "presets": ["Glacial Procession"],
    "history": {
-    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: snow stars and a bead edge on the hanging sleeve, denser fur"
    }
   },
   "4-1-48": {
    "name": "Velvet Sleeves with Silk Puffs",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sleeves",
    "form": "",
    "presets": ["Royal Masquerade"],
    "history": {
-    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold sprays on the velvet"
    }
   },
   "4-2-1": {
@@ -3970,13 +4091,14 @@
   },
   "4-2-22": {
    "name": "White Gloves with Red Palms",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "gloves",
    "form": "",
    "presets": ["Houndstooth Atelier"],
    "history": {
-    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0"
+    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: three raised points and a button"
    }
   },
   "4-2-23": {
@@ -3992,13 +4114,14 @@
   },
   "4-2-24": {
    "name": "Crushed Wine Long Gloves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "gloves",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: buttons and bound edge"
    }
   },
   "4-2-25": {
@@ -4454,24 +4577,26 @@
   },
   "5-1-42": {
    "name": "Black Court Petticoat",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "underskirt",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
-    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer leaves, stones, cords and edges"
    }
   },
   "5-1-43": {
    "name": "Grand Black Court Petticoat",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "underskirt",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
-    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer leaves, stones, cords and edges"
    }
   },
   "5-1-44": {
@@ -5348,35 +5473,38 @@
   },
   "5-2-64": {
    "name": "Wide Houndstooth Trousers",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Houndstooth Atelier"],
    "history": {
-    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0"
+    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: leather belt with buckle, keeper and eyelets, welt pockets, opened and stitched side seams, stitched hems"
    }
   },
   "5-2-65": {
    "name": "Ivory Skirt with Gold Brocade Bands",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
-    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold edge and finer pleat lines"
    }
   },
   "5-2-66": {
    "name": "Grand Ivory Skirt with Gold Brocade Bands",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
-    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold edge and finer pleat lines"
    }
   },
   "5-2-67": {
@@ -5403,145 +5531,158 @@
   },
   "5-2-69": {
    "name": "Black Skirt with Scrolled Panel",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Raven Rosette"],
    "history": {
-    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: vine and thread loops along the puffs"
    }
   },
   "5-2-70": {
    "name": "Grand Black Skirt with Scrolled Panel",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Raven Rosette"],
    "history": {
-    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: vine and thread loops along the puffs"
    }
   },
   "5-2-71": {
    "name": "Wine Skirt with Torn Lace",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: raised vine with dusk flowers above the lace, bound hem"
    }
   },
   "5-2-72": {
    "name": "Grand Wine Skirt with Torn Lace",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: raised vine with dusk flowers above the lace, bound hem"
    }
   },
   "5-2-73": {
    "name": "Rose Sheath with a Chiffon Train",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Rose Soiree"],
    "history": {
-    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: two rows of silk petals at the knee, strewn crystals, crystal edge round the hip panels, thread loops at the hem"
    }
   },
   "5-2-74": {
    "name": "Grand Rose Sheath with a Chiffon Train",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Rose Soiree"],
    "history": {
-    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: two rows of silk petals at the knee, strewn crystals, crystal edge round the hip panels, thread loops at the hem"
    }
   },
   "5-2-75": {
    "name": "White Embroidered Velvet Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Evergreen Winter Ball"],
    "history": {
-    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer gold snowflakes"
    }
   },
   "5-2-76": {
    "name": "Grand White Embroidered Velvet Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Evergreen Winter Ball"],
    "history": {
-    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer gold snowflakes"
    }
   },
   "5-2-77": {
    "name": "Poppy Embroidered Ivory Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Crimson Opera Robe"],
    "history": {
-    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: braid between the woven bands, thread loops, finer blossoms"
    }
   },
   "5-2-78": {
    "name": "Grand Poppy Embroidered Ivory Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Crimson Opera Robe"],
    "history": {
-    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: braid between the woven bands, thread loops, finer blossoms"
    }
   },
   "5-2-79": {
    "name": "Flounced Black Skirt with Brocade Panel",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Violet Polonaise"],
    "history": {
-    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: bound ruffles, gold braid with jet"
    }
   },
   "5-2-80": {
    "name": "Grand Flounced Black Skirt with Brocade Panel",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Violet Polonaise"],
    "history": {
-    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: bound ruffles, gold braid with jet"
    }
   },
   "5-2-81": {
    "name": "Bias Tartan Mini Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Camel Tartan"],
    "history": {
-    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0"
+    "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: wrap with frayed edge, strap and buckle, stitched hem"
    }
   },
   "5-2-82": {
@@ -5568,68 +5709,74 @@
   },
   "5-2-84": {
    "name": "Bias Satin Column Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Moonwater Satin"],
    "history": {
-    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: silver cords and stitches at the hem"
    }
   },
   "5-2-85": {
    "name": "Grand Bias Satin Column Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Moonwater Satin"],
    "history": {
-    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: silver cords and stitches at the hem"
    }
   },
   "5-2-86": {
    "name": "Teal Column with Gold Scrollwork",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Teal Medallion"],
    "history": {
-    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: braid above the hem, faceted stones"
    }
   },
   "5-2-87": {
    "name": "Grand Teal Column with Gold Scrollwork",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Teal Medallion"],
    "history": {
-    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: braid above the hem, faceted stones"
    }
   },
   "5-2-88": {
    "name": "Two-Colour High and Low Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Sunset Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold thread in the folds, bound ruffles with a gathered heading"
    }
   },
   "5-2-89": {
    "name": "Grand Two-Colour High and Low Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Sunset Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold thread in the folds, bound ruffles with a gathered heading"
    }
   },
   "5-2-90": {
@@ -5656,46 +5803,50 @@
   },
   "5-2-92": {
    "name": "Blue Satin Skirt with a Sapphire Band",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Glacial Procession"],
    "history": {
-    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: frost branches in gold thread on the plain silk, crystal edge"
    }
   },
   "5-2-93": {
    "name": "Grand Blue Satin Skirt with a Sapphire Band",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Glacial Procession"],
    "history": {
-    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: frost branches in gold thread on the plain silk, crystal edge"
    }
   },
   "5-2-94": {
    "name": "Ivory Pleats with a Yellow Satin Hem",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Royal Masquerade"],
    "history": {
-    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer lace edge"
    }
   },
   "5-2-95": {
    "name": "Grand Ivory Pleats with a Yellow Satin Hem",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Royal Masquerade"],
    "history": {
-    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer lace edge"
    }
   },
   "5-3-1": {
@@ -5982,310 +6133,338 @@
   },
   "5-3-32": {
    "name": "Open Robe with Pearl Clasps",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
-    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: vine with pearls and leaves round the hem, braid, five raised sprays on the train, strings of pearls beside the clasps, clasps with gilt leaves"
    }
   },
   "5-3-33": {
    "name": "Grand Open Robe with Pearl Clasps",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
-    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0"
+    "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: vine with pearls and leaves round the hem, braid, five raised sprays on the train, strings of pearls beside the clasps, clasps with gilt leaves"
    }
   },
   "5-3-34": {
    "name": "Sheer Black Veil Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Antique Taffeta"],
    "history": {
-    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: tonal vine round the hem, thread loops, finer leaves on the climbing stalks"
    }
   },
   "5-3-35": {
    "name": "Grand Sheer Black Veil Skirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Antique Taffeta"],
    "history": {
-    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0"
+    "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: tonal vine round the hem, thread loops, finer leaves on the climbing stalks"
    }
   },
   "5-3-36": {
    "name": "Taffeta Hip Poufs",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Raven Rosette"],
    "history": {
-    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: vine and thread loops along the puffs, a rose with swags of jet and two tails behind"
    }
   },
   "5-3-37": {
    "name": "Grand Taffeta Hip Poufs",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Raven Rosette"],
    "history": {
-    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0"
+    "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: vine and thread loops along the puffs, a rose with swags of jet and two tails behind"
    }
   },
   "5-3-38": {
    "name": "Cowled Wine Apron and Scarves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: bound and fringed edges, tonal vine on the apron"
    }
   },
   "5-3-39": {
    "name": "Grand Cowled Wine Apron and Scarves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: bound and fringed edges, tonal vine on the apron"
    }
   },
   "5-3-40": {
    "name": "Feathered Rows with Crystal Scrolls",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Rose Soiree"],
    "history": {
-    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer crystals"
    }
   },
   "5-3-41": {
    "name": "Grand Feathered Rows with Crystal Scrolls",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Rose Soiree"],
    "history": {
-    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0"
+    "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer crystals"
    }
   },
   "5-3-42": {
    "name": "Tiered Winter Lace Robe",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Evergreen Winter Ball"],
    "history": {
-    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: vine with pearls and white flowers above the last tier, softer headings"
    }
   },
   "5-3-43": {
    "name": "Grand Tiered Winter Lace Robe",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Evergreen Winter Ball"],
    "history": {
-    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: vine with pearls and white flowers above the last tier, softer headings"
    }
   },
   "5-3-44": {
    "name": "Crimson Velvet Opera Robe",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Crimson Opera Robe"],
    "history": {
-    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold vine with poppies and stones above the fur, raised sprays on the train, second row of fur"
    }
   },
   "5-3-45": {
    "name": "Grand Crimson Velvet Opera Robe",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Crimson Opera Robe"],
    "history": {
-    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold vine with poppies and stones above the fur, raised sprays on the train, second row of fur"
    }
   },
   "5-3-46": {
    "name": "Violet Polonaise with Ruffled Edges",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Violet Polonaise"],
    "history": {
-    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold braid with jet on both seams, clasp, strings of jet and tassels behind"
    }
   },
   "5-3-47": {
    "name": "Grand Violet Polonaise with Ruffled Edges",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Violet Polonaise"],
    "history": {
-    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0"
+    "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold braid with jet on both seams, clasp, strings of jet and tassels behind"
    }
   },
   "5-3-48": {
    "name": "Meadow Tulle",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Gilded Meadow"],
    "history": {
-    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: border of raised flowers and leaves, layered blossoms, gold loops at the hem, glass beads"
    }
   },
   "5-3-49": {
    "name": "Grand Meadow Tulle",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Gilded Meadow"],
    "history": {
-    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0"
+    "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: border of raised flowers and leaves, layered blossoms, gold loops at the hem, glass beads"
    }
   },
   "5-3-50": {
    "name": "Medallion Cape Train",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Teal Medallion"],
    "history": {
-    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: vine with stones round the train, twisted rings in the openwork"
    }
   },
   "5-3-51": {
    "name": "Grand Medallion Cape Train",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Teal Medallion"],
    "history": {
-    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: vine with stones round the train, twisted rings in the openwork"
    }
   },
   "5-3-52": {
    "name": "Cascading Edge Ruffles",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Sunset Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: bound ruffles with a gathered heading, free of the skirt"
    }
   },
   "5-3-53": {
    "name": "Grand Cascading Edge Ruffles",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Sunset Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: bound ruffles with a gathered heading, free of the skirt"
    }
   },
   "5-3-54": {
    "name": "Gilded Arcade Overskirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Midnight Arcade"],
    "history": {
-    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: tracery with stones, leaves and silver branches in every arch, a bow at the start of the arcade, silver sprays behind"
    }
   },
   "5-3-55": {
    "name": "Grand Gilded Arcade Overskirt",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Midnight Arcade"],
    "history": {
-    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: tracery with stones, leaves and silver branches in every arch, a bow at the start of the arcade, silver sprays behind"
    }
   },
   "5-3-56": {
    "name": "Glacial Brocade Train",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Glacial Procession"],
    "history": {
-    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold vine with stones and tall frost branches on the train, new snow stars"
    }
   },
   "5-3-57": {
    "name": "Grand Glacial Brocade Train",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Glacial Procession"],
    "history": {
-    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold vine with stones and tall frost branches on the train, new snow stars"
    }
   },
   "5-3-58": {
    "name": "Royal Velvet Robe in Gold Lace",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Royal Masquerade"],
    "history": {
-    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold vine with sapphires round the hem, sprays on the train"
    }
   },
   "5-3-59": {
    "name": "Grand Royal Velvet Robe in Gold Lace",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Royal Masquerade"],
    "history": {
-    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: gold vine with sapphires round the hem, sprays on the train"
    }
   },
   "5-4-1": {
@@ -6558,46 +6737,50 @@
   },
   "5-4-31": {
    "name": "Champagne Swags with Roses and Pearls",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "drapery",
    "form": "",
    "presets": ["Evergreen Winter Ball"],
    "history": {
-    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: emerald clasps with pearl drops on the bows, finer roses and leaves"
    }
   },
   "5-4-32": {
    "name": "Grand Champagne Swags with Roses and Pearls",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "drapery",
    "form": "",
    "presets": ["Evergreen Winter Ball"],
    "history": {
-    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0"
+    "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: emerald clasps with pearl drops on the bows, finer roses and leaves"
    }
   },
   "5-4-33": {
    "name": "Twice Pinned Back Drape",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "drapery",
    "form": "",
    "presets": ["Moonwater Satin"],
    "history": {
-    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: edges bound in silver, clasps with halo and drops"
    }
   },
   "5-4-34": {
    "name": "Grand Twice Pinned Back Drape",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "drapery",
    "form": "",
    "presets": ["Moonwater Satin"],
    "history": {
-    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0"
+    "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: edges bound in silver, clasps with halo and drops"
    }
   },
   "6-1-1": {
@@ -6730,35 +6913,38 @@
   },
   "6-1-17": {
    "name": "Opera Robe Shoulders with Dark Fur",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "stole",
    "form": "",
    "presets": ["Crimson Opera Robe"],
    "history": {
-    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0"
+    "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: sprays between the shoulders, braid at the collar and down the seams, denser fur"
    }
   },
   "6-1-18": {
    "name": "Crossed Teal Cape",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "stole",
    "form": "",
    "presets": ["Teal Medallion"],
    "history": {
-    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0"
+    "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: knot of rings with stones on the back, vine round the edge, real bead fringe, braid inside"
    }
   },
   "6-1-19": {
    "name": "Silver Fur Mantle over Brocade",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "stole",
    "form": "",
    "presets": ["Glacial Procession"],
    "history": {
-    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0"
+    "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: fur in one piece behind, denser and in one direction, frost branches and braid on the back"
    }
   },
   "6-2-1": {
@@ -6798,13 +6984,14 @@
   },
   "6-2-5": {
    "name": "Cropped Houndstooth Jacket",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "jacket",
    "form": "",
    "presets": ["Houndstooth Atelier"],
    "history": {
-    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0"
+    "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: flap pockets, breast welt, worked buttonholes, buttons with four holes, cuff buttons on a vent, stitches beside every seam"
    }
   },
   "7-1-1": {
@@ -7079,46 +7266,50 @@
   },
   "7-1-33": {
    "name": "Rolled Silk Roses",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "flourish",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: sculpted roses with leaves in front, a smaller cluster with cords and bells behind"
    }
   },
   "7-1-34": {
    "name": "Grand Rolled Silk Roses",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "flourish",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: sculpted roses with leaves in front, a smaller cluster with cords and bells behind"
    }
   },
   "7-1-35": {
    "name": "Fans of Dusk Tulle",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "flourish",
    "form": "",
    "presets": ["Midnight Arcade"],
    "history": {
-    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer wire and stones"
    }
   },
   "7-1-36": {
    "name": "Grand Fans of Dusk Tulle",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "flourish",
    "form": "",
    "presets": ["Midnight Arcade"],
    "history": {
-    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0"
+    "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer wire and stones"
    }
   },
   "7-2-1": {
@@ -7245,13 +7436,14 @@
   },
   "7-2-13": {
    "name": "Great Gold Satin Waist Bow",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "bow",
    "form": "",
    "presets": ["Royal Masquerade"],
    "history": {
-    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0"
+    "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
+    "2": "2026-12-30: Finish of 3.4.0: finer pearls and clasp on the great bow"
    }
   },
   "7-3-1": {

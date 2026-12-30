@@ -3,7 +3,7 @@
  "name": "Crystal and Ruby Collar",
  "type": "necklace",
  "place": "necklace",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "necklace",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 18181,
-   "faces": 7220
+   "vertices": 11915,
+   "faces": 4685
   }
  ],
  "cloths": [

@@ -3,7 +3,7 @@
  "name": "Belted Camel Jacket",
  "type": "bodice",
  "place": "bodice",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "shoulders",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 8418,
-   "faces": 7460
+   "vertices": 12209,
+   "faces": 9198
   },
   {
    "name": "belt",
@@ -50,8 +50,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 2164,
-   "faces": 1762
+   "vertices": 3523,
+   "faces": 2310
   }
  ],
  "cloths": [

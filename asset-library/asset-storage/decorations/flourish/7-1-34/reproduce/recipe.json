@@ -47,6 +47,35 @@
      "shadow": "#1f1b28"
     }
    ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#a7a4ab",
+     "deep": "#5c5a5e",
+     "lit": "#dedbe3"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#a7a4ab",
+     "deep": "#5c5a5e",
+     "lit": "#dedbe3"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#a7a4ab",
+     "deep": "#5c5a5e",
+     "lit": "#dedbe3"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#a7a4ab",
+     "deep": "#5c5a5e",
+     "lit": "#dedbe3"
+    }
+   ]
   }
  },
  "profiles": {

@@ -3,7 +3,7 @@
  "name": "Grand Medallion Cape Train",
  "type": "overskirt",
  "place": "overskirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "cape",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 37204,
-   "faces": 26563
+   "vertices": 50982,
+   "faces": 35716
   }
  ],
  "cloths": [

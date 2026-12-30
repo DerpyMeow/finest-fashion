@@ -1,0 +1,80 @@
+{
+ "id": "3-1-39-2",
+ "name": "Striped Corset with Black Scrolls",
+ "type": "bodice",
+ "place": "bodice",
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 9299,
+   "faces": 6894
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-39-2_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "stripe",
+   "file": "3-1-39-2_stripe.png",
+   "fabric": "s",
+   "colors": [
+    [0, "stripe", "776647", "c2ad7e"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-39-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "8d6949", "caa178"],
+    [101, "cloths_2", "181213", "453836"],
+    [102, "cloths_3", "d2a290", "f4dacb"],
+    [103, "cloths_4", "7f6e4c", "bca87c"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-39-2_trims.png",
+   "fabric": "mgsg",
+   "colors": [
+    [100, "trims_1", "b8924c", "e9bd6e"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "ebd8ca", "fffaf1"],
+    [103, "trims_4", "e7e0d4", "ffffff"]
+   ]
+  }
+ ]
+}

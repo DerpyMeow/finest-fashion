@@ -4,7 +4,7 @@
  "type": "skirt",
  "place": "skirt",
  "traits": ["short"],
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "skirt",
@@ -19,8 +19,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 16328,
-   "faces": 15288
+   "vertices": 18064,
+   "faces": 16434
   }
  ],
  "cloths": [
@@ -49,6 +49,17 @@
     [101, "cloths_2", "d3732e", "f6b76e"],
     [102, "cloths_3", "e17aa0", "f9bfd4"],
     [103, "cloths_4", "e19b39", "fbd388"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-2-88_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "cba04a", "f6cd6c"],
+    [101, "trims_2", "e7decb", "fffffb"],
+    [102, "trims_3", "e7decb", "fffffb"],
+    [103, "trims_4", "e7decb", "fffffb"]
    ]
   }
  ]

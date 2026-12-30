@@ -33,7 +33,8 @@
    "color": "#3a241a",
    "deep": "#170c08",
    "lit": "#7c5540",
-   "style": "coil"
+   "style": "coil",
+   "rich": 0.6
   }
  },
  "profiles": {

@@ -109,56 +109,56 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 1-3-38 | Brown Low Promenade Knot | 1 | Ivory Promenade, Mayfair Check |
 | 1-3-39 | Brown Loose Long Curls | 1 | Ivory Promenade, Mayfair Check |
 | 1-3-40 | Auburn Smooth Court Coil | 1 | Scarlet Regent, Pearl Regalia |
-| 1-3-41 | Court Lady Straight Cut | 2 | chosen by the player |
-| 1-3-42 | Tapered Short Coils | 2 | chosen by the player |
-| 1-3-44 | Long Centre-Parted Sheen | 3 | Wine Cascade, Camel Tartan, Midnight Arcade, Glacial Procession |
-| 1-3-45 | Screen Waves over One Shoulder | 3 | Sunset Cascade |
-| 1-3-46 | Feathered Layers with a Curtain Fringe | 3 | Sunset Cascade |
-| 1-3-47 | Siren Waves | 3 | Houndstooth Atelier, Midnight Arcade |
-| 1-3-48 | Long Ringlet Fall | 3 | Rose Soiree |
-| 1-3-49 | Lioness Coils | 3 | Moonwater Satin |
-| 1-3-50 | Long Box Braids | 3 | chosen by the player |
-| 1-3-51 | Half-Tied Long Locs | 2 | chosen by the player |
-| 1-3-52 | Rope-Twist Crown with Loose Waves | 3 | Wine Cascade, Gilded Meadow |
-| 1-3-53 | Half-Up Top Knot | 2 | chosen by the player |
-| 1-3-54 | Slicked-Back Long Hair | 2 | Raven Rosette, Houndstooth Atelier, Teal Medallion |
-| 1-3-55 | Long Wolf Shag | 2 | chosen by the player |
-| 1-3-56 | Pinned-Side Spiral Curls | 3 | Moonwater Satin |
-| 1-3-57 | Rolled Butterfly Blow-Out | 3 | Rose Soiree |
-| 1-3-58 | Collarbone Blunt Cut | 3 | chosen by the player |
-| 1-3-59 | Page-Boy with a Full Fringe | 2 | chosen by the player |
-| 1-3-60 | Deep-Parted Shoulder Waves | 3 | Camel Tartan |
-| 1-3-61 | Curly Shag with Curled Fringe | 2 | chosen by the player |
-| 1-3-62 | Shoulder Twist-Out | 2 | chosen by the player |
-| 1-3-63 | Bouffant Flip | 2 | chosen by the player |
-| 1-3-64 | Rounded Cloud Afro | 2 | Crimson Noblewoman, Scarlet Regent, Stately |
-| 1-3-65 | Winged Mid-Length Sweep | 3 | chosen by the player |
-| 1-3-66 | Twin-Twist Half-Up Waves | 3 | Evergreen Winter Ball |
-| 1-3-67 | Shoulder Locs Swept Aside | 2 | chosen by the player |
-| 1-3-68 | Long-Fringed Pixie | 3 | chosen by the player |
-| 1-3-69 | Tousled Crop | 2 | chosen by the player |
-| 1-3-70 | Paris Bob | 2 | chosen by the player |
-| 1-3-71 | Swept A-Line Bob | 3 | chosen by the player |
-| 1-3-72 | Finger-Waved Crop | 2 | chosen by the player |
-| 1-3-73 | Round Curled Bob | 3 | chosen by the player |
-| 1-3-74 | Asymmetric Tucked Bob | 3 | chosen by the player |
-| 1-3-75 | Soft Nape-Length Cut | 3 | chosen by the player |
-| 1-3-76 | Slicked Side-Parted Crop | 2 | chosen by the player |
-| 1-3-77 | French Twist | 2 | Antique Taffeta, Teal Medallion |
-| 1-3-78 | Gibson Pouf | 2 | Antique Taffeta, Evergreen Winter Ball, Crimson Opera Robe, Royal Masquerade |
-| 1-3-79 | Victory Rolls | 2 | chosen by the player |
-| 1-3-80 | High Straight Ponytail | 3 | chosen by the player |
-| 1-3-81 | Low Ribbon-Wrapped Tail | 3 | chosen by the player |
-| 1-3-82 | Twin Buns with a Fringe | 2 | chosen by the player |
-| 1-3-83 | Regency Curls | 2 | Crimson Opera Robe, Violet Polonaise, Royal Masquerade |
-| 1-3-84 | High Curly Puff | 2 | Verdant Estate |
-| 1-3-85 | Powdered Rococo Pompadour | 2 | chosen by the player |
-| 1-3-86 | Heavy Braid over the Shoulder | 3 | Violet Polonaise |
-| 1-3-87 | Twin Plaits | 3 | chosen by the player |
-| 1-3-88 | Halo Braid | 2 | Gilded Meadow, Glacial Procession |
-| 1-3-89 | Cornrows to a Low Knot | 2 | chosen by the player |
-| 1-3-90 | Looped Court Braids | 3 | Pearl Regalia |
-| 1-3-91 | High Ballet Bun | 2 | Raven Rosette |
+| 1-3-41 | Court Lady Straight Cut | 3 | chosen by the player |
+| 1-3-42 | Tapered Short Coils | 3 | chosen by the player |
+| 1-3-44 | Long Centre-Parted Sheen | 4 | Wine Cascade, Camel Tartan, Midnight Arcade, Glacial Procession |
+| 1-3-45 | Screen Waves over One Shoulder | 4 | Sunset Cascade |
+| 1-3-46 | Feathered Layers with a Curtain Fringe | 4 | Sunset Cascade |
+| 1-3-47 | Siren Waves | 4 | Houndstooth Atelier, Midnight Arcade |
+| 1-3-48 | Long Ringlet Fall | 4 | Rose Soiree |
+| 1-3-49 | Lioness Coils | 4 | Moonwater Satin |
+| 1-3-50 | Long Box Braids | 4 | chosen by the player |
+| 1-3-51 | Half-Tied Long Locs | 3 | chosen by the player |
+| 1-3-52 | Rope-Twist Crown with Loose Waves | 4 | Wine Cascade, Gilded Meadow |
+| 1-3-53 | Half-Up Top Knot | 3 | chosen by the player |
+| 1-3-54 | Slicked-Back Long Hair | 3 | Raven Rosette, Houndstooth Atelier, Teal Medallion |
+| 1-3-55 | Long Wolf Shag | 3 | chosen by the player |
+| 1-3-56 | Pinned-Side Spiral Curls | 4 | Moonwater Satin |
+| 1-3-57 | Rolled Butterfly Blow-Out | 4 | Rose Soiree |
+| 1-3-58 | Collarbone Blunt Cut | 4 | chosen by the player |
+| 1-3-59 | Page-Boy with a Full Fringe | 3 | chosen by the player |
+| 1-3-60 | Deep-Parted Shoulder Waves | 4 | Camel Tartan |
+| 1-3-61 | Curly Shag with Curled Fringe | 3 | chosen by the player |
+| 1-3-62 | Shoulder Twist-Out | 3 | chosen by the player |
+| 1-3-63 | Bouffant Flip | 3 | chosen by the player |
+| 1-3-64 | Rounded Cloud Afro | 3 | Crimson Noblewoman, Scarlet Regent, Stately |
+| 1-3-65 | Winged Mid-Length Sweep | 4 | chosen by the player |
+| 1-3-66 | Twin-Twist Half-Up Waves | 4 | Evergreen Winter Ball |
+| 1-3-67 | Shoulder Locs Swept Aside | 3 | chosen by the player |
+| 1-3-68 | Long-Fringed Pixie | 4 | chosen by the player |
+| 1-3-69 | Tousled Crop | 3 | chosen by the player |
+| 1-3-70 | Paris Bob | 3 | chosen by the player |
+| 1-3-71 | Swept A-Line Bob | 4 | chosen by the player |
+| 1-3-72 | Finger-Waved Crop | 3 | chosen by the player |
+| 1-3-73 | Round Curled Bob | 4 | chosen by the player |
+| 1-3-74 | Asymmetric Tucked Bob | 4 | chosen by the player |
+| 1-3-75 | Soft Nape-Length Cut | 4 | chosen by the player |
+| 1-3-76 | Slicked Side-Parted Crop | 3 | chosen by the player |
+| 1-3-77 | French Twist | 3 | Antique Taffeta, Teal Medallion |
+| 1-3-78 | Gibson Pouf | 3 | Antique Taffeta, Evergreen Winter Ball, Crimson Opera Robe, Royal Masquerade |
+| 1-3-79 | Victory Rolls | 3 | chosen by the player |
+| 1-3-80 | High Straight Ponytail | 4 | chosen by the player |
+| 1-3-81 | Low Ribbon-Wrapped Tail | 4 | chosen by the player |
+| 1-3-82 | Twin Buns with a Fringe | 3 | chosen by the player |
+| 1-3-83 | Regency Curls | 3 | Crimson Opera Robe, Violet Polonaise, Royal Masquerade |
+| 1-3-84 | High Curly Puff | 3 | Verdant Estate |
+| 1-3-85 | Powdered Rococo Pompadour | 3 | chosen by the player |
+| 1-3-86 | Heavy Braid over the Shoulder | 4 | Violet Polonaise |
+| 1-3-87 | Twin Plaits | 4 | chosen by the player |
+| 1-3-88 | Halo Braid | 3 | Gilded Meadow, Glacial Procession |
+| 1-3-89 | Cornrows to a Low Knot | 3 | chosen by the player |
+| 1-3-90 | Looped Court Braids | 4 | Pearl Regalia |
+| 1-3-91 | High Ballet Bun | 3 | Raven Rosette |
 
 ## 2-1 Hats
 
@@ -195,15 +195,15 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 2-1-31 | Slashed Velvet Beret | 1 | chosen by the player |
 | 2-1-32 | Grand Salon Headbow | 1 | chosen by the player |
 | 2-1-33 | Midsummer Rose Wreath | 1 | chosen by the player |
-| 2-1-34 | Rolled Red Felt Hat | 1 | Houndstooth Atelier |
-| 2-1-35 | Puckered Cap with Pearl Pins | 1 | Pearl Regalia |
-| 2-1-36 | Wire Coil Headpiece | 1 | Raven Rosette |
-| 2-1-37 | Halo Bonnet with Roses and Gold Leaves | 1 | Evergreen Winter Ball |
-| 2-1-38 | Tall Silver Lattice Crown | 1 | Crimson Opera Robe |
-| 2-1-39 | Garnet Brow Band | 1 | Gilded Meadow |
-| 2-1-40 | Wide Midnight Hat with Dusk Flowers | 1 | Midnight Arcade |
-| 2-1-41 | Silver Fur Hood | 1 | Glacial Procession |
-| 2-1-42 | Gold Filigree Mask and Tiara | 1 | Royal Masquerade |
+| 2-1-34 | Rolled Red Felt Hat | 2 | Houndstooth Atelier |
+| 2-1-35 | Puckered Cap with Pearl Pins | 2 | Pearl Regalia |
+| 2-1-36 | Wire Coil Headpiece | 2 | Raven Rosette |
+| 2-1-37 | Halo Bonnet with Roses and Gold Leaves | 2 | Evergreen Winter Ball |
+| 2-1-38 | Tall Silver Lattice Crown | 2 | Crimson Opera Robe |
+| 2-1-39 | Garnet Brow Band | 2 | Gilded Meadow |
+| 2-1-40 | Wide Midnight Hat with Dusk Flowers | 2 | Midnight Arcade |
+| 2-1-41 | Silver Fur Hood | 2 | Glacial Procession |
+| 2-1-42 | Gold Filigree Mask and Tiara | 2 | Royal Masquerade |
 
 ## 2-2 Veils
 
@@ -237,22 +237,22 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 2-3-18 | Winter Blossom Pearls | 1 | Winter Blossom |
 | 2-3-28 | Plain Pewter Hoops | 1 | Mayfair Check |
 | 2-3-29 | Gold Leaf and Garnet Drops | 1 | Scarlet Regent, Scarlet Regent, Stately |
-| 2-3-30 | Polished Gold Hoops | 1 | Houndstooth Atelier |
-| 2-3-31 | Pear Pearl Drops | 1 | Pearl Regalia |
-| 2-3-32 | Jet Drops in Old Gold | 1 | Antique Taffeta |
-| 2-3-33 | Single Jet Lace Drop | 1 | Raven Rosette |
-| 2-3-34 | Small Crystal Chandeliers | 1 | Rose Soiree |
-| 2-3-35 | Long Pearl Drops | 1 | Evergreen Winter Ball |
-| 2-3-36 | Long Crystal Chandeliers | 1 | Crimson Opera Robe |
-| 2-3-37 | Silver and Jet Drops | 1 | Violet Polonaise |
-| 2-3-38 | Broad Gold Hoops | 1 | Camel Tartan |
-| 2-3-39 | Garnet Drops | 1 | Gilded Meadow |
-| 2-3-40 | Long Silver Drops | 1 | Moonwater Satin |
-| 2-3-41 | Emerald and Gold Chandeliers | 1 | Teal Medallion |
-| 2-3-42 | Little Gold Drops | 1 | Sunset Cascade |
-| 2-3-43 | Tiered Crystal Drops | 1 | Midnight Arcade |
-| 2-3-44 | Three-Drop Sapphire Earrings | 1 | Glacial Procession |
-| 2-3-45 | Sapphire Trefoil Drops | 1 | Royal Masquerade |
+| 2-3-30 | Polished Gold Hoops | 2 | Houndstooth Atelier |
+| 2-3-31 | Pear Pearl Drops | 2 | Pearl Regalia |
+| 2-3-32 | Jet Drops in Old Gold | 2 | Antique Taffeta |
+| 2-3-33 | Single Jet Lace Drop | 2 | Raven Rosette |
+| 2-3-34 | Small Crystal Chandeliers | 2 | Rose Soiree |
+| 2-3-35 | Long Pearl Drops | 2 | Evergreen Winter Ball |
+| 2-3-36 | Long Crystal Chandeliers | 2 | Crimson Opera Robe |
+| 2-3-37 | Silver and Jet Drops | 2 | Violet Polonaise |
+| 2-3-38 | Broad Gold Hoops | 2 | Camel Tartan |
+| 2-3-39 | Garnet Drops | 2 | Gilded Meadow |
+| 2-3-40 | Long Silver Drops | 2 | Moonwater Satin |
+| 2-3-41 | Emerald and Gold Chandeliers | 2 | Teal Medallion |
+| 2-3-42 | Little Gold Drops | 2 | Sunset Cascade |
+| 2-3-43 | Tiered Crystal Drops | 2 | Midnight Arcade |
+| 2-3-44 | Three-Drop Sapphire Earrings | 2 | Glacial Procession |
+| 2-3-45 | Sapphire Trefoil Drops | 2 | Royal Masquerade |
 
 ## 3-1 Bodice
 
@@ -285,22 +285,22 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-1-35 | Ruby Velvet Bodice with Ivory Front | 1 | chosen by the player |
 | 3-1-36 | Royal Ruby Bodice with Gold Scrolls | 2 | Scarlet Regent, Scarlet Regent, Stately |
 | 3-1-37 | Houndstooth Bandeau | 1 | Houndstooth Atelier |
-| 3-1-38 | Clasped Black Court Bodice | 1 | Pearl Regalia |
-| 3-1-39 | Striped Corset with Black Scrolls | 1 | Antique Taffeta |
-| 3-1-40 | Nude Corset in Black Bands | 1 | Raven Rosette |
-| 3-1-41 | Ruched Dusk Corset | 1 | Wine Cascade |
-| 3-1-42 | Feathered Rose Bodice | 1 | Rose Soiree |
-| 3-1-43 | Evergreen Velvet Bodice with Jabot | 1 | Evergreen Winter Ball |
-| 3-1-44 | Gold Embroidered Ivory Bodice | 1 | Crimson Opera Robe |
-| 3-1-45 | Brocade Jacket Bodice over Lace | 1 | Violet Polonaise |
-| 3-1-46 | Belted Camel Jacket | 1 | Camel Tartan |
-| 3-1-47 | Blossoming Golden Bodice | 1 | Gilded Meadow |
-| 3-1-48 | Gathered Satin Halter | 1 | Moonwater Satin |
-| 3-1-49 | Interlaced Teal Bodice | 1 | Teal Medallion |
-| 3-1-50 | Two-Colour Pleated V Bodice | 1 | Sunset Cascade |
-| 3-1-51 | Black Velvet Bodice with Gold Leaves | 1 | Midnight Arcade |
-| 3-1-52 | Jewelled Ice-Blue Bodice | 1 | Glacial Procession |
-| 3-1-53 | Royal Blue Laced Bodice | 1 | Royal Masquerade |
+| 3-1-38 | Clasped Black Court Bodice | 2 | Pearl Regalia |
+| 3-1-39 | Striped Corset with Black Scrolls | 2 | Antique Taffeta |
+| 3-1-40 | Nude Corset in Black Bands | 2 | Raven Rosette |
+| 3-1-41 | Ruched Dusk Corset | 2 | Wine Cascade |
+| 3-1-42 | Feathered Rose Bodice | 2 | Rose Soiree |
+| 3-1-43 | Evergreen Velvet Bodice with Jabot | 2 | Evergreen Winter Ball |
+| 3-1-44 | Gold Embroidered Ivory Bodice | 2 | Crimson Opera Robe |
+| 3-1-45 | Brocade Jacket Bodice over Lace | 2 | Violet Polonaise |
+| 3-1-46 | Belted Camel Jacket | 2 | Camel Tartan |
+| 3-1-47 | Blossoming Golden Bodice | 2 | Gilded Meadow |
+| 3-1-48 | Gathered Satin Halter | 2 | Moonwater Satin |
+| 3-1-49 | Interlaced Teal Bodice | 2 | Teal Medallion |
+| 3-1-50 | Two-Colour Pleated V Bodice | 2 | Sunset Cascade |
+| 3-1-51 | Black Velvet Bodice with Gold Leaves | 2 | Midnight Arcade |
+| 3-1-52 | Jewelled Ice-Blue Bodice | 2 | Glacial Procession |
+| 3-1-53 | Royal Blue Laced Bodice | 2 | Royal Masquerade |
 
 ## 3-2 Collar
 
@@ -318,14 +318,14 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-2-14 | Ivory Frilled Standing Collar | 1 | Ivory Promenade |
 | 3-2-15 | Ivory Pleated Fan Collar | 1 | chosen by the player |
 | 3-2-16 | Royal Fan Collar with Gold Lace | 2 | Scarlet Regent, Scarlet Regent, Stately |
-| 3-2-17 | Ruff of Lace Petals | 1 | Pearl Regalia |
-| 3-2-18 | Rose Lace Yoke Collar | 1 | Antique Taffeta |
-| 3-2-19 | High Lace Collar with Emerald | 1 | Evergreen Winter Ball |
+| 3-2-17 | Ruff of Lace Petals | 2 | Pearl Regalia |
+| 3-2-18 | Rose Lace Yoke Collar | 2 | Antique Taffeta |
+| 3-2-19 | High Lace Collar with Emerald | 2 | Evergreen Winter Ball |
 | 3-2-20 | Ruffled Black Collar | 1 | Violet Polonaise |
-| 3-2-21 | Camel Collar with Scarf Bow | 1 | Camel Tartan |
-| 3-2-22 | Beaded Yoke Collar | 1 | Teal Medallion |
-| 3-2-23 | Dusk Satin Bertha with Gold Clasp | 1 | Midnight Arcade |
-| 3-2-24 | Pleated Fan Ruff | 1 | Royal Masquerade |
+| 3-2-21 | Camel Collar with Scarf Bow | 2 | Camel Tartan |
+| 3-2-22 | Beaded Yoke Collar | 2 | Teal Medallion |
+| 3-2-23 | Dusk Satin Bertha with Gold Clasp | 2 | Midnight Arcade |
+| 3-2-24 | Pleated Fan Ruff | 2 | Royal Masquerade |
 
 ## 3-3 Necklace
 
@@ -342,15 +342,15 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-3-9 | Rosewood Cameo Necklace | 1 | Rosewood Mourning |
 | 3-3-14 | Gold Leaf Collar Necklace | 1 | chosen by the player |
 | 3-3-15 | Royal Gold Leaf and Pearl Necklace | 2 | Scarlet Regent, Scarlet Regent, Stately |
-| 3-3-16 | Pearl Ropes with a Red Heart | 1 | Pearl Regalia |
-| 3-3-17 | Jet Velvet Choker | 1 | Raven Rosette |
-| 3-3-18 | Dark Cord with a Silver Bell | 1 | Wine Cascade |
-| 3-3-19 | Crystal Collar with a Drop | 1 | Rose Soiree |
-| 3-3-20 | Crystal and Ruby Collar | 1 | Crimson Opera Robe |
-| 3-3-21 | Jet Pendant Choker | 1 | Violet Polonaise |
-| 3-3-22 | Velvet Choker with Crystal Drops | 1 | Midnight Arcade |
-| 3-3-23 | Sapphire Cascade Necklace | 1 | Glacial Procession |
-| 3-3-24 | Velvet Choker with Pearl Swags | 1 | Royal Masquerade |
+| 3-3-16 | Pearl Ropes with a Red Heart | 2 | Pearl Regalia |
+| 3-3-17 | Jet Velvet Choker | 2 | Raven Rosette |
+| 3-3-18 | Dark Cord with a Silver Bell | 2 | Wine Cascade |
+| 3-3-19 | Crystal Collar with a Drop | 2 | Rose Soiree |
+| 3-3-20 | Crystal and Ruby Collar | 2 | Crimson Opera Robe |
+| 3-3-21 | Jet Pendant Choker | 2 | Violet Polonaise |
+| 3-3-22 | Velvet Choker with Crystal Drops | 2 | Midnight Arcade |
+| 3-3-23 | Sapphire Cascade Necklace | 2 | Glacial Procession |
+| 3-3-24 | Velvet Choker with Pearl Swags | 2 | Royal Masquerade |
 
 ## 3-4 Waist
 
@@ -364,7 +364,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 3-4-6 | Laced Brown Corset | 1 | Verdant Estate |
 | 3-4-7 | Rosewood Buckled Belt | 1 | Rosewood Mourning |
 | 3-4-10 | Sage Brocade Corset | 1 | Ivory Promenade |
-| 3-4-11 | Twisted Two-Colour Sash | 1 | Sunset Cascade |
+| 3-4-11 | Twisted Two-Colour Sash | 2 | Sunset Cascade |
 
 ## 3-5 Ornament
 
@@ -417,21 +417,21 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 4-1-31 | Charcoal Jersey Sleeves | 1 | Mayfair Check |
 | 4-1-32 | Ruby Sleeves with Petal Shoulders | 2 | chosen by the player |
 | 4-1-33 | Royal Ruby Sleeves with Lace Petals | 2 | Scarlet Regent, Scarlet Regent, Stately |
-| 4-1-34 | Hanging Court Sleeves | 1 | Pearl Regalia |
-| 4-1-35 | Crumpled Taffeta Sleeves | 1 | Antique Taffeta |
-| 4-1-36 | Black Taffeta Rosettes | 1 | Raven Rosette |
+| 4-1-34 | Hanging Court Sleeves | 2 | Pearl Regalia |
+| 4-1-35 | Crumpled Taffeta Sleeves | 2 | Antique Taffeta |
+| 4-1-36 | Black Taffeta Rosettes | 2 | Raven Rosette |
 | 4-1-37 | Crushed Wine Puffs | 1 | Wine Cascade |
 | 4-1-38 | Single Feathered Shoulder | 1 | Rose Soiree |
-| 4-1-39 | Lace Puffs with Velvet Bells | 1 | Evergreen Winter Ball |
-| 4-1-40 | Crimson Balloon Sleeves | 1 | Crimson Opera Robe |
-| 4-1-41 | Brocade Sleeves with Lace Falls | 1 | Violet Polonaise |
-| 4-1-42 | Camel Sleeves with Button Tabs | 1 | Camel Tartan |
-| 4-1-43 | Floating Tulle Sleeves | 1 | Gilded Meadow |
-| 4-1-44 | Silver Bead Armlets | 1 | Moonwater Satin |
-| 4-1-45 | Teal Sleeves with Beaded Cuffs | 1 | Teal Medallion |
-| 4-1-46 | Buttoned Velvet Sleeves with Tulle Falls | 1 | Midnight Arcade |
-| 4-1-47 | Fur-Edged Hanging Sleeves | 1 | Glacial Procession |
-| 4-1-48 | Velvet Sleeves with Silk Puffs | 1 | Royal Masquerade |
+| 4-1-39 | Lace Puffs with Velvet Bells | 2 | Evergreen Winter Ball |
+| 4-1-40 | Crimson Balloon Sleeves | 2 | Crimson Opera Robe |
+| 4-1-41 | Brocade Sleeves with Lace Falls | 2 | Violet Polonaise |
+| 4-1-42 | Camel Sleeves with Button Tabs | 2 | Camel Tartan |
+| 4-1-43 | Floating Tulle Sleeves | 2 | Gilded Meadow |
+| 4-1-44 | Silver Bead Armlets | 2 | Moonwater Satin |
+| 4-1-45 | Teal Sleeves with Beaded Cuffs | 2 | Teal Medallion |
+| 4-1-46 | Buttoned Velvet Sleeves with Tulle Falls | 2 | Midnight Arcade |
+| 4-1-47 | Fur-Edged Hanging Sleeves | 2 | Glacial Procession |
+| 4-1-48 | Velvet Sleeves with Silk Puffs | 2 | Royal Masquerade |
 
 ## 4-2 Gloves
 
@@ -453,9 +453,9 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 4-2-14 | Sovereign Black Gloves | 1 | Winter Sovereign |
 | 4-2-15 | Midnight Frost Gloves | 1 | Sapphire Frost |
 | 4-2-16 | Cream Blossom Gloves | 1 | Winter Blossom, Ivory Promenade |
-| 4-2-22 | White Gloves with Red Palms | 1 | Houndstooth Atelier |
+| 4-2-22 | White Gloves with Red Palms | 2 | Houndstooth Atelier |
 | 4-2-23 | Crushed Black Long Gloves | 1 | Raven Rosette |
-| 4-2-24 | Crushed Wine Long Gloves | 1 | Wine Cascade |
+| 4-2-24 | Crushed Wine Long Gloves | 2 | Wine Cascade |
 | 4-2-25 | Black Leather Day Gloves | 1 | Camel Tartan |
 | 4-2-26 | White Masquerade Gloves | 1 | Royal Masquerade |
 
@@ -504,8 +504,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-1-39 | Grand Dark Regent Underskirt | 1 | chosen by the player |
 | 5-1-40 | Imperial Dark Underskirt | 1 | Scarlet Regent, Scarlet Regent, Stately |
 | 5-1-41 | Grand Imperial Dark Underskirt | 1 | Scarlet Regent, Scarlet Regent, Stately |
-| 5-1-42 | Black Court Petticoat | 1 | Pearl Regalia |
-| 5-1-43 | Grand Black Court Petticoat | 1 | Pearl Regalia |
+| 5-1-42 | Black Court Petticoat | 2 | Pearl Regalia |
+| 5-1-43 | Grand Black Court Petticoat | 2 | Pearl Regalia |
 | 5-1-44 | Bronze Petticoat | 1 | Antique Taffeta |
 | 5-1-45 | Grand Bronze Petticoat | 1 | Antique Taffeta |
 | 5-1-46 | Black Taffeta Petticoat | 1 | Raven Rosette |
@@ -559,8 +559,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-2-20 | Grand Open Navy Court Skirt | 1 | Sapphire Aristocrat |
 | 5-2-21 | Plain Ivory Long Skirt | 2 | Porcelain Duchess |
 | 5-2-22 | Grand Plain Ivory Long Skirt | 2 | Porcelain Duchess |
-| 5-2-23 | Pink-Lined Ball Skirt | 4 | Rosé Empress |
-| 5-2-24 | Grand Pink-Lined Ball Skirt | 6 | Rosé Empress |
+| 5-2-23 | Pink-Lined Ball Skirt | 5 | Rosé Empress |
+| 5-2-24 | Grand Pink-Lined Ball Skirt | 7 | Rosé Empress |
 | 5-2-25 | Powder Blue Satin Skirt | 3 | Porcelain Reverie |
 | 5-2-26 | Grand Powder Blue Satin Skirt | 3 | Porcelain Reverie |
 | 5-2-27 | Black Ruffled Skirt | 2 | Midnight Rosarium |
@@ -588,38 +588,38 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-2-61 | Grand Wine Skirt with Gold Bands | 1 | chosen by the player |
 | 5-2-62 | Royal Wine Skirt with Jeweled Bands | 2 | Scarlet Regent, Scarlet Regent, Stately |
 | 5-2-63 | Grand Royal Wine Skirt with Jeweled Bands | 2 | Scarlet Regent, Scarlet Regent, Stately |
-| 5-2-64 | Wide Houndstooth Trousers | 1 | Houndstooth Atelier |
-| 5-2-65 | Ivory Skirt with Gold Brocade Bands | 1 | Pearl Regalia |
-| 5-2-66 | Grand Ivory Skirt with Gold Brocade Bands | 1 | Pearl Regalia |
+| 5-2-64 | Wide Houndstooth Trousers | 2 | Houndstooth Atelier |
+| 5-2-65 | Ivory Skirt with Gold Brocade Bands | 2 | Pearl Regalia |
+| 5-2-66 | Grand Ivory Skirt with Gold Brocade Bands | 2 | Pearl Regalia |
 | 5-2-67 | Warm Bronze Skirt | 1 | Antique Taffeta |
 | 5-2-68 | Grand Warm Bronze Skirt | 1 | Antique Taffeta |
-| 5-2-69 | Black Skirt with Scrolled Panel | 1 | Raven Rosette |
-| 5-2-70 | Grand Black Skirt with Scrolled Panel | 1 | Raven Rosette |
-| 5-2-71 | Wine Skirt with Torn Lace | 1 | Wine Cascade |
-| 5-2-72 | Grand Wine Skirt with Torn Lace | 1 | Wine Cascade |
-| 5-2-73 | Rose Sheath with a Chiffon Train | 1 | Rose Soiree |
-| 5-2-74 | Grand Rose Sheath with a Chiffon Train | 1 | Rose Soiree |
-| 5-2-75 | White Embroidered Velvet Skirt | 1 | Evergreen Winter Ball |
-| 5-2-76 | Grand White Embroidered Velvet Skirt | 1 | Evergreen Winter Ball |
-| 5-2-77 | Poppy Embroidered Ivory Skirt | 1 | Crimson Opera Robe |
-| 5-2-78 | Grand Poppy Embroidered Ivory Skirt | 1 | Crimson Opera Robe |
-| 5-2-79 | Flounced Black Skirt with Brocade Panel | 1 | Violet Polonaise |
-| 5-2-80 | Grand Flounced Black Skirt with Brocade Panel | 1 | Violet Polonaise |
-| 5-2-81 | Bias Tartan Mini Skirt | 1 | Camel Tartan |
+| 5-2-69 | Black Skirt with Scrolled Panel | 2 | Raven Rosette |
+| 5-2-70 | Grand Black Skirt with Scrolled Panel | 2 | Raven Rosette |
+| 5-2-71 | Wine Skirt with Torn Lace | 2 | Wine Cascade |
+| 5-2-72 | Grand Wine Skirt with Torn Lace | 2 | Wine Cascade |
+| 5-2-73 | Rose Sheath with a Chiffon Train | 2 | Rose Soiree |
+| 5-2-74 | Grand Rose Sheath with a Chiffon Train | 2 | Rose Soiree |
+| 5-2-75 | White Embroidered Velvet Skirt | 2 | Evergreen Winter Ball |
+| 5-2-76 | Grand White Embroidered Velvet Skirt | 2 | Evergreen Winter Ball |
+| 5-2-77 | Poppy Embroidered Ivory Skirt | 2 | Crimson Opera Robe |
+| 5-2-78 | Grand Poppy Embroidered Ivory Skirt | 2 | Crimson Opera Robe |
+| 5-2-79 | Flounced Black Skirt with Brocade Panel | 2 | Violet Polonaise |
+| 5-2-80 | Grand Flounced Black Skirt with Brocade Panel | 2 | Violet Polonaise |
+| 5-2-81 | Bias Tartan Mini Skirt | 2 | Camel Tartan |
 | 5-2-82 | Pleated Golden Skirt | 1 | Gilded Meadow |
 | 5-2-83 | Grand Pleated Golden Skirt | 1 | Gilded Meadow |
-| 5-2-84 | Bias Satin Column Skirt | 1 | Moonwater Satin |
-| 5-2-85 | Grand Bias Satin Column Skirt | 1 | Moonwater Satin |
-| 5-2-86 | Teal Column with Gold Scrollwork | 1 | Teal Medallion |
-| 5-2-87 | Grand Teal Column with Gold Scrollwork | 1 | Teal Medallion |
-| 5-2-88 | Two-Colour High and Low Skirt | 1 | Sunset Cascade |
-| 5-2-89 | Grand Two-Colour High and Low Skirt | 1 | Sunset Cascade |
+| 5-2-84 | Bias Satin Column Skirt | 2 | Moonwater Satin |
+| 5-2-85 | Grand Bias Satin Column Skirt | 2 | Moonwater Satin |
+| 5-2-86 | Teal Column with Gold Scrollwork | 2 | Teal Medallion |
+| 5-2-87 | Grand Teal Column with Gold Scrollwork | 2 | Teal Medallion |
+| 5-2-88 | Two-Colour High and Low Skirt | 2 | Sunset Cascade |
+| 5-2-89 | Grand Two-Colour High and Low Skirt | 2 | Sunset Cascade |
 | 5-2-90 | Black Knife-Pleated Skirt | 1 | Midnight Arcade |
 | 5-2-91 | Grand Black Knife-Pleated Skirt | 1 | Midnight Arcade |
-| 5-2-92 | Blue Satin Skirt with a Sapphire Band | 1 | Glacial Procession |
-| 5-2-93 | Grand Blue Satin Skirt with a Sapphire Band | 1 | Glacial Procession |
-| 5-2-94 | Ivory Pleats with a Yellow Satin Hem | 1 | Royal Masquerade |
-| 5-2-95 | Grand Ivory Pleats with a Yellow Satin Hem | 1 | Royal Masquerade |
+| 5-2-92 | Blue Satin Skirt with a Sapphire Band | 2 | Glacial Procession |
+| 5-2-93 | Grand Blue Satin Skirt with a Sapphire Band | 2 | Glacial Procession |
+| 5-2-94 | Ivory Pleats with a Yellow Satin Hem | 2 | Royal Masquerade |
+| 5-2-95 | Grand Ivory Pleats with a Yellow Satin Hem | 2 | Royal Masquerade |
 
 ## 5-3 Overskirt
 
@@ -647,34 +647,34 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-3-29 | Grand Ruby Velvet Skirt with Striped Revers | 1 | chosen by the player |
 | 5-3-30 | Royal Ruby Brocade Skirt with Gold Lace | 2 | Scarlet Regent, Scarlet Regent, Stately |
 | 5-3-31 | Grand Royal Ruby Brocade Skirt with Gold Lace | 2 | Scarlet Regent, Scarlet Regent, Stately |
-| 5-3-32 | Open Robe with Pearl Clasps | 1 | Pearl Regalia |
-| 5-3-33 | Grand Open Robe with Pearl Clasps | 1 | Pearl Regalia |
-| 5-3-34 | Sheer Black Veil Skirt | 1 | Antique Taffeta |
-| 5-3-35 | Grand Sheer Black Veil Skirt | 1 | Antique Taffeta |
-| 5-3-36 | Taffeta Hip Poufs | 1 | Raven Rosette |
-| 5-3-37 | Grand Taffeta Hip Poufs | 1 | Raven Rosette |
-| 5-3-38 | Cowled Wine Apron and Scarves | 1 | Wine Cascade |
-| 5-3-39 | Grand Cowled Wine Apron and Scarves | 1 | Wine Cascade |
-| 5-3-40 | Feathered Rows with Crystal Scrolls | 1 | Rose Soiree |
-| 5-3-41 | Grand Feathered Rows with Crystal Scrolls | 1 | Rose Soiree |
-| 5-3-42 | Tiered Winter Lace Robe | 1 | Evergreen Winter Ball |
-| 5-3-43 | Grand Tiered Winter Lace Robe | 1 | Evergreen Winter Ball |
-| 5-3-44 | Crimson Velvet Opera Robe | 1 | Crimson Opera Robe |
-| 5-3-45 | Grand Crimson Velvet Opera Robe | 1 | Crimson Opera Robe |
-| 5-3-46 | Violet Polonaise with Ruffled Edges | 1 | Violet Polonaise |
-| 5-3-47 | Grand Violet Polonaise with Ruffled Edges | 1 | Violet Polonaise |
-| 5-3-48 | Meadow Tulle | 1 | Gilded Meadow |
-| 5-3-49 | Grand Meadow Tulle | 1 | Gilded Meadow |
-| 5-3-50 | Medallion Cape Train | 1 | Teal Medallion |
-| 5-3-51 | Grand Medallion Cape Train | 1 | Teal Medallion |
-| 5-3-52 | Cascading Edge Ruffles | 1 | Sunset Cascade |
-| 5-3-53 | Grand Cascading Edge Ruffles | 1 | Sunset Cascade |
-| 5-3-54 | Gilded Arcade Overskirt | 1 | Midnight Arcade |
-| 5-3-55 | Grand Gilded Arcade Overskirt | 1 | Midnight Arcade |
-| 5-3-56 | Glacial Brocade Train | 1 | Glacial Procession |
-| 5-3-57 | Grand Glacial Brocade Train | 1 | Glacial Procession |
-| 5-3-58 | Royal Velvet Robe in Gold Lace | 1 | Royal Masquerade |
-| 5-3-59 | Grand Royal Velvet Robe in Gold Lace | 1 | Royal Masquerade |
+| 5-3-32 | Open Robe with Pearl Clasps | 2 | Pearl Regalia |
+| 5-3-33 | Grand Open Robe with Pearl Clasps | 2 | Pearl Regalia |
+| 5-3-34 | Sheer Black Veil Skirt | 2 | Antique Taffeta |
+| 5-3-35 | Grand Sheer Black Veil Skirt | 2 | Antique Taffeta |
+| 5-3-36 | Taffeta Hip Poufs | 2 | Raven Rosette |
+| 5-3-37 | Grand Taffeta Hip Poufs | 2 | Raven Rosette |
+| 5-3-38 | Cowled Wine Apron and Scarves | 2 | Wine Cascade |
+| 5-3-39 | Grand Cowled Wine Apron and Scarves | 2 | Wine Cascade |
+| 5-3-40 | Feathered Rows with Crystal Scrolls | 2 | Rose Soiree |
+| 5-3-41 | Grand Feathered Rows with Crystal Scrolls | 2 | Rose Soiree |
+| 5-3-42 | Tiered Winter Lace Robe | 2 | Evergreen Winter Ball |
+| 5-3-43 | Grand Tiered Winter Lace Robe | 2 | Evergreen Winter Ball |
+| 5-3-44 | Crimson Velvet Opera Robe | 2 | Crimson Opera Robe |
+| 5-3-45 | Grand Crimson Velvet Opera Robe | 2 | Crimson Opera Robe |
+| 5-3-46 | Violet Polonaise with Ruffled Edges | 2 | Violet Polonaise |
+| 5-3-47 | Grand Violet Polonaise with Ruffled Edges | 2 | Violet Polonaise |
+| 5-3-48 | Meadow Tulle | 2 | Gilded Meadow |
+| 5-3-49 | Grand Meadow Tulle | 2 | Gilded Meadow |
+| 5-3-50 | Medallion Cape Train | 2 | Teal Medallion |
+| 5-3-51 | Grand Medallion Cape Train | 2 | Teal Medallion |
+| 5-3-52 | Cascading Edge Ruffles | 2 | Sunset Cascade |
+| 5-3-53 | Grand Cascading Edge Ruffles | 2 | Sunset Cascade |
+| 5-3-54 | Gilded Arcade Overskirt | 2 | Midnight Arcade |
+| 5-3-55 | Grand Gilded Arcade Overskirt | 2 | Midnight Arcade |
+| 5-3-56 | Glacial Brocade Train | 2 | Glacial Procession |
+| 5-3-57 | Grand Glacial Brocade Train | 2 | Glacial Procession |
+| 5-3-58 | Royal Velvet Robe in Gold Lace | 2 | Royal Masquerade |
+| 5-3-59 | Grand Royal Velvet Robe in Gold Lace | 2 | Royal Masquerade |
 
 ## 5-4 Drapery
 
@@ -708,10 +708,10 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-4-28 | Grand Ruby Hip Drapes with Gold Border | 1 | chosen by the player |
 | 5-4-29 | Royal Hip Drapes with Gold Lace | 2 | Scarlet Regent, Scarlet Regent, Stately |
 | 5-4-30 | Grand Royal Hip Drapes with Gold Lace | 2 | Scarlet Regent, Scarlet Regent, Stately |
-| 5-4-31 | Champagne Swags with Roses and Pearls | 1 | Evergreen Winter Ball |
-| 5-4-32 | Grand Champagne Swags with Roses and Pearls | 1 | Evergreen Winter Ball |
-| 5-4-33 | Twice Pinned Back Drape | 1 | Moonwater Satin |
-| 5-4-34 | Grand Twice Pinned Back Drape | 1 | Moonwater Satin |
+| 5-4-31 | Champagne Swags with Roses and Pearls | 2 | Evergreen Winter Ball |
+| 5-4-32 | Grand Champagne Swags with Roses and Pearls | 2 | Evergreen Winter Ball |
+| 5-4-33 | Twice Pinned Back Drape | 2 | Moonwater Satin |
+| 5-4-34 | Grand Twice Pinned Back Drape | 2 | Moonwater Satin |
 
 ## 6-1 Stole
 
@@ -730,16 +730,16 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 6-1-11 | Silver Damask Stole | 1 | Nocturne Brocade |
 | 6-1-12 | Verdant Estate Stole | 1 | Verdant Estate |
 | 6-1-13 | Antique Lace Stole | 1 | Rosewood Mourning |
-| 6-1-17 | Opera Robe Shoulders with Dark Fur | 1 | Crimson Opera Robe |
-| 6-1-18 | Crossed Teal Cape | 1 | Teal Medallion |
-| 6-1-19 | Silver Fur Mantle over Brocade | 1 | Glacial Procession |
+| 6-1-17 | Opera Robe Shoulders with Dark Fur | 2 | Crimson Opera Robe |
+| 6-1-18 | Crossed Teal Cape | 2 | Teal Medallion |
+| 6-1-19 | Silver Fur Mantle over Brocade | 2 | Glacial Procession |
 
 ## 6-2 Jacket
 
 | ID | Name | Version | Worn by |
 |---|---|---|---|
 | 6-2-4 | Black and Sand Checked Jacket | 1 | Mayfair Check |
-| 6-2-5 | Cropped Houndstooth Jacket | 1 | Houndstooth Atelier |
+| 6-2-5 | Cropped Houndstooth Jacket | 2 | Houndstooth Atelier |
 
 ## 7-1 Flourish
 
@@ -773,10 +773,10 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 7-1-26 | Grand Cream Fur Hem Trimming | 1 | Winter Blossom |
 | 7-1-31 | Crimson Roses with Gold Leaves | 2 | Scarlet Regent, Scarlet Regent, Stately |
 | 7-1-32 | Grand Crimson Roses with Gold Leaves | 2 | Scarlet Regent, Scarlet Regent, Stately |
-| 7-1-33 | Rolled Silk Roses | 1 | Wine Cascade |
-| 7-1-34 | Grand Rolled Silk Roses | 1 | Wine Cascade |
-| 7-1-35 | Fans of Dusk Tulle | 1 | Midnight Arcade |
-| 7-1-36 | Grand Fans of Dusk Tulle | 1 | Midnight Arcade |
+| 7-1-33 | Rolled Silk Roses | 2 | Wine Cascade |
+| 7-1-34 | Grand Rolled Silk Roses | 2 | Wine Cascade |
+| 7-1-35 | Fans of Dusk Tulle | 2 | Midnight Arcade |
+| 7-1-36 | Grand Fans of Dusk Tulle | 2 | Midnight Arcade |
 
 ## 7-2 Bow
 
@@ -793,7 +793,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 7-2-9 | Grand Dusty Pink Sash Bow | 2 | Rosewood Mourning |
 | 7-2-11 | Garnet Court Bow with Gold Binding | 2 | Scarlet Regent, Scarlet Regent, Stately |
 | 7-2-12 | Grand Garnet Court Bow with Gold Binding | 2 | Scarlet Regent, Scarlet Regent, Stately |
-| 7-2-13 | Great Gold Satin Waist Bow | 1 | Royal Masquerade |
+| 7-2-13 | Great Gold Satin Waist Bow | 2 | Royal Masquerade |
 
 ## 7-3 Ribbons
 

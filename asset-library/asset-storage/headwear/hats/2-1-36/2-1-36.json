@@ -3,7 +3,7 @@
  "name": "Wire Coil Headpiece",
  "type": "hats",
  "place": "headwear",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "headpiece",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 9566,
-   "faces": 7368
+   "vertices": 15758,
+   "faces": 9976
   }
  ],
  "cloths": [

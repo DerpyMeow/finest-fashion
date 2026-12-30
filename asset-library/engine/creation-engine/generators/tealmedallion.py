@@ -20,13 +20,15 @@ def skirt(grand=0):
     # A cut jewel hangs from the point of the plastron over the belly.
     for x,y,z in((0,11.35,.42),(.55,11.0,.26),(-.55,11.0,.26),(.95,10.65,.20),(-.95,10.65,.20),(0,12.15,.34),(.42,11.85,.2),(-.42,11.85,.2),(0,12.8,.24),(0,13.3,.17)):
         d,e,dn,o=on(np.degrees(x/2.9),y,.17);out+=list(jewel(d,o,z,'gold','bead' if abs(x)>.5 else 'emerald',(1,1.2)))
-    d,e,dn,o=on(0,13.6,.22);out.append(('gold',grid(teardrop(d,dn,.75,.13),True)));yield from merged(out);h,m=along_hem(p,.50,4,.05);yield lit(h,'gold',.62+.1*cos(np.linspace(0,60,h.shape[1]))[None],n=m)
+    d,e,dn,o=on(0,13.6,.22);out.append(('gold',grid(teardrop(d,dn,.75,.13),True)));yield from merged(out);h,m=along_hem(p,.50,4,.05);yield lit(h,'gold',.62+.1*cos(np.linspace(0,60,h.shape[1]))[None],n=m);h,m=along_hem(p,.3,2,.08,rise=.25);yield from gimp(h[0],m[0],'silver',.13,.95,.034,'bead')
 def cape(grand=0):
     """The train of the cape in satin with a gold lining. Both corners are cut out in interlaced rings, and a bead fringe follows the edge."""
     p=layers(grand).s['train'];yield from H.lined(p,'teal','goldcloth',base=.56,gap=.12,up=((.07,.3),(.2,.6)),grand=grand);c=Cover(H,grand).add(p);n=away(p);out=[]
     for j in(0,-1):e=p[:,j]+n[:,j]*.04;yield from strung(e,.095,'gold');yield from strung(e+unit(p[:,1 if j==0 else -2]-p[:,j])*.24+n[:,j]*.02,.07,'silver')
     h=p[-1]+n[-1]*.05;yield from strung(h,.095,'gold')
     for s in(-1,1):yield from medallions(c,s,grand)
+    # Between the two corners a gold vine with stones follows the hem.
+    h,m=along_hem(p,2.0,5,.06,.02,.55);j=slice(38,-38);yield from rinceau(Patch(h[:,j],m[:,j]),'gold','gold',('emerald','bead','emerald','silver'),4.6,.055,seed=3,petal='silver',core='gold',leaves=1)
     # Fringe of small bead strings along the lower edge.
     q=path(p[-1]-[0,.02,0],241);k=np.linspace(0,1,4)[:,None];m=np.stack([np.interp(np.linspace(0,1,241),np.linspace(0,1,p.shape[1]),n[-1][:,a]) for a in range(3)],-1);f=np.stack([q+m*(.10+.10*z)-[0,.95-.95*z,0] for z in k[:,0]]);yield from trim_(f,'beadfringe',2.6,away(f))
 RING=[(0,0),(2.05,.15),(1.0,-1.75),(3.1,-1.6),(-.95,-1.75),(.05,-3.45),(2.05,-3.4),(4.05,.3),(1.05,-5.1)]
@@ -34,7 +36,7 @@ def medallions(c,s,grand):
     """Rings of bead cord that pass over and under each other on dark ground, with coins between them."""
     out=[];a=np.linspace(0,TAU,29);C=lambda x,y:c.on(s*(54+np.degrees(x/7.8)),21.0+y*.93,.09,1);r=1.12
     for i,(x,y) in enumerate(RING):
-        m,e,d,o=C(x,y);R=[C(x+r*cos(b),y+r*sin(b)/.93) for b in a[:-1]];P=np.array([z[0] for z in R]+[R[0][0]]);O=np.array([z[3] for z in R]+[R[0][3]]);w=(.07+.05*sin(3*a+i))[:,None];q=P+O*w;out.append(('gold',tube(q,.085,5,closed=True)));out.append(('silver',tube(m+(P-m)*.85+O*(w-.02),.045,4,closed=True)))
+        m,e,d,o=C(x,y);R=[C(x+r*cos(b),y+r*sin(b)/.93) for b in a[:-1]];P=np.array([z[0] for z in R]+[R[0][0]]);O=np.array([z[3] for z in R]+[R[0][3]]);w=(.07+.05*sin(3*a+i))[:,None];q=P+O*w;out+=list(cable(np.r_[q[:-1],q[:1]],'gold',.095,.62,3));out.append(('silver',tube(m+(P-m)*.85+O*(w-.02),.045,4,closed=True)))
         g=np.stack([m+(P-m)*f+(O*(1-f)+o*f*.0)*.02 for f in(.92,.62,.32,.02)])+o*.035;out.append(lit(g,'dark',.5,n=np.broadcast_to(o,g.shape)));out+=list(coin(m+o*.05,(e,d,o),.38,'gold' if i%2 else 'silver',.07,i,16))
         for b in(3,10,17,24):out.append(('bead',orb(m+(P[b]-m)*.64+O[b]*.06,[.10]*3,6,4,True)))
     yield from merged(out)
@@ -62,10 +64,12 @@ def collar():
     for i in range(1,7):
         q=p[i]+n[i]*.07;L=np.linalg.norm(np.diff(q,axis=0),axis=1).sum();out.append((('silver','gold')[i%2],pearlrow(path(q,161)[:-1],.10 if i%2 else .085)))
         if i in(2,4,6):
-            for j in places(path(q,161),24,0,1-1/24):o=unit(j-[0,9,0]);out+=list(jewel(j+o*.05,o,.16,'gold','bead' if i!=4 else 'emerald'))
+            for j in places(path(q,161),24,0,1-1/24):
+                if i==6 and j[2]<-1.5:continue
+                o=unit(j-[0,9,0]);out+=list(jewel(j+o*.05,o,.16,'gold','bead' if i!=4 else 'emerald'))
     yield from merged(out)
-def pearlrow(q,r):q=np.asarray(q,float);return list(strung(path(np.concatenate([q,q[:1]]),241),r,'x'))[0][1]
-from .season import _many
+def pearlrow(q,r):q=np.asarray(q,float);return list(strung(path(np.concatenate([q,q[:1]]),241),r,'x',2.5,4))[0][1]
+from .season import _many,Patch
 LOW=[[[.10,2.75,-3.75],[2.2,2.6,-3.55],[4.7,2.2,-3.1],[7.0,1.95,-2.45],[8.1,1.7,0],[7.2,1.8,2.2],[4.9,2.4,2.85],[2.5,2.95,3.05],[0,3.1,3.1]],
  [[2.9,3.95,-3.95],[4.4,3.75,-3.7],[6.0,3.6,-3.35],[8.0,3.5,-2.75],[8.9,3.45,0],[7.7,3.6,2.6],[5.1,3.9,3.3],[2.7,4.4,3.5],[0,4.6,3.6]],
  [[5.0,6.4,-3.75],[6.0,6.3,-3.6],[7.2,6.2,-3.3],[8.7,6.1,-2.6],[9.5,6.1,0],[8.4,6.2,2.95],[5.6,6.5,3.8],[2.9,6.9,4.05],[0,7.1,4.15]],
@@ -73,11 +77,28 @@ LOW=[[[.10,2.75,-3.75],[2.2,2.6,-3.55],[4.7,2.2,-3.1],[7.0,1.95,-2.45],[8.1,1.7,
  [[6.9,11.6,-3.0],[7.7,11.9,-2.9],[8.7,12.2,-2.6],[10.1,12.4,-1.9],[10.7,12.5,.3],[9.8,12.7,3.6],[6.7,13.0,5.1],[3.3,13.3,5.5],[0,13.5,5.6]]]
 def mantle_():
     """The upper cape crosses under the throat and opens over both arms, so its gold lining shows."""
+    H_=[]
     for s in(-1,1):
         p=capeshape(LOW,57,37,1,.12,5,.13)
         if s>0:p=p+np.array([0,0,-.10])*np.exp(-(p[...,:1]/2.4)**2)*(p[...,2:]<0)
         p=p*[s,1,1];n=outof(p);yield lit(p,'teal',np.clip(.56+.10*cos(np.linspace(0,14,57))[None]+0*p[...,0],.05,.95),n=n);q=p[6:]-n[6:]*.09;yield lit(q,'goldcloth',np.clip(.60+.14*cos(np.linspace(0,14,57))[None]+0*q[...,0],.05,.95),n=-n[6:]);e=np.concatenate([p[2:,0]+n[2:,0]*.03,p[-1,1:]+n[-1,1:]*.03]);yield from strung(e,.10,'gold');yield from strung(p[2:,1]+n[2:,1]*.06,.07,'silver')
-        yield from strung(path(p[3]+n[3]*.06,121),.075,'gold')
+        yield from strung(path(p[3]+n[3]*.06,121),.075,'gold');H_.append((p,n))
+        # Inside, a narrow braid covers the seam between satin and lining, and small stitches hold it.
+        r=p[-1,1:]-n[-1,1:]*.12-unit(p[-1,1:]-p[-4,1:])*.30;yield from gimp(r,-n[-1,1:],'gold',.09,.80,.026)
+    p=np.concatenate([H_[1][0],H_[0][0][:,-2::-1]],1);n=np.concatenate([H_[1][1],H_[0][1][:,-2::-1]],1)
+    # The border: a vine of gold with stones along the whole lower edge, and a fringe of real strands with beads.
+    P=Patch(p[-9:-2,3:-3],n[-9:-2,3:-3]);yield from rinceau(P,'gold','gold',('emerald','bead'),4.4,.052,seed=5,core='gold',size=.72,leaves=1);a,at=even(p[-1,2:-2],.40);c=at(p[-1,2:-2]);m=unit(at(n[-1,2:-2]));g=np.random.default_rng(6);out=[]
+    for i in range(len(c)):l=.95+.25*(i%2)+g.uniform(-.05,.05);q=c[i]+m[i]*.05;out.append(('gold' if i%2 else 'silver',tube(np.stack([q,q+[0,l,0]+m[i]*.10]),.030,3)));out.append(('bead' if i%2 else 'emerald',orb(q+[0,l+.06,0]+m[i]*.10,[.070]*3,5,3)))
+    yield from merged(out)
+    # In the middle of the back a great knot of four rings, the sign of the outfit, with a stone in every eye.
+    B=Patch(p,n);S=B.long/2;out=[];w=np.linspace(0,TAU,33);V=-.4;r=1.45
+    for i,(x,y) in enumerate(((0,-1.55),(1.55,0),(0,1.55),(-1.55,0),(0,0))):
+        z=.09+.05*sin(4*w+i*pi/2);q=np.stack([B.at(S+x+r*cos(b),V+y+r*sin(b),h) for b,h in zip(w[:-1],z)]);out+=list(cable(np.r_[q,q[:1]],'gold',.090,.60,3));q=np.stack([B.at(S+x+r*.84*cos(b),V+y+r*.84*sin(b),.07) for b in w]);out.append(('silver',tube(q,.040,3)));k=B.at(S+x,V+y,.10);f=B.axes(S+x,V+y)[2];out+=jewel(k,f,.30 if i==4 else .22,'gold','emerald' if i==4 else 'bead',(1,1.2),'silver')
+    for i in range(8):
+        b=TAU*i/8;x,y=3.25*cos(b),3.25*sin(b);e,u,f=B.axes(S+x,V+y);v=e*cos(b)+u*sin(b);k=B.at(S+x*.93,V+y*.93,.07);out.append(leaf(k,v,f,.95 if i%2 else 1.2,'gold',.30))
+        for s in(-1,1):m_,_=B.scroll(S+x*.90,V+y*.90,b+s*.75,1.5,s*2.9,.045,'gold' if i%2 else 'silver',13,3,.07);out.append(m_)
+    for s in(-1,1):m_,_=B.scroll(S+s*3.3,V+.75,(.35 if s>0 else pi-.35),2.3,-s*2.9,.060,'gold',17,4,.07);out.append(m_);m_,_=B.scroll(S+s*3.3,V-.75,(-.35 if s>0 else pi+.35),2.3,s*2.9,.055,'silver',15,3,.07);out.append(m_)
+    yield from merged(out)
 def sleeve(side=1):
     """Long, close sleeves of the same satin with beaded cuffs."""
     yield from slim(side,'teal',9.6,.13);out=[]
@@ -86,4 +107,4 @@ def sleeve(side=1):
 def earrings():
     for s in(-1,1):yield from chandelier(s,((.45,.0,1),(1.0,.24,3)),'gold','emerald')
 parts=dict(skin=bare_skin,under=under,skirt=skirt,cape=cape,bodice=bodice,collar=collar,mantle=mantle_,sleeve=sleeve,earrings=earrings)
-parts=shared(parts,dict(teal=('cloths',0),goldcloth=('cloths',1),dark=('cloths',2),gold=('trims',0),silver=('trims',1),emerald=('trims',2),bead=('trims',3)))
+parts=shared(parts,dict(teal=('cloths',0),goldcloth=('cloths',1),dark=('cloths',2),pearl=('trims',3),gold=('trims',0),silver=('trims',1),emerald=('trims',2),bead=('trims',3)))

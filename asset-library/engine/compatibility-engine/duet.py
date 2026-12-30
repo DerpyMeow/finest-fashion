@@ -5,7 +5,7 @@ python asset-library/engine/compatibility-engine/duet.py [--jar X.jar] [--guest-
 Both are test games on the graphics card and the monitor of testbed.py. The world takes guests from this computer only, not from the network, and nobody signs in anywhere.
 The guest comes twice, so somebody who comes back is tested as well."""
 from pathlib import Path
-import argparse,shutil,subprocess,sys,tempfile,time
+import argparse,shutil,subprocess,sys,tempfile,time,zipfile
 here=Path(__file__).resolve().parent;root=here.parents[2]
 sys.path[:0]=[str(here),str(here.parent/'other-engine'),str(root/'instruct/showcase')]
 import showcase,stress
@@ -40,6 +40,19 @@ await bare2
 expect nobody
 put scarletregent
 say dressed
+await turned
+expect @worn1
+say saw1
+await turned2
+expect @worn2
+turn next 9 0
+sleep 1200
+tell worn3
+say turned3
+await saw3
+chat
+put scarletregent
+say dressed2
 await gone 60
 sleep 3000
 expect nobody
@@ -47,7 +60,7 @@ people
 say free
 await in2 170
 people
-expect nobody
+expect @worn2
 command tp Guest 2 -60 0 0 0
 sleep 1500
 say placed2
@@ -83,6 +96,22 @@ expect nobody
 put
 say bare2
 await dressed
+expect scarletregent
+turn next 7 90
+sleep 1200
+tell worn1
+say turned
+await saw1
+turn previous 23 0
+sleep 1200
+tell worn2
+say turned2
+await turned3
+expect @worn3
+notices off
+chat
+say saw3
+await dressed2
 expect scarletregent
 watch guest_with_host 4
 state guest
@@ -124,7 +153,9 @@ def play(work,number,name,jar,helper,plan,share,join):
 def main():
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('--jar',type=Path,default=root/'latest-jar/Finest-Fashion.jar');p.add_argument('--guest-jar',type=Path);p.add_argument('--shots',type=Path);p.add_argument('--tour',nargs='?',const='',help='every preset and special looks instead of the short meeting, and the looks of this file, one in a line');p.add_argument('--logs',type=Path,help='keeps everything both games wrote here');p.add_argument('-o','--output',type=Path);o=p.parse_args();games=[]
     with tempfile.TemporaryDirectory(prefix='duet',ignore_cleanup_errors=True) as t:
-        work=Path(t);share=work/'share';share.mkdir();helper=stress.helper(work);begin=time.time();bad=False;text=[];plans=HOST,GUEST;most=300
+        work=Path(t);share=work/'share';share.mkdir();helper=stress.helper(work);begin=time.time();bad=False;text=[];old=o.guest_jar and 'dev/finestfashion/Herald.class' not in zipfile.ZipFile(o.guest_jar).namelist()
+        # A version from before the update notice has none to switch off.
+        plans=HOST,''.join(l for l in GUEST.splitlines(True) if not (old and l.split()[0] in ('chat','notices')));most=300
         if o.tour is not None:
             import json;names=json.loads((root/'asset-library/other/wardrobe-order.json').read_text(encoding='utf8'));plans=tour([*names,*SPECIAL,*(filter(None,Path(o.tour).read_text(encoding='utf8').split('\n')) if o.tour else [])]);most=1500
         try:

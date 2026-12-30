@@ -40,3 +40,16 @@ Each answers one picture of the owner's set of 2026-12-29, by number. A picture 
 * Two halves that meet behind must overlap by a few degrees (`violetpolonaise`). Ending both at 180 leaves a dark slit.
 * A bodice that ends in a cord needs a narrow sheet from the cord to the skirt, or one looks in from below.
 * A mask goes on the bone `face`. Pieces on `head` are lifted onto the hair.
+
+## The finish of 3.4
+
+In 3.4.0 all seventeen got their finish: same cut, colors, faces, hair and switches, but every surface was worked over. The tools are in `generators/finery.py`, which `season.py` hands on to every outfit module.
+
+* **Finer basics for all.** `jewel`, `pear`, `leaf`, `flower`, `rose`, `strung` and `chandelier` were made anew. A stone has a setting, facets and a table, a leaf a midrib and a turned tip, a flower a rolled rim. Names in `GEMS` and `PEARLS` get facets or luster by themselves (`shared`).
+* **Raised embroidery.** `Patch(p, n)` makes a flat field of any piece of a sheet. `rinceau` lays a running vine with scrolls, leaves, flowers or stones along it, `spray` lets one branch climb over a skirt or a bodice, `frost` in `glacial.py` draws ice.
+* **Edges.** `cable`, `gimp`, `picots`, `stitches`, `cord_`. A border needs the braid that covers its seam, or it looks printed on.
+* **Tailoring** for the plain ones: `stitches` beside seams, welts, flaps, worked buttonholes, belt with keeper and eyelets. No ornament.
+* **The back counts.** Every outfit has something to look at from behind: a knot of rings on the teal cape, jet and tassels on the violet drapery, sprays on the trains.
+* **Weight.** The rich ones may have at most about 130,000 quads as a whole. Beads that nobody sees apart are strung wider with four sides (`strung(q, r, mat, 2.4, 4)`), braids with three. When a mesh passes 65,535 points, move the ornament to a piece of its own (`frostwork`, `border`).
+* **Sprays on a bodice** start at 36 degrees or more from the middle in front and at 40 behind, or they run under the necklace, over the front panel or into the lacing. `off=.17` keeps the leaves on the cloth.
+* **On an arm** the outer side is at `a = +pi/2`. What is put at `-pi/2` hides against the body.

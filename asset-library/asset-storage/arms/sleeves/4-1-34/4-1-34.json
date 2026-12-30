@@ -3,7 +3,7 @@
  "name": "Hanging Court Sleeves",
  "type": "sleeves",
  "place": "sleeves",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "left_cap",
@@ -135,7 +135,7 @@
     [100, "cloths_1", "e3dbca", "fefcf2"],
     [101, "cloths_2", "e7deca", "fffcf0"],
     [102, "cloths_3", "1f181c", "53464b"],
-    [103, "cloths_4", "1f181c", "53464b"]
+    [103, "cloths_4", "584750", "9c8890"]
    ]
   },
   {

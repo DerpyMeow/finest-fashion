@@ -3,7 +3,7 @@
  "name": "Fur-Edged Hanging Sleeves",
  "type": "sleeves",
  "place": "sleeves",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "left_cap",
@@ -50,8 +50,8 @@
     "start": 4.5,
     "end": 20.0
    },
-   "vertices": 2609,
-   "faces": 2072
+   "vertices": 7974,
+   "faces": 4085
   },
   {
    "name": "right_hanging",
@@ -66,8 +66,8 @@
     "start": 4.5,
     "end": 20.0
    },
-   "vertices": 2612,
-   "faces": 2072
+   "vertices": 7980,
+   "faces": 4085
   }
  ],
  "cloths": [

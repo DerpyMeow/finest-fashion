@@ -3,7 +3,7 @@
  "name": "Grand Teal Column with Gold Scrollwork",
  "type": "skirt",
  "place": "skirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "skirt",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 23539,
-   "faces": 13656
+   "vertices": 27299,
+   "faces": 16657
   }
  ],
  "cloths": [

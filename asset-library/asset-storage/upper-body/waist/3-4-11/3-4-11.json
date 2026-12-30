@@ -3,7 +3,7 @@
  "name": "Twisted Two-Colour Sash",
  "type": "waist",
  "place": "waist",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "sash",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 2336,
-   "faces": 2016
+   "vertices": 7703,
+   "faces": 5994
   }
  ],
  "cloths": [
@@ -32,6 +32,17 @@
     [101, "cloths_2", "d3732e", "f6b76e"],
     [102, "cloths_3", "e17aa0", "f9bfd4"],
     [103, "cloths_4", "e19b39", "fbd388"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-4-11_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "cba04a", "f6cd6c"],
+    [101, "trims_2", "e7decb", "fffffb"],
+    [102, "trims_3", "e7decb", "fffffb"],
+    [103, "trims_4", "e7decb", "fffffb"]
    ]
   }
  ]

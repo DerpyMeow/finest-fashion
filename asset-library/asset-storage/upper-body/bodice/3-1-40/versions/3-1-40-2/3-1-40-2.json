@@ -1,0 +1,80 @@
+{
+ "id": "3-1-40-2",
+ "name": "Nude Corset in Black Bands",
+ "type": "bodice",
+ "place": "bodice",
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 28416,
+   "faces": 15252
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-40-2_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "3-1-40-2_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "1a151b", "3b323e"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-40-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "171419", "403744"],
+    [101, "cloths_2", "211c26", "52485a"],
+    [102, "cloths_3", "a98a77", "dabdaa"],
+    [103, "cloths_4", "393037", "80707b"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-40-2_trims.png",
+   "fabric": "gmss",
+   "colors": [
+    [100, "trims_1", "16131a", "91899b"],
+    [101, "trims_2", "a9a6b0", "d7d4df"],
+    [102, "trims_3", "18141b", "48404f"],
+    [103, "trims_4", "18141b", "48404f"]
+   ]
+  }
+ ]
+}

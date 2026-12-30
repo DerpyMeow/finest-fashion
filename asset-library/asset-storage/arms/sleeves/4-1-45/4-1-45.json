@@ -3,7 +3,7 @@
  "name": "Teal Sleeves with Beaded Cuffs",
  "type": "sleeves",
  "place": "sleeves",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "left_sleeve",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 5041,
-   "faces": 4231
+   "vertices": 3998,
+   "faces": 3292
   },
   {
    "name": "right_sleeve",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 5041,
-   "faces": 4231
+   "vertices": 3998,
+   "faces": 3292
   }
  ],
  "cloths": [

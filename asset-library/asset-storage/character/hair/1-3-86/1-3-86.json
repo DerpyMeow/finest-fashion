@@ -3,7 +3,7 @@
  "name": "Heavy Braid over the Shoulder",
  "type": "hair",
  "place": "hair",
- "version": 3,
+ "version": 4,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 8805,
-   "faces": 7533
+   "vertices": 11741,
+   "faces": 9741
   },
   {
    "name": "framing",
@@ -44,7 +44,7 @@
    "file": "1-3-86_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "a97c44", "d0a367"]
+    [0, "hair", "a97e47", "d0a46a"]
    ]
   }
  ]

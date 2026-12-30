@@ -25,6 +25,7 @@
    "color": "#1f1c22",
    "deep": "#0a090c",
    "lit": "#6e6b7a",
+   "rich": 0.6,
    "gleam": 1.15
   }
  },

@@ -33,7 +33,8 @@
    "color": "#4a3124",
    "deep": "#20120c",
    "lit": "#8d684f",
-   "style": "rope"
+   "style": "rope",
+   "rich": 0.6
   }
  },
  "profiles": {

@@ -3,7 +3,7 @@
  "name": "Halo Bonnet with Roses and Gold Leaves",
  "type": "hats",
  "place": "headwear",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "halo",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 14602,
-   "faces": 11223
+   "vertices": 17282,
+   "faces": 13319
   }
  ],
  "cloths": [

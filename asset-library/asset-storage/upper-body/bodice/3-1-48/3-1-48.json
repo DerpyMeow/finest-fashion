@@ -3,7 +3,7 @@
  "name": "Gathered Satin Halter",
  "type": "bodice",
  "place": "bodice",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "shoulders",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 13809,
-   "faces": 11050
+   "vertices": 27549,
+   "faces": 14517
   },
   {
    "name": "straps",
@@ -50,8 +50,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 1267,
-   "faces": 1032
+   "vertices": 3313,
+   "faces": 2238
   },
   {
    "name": "nape",
@@ -66,8 +66,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 3638,
-   "faces": 2644
+   "vertices": 4053,
+   "faces": 2890
   }
  ],
  "cloths": [

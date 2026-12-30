@@ -3,7 +3,7 @@
  "name": "Dark Cord with a Silver Bell",
  "type": "necklace",
  "place": "necklace",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "necklace",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 380,
-   "faces": 304
+   "vertices": 1150,
+   "faces": 860
   }
  ],
  "cloths": [

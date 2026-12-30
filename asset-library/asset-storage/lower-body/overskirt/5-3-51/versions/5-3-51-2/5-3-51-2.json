@@ -1,0 +1,56 @@
+{
+ "id": "5-3-51-2",
+ "name": "Grand Medallion Cape Train",
+ "type": "overskirt",
+ "place": "overskirt",
+ "panels": [
+  {
+   "name": "cape",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 50982,
+   "faces": 35716
+  }
+ ],
+ "cloths": [
+  {
+   "name": "beadfringe",
+   "file": "5-3-51-2_beadfringe.png",
+   "fabric": ".",
+   "colors": [
+    [0, "beadfringe", "d6b879", "ffffff"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-3-51-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "227267", "65b6a8"],
+    [101, "cloths_2", "a78346", "dfc082"],
+    [102, "cloths_3", "0c2623", "28544e"],
+    [103, "cloths_4", "0c2623", "28544e"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-51-2_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "trims_1", "c39a49", "f4c66b"],
+    [101, "trims_2", "bcbcc0", "ececf1"],
+    [102, "trims_3", "1e836d", "b4ded4"],
+    [103, "trims_4", "e3dccd", "fffffc"]
+   ]
+  }
+ ]
+}

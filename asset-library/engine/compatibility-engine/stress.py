@@ -5,11 +5,12 @@ python asset-library/engine/compatibility-engine/stress.py --jar X.jar [--plan s
 The game runs in a temporary folder with a world of its own and a hidden window. Installed games, worlds and settings are only read.
 --spikes tells what the drawing thread did during slow frames. The times themselves come from runs without it.
 --mods copies the other mods of an installed game beside the JAR, --shader one of its shader packs, so its owner's setup can be measured.
-Steps of a plan: camera N, bare, wear LOOK, watch NAME SECONDS, cycle ROUNDS MS, state NAME, crowd N, clear, salon, choose ROUNDS MS, mixed MS, portraits, leave, reload, quit, again (back into the same world), worn LOOK (this must be worn there),
+Steps of a plan: chat, click WORDS (a link in the chat), notices on|off, aged N (after quit: makes the stored wardrobe one of an old version with N presets), trunk (rotation and looks), bind KEY KEY, camera N, bare, wear LOOK, watch NAME SECONDS, cycle ROUNDS MS, first next|previous|SEED MS (every outfit once without any warm-up: how long until it is there and the longest frame meanwhile), turn next|previous COUNT MS (what the two real keys go through), state NAME, crowd N, clear, salon, choose ROUNDS MS, mixed MS, portraits, leave, reload, quit, again (back into the same world), worn LOOK (this must be worn there),
 visit (every page of the salon and its controls), keeps PAGE PIECE DOWN WORDS (another page, a search, a choice and undo: the place in the list must stay), taps PAGE PIECE COUNT MS DOWN (chooses things of a long list quickly, the list must stay where it is), press COUNT SEED (controls of the salon by chance), size W H,
 orbit YAW PITCH FAR HIGH (a camera that goes along beside the player), keys forward sprint ... (held until the next line), spin DEGREES MS, reel NAME COUNT MS (pictures in a row, kept with --shots FOLDER), swing COUNT MS (strokes of the hand),
 command ANYTHING (a command of the game),
-host, say, await, put, gesture, expect, people (two games together, see duet.py). LOOK is a preset or a look as it is saved, in one line.
+modlist (the page of this mod in the list of mods; reel takes its picture),
+host, say, await, put, gesture, tell NAME (writes down what one wears), expect LOOK or @NAME, people (two games together, see duet.py). LOOK is a preset or a look as it is saved, in one line.
 """
 from pathlib import Path
 import argparse,shutil,subprocess,sys,tempfile,time,zipfile
@@ -72,7 +73,7 @@ def main():
                     if 'finest' not in f.name.lower():shutil.copy(f,cwd/'mods')
                 if o.shader:(cwd/'shaderpacks').mkdir();shutil.copy(o.mods.parent/'shaderpacks'/o.shader,cwd/'shaderpacks');(cwd/'config/oculus.properties').write_text(f'enableShaders=true\nshaderPack={o.shader}\n')
             if o.spikes:cmd=[*cmd[:1],'-DstressSpikes=true',*cmd[1:]]
-            if o.jvm:cmd=[*cmd[:1],*o.jvm.split(),*cmd[1:]]
+            if o.jvm:at=cmd.index('-cp');cmd=[*cmd[:at],*o.jvm.split(),*cmd[at:]]
             return make(cmd,cwd=cwd,**k)
         showcase.subprocess=type('S',(),dict(Popen=staticmethod(ready),STDOUT=subprocess.STDOUT));begin=time.time()
         try:game,run=showcase.start(work,0,o.jar.resolve(),jar,[],None)

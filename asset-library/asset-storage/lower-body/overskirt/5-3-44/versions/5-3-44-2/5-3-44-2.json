@@ -1,0 +1,83 @@
+{
+ "id": "5-3-44-2",
+ "name": "Crimson Velvet Opera Robe",
+ "type": "overskirt",
+ "place": "overskirt",
+ "panels": [
+  {
+   "name": "robe",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 27436,
+   "faces": 18447
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "5-3-44-2_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "7a121d", "c43d3b"]
+   ]
+  },
+  {
+   "name": "fur",
+   "file": "5-3-44-2_fur.png",
+   "fabric": "u",
+   "colors": [
+    [0, "fur", "3c251b", "5f4030"]
+   ]
+  },
+  {
+   "name": "tuft",
+   "file": "5-3-44-2_tuft.png",
+   "fabric": "u",
+   "colors": [
+    [0, "tuft", "513326", "674534"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-3-44-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "e7ddca", "fffdf3"],
+    [101, "cloths_2", "c49342", "edca80"],
+    [102, "cloths_3", "ba212b", "ea655f"],
+    [103, "cloths_4", "6b131f", "a5303a"]
+   ]
+  },
+  {
+   "name": "threads",
+   "file": "5-3-44-2_threads.png",
+   "fabric": "s",
+   "colors": [
+    [100, "threads_1", "a61e28", "db5451"],
+    [101, "threads_2", "c23734", "f28173"],
+    [102, "threads_3", "b28537", "e5c378"],
+    [103, "threads_4", "b18537", "e5c378"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-44-2_trims.png",
+   "fabric": "mmgg",
+   "colors": [
+    [100, "trims_1", "c59a45", "f6c666"],
+    [101, "trims_2", "c3c5cc", "f4f5f7"],
+    [102, "trims_3", "ab1729", "eeb1b8"],
+    [103, "trims_4", "e6e8ed", "ffffff"]
+   ]
+  }
+ ]
+}

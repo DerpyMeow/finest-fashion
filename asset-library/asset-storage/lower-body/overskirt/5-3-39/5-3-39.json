@@ -3,7 +3,7 @@
  "name": "Grand Cowled Wine Apron and Scarves",
  "type": "overskirt",
  "place": "overskirt",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "drapes",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 18414,
-   "faces": 17312
+   "vertices": 31978,
+   "faces": 26170
   }
  ],
  "cloths": [
@@ -40,6 +40,17 @@
     [101, "cloths_2", "2f2930", "5a525b"],
     [102, "cloths_3", "564e63", "8a7f99"],
     [103, "cloths_4", "564e63", "8a7f99"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-39_trims.png",
+   "fabric": "m",
+   "colors": [
+    [100, "trims_1", "a7a4ab", "d5d2da"],
+    [101, "trims_2", "a7a4ab", "d5d2da"],
+    [102, "trims_3", "a7a4ab", "d5d2da"],
+    [103, "trims_4", "a7a4ab", "d5d2da"]
    ]
   }
  ]

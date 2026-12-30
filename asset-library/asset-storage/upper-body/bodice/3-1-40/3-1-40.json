@@ -3,7 +3,7 @@
  "name": "Nude Corset in Black Bands",
  "type": "bodice",
  "place": "bodice",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "shoulders",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 18606,
-   "faces": 10992
+   "vertices": 28416,
+   "faces": 15252
   }
  ],
  "cloths": [
