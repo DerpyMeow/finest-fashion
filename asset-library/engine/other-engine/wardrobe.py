@@ -65,9 +65,14 @@ def collect(files):
 def smaller(item):
     """The smallest form of a file, kept beside the temporary files because it takes a while to find."""
     name,data=item;f=Path(tempfile.gettempdir())/'finest-fashion-small'/hashlib.sha256(data+name[-4:].encode()).hexdigest()[:32]
-    if not f.is_file():
-        f.parent.mkdir(exist_ok=True);t=f.with_name(f'{f.name}.{os.getpid()}');t.write_bytes(pack.mesh(data) if name.endswith('.bin') else pack.picture(data));os.replace(t,f)
-    return f.read_bytes()
+    # Files with the same content share one name, and Windows refuses to open or replace a file while another process does. The kept copy only saves time, so nobody has to wait for it.
+    try:return f.read_bytes()
+    except OSError:pass
+    small=pack.mesh(data) if name.endswith('.bin') else pack.picture(data)
+    f.parent.mkdir(exist_ok=True);t=f.with_name(f'{f.name}.{os.getpid()}');t.write_bytes(small)
+    try:os.replace(t,f)
+    except PermissionError:t.unlink()
+    return small
 def slim(entries):
     """Store outfit meshes and all large pictures in less space. The unpacked bytes stay the same, and pack.py checks each mesh."""
     todo=[(k,v) for k,v in entries.items() if k.startswith('assets/finest_fashion/wardrobe/') and k.endswith(('.bin','.png')) or k.startswith('assets/finest_fashion/textures/') and k.endswith('.png')]
