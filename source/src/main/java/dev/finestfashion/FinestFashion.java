@@ -44,7 +44,7 @@ public final class FinestFashion {
  }
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT)
  public static final class Events {
-  static final KeyMapping open=new KeyMapping("key.finest_fashion.menu",InputConstants.f_166377_,"key.categories.finest_fashion"),before=new KeyMapping("key.finest_fashion.previous",InputConstants.f_166373_,"key.categories.finest_fashion"),next=new KeyMapping("key.finest_fashion.next",InputConstants.f_166372_,"key.categories.finest_fashion"),regal=new KeyMapping("key.finest_fashion.regal",InputConstants.f_166369_,"key.categories.finest_fashion");
+  static final KeyMapping open=new KeyMapping("key.finest_fashion.menu",InputConstants.f_166377_,"key.categories.finest_fashion"),before=new KeyMapping("key.finest_fashion.previous",InputConstants.f_166373_,"key.categories.finest_fashion"),next=new KeyMapping("key.finest_fashion.next",InputConstants.f_166372_,"key.categories.finest_fashion"),regal=new KeyMapping("key.finest_fashion.regal",InputConstants.f_166371_,"key.categories.finest_fashion");
   static final Press toggle=new Press();
   /** The single switches of earlier versions. The salon has taken their place, and the checks still press them. */
   static final class Press{int clicks;boolean consumeClick(){if(clicks==0)return false;clicks--;return true;}}

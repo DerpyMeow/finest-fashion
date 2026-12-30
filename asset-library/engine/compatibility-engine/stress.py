@@ -7,7 +7,7 @@ The game runs in a temporary folder with a world of its own and a hidden window.
 --mods copies the other mods of an installed game beside the JAR, --shader one of its shader packs, so its owner's setup can be measured.
 Steps of a plan: camera N, bare, wear LOOK, watch NAME SECONDS, cycle ROUNDS MS, state NAME, crowd N, clear, salon, choose ROUNDS MS, mixed MS, portraits, leave, reload, quit, again (back into the same world), worn LOOK (this must be worn there),
 visit (every page of the salon and its controls), keeps PAGE PIECE DOWN WORDS (another page, a search, a choice and undo: the place in the list must stay), taps PAGE PIECE COUNT MS DOWN (chooses things of a long list quickly, the list must stay where it is), press COUNT SEED (controls of the salon by chance), size W H,
-orbit YAW PITCH FAR HIGH (a camera that goes along beside the player), keys forward sprint ... (held until the next line), spin DEGREES MS, reel NAME COUNT MS (pictures in a row, kept with --shots FOLDER), swing COUNT MS (strokes of the hand),
+orbit YAW PITCH FAR HIGH (a camera that goes along beside the player), keys forward sprint ... (held until the next line), stroke V (one stroke of a letter key, whichever mod listens to it), spin DEGREES MS, reel NAME COUNT MS (pictures in a row, kept with --shots FOLDER), swing COUNT MS (strokes of the hand),
 command ANYTHING (a command of the game), regal PACE (the regal walk in hundredths of a block per second, 0 ends it), fly on|off, where NAME (her place, to measure a walk),
 host, say, await, put, gesture, expect, people (two games together, see duet.py). LOOK is a preset or a look as it is saved, in one line.
 """

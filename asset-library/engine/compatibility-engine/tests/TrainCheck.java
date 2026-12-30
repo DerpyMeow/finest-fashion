@@ -4,12 +4,12 @@ import net.minecraftforge.client.event.*;
 import java.util.*;
 
 /**
- * The long train of every outfit that has one, through standing, walking, turning on the spot, running, backing up, floating and sitting. The cloth
+ * The long train of every outfit that has one, through standing, walking, turning on the spot, running, backing up, floating, sitting and sitting on a throne with a high back. The cloth
  * keeps its length and width, stays on the ground, never enters the skirt, comes to rest, and no drawn point jumps between two frames.
  * Every length starts anew, so shares of them (share, of) can run side by side.
  */
 public class TrainCheck extends GaitCheck {
- static final String[] WAYS={"rest","regal","walk","turn","about","run","back","rise","sit","rest"};
+ static final String[] WAYS={"rest","regal","walk","turn","about","run","back","rise","sit","throne","rest"};
  double[] net(){try{var f=Train.class.getDeclaredField("now");f.setAccessible(true);return (double[])f.get(Avatar.self.train);}catch(ReflectiveOperationException e){throw new AssertionError(e);}}
  @Override void verify(){
   com.mojang.blaze3d.vertex.PoseStack.real=true;Atelier.on=true;Setup.layers(new EntityRenderersEvent.AddLayers());d=Events.active.get(EntityRenderersEvent.AddLayers.current);step();
@@ -21,9 +21,9 @@ public class TrainCheck extends GaitCheck {
     l.train=size;p.f_20883_=0;p.x=p.y=p.z=0;p.ground=true;p.ride=p.run=false;Avatar.self.court=0;Events.motion.reset(p);Avatar.self.gait.reset();Avatar.self.train.reset();sizes=new int[0];
     double u=.9375/16*Wardrobe.current.build.tall,step=cut.step*size*u;
     for(String m:WAYS){
-     double fast=0,longest=0,widest=0,deep=0,near=99,calm=0;String where="";int time=m.equals("rest")?Boolean.getBoolean("tell")?140:100:m.equals("about")?40:50;Avatar.self.court=m.equals("regal")?.68f:0;
+     double fast=0,longest=0,widest=0,deep=0,near=99,calm=0;String where="";int time=m.equals("rest")?Boolean.getBoolean("tell")?140:100:m.equals("about")?40:m.equals("throne")?120:50;Avatar.self.court=m.equals("regal")?.68f:0;
      for(int t=0;t<time;t++){
-      p.run=m.equals("run");p.ride=m.equals("sit");double v=switch(m){case "regal"->.034;case "walk"->.215;case "run"->.281;case "back"->-.12;default->0;};
+      p.run=m.equals("run");p.ride=m.equals("sit")||m.equals("throne");Avatar.self.train.walled=m.equals("throne");double v=switch(m){case "regal"->.034;case "walk"->.215;case "run"->.281;case "back"->-.12;default->0;};
       if(m.equals("turn"))p.f_20883_+=4;if(m.equals("about"))p.f_20883_+=t<10?18:0;double a=Math.toRadians(p.f_20883_);p.x-=v*Math.sin(a);p.z+=v*Math.cos(a);stride+=Math.min(1,Math.abs(v)*4);
       if(m.equals("rise"))p.y=t<25?t*.08:(50-t)*.08;p.ground=p.y<=0;if(m.equals("rest")&&t==0)p.y=0;
       double[] was=net().clone();step();double[] q=net();
@@ -35,7 +35,7 @@ public class TrainCheck extends GaitCheck {
       for(int h=0;h<2;h++){show(h*.5f,(float)Math.min(1,Math.abs(v)*4));double j=jump();if((t>2||h>0)&&j>fast){fast=j;where=spot;}}
      }
      String s=String.format("%s x%.2f %-6s longest %.2f widest %.2f below ground %.3f nearest %.1f px at rest %.4f fastest %.2f px (%s)",id,size,m,longest,widest,deep,near,calm,fast,where);System.out.println(s);
-     if(longest>1.25||widest>1.25||deep>.01||near<4||m.equals("rest")&&calm>.01||fast>(m.equals("about")?16:m.equals("sit")?12:9))bad.add(s);
+     if(longest>1.25||widest>1.25||deep>.01||near<4||m.equals("rest")&&calm>.01||fast>(m.equals("about")?16:m.equals("sit")||m.equals("throne")?12:9))bad.add(s);
     }
    }
   }

@@ -10,19 +10,23 @@ A preset of her own on the `carmilla` branch, begun from Scarlet Regent, which s
 | Recipe and IDs | `outfits/vq1/recipe.py` writes `vesper.json`; `ids.json`; `publish.py [TYPE ...]` bakes into pending |
 | Figure | `outfits/vq1/figure.json`, with the measures `long`, `slim` and `jaw` for the head |
 | Preview without the game | `compatibility-engine/preview.py OUT.png front,quarter,back,torso,tail vesper` |
-| Regal walk | `Regal.java`, pose in `Gait.java`, key G |
+| Regal walk | `Regal.java`, pose in `Gait.java`, key I (the Vampire mod takes off with G) |
 | Train | `Train.java`, check `TrainCheck` |
 
 ## Shape
 
-* Tall and narrow: the skirt is a column to below the knee and only spreads near the floor, where the hem pools. A cone from hip to hem reads as a ballgown at once.
-* One great length of satin sweeps from each hip backwards to the ground. Its front edge turns over and shows a black lining woven with gold. Many small lappets looked busy.
-* Satin stays plain. A woven pattern in a darker thread looked like scratches from a few steps away.
-* Ivory, black and gold carry the structure: insert, collar lining, tabard, borders. The rest is one brilliant crimson.
-* Outer sleeves belong to the shoulder (`capelet`). On the arm bone they crossed in front of her as soon as she folded her hands.
+* A supernatural ceremonial ensemble, not a Victorian gown. No choker, lacing, sleeve ribbons, tabard or floral embroidery. Gold only where something is held, joined or edged.
+* The face is Seraphina's own drawing with small steps towards cold and mature: upper lid a little lower, brows closer, fuller and deeper lips. Narrow slanted eyes, tiny lips and violet shading were tried and turned down by the owner.
+* Head narrower and longer, neck longer, waist lower. The measures are in `figure.json`.
+* The hair of each side is one closed form (`sculpted`) that leaves the head along `ROOT` and flares high into a wing. Ribbed ropes at the height of the brow looked like a hat. Fine strands of low relief look like hair.
+* Crimson has to keep the large areas. Linings in antique gold cut the front into stripes, so the mantle is black inside and the turned edges are deep crimson. Black behind the waist makes it look slender.
+* Shoulders are smooth shells with ribbed gold underneath. They get their width from geometry, the arm below stays slim.
+* The skirt is a column to below the knee and only spreads near the floor. A cone from hip to hem reads as a ballgown at once.
+* The mantle belongs to the shoulder (`capelet`). On the arm bone it crossed in front of her as soon as she folded her hands.
 
 ## Train
 
+* The check `TrainCheck` runs in three shares, one for each length.
 * A panel that reaches more than 64 pixels behind her is a ceremonial train. Nothing else in the library comes near (31). `library_check.py` allows it only for a panel named `train`, and only backwards.
 * A net of 20 by 5 points in the world, pinned to the hem. Ground, stairs and her own skirt push it. All points of the panel are laid on it by their place in the cloth, so lining, borders and stones cannot part.
 * Cloth under her is moved aside by whole rows. Point by point it was torn round her when she landed or stood up on it.

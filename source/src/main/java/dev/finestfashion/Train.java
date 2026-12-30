@@ -8,7 +8,8 @@ import static java.lang.Math.*;
 
 /**
  * A ceremonial train that lies on the ground of the world. A small net of points, pinned to the hem, is dragged along where she went: it follows
- * her path, climbs stairs, gathers when she turns or stands still, goes round her skirt and hangs down when she floats. Every point of the panel is laid
+ * her path, climbs stairs, stops at walls, gathers when she turns or stands still, goes round her skirt and hangs down when she floats. On a throne it is swept
+ * out beside her and lies before the steps. Every point of the panel is laid
  * on that net by its place in the cloth, so lining, embroidery and stones stay together. Only a panel that reaches more than four blocks behind her
  * is such a train. All others keep the motion they always had. While nothing moves the net lies exactly as the train was cut.
  */
@@ -42,6 +43,8 @@ final class Train {
     /** How far the pose of the gown has moved the points of the hem that hold the net, pixels. Written by a frame and read by the next tick. */
     private final float[] pin=new float[COLS*3];
     private Cut cut;private boolean known;private int still;private double x,y,z,oldX,oldY,oldZ;private float yaw,oldYaw,size=1,length=1,seat;
+    /** Whether something solid stands behind her seat, how far the train has been swept forwards for it, and to which side: 1 is her right. */
+    boolean walled;private float sweep;private int hand=1;
     private static int at(int r,int c){return (r*COLS+c)*3;}
     void reset(){known=false;Arrays.fill(pin,0);}
 
@@ -56,22 +59,46 @@ final class Train {
     }
     private void lay(){
         for(int r=0;r<ROWS;r++)for(int c=0;c<COLS;c++)world(cut.half[r]*(c*2f/(COLS-1)-1),GROUND,FROM+cut.step*r*length,now,at(r,c));
+        if(sweep>0)for(int r=1;r<ROWS;r++)for(int c=0;c<COLS;c++){aside(r,c,to);int i=at(r,c);now[i]=to[0];now[i+2]=to[2];}
         System.arraycopy(now,0,last,0,now.length);
+    }
+    private final double[] to=new double[3];
+    /** Where a point of the net lies when she is enthroned: from under her it leaves to one side and runs out forwards in a long curve. */
+    private void aside(int r,int c,double[] to){
+        float px=0,pz=FROM,step=cut.step*length/4,turn=0;
+        for(int i=0;i<r*4;i++){float s=(i+.5f)*step;turn=(float)toRadians(130*FinestFashion.ease(s/9)+42*FinestFashion.ease((s-34)/48));px-=(float)sin(turn)*step;pz+=(float)cos(turn)*step;}
+        float x=cut.half[r]*(c*2f/(COLS-1)-1)*(.86f+.14f*FinestFashion.ease(r*cut.step/40));
+        world(px*hand+x*(float)cos(turn),GROUND,pz+x*(float)sin(turn)*hand,to,0);
+    }
+    /** Whether a place lies inside something solid. */
+    private static boolean solid(Level w,double x,double y,double z){
+        int bx=(int)floor(x),by=(int)floor(y),bz=(int)floor(z);var pos=new BlockPos(bx,by,bz);var shape=w.m_8055_(pos).m_60812_(w,pos);if(shape.m_83281_())return false;
+        for(var b:shape.m_83299_())if(x-bx>b.f_82288_&&x-bx<b.f_82291_&&y-by>b.f_82289_&&y-by<b.f_82292_&&z-bz>b.f_82290_&&z-bz<b.f_82293_)return true;
+        return false;
+    }
+    /** Looks behind her seat, at the height of her back. */
+    private void look(Level w){
+        if(w==null)return;walled=false;if(seat<.5f)return;
+        for(float far:new float[]{12,20,28})for(float side:new float[]{-6,6}){world(side,GROUND-14,far,to,0);walled|=solid(w,to[0],to[1],to[2]);}
+        if(sweep==0){world(-34,GROUND-6,-6,to,0);boolean right=solid(w,to[0],to[1],to[2]);world(34,GROUND-6,-6,to,0);hand=right&&!solid(w,to[0],to[1],to[2])?-1:1;}
     }
     void tick(Avatar a){
         Actor who=a.actor;Cut c=Atelier.on?worn(a.outfit()):null;if(c==null){cut=null;known=false;return;}
         double dx=who.x-x,dy=who.y-y,dz=who.z-z;boolean fresh=!known||c!=cut||dx*dx+dz*dz>2.25||abs(dy)>2.6;
         oldX=x;oldY=y;oldZ=z;oldYaw=yaw;x=who.x;y=who.y;z=who.z;yaw=who.yaw;size=a.outfit().build.tall;float want=a.look==null?1:max(LEAST,min(MOST,a.look.train));length=fresh?want:length+(want-length)*.2f;cut=c;
-        if(fresh){still=0;seat=min(1,a.gait.side+a.gait.ride+a.gait.chair);Arrays.fill(pin,0);oldX=x;oldY=y;oldZ=z;oldYaw=yaw;lay();known=true;return;}
+        if(fresh){still=0;seat=min(1,a.gait.side+a.gait.ride+a.gait.chair);Arrays.fill(pin,0);oldX=x;oldY=y;oldZ=z;oldYaw=yaw;sweep=0;look(who.player==null?null:who.player.m_9236_());if(walled&&seat>.5f)sweep=1;lay();known=true;return;}
         float was=seat;seat=min(1,a.gait.side+a.gait.ride+a.gait.chair);
         still=dx*dx+dy*dy+dz*dz<1e-6&&abs(yaw-oldYaw)<.05f&&abs(seat-was)<.001f&&abs(want-length)<.002f?still+1:0;
-        double unit=.9375/16*size;Level level=who.player==null?null:who.player.m_9236_();
+        double unit=.9375/16*size;Level level=who.player==null?null:who.player.m_9236_();look(level);
+        sweep=walled&&seat>.5f?min(1,sweep+.05f):0;
         float lively=Taste.motion;
         for(int i=0,n=0;i<now.length;i+=3,n++){
             double vx=now[i]-last[i],vy=now[i+1]-last[i+1],vz=now[i+2]-last[i+2];System.arraycopy(now,i,last,i,3);if(n<COLS)continue;
             // Heavy satin: on the ground it stops at once, in the air it swings on.
             boolean lies=now[i+1]<=floor[n]+.03;double keep=lies?.16:.80+.12*lively,most=.55;double speed=sqrt(vx*vx+vy*vy+vz*vz);if(speed>most)keep*=most/speed;
             now[i]+=vx*keep;now[i+1]+=vy*(lies?0:keep)-.034;now[i+2]+=vz*keep;
+            // Enthroned: the cloth glides to its place before her and then lies still.
+            if(sweep>0){aside(n/COLS,n%COLS,to);double gx=to[0]-now[i],gz=to[2]-now[i+2],far=sqrt(gx*gx+gz*gz);if(far>.05){double go=min(.12*far,.30)/far*sweep;now[i]+=gx*go;now[i+2]+=gz*go;if(far>.4)still=0;}}
         }
         for(int k=0;k<COLS;k++)world(cut.half[0]*(k*2f/(COLS-1)-1)+pin[k*3],GROUND+pin[k*3+1],FROM+pin[k*3+2],now,at(0,k));
         for(int n=COLS;n<ROWS*COLS;n++){int i=n*3;floor[n]=level==null?0:ground(level,now[i],now[i+2],max(last[i+1],last[i-COLS*3+1])+.35);}
@@ -87,6 +114,12 @@ final class Train {
                 for(int k=1;k<COLS;k++)pull(at(r,k-1),at(r,k),wide*.86,wide,.5,.5);
             }
             for(int r=1;r<ROWS;r++)meet(r,unit);
+        }
+        // Walls stop it, along each of them it can still slide. What would be torn at a corner comes free, and what glides to its place before the throne is not held.
+        if(level!=null&&sweep==0)for(int i=COLS*3;i<now.length;i+=3){
+            double h=now[i+1]+.06;if(!solid(level,now[i],h,now[i+2])||solid(level,last[i],h,last[i+2]))continue;
+            double ex=now[i]-now[i-COLS*3],ey=now[i+1]-now[i-COLS*3+1],ez=now[i+2]-now[i-COLS*3+2];if(ex*ex+ey*ey+ez*ez>step*step*1.7)continue;
+            if(!solid(level,last[i],h,now[i+2]))now[i]=last[i];else if(!solid(level,now[i],h,last[i+2]))now[i+2]=last[i+2];else{now[i]=last[i];now[i+2]=last[i+2];}
         }
         // Cloth that lies on the ground and is hardly pulled stays where it is, and once she has stood for a while a heap no longer slides. Not where it is stretched.
         float slides=max(0,min(1,(100-still)/60f));

@@ -144,6 +144,7 @@ public final class Stress{
     case "orbit"->{float[] o=new float[4];for(int i=0;i<4&&a.length>4;i++)o[i]=Float.parseFloat(a[i+1]);orbit=a.length>4?o:null;}
     // forward left back right jump sneak sprint, held until the next line of keys
     case "keys"->keys(List.of(a));
+    case "stroke"->{int code=a[1].toUpperCase(Locale.ROOT).charAt(0);run(()->{net.minecraft.client.KeyMapping.m_90835_(com.mojang.blaze3d.platform.InputConstants.m_84827_(code,-1));return null;});}
     // degrees, milliseconds: the player turns like with the mouse, while the plan goes on
     case "spin"->{float by=Float.parseFloat(a[1]);long time=Long.parseLong(a[2]);var t=new Thread(()->{try{long from=System.nanoTime();float[] done={0};while(done[0]!=by){float to=by*(float)Math.min(1,(System.nanoTime()-from)/1e6/time);run(()->{mc.f_91074_.m_146922_(mc.f_91074_.m_146908_()+to-done[0]);return null;});done[0]=to;Thread.sleep(6);}}catch(Throwable x){stop(x);}},"stress spin");t.setDaemon(true);t.start();}
     // name, pictures, milliseconds between two
