@@ -6,7 +6,43 @@ public class Sketch {
     static int W,H;static float[] v;static int[] t;static short[] mat;static int[][] tex;static int[] tw,th;static boolean[] hole;
     static float[] floats(DataInputStream in,int n)throws IOException{byte[] b=in.readNBytes(n*4);float[] f=new float[n];java.nio.ByteBuffer.wrap(b).asFloatBuffer().get(f);return f;}
     static int[] ints(DataInputStream in,int n)throws IOException{byte[] b=in.readNBytes(n*4);int[] f=new int[n];java.nio.ByteBuffer.wrap(b).asIntBuffer().get(f);return f;}
-    static int texel(int k,float u,float w){return tex[k][Math.max(0,Math.min(th[k]-1,(int)(w*th[k])))*tw[k]+Math.max(0,Math.min(tw[k]-1,(int)(u*tw[k])))];}
+    static int texel(int k,float u,float w){return tex[k][Math.floorMod((int)Math.floor(w*th[k]),th[k])*tw[k]+Math.floorMod((int)Math.floor(u*tw[k]),tw[k])];}
+    /** Smooth between four texels, as the game draws its cloth. */
+    static void sample(int k,float u,float w,float[] o){
+        float x=u*tw[k]-.5f,y=w*th[k]-.5f;int i=(int)Math.floor(x),j=(int)Math.floor(y);x-=i;y-=j;o[0]=o[1]=o[2]=0;
+        for(int a=0;a<4;a++){int c=tex[k][Math.floorMod(j+(a>>1),th[k])*tw[k]+Math.floorMod(i+(a&1),tw[k])];float g=((a&1)==0?1-x:x)*((a>>1)==0?1-y:y)/255f;o[0]+=g*(c>>16&255);o[1]+=g*(c>>8&255);o[2]+=g*(c&255);}
+    }
+    static int[] kind;static float[] open;
+    /** How open every point lies: rays through a coarse grid of the whole figure, as Shade.java does it in the game. */
+    static float[] shaded(int nv){
+        float[] lo={1e9f,1e9f,1e9f},hi={-1e9f,-1e9f,-1e9f};float C=.30f;for(int i=0;i<nv;i++)for(int q=0;q<3;q++){lo[q]=Math.min(lo[q],v[i*8+q]);hi[q]=Math.max(hi[q],v[i*8+q]);}
+        int[] n=new int[3];for(int q=0;q<3;q++){lo[q]-=3*C;n[q]=(int)((hi[q]-lo[q])/C)+4;}float[] g=new float[n[0]*n[1]*n[2]];
+        for(int i=0;i<t.length;i+=3){int a=t[i]*8,b=t[i+1]*8,c=t[i+2]*8;float l=0;for(int q=0;q<3;q++)l=Math.max(l,Math.max(Math.abs(v[a+q]-v[b+q]),Math.max(Math.abs(v[a+q]-v[c+q]),Math.abs(v[b+q]-v[c+q]))));int m=1+(int)(l/C*1.3f);
+            for(int j=0;j<=m;j++)for(int k=0;k<=m-j;k++){float f=j/(float)m,e=k/(float)m,d=1-f-e;int x=(int)((v[a]*d+v[b]*f+v[c]*e-lo[0])/C),y=(int)((v[a+1]*d+v[b+1]*f+v[c+1]*e-lo[1])/C),z=(int)((v[a+2]*d+v[b+2]*f+v[c+2]*e-lo[2])/C);g[(z*n[1]+y)*n[0]+x]=1;}}
+        float[] reach={.62f,1.05f,1.6f,2.3f,3.3f,4.7f,6.6f},wide={1f,.95f,.85f,.75f,.62f,.50f,.36f};int R=48;float[][] d=new float[R][];for(int i=0;i<R;i++){double y=1-(2*i+1.)/R,s=Math.sqrt(1-y*y),a=i*2.399963;d[i]=new float[]{(float)(s*Math.cos(a)),(float)y,(float)(s*Math.sin(a))};}
+        float[] o=new float[nv];IntStream.range(0,nv).parallel().forEach(i->{int j=i*8;float nx=v[j+5],ny=v[j+6],nz=v[j+7],sum=0,all=0;
+            for(float[] q:d){float w=q[0]*nx+q[1]*ny+q[2]*nz;if(w<.12f)continue;w*=1.15f-.35f*q[1];float free=1;for(int k=0;k<reach.length&&free>.02f;k++){int x=(int)((v[j]+nx*.42f+q[0]*reach[k]-lo[0])/C),y=(int)((v[j+1]+ny*.42f+q[1]*reach[k]-lo[1])/C),z=(int)((v[j+2]+nz*.42f+q[2]*reach[k]-lo[2])/C);if(x<0||y<0||z<0||x>=n[0]||y>=n[1]||z>=n[2])break;free*=1-g[(z*n[1]+y)*n[0]+x]*wide[k];}sum+=w*free;all+=w;}
+            o[i]=all==0?1:Math.min(1,.42f+.70f*sum/all);});
+        // Neighbours share their light, so no single point stands out.
+        for(int turn=0;turn<2;turn++){float[] a=new float[nv];int[] c=new int[nv];for(int i=0;i<t.length;i+=3)for(int k=0;k<3;k++){int p=t[i+k],q=t[i+(k+1)%3];a[p]+=o[q];a[q]+=o[p];c[p]++;c[q]++;}for(int i=0;i<nv;i++)if(c[i]>0)o[i]=.5f*o[i]+.5f*a[i]/c[i];}
+        return o;
+    }
+    static float shine(float[] n,float[] l,float[] w,float p){float x=l[0]+w[0],y=l[1]+w[1],z=l[2]+w[2],q=(float)Math.sqrt(x*x+y*y+z*z)+1e-6f;return (float)Math.pow(Math.max(0,(n[0]*x+n[1]*y+n[2]*z)/q),p);}
+    static float mix(float a,float b,float f){return a+(b-a)*f;}
+    static float step(float a,float b,float x){return ease((x-a)/(b-a));}
+    /** The fabric shader of the mod, fabric.fsh, line by line. n: normal, w: to the eye, both in the space of the figure. */
+    static void fabric(int cloth,float[] c,float[] n,float[] w,float open,float[] l0,float[] l1,float[] to){
+        float nv=Math.min(1,Math.abs(n[0]*w[0]+n[1]*w[1]+n[2]*w[2])),edge=1-nv,a=dot(l0,n[0],n[1],n[2]),b=dot(l1,n[0],n[1],n[2]),plain=Math.min(1,(Math.max(a,0)+Math.max(b,0))*.6f+.4f),sky=.5f-.5f*n[1],grey=.299f*c[0]+.587f*c[1]+.114f*c[2],light=plain;float[] g=new float[3];
+        if(cloth==8||cloth==9){float round=(Math.max(a+.3f,0)+Math.max(b+.3f,0))/1.3f;light=mix(plain,Math.min(1,round*.5f+.4f),.6f);}
+        else if(cloth==1||cloth==3||cloth==13){float p=cloth==1?1:.55f,band=(shine(n,l0,w,9)+shine(n,l1,w,9))*.15f+(shine(n,l0,w,36)+shine(n,l1,w,36))*.09f,k=(band+.16f*(float)Math.pow(edge,2.5)*sky)*p;for(int q=0;q<3;q++)g[q]=mix(c[q],grey+.25f,.35f)*k;light=mix(plain,plain*plain,.12f*p);}
+        else if(cloth==2){light=plain*mix(.8f,1,edge);for(int q=0;q<3;q++)g[q]=mix(c[q],grey,.15f)*(.75f*(float)Math.pow(edge,2.2)*(.35f+.65f*sky))+.05f*(float)Math.pow(edge,4)*sky;}
+        else if(cloth==4){float d=-n[1];float[] s={-n[0]*d,-1-n[1]*d,-n[2]*d};float k=(grey-.5f)*.1f+1e-4f;for(int q=0;q<3;q++)s[q]+=n[q]*k;s=unit(s[0],s[1],s[2]);for(int q=0;q<3;q++)s[q]+=n[q]*.22f;s=unit(s[0],s[1],s[2]);float ring=0;for(float[] l:new float[][]{l0,l1}){float x=l[0]+w[0],y=l[1]+w[1],z=l[2]+w[2],q=(float)Math.sqrt(x*x+y*y+z*z)+1e-6f,h=(s[0]*x+s[1]*y+s[2]*z)/q;ring+=Math.pow(Math.sqrt(Math.max(0,1-h*h)),46)*step(-.1f,.5f,l==l0?a:b);}for(int q=0;q<3;q++)g[q]=mix(c[q],grey+.3f,.42f)*ring*.30f+c[q]*.16f*edge*edge*edge*sky;}
+        else if(cloth==5||cloth==6||cloth==7||cloth==12){float d=2*(n[0]*w[0]+n[1]*w[1]+n[2]*w[2]),room=step(-.25f,.75f,-(d*n[1]-w[1])),spark=shine(n,l0,w,70)+shine(n,l1,w,70);
+            if(cloth==5){light=mix(.55f,1.12f,room);for(int q=0;q<3;q++)g[q]=mix(c[q],1,.45f)*spark*.75f;}else if(cloth==6){light=mix(plain,1,.35f);for(int q=0;q<3;q++)g[q]=(q==0?1:q==1?.96f:.97f)*(spark*.45f+.1f*edge*edge);}
+            else if(cloth==7){light=mix(.62f,1.15f,room*nv);for(int q=0;q<3;q++)g[q]=mix(c[q],1,.55f)*spark*.9f+c[q]*.35f*(float)Math.pow(nv,6);}else for(int q=0;q<3;q++)g[q]=.9f*(shine(n,l0,w,34)+shine(n,l1,w,34))*.3f+.1f*edge*edge*edge*sky;}
+        float level=light*open,top=Math.max(.001f,Math.max(c[0],Math.max(c[1],c[2]))),k=cloth==8||cloth==9?.55f:.35f,f=step(.35f,.95f,level);
+        for(int q=0;q<3;q++){float y=c[q],bounce=Math.max(open,((open*(2.0404f*y-.3324f)+(-4.7951f*y+.6417f))*open+(2.7552f*y+.6903f))*open),deep=y*mix(1,y/top,k);to[q]=mix(deep,y,f)*light*bounce+g[q]*open*open;}
+    }
     static int threads;
     /** Nearest triangle of every pixel. X, Y on the picture, Z grows towards the eye. The picture is divided into bands, so no two threads write one row. */
     static void cover(float[] X,float[] Y,float[] Z,int w,int h,float[] best,int[] who,boolean persp){
@@ -33,12 +69,12 @@ public class Sketch {
     public static void main(String[] args)throws Exception{
         threads=Integer.parseInt(args[0]);System.setProperty("java.util.concurrent.ForkJoinPool.common.parallelism",""+Math.max(1,threads-1));Thread.currentThread().setPriority(Thread.MIN_PRIORITY);
         var in=new DataInputStream(new BufferedInputStream(System.in,1<<20));int parts=in.readInt();tex=new int[parts][];tw=new int[parts];th=new int[parts];hole=new boolean[parts];int nv=in.readInt(),nt=in.readInt();
-        for(int i=0;i<parts;i++){th[i]=in.readInt();tw[i]=in.readInt();tex[i]=ints(in,tw[i]*th[i]);for(int c:tex[i])if((c>>>24)<128){hole[i]=true;break;}}
+        kind=new int[parts];for(int i=0;i<parts;i++){kind[i]=in.readInt();th[i]=in.readInt();tw[i]=in.readInt();tex[i]=ints(in,tw[i]*th[i]);for(int c:tex[i])if((c>>>24)<128){hole[i]=true;break;}}
         v=floats(in,nv*8);t=ints(in,nt*3);mat=new short[nt];int[] m=ints(in,nt);for(int i=0;i<nt;i++)mat[i]=(short)m[i];
-        int pictures=in.readInt();var out=new BufferedOutputStream(System.out,1<<20);float[] best=null;int[] who=null;
+        int pictures=in.readInt();if(pictures<=0||args.length>1)open=shaded(nv);if(pictures==0){byte[] o=new byte[nv];for(int i=0;i<nv;i++)o[i]=(byte)Math.round(open[i]*255);System.out.write(o);System.out.flush();return;}var out=new BufferedOutputStream(System.out,1<<20);float[] best=null;int[] who=null;
         float[] sm=null;int n=2600;float[] L=null,lx=null,ly=null;float lo0=0,lo1=0,sk=0;
         for(int pic=0;pic<pictures;pic++){
-            int w=in.readInt(),h=in.readInt(),over=in.readInt();float[] c=floats(in,24);boolean studio=c[0]>0;float[] e={c[1],c[2],c[3]},r={c[4],c[5],c[6]},d={c[7],c[8],c[9]},a={c[10],c[11],c[12]};float fov=c[13],floor=c[14],exposure=c[21];boolean ground=c[15]>0;
+            int w=in.readInt(),h=in.readInt(),over=in.readInt();float[] c=floats(in,24);boolean studio=c[0]>0,woven=c[23]>0;float[] e={c[1],c[2],c[3]},r={c[4],c[5],c[6]},d={c[7],c[8],c[9]},a={c[10],c[11],c[12]};float fov=c[13],floor=c[14],exposure=c[21];boolean ground=c[15]>0;
             W=w*over;H=h*over;float[] X=new float[nv],Y=new float[nv],Z=new float[nv];float f=(float)(H/2/Math.tan(Math.toRadians(fov)/2));
             for(int i=0;i<nv;i++){float x=v[i*8]-e[0],y=v[i*8+1]-e[1],z=v[i*8+2]-e[2],q=dot(a,x,y,z);if(q<.5f)q=Float.NaN;X[i]=dot(r,x,y,z)/q*f+W/2f;Y[i]=dot(d,x,y,z)/q*f+H/2f;Z[i]=1/q;}
             best=new float[W*H];who=new int[W*H];cover(X,Y,Z,W,H,best,who,true);
@@ -53,13 +89,17 @@ public class Sketch {
             IntStream.range(0,H).parallel().forEach(py->{for(int px=0;px<W;px++){
                 int p=py*W+px,i=O[p];float gx=(px+.5f-W/2f)/f,gy=(py+.5f-H/2f)/f;float rx=a[0]+gx*r[0]+gy*d[0],ry=a[1]+gx*r[1]+gy*d[1],rz=a[2]+gx*r[2]+gy*d[2];boolean onGround=false;float far=i>=0?1/B[p]:1e9f;
                 if(ground&&ry>1e-5f){float z=(floor-e[1])/ry;if(z<far&&z<400){onGround=true;far=z;}}
-                dist[p]=far;if(i<0&&!onGround){float y=1.25f-.6f*py/H;for(int q=0;q<3;q++)img[p*3+q]=(float)Math.pow(back[q]*y,2.2);continue;}
-                float x=e[0]+rx*far,y=e[1]+ry*far,z=e[2]+rz*far,nx,ny,nz,cr,cg,cb;
+                dist[p]=far;if(i<0&&!onGround){float y=1.25f-.6f*py/H;for(int q=0;q<3;q++)img[p*3+q]=studio?(float)Math.pow(back[q]*y,2.2):back[q]*y;continue;}
+                float lit=1;float[] cc=new float[3];int fab=0;float x=e[0]+rx*far,y=e[1]+ry*far,z=e[2]+rz*far,nx,ny,nz,cr,cg,cb;
                 if(onGround){nx=0;ny=-1;nz=0;cr=.21f;cg=.195f;cb=.21f;}
                 else{
                     int A=t[i*3],E=t[i*3+1],C=t[i*3+2];double ar=(double)(X[E]-X[A])*(Y[C]-Y[A])-(double)(X[C]-X[A])*(Y[E]-Y[A]),ux=px+.5,uy=py+.5,b0=((X[E]-ux)*(Y[C]-uy)-(X[C]-ux)*(Y[E]-uy))/ar*Z[A],b1=((X[C]-ux)*(Y[A]-uy)-(X[A]-ux)*(Y[C]-uy))/ar*Z[E],b2=0;{double f0=b0/Z[A],f1=b1/Z[E];b2=(1-f0-f1)*Z[C];}double s=b0+b1+b2;float w0=(float)(b0/s),w1=(float)(b1/s),w2=(float)(b2/s);A*=8;E*=8;C*=8;
-                    float[] nn=unit(w0*v[A+5]+w1*v[E+5]+w2*v[C+5],w0*v[A+6]+w1*v[E+6]+w2*v[C+6],w0*v[A+7]+w1*v[E+7]+w2*v[C+7]);nx=nn[0];ny=nn[1];nz=nn[2];int q=texel(mat[i],w0*v[A+3]+w1*v[E+3]+w2*v[C+3],w0*v[A+4]+w1*v[E+4]+w2*v[C+4]);cr=(q>>16&255)/255f;cg=(q>>8&255)/255f;cb=(q&255)/255f;
+                    float[] nn=unit(w0*v[A+5]+w1*v[E+5]+w2*v[C+5],w0*v[A+6]+w1*v[E+6]+w2*v[C+6],w0*v[A+7]+w1*v[E+7]+w2*v[C+7]);nx=nn[0];ny=nn[1];nz=nn[2];sample(mat[i],w0*v[A+3]+w1*v[E+3]+w2*v[C+3],w0*v[A+4]+w1*v[E+4]+w2*v[C+4],cc);cr=cc[0];cg=cc[1];cb=cc[2];fab=kind[mat[i]];if(open!=null)lit=w0*open[A/8]+w1*open[E/8]+w2*open[C/8];
                 }
+                if(woven&&!onGround){float[] nn={nx,ny,nz},to=new float[3],eye=unit(-rx,-ry,-rz);
+                    // The front of a face is calmed, as Loom.Cut does.
+                    if(fab==9){float q=Math.max(0,Math.min(1,(-nz-.05f)/.55f));q=q*q*(3-2*q)*.55f;nn=unit(nx*(1-q),ny*(1-q)-.35f*q,nz*(1-q)-.94f*q);}
+                    fabric(fab,cc,nn,eye,lit,g0,g1,to);for(int q=0;q<3;q++)img[p*3+q]=to[q];continue;}
                 if(!studio){float g=Math.min(1,.4f+.6f*(Math.max(0,dot(g0,nx,ny,nz))+Math.max(0,dot(g1,nx,ny,nz))));img[p*3]=cr*g;img[p*3+1]=cg*g;img[p*3+2]=cb*g;continue;}
                 cr=(float)Math.pow(cr,2.2);cg=(float)Math.pow(cg,2.2);cb=(float)Math.pow(cb,2.2);float sx=x+nx*.10f,sy=y+ny*.10f,sz=z+nz*.10f,su=(dot(xf,sx,sy,sz)-l0)*k,sv=(dot(yf,sx,sy,sz)-l1)*k,dz=dot(Lf,sx,sy,sz)+.05f;int sh=0;
                 for(int j=0;j<36;j++){int u=(int)(su+(j%6-2.5f)*1.3f),q=(int)(sv+(j/6-2.5f)*1.3f);if(u<1||q<1||u>=n-1||q>=n-1||S[q*n+u]<=dz)sh++;}

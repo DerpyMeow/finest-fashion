@@ -73,7 +73,13 @@ def trunk(a,y,off=0.,chest=1.):
     return np.stack([x,y,z+m-d*np.where(cos(a)>0,1,-1)],-1)
 def body(low=11.3):
     y=np.r_[np.linspace(-2.6,.4,16),np.linspace(.5,1.6,16)[0:],np.linspace(1.75,5,24),np.linspace(5.2,11.3,28)];y=y[y<=low+1e-6];a=np.linspace(0,TAU,81)
-    yield 'skin',sheet(trunk(a[None],y[:,None]),.5,closed=True)
+    p=trunk(a[None],y[:,None]);v=light(p,True)
+    # The chin throws one clear shadow on the throat, deeper on her left, and the collar bones carry the light.
+    k=np.clip(cos(a),0,1)[None];edge=-.62+.46*k**1.5+.10*sin(a)[None];v=v-.40*ease((edge-y[:,None])/.22+.5)-.10*(1-k)*ease((.6-y[:,None])/.8);yield 'skin',sheet(p,np.clip(v,.05,.97),closed=True)
+def light(p,closed=False,base=.88,deep=2.4):
+    """Skin: nearly even, with lavender where the form turns in."""
+    from .cloth import fold
+    return np.clip(base+deep*(fold(p,0.5,1.,closed,3)-.5),.30,.97)
 def fitted(off=.05,low=11.25):
     """A plain dark suit for looking at her proportions without the gown."""
     y=np.linspace(0,1,60)[:,None];a=np.linspace(0,TAU,97)[None];top=2.15-.95*ease((abs(sin(a))-.30)/.6)-.25*(1-ease((cos(a)+.4)/.7));h=top+(low-top)*y;p=trunk(a,h,off);yield 'suit',sheet(p,.5,closed=True)
@@ -100,15 +106,15 @@ def hand(side,rest=REST):
     w,t,mid=table([(11.0,.300,.250,0),(11.25,.300,.225,0),(11.6,.355,.205,-.005),(12.0,.435,.195,-.01),(12.35,.455,.165,0),(12.55,.425,.13,.01),(12.62,.36,.06,.01)],y);s,c=sin(a),cos(a);back=ease(s*1.5+.5)
     x=np.sign(s)*abs(s)**.85*t;z=-np.sign(c)*abs(c)**.9*w+mid
     for h,k,_,_,_ in FINGERS.values():x=x+.055*bell(y-h+.05,.12)*bell(z-k,.085)*back+.020*bell(z-k*.9,.05)*back*ease((y-11.5)/.5)*ease((12.4-y)/.3)
-    x=x-(.05*bell(y-12.0,.3)*bell(z,.2)-.06*bell(y-11.75,.35)*bell(z+.26,.18))*(1-back);out.append(sheet(np.stack([cx+side*x,y+0*a,z],-1),.5,closed=True))
+    x=x-(.05*bell(y-12.0,.3)*bell(z,.2)-.06*bell(y-11.75,.35)*bell(z+.26,.18))*(1-back);q=np.stack([cx+side*x,y+0*a,z],-1);out.append(sheet(q,light(q,True),closed=True))
     for k,(h,z0,l,r,spread) in FINGERS.items():
-        q,w=finger((cx,h-.20,z0),l+.2,rest[k],spread,side,r);out.append(rod(q,w,12,.92,.5));nails.append(nail(q,w,side))
-    q=curve([(cx-side*.02,11.45,-.20),(cx-side*.10,11.85,-.46),(cx-side*.20,12.34,-.60),(cx-side*.27,12.86,-.61)],26);t=np.linspace(0,1,26);w=(.185-.075*t)*(1+.10*bell(t-.62,.06)-.05*bell(t-.8,.06))*np.sqrt(np.clip(1-((t-.93)/.075).clip(0,1)**2*.97,0,1));out.append(rod(q,w,12,.92,.5));nails.append(nail(q,w,side,thumb=True))
+        q,w=finger((cx,h-.20,z0),l+.2,rest[k],spread,side,r);out.append(rod(q,w,10,.92,.88-.16*np.r_[0,bell(np.linspace(0,1,26)-.45,.03)+bell(np.linspace(0,1,26)-.76,.025),0]));nails.append(nail(q,w,side))
+    q=curve([(cx-side*.02,11.45,-.20),(cx-side*.10,11.85,-.46),(cx-side*.20,12.34,-.60),(cx-side*.27,12.86,-.61)],26);t=np.linspace(0,1,26);w=(.185-.075*t)*(1+.10*bell(t-.62,.06)-.05*bell(t-.8,.06))*np.sqrt(np.clip(1-((t-.93)/.075).clip(0,1)**2*.97,0,1));out.append(rod(q,w,10,.92,.88));nails.append(nail(q,w,side,thumb=True))
     for n,m in(('skin',join(out)),('nail',join(nails))):m.vertices[:,1]=short(m.vertices[:,1]);yield n,m
 def nail(q,w,side,thumb=False):
     """An almond on the back of the last joint, a little longer than the finger."""
     n=len(q);i=int(n*.83);d=unit(q[-1]-q[-5]);o=np.array([side*1.,0,-.0]) if not thumb else np.array([side*.55,0,-.85]);o=unit(o-d*(o@d));e=np.cross(d,o);r=w[i];c=q[i]+o*r*.80;t=np.linspace(0,1,10)[:,None,None];k=np.linspace(-1,1,7)[None,:,None];L=(np.linalg.norm(q[-1]-q[i])+.20);wide=r*.86*np.interp(t,[0,.15,.55,.85,1],[.72,.98,.92,.52,.05])
-    p=c+d*t*L+e*k*wide+o*(-.40*r*k*k*np.sqrt(np.clip(wide/r,0,1))+.05*r*sin(pi*t)-.32*r*np.maximum(0,t-.45)*1.2);a=sheet(p,.35+.4*t[...,0],n=unit(o+e*k*.6));b=sheet(p-o*.012,.2,n=-unit(o+e*k*.6)+0*p);return join([a,b])
+    p=c+d*t*L+e*k*wide+o*(-.40*r*k*k*np.sqrt(np.clip(wide/r,0,1))+.05*r*sin(pi*t)-.32*r*np.maximum(0,t-.45)*1.2);a=sheet(p,.40+.5*bell(t[...,0]-.35,.2)*(1-abs(k[...,0]+.2)),n=unit(o+e*k*.6));b=sheet(p-o*.012,.2,n=-unit(o+e*k*.6)+0*p);return join([a,b])
 LEGS=[(9.9,1.38),(11.2,1.36),(13.0,1.12),(15.0,.82),(16.0,.68),(16.6,.66),(17.6,.70),(18.6,.70),(20.0,.52),(21.4,.35),(22.2,.31),(22.7,.33)]
 def leg(side):
     y=np.linspace(9.9,22.7,52)[:,None];a=np.linspace(0,TAU,29)[None];r=table(LEGS,y)[0];x=side*(np.interp(y,[9.9,12,16.3,22.7],[1.30,1.22,.98,.80])+r*sin(a));z=.10-r*cos(a)*np.where(cos(a)>0,1.0,1.06)+.16*bell(y-18.4,1.8)*(cos(a)<0)*r-.10*bell(y-14,2.2)-.0

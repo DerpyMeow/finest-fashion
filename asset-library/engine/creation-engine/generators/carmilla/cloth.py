@@ -17,14 +17,15 @@ CLOTHS=dict(
     gold=('metal','#1f1408','#4a3216','#8a6731','#c39d55','#f3dfa8'),
     garnet=('gem','#1c0207','#5a0713','#a51226','#e0485a','#ffd9d6'),
     pearl=('gem','#6f6274','#b5a7b8','#e3d9e2','#f6eff4','#ffffff'),
-    hair=('hair','#0d0205','#270509','#4f0b14','#7d1722','#b8483f'),
-    under=('hair','#080204','#120407','#1e060b','#30090f','#4c131a'),
+    skin=('skin','#8a749f','#ab95bd','#cdb9d5','#e9dbe6','#f7edf0'),
+    nail=('gem','#1a0306','#3a0610','#6a0d1b','#a32a3a','#f0a0a8'),
     leather=('satin','#070507','#100b0e','#1d1418','#31222a','#6d5560'))
 def texture(name,res=512):
     kind,*stops=CLOTHS[name];y,x=(np.mgrid[:res,:res]+.5)/res;n=noise(res,sum(map(ord,name)))
     if kind=='velvet':g=1+.030*n+.025*sin(TAU*(3*x+2*y))*sin(TAU*5*x);v=y
     elif kind=='satin':g=1+.012*n+.020*cos(TAU*128*x)+.014*sin(TAU*(2*x+y));v=y
     elif kind=='metal':g=1+.020*n+.018*sin(TAU*60*y+3*sin(TAU*2*x));v=y
+    elif kind=='skin':g=1+.006*n;v=y
     elif kind=='gem':g=1+.05*sin(TAU*3*x)*sin(TAU*4*y);v=y
     else:
         # Strands of unequal depth and width run from the root to the tip along y of the lock, so here x lies across it.
@@ -32,6 +33,11 @@ def texture(name,res=512):
         for k,w in((9,.055),(17,.050),(31,.045),(58,.040),(97,.032)):s+=w*cos(TAU*k*x+r.uniform(0,TAU)+.5*sin(TAU*y+r.uniform(0,TAU)))
         g=1+.02*n;v=np.clip(y+s*(.55+.9*y),0,1)
     return np.dstack([ramp(v,stops)*np.asarray(g)[...,None],np.full_like(x,255)]).clip(0,255).astype('uint8')
+FABRICS='.svthmpgkfuolc'
+KIND=dict(velvet='v',satin='s',metal='m',gem='g',hair='h',skin='k')
+def fabric(name):
+    """Number of the fabric in the shader of the mod."""
+    return FABRICS.index('f' if name=='face' else KIND[CLOTHS[name][0]] if name in CLOTHS else 'h' if name in('hair','locks') else 'm' if name in('border','emblem','stomacher') else '.')
 def fold(p,base=.50,deep=.9,closed=False,wide=5):
     """The light of a sheet from its own relief: crests catch it, valleys keep the dark."""
     p=np.asarray(p,float);n=normals(p,closed);h=np.zeros(p.shape[:2]);C=p.shape[1]

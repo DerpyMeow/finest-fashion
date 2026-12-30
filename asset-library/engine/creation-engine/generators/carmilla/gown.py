@@ -7,6 +7,7 @@ from . import measures as M
 from .form import ease,bell,curve,table,sheet,rod,ball,trunk,arm,short,normals,ARM
 from .cloth import fold,polish,facet
 from .hair import drop
+from .needle import strip
 def neck(a):
     """Height of the upper edge of the bodice: a narrow cut to the breast bone, high at the shoulders, straight behind."""
     a=abs((np.asarray(a,float)+pi)%TAU-pi);return np.interp(a,[0,.10,.30,.55,.82,1.1,1.5,2.0,2.5,pi],[3.05,2.72,2.00,1.42,.96,.76,.70,.70,.82,.92])
@@ -31,6 +32,7 @@ def bodice():
         m=lambda q:(g*q[0],g*q[1]);pieces.append(panel(m(s[0]),m(s[1]),'velvet',base=.58));pieces.append(panel(m(s[1]),m(s[2]),'velvet',base=.52));pieces.append(panel(m(s[2]),m(s[3]),'velvet',base=.50));pieces.append(panel(m(s[3]),(g*pi,g*pi),'velvet',base=.50))
         n=lambda p:unit(p*[1,0,1]);p=pieces[-4][2];cords.append(rod(p[:,0]+n(p[:,0])*.03,.040,6));p=pieces[-3][2];cords.append(rod(p[:,0]+n(p[:,0])*.01,.024,5))
     for mat,m,_ in pieces:yield mat,m
+    p=pieces[0][2];n=normals(p);n=n if n[20,10,2]<0 else -n;yield 'stomacher',sheet((p+n*.025)[1:-1,1:-1],np.linspace(0,1,50)[:,None],np.linspace(0,1,20)[None],n=n[1:-1,1:-1])
     a=np.linspace(-pi,pi,161);p=under_bodice(a[None],neck(a)[None],.13)[0];cords.append(rod(p,.050,6,closed=True));p=under_bodice(a[None],waist(a)[None],.15)[0];cords.append(rod(p,.060,6,closed=True));yield 'gold',polish(join(cords))
     # A lining that closes the edge towards the skin.
     t=np.linspace(0,1,4)[:,None];p=under_bodice(a[None],neck(a)[None]+.5*t,.11-.08*np.minimum(1,t*3));yield 'lining',sheet(p[::1],.35,n=-unit(p*[1,0,1]))
@@ -74,7 +76,7 @@ def collar():
     def one():
         n=61;s=np.linspace(0,1,n);I=curve([(1.18,1.55,-1.25),(1.72,1.05,-.80),(1.98,.72,.0),(1.72,.72,.85),(1.05,.95,1.42),(.62,1.12,1.58)],n);T=curve([(1.24,1.50,-1.32),(2.80,.52,-1.60),(4.30,-.75,-.85),(5.00,-2.45,.55),(4.85,-4.30,2.0),(4.25,-5.95,3.15),(3.15,-4.25,3.75),(2.05,-2.55,3.62),(1.10,-1.15,3.05)],n)
         k=np.linspace(0,1,23)[:,None,None];mid=(I+T)/2-np.stack([.10*(T-I)[:,0],0*s,.10*(T-I)[:,2]],1)*1.6;p=I[None]*(1-k)**2+2*k*(1-k)*mid[None]+T[None]*k*k;wave=.045*np.sin(pi*k[...,0])*np.cos(TAU*7*s)[None];nn=normals(p);nn=nn if (nn[12,30]@unit(np.array([1.,0,.6])))>0 else -nn;p=p+nn*wave[...,None]
-        inner=p-nn*.05;K=k[...,0];yield 'night',sheet(p+nn*.05,np.clip(.46+.10*np.cos(TAU*7*s)[None]+.16*K,.05,.9),n=nn);yield 'lining',sheet(inner,np.clip(.20+.12*np.cos(TAU*7*s+pi)[None]+.50*K**1.4,.05,.95),n=-nn);e=[rod(np.concatenate([p[2:,0],p[-1,1:-1],p[::-1,-1]]),.042,7)]
+        inner=p-nn*.05;K=k[...,0];yield 'night',sheet(p+nn*.05,np.clip(.46+.10*np.cos(TAU*7*s)[None]+.16*K,.05,.9),n=nn);yield 'border',join(strip(inner[::-1],-nn[::-1],(3,46),[.5,1.0,1.35,1.2,.8],14,5,4,.03,.10));yield 'lining',sheet(inner,np.clip(.20+.12*np.cos(TAU*7*s+pi)[None]+.50*K**1.4,.05,.95),n=-nn);e=[rod(np.concatenate([p[2:,0],p[-1,1:-1],p[::-1,-1]]),.042,7)]
         for c in (.30,.52,.74):j=int(c*(n-1));e.append(rod(p[1:,j]-nn[1:,j]*.045,[.030,.020,.012],6))
         yield 'gold',polish(join(e))
     yield from mirrored(one())
@@ -115,10 +117,20 @@ def mantle():
     # The opening widens downwards, so every row starts at a direction of its own.
     q0,n0=cloth_of(pi+k*(pi-.30),104,30,.30,0.,.6,1.,lift=.42);a=pi+k*(pi-.30);y=q0[...,1]
     q,n=q0,n0;v=fold(q,.40,.95,False,4);u=np.tile(np.linspace(0,1,13)[:-1],25)[:m][None];yield 'velvet',sheet(q,v,u=u,toward=None,n=n_of(q));yield 'lining',hem(q)
+    # Embroidery: a border all round the hem that grows broader towards the train, and the device in the middle of the train.
+    N=n_of(q);yield 'border',join(strip(q[::-1],N[::-1],(2,m-3),[1.5,1.6,2.6,3.6,4.0,3.6,2.6,1.6,1.5],46,7,4,.07,.16));yield 'emblem',device(q,N)
     rim=np.concatenate([q[4:,0],q[-1,1:-1],q[::-1,-1][:-4]]);yield 'gold',polish(rod(rim+n_edge(rim)*.02,.085,6))
     for s,c in((1,0),(-1,-1)):
         # The turned back edge: a long narrow leaf of crimson.
-        e=q[6:88,c];w=(q[6:88,8 if c==0 else -9]-e);t=np.linspace(0,1,82)[:,None];wide=np.sin(pi*np.clip(t*.92+.04,0,1))**.7;g=np.linspace(0,1,9)[None,:,None];o=n_of(q)[6:88,c][:,None];l=np.linalg.norm(w,axis=1,keepdims=True);p=e[:,None]+(w/np.maximum(l,.2)*np.minimum(1.35,l*1.2)*wide)[:,None]*g+o*(.17+.28*np.sin(pi*g*.85)*wide[:,None]);yield 'crimson',sheet(p,np.clip(.50+.24*np.sin(pi*g[...,0]*.9)+0*t,.05,.95),n=n_like(p,o));yield 'gold',polish(rod(p[:,-1],.035,5))
+        e=q[6:88,c];w=(q[6:88,8 if c==0 else -9]-e);t=np.linspace(0,1,82)[:,None];wide=np.sin(pi*np.clip(t*.92+.04,0,1))**.7;g=np.linspace(0,1,9)[None,:,None];o=n_of(q)[6:88,c][:,None];l=np.linalg.norm(w,axis=1,keepdims=True);p=e[:,None]+(w/np.maximum(l,.2)*np.minimum(1.35,l*1.2)*wide)[:,None]*g+o*(.17+.28*np.sin(pi*g*.85)*wide[:,None]);yield 'crimson',sheet(p,np.clip(.50+.24*np.sin(pi*g[...,0]*.9)+0*t,.05,.95),n=n_like(p,o));yield 'gold',polish(rod(p[:,-1],.035,5));j=np.linspace(0,1,82);yield 'border',join([sheet((p+n_like(p,o)*.035)[7+i*9:7+i*9+10,1:8],np.linspace(.04,.96,7)[None],np.linspace(0,1,10)[:,None],n=n_like(p,o)[7+i*9:7+i*9+10,1:8]) for i in range(8)])
+def device(q,N,z0=44.,z1=78.,half=9.5):
+    """A square of the train, taken from the velvet itself."""
+    c=q.shape[1]//2;out=[];zs=np.linspace(z0,z1,41);xs=np.linspace(-half,half,33);P=np.zeros((41,33,3));K=P.copy()
+    # Rows of the cloth run outwards: look for each place by its height and side among the columns near the middle.
+    J=np.arange(c-70,c+71);Z=q[:,J,2];X=q[:,J,0];lie=q[:,J,1]>22.
+    for a,z in enumerate(zs):
+        i=[np.interp(z,np.where(lie[:,k],Z[:,k],-1e3+np.arange(len(Z))),np.arange(len(Z)),right=np.nan) for k in range(len(J))];i=np.array(i);ok=~np.isnan(i);i=np.where(ok,i,0);r=np.minimum(i.astype(int),len(Z)-2);f=(i-r)[:,None];p=q[r,J]*(1-f)+q[r+1,J]*f;n=N[r,J]*(1-f)+N[r+1,J]*f;p,n=p[ok],n[ok];s=np.argsort(p[:,0]);P[a]=np.stack([np.interp(xs,p[s,0],p[s,b]) for b in range(3)],1);K[a]=np.stack([np.interp(xs,p[s,0],n[s,b]) for b in range(3)],1)
+    K=unit(K);return sheet(P+K*.08,np.linspace(0,1,41)[:,None],np.linspace(0,1,33)[None],n=K)
 def n_of(q):
     n=normals(q);i=len(q)//5;j=q.shape[1]//2;return n if (n[i,j]@(q[i,j]*[1,0,1]))>0 else -n
 def n_like(p,o):n=normals(p);return n if (n*o).sum()>=0 else -n
