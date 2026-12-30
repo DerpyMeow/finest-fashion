@@ -72,6 +72,8 @@ def main():
                     if 'finest' not in f.name.lower():shutil.copy(f,cwd/'mods')
                 if o.shader:(cwd/'shaderpacks').mkdir();shutil.copy(o.mods.parent/'shaderpacks'/o.shader,cwd/'shaderpacks');(cwd/'config/oculus.properties').write_text(f'enableShaders=true\nshaderPack={o.shader}\n')
             if o.spikes:cmd=[*cmd[:1],'-DstressSpikes=true',*cmd[1:]]
+            # Forge's own window asks for the newest OpenGL, which other mods may need. Finest Fashion alone is tested with the 3.2 of the game.
+            if o.mods:cmd=[*cmd[:1],'-Dtestbed.gl=4.5',*cmd[1:]]
             if o.jvm:cmd=[*cmd[:1],*o.jvm.split(),*cmd[1:]]
             return make(cmd,cwd=cwd,**k)
         showcase.subprocess=type('S',(),dict(Popen=staticmethod(ready),STDOUT=subprocess.STDOUT));begin=time.time()

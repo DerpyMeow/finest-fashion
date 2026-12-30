@@ -118,6 +118,8 @@ final class Train {
         // Walls stop it, along each of them it can still slide. What would be torn at a corner comes free, and what glides to its place before the throne is not held.
         if(level!=null&&sweep==0)for(int i=COLS*3;i<now.length;i+=3){
             double h=now[i+1]+.06;if(!solid(level,now[i],h,now[i+2])||solid(level,last[i],h,last[i+2]))continue;
+            // A step is no wall: the cloth is drawn over its edge.
+            double top=ground(level,now[i],now[i+2],now[i+1]+1.05);if(top>now[i+1]&&!solid(level,now[i],top+.1,now[i+2])){now[i+1]=floor[i/3]=top+.004;continue;}
             double ex=now[i]-now[i-COLS*3],ey=now[i+1]-now[i-COLS*3+1],ez=now[i+2]-now[i-COLS*3+2];if(ex*ex+ey*ey+ez*ez>step*step*1.7)continue;
             if(!solid(level,last[i],h,now[i+2]))now[i]=last[i];else if(!solid(level,now[i],h,last[i+2]))now[i+2]=last[i+2];else{now[i]=last[i];now[i+2]=last[i+2];}
         }

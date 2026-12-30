@@ -31,7 +31,19 @@ A preset of her own on the `carmilla` branch, begun from Scarlet Regent, which s
 * A net of 20 by 5 points in the world, pinned to the hem. Ground, stairs and her own skirt push it. All points of the panel are laid on it by their place in the cloth, so lining, borders and stones cannot part.
 * Cloth under her is moved aside by whole rows. Point by point it was torn round her when she landed or stood up on it.
 * The lining needs a fifth of a pixel below the satin on the floor, or it shows through between two rows.
+* Walls stop it and it slides along them. A row that is stretched at a corner by more than 30 % comes free, or she would tear her own train.
+* On a seat with something solid behind it the train is swept out from under her to one side and lies before the steps (`aside`). It glides there at most 0.3 blocks a tick. Without a back the train stays behind her. The side is her right, or her left when only that is free.
 * Length 75 to 120 %, in the salon under Movement and saved with the look. `Taste.quality` sets the passes, liveliness how much it swings.
+
+## With the Vampire mod
+
+* Nothing had to be connected. Its shadow form bends every point Finest Fashion draws, the train included, and its wounds take away and give back the cloth of every type named `finest_fashion`. Its adapter reads `Avatar.of`, `Avatar.dressed` and `Avatar.palms`. Those three have to keep their names.
+* It uses V, B, N, G, R, H, Y, U and the left Alt key. New keys here should not.
+
+## In the test world
+
+* `stress.py --mods FOLDER` plays both mods together. `stroke V` presses a key of any mod, `regal 68` starts the walk.
+* `command` speaks as the server, so a player is `@p` and never `@s`. `put LOOK` dresses her on the server too, `wear LOOK` only on this screen, where the regal walk has no effect.
 
 ## Regal walk
 

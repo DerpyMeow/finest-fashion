@@ -11,7 +11,7 @@ public final class Place{
   for(int i=0;i<n;i++){long one=(long)at.invoke(all,i);if(System.getenv("TESTBED_SCREEN").equals(m(native32,"glfwGetWin32Adapter",long.class).invoke(null,one)))return one;}
   throw stop("monitor "+System.getenv("TESTBED_SCREEN")+" is missing");}catch(Exception e){throw stop(e);}}
  /** Hidden until it lies on the right monitor, without borders and without taking the focus. */
- public static void before(Class<?> g){try{hint(g,0x20004,0);hint(g,0x20005,0);hint(g,0x2000C,0);hint(g,0x20001,0);hint(g,0x20006,0);}catch(Exception e){throw stop(e);}}
+ public static void before(Class<?> g){try{String gl=System.getProperty("testbed.gl");if(gl!=null){hint(g,139266,gl.charAt(0)-48);hint(g,139267,gl.charAt(2)-48);}hint(g,0x20004,0);hint(g,0x20005,0);hint(g,0x2000C,0);hint(g,0x20001,0);hint(g,0x20006,0);}catch(Exception e){throw stop(e);}}
  public static void after(long w,Class<?> g){if(w==0)return;try{
   long one=monitor(g);int[] x=new int[1],y=new int[1],a=new int[1],b=new int[1];Class<?> L=long.class,I=int[].class;m(g,"glfwGetMonitorPos",L,I,I).invoke(null,one,x,y);
   var v=m(g,"glfwGetVideoMode",L).invoke(null,one);int vw=(int)v.getClass().getMethod("width").invoke(v),vh=(int)v.getClass().getMethod("height").invoke(v);m(g,"glfwGetWindowSize",L,I,I).invoke(null,w,a,b);
