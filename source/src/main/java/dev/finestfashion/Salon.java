@@ -246,9 +246,14 @@ final class Salon extends Screen {
     }
     void heading(String s,float x,float y,float w){b.text(s,x,y+20,22,BOLDER,ACCENT);float t=b.width(s,22,BOLDER);b.fade(x+t+12,y+13,w-t-12,1.6f,0xffb78014,0x28b78014,0x28b78014,0xffb78014);}
     private static final int PLAIN=Quill.PLAIN,BOLDER=Quill.BOLD,ITALIC=Quill.ITALIC,HAND=Quill.HAND;
+    /** The page that scrolls has nothing to show yet, as the next look is still being made. */
+    private boolean waiting;
     /** A part of a page that scrolls. content draws from a height and returns where it ended. */
+    private String sought="";
     private void scroll(String id,float x,float y,float w,float h,DoubleUnaryOperator content){
-        float at=now.scroll.getOrDefault(id,0f);b.clip(x,y,w,h);float end=(float)content.applyAsDouble(y-at),all=end-(y-at);b.unclip();float most=Math.max(0,all-h);
+        float at=now.scroll.getOrDefault(id,0f);waiting=false;b.clip(x,y,w,h);float end=(float)content.applyAsDouble(y-at),all=end-(y-at);b.unclip();float most=Math.max(0,all-h);
+        // One line of text is shorter than the list that comes back. The place in the list is kept for it.
+        if(waiting){waiting=false;if(over(x,y,w,h)&&wheel!=0){now.scroll.put(id,Math.max(0,at-wheel*92));wheel=0;}return;}
         if(over(x,y,w,h)&&wheel!=0){at-=wheel*92;wheel=0;}
         if(most>0){float bar=Math.max(40,h*h/all),bx=x+w-9,by=y+(h-bar)*(at/most);b.frame("track",bx,y,9,h,4,0xb0ffffff);
             if(!inert&&press&&mx>=bx-6&&mx<bx+14&&my>=y&&my<y+h){press=false;grab="bar"+id;}
@@ -417,7 +422,7 @@ final class Salon extends Screen {
         boolean ready=figure.ready();if(slots.length>1)t=pick(slots,ix,t,iw);if(!now.open.isEmpty()||now.page==2)t=card(now.page==2?"hair":now.open,ix,t,iw);
         if(ready)offered=parts();var parts=now.page==2||!now.open.isEmpty()?offered:List.<String>of();if(!parts.contains(now.part))now.part="Style";
         if(parts.size()>1){q=(iw-(parts.size()-1)*4)/parts.size();for(int k=0;k<parts.size();k++){String s=parts.get(k);if(tab("part"+s,s,ix+k*(q+4),t,q,now.part.equals(s))){now.part=s;dyeing="";}}t+=43;}
-        t+=3;float end=y+h-132;String id="page"+now.page+now.open+now.part;
+        t+=3;float end=y+h-132;String id="page"+now.page+now.open+now.part+(now.find.isEmpty()?"":"?");if(!now.find.equals(sought)){sought=now.find;if(!sought.isEmpty())now.scroll.remove(id);}
         scroll(id,ix-6,t,iw+16,end-t,v->{float f=(float)v;return switch(now.page){case 1->face(ix,f,iw);case 2->hair(ix,f,iw);case 3,4,5,9,10,12,13,14->now.open.equals("hosiery")||now.open.equals("nails")?legs(ix,f,iw):now.open.equals("handbag")?bags(ix,f,iw):piece(ix,f,iw);
             case 6->armor(ix,f,iw);case 7->movement(ix,f,iw);case 8->{under=f;pageX=ix;pageW=iw;now.guest.page(this);yield under;}case 11->figures(ix,f,iw);case 15->palette(ix,f,iw);case 16->changes(ix,f,iw);default->overview(ix,f,iw);};});
         float z=46;t=y+h-124;
@@ -528,7 +533,7 @@ final class Salon extends Screen {
         else s=f==null||Catalog.card(f)==null?"":Catalog.card(f).title();
         if(p!=null){if(!p.dye.isEmpty())s+=" · recolored";if(p.placed())s+=" · fitted";if(p.locked)s+=" · locked";}return s;
     }
-    private float wait(float x,float y){b.text("A moment, the tailor is at work…",x,y+24,18,ITALIC,SOFT);return y+40;}
+    private float wait(float x,float y){waiting=true;b.text("A moment, the tailor is at work…",x,y+24,18,ITALIC,SOFT);return y+40;}
     private float peeking(float x,float y,float w){if(toggle("peek","Look without the skirt",peek,x,y,w,true)){peek=!peek;figure.avatar.wear(shown());}if(over(x,y,w,38))tip="Only here on the stage, to see shoes and stockings";return y+46;}
     /** Where the page of a guest goes on. */
     float under;
@@ -672,7 +677,7 @@ final class Salon extends Screen {
         return o+style;
     }
     private double hair(float x,float y,float w){
-        if(!figure.ready())return wait(x,y);if(now.part.equals("Fit"))return fit("hair",x,y,w)+10;String from=l().source("hair");
+        if(!figure.ready()&&!(now.part.equals("Style")&&figure.avatar.dressed()))return wait(x,y);if(now.part.equals("Fit"))return fit("hair",x,y,w)+10;String from=l().source("hair");
         if(now.part.equals("Style")){var c0=Catalog.card(l().base);b.text("Made for this outfit",x+2,y+16,17,ITALIC,SOFT);y+=26;y+=chips("style",new String[]{c0.hairOn(),c0.hairOff()},i->Composer.style(l())==1-i&&l().own("hair"),i->change("",()->{var p=l().edit("hair");p.from=null;p.style=-1;l().retint("hair");int bit=Composer.paired(l().base)?Look.HAT:Look.HAIR;if(i==0)l().state|=bit;else l().state&=~bit;}),x,y,w)+4;var list=new LinkedHashSet<String>();
         for(int k=1;k>=0;k--)for(String o:Catalog.sources())if(Catalog.known(o)&&(!Catalog.mixed(o)||Composer.offers(o,"hair"))||k==1&&Composer.offers(o,"hair"))list.add(same(o,k));String chosen=from==null?"":same(from,Composer.style(l()));
         Function<String,String> name=s->{var c=Catalog.card(s.substring(0,s.length()-1));return s.endsWith("1")?c.hairOn():c.hairOff();};var found=sift(new ArrayList<>(list),name,x,y,w);y+=48;
@@ -752,7 +757,7 @@ final class Salon extends Screen {
     }
     /** One piece: other versions of it, its colors or its fit. */
     private double piece(float x,float y,float w){
-        String slot=now.open;if(!figure.ready())return wait(x,y);boolean on=worn(slot);
+        String slot=now.open;boolean ready=figure.ready();if(!ready&&!(now.part.equals("Style")&&figure.avatar.dressed()))return wait(x,y);boolean on=ready?worn(slot):!Look.NONE.equals(l().source(slot))&&l().source(slot)!=null;
         if(on&&now.part.equals("Fit"))return fit(slot,x,y,w)+10;
         if(on&&slot.equals("umbrella")&&now.part.equals("Carry"))return shades(x,y,w);
         if(on&&slot.equals("fan")&&now.part.equals("Carry")){heading("How she holds it",x,y,w);y+=34;return y+10+chips("fanpose",new String[]{"Resting","Open","Before the face","Fanning"},i->l().pose==i,i->change("",()->l().pose=i),x,y,w);}
@@ -795,7 +800,7 @@ final class Salon extends Screen {
     private static final String[] WAYS={"","In the hand","In the crook of the arm","On the shoulder","Across the body","As a clutch"};
     /** The handbags. They belong to no outfit, so nothing is worn here until one is chosen. */
     private double bags(float x,float y,float w){
-        Look l=l();var is=Purse.kind(l);if(!figure.ready())return wait(x,y);
+        Look l=l();var is=Purse.kind(l);if(!figure.ready()&&!(now.part.equals("Style")&&figure.avatar.dressed()))return wait(x,y);
         if(is!=null)switch(now.part){
             case "Fit"->{return fit("handbag",x,y,w)+10;}
             case "Colors"->{for(var c:tints("handbag"))y=dye("handbag",c.number(),label("handbag",c),c.color(),x,y,w);return y+10;}

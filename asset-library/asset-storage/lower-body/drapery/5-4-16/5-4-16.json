@@ -8,7 +8,7 @@
   "form": "grand",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "drapes_grand",
@@ -33,7 +33,7 @@
    "file": "5-4-16_slate.png",
    "fabric": "s",
    "colors": [
-    [5, "slate", "49656c", "769398"]
+    [0, "slate", "49656c", "769398"]
    ]
   }
  ]

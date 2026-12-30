@@ -49,9 +49,9 @@ Written by `preset.py pages`. Do not edit it by hand.
 
 | ID | Name | Version | Worn by |
 |---|---|---|---|
-| 1-2-1 | Rudbeckia's Face | 1 | Violet Aristocrat, Crimson Noblewoman, Winter Duchess, Rose Princess, The Rose Couturière, Porcelain Duchess, Porcelain Reverie, Verdant Estate, Woodland Heiress |
-| 1-2-2 | Penelope's Face | 1 | Emerald Heiress, Celestial Duchess, The Accused Duchess, Midnight Rosarium, Imperial Burgundy |
-| 1-2-3 | Seraphina's Face | 1 | The Crimson Empress, Nocturne Brocade, Winter Sovereign, Scarlet Regent, Scarlet Regent, Stately |
+| 1-2-1 | Rudbeckia's Face | 1 | Violet Aristocrat, Winter Duchess, Rose Princess, The Rose Couturière, Porcelain Reverie, Woodland Heiress |
+| 1-2-2 | Penelope's Face | 1 | Emerald Heiress, The Accused Duchess, Midnight Rosarium, Imperial Burgundy |
+| 1-2-3 | Seraphina's Face | 1 | The Crimson Empress, Nocturne Brocade, Winter Sovereign, Scarlet Regent |
 | 1-2-4 | Isolde's Face | 1 | Sapphire Aristocrat, Rosewood Mourning, Sapphire Frost, Ivory Promenade, Mayfair Check |
 | 1-2-5 | Rosalie's Face | 1 | Rosé Empress, Winter Blossom |
 | 1-2-9 | Odette's Face | 1 | Sunset Cascade |
@@ -70,16 +70,16 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 1-2-22 | Tala's Face | 1 | chosen by the player |
 | 1-2-23 | Inez's Face | 1 | Wine Cascade |
 | 1-2-24 | Adaeze's Face | 1 | Camel Tartan |
-| 1-2-25 | Josephine's Face | 1 | Houndstooth Atelier |
-| 1-2-26 | Zuri's Face | 1 | Moonwater Satin |
-| 1-2-27 | Celeste's Face | 1 | Glacial Procession |
-| 1-2-28 | Imani's Face | 1 | chosen by the player |
+| 1-2-25 | Josephine's Face | 1 | Celestial Duchess, Verdant Estate, Houndstooth Atelier |
+| 1-2-26 | Zuri's Face | 1 | Porcelain Duchess, Moonwater Satin |
+| 1-2-27 | Celeste's Face | 1 | Crimson Noblewoman, Glacial Procession |
+| 1-2-28 | Imani's Face | 1 | Scarlet Regent, Stately |
 
 ## 1-3 Hair
 
 | ID | Name | Version | Worn by |
 |---|---|---|---|
-| 1-3-1 | Golden Long Curls | 1 | Violet Aristocrat, Crimson Noblewoman, Rose Princess, The Rose Couturière, Porcelain Duchess, Porcelain Reverie, Verdant Estate, Woodland Heiress |
+| 1-3-1 | Golden Long Curls | 1 | Violet Aristocrat, Rose Princess, The Rose Couturière, Porcelain Reverie, Verdant Estate, Woodland Heiress |
 | 1-3-2 | Golden Smooth Waves | 1 | Violet Aristocrat, Crimson Noblewoman, Winter Duchess, Rose Princess |
 | 1-3-3 | Golden Winter Waves | 1 | Winter Duchess |
 | 1-3-4 | Rose-Red Waves, Loose at the Front | 1 | Emerald Heiress |
@@ -99,8 +99,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 1-3-18 | Golden Pinned Curls | 1 | Porcelain Reverie |
 | 1-3-19 | Rose-Red Swept Updo | 1 | Midnight Rosarium |
 | 1-3-20 | Rose-Red Long Parted Waves | 1 | Midnight Rosarium, Imperial Burgundy |
-| 1-3-21 | Golden Soft Waves | 1 | Verdant Estate |
-| 1-3-22 | Dark Rolled Curls | 1 | Rosewood Mourning, Sapphire Frost |
+| 1-3-21 | Golden Soft Waves | 1 | chosen by the player |
+| 1-3-22 | Dark Rolled Curls | 1 | Porcelain Duchess, Rosewood Mourning, Sapphire Frost |
 | 1-3-23 | Golden Low Braid | 1 | Woodland Heiress |
 | 1-3-24 | Rose-Red Low Updo for a Hat | 1 | Imperial Burgundy |
 | 1-3-25 | Black Low Updo for a Hat | 1 | Winter Sovereign, Scarlet Regent, Scarlet Regent, Stately |
@@ -108,7 +108,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 1-3-27 | Pink Long Waves under a Bonnet | 1 | Winter Blossom |
 | 1-3-38 | Brown Low Promenade Knot | 1 | Ivory Promenade, Mayfair Check |
 | 1-3-39 | Brown Loose Long Curls | 1 | Ivory Promenade, Mayfair Check |
-| 1-3-40 | Auburn Smooth Court Coil | 1 | Scarlet Regent, Scarlet Regent, Stately, Pearl Regalia |
+| 1-3-40 | Auburn Smooth Court Coil | 1 | Scarlet Regent, Pearl Regalia |
 | 1-3-41 | Court Lady Straight Cut | 2 | chosen by the player |
 | 1-3-42 | Tapered Short Coils | 2 | chosen by the player |
 | 1-3-44 | Long Centre-Parted Sheen | 3 | Wine Cascade, Camel Tartan, Midnight Arcade, Glacial Procession |
@@ -131,7 +131,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 1-3-61 | Curly Shag with Curled Fringe | 2 | chosen by the player |
 | 1-3-62 | Shoulder Twist-Out | 2 | chosen by the player |
 | 1-3-63 | Bouffant Flip | 2 | chosen by the player |
-| 1-3-64 | Rounded Cloud Afro | 2 | chosen by the player |
+| 1-3-64 | Rounded Cloud Afro | 2 | Crimson Noblewoman, Scarlet Regent, Stately |
 | 1-3-65 | Winged Mid-Length Sweep | 3 | chosen by the player |
 | 1-3-66 | Twin-Twist Half-Up Waves | 3 | Evergreen Winter Ball |
 | 1-3-67 | Shoulder Locs Swept Aside | 2 | chosen by the player |
@@ -151,7 +151,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 1-3-81 | Low Ribbon-Wrapped Tail | 3 | chosen by the player |
 | 1-3-82 | Twin Buns with a Fringe | 2 | chosen by the player |
 | 1-3-83 | Regency Curls | 2 | Crimson Opera Robe, Violet Polonaise, Royal Masquerade |
-| 1-3-84 | High Curly Puff | 2 | chosen by the player |
+| 1-3-84 | High Curly Puff | 2 | Verdant Estate |
 | 1-3-85 | Powdered Rococo Pompadour | 2 | chosen by the player |
 | 1-3-86 | Heavy Braid over the Shoulder | 3 | Violet Polonaise |
 | 1-3-87 | Twin Plaits | 3 | chosen by the player |
@@ -476,8 +476,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-1-11 | Grand Embroidered Ivory Front | 4 | Sapphire Aristocrat |
 | 5-1-12 | Ivory Porcelain Underskirt | 1 | Porcelain Duchess |
 | 5-1-13 | Grand Ivory Porcelain Underskirt | 1 | Porcelain Duchess |
-| 5-1-14 | Rosé Embroidered Front | 2 | Rosé Empress |
-| 5-1-15 | Grand Rosé Embroidered Front | 2 | Rosé Empress |
+| 5-1-14 | Rosé Embroidered Front | 4 | Rosé Empress |
+| 5-1-15 | Grand Rosé Embroidered Front | 4 | Rosé Empress |
 | 5-1-16 | Reverie Lace Underskirt | 1 | Porcelain Reverie |
 | 5-1-17 | Grand Reverie Lace Underskirt | 2 | Porcelain Reverie |
 | 5-1-18 | Rosarium Black Underskirt | 1 | Midnight Rosarium |
@@ -485,7 +485,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-1-20 | Nocturne Black Underskirt | 1 | Nocturne Brocade |
 | 5-1-21 | Grand Nocturne Black Underskirt | 1 | Nocturne Brocade |
 | 5-1-22 | Pleated Ivory Estate Front | 4 | Verdant Estate |
-| 5-1-23 | Grand Pleated Ivory Estate Front | 4 | Verdant Estate |
+| 5-1-23 | Grand Pleated Ivory Estate Front | 5 | Verdant Estate |
 | 5-1-24 | Antique Lace Underskirt | 1 | Rosewood Mourning |
 | 5-1-25 | Grand Antique Lace Underskirt | 1 | Rosewood Mourning |
 | 5-1-26 | Pinstriped Underskirt | 5 | Woodland Heiress |
@@ -559,8 +559,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-2-20 | Grand Open Navy Court Skirt | 1 | Sapphire Aristocrat |
 | 5-2-21 | Plain Ivory Long Skirt | 2 | Porcelain Duchess |
 | 5-2-22 | Grand Plain Ivory Long Skirt | 2 | Porcelain Duchess |
-| 5-2-23 | Pink-Lined Ball Skirt | 2 | Rosé Empress |
-| 5-2-24 | Grand Pink-Lined Ball Skirt | 4 | Rosé Empress |
+| 5-2-23 | Pink-Lined Ball Skirt | 4 | Rosé Empress |
+| 5-2-24 | Grand Pink-Lined Ball Skirt | 6 | Rosé Empress |
 | 5-2-25 | Powder Blue Satin Skirt | 3 | Porcelain Reverie |
 | 5-2-26 | Grand Powder Blue Satin Skirt | 3 | Porcelain Reverie |
 | 5-2-27 | Black Ruffled Skirt | 2 | Midnight Rosarium |
@@ -694,16 +694,16 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-4-12 | Grand Rosé Ballroom Swags | 1 | Rosé Empress |
 | 5-4-13 | Powder Blue Bustle | 1 | Porcelain Reverie |
 | 5-4-14 | Grand Powder Blue Bustle | 1 | Porcelain Reverie |
-| 5-4-15 | Slanting Teal Drapes | 1 | Midnight Rosarium |
-| 5-4-16 | Grand Slanting Teal Drapes | 1 | Midnight Rosarium |
+| 5-4-15 | Slanting Teal Drapes | 2 | Midnight Rosarium |
+| 5-4-16 | Grand Slanting Teal Drapes | 2 | Midnight Rosarium |
 | 5-4-17 | Nocturne Satin Bustle | 1 | Nocturne Brocade |
 | 5-4-18 | Grand Nocturne Satin Bustle | 1 | Nocturne Brocade |
 | 5-4-19 | Estate Swagged Drapes | 1 | Verdant Estate |
 | 5-4-20 | Grand Estate Swagged Drapes | 1 | Verdant Estate |
 | 5-4-21 | Draped Velvet Back | 1 | Imperial Burgundy |
 | 5-4-22 | Grand Draped Velvet Back | 1 | Imperial Burgundy |
-| 5-4-25 | Sage Hip Drape | 1 | Ivory Promenade |
-| 5-4-26 | Sage Hip Drape with Sweep | 1 | Ivory Promenade |
+| 5-4-25 | Sage Hip Drape | 2 | Ivory Promenade |
+| 5-4-26 | Sage Hip Drape with Sweep | 2 | Ivory Promenade |
 | 5-4-27 | Ruby Hip Drapes with Gold Border | 1 | chosen by the player |
 | 5-4-28 | Grand Ruby Hip Drapes with Gold Border | 1 | chosen by the player |
 | 5-4-29 | Royal Hip Drapes with Gold Lace | 2 | Scarlet Regent, Scarlet Regent, Stately |
@@ -755,8 +755,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 7-1-8 | Grand Rosé Hip Bows and Emblem | 1 | Rosé Empress |
 | 7-1-9 | Trailing Flower Garlands | 1 | Porcelain Reverie |
 | 7-1-10 | Grand Trailing Flower Garlands | 1 | Porcelain Reverie |
-| 7-1-11 | Trailing Wine Roses | 1 | Midnight Rosarium |
-| 7-1-12 | Grand Trailing Wine Roses | 1 | Midnight Rosarium |
+| 7-1-11 | Trailing Wine Roses | 2 | Midnight Rosarium |
+| 7-1-12 | Grand Trailing Wine Roses | 2 | Midnight Rosarium |
 | 7-1-13 | Striped Hip Bows | 1 | Verdant Estate |
 | 7-1-14 | Grand Striped Hip Bows | 1 | Verdant Estate |
 | 7-1-15 | Dusty Rose Ribbons | 1 | Rosewood Mourning |
@@ -785,10 +785,10 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 7-2-1 | Navy Rear Sash | 1 | Sapphire Aristocrat |
 | 7-2-2 | Grand Navy Rear Sash | 1 | Sapphire Aristocrat |
 | 7-2-3 | Powder Blue Hip Bow | 1 | Porcelain Reverie |
-| 7-2-4 | Teal Hip Knot | 1 | Midnight Rosarium |
-| 7-2-5 | Grand Teal Hip Knot | 1 | Midnight Rosarium |
-| 7-2-6 | Patterned Side Bow | 1 | Nocturne Brocade |
-| 7-2-7 | Grand Patterned Side Bow | 1 | Nocturne Brocade |
+| 7-2-4 | Teal Hip Knot | 2 | Midnight Rosarium |
+| 7-2-5 | Grand Teal Hip Knot | 2 | Midnight Rosarium |
+| 7-2-6 | Patterned Side Bow | 2 | Nocturne Brocade |
+| 7-2-7 | Grand Patterned Side Bow | 2 | Nocturne Brocade |
 | 7-2-8 | Dusty Pink Sash Bow | 2 | Rosewood Mourning |
 | 7-2-9 | Grand Dusty Pink Sash Bow | 2 | Rosewood Mourning |
 | 7-2-11 | Garnet Court Bow with Gold Binding | 2 | Scarlet Regent, Scarlet Regent, Stately |
@@ -824,7 +824,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 8-2-5 | Emerald Lace Fan | 1 | Emerald Heiress |
 | 8-2-6 | Celestial Mist Fan | 1 | Celestial Duchess |
 | 8-2-7 | Black Ribbed Fan | 1 | The Accused Duchess |
-| 8-2-8 | Lacquered Crimson Fan | 1 | The Crimson Empress, Scarlet Regent, Scarlet Regent, Stately |
+| 8-2-8 | Lacquered Crimson Fan | 1 | The Crimson Empress, Scarlet Regent |
 | 8-2-9 | Couture Rose Fan | 1 | The Rose Couturière |
 | 8-2-10 | Sapphire Painted Fan | 1 | Sapphire Aristocrat |
 | 8-2-11 | Porcelain Painted Fan | 1 | Porcelain Duchess |
@@ -852,7 +852,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 8-2-42 | Dragonfly Wing Fan | 1 | chosen by the player |
 | 8-2-43 | Cranes over the Sea Fan | 1 | chosen by the player |
 | 8-2-44 | Masquerade Fan | 1 | Royal Masquerade |
-| 8-2-45 | Velvet Heart Screen | 1 | chosen by the player |
+| 8-2-45 | Velvet Heart Screen | 1 | Scarlet Regent, Stately |
 | 8-2-46 | Clockmaker's Fan | 1 | chosen by the player |
 | 8-2-47 | Conservatory Fern Fan | 1 | chosen by the player |
 | 8-2-48 | Woven Ribbon Fan | 1 | chosen by the player |

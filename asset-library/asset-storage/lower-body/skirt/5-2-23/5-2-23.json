@@ -8,7 +8,7 @@
   "form": "day",
   "release": "2.1.1"
  },
- "version": 2,
+ "version": 5,
  "panels": [
   {
    "name": "overskirt_day",
@@ -23,8 +23,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 6119,
-   "faces": 5374
+   "vertices": 6513,
+   "faces": 5766
   }
  ],
  "cloths": [

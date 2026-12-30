@@ -118,7 +118,7 @@ def old(lib,name):
         else:
             a,ident,q=shared(lib,x,name);key={'2-3-1':'crimson'}.get(ident,None)
             v=to_atlas(q.vertices,lib.seat(ident)[q.cloth],lib.side(ident))
-        tail=b'' if q.extra is None else q.extra.astype('>f4').tobytes();out.append(struct.pack('>ii',len(v),len(q.faces))+v.tobytes()+q.faces.astype('>u2').tobytes()+tail)
+        tail=b'' if q.extra is None else q.extra.astype('>f4').tobytes();out.append(struct.pack('>ii',len(v),len(q.faces))+v.tobytes()+bent(q.vertices,q.faces).astype('>u2').tobytes()+tail)
     return b''.join(out)
 def bits(when):
     on=off=0;name={'stole':8,'headwear':16,'jewelry':32,'extra':128,'gloves':4,'first hairstyle':2,'grand':1}

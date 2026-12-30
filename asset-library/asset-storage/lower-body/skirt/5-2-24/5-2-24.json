@@ -8,7 +8,7 @@
   "form": "grand",
   "release": "2.1.1"
  },
- "version": 4,
+ "version": 7,
  "panels": [
   {
    "name": "overskirt_grand",
@@ -23,8 +23,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 6119,
-   "faces": 5374
+   "vertices": 6513,
+   "faces": 5766
   }
  ],
  "cloths": [

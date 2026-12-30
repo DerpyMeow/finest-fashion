@@ -80,7 +80,7 @@ final class Composer {
         if(l.wood==3)return bagged(l);
         if(l.wood==1)return compose(l,gear);
         // The one outfit with controls of its own is shown as it was made.
-        if(!l.altered()&&gear.none()&&!classic.contains(l.base)&&!Catalog.mixed(l.base)&&Wardrobe.source(l.base).couture)return new Made(Wardrobe.source(l.base),Set.of());
+        if(!l.altered()&&gear.none()&&!classic.contains(l.base)&&!Catalog.mixed(l.base)&&!Catalog.guests(l.base)&&Wardrobe.source(l.base).couture)return new Made(Wardrobe.source(l.base),Set.of());
         return compose(l,gear);
     }
 

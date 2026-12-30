@@ -7,7 +7,7 @@ Worn by Penelope. In the mod its id is `celestial`.
 | Asset | Name | Type | Form |
 |---|---|---|---|
 | 1-1-1 | Classic Court Figure | base model shape | every |
-| 1-2-2 | Penelope's Face | face | every |
+| 1-2-25 | Josephine's Face | face | every |
 | 1-3-6 | Rose-Red Chignon, Loose Temples | hair | first hairstyle |
 | 1-3-7 | Rose-Red Chignon, Pinned Back | hair | second hairstyle |
 | 2-1-3 | Jeweled Moon Comb | hats | every |

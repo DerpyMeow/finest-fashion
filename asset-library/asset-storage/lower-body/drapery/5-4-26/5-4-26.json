@@ -3,7 +3,7 @@
  "name": "Sage Hip Drape with Sweep",
  "type": "drapery",
  "place": "drapery",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "drape",
@@ -76,7 +76,10 @@
    "file": "5-4-26_cloths.png",
    "fabric": "s",
    "colors": [
-    [0, "cloths", "bfb49c", "fcf9ed"]
+    [100, "cloths_1", "2e3128", "5a6151"],
+    [101, "cloths_2", "c9bea2", "f0e6cf"],
+    [102, "cloths_3", "e5ddcb", "fffcf1"],
+    [103, "cloths_4", "e5ddcb", "fffcf1"]
    ]
   },
   {
@@ -95,7 +98,10 @@
    "file": "5-4-26_petals.png",
    "fabric": ".",
    "colors": [
-    [0, "petals", "4a503c", "f3ebd9"]
+    [100, "petals_1", "9e9977", "fdf8ea"],
+    [101, "petals_2", "3b4231", "848c73"],
+    [102, "petals_3", "3d4332", "868e74"],
+    [103, "petals_4", "3c4231", "858d73"]
    ]
   }
  ]

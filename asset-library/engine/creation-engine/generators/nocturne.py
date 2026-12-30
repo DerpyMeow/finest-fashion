@@ -75,6 +75,8 @@ def train(grand=0):
     # A deep damask border, two satin rows above it, and a lace edge that touches the ground.
     k=11;q=[path(p[k:,j]+normals(p,False)[k:,j]*.06,9) for j in range(p.shape[1])];yield from patterned(np.stack(q,1),'damask',SCALE)
     yield from hemlace(G,c,p,'lace',8.,.8)
+    yield from trainrows(grand,c)
+def trainrows(grand,c):
     for i,(y,l,lo,hi,n) in enumerate(((18.4,2.5,121,239,13),(16.2,2.6,124,236,12))):yield from flounced(G,c,festoon([(lo,y-.6),(150,y+.2),(180,y+.5),(212,y+.1),(hi,y-.7)],(lo,146,186,216,hi),.35),l,n,lo,hi,'satin',None,depth=.44,flare=.55,cols=n*5+1,rows=6,seed=90+i,base=.56)
 def bustlesheets(grand,_c={}):
     if grand in _c:return _c[grand]
@@ -88,7 +90,8 @@ def bustle(grand=0):
     for p in bustlesheets(grand):yield from G.lined(p,'satin',base=.56,grand=grand,gap=.28)
 def bow(grand=0):
     """The great patterned bow sits where the right side meets the back. Two broad tails run down over the flounces."""
-    c=Cover(G,grand).add(hemsheet(grand),*sideflounces(grand),tailsheet(grand),*bustlesheets(grand))
+    # The satin rows of the train count as well. The tails lie on them instead of going through.
+    c=Cover(G,grand).add(hemsheet(grand),*sideflounces(grand),tailsheet(grand),*bustlesheets(grand));c.add(*[m.vertices[:,:3].reshape(1,-1,3) for _,m in trainrows(grand,Cover(G,grand).add(tailsheet(grand)))])
     for i,(a0,a1,y1,k) in enumerate(((-178,-146,21.6,1),(-134,-108,20.2,2))):
         m=KNOT[0];n=11;t=np.linspace(0,1,27)[:,None];s=np.linspace(0,1,n)[None];f=ease(np.minimum(1,t/.85))**.8;lo=m-4+(a0-m+4)*f;hi=m+4+(a1-m-4)*f;y=KNOT[1]+(y1+(.9*(s-.5) if i else -.9*(s-.5))-KNOT[1])*t;p=G.surface((lo+(hi-lo)*s)/360,y,.2,grand);p=soften(shift(p,c.at(p,4)+c.clear(p,.16)-.2+.16*pleat(TAU*(1.3*s+.2*i))*np.minimum(1,t*3)),1);p[...,1]=np.minimum(p[...,1],23.6);yield from patterned(p,'damask',SCALE,back='velvet')
         for e in (0,-1):yield 'silver',tube(p[:,e]+unit(p[:,e]*[1,0,1])*.05,.045,4)

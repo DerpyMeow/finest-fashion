@@ -114,7 +114,8 @@ public final class Stress{
    try{var o=(Map<?,?>)f(k("Shade"),"done").get(null);synchronized(o){for(var v:o.values())if(v instanceof Future<?> w&&!w.isDone())waiting++;}}catch(Exception e){waiting=-1;}
    return String.format(Locale.ROOT,"heapMB=%d reservedMB=%d directMB=%d codeMB=%d processMB=%d vramFreeMB=%d looks=%d shades=%d shadesWaiting=%d hung=%d dyes=%d shelf=%d others=%d glError=%d",(r.totalMemory()-r.freeMemory())>>20,r.totalMemory()>>20,ManagementFactory.getPlatformMXBeans(BufferPoolMXBean.class).stream().mapToLong(BufferPoolMXBean::getMemoryUsed).sum()>>20,ManagementFactory.getMemoryMXBean().getNonHeapMemoryUsage().getCommitted()>>20,os.getCommittedVirtualMemorySize()>>20,free,size("Composer","made"),size("Shade","done"),waiting,size("Weave","hung"),size("Dye","slots"),size("Wardrobe","shelf"),size("Avatar","others"),err);});
  }
- static Object look(String t)throws Exception{if(!t.startsWith("{"))return m(k("Look"),"preset",String.class).invoke(null,t);Object l=m(k("Look"),"parse",String.class,boolean.class).invoke(null,t,false);
+ // With ~ in front the text may name things that do not exist.
+ static Object look(String t)throws Exception{if(t.startsWith("~"))return m(k("Look"),"parse",String.class,boolean.class).invoke(null,t.substring(1),false);if(!t.startsWith("{"))return m(k("Look"),"preset",String.class).invoke(null,t);Object l=m(k("Look"),"parse",String.class,boolean.class).invoke(null,t,false);
   // A piece the mod does not know is left out without a word. A plan with such a piece would test nothing.
   var ids=java.util.regex.Pattern.compile("\"\\d+-\\d+-\\d+\"").matcher(t);String is=(String)m(k("Look"),"text").invoke(l);while(ids.find())if(!is.contains(ids.group()))throw new Exception("The look lost "+ids.group()+": "+is);return l;}
  static Object self()throws Exception{return f(k("Avatar"),"self").get(null);}
@@ -180,6 +181,22 @@ public final class Stress{
       String x=list.get(dice.nextInt(list.size()));touched=done;pressed=x;way.add(x);press(x.startsWith("~")?x+(dice.nextBoolean()?"+":"-"):x);done++;
       if(dice.nextInt(6)==0){int key=dice.nextBoolean()?90:89;run(()->{mc.f_91080_.m_7933_(key,0,2);return null;});}}
       end(name);pressed="";if(!late.isEmpty())log("  late "+late);Files.write(Path.of("way.txt"),way);log("pressed "+done+" opened="+opened+" "+state(true));}
+    // page, piece or -, how far down, words: leaves a list and comes back, searches in it and clears the search, chooses, takes it back. The place in the list has to be the same.
+    case "keeps"->{Runnable there=()->{try{press("page"+a[1]);if(!a[2].equals("-"))press("open"+a[2]);press("partStyle");}catch(Exception e){throw new RuntimeException(e);}};there.run();Thread.sleep(2500);float far=Float.parseFloat(a[3]);
+      java.util.function.BiFunction<Float,String,Callable<Float>> at=(to,words)->()->{Object s=f(k("Salon"),"now").get(null);if(words!=null)f(s.getClass(),"find").set(s,words);var map=(Map<String,Float>)f(s.getClass(),"scroll").get(s);String id="page"+f(s.getClass(),"page").get(s)+f(s.getClass(),"open").get(s)+f(s.getClass(),"part").get(s)+(((String)f(s.getClass(),"find").get(s)).isEmpty()?"":"?");if(to!=null)map.put(id,to);return map.getOrDefault(id,0f);};
+      run(at.apply(far,null));frames(5);float from=run(at.apply(null,null));var out=new StringBuilder();boolean good=from>50;
+      press("page4");frames(20);there.run();frames(20);float x=run(at.apply(null,null));out.append(" otherPage=").append(x);good&=Math.abs(x-from)<1;
+      run(at.apply(null,a[4].replace('_',' ')));frames(10);x=run(at.apply(null,null));out.append(" search=").append(x);good&=x==0;run(at.apply(null,""));frames(10);x=run(at.apply(null,null));out.append(" cleared=").append(x);good&=Math.abs(x-from)<1;
+      var list=new ArrayList<>(ids());list.removeIf(y->!y.matches("(hair|from|face|figure|bag)[a-z0-9_]+")||y.matches("fromfile"));press(list.get(list.size()/2));frames(5);x=run(at.apply(null,null));out.append(" chosen=").append(x);good&=Math.abs(x-from)<1;press("undo");Thread.sleep(1500);frames(5);x=run(at.apply(null,null));out.append(" undone=").append(x);good&=Math.abs(x-from)<1;
+      log("keeps page="+a[1]+" piece="+a[2]+" from="+from+out+(good?" good":"  THE LIST MOVED"));}
+    // page, piece or -, taps, milliseconds between two, how far down: chooses things of a long list faster than the tailor works. The list has to stay where it is.
+    case "taps"->{press("page"+a[1]);if(!a[2].equals("-"))press("open"+a[2]);press("partStyle");Thread.sleep(2500);var dice=new Random(7);int many=Integer.parseInt(a[3]),none=0,seen=0,done=0;float far=Float.parseFloat(a[5]),most=0;
+      java.util.function.Function<Float,Callable<Float>> at=to->()->{Object s=f(k("Salon"),"now").get(null);String id="page"+f(s.getClass(),"page").get(s)+f(s.getClass(),"open").get(s)+f(s.getClass(),"part").get(s);var map=(Map<String,Float>)f(s.getClass(),"scroll").get(s);if(to!=null)map.put(id,to);return map.getOrDefault(id,0f);};
+      run(at.apply(far));frames(3);float from=run(at.apply(null));start();
+      for(int i=0;i<many;i++){long due=System.nanoTime()+Long.parseLong(a[4])*1_000_000L;var list=new ArrayList<>(ids());list.removeIf(x->!x.matches("(hair|from|face|figure|bag)[a-z0-9_]+")||x.matches("fromfile"));
+       if(!list.isEmpty()){String x=list.get(dice.nextInt(list.size()));run(()->{f(k("Salon"),"activate").set(mc.f_91080_,x);return null;});done++;}
+       do{long was=drawn;boolean[] list_={false};float is=run(()->{list_[0]=((List<String>)f(k("Salon"),"order").get(mc.f_91080_)).stream().anyMatch(x->x.matches("(hair|from|face|figure|bag)[a-z0-9_]+"));return at.apply(null).call();});seen++;if(!list_[0])none++;most=Math.max(most,Math.abs(is-from));while(drawn==was)Thread.sleep(1);}while(System.nanoTime()<due);}
+      end(name+"_"+a[2]);log("taps page="+a[1]+" piece="+a[2]+" from="+from+" chosen="+done+" of "+many+" moved="+most+" framesWithoutList="+none+" of "+seen);if(from<Math.min(far,50)||most>1)log("  THE LIST MOVED");}
     case "reload"->{run(()->mc.m_91391_()).get(120,TimeUnit.SECONDS);Thread.sleep(4000);}
     case "pictures"->run(()->{pictures();return null;});
     // opens the world for one more player on this computer: the door

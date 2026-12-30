@@ -6,7 +6,7 @@ import java.util.*;
 /**
  * Pieces of different outfits together, in every movement, with changed switches, dyes, stockings, a handbag and armor. compat.py starts it and reads the lines.
  * It fails if a look cannot be made or a point is broken. How far a layer comes through the one above it is measured and printed, never judged here.
- * -Dassets=5-2-7,3-1-4 on every preset, or -Drandom=200 mixtures of everything, or -Dplain=true for the presets themselves.
+ * -Dassets=5-2-7,3-1-4 on every preset, or -Drandom=200 mixtures of everything, or -Dcover=47 a plan in which everything meets everything, or -Dplain=true for the presets themselves.
  */
 public class CombineCheck extends WardrobeCheck.Scenario {
  static final int TURN=120,ROWS=135;float[] mid;final float[] in=new float[TURN*ROWS],out=new float[TURN*ROWS];
@@ -116,6 +116,14 @@ public class CombineCheck extends WardrobeCheck.Scenario {
    var r=new Random(7919L*i+Integer.getInteger("seed",1));String o=ids.get(r.nextInt(ids.size()));Look l=Look.preset(o);l.state=r.nextInt(256);var name=new StringBuilder("mix ").append(i).append(": ").append(o);
    for(String s:Look.SLOTS){if(Catalog.OPTIONS.containsKey(s)||r.nextInt(2)==0)continue;var from=Catalog.sources().stream().filter(q->Composer.offers(q,s)).toList();if(from.isEmpty())continue;String q=from.get(r.nextInt(from.size()));if(q.equals(o))continue;l.edit(s).from=q;name.append(", ").append(s).append(" ").append(q);}
    l.measured=r.nextInt(3)==0;if(Boolean.getBoolean("texts"))System.out.println("LOOK\t"+i+"\t"+l.text().replaceAll("\\s*\n\\s*",""));else judge(name.toString(),l,r);made++;
+  }
+  // Two looks of the plan share the choice for at most one place, so with a prime number as the side every pair of choices for two places comes exactly once.
+  int side=Integer.getInteger("cover",0),part=Integer.getInteger("part",0),parts=Integer.getInteger("parts",1);
+  for(int form=0;form<2;form++)for(int i=0;i<side;i++)for(int j=0;j<side;j++)if(n++%parts==part&&n/parts%of==share){
+   String o=ids.get((i+j*3+form)%ids.size());Look l=Look.preset(o);l.state=Look.GLOVES|Look.OUTER|Look.HAT|Look.VEIL|Look.EXTRA|(form==0?Look.GRAND:0)|((i+j)%2==0?Look.HAIR:0);int k=0;
+   for(String s:Look.SLOTS){if(Catalog.OPTIONS.containsKey(s))continue;var from=Catalog.sources().stream().filter(q->Composer.offers(q,s)).toList();k++;if(from.isEmpty())continue;
+    int v=(i+k*j)%side,m=from.size();String q=from.get(m<=side?v%m:(v+side*form)%m);if(!q.equals(o))l.edit(s).from=q;}
+   var figures=List.copyOf(Catalog.figures().keySet());l.shape=figures.get((i*2+j+form)%figures.size());l.measured=(i+2*j)%3==0;String name="cover "+form+" "+i+" "+j;if(Boolean.getBoolean("texts"))System.out.println("LOOK\t"+name.substring(6)+"\t"+l.text().replaceAll("\\s*\n\\s*",""));else judge(name,l,new Random(n));made++;
   }
   System.out.println("Combinations made: "+made);
  }

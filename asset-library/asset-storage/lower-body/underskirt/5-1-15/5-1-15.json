@@ -8,7 +8,7 @@
   "form": "grand",
   "release": "2.1.1"
  },
- "version": 2,
+ "version": 4,
  "panels": [
   {
    "name": "under_grand",
@@ -39,8 +39,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 2591,
-   "faces": 2352
+   "vertices": 2700,
+   "faces": 2460
   }
  ],
  "cloths": [

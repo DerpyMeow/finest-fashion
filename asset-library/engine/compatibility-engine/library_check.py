@@ -88,10 +88,21 @@ def together():
     for x in json.loads((OTHERS/'retired.json').read_text(encoding='utf8')):
         if x['id'] in have or not x['heirs'] or x['heirs'][0] not in have and not IDENTITY.fullmatch(x['id']):bad.append(f"retired.json: {x['id']} still exists or has no heir")
     return bad
+def bends():
+    """The build bends a lining along the same diagonals as its cloth, whichever way its corners are counted."""
+    h,w=5,6;y,x=np.mgrid[0:h,0:w].astype(float);p=np.stack([x,y,.35*np.sin(x*2+y*3)],2);n=np.cross(np.gradient(p,axis=0),np.gradient(p,axis=1));n/=np.linalg.norm(n,axis=2,keepdims=True)
+    a=np.arange(h*w).reshape(h,w)[:-1,:-1].ravel();cloth=np.stack([a,a+w,a+w+1,a+1],1);far=(p-.03*n).reshape(-1,3);bad=[]
+    for order in(np.arange(h*w),np.arange(h*w).reshape(h,w)[::-1].ravel(),np.arange(h*w).reshape(h,w)[:,::-1].ravel()):
+        for turn in range(4):
+            back=np.empty(h*w,int);back[order]=np.arange(h*w);f=np.concatenate([cloth,np.roll(back[cloth[:,::-1]],turn,1)+h*w]);g=bent(np.concatenate([p.reshape(-1,3),far[order]]),f)
+            one=np.sort(g[:len(a),::2],1);two=np.sort(order[g[len(a):,::2]-h*w],1)
+            if (one!=two).any():bad.append('a lining is bent along other diagonals than its cloth')
+            if any(tuple(q) not in {tuple(np.roll(k,-i)) for i in range(4)} for q,k in zip(g,f)):bad.append('a face was turned over')
+    return sorted(set(bad))
 def check(only=None,quiet=False):
     A=registry()['assets'];jobs=[(i,A[i]) for i in (only or A)]
     with ProcessPoolExecutor(8) as pool:bad=[x for l in pool.map(look,jobs,chunksize=8) for x in l]
-    bad+=together()
+    bad+=together()+bends()
     if bad:raise SystemExit('\n'.join(bad[:60])+f'\n{len(bad)} faults in the asset library')
     if not quiet:print('The asset library is whole:',len(jobs),'assets',flush=True)
 if __name__=='__main__':check(sys.argv[1:] or None)

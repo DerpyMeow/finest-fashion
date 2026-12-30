@@ -45,7 +45,9 @@ What is sewn to the hem of a long skirt is left out when the skirt ends above y 
 
 Since 2.7.1. Small dark patches with straight edges on a turned-back corner, a ribbon or a skirt, each as large as one quad. Nothing was painted there and nothing lay above it.
 
-Thin cloth has two faces with the same corners in opposite order. A quad is drawn as two triangles along the diagonal from its first corner, so the two faces were bent along different diagonals. Where the cloth is twisted, the inner face came out by more than the few hundredths of a pixel between them. `Mesh.fold` begins every quad at its lowest corner while the mesh is read, so both faces have the same diagonal. No asset had to change. `GaitCheck` tests the rule. A mesh that is made in the game should go through `Mesh.fold` too if it has two faces.
+Thin cloth has two faces with the same corners in opposite order. A quad is drawn as two triangles along the diagonal from its first corner, so the two faces were bent along different diagonals. Where the cloth is twisted, the inner face came out by more than the few hundredths of a pixel between them. `Mesh.fold` began every quad at its lowest corner while the mesh is read, so both faces have the same diagonal. No asset had to change. `GaitCheck` tests the rule. A mesh that is made in the game should go through `Mesh.fold` too if it has two faces.
+
+Since 3.2.0 the build does this (`assetlib.bent`), because a lining made by `lined` is counted from the hem upwards and still got the other diagonal. For every quad the build looks for the face that lies less than .3 px behind it and turns its other side, and gives the whole pile the diagonal of its first quad. The game takes the corners as they come. `library_check.py` tests the rule. If such a patch appears again, first see whether the lining lies parallel to its cloth: too few rows cut through a curved hem (`tucked` in `generators/rosempress.py`).
 
 ## A slit behind
 

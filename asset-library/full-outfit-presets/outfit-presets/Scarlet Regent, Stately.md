@@ -7,8 +7,8 @@ Worn by Seraphina. In the mod its id is `regentstately`.
 | Asset | Name | Type | Form |
 |---|---|---|---|
 | 1-1-4 | Regent Figure | base model shape | every |
-| 1-2-3 | Seraphina's Face | face | every |
-| 1-3-40 | Auburn Smooth Court Coil | hair | first hairstyle |
+| 1-2-28 | Imani's Face | face | every |
+| 1-3-64 | Rounded Cloud Afro | hair | first hairstyle |
 | 1-3-25 | Black Low Updo for a Hat | hair | second hairstyle |
 | 2-1-23 | Royal Scarlet Court Headdress | hats | every |
 | 2-3-29 | Gold Leaf and Garnet Drops | earrings | every |
@@ -29,14 +29,14 @@ Worn by Seraphina. In the mod its id is `regentstately`.
 | 7-1-32 | Grand Crimson Roses with Gold Leaves | flourish | grand skirt |
 | 7-2-11 | Garnet Court Bow with Gold Binding | bow | day skirt |
 | 7-2-12 | Grand Garnet Court Bow with Gold Binding | bow | grand skirt |
-| 8-2-8 | Lacquered Crimson Fan | fan | every |
+| 8-2-45 | Velvet Heart Screen | fan | every |
 | 9-1-8 | Crimson Empress Shoes | shoes | every |
 
 ## How it is shown at first
 
-First hairstyle, gloves, headwear, jewelry.
+Grand skirt, first hairstyle, gloves, headwear, jewelry.
 
-The first hairstyle is called Smooth court coil, the second Black low updo.
+The first hairstyle is called Rounded cloud, the second Black low updo.
 
 ## Adjustments
 

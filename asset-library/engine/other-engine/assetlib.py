@@ -144,7 +144,31 @@ def to_local(v,side):
     t=tiles_of(v,side);r=v.astype('<f4');r[:,:3]*=16;r[:,3]=r[:,3]*side-(t%side);r[:,4]=r[:,4]*side-(t//side);return r,t
 def to_atlas(v,t,side):
     r=v.astype('<f4');r[:,:3]/=16;r[:,3]=(r[:,3]+(t%side).astype('f4'))/side;r[:,4]=(r[:,4]+(t//side).astype('f4'))/side;return r.astype('>f4')
+def bent(v,f):
+    """The quads, each begun at the corner it is bent from: the game draws two triangles along the diagonal of the first corner.
+    That is the lowest corner. A lining lies a few hundredths of a pixel behind its cloth, and whichever way its corners are counted it has to be bent along
+    the same diagonal, or it comes through where the cloth is twisted. v: points in pixels."""
+    f=np.asarray(f).astype(np.int64);f=np.take_along_axis(f,(np.arange(4)[None]+f.argmin(1)[:,None])%4,1)
+    if len(f)<2:return f
+    q=np.asarray(v)[:,:3].astype(float)[f];d=np.stack([q[:,2]-q[:,0],q[:,3]-q[:,1]]);n=np.cross(d[0],d[1]);area=np.linalg.norm(n,axis=1);n/=np.maximum(area,1e-9)[:,None];c=q.mean(1);size=np.sqrt(area/2)
+    step=.3;cell=np.floor(c/step).astype(np.int64);cell-=cell.min(0)-1;wide=cell.max(0)+2;key=(cell[:,0]*wide[1]+cell[:,1])*wide[2]+cell[:,2];by=np.argsort(key,kind='stable');line=key[by];pairs=[]
+    for x in(-1,0,1):
+        for y in(-1,0,1):
+            for z in(-1,0,1):
+                at=key+(x*wide[1]+y)*wide[2]+z;lo,hi=np.searchsorted(line,at),np.searchsorted(line,at,'right');many=hi-lo;b=np.repeat(np.arange(len(f)),many)
+                if not len(b):continue
+                a=by[np.arange(len(b))-np.repeat(np.cumsum(many)-many,many)+np.repeat(lo,many)];k=(a<b)&(area[a]>1e-6)&(area[b]>1e-6);a,b=a[k],b[k];k=(n[a]*n[b]).sum(1)<-.8;a,b=a[k],b[k]
+                gap=((c[a]-c[b])*n[a]).sum(1);side=np.linalg.norm(c[a]-c[b]-gap[:,None]*n[a],axis=1);small=np.minimum(size[a],size[b]);k=(gap>.004)&(gap<.3)&(side<.2*small)&(np.maximum(size[a],size[b])<1.3*small);pairs.append((a[k],b[k]))
+    a,b=(np.concatenate(x) for x in zip(*pairs))
+    if not len(a):return f
+    u=d/np.maximum(np.linalg.norm(d,axis=2,keepdims=True),1e-9);cross=abs((u[0][a]*u[0][b]).sum(1))<abs((u[0][a]*u[1][b]).sum(1));a,b,cross=np.r_[a,b],np.r_[b,a],np.r_[cross,cross];turn=np.zeros(len(f),bool);first=np.arange(len(f))
+    # Cloth, lining and what lies between them follow the first quad of their pile.
+    for _ in range(99):
+        k=np.flatnonzero(first[a]<first[b])
+        if not len(k):break
+        k=k[np.lexsort((first[a[k]],b[k]))];k=k[np.r_[True,b[k][1:]!=b[k][:-1]]];turn[b[k]]=turn[a[k]]^cross[k];first[b[k]]=first[a[k]]
+    f[turn]=np.roll(f[turn],-1,1);return f
 def write_container(head,panels):
     out=[struct.pack('>4sIBBH',b'RW01',head['replace'],head['defaults'],head['style'],len(panels))]
-    for p in panels:out.append(struct.pack('>BBBB7fii',p['bone']|p['effect'],p['on'],p['off'],int(p['alpha']),*p['motion'],len(p['v']),len(p['f']))+p['v'].astype('>f4').tobytes()+p['f'].astype('>u2').tobytes())
+    for p in panels:out.append(struct.pack('>BBBB7fii',p['bone']|p['effect'],p['on'],p['off'],int(p['alpha']),*p['motion'],len(p['v']),len(p['f']))+p['v'].astype('>f4').tobytes()+bent(p['v'][:,:3]*16,p['f']).astype('>u2').tobytes())
     return b''.join(out)

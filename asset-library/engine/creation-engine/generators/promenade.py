@@ -124,7 +124,8 @@ def oversheets(grand,_c={}):
     if grand in _c:return _c[grand]
     c=Cover(G,grand).add(basesheet(grand));out=[]
     p,_=G.swag(-66,HIP[0]+10,9.60,[(-66,10.5),(-50,11.7),(-30,13.8),(-8,16.0),(14,17.8),(34,19.1),(50,19.2),(66,17.0)],[(HIP[0]-3,HIP[1],17),(-54,9.4,7)],.80,1.35,121,25,31,grand,.55,(.03,.03),.09,tuck=.45,rest=.95);p=soften(p,1);p=shift(p,np.maximum(0,c.at(p,2)+.12-G.land(p,grand))*np.linspace(0,1,25)[:,None]**.5);c.add(p);out.append(p)
-    p,_=G.swag(HIP[0]-8,288,9.60,[(48,12.6),(70,14.8),(94,16.4),(124,17.6),(160,18.1),(196,17.6),(232,15.6),(264,13.0),(288,10.9)],[(HIP[0]+6,HIP[1],14),(182,9.6,10),(280,9.5,6)],1.00,1.30,121,21,32,grand,.65,(.03,.03),.09,tuck=.45,rest=1.0);p=soften(p,1);p=shift(p,np.maximum(0,c.at(p,2)+.12-G.land(p,grand))*np.linspace(0,1,21)[:,None]**.5);c.add(p);out.append(p);_c[grand]=out;return out
+    # It ends a hand further than the apron begins. With a gap between them the cotton shone through under the bodice.
+    p,_=G.swag(HIP[0]-8,304,9.60,[(48,12.6),(70,14.8),(94,16.4),(124,17.6),(160,18.1),(196,17.6),(232,15.6),(264,13.2),(288,11.4),(304,10.6)],[(HIP[0]+6,HIP[1],14),(182,9.6,10),(294,9.5,6)],1.00,1.30,121,21,32,grand,.65,(.03,.03),.09,tuck=.45,rest=1.0);p=soften(p,1);p=shift(p,np.maximum(0,c.at(p,2)+.12-G.land(p,grand))*np.linspace(0,1,21)[:,None]**.5);c.add(p);out.append(p);_c[grand]=out;return out
 def cascade(grand,_c={}):
     """Cloth folded to and fro below the hip. Each fold ends lower than the one beside it, so the pale lining shows in steps."""
     if grand in _c:return _c[grand]

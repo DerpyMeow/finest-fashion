@@ -59,14 +59,7 @@ public class GaitCheck extends HairCheck {
   if(m.equals("curtsy")&&t==0)Avatar.self.gait.play(Gait.SALUTE);
   step();
  }
- /** Both faces of thin cloth are bent along the same diagonal, or the inner one comes through where it is twisted. */
- static void folded(){
-  int w=5;for(int turn=0;turn<4;turn++)for(int back=0;back<2;back++){
-   int[] q={7,7+w,8+w,8},r=new int[4];for(int k=0;k<4;k++)r[k]=back==0?q[(k+turn)%4]:q[(turn-k+7)%4];int[] was=r.clone();FinestFashion.Mesh.fold(r);
-   assert r[0]==7&&r[2]==8+w:"the faces of thin cloth are bent along different diagonals";for(int k=0;k<4;k++){int a=0;while(was[a]!=r[k])a++;assert was[(a+1)%4]==r[(k+1)%4]:"a face was turned over";}}
- }
  void verify(){
-  folded();
   com.mojang.blaze3d.vertex.PoseStack.real=true;
   Atelier.on=true;Setup.layers(new EntityRenderersEvent.AddLayers());d=Events.active.get(EntityRenderersEvent.AddLayers.current);step();
   int share=Integer.getInteger("share",0),of=Integer.getInteger("of",1),n=0;String only=System.getProperty("look");var scenes=List.of(System.getProperty("scene","").isEmpty()?new String[0]:System.getProperty("scene").split(","));

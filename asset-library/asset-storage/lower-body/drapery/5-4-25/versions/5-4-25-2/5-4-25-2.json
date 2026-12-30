@@ -1,0 +1,107 @@
+{
+ "id": "5-4-25-2",
+ "name": "Sage Hip Drape",
+ "type": "drapery",
+ "place": "drapery",
+ "panels": [
+  {
+   "name": "drape",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 21544,
+   "faces": 19008
+  },
+  {
+   "name": "hipknot",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 1234,
+   "faces": 901
+  }
+ ],
+ "cloths": [
+  {
+   "name": "sage",
+   "file": "5-4-25-2_sage.png",
+   "fabric": ".",
+   "colors": [
+    [0, "sage", "86826b", "b4b096"]
+   ]
+  },
+  {
+   "name": "trim",
+   "file": "5-4-25-2_trim.png",
+   "fabric": "s",
+   "colors": [
+    [0, "trim", "7e7d4d", "b0af78"]
+   ]
+  },
+  {
+   "name": "brocade",
+   "file": "5-4-25-2_brocade.png",
+   "fabric": "t",
+   "colors": [
+    [0, "brocade", "a8a286", "cfc7aa"]
+   ]
+  },
+  {
+   "name": "frill",
+   "file": "5-4-25-2_frill.png",
+   "fabric": ".",
+   "colors": [
+    [0, "frill", "d9d3c6", "f9f6ee"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-4-25-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "2e3128", "5a6151"],
+    [101, "cloths_2", "c9bea2", "f0e6cf"],
+    [102, "cloths_3", "e5ddcb", "fffcf1"],
+    [103, "cloths_4", "e5ddcb", "fffcf1"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-4-25-2_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "b59a6c", "e3cfa3"],
+    [101, "trims_2", "e7e0d4", "ffffff"],
+    [102, "trims_3", "2a2828", "8a8581"],
+    [103, "trims_4", "2a2828", "8a8581"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "5-4-25-2_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petals_1", "9e9977", "fdf8ea"],
+    [101, "petals_2", "3b4231", "848c73"],
+    [102, "petals_3", "3d4332", "868e74"],
+    [103, "petals_4", "3c4231", "858d73"]
+   ]
+  }
+ ]
+}

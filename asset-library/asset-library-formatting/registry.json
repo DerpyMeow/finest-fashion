@@ -80,7 +80,7 @@
    "status": "approved",
    "source": "violet",
    "form": "",
-   "presets": ["Violet Aristocrat", "Crimson Noblewoman", "Winter Duchess", "Rose Princess", "The Rose Couturière", "Porcelain Duchess", "Porcelain Reverie", "Verdant Estate", "Woodland Heiress"]
+   "presets": ["Violet Aristocrat", "Winter Duchess", "Rose Princess", "The Rose Couturière", "Porcelain Reverie", "Woodland Heiress"]
   },
   "1-2-2": {
    "name": "Penelope's Face",
@@ -88,7 +88,7 @@
    "status": "approved",
    "source": "emerald",
    "form": "",
-   "presets": ["Emerald Heiress", "Celestial Duchess", "The Accused Duchess", "Midnight Rosarium", "Imperial Burgundy"]
+   "presets": ["Emerald Heiress", "The Accused Duchess", "Midnight Rosarium", "Imperial Burgundy"]
   },
   "1-2-3": {
    "name": "Seraphina's Face",
@@ -96,7 +96,7 @@
    "status": "approved",
    "source": "empress",
    "form": "",
-   "presets": ["The Crimson Empress", "Nocturne Brocade", "Winter Sovereign", "Scarlet Regent", "Scarlet Regent, Stately"]
+   "presets": ["The Crimson Empress", "Nocturne Brocade", "Winter Sovereign", "Scarlet Regent"]
   },
   "1-2-4": {
    "name": "Isolde's Face",
@@ -320,7 +320,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": ["Houndstooth Atelier"],
+   "presets": ["Celestial Duchess", "Verdant Estate", "Houndstooth Atelier"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -331,7 +331,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": ["Moonwater Satin"],
+   "presets": ["Porcelain Duchess", "Moonwater Satin"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -342,7 +342,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": ["Glacial Procession"],
+   "presets": ["Crimson Noblewoman", "Glacial Procession"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -353,7 +353,7 @@
    "status": "approved",
    "source": "face",
    "form": "",
-   "presets": [],
+   "presets": ["Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5"
    }
@@ -364,7 +364,7 @@
    "status": "approved",
    "source": "rose",
    "form": "style1",
-   "presets": ["Violet Aristocrat", "Crimson Noblewoman", "Rose Princess", "The Rose Couturière", "Porcelain Duchess", "Porcelain Reverie", "Verdant Estate", "Woodland Heiress"]
+   "presets": ["Violet Aristocrat", "Rose Princess", "The Rose Couturière", "Porcelain Reverie", "Verdant Estate", "Woodland Heiress"]
   },
   "1-3-2": {
    "name": "Golden Smooth Waves",
@@ -524,7 +524,7 @@
    "status": "approved",
    "source": "verdant",
    "form": "style1",
-   "presets": ["Verdant Estate"]
+   "presets": []
   },
   "1-3-22": {
    "name": "Dark Rolled Curls",
@@ -532,7 +532,7 @@
    "status": "approved",
    "source": "mourning",
    "form": "style1",
-   "presets": ["Rosewood Mourning", "Sapphire Frost"]
+   "presets": ["Porcelain Duchess", "Rosewood Mourning", "Sapphire Frost"]
   },
   "1-3-23": {
    "name": "Golden Low Braid",
@@ -682,7 +682,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": ["Scarlet Regent", "Scarlet Regent, Stately", "Pearl Regalia"],
+   "presets": ["Scarlet Regent", "Pearl Regalia"],
    "history": {
     "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving."
    }
@@ -977,7 +977,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Crimson Noblewoman", "Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
@@ -1226,7 +1226,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": [],
+   "presets": ["Verdant Estate"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits"
@@ -4139,24 +4139,28 @@
   },
   "5-1-14": {
    "name": "Rosé Embroidered Front",
-   "version": 2,
+   "version": 4,
    "status": "approved",
    "source": "rosempress",
    "form": "day",
    "presets": ["Rosé Empress"],
    "history": {
-    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes",
+    "3": "2026-12-29: 3.2.0: the lining stays behind the open edge",
+    "4": "2026-12-29: 3.2.0: the lining stays behind the open edge and in twisted folds"
    }
   },
   "5-1-15": {
    "name": "Grand Rosé Embroidered Front",
-   "version": 2,
+   "version": 4,
    "status": "approved",
    "source": "rosempress",
    "form": "grand",
    "presets": ["Rosé Empress"],
    "history": {
-    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes",
+    "3": "2026-12-29: 3.2.0: the lining stays behind the open edge",
+    "4": "2026-12-29: 3.2.0: the lining stays behind the open edge and in twisted folds"
    }
   },
   "5-1-16": {
@@ -4228,7 +4232,7 @@
   },
   "5-1-23": {
    "name": "Grand Pleated Ivory Estate Front",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "verdant",
    "form": "grand",
@@ -4236,7 +4240,8 @@
    "history": {
     "2": "2026-12-29: The white rows end flat under the green panels instead of coming through the gold hem",
     "3": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes",
-    "4": "2026-12-29: The lining lies further in, so that less of it shows in the gold hem on a rider"
+    "4": "2026-12-29: The lining lies further in, so that less of it shows in the gold hem on a rider",
+    "5": "2026-12-29: 3.2.0: the hem of the petticoat lies further in"
    }
   },
   "5-1-24": {
@@ -4939,18 +4944,21 @@
   },
   "5-2-23": {
    "name": "Pink-Lined Ball Skirt",
-   "version": 2,
+   "version": 5,
    "status": "approved",
    "source": "rosempress",
    "form": "day",
    "presets": ["Rosé Empress"],
    "history": {
-    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes"
+    "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes",
+    "3": "2026-12-29: 3.2.0: the lining stays behind the open edge",
+    "4": "2026-12-29: 3.2.0: the lining stays behind the open edge and in twisted folds",
+    "5": "2026-12-29: 3.2.0: follows the cloth beside the open edge only, elsewhere the lining is as it was"
    }
   },
   "5-2-24": {
    "name": "Grand Pink-Lined Ball Skirt",
-   "version": 4,
+   "version": 7,
    "status": "approved",
    "source": "rosempress",
    "form": "grand",
@@ -4958,7 +4966,10 @@
    "history": {
     "2": "2026-12-29: Lies under the layer above it everywhere, also at the edges of drapes",
     "3": "2026-12-29: The dent behind is shallower, so the lining of the drape stays out of sight",
-    "4": "2026-12-29: A narrower dent under the edge of the drape, so its lining stays out of sight"
+    "4": "2026-12-29: A narrower dent under the edge of the drape, so its lining stays out of sight",
+    "5": "2026-12-29: 3.2.0: the lining stays behind the open edge",
+    "6": "2026-12-29: 3.2.0: the lining stays behind the open edge and in twisted folds",
+    "7": "2026-12-29: 3.2.0: follows the cloth beside the open edge only, elsewhere the lining is as it was"
    }
   },
   "5-2-25": {
@@ -6391,19 +6402,25 @@
   },
   "5-4-15": {
    "name": "Slanting Teal Drapes",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosarium",
    "form": "day",
-   "presets": ["Midnight Rosarium"]
+   "presets": ["Midnight Rosarium"],
+   "history": {
+    "2": "2026-12-29: 3.2.0: the upper drape covers every fold of the lower one"
+   }
   },
   "5-4-16": {
    "name": "Grand Slanting Teal Drapes",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosarium",
    "form": "grand",
-   "presets": ["Midnight Rosarium"]
+   "presets": ["Midnight Rosarium"],
+   "history": {
+    "2": "2026-12-29: 3.2.0: the upper drape covers every fold of the lower one"
+   }
   },
   "5-4-17": {
    "name": "Nocturne Satin Bustle",
@@ -6471,24 +6488,26 @@
   },
   "5-4-25": {
    "name": "Sage Hip Drape",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "drapery",
    "form": "",
    "presets": ["Ivory Promenade"],
    "history": {
-    "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving."
+    "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving.",
+    "2": "2026-12-29: 3.2.0: the two halves meet at the right hip"
    }
   },
   "5-4-26": {
    "name": "Sage Hip Drape with Sweep",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "drapery",
    "form": "",
    "presets": ["Ivory Promenade"],
    "history": {
-    "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving."
+    "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving.",
+    "2": "2026-12-29: 3.2.0: the two halves meet at the right hip"
    }
   },
   "5-4-27": {
@@ -6870,19 +6889,25 @@
   },
   "7-1-11": {
    "name": "Trailing Wine Roses",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosarium",
    "form": "day",
-   "presets": ["Midnight Rosarium"]
+   "presets": ["Midnight Rosarium"],
+   "history": {
+    "2": "2026-12-29: 3.2.0: lies on the corrected drapes"
+   }
   },
   "7-1-12": {
    "name": "Grand Trailing Wine Roses",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosarium",
    "form": "grand",
-   "presets": ["Midnight Rosarium"]
+   "presets": ["Midnight Rosarium"],
+   "history": {
+    "2": "2026-12-29: 3.2.0: lies on the corrected drapes"
+   }
   },
   "7-1-13": {
    "name": "Striped Hip Bows",
@@ -7122,35 +7147,47 @@
   },
   "7-2-4": {
    "name": "Teal Hip Knot",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosarium",
    "form": "day",
-   "presets": ["Midnight Rosarium"]
+   "presets": ["Midnight Rosarium"],
+   "history": {
+    "2": "2026-12-29: 3.2.0: lies on the corrected drapes"
+   }
   },
   "7-2-5": {
    "name": "Grand Teal Hip Knot",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosarium",
    "form": "grand",
-   "presets": ["Midnight Rosarium"]
+   "presets": ["Midnight Rosarium"],
+   "history": {
+    "2": "2026-12-29: 3.2.0: lies on the corrected drapes"
+   }
   },
   "7-2-6": {
    "name": "Patterned Side Bow",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "nocturne",
    "form": "day",
-   "presets": ["Nocturne Brocade"]
+   "presets": ["Nocturne Brocade"],
+   "history": {
+    "2": "2026-12-29: 3.2.0: the tails lie on the rows of the train"
+   }
   },
   "7-2-7": {
    "name": "Grand Patterned Side Bow",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "nocturne",
    "form": "grand",
-   "presets": ["Nocturne Brocade"]
+   "presets": ["Nocturne Brocade"],
+   "history": {
+    "2": "2026-12-29: 3.2.0: the tails lie on the rows of the train"
+   }
   },
   "7-2-8": {
    "name": "Dusty Pink Sash Bow",
@@ -7367,7 +7404,7 @@
    "status": "approved",
    "source": "empress",
    "form": "",
-   "presets": ["The Crimson Empress", "Scarlet Regent", "Scarlet Regent, Stately"]
+   "presets": ["The Crimson Empress", "Scarlet Regent"]
   },
   "8-2-9": {
    "name": "Couture Rose Fan",
@@ -7702,7 +7739,7 @@
    "status": "approved",
    "source": "fan",
    "form": "",
-   "presets": [],
+   "presets": ["Scarlet Regent, Stately"],
    "history": {
     "1": "2026-12-29: 3.0, one of ten fans. Passed all fan checks, compat.py on all presets, and pictures in the game."
    }

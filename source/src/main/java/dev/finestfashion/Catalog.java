@@ -30,6 +30,7 @@ final class Catalog {
     record Fitting(String beside,float[] move,float[] size,float[] turn){}
     /** An outfit or asset that rests, and who takes its place, best first. */
     record Retired(String id,String title,List<String> heirs){}
+    private static final Set<String> guests=new HashSet<>();
     private static final Map<String,List<Asset>> assets=new LinkedHashMap<>(),worn=new HashMap<>();
     private static final Map<String,Card> singles=new LinkedHashMap<>();
     private static final Map<String,List<Fitting>> fittings=new HashMap<>();
@@ -57,7 +58,7 @@ final class Catalog {
         for(String[] a:rows("presets.txt",7)){cards.put(a[0],new Card(a[0],Integer.parseInt(a[1]),a[2],Integer.parseInt(a[3]),a[4],a[5],a[6]));traits(a,7);if(a.length>8&&!a[8].isEmpty())for(String s:a[8].split(";")){String[] k=s.split(":");var m=colors.computeIfAbsent(a[0],q->new TreeMap<>()).computeIfAbsent(k[0],q->new TreeMap<>());for(String c:k[1].split(",")){String[] v=c.split("=");m.put(Integer.parseInt(v[0]),Integer.parseInt(v[1],16));}}}
         // What every preset wears, and assets that belong to none: identity|outfit|place|form|name|traits|file
         for(String[] a:rows("assets.txt",5)){
-            var one=new Asset(a[0],a[1],a[2],a[3],a[4],a.length>6&&!a[6].isEmpty()?a[6]:null);assets.computeIfAbsent(a[0],k->new ArrayList<>()).add(one);worn.computeIfAbsent(a[1]+"/"+a[2],k->new ArrayList<>()).add(one);
+            var one=new Asset(a[0],a[1],a[2],a[3],a[4],a.length>6&&!a[6].isEmpty()?a[6]:null);assets.computeIfAbsent(a[0],k->new ArrayList<>()).add(one);worn.computeIfAbsent(a[1]+"/"+a[2],k->new ArrayList<>()).add(one);if(one.home!=null&&!one.home.equals(a[1]))guests.add(a[1]);
             // The first five handbags share one file and go by a name. All later ones are single assets like a hat.
             boolean bag=a[2].equals("handbag")&&!OPTIONS.get(a[2]).contains(a[1]);if(bag)OPTIONS.get(a[2]).add(a[1]);
             if(!cards.containsKey(a[1])&&(bag||!OPTIONS.containsKey(a[2])))singles.put(a[1],new Card(a[1],0,a[4],2,a[4],a[4],""));traits(a,5);
@@ -110,6 +111,8 @@ final class Catalog {
     }
     /** Whether a place is dressed from files of other outfits alone. */
     static boolean borrows(String preset,String slot){var all=worn.getOrDefault(preset+"/"+slot,List.of());return !all.isEmpty()&&all.stream().allMatch(a->a.home!=null);}
+    /** Whether a preset with a file of its own also wears something from another file. Its own panels alone do not show it then. */
+    static boolean guests(String preset){return guests.contains(preset);}
     /** Whether a preset is only a list of assets. */
     static boolean mixed(String id){return cards.containsKey(id)&&(partial.contains(id)||!entries.containsKey(id)&&!id.equals("violet")&&!id.equals("crimson"));}
     /** The assets with this identity, one for each source that wears it. */

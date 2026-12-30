@@ -5,8 +5,9 @@ python asset-library/engine/other-engine/preset.py <command> ...
   list                             all presets
   info PRESET                      what it wears
   new "Name" --like PRESET         a new preset in pending, dressed like an approved one
-  wear PRESET ID[:FORM] ...        puts assets on. FORM is day, grand, bare, gloved, style1 or style0, joined with _ if two count
+  wear PRESET ID[:FORM][@OUTFIT] ...   puts assets on. FORM is day, grand, bare, gloved, style1 or style0, joined with _ if two count. OUTFIT: whose file lends it
   bare PRESET TYPE ...             takes a type off
+  dye PRESET PLACE:CLOTH=#RRGGBB ...   colors the preset comes with, by the names and numbers of a saved look. Without a color it is taken out
   set PRESET key=value ...         title, person, mood, defaults, hair (two names with a comma between) or traits
   adjust PRESET ID --why TEXT [--move X Y Z] [--size X Y Z] [--turn X Y Z]   only for this preset. Without numbers it is taken out
   approve PRESET --note TEXT       the preset comes into the wardrobe, last in its order
@@ -30,6 +31,9 @@ def file_of(name):
     for folder in(WORK,assemble.PRESET_DATA):
         if (folder/(name+'.json')).is_file():return folder/(name+'.json')
     stop(f'There is no preset {name}')
+def held(name):
+    """The assets whose panels lie in the model file of an outfit. Outfits without a plan hold none here."""
+    f=assemble.ASSEMBLY/(name+'.json');return {h[0] for x in json.loads(f.read_text(encoding='utf8')).get('panels',()) for h in x.get('of',())} if f.is_file() else set()
 def words(form):return ', '.join(FORMS[f] for f in form.split('_')) if form else ''
 def page(p,assets):
     """What the owner reads. IDs without versions, because a preset always wears the latest one."""
@@ -90,12 +94,19 @@ def main():
     if c=='info':print(page(p,A));return
     if c=='wear':
         for x in w[1:]:
-            i,_,form=x.partition(':');k=parse(i)[0]
+            x,_,at=x.partition('@');i,_,form=x.partition(':');k=parse(i)[0]
             if A.get(i,{}).get('status') not in('approved','pending'):stop(f'{i} is not in the library, or it rests')
             if any(z not in FORMS for z in form.split('_') if form):stop(f'{form} is no form')
             mine=p['wears'].setdefault(k,{})
             if not form or '' in mine:mine.clear()
             mine[form]=i
+            # A preset with a model file of its own finds what belongs to the file of another outfit there, in the same form.
+            if (assemble.ASSEMBLY/(p['id']+'.json')).is_file():
+                p.get('lent',{}).pop(i,None);own=held(p['id'])
+                if i not in own and i not in assemble.settled():
+                    of=next((q['id'] for q in assemble.presets() if q['id'] in(at,'' if at else q['id']) and q['id']!=p['id'] and i in held(q['id']) and q['wears'].get(k,{}).get(form)==i),None) or stop(f'No outfit file holds {i} in the form {form or "every"}')
+                    p.setdefault('lent',{})[i]=of
+        if not p.get('lent',1):p.pop('lent')
     elif c=='bare':
         for x in w[1:]:p['wears'].pop(kind_of(x),None)
     elif c=='set':
@@ -104,6 +115,14 @@ def main():
             if k not in('title','person','mood','defaults','hair','traits','notes'):stop(f'{k} cannot be set')
             p[k]=int(v) if k in('person','defaults') else [y.strip() for y in v.split(',')] if k=='hair' else v.split() if k=='traits' else v
             if k=='person':p['character']=PEOPLE[int(v)]
+    elif c=='dye':
+        # hair:2=#b8955e face:2003=#c08562. Without a color the dye is taken away. Numbers as in a saved look.
+        for x in w[1:]:
+            m=re.fullmatch(r'([a-z]+):(\d{1,4})=(#[0-9a-fA-F]{6})?',x) or stop(f'{x} is no dye')
+            d=p.setdefault('dyes',{}).setdefault(m[1],{});d.pop(m[2],None)
+            if m[3]:d[m[2]]=m[3].lower()
+        p['dyes']={k:d for k,d in p['dyes'].items() if d}
+        if not p['dyes']:p.pop('dyes')
     elif c=='adjust':
         i=w[1] if len(w)>1 else stop('Name the asset');p['adjustments']=[a for a in p['adjustments'] if a['asset']!=i];new={k:getattr(o,k) for k in('move','size','turn') if getattr(o,k)}
         if i not in {x for y in p['wears'].values() for x in y.values()}:stop(f'{p["title"]} does not wear {i}')

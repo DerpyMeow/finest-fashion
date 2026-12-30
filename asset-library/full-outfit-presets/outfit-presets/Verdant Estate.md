@@ -7,8 +7,8 @@ Worn by Rudbeckia. In the mod its id is `verdant`.
 | Asset | Name | Type | Form |
 |---|---|---|---|
 | 1-1-1 | Classic Court Figure | base model shape | every |
-| 1-2-1 | Rudbeckia's Face | face | every |
-| 1-3-21 | Golden Soft Waves | hair | first hairstyle |
+| 1-2-25 | Josephine's Face | face | every |
+| 1-3-84 | High Curly Puff | hair | first hairstyle |
 | 1-3-1 | Golden Long Curls | hair | second hairstyle |
 | 2-1-12 | Estate Garden Flower | hats | every |
 | 2-3-12 | Estate Gold Earrings | earrings | every |
@@ -36,7 +36,7 @@ Worn by Rudbeckia. In the mod its id is `verdant`.
 
 Grand skirt, first hairstyle, gloves, headwear, jewelry.
 
-The first hairstyle is called Soft waves, the second Long curls.
+The first hairstyle is called High curly puff, the second Long curls.
 
 ## Adjustments
 

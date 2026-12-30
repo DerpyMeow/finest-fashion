@@ -96,6 +96,22 @@ people
 say over
 quit
 '''
+# Saved looks of every age and with everything a look can hold. Those with ~ name what no longer exists, or never did, and become something else for both.
+SPECIAL=[A,B,'{"finest_fashion":1,"base":"teal","switches":127,"components":{"headwear":{"from":"asset","asset":"2-1-42"}}}',
+'{"finest_fashion":1,"base":"houndstoothatelier","switches":55,"figure":"1-1-4","walk":"classic","sprint":"gathered","ride":"astride","expression":"stern","components":{"skirt":{"dye":{"0":"#203a6a"}},"handbag":{"from":"asset","asset":"8-3-12"}},"bag":{"carry":"crossbody","strap":1.2,"strike":true}}',
+'{"finest_fashion":1,"base":"glacialprocession","switches":55,"components":{"umbrella":{"from":"asset","asset":"8-4-7","color":"#3a6a50"}},"parasol":{"carry":"closed"}}',
+'{"finest_fashion":1,"base":"sunsetcascade","switches":118,"figure":"1-1-3","fan_pose":2,"idle":"classic","components":{"hair":{"from":"rose","move":[0.1,0.2,0],"size":1.05,"turn":[4,0,0]},"fan":{"from":"asset","asset":"8-2-49"}},"parasol":{"hand":"left"}}',
+'{"finest_fashion":1,"name":"Of 3.0","base":"verdant","switches":55,"components":{"skirt":{"dye":{"1":"#6a2040"}}}}','{"finest_fashion":1,"base":"rose","switches":3,"armor":false,"visor":"combat","components":{"bodice":{"from":"-"},"sleeves":{"from":"teal"},"hosiery":{"from":"net"},"nails":{"from":"pearl"}}}',
+'~{"finest_fashion":1,"base":"maison","switches":55}','~{"finest_fashion":1,"base":"noSuchOutfit","switches":9999,"components":{"skirt":{"from":"nowhere","asset":"5-2-9999"},"wings":{"from":"rose"}}}']
+def tour(texts):
+    """Host and guest take turns with every look. Each has to see the other's, some gestures and two reloads of all resources in between."""
+    host=[f'camera 1','command gamerule sendCommandFeedback false','command tp Showcase 0 -60 0 0 0','put rose',f'host {DOOR}','await in 120','command tp Guest 2 -60 0 0 0','say placed','await met'];guest=['camera 1','put reverie','say in','await placed','expect rose','say met']
+    # Whoever loads all resources again says so only afterwards, or the other would have changed by then.
+    for i,t in enumerate(texts):
+        u=texts[-1-i];host+=[f'put {t}',f'say h{i}',f'await g{i} 120',f'expect {u}'];guest+=[f'await h{i} 120',f'expect {t}',*(['reload',f'expect {t}'] if i==len(texts)//3 else []),f'put {u}',f'say g{i}']
+        if i%9==4:host+=[f'gesture {1+i//9%4}'];guest+=['sleep 900']
+        if i==len(texts)//2:host+=['reload',f'expect {u}']
+    return '\n'.join(host+['say all','await gone 120','sleep 3000','expect nobody','people','state host','say free','quit',''])+'\n','\n'.join(guest+['await all 120','people','state guest','quit',''])+'\n'
 def play(work,number,name,jar,helper,plan,share,join):
     make=subprocess.Popen
     def ready(cmd,cwd,**k):
@@ -106,14 +122,16 @@ def play(work,number,name,jar,helper,plan,share,join):
     try:return showcase.start(work,number,jar.resolve(),helper,[],None)
     finally:showcase.subprocess=subprocess
 def main():
-    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('--jar',type=Path,default=root/'latest-jar/Finest-Fashion.jar');p.add_argument('--guest-jar',type=Path);p.add_argument('--shots',type=Path);p.add_argument('--logs',type=Path,help='keeps everything both games wrote here');p.add_argument('-o','--output',type=Path);o=p.parse_args();games=[]
+    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('--jar',type=Path,default=root/'latest-jar/Finest-Fashion.jar');p.add_argument('--guest-jar',type=Path);p.add_argument('--shots',type=Path);p.add_argument('--tour',nargs='?',const='',help='every preset and special looks instead of the short meeting, and the looks of this file, one in a line');p.add_argument('--logs',type=Path,help='keeps everything both games wrote here');p.add_argument('-o','--output',type=Path);o=p.parse_args();games=[]
     with tempfile.TemporaryDirectory(prefix='duet',ignore_cleanup_errors=True) as t:
-        work=Path(t);share=work/'share';share.mkdir();helper=stress.helper(work);begin=time.time();bad=False;text=[]
+        work=Path(t);share=work/'share';share.mkdir();helper=stress.helper(work);begin=time.time();bad=False;text=[];plans=HOST,GUEST;most=300
+        if o.tour is not None:
+            import json;names=json.loads((root/'asset-library/other/wardrobe-order.json').read_text(encoding='utf8'));plans=tour([*names,*SPECIAL,*(filter(None,Path(o.tour).read_text(encoding='utf8').split('\n')) if o.tour else [])]);most=1500
         try:
-            games.append(('host',*play(work,0,'Showcase',o.jar,helper,HOST,share,False)));games.append(('guest',*play(work,1,'Guest',o.guest_jar or o.jar,helper,GUEST,share,True)))
-            games[1][2].wait(300);(share/'gone').write_text('')
-            while not (share/'free').exists() and games[0][2].poll() is None and time.time()-begin<300:time.sleep(.2)
-            if (share/'free').exists():games.append(('again',*play(work,2,'Guest',o.guest_jar or o.jar,helper,AGAIN,share,True)))
+            games.append(('host',*play(work,0,'Showcase',o.jar,helper,plans[0],share,False)));games.append(('guest',*play(work,1,'Guest',o.guest_jar or o.jar,helper,plans[1],share,True)))
+            games[1][2].wait(most);(share/'gone').write_text('')
+            while not (share/'free').exists() and games[0][2].poll() is None and time.time()-begin<most:time.sleep(.2)
+            if (share/'free').exists() and o.tour is None:games.append(('again',*play(work,2,'Guest',o.guest_jar or o.jar,helper,AGAIN,share,True)))
             for g in games:g[2].wait(300)
         except subprocess.TimeoutExpired:bad=True
         finally:

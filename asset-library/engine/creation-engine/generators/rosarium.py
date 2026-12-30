@@ -64,7 +64,10 @@ def drapesheets(grand,_c={}):
     for lo,hi,L,hips,l,d,cols,rows,s in ((34,112,[(34,14.8),(46,17.9),(62,21.3),(80,21.9),(98,20.4),(112,17.8)],[(52,10.6,13),(100,10.4,8),(38,10.0,5)],.75,1.15,73,25,21),
                                        (-112,48,[(-112,18.2),(-92,21.0),(-70,21.9),(-48,20.6),(-26,17.9),(-4,15.6),(18,13.9),(36,12.7),(48,11.6)],[(-74,11.2,16),(44,9.9,12),(-104,10.4,7)],1.0,1.7,145,25,22),
                                        (-86,42,[(-86,14.2),(-70,15.1),(-46,15.7),(-20,14.4),(6,12.9),(26,11.7),(42,10.9)],[(-74,10.6,16),(38,9.7,14)],1.35,1.35,105,13,23)):
-        p,_=G.swag(lo,hi,9.62,L,hips,l,d,cols,rows,s,grand,.80,(.05,.05),.10,tuck=.75,rest=.85);p=shift(p,np.maximum(0,c.at(p,3)+c.clear(p,.18)-G.land(p,grand))*np.linspace(0,1,rows)[:,None]**.6);p=soften(p,1);p[...,1]=np.minimum(p[...,1],23.6);c.add(p);out.append(p)
+        p,_=G.swag(lo,hi,9.62,L,hips,l,d,cols,rows,s,grand,.80,(.05,.05),.10,tuck=.75,rest=.85);p=shift(p,np.maximum(0,c.at(p,3)+c.clear(p,.18)-G.land(p,grand))*np.linspace(0,1,rows)[:,None]**.6);p=soften(p,1)
+        # Smoothing lets the highest folds of the drape below come through again. They are covered once more, with the edge at the waist left where it is.
+        if out:p=shift(p,np.maximum(0,c.at(p,2)+c.clear(p,.14)-G.land(p,grand))*np.minimum(1,np.linspace(0,1,rows)/.12)[:,None])
+        p[...,1]=np.minimum(p[...,1],23.6);c.add(p);out.append(p)
     _c[grand]=out;return out
 def drapes(grand=0):
     for i,p in enumerate(drapesheets(grand)):yield from G.lined(p,'slate',base=.54 if i else .50,grand=grand,gap=.22,up=((.10,.30),))

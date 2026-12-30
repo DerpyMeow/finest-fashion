@@ -1,0 +1,69 @@
+{
+ "id": "7-2-7-2",
+ "name": "Grand Patterned Side Bow",
+ "type": "bow",
+ "place": "bow",
+ "origin": {
+  "outfit": "Nocturne Brocade",
+  "form": "grand",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "bow_grand",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.100000024,
+    "stiffness": 0.189999998,
+    "drag": 0.620000005,
+    "flex": 0.899999976,
+    "flutter": 0.400000006,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 3359,
+   "faces": 2828
+  }
+ ],
+ "cloths": [
+  {
+   "name": "satin",
+   "file": "7-2-7-2_satin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "satin", "262732", "727589"]
+   ]
+  },
+  {
+   "name": "damask",
+   "file": "7-2-7-2_damask.png",
+   "fabric": "t",
+   "colors": [
+    [0, "damask", "393940", "adadb6"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "7-2-7-2_cloths.png",
+   "fabric": "lv.u",
+   "colors": [
+    [100, "cloths_1", "1a1a20", "2c2c34"],
+    [101, "cloths_2", "18181f", "41414a"],
+    [102, "cloths_3", "202027", "575762"],
+    [103, "cloths_4", "23232a", "494955"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "7-2-7-2_trims.png",
+   "fabric": "mg..",
+   "colors": [
+    [100, "trims_1", "8c8d97", "d6d7de"],
+    [101, "trims_2", "14141a", "6d6e7e"],
+    [102, "trims_3", "252a2d", "525260"],
+    [103, "trims_4", "252a2c", "51515f"]
+   ]
+  }
+ ]
+}

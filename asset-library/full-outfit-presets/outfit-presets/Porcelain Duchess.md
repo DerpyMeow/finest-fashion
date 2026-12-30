@@ -7,8 +7,8 @@ Worn by Rudbeckia. In the mod its id is `porcelain`.
 | Asset | Name | Type | Form |
 |---|---|---|---|
 | 1-1-1 | Classic Court Figure | base model shape | every |
-| 1-2-1 | Rudbeckia's Face | face | every |
-| 1-3-1 | Golden Long Curls | hair | first hairstyle |
+| 1-2-26 | Zuri's Face | face | every |
+| 1-3-22 | Dark Rolled Curls | hair | first hairstyle |
 | 1-3-15 | Golden Blossom Updo | hair | second hairstyle |
 | 2-1-7 | Black Flower Clip | hats | every |
 | 2-3-7 | Porcelain Pearl Earrings | earrings | every |
@@ -32,7 +32,7 @@ Worn by Rudbeckia. In the mod its id is `porcelain`.
 
 Grand skirt, first hairstyle, gloves, headwear, jewelry.
 
-The first hairstyle is called Long curls, the second Blossom updo.
+The first hairstyle is called Dark rolled curls, the second Blossom updo.
 
 ## Adjustments
 

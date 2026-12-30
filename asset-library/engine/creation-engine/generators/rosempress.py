@@ -67,13 +67,32 @@ def opening(y):return np.interp(y,[9.5,11,13,16,20,23.8],[5,17,25,30,33,34])
 def under(grand=0):yield from G.under('blush',grand,.38)
 def front(grand=0):
     """Blush skirt in deep upright folds, with a scalloped edge."""
-    p,_=G.fall(-41,41,9.75,23.52,12,.40,.20,109,16,3,grand,(0,0),.06,.30,.05,rise=.5);yield from G.lined(p,'blush',base=.62,up=((.10,.4),),grand=grand);yield from stitched(p,'vine',(11,16),(3,106),.03,(.98,.04))
+    p,_=G.fall(-41,41,9.75,23.52,12,.40,.20,109,16,3,grand,(0,0),.06,.30,.05,rise=.5);r=1/(len(p)-1);ups=((r,.33),(2*r,.45));yield from tucked(p,G.lined(p,'blush',base=.62,up=ups,grand=grand),ups);yield from stitched(p,'vine',(11,16),(3,106),.03,(.98,.04))
+def tucked(p,sheets,ups,wide=7,plain=None):
+    """The lining beside an open edge. Where the cloth turns in, towards the body is not behind the cloth, so there it follows the cloth itself.
+    plain: the rows of a simple lining and the shares they lie at. Away from the edge the lining stays on that one."""
+    n=normals(p,False);k=len(p)-1;rows=[k,k]+[k*(1-w) for w,_ in ups];q=lambda a,r:a[int(r)]*(1-r%1)+a[min(int(r)+1,k)]*(r%1)
+    e=np.minimum(np.arange(p.shape[1]),np.arange(p.shape[1])[::-1]);f=ease(np.clip((wide-e)/3,0,1))[:,None]
+    for name,m in sheets:
+        v=m.vertices[:,:3].reshape(-1,p.shape[1],3);last=len(v)-len(ups)
+        if plain:
+            old,at=plain;old=old.reshape(-1,p.shape[1],3)[1:]
+            for i,(w,_) in enumerate(ups):x=np.interp(w,(0,*at),np.arange(len(old)));j=min(int(x),len(old)-2);v[last+i]=old[j]*(1-x+j)+old[j+1]*(x-j)
+        for i,r in enumerate(rows[2:]):v[last+i]=v[last+i]*(1-f)+(q(p,r)-q(n,r)*.07)*f
+        m.vertices[:,:3]=v.reshape(-1,3)
+        # The mod draws a quad as two triangles along the diagonal of its lowest corner. The lining runs from the hem upwards, so it was split the other way
+        # than the cloth and came through in twisted folds. Counted from the other side, both have the same diagonal.
+        w=p.shape[1];m.vertices=m.vertices.reshape(-1,w,8)[:,::-1].reshape(-1,8);m.faces=m.faces//w*w+w-1-m.faces%w;yield name,m
 def overskirt(grand=0):
     """Ivory over blush. It opens in front and runs out into the train in broad overlapping folds."""
     lo=lambda t:opening(9.75+13.8*t);hi=lambda t:360-opening(9.75+13.8*t)
     p,_=G.fall(lo,hi,9.75,23.48,17,.86,.70,197,18,12,grand,(0,0),.45,.60,.10,pool=.28,rise=.95)
     d=abs((np.degrees(np.arctan2(p[...,0],-p[...,2]))+180)%360-180);lie=np.linspace(0,1,18)[:,None];p=shift(p,np.maximum(0,1.05*ease(np.minimum(1,lie/.25))*(1-ease((d-50)/14))-G.land(p,grand)))
-    k=np.minimum(np.arange(197),np.arange(197)[::-1]);p=shift(p,-(.42*np.exp(-(k/1.1)**2))[None]*np.minimum(1,lie/.15));yield from G.lined(p,'satin','blush',base=.60,up=((.08,.35),(.20,.6)),grand=grand)
+    k=np.minimum(np.arange(197),np.arange(197)[::-1]);p=shift(p,-(.42*np.exp(-(k/1.1)**2))[None]*np.minimum(1,lie/.15));
+    # The hem curves outwards. A lining with two rows went straight on and came out in front beside the opening. Its rows are rows of the cloth, or the two cross in a twisted fold.
+    r=1/(len(p)-1);ups=((r,.30),(2*r,.43),(3*r,.52),(4*r,.6))
+    plain=dict(G.lined(p,'satin','blush',base=.60,up=((.08,.35),(.20,.6)),grand=grand))['blush'].vertices[:,:3],(.08,.20)
+    for name,m in G.lined(p,'satin','blush',base=.60,up=ups,grand=grand):yield from tucked(p,[(name,m)],ups,plain=plain) if name=='blush' else [(name,m)]
     yield from stitched(p,'vine',(12,18),(5,192),.035,(.80,.02))
     for e in (1,-1):
         i=np.arange(1,6) if e>0 else np.arange(195,190,-1);q=p[:,i]+normals(p,False)[:,i]*.07;q=np.stack([path(q[:,j],50) for j in range(5)]);w=unit(q[-1]-q[0]);q=np.stack([q[0]+w*(1.15*u)+unit(q[0]*[1,0,1])*(.08*sin(pi*u)) for u in np.linspace(-.12,1,5)]);yield from strip(q[:,8:],'braid',12.,reverse=e>0)

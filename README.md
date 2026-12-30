@@ -17,23 +17,23 @@ Every outfit has its own cut, its own cloth, its own jewelry and its own way of 
 | Outfit | Character | Look |
 |---|---|---|
 | **Violet Aristocrat** | Rudbeckia | Violet gown with a lace stole, pearl headdress and an optional jeweled train |
-| **Crimson Noblewoman** | Rudbeckia | Crimson gown with a fur stole, opera gloves and braided waves |
+| **Crimson Noblewoman** | Rudbeckia | Crimson gown with opera gloves and a rounded crown of dark curls, with a fur stole and braided waves to choose |
 | **Rose Princess** | Rudbeckia | Blush and ivory gown with a floral hair spray and veil |
 | **Emerald Heiress** | Penelope | Cream blouse and green cascading skirt with a dark waist ribbon and optional capelet |
-| **Celestial Duchess** | Penelope | Tiered night-sky gown with twinkling stars, a jeweled comb and pinned-up hair |
+| **Celestial Duchess** | Penelope | Tiered night-sky gown with twinkling stars, a jeweled comb and golden pinned-up hair |
 | **The Accused Duchess** | Penelope | Black pleated dress with a pinstripe waistcoat, ruffled jabot and long loose waves |
 | **The Crimson Empress** | Seraphina | Strapless crimson gown whose layered folds darken to near-black, with a sculptural headpiece, dark jewelry, opera gloves and an optional black fur stole |
 | **The Rose Couturière** | Rudbeckia | Blush couture gown with a jeweled corset, puffed taffeta sleeves, silver-embroidered drapery on one side, organza tiers on the other and a flowered straw hat |
-| **Porcelain Duchess** | Rudbeckia | Ivory brocade corset and long plain skirt, powder blue hip drapes, white flower bouquets, short black gloves and a black flower clip |
+| **Porcelain Duchess** | Rudbeckia | Ivory brocade corset and long plain skirt, powder blue hip drapes, white flower bouquets, short black gloves, dark curls pinned up and a black flower clip |
 | **Sapphire Aristocrat** | Isolde | Open navy court gown over an embroidered ivory front, elbow lace, gold trim, spiral curls and a plumed, flowered hat |
 | **Rosé Empress** | Rosalie | Ivory and blush ball gown with a heart emblem, large hip bows, pink-lined panels, a long train and a side ponytail with a bow |
 | **Porcelain Reverie** | Rudbeckia | Powder blue satin under uneven tiers of ivory lace, with trails of small flowers that follow the drapes and the train |
 | **Midnight Rosarium** | Penelope | Deep teal corset and slanting drapes over black ruffles, with wine red roses along the front and train |
 | **Nocturne Brocade** | Seraphina | High-necked black satin with silver damask panels and forearms, gathered sleeves, a bustle and a large patterned bow at one side |
-| **Verdant Estate** | Rudbeckia | Green country jacket over a ruffled ivory jabot and pleated skirt, with a laced brown corset and striped hip bows |
+| **Verdant Estate** | Rudbeckia | Green country jacket over a ruffled ivory jabot and pleated skirt, with a laced brown corset, striped hip bows and a high puff of curls |
 | **Rosewood Mourning** | Isolde | Blue-black silk with antique lace, dark roses and dusty pink sashes, and a wide bonnet lined in rose |
 | **Scarlet Regent** | Seraphina | Deep maroon velvet court gown with a woven pattern, gold lace and embroidered lilies along every hem, over striped panels, jeweled gold bands and a dark underskirt. The grand skirt ends in a long imperial train. Crimson roses trail down the skirt, a garnet bow with long tails closes the back, and a pleated ivory collar edged in gold lace stands open behind the head. With shoulders in three gold-edged tiers, a padded headdress set with garnets, pearls and black gloves |
-| **Scarlet Regent, Stately** | Seraphina | The same regalia on a taller, longer figure with a narrow waist and a high neck |
+| **Scarlet Regent, Stately** | Seraphina | The same regalia on a taller, longer figure with a narrow waist and a high neck, rounded dark curls under the crown |
 
 ### Town and promenade
 

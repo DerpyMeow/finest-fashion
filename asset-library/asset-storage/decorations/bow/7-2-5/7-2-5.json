@@ -8,7 +8,7 @@
   "form": "grand",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "hipknot_grand",
@@ -33,7 +33,7 @@
    "file": "7-2-5_velvet.png",
    "fabric": "v",
    "colors": [
-    [4, "velvet", "12434c", "3a8089"]
+    [0, "velvet", "12434c", "3a8089"]
    ]
   },
   {
@@ -41,7 +41,7 @@
    "file": "7-2-5_slate.png",
    "fabric": "s",
    "colors": [
-    [5, "slate", "49656c", "769398"]
+    [0, "slate", "49656c", "769398"]
    ]
   },
   {
@@ -49,7 +49,7 @@
    "file": "7-2-5_jet.png",
    "fabric": "s",
    "colors": [
-    [11, "jet", "1e1e26", "4a4a58"]
+    [0, "jet", "1e1e26", "4a4a58"]
    ]
   }
  ]

@@ -125,6 +125,8 @@ public final class Look {
         });
         // Scarlet Regent numbers its cloths anew since 2.4. Without this mark its dyes are those of 2.3.
         if(pieces.values().stream().anyMatch(p->!p.dye.isEmpty()&&"scarletregent".equals(p.from==null?base:p.from)))o.addProperty("cloths",SEWN);
+        // Five presets come with another face and hairstyle since 3.2. Without this mark a look means the ones before.
+        if(BEFORE.containsKey(base))o.addProperty("since",DRESSED);
         if(all.size()>0)o.add("components",all);
         return o;
     }
@@ -207,8 +209,30 @@ public final class Look {
                 if(swapped){p.unplace();p.locked=false;if(slot.equals("face"))p.dye.headMap(2000).clear();else p.dye.clear();}
                 if(!p.plain())l.pieces.put(c.getKey(),p);
             }
+            if(rest==null&&!o.has("since"))l.keep();
             return l;
         }catch(RuntimeException|StackOverflowError e){return null;}
+    }
+    private static final int DRESSED=32;
+    /** What five presets wore until 3.1, as place and the outfit that has it. */
+    private static final Map<String,Map<String,String>> BEFORE=Map.of("verdant",Map.of("face","violet","hair","a1_3_21"),"crimson",Map.of("face","violet","hair","rose"),"porcelain",Map.of("face","violet","hair","rose"),
+        "celestial",Map.of("face","emerald"),"regentstately",Map.of("face","scarletregent","hair","scarletregent","fan","scarletregent"));
+    /** Looks a player saved under a name of their own keep what they showed. A preset that is only adjusted takes the new face and hairstyle. */
+    private void keep(){
+        var old=BEFORE.get(base);if(old==null)return;boolean named=custom()||!name.equals(clean(Catalog.card(base).title(),32));
+        old.forEach((slot,from)->{
+            Piece p=pieces.get(slot);if(p!=null&&p.from!=null)return;boolean hair=slot.equals("hair");
+            // The second hairstyle is the same as before. Colors that were chosen for the first one belong to it.
+            if(hair&&(p!=null&&p.style>=0?p.style==0:!on(HAIR))||!named&&!(hair&&p!=null&&!p.dye.isEmpty()))return;
+            if(p==null)p=edit(slot);p.from=from;if(hair&&base.equals("verdant"))rename(p,"verdant",from);
+        });
+    }
+    /** Dyes go from the cloths of one file to the same cloths in another. */
+    private static void rename(Piece p,String was,String now){
+        var a=Catalog.entry(was).cloths;var b=Catalog.entry(now).cloths;var made=new TreeMap<Integer,Integer>();
+        p.dye.forEach((n,v)->{var c=a.get(n%1000);if(n>=2000||c==null){made.put(n,v);return;}
+            for(var d:b.values())if(d.name().equals(c.name())&&d.fabric()==c.fabric()){made.put(n/1000*1000+d.number(),v);return;}});
+        p.dye.clear();p.dye.putAll(made);
     }
     private static final int SEWN=24;
     /** The cloths of Scarlet Regent as they were numbered in 2.3. Its new gown sews other sheets, and its plain pieces became sources of their own. */
