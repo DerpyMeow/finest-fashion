@@ -254,7 +254,7 @@ def waistpiece():
 class Slender(R.Court):
     """A tall narrow skirt: close over the hips, long lines in front, all its fullness behind."""
     LONG=3.5
-G=Slender([[9.0,3.20,2.24,2.24],[9.7,3.32,2.32,2.44],[10.4,3.62,2.48,2.86],[11.3,3.95,2.66,3.30],[12.4,4.22,2.82,3.72],[13.8,4.46,3.00,4.16],[15.6,4.74,3.24,4.70],[17.8,5.20,3.60,5.45],[19.6,5.85,4.10,6.35],[21.2,6.85,4.80,7.50],[22.6,8.20,5.75,8.80],[23.8,9.70,6.90,10.10]],tail=(1.0,2.6),wide=(.35,.15,.4),slim=(0,0,0))
+G=Slender([[9.0,3.20,2.24,2.24],[9.7,3.32,2.32,2.44],[10.4,3.62,2.48,2.86],[11.3,3.95,2.66,3.30],[12.4,4.22,2.82,3.72],[13.8,4.34,2.94,4.08],[15.6,4.44,3.06,4.48],[17.8,4.66,3.28,5.00],[19.6,5.08,3.62,5.70],[21.2,5.95,4.25,6.80],[22.6,7.45,5.30,8.30],[23.8,9.30,6.70,9.90]],tail=(1.0,2.6),wide=(.35,.15,.4),slim=(0,0,0))
 g_=2
 def under(grand=0):
     """The closed ground under all layers. Behind it ends higher, where the train takes over."""
@@ -315,7 +315,7 @@ def ground(_c={}):
     return _c[0]
 def overskirt(grand=0):
     """The crimson velvet gown, open in front on black facings, with a woven pattern and a deep embroidered foot."""
-    p=oversheet();yield from deeper(G.lined(p,'ruby','dark',base=.52,up=((.08,.35),(.20,.7)),grand=g_),('ruby',),1.40,.50,.03);n=facing_(p);yield from woven(p,'tonal',5.0,.045,[*range(3,len(p)-4)],17);yield from hem(p,(1,-1),1.05,2.7,(4.0,6.4),.07)
+    p=oversheet();yield from deeper(G.lined(p,'ruby','dark',base=.52,up=((.08,.35),(.20,.7)),grand=g_),('ruby',),1.40,.50,.03);n=facing_(p);yield from hem(p,(1,-1),1.05,2.7,(4.0,6.4),.07)
     for s in(-1,1):
         i=(0,1,2,3) if s>0 else (-1,-2,-3,-4);t=np.stack([p[2:-1,j]+n[2:-1,j]*.07 for j in i[:3]]);yield from trim(t,'band',3.0,(0,1),np.stack([n[2:-1,j] for j in i[:3]]));yield cord_(p[:,i[0]]+n[:,i[0]]*.02,'metal',.060,5);yield cord_(p[2:,i[2]]+n[2:,i[2]]*.07,'metal',.040,4)
 def sweepsheet(side,_c={}):
@@ -384,10 +384,8 @@ def pattern(length=100.):
     if length not in _P:_P[length]=Pattern(length)
     return _P[length]
 def train(grand=1,length=100.):
-    """Seven blocks of crimson velvet, lined in black. Woven windows cover the ground, a black band and spires run round the edge, and the great device lies near the end."""
-    p=pattern(length);q,m,s,k=p.rim();rows=np.r_[np.linspace(0,p.floor,26)[:-1],np.linspace(p.floor,p.L-15,56)[:-1],p.L-15+15*sin(np.linspace(0,1,20)*pi/2)];half=len(q)//2;Q=q[:half];vm=np.maximum.accumulate(Q[:,1]);wide=np.interp(rows,vm,Q[:,0]);wide=np.where(rows>=vm[-1],.02,wide);wide[0]=1.0;u=np.linspace(-1,1,53)[None];x=wide[:,None]*u;v=np.minimum(rows,vm[-1])[:,None]+0*u;c=p.at(x,v);n=p.face(x,v);yield 'ruby',piece(c,n,np.linspace(.01,.99,53)[None],p.light(x,v));l=p.base(x,v)+p.normal(x,v)*np.where(v<p.down+6,np.maximum(p.fold(x,v)-.45,-.05),-.05)[...,None];yield 'dark',piece(l,-p.normal(x,v),np.linspace(.01,.99,53)[None],.5)
-    # The woven ground: a repeat of 5 pixels across, mirrored, as woven() does it.
-    tri=lambda z:abs((z%2)-1)*.985+.0075;i=slice(3,-6);yield 'tonal',piece(p.at(x*.90,v,.05)[i],n[i],tri(x*.90/5.2)[i],tri(v/5.2)[i])
+    """Seven blocks of crimson velvet, lined in black. The satin itself stays plain, so its folds show. A black band and spires run round the edge, and the great device lies near the end."""
+    p=pattern(length);q,m,s,k=p.rim();rows=np.r_[np.linspace(0,p.floor,26)[:-1],np.linspace(p.floor,p.L-15,56)[:-1],p.L-15+15*sin(np.linspace(0,1,20)*pi/2)];half=len(q)//2;Q=q[:half];vm=np.maximum.accumulate(Q[:,1]);wide=np.interp(rows,vm,Q[:,0]);wide=np.where(rows>=vm[-1],.02,wide);wide[0]=1.0;u=np.linspace(-1,1,53)[None];x=wide[:,None]*u;v=np.minimum(rows,vm[-1])[:,None]+0*u;c=p.at(x,v);n=p.face(x,v);yield 'ruby',piece(c,n,np.linspace(.01,.99,53)[None],p.light(x,v));l=p.base(x,v)+p.normal(x,v)*np.where(v<p.down+6,np.maximum(p.fold(x,v)-.45,-.05),-.20)[...,None];l[...,1]=np.minimum(l[...,1],23.80);yield 'dark',piece(l,-p.normal(x,v),np.linspace(.01,.99,53)[None],.5)
     def strip_(d0,d1,mat,width,lo,hi,V=(0,1),k=3,step=.95,off=.055):
         """A border along the outline, d0 to d1 pixels inside it, in whole repeats."""
         L=hi-lo;N=max(1,round(L/width));C=max(4,int(np.ceil(L/N/step)))
@@ -452,8 +450,8 @@ def sleeve(side=1):
     m=np.linspace(0,1,11);q=armat(side,np.full(11,pi/2),7.35+m*4.05,.36);yield from blade(q,(side,0,0),.24*np.interp(m,[0,.25,.6,1],[.1,1,.65,.02]))
     for f in(-1,1):q=armat(side,pi/2+f*(.10+.75*m**1.2),8.0+m*2.35-.25*sin(pi*m),.32);yield from blade(q,unit(q-[5.95*side,0,0]*np.array([1,0,1])-q*[0,1,0]),.15*np.interp(m,[0,.25,.6,1],[.1,1,.65,.02]))
 def hanging(side=1):
-    """A long panel falls from the upper arm: velvet outside, black satin within, drawn out to a point."""
-    u=np.linspace(-1,1,13)[None];k=np.linspace(0,1,23)[:,None];half=.62+.62*sin(pi*np.clip(k*1.02,0,1))**.8;end=1-.17*abs(u)**1.4;y=5.25+14.2*k*end;f=pleat(TAU*1.6*u+.9)*.16*ease(k*3);out=1.36+.75*ease(k*1.6)-.10*k;z=.55+1.05*ease(k*1.4)+half*u*(1-.72*ease((k-.55)/.45)**2)
+    """A long outer sleeve hangs from under the shoulder plates to the knee: velvet outside, black satin within, drawn out to a point. It belongs to the shoulder, so folded hands never pull it across her."""
+    u=np.linspace(-1,1,13)[None];k=np.linspace(0,1,23)[:,None];half=.80+1.15*sin(pi*np.clip(k*.92,0,1))**.8;end=1-.17*abs(u)**1.4;y=3.1+17.3*k*end;f=pleat(TAU*2.1*u+.9)*.22*ease(k*3);out=1.40+1.15*ease(k*1.5)+.35*k;z=.75+1.55*ease(k*1.3)+half*u*(1-.72*ease((k-.55)/.45)**2)
     p=np.stack(np.broadcast_arrays(side*(5.95+out-.20*u*u+f),y,z),-1);n=normals(p,False);n=n*np.sign(side*n[...,0].sum());yield lit(p,'velvet',.52+.9*f-.05*abs(u),n=n);yield lit(p-n*.07,'dark',.50+.6*f,n=-n)
     rim=np.concatenate([p[:,0],p[-1,1:-1],p[:,-1][::-1]]);yield cord_(rim,'metal',.052,5)
     for j in((0,1,2),(12,11,10)):q=np.stack([p[2:-1,i]+n[2:-1,i]*.045 for i in j]);yield from trim(q,'thorn',2.4,(.0,1.),np.stack([n[2:-1,i] for i in j]))

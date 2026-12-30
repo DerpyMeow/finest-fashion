@@ -133,7 +133,7 @@ def gson():
 def launch(jar,cl,folder,cls,*options):
     folder.mkdir(exist_ok=True)
     # The checks describe the classic path. AtelierCheck compares the other one with it.
-    java('-Xverify:all','-ea','-Dfinest_fashion.classic=true',*options,'-cp',os.pathsep.join(map(str,[jar,cl] if cl.name=='legacy' else [jar,cl.parent/'checks',*gson(),API])),('dev.rubydress.' if cl.name=='legacy' else 'dev.finestfashion.')+cls,cwd=folder)
+    java('-Xverify:all','-ea','-Dfinest_fashion.classic=true',*options,'-cp',os.pathsep.join(map(str,[jar,cl] if cl.name=='legacy' else [*([cl] if os.getenv('WARDROBE_SOURCE') else []),jar,cl.parent/'checks',*gson(),API])),('dev.rubydress.' if cl.name=='legacy' else 'dev.finestfashion.')+cls,cwd=folder)
 def together(jobs):
     """Independent checks, each in its own folder. The first failure still stops the release."""
     with ThreadPoolExecutor(4) as pool:
@@ -182,7 +182,7 @@ def compare(work,classes,empty):
 
 def checks(ids):
     """Name, class and options of every check of a release. The long ones are cut into shares that run side by side."""
-    jobs=[('WardrobeCheck','-Dprobe=true'),('LoadCheck',),('ArmCheck',),('LookCheck','-Dgame=.'),('OwnerCheck',),('RestCheck',),('TimberCheck',),('ServerCheck',),('SwayCheck',),('RuffCheck',),('RuffCheck','-Dneck=true')]
+    jobs=[('WardrobeCheck','-Dprobe=true'),('LoadCheck',),('ArmCheck',),('LookCheck','-Dgame=.'),('OwnerCheck',),('RestCheck',),('TimberCheck',),('ServerCheck',),('SwayCheck',),('TrainCheck',),('RuffCheck',),('RuffCheck','-Dneck=true')]
     jobs+=[('FigureCheck',f'-Dshare={i}','-Dof=3') for i in range(3)]
     for n in('HairCheck','GaitCheck','ArmorCheck','KneeCheck','HandbagCheck','UmbrellaCheck'):jobs+=[(n,f'-Dshare={i}','-Dof=6') for i in range(6)]
     jobs+=[('AtelierCheck',f'-Dshare={i}/4') for i in range(4)]
@@ -203,7 +203,7 @@ def main():
     for name in('validate','export'):
         p=commands.add_parser(name);p.add_argument('files',nargs='+',type=Path)
         if name=='export':p.add_argument('-o','--output',type=Path,default=BUILD/'export')
-    p=commands.add_parser('check');p.add_argument('names',nargs='*');p.add_argument('--jar',type=Path,default=BUILD/'candidate.jar')
+    p=commands.add_parser('check');p.add_argument('names',nargs='*');p.add_argument('--source',action='store_true',help='test the Java sources as they are now, with the assets of the JAR');p.add_argument('--jar',type=Path,default=BUILD/'candidate.jar')
     commands.add_parser('test')
     args=parser.parse_args()
     check_base()
@@ -223,7 +223,9 @@ def main():
             launch(demo,cl,work/'sample','WardrobeCheck')
             compare(work,cl,package(cl,work/'empty.jar',{},frozen=True))
             print('All offline checks passed.')
-        elif args.action=='check':run(args.jar.resolve(),compile_sources(work),work,args.names)
+        elif args.action=='check':
+            if args.source:os.environ['WARDROBE_SOURCE']='1'
+            run(args.jar.resolve(),compile_sources(work),work,args.names)
         else:
             foundation.check()
             import library_check;library_check.check()

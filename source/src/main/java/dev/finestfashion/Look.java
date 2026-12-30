@@ -49,6 +49,8 @@ public final class Look {
     int idle,walk,sprint,mood,ride;
     /** How the handbag is carried: a way from CARRIES, the length of its strap, the arm, and whether an empty fist strikes with it. */
     int carry,arm;float strap=1;boolean strike;
+    /** How long a ceremonial train is, as a share of the length it was cut in. */
+    float train=1;
     static final String[] CARRIES={"usual","hand","elbow","shoulder","crossbody","clutch"},ARMS={"auto","left","right"};
     /** How the umbrella is carried and in which hand, the latter from ARMS. */
     int shade,grasp;
@@ -106,6 +108,7 @@ public final class Look {
         if(idle!=0)o.addProperty("idle",IDLES[idle]);if(walk!=0)o.addProperty("walk",WALKS[walk]);if(sprint!=0)o.addProperty("sprint",SPRINTS[sprint]);
         if(ride!=0)o.addProperty("ride",RIDES[ride]);if(carriage!=null)o.addProperty("carriage",carriage);if(shape!=null)o.addProperty("figure",shape);if(mood!=0)o.addProperty("expression",MOODS[mood]);
         if(measured)o.addProperty("measured",true);if(!armor)o.addProperty("armor",false);if(visor!=0)o.addProperty("visor",VISORS[visor]);
+        if(train!=1)o.addProperty("train",round(train));
         if(carry!=0||arm!=0||strap!=1||strike){
             var b=new JsonObject();if(carry!=0)b.addProperty("carry",CARRIES[carry]);if(arm!=0)b.addProperty("arm",ARMS[arm]);if(strap!=1)b.addProperty("strap",round(strap));if(strike)b.addProperty("strike",true);o.add("bag",b);
         }
@@ -173,6 +176,7 @@ public final class Look {
             // Looks saved before 2.6 name no figure and keep the one of their outfit.
             String form=string(o,"figure","");if(Catalog.figures().containsKey(form))l.shape=form;else if(!form.isEmpty())notes.add("Unknown figure "+clean(form,24));
             l.armor=!o.has("armor")||!o.get("armor").isJsonPrimitive()||o.get("armor").getAsBoolean();l.visor=choice(o,"visor",VISORS);l.measured=yes(o,"measured");
+            if(o.has("train")&&o.get("train").isJsonPrimitive())l.train=limit(o.get("train").getAsFloat(),Train.LEAST,Train.MOST,1);
             if(o.has("bag")&&o.get("bag").isJsonObject()){var b=o.getAsJsonObject("bag");l.carry=choice(b,"carry",CARRIES);l.arm=choice(b,"arm",ARMS);l.strike=yes(b,"strike");if(b.has("strap")&&b.get("strap").isJsonPrimitive())l.strap=limit(b.get("strap").getAsFloat(),.7f,1.4f,1);}
             if(o.has("parasol")&&o.get("parasol").isJsonObject()){var u=o.getAsJsonObject("parasol");l.shade=choice(u,"carry",SHADES);l.grasp=choice(u,"hand",ARMS);}
             if(o.has("components")&&o.get("components").isJsonObject())for(var c:o.getAsJsonObject("components").entrySet()){

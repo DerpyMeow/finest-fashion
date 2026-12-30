@@ -29,7 +29,7 @@ public final class FinestFashion {
  }
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
  public static final class Setup {
-  @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){e.register(Events.open);e.register(Events.before);e.register(Events.next);}
+  @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){e.register(Events.open);e.register(Events.before);e.register(Events.next);e.register(Events.regal);}
   @SubscribeEvent public static void shaders(RegisterShadersEvent e){Weave.register(e);}
   @SubscribeEvent public static void layers(EntityRenderersEvent.AddLayers e){
    Events.active.clear();
@@ -44,7 +44,7 @@ public final class FinestFashion {
  }
  @Mod.EventBusSubscriber(modid="finest_fashion",value=Dist.CLIENT)
  public static final class Events {
-  static final KeyMapping open=new KeyMapping("key.finest_fashion.menu",InputConstants.f_166377_,"key.categories.finest_fashion"),before=new KeyMapping("key.finest_fashion.previous",InputConstants.f_166373_,"key.categories.finest_fashion"),next=new KeyMapping("key.finest_fashion.next",InputConstants.f_166372_,"key.categories.finest_fashion");
+  static final KeyMapping open=new KeyMapping("key.finest_fashion.menu",InputConstants.f_166377_,"key.categories.finest_fashion"),before=new KeyMapping("key.finest_fashion.previous",InputConstants.f_166373_,"key.categories.finest_fashion"),next=new KeyMapping("key.finest_fashion.next",InputConstants.f_166372_,"key.categories.finest_fashion"),regal=new KeyMapping("key.finest_fashion.regal",InputConstants.f_166369_,"key.categories.finest_fashion");
   static final Press toggle=new Press();
   /** The single switches of earlier versions. The salon has taken their place, and the checks still press them. */
   static final class Press{int clicks;boolean consumeClick(){if(clicks==0)return false;clicks--;return true;}}
@@ -92,6 +92,7 @@ public final class FinestFashion {
    while(open.m_90859_())if(p!=null&&client.f_91080_==null)Salon.open(null);
    while(before.m_90859_())if(p!=null)Closet.cycle(-1);
    while(next.m_90859_())if(p!=null)Closet.cycle(1);
+   while(regal.m_90859_())if(p!=null)Closet.regal();
    Closet.tick();if(!(client.f_91080_ instanceof Salon)&&Minstrel.fading())Minstrel.tick(false);
    if(p!=null&&worn){motion.tick(p);Avatar.self.actor.of(p);Avatar.self.gait.tick(Avatar.self);}
   }
@@ -264,6 +265,8 @@ public final class FinestFashion {
   final float[] weight,flow,edge,gather;
   /** Prepared by the loom on first use. */
   Loom.Cut cut;
+  /** What the net of a long train knows about it. */
+  volatile Train.Cut train;
   /** Color it is multiplied with, and whether the enchantment glint runs over it. Only armor uses these. */
   int tint=-1;boolean glint;
   private volatile BitSet inner;float[] face;
@@ -1180,7 +1183,7 @@ public final class FinestFashion {
    VertexConsumer buf=buffers.m_6299_(silk);
 
 
-   build=Wardrobe.current==null?Stature.CLASSIC:Wardrobe.current.build;
+   build=Wardrobe.current==null?Stature.CLASSIC:Wardrobe.current.build;train=Atelier.on&&gait.pose==0?Avatar.at.train.frame(partial,who.crouching):null;
    this.who=who;relax[0]=who.free[0];relax[1]=who.free[1];
    animate(who,partial,time,speed);
    // A hand with a fan, a muff or a stole does not hold the skirt as well.
@@ -1399,6 +1402,14 @@ public final class FinestFashion {
    else emit(mesh,out,light,closed?.75f:0);
   }
   private static final int PIECE=1800;private int from,to=Integer.MAX_VALUE;
+  /** The net of a long train in this frame, or null. */
+  private Train.Frame train;private int lead;
+  /** The points of the hem that hold the net are posed first, by everyone who works on the panel. Then his part is laid on the net. */
+  private void trail(float[] v,int slot,Mesh mesh,Matrix4f mat,Matrix3f nm,Matrix4f baseMat,Matrix3f baseNormal,Wardrobe.Part custom){
+   Train.Frame f=train;int a=from,b=min(to,mesh.weight.length);float[] seam=new float[Train.COLS*3],keep=temp;train=null;temp=new float[6];
+   try{for(int k=0;k<Train.COLS;k++){int i=f.cut.seam[k];from=lead=i;to=i+1;pose(v,slot,mesh,mat,nm,baseMat,baseNormal,custom);System.arraycopy(temp,0,seam,k*3,3);}}finally{temp=keep;train=f;lead=0;from=a;to=b;}
+   f.lay(v,a,b,temp,seam,baseMat,baseNormal);
+  }
   private float fx,fy,fz,fold;
   private static float hump(float a){return 1/(1+a*a*(1+a*a*.5f));}
   /**
@@ -2092,7 +2103,7 @@ public final class FinestFashion {
    float[] net=skirt&&!draped&&gait!=null&&gait.live?gait.net:null,places=net==null?null:mesh.places();float stiff=late>0?.22f:0;
    kTrail=trail;kTrain=trainLag;kMid=midTurn;kHem=hemTurn;kTop=topTurn;kLateral=lateral;kSide=sideLag;
    boolean odd=slim||block||close>0||hinge!=0||fittedCap||custom!=null&&(custom.streamer||custom.wrap)||custom==null&&slot==6&&shoulderDrop>0||slot==5&&Events.wearingGrand()||!furOn()&&mesh.gather!=null&&(grips[0]>0||grips[1]>0);
-   for(int i=from,j=i*8,t=i*6;i<to&&j<v.length;i++,j+=8,t+=6){
+   for(int i=from,j=i*8,t=(i-lead)*6;i<to&&j<v.length;i++,j+=8,t+=6){
     float x=v[j],y=v[j+1],z=v[j+2],w=mesh.weight[i];
     int id=sewn==null?-1:sewn[i];
     if(id>=0){if(legged)stone(mesh,v,i,j,id,mat,nm,baseMat,baseNormal,ground,lining);else whole(mesh,v,j,id,mat,nm,baseMat,baseNormal);temp[t]=p.x;temp[t+1]=p.y;temp[t+2]=p.z;temp[t+3]=n.x;temp[t+4]=n.y;temp[t+5]=n.z;continue;}
@@ -2128,6 +2139,7 @@ public final class FinestFashion {
     if(legged)follow(lining.get(i)?mesh.face:null,i*3,min(1,w),v[j]*16,v[j+1]*16,v[j+2]*16,v[j+5],v[j+6],v[j+7],ground,baseMat,baseNormal);
     temp[t]=p.x;temp[t+1]=p.y;temp[t+2]=p.z;temp[t+3]=n.x;temp[t+4]=n.y;temp[t+5]=n.z;
    }
+   if(train!=null&&slot==8&&baseMat!=null&&mesh.train==train.cut)trail(v,slot,mesh,mat,nm,baseMat,baseNormal,custom);
   }
   // Each star is a four-quad inlay. Pulse its tint and light floor together,
   // leaving the underlying fabric, normal lighting and shadow passes intact.

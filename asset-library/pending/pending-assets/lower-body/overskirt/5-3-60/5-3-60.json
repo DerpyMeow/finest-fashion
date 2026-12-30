@@ -17,8 +17,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 13268,
-   "faces": 11610
+   "vertices": 9794,
+   "faces": 8346
   },
   {
    "name": "train",
@@ -33,8 +33,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 26088,
-   "faces": 22432
+   "vertices": 21265,
+   "faces": 17752
   }
  ],
  "cloths": [

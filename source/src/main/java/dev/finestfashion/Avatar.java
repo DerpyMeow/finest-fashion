@@ -30,6 +30,10 @@ final class Avatar {
     Gear gear=Gear.NONE,set;private Gear forged=Gear.NONE;private int seen=-1;
     /** Where animations and real armor are kept. */
     final Gait gait=new Gait();
+    /** Her train, if she wears a long one. */
+    final Train train=new Train();
+    /** The regal walk in blocks a second, or 0. */
+    float court;
     /** Her handbag. */
     final Purse purse=new Purse();
     /** Her umbrella. */

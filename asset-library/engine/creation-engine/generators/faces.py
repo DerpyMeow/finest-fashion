@@ -73,7 +73,7 @@ NEW=dict(
 STYLES.update(NEW)
 # The vampire queen. Narrow eyes under a low lid, thin sharp brows, muted lips. veil: the lavender in which her white skin is shaded.
 STYLES['vesper']=one("Vesper's Face",'#fff9f5',dict(top=4.43,peak=.60,low=5.17,yi=5.16,yo=4.44,fold=.170,open_=.95,xi=.84,xo=3.32),dict(y=4.10,arch=.50,peak=.80,tail=.10,x0=.74,x1=3.60),(3.80,4.12),browsize=1.0,brown=('#5d2430','#2a0f18'),iris=('#2c0209','#7d0d1c','#b81f2c','#f29a68','#140105'),eye=(2.02,4.80,.60),
-    lash='#120910',warm='#694058',cheek=.05,lid='#8f78a8',lashes=1.20,crease_=1.15,mouth=('#a04a5c','#74192d','#982c42','#330a16'),smile=-.016,half=.66,lips=(1.28,1.2),nose=.88,bone=.55,shadow=('#6d3f63',.42),veil='#c6b2d2',veiled='#9a86b2')
+    lash='#120910',warm='#694058',cheek=.05,lid='#8f78a8',lashes=1.20,crease_=1.15,mouth=('#a04a5c','#74192d','#982c42','#330a16'),smile=-.016,half=.66,lips=(1.28,1.2),nose=.88,bone=.55,shadow=('#6d3f63',.42),veil='#dcc6d2',veiled='#b89fba')
 def recipes():
     return {k:dict(type='1-2',name=s['name'],pieces=PIECES,materials=dict(portrait=dict(kind='at_face',color=s['skin'],style=k),blink=dict(kind='at_blink',color=s['skin'],style=k))) for k,s in NEW.items()}
 # Colors of light on skin. On a darker complexion they are deepened with it.
@@ -104,7 +104,7 @@ def portrait(n,color,closed,S):
         layer=np.zeros((n,n));layer[box]=ink;paint(c,layer)
     if S.get('veil'):
         # White skin takes its shade in lavender: few clear shapes at the temples, under the cheekbones, below brow, nose and lip.
-        V,W=S['veil'],S['veiled'];base=mix(rgb(color),rgb(V),.20*(a/4)**5);side=.17*(1+.50*(X>0));k=np.interp(Y,[2.6,4.2,5.2,5.9,6.6,7.3,8.0],[3.62,3.58,3.46,3.02,2.72,2.46,2.00]);base=mix(base,rgb(V),side*ease((a-k)/.42+.35)*ease((Y-2.4)/1.4));base=mix(base,rgb(W),.20*ease((a-k-.30)/.6)*ease((Y-5.0)/1.4))
+        V,W=S['veil'],S['veiled'];base=mix(rgb(color),rgb(V),.12*(a/4)**5);side=.13*(1+.50*(X>0));k=np.interp(Y,[2.6,4.2,5.2,5.9,6.6,7.3,8.0],[3.62,3.58,3.46,3.02,2.72,2.46,2.00]);base=mix(base,rgb(V),side*ease((a-k)/.42+.35)*ease((Y-2.4)/1.4));base=mix(base,rgb(W),.20*ease((a-k-.30)/.6)*ease((Y-5.0)/1.4))
         for dx,dy,w,h,o in((a-1.02,Y-4.52,.42,.46,.42),(X-.02,Y-6.06,.34,.10,.34),(X,Y-6.86,.42,.10,.42),(a-2.2,Y-4.05,1.05,.20,.22)):base=mix(base,rgb(V),o*spot(dx,dy,w,h))
         base=mix(base,rgb('#ffffff'),.55*spot(X+.4,Y-3.2,1.5,.9)+.45*spot(a-2.55,Y-5.32,.55,.16)+.40*spot(X+.05,Y-7.25,.42,.22))
     # Washes, nose.

@@ -11,7 +11,7 @@ import org.joml.Vector3f;
  */
 final class Ruff {
     /** Collars, and mantles with a collar, that stand round the back of the head. */
-    static final java.util.Set<String> STANDING=java.util.Set.of("3-2-16","3-2-17","3-2-20","3-2-24","6-1-17");
+    static final java.util.Set<String> STANDING=java.util.Set.of("3-2-16","3-2-17","3-2-20","3-2-24","3-2-25","6-1-17");
     /** Capes that reach below the elbows and part from the arms in front. */
     static final java.util.Set<String> FLOWING=java.util.Set.of("6-1-18");
     /** Where the collar starts to lean and where it follows the head entirely, in pixels. */

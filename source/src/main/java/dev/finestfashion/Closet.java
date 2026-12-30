@@ -54,6 +54,10 @@ final class Closet {
                 if(m.text().isEmpty()){Avatar.others.remove(m.who());return;}
                 Look l=Look.parse(m.text(),true);if(l!=null)Avatar.others.computeIfAbsent(m.who(),k->new Avatar()).wear(l);
             }
+            case Mail.WALK->{
+                var me=Minecraft.m_91087_().f_91074_;if(me!=null&&m.who().equals(me.m_20148_())){Regal.set(trunk,m.number());Avatar.self.court=court(m.number());dirty();return;}
+                Avatar.others.computeIfAbsent(m.who(),k->new Avatar()).court=court(m.number());
+            }
             case Mail.MOVE->{var a=Avatar.others.get(m.who());if(a!=null)a.gait.play(m.number());}
             default->{}
         }
@@ -69,7 +73,19 @@ final class Closet {
 
     // ------------------------------------------------------------------ what the player does
     static Look worn(){return trunk.look(trunk.worn);}
-    private static void dress(){Avatar.self.wear(worn());}
+    private static void dress(){Avatar.self.wear(worn());Avatar.self.court=linked?court(Regal.code(trunk)):0;}
+    /** Blocks a second of the regal walk, or 0. */
+    private static float court(int code){return code<Regal.ON?0:Regal.pace(code%Regal.ON)/100f;}
+    /** Turns the regal walk on or off, or gives it another pace. Only a server with the mod can slow a player. */
+    static void regal(boolean on,int pace){
+        if(!linked)return;trunk.regal=on;trunk.pace=Regal.pace(pace);Avatar.self.court=court(Regal.code(trunk));send(Mail.REGAL,Regal.code(trunk),"");dirty();
+    }
+    /** The key. */
+    static void regal(){
+        if(!ready||trunk.worn.isEmpty())return;
+        if(!linked){Notice.show(worn(),"Regal walk","This server cannot change your pace");return;}
+        regal(!trunk.regal,trunk.pace);Notice.show(worn(),"Regal walk",trunk.regal?String.format(Locale.ROOT,"%.2f blocks a second",trunk.pace/100f):"Your usual pace");
+    }
     /** Puts on a look and remembers it, here and on the server. null takes everything off. */
     static void wear(Look l){
         if(l==null)trunk.worn="";

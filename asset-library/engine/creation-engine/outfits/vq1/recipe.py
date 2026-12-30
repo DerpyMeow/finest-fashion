@@ -29,6 +29,6 @@ A={
  '5-2':dict(pieces=[P('skirt','skirt','skirt',motion='gala',span=[9.8,23.7])],materials=['cloths','silks','trims','threads']),
  '5-3':dict(pieces=[P('overskirt','overskirt','overskirt',motion='gala',span=[9.8,23.7]),P('train','train','overskirt',motion='gala',span=[9.8,23.7])],materials=['cloths','trims','threads','device']),
  '5-4':dict(pieces=[P(k,k,'overskirt',motion='gala',span=[9.8,23.7]) for k in('hips','girdle','bustle')],materials=['cloths','trims','threads','soft']),
- '4-1':dict(pieces=arms('shoulder','shoulder')+arms('petals','petals')+arms('sleeve','sleeve')+arms('hanging','hanging'),materials=['velvet','cloths','trims','threads']),
+ '4-1':dict(pieces=arms('shoulder','shoulder')+arms('petals','petals')+arms('sleeve','sleeve')+[P('left_hanging','hanging','capelet',side=1),P('right_hanging','hanging','capelet',side=-1)],materials=['velvet','cloths','trims','threads']),
 }
 json.dump(dict(id='vesper',materials=mats,profiles=dict(falls=[.95,.17,.62,.9,.5],gala=[1.18,.205,.6,.86,.34]),assets=A),open(Path(__file__).with_name('vesper.json'),'w'),indent=1)

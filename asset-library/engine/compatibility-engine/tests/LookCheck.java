@@ -69,7 +69,7 @@ public class LookCheck extends WardrobeCheck.Scenario {
  static Look only(String base,String slot,String from){Look l=Look.preset(base);l.edit(slot).from=from;return l;}
  void draw(){
   int[] n={0};d.masked=true;
-  d.m_6494_(stack,type->(x,y,z,r,g,b,a,u,v,overlay,light,nx,ny,nz)->{assert Float.isFinite(x+y+z+u+v+nx+ny+nz)&&Math.abs(nx*nx+ny*ny+nz*nz-1)<.01&&u>=0&&u<=1&&v>=0&&v<=1:Avatar.at.look.text()+" wood "+Avatar.at.look.wood+" at "+x+" "+y+" "+z+" uv "+u+" "+v+" normal "+nx+" "+ny+" "+nz;assert Math.abs(x)<4&&y>-3&&y<4&&Math.abs(z)<5:x+" "+y+" "+z;n[0]++;},137,p,tick,p.run?1:0,.5f,tick,0,0);
+  d.m_6494_(stack,type->(x,y,z,r,g,b,a,u,v,overlay,light,nx,ny,nz)->{assert Float.isFinite(x+y+z+u+v+nx+ny+nz)&&Math.abs(nx*nx+ny*ny+nz*nz-1)<.01&&u>=0&&u<=1&&v>=0&&v<=1:Avatar.at.look.text()+" wood "+Avatar.at.look.wood+" at "+x+" "+y+" "+z+" uv "+u+" "+v+" normal "+nx+" "+ny+" "+nz;assert Math.abs(x)<4&&y>-3&&y<4&&z>-5&&z<(Train.worn(Wardrobe.current)==null?5:12):x+" "+y+" "+z;n[0]++;},137,p,tick,p.run?1:0,.5f,tick,0,0);
   d.masked=false;assert n[0]>1000;
  }
  public static void main(String[] a)throws Exception{new LookCheck().verify();}

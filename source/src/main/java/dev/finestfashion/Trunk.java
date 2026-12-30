@@ -19,6 +19,8 @@ public final class Trunk {
     final Set<String> favorites=new LinkedHashSet<>();
     /** Titles of outfits that rest and were replaced while this wardrobe was read. The player is told once. */
     final Set<String> rested=new TreeSet<>();
+    /** The regal walk: whether it is on, and its pace in hundredths of a block a second. */
+    boolean regal;int pace=Regal.USUAL;
     Trunk(){rotation.addAll(Catalog.ids());}
 
     static String key(Look l){return l.custom()?"my:"+l.id:l.base;}
@@ -40,7 +42,7 @@ public final class Trunk {
         var o=new JsonObject();o.addProperty("finest_fashion_wardrobe",VERSION);o.addProperty("worn",worn);
         var s=new JsonArray();saved.values().forEach(l->s.add(l.json()));o.add("looks",s);
         var j=new JsonArray();adjusted.values().forEach(l->j.add(l.json()));o.add("presets",j);
-        o.add("rotation",list(rotation));o.add("favorites",list(favorites));if(!rested.isEmpty())o.add("rested",list(rested));return o.toString();
+        o.add("rotation",list(rotation));o.add("favorites",list(favorites));if(regal)o.addProperty("regal",true);if(pace!=Regal.USUAL)o.addProperty("pace",pace);if(!rested.isEmpty())o.add("rested",list(rested));return o.toString();
     }
     static Trunk parse(String text){
         if(text==null||text.length()>TEXT)return null;
@@ -54,6 +56,7 @@ public final class Trunk {
                 var n=new Look.Notes();Look l=Look.parse(e.toString(),false,n);if(l!=null&&n.base==null)t.adjusted.put(l.base,l);t.rested.addAll(n.rested);}
             if(o.has("rotation"))t.lists(o.getAsJsonArray("rotation"),o.has("favorites")?o.getAsJsonArray("favorites"):new JsonArray());
             if(t.rotation.isEmpty()&&o.has("rotation")&&!o.getAsJsonArray("rotation").isEmpty())t.rotation.addAll(Catalog.ids());
+            if(o.has("regal"))t.regal=o.get("regal").getAsBoolean();if(o.has("pace"))t.pace=Regal.pace(o.get("pace").getAsInt());
             if(o.has("rested"))for(var e:o.getAsJsonArray("rested"))if(t.rested.size()<32)t.rested.add(Look.clean(e.getAsString(),40));
             String w=o.has("worn")?o.get("worn").getAsString():"";var gone=Catalog.retired(w);if(gone!=null){t.rested.add(gone.title());w=gone.heirs().get(0);}t.worn=w.isEmpty()||t.has(w)?w:"";
             return t;

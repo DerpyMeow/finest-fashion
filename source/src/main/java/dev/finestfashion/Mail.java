@@ -23,9 +23,9 @@ final class Mail {
     /** Raise it only if the form of the messages changes, because players with different numbers cannot meet. An older server leaves out pieces it does not know. */
     static final String VERSION="3";
     /** To the server. */
-    static final int WEAR=0,SAVE=1,DELETE=2,ADJUST=3,LISTS=4,GESTURE=5,START=6,FIGURE=7;
+    static final int WEAR=0,SAVE=1,DELETE=2,ADJUST=3,LISTS=4,GESTURE=5,START=6,FIGURE=7,REGAL=8;
     /** To a player. */
-    static final int TRUNK=20,WORN=21,MOVE=22;
+    static final int TRUNK=20,WORN=21,MOVE=22,WALK=23;
     static final int LONGEST=30000;
     static SimpleChannel line;
     static void open(){
@@ -62,7 +62,8 @@ final class Mail {
                 if(book.find(id)==null){var t=book.trunk(id);var n=new Look.Notes();Look l=Look.parse(m.text,true,n);if(l!=null)t.wear(l,n);book.m_77762_();}
                 send(p,id,TRUNK,0,book.trunk(id));if(!book.trunk(id).rested.isEmpty()){book.trunk(id).rested.clear();book.m_77762_();}announce(p,book.trunk(id));
                 // Now the player's side is ready for the others as well. Anything sent earlier would be lost while the world loads.
-                for(var q:p.f_8924_.m_6846_().m_11314_()){var o=book.find(q.m_20148_());if(q!=p&&o!=null&&!o.worn.isEmpty())line.send(PacketDistributor.PLAYER.with(()->p),new Down(WORN,q.m_20148_(),0,worn(o)));}
+                for(var q:p.f_8924_.m_6846_().m_11314_()){var o=book.find(q.m_20148_());if(q!=p&&o!=null&&!o.worn.isEmpty()){line.send(PacketDistributor.PLAYER.with(()->p),new Down(WORN,q.m_20148_(),0,worn(o)));line.send(PacketDistributor.PLAYER.with(()->p),new Down(WALK,q.m_20148_(),Regal.code(o),""));}}
+                regal(p,book.trunk(id),false);
             }
             case WEAR->{
                 var t=book.trunk(id);
@@ -75,6 +76,7 @@ final class Mail {
             case DELETE->{if(m.text.matches("[a-z0-9]{4,24}")){var t=book.trunk(id);t.delete(m.text);book.m_77762_();}}
             case LISTS->{if(book.trunk(id).lists(m.text))book.m_77762_();}
             case GESTURE->{if(m.number>=0&&m.number<16&&!p.m_5833_())line.send(PacketDistributor.TRACKING_ENTITY.with(()->p),new Down(MOVE,id,m.number,""));}
+            case REGAL->{var t=book.trunk(id);Regal.set(t,m.number);book.m_77762_();regal(p,t,false);}
             case FIGURE->Mannequin.edit(p,m.number,m.text);
             default->{}
         }
@@ -85,6 +87,10 @@ final class Mail {
         // Long wardrobes arrive in pieces. number counts the pieces that still follow.
         int size=60000,n=(s.length()+size-1)/size;
         for(int i=0;i<n;i++){int rest=n-1-i;String part=s.substring(i*size,Math.min(s.length(),(i+1)*size));line.send(PacketDistributor.PLAYER.with(()->p),new Down(kind,who,rest,part));}
+    }
+    /** Tells everyone how she walks, and herself too if the game ended it. */
+    static void regal(ServerPlayer p,Trunk t,boolean self){
+        for(var q:p.f_8924_.m_6846_().m_11314_())if((self||q!=p)&&here(q))line.send(PacketDistributor.PLAYER.with(()->q),new Down(WALK,p.m_20148_(),Regal.code(t),""));
     }
     private static String worn(Trunk t){Look l=t==null?null:t.look(t.worn);return l==null?"":l.text();}
     private static void announce(ServerPlayer p,Trunk t){

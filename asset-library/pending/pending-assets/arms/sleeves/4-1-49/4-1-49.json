@@ -102,7 +102,7 @@
   },
   {
    "name": "left_hanging",
-   "bone": "left",
+   "bone": "capelet",
    "see_through": false,
    "motion": {
     "mass": 1.0,
@@ -113,12 +113,12 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 1335,
+   "vertices": 1341,
    "faces": 977
   },
   {
    "name": "right_hanging",
-   "bone": "right",
+   "bone": "capelet",
    "see_through": false,
    "motion": {
     "mass": 1.0,
@@ -129,7 +129,7 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 1335,
+   "vertices": 1341,
    "faces": 977
   }
  ],

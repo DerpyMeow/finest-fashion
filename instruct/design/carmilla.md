@@ -1,0 +1,36 @@
+# Carmilla, the vampire queen
+
+A preset of her own on the `carmilla` branch, begun from Scarlet Regent, which stays as it is. Everything is in work: preset `carmilla` in `asset-library/pending/pending-outfit-presets`, thirteen assets in `pending-assets`. Nothing is approved.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Generators | `generators/vesper.py`, face style `vesper` in `generators/faces.py` |
+| Recipe and IDs | `outfits/vq1/recipe.py` writes `vesper.json`; `ids.json`; `publish.py [TYPE ...]` bakes into pending |
+| Figure | `outfits/vq1/figure.json`, with the measures `long`, `slim` and `jaw` for the head |
+| Preview without the game | `compatibility-engine/preview.py OUT.png front,quarter,back,torso,tail vesper` |
+| Regal walk | `Regal.java`, pose in `Gait.java`, key G |
+| Train | `Train.java`, check `TrainCheck` |
+
+## Shape
+
+* Tall and narrow: the skirt is a column to below the knee and only spreads near the floor, where the hem pools. A cone from hip to hem reads as a ballgown at once.
+* One great length of satin sweeps from each hip backwards to the ground. Its front edge turns over and shows a black lining woven with gold. Many small lappets looked busy.
+* Satin stays plain. A woven pattern in a darker thread looked like scratches from a few steps away.
+* Ivory, black and gold carry the structure: insert, collar lining, tabard, borders. The rest is one brilliant crimson.
+* Outer sleeves belong to the shoulder (`capelet`). On the arm bone they crossed in front of her as soon as she folded her hands.
+
+## Train
+
+* A panel that reaches more than 64 pixels behind her is a ceremonial train. Nothing else in the library comes near (31). `library_check.py` allows it only for a panel named `train`, and only backwards.
+* A net of 20 by 5 points in the world, pinned to the hem. Ground, stairs and her own skirt push it. All points of the panel are laid on it by their place in the cloth, so lining, borders and stones cannot part.
+* Cloth under her is moved aside by whole rows. Point by point it was torn round her when she landed or stood up on it.
+* The lining needs a fifth of a pixel below the satin on the floor, or it shows through between two rows.
+* Length 75 to 120 %, in the salon under Movement and saved with the look. `Taste.quality` sets the passes, liveliness how much it swings.
+
+## Regal walk
+
+* 0.20 to 2.00 blocks a second, 0.68 at first. The server keeps switch and pace in the wardrobe and slows her with one modifier under its own UUID. Only that one is removed.
+* A sprint ends it. Flying, gliding, swimming and riding pause it. A server without the mod cannot do it and says so.
+* No sliding: a whole cycle of steps covers exactly what the feet reach forwards and back (`REACH`, `BACK`), and both grow with the pace.

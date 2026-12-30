@@ -511,14 +511,14 @@
      "id": "left_hanging",
      "kind": "vesper",
      "part": "hanging",
-     "bone": "left",
+     "bone": "capelet",
      "side": 1
     },
     {
      "id": "right_hanging",
      "kind": "vesper",
      "part": "hanging",
-     "bone": "right",
+     "bone": "capelet",
      "side": -1
     }
    ],

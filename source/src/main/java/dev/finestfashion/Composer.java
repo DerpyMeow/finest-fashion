@@ -52,7 +52,7 @@ final class Composer {
     /** Looks that could not be made. They are told once and not tried again and again, and whoever wants one keeps what she wears. */
     private static final Set<String> failed=ConcurrentHashMap.newKeySet();
     /** The parts of a look that decide its cut and color. Names and poses do not. */
-    static String key(Look l){Look k=l.copy();k.id="";k.name="";k.idle=k.walk=k.sprint=k.visor=k.pose=k.ride=0;k.carriage=null;k.armor=true;k.carry=k.arm=0;k.strap=1;k.strike=false;k.shade=k.grasp=0;k.state&=~Look.FAN;return l.wood==0?k.text():l.wood==2?"bare":l.wood==3?"bag"+k.text():"wood"+k.text();}
+    static String key(Look l){Look k=l.copy();k.id="";k.name="";k.idle=k.walk=k.sprint=k.visor=k.pose=k.ride=0;k.carriage=null;k.armor=true;k.carry=k.arm=0;k.strap=k.train=1;k.strike=false;k.shade=k.grasp=0;k.state&=~Look.FAN;return l.wood==0?k.text():l.wood==2?"bare":l.wood==3?"bag"+k.text():"wood"+k.text();}
 
     /** The finished clothes, or null while they are being made. Presets come from here as well, because reading one takes a moment. */
     static Made get(Look look,boolean wait){return get(look,Gear.NONE,wait);}

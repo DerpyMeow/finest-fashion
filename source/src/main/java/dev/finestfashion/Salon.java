@@ -864,13 +864,18 @@ final class Salon extends Screen {
     private double movement(float x,float y,float w){
         heading("Standing",x,y,w);y+=34;y+=chips("idle",new String[]{"Composed, hands folded","Classic"},i->l().idle==i,i->{change("",()->l().idle=i);act(Figure.IDLE);},x,y,w);
         heading("Walking",x,y,w);y+=34;y+=chips("walk",new String[]{"Graceful","Slow and stately","Classic"},i->l().walk==WALK[i],i->{change("",()->l().walk=WALK[i]);act(Figure.WALK);},x,y,w);
+        if(!now.guest.figure()){heading("Regal walk",x,y,w);y+=34;boolean able=Closet.linked;
+            if(toggle("regal","Walk in procession",Closet.trunk.regal,x,y,w,able))Closet.regal(!Closet.trunk.regal,Closet.trunk.pace);if(!able&&over(x,y,w,38))tip="Only a world or server with this mod can change your pace.";y+=46;
+            float c=slider("pace","Pace",String.format(Locale.ROOT,"%.2f blocks a second",Closet.trunk.pace/100f),(Closet.trunk.pace-Regal.LEAST)/(float)(Regal.MOST-Regal.LEAST),x,y,w);if(c==c&&able)Closet.regal(Closet.trunk.regal,Math.round(Regal.LEAST+c*(Regal.MOST-Regal.LEAST)));y+=60;}
+        var cut=figure==null?null:Train.worn(figure.avatar.outfit());
+        if(cut!=null){heading("Train",x,y,w);y+=34;float c=slider("train","Length of the train",String.format(Locale.ROOT,"%.1f blocks",(cut.step*(Train.ROWS-1)*l().train+Train.FROM)*.9375f/16*figure.avatar.outfit().build.tall),(l().train-Train.LEAST)/(Train.MOST-Train.LEAST),x,y,w);if(c==c)change("train",()->{float to=Train.LEAST+c*(Train.MOST-Train.LEAST);l().train=Math.abs(to-1)<.012f?1:to;});y+=60;}
         heading("Sprinting",x,y,w);y+=34;y+=chips("sprint",new String[]{"Runway run","Gathered skirts"},i->l().sprint==i,i->{change("",()->l().sprint=i);act(Figure.RUN);},x,y,w);
         heading("Riding",x,y,w);y+=34;y+=chips("ride",new String[]{"Sidesaddle","Astride"},i->l().ride==i,i->change("",()->l().ride=i),x,y,w);
         heading("Moves like",x,y,w);y+=34;{var ids=Catalog.ids();int at=ids.indexOf(l().moves());
             if(button("carriageback","<",null,x,y,44,40,false,true,"The outfit before"))carriage(ids.get(Math.floorMod(at-1,ids.size())));
             b.center(Catalog.card(l().moves()).title(),x+w/2,y+26,18,PLAIN,INK);
             if(button("carriagenext",">",null,x+w-44,y,44,40,false,true,"The next outfit"))carriage(ids.get(Math.floorMod(at+1,ids.size())));y+=52;}
-        for(String s:b.wrap("How fast you move never changes. The buttons below the stage show each movement.",w,16.5f,ITALIC)){y+=20;b.text(s,x+2,y,16.5f,ITALIC,SOFT);}y+=20;
+        for(String s:b.wrap("How fast you move only changes in the regal walk. Sprinting ends it. The buttons below the stage show each movement.",w,16.5f,ITALIC)){y+=20;b.text(s,x+2,y,16.5f,ITALIC,SOFT);}y+=20;
         if(now.guest.figure())return words("A mannequin keeps the pose from its own page. These movements belong to the look and show when somebody wears it.",x,y-12,w)+10;
         heading("Greeting",x,y,w);y+=34;if(button("curtsy2","Curtsy to the players around you","curtsy",x,y,w,42,false,!now.guest.figure(),"Everyone near you sees it. You must be dressed and stand still."))Closet.gesture(Gait.SALUTE);return y+54;
     }
