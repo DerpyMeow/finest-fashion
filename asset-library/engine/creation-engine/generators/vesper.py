@@ -73,29 +73,28 @@ def textile(kind,color='#c39a49',res=504,deep='#64471a',lit='#ebcf87',accent='#1
     raise ValueError('Unknown cloth '+kind)
 
 # ---------------------------------------------------------------- hair
-WING=np.array([[2.55,-7.45,-2.70],[4.55,-7.85,-1.75],[6.45,-7.85,-.45],[8.10,-7.60,1.05],[9.35,-7.20,2.70],[10.05,-6.75,4.35]])
+WING=np.array([[2.35,-8.10,-2.35],[4.20,-8.85,-1.55],[6.05,-9.10,-.35],[7.75,-9.00,1.05],[9.05,-8.70,2.65],[9.80,-8.35,4.25]])
 def wing_(t,b,off=0.,s=1):
     """A place on one of the two level wings of hair. t: from the brow to the tip, b: round it, 0 is outwards, a quarter is up."""
     c=path(WING,121);u=np.linspace(0,1,121);tan=unit(np.gradient(c,axis=0));o=unit(np.stack([.35+0*c[:,0],0*c[:,0],-1+0*c[:,0]],1));o=unit(o-tan*(o*tan).sum(-1,keepdims=True));e=np.cross(tan,o);e=e*np.sign(-e[:,1:2]);t,b,off=np.broadcast_arrays(np.asarray(t,float),np.asarray(b,float),np.asarray(off,float));I=lambda q:np.stack([np.interp(t,u,q[:,i]) for i in range(3)],-1)
-    r=np.interp(t,[0,.12,.28,.46,.66,.84,1],[.95,1.42,1.66,1.60,1.32,1.00,.72]);p=I(c)+I(o)*((r*.92+off)*cos(b))[...,None]+I(e)*((r*.98+off)*sin(b))[...,None];n=I(o)*cos(b)[...,None]+I(e)*sin(b)[...,None];return p*[s,1,1],n*[s,1,1]
+    r=np.interp(t,[0,.12,.28,.46,.66,.84,1],[1.05,1.55,1.72,1.62,1.36,1.06,.80]);p=I(c)+I(o)*((r*.92+off)*cos(b))[...,None]+I(e)*((r*.98+off)*sin(b))[...,None];n=I(o)*cos(b)[...,None]+I(e)*sin(b)[...,None];return p*[s,1,1],n*[s,1,1]
 # Where the hair of one wing leaves the head: a closed line from the parting over the brow, the temple and the ear to the crown. First its angle round the wing.
 ROOT=np.array([[-25,.06,-5.66,-4.35],[-44,1.30,-5.98,-4.25],[-62,2.75,-5.72,-3.9],[-84,4.05,-4.88,-2.7],[-112,4.42,-5.05,-.2],[-142,4.38,-6.00,2.2],[-172,3.90,-7.40,3.3],[-206,2.70,-8.75,2.9],[-240,1.10,-9.25,2.0],[-270,.06,-9.30,.6],[-300,.06,-9.15,-1.6],[-325,.06,-8.30,-3.6],[-352,.06,-7.00,-4.25],[-385,.06,-5.66,-4.35]],float)
-def sculpted(s,flutes=13,per=9,off=0.):
-    """The hair of one side as one carved form: it is drawn from the parting and the temple into the wing, and its broad flutes run without a break from the skin to the gold at the end."""
-    cols=flutes*per+1;b=np.radians(np.linspace(-25,-385,cols));ring=np.stack([np.interp(-np.degrees(b),-ROOT[:,0],ROOT[:,i]) for i in(1,2,3)],1);loop=np.vstack([ring[-9:-1],ring,ring[1:9]]);soft=sum(np.roll(loop,k,0) for k in(-3,-2,-1,0,1,2,3))/7;ring=soft[8:-8];rows=[]
+def sculpted(s,flutes=26,per=6,off=0.):
+    """The hair of one side as one carved form: it is drawn from the parting and the temple into the wing, and its fine strands run without a break from the skin to the gold at the end."""
+    cols=flutes*per+1;b=np.radians(np.linspace(-25,-385,cols));ring=np.stack([np.interp(-np.degrees(b),-ROOT[:,0],ROOT[:,i]) for i in(1,2,3)],1);loop=np.vstack([ring[-9:-1],ring,ring[1:9]]);soft=sum(np.roll(loop,k,0) for k in(-3,-2,-1,0,1,2,3))/7;ring=soft[8:-8];ring[:,0]-=.32*ease((.9-ring[:,0])/.9);rows=[]
     first=wing_(.13,b,0)[0]
     for g in np.linspace(0,1,13)[:-1]:
-        flat=ring*(1-g)+first*g;w=ease(g)**1.6;rows.append(onhead(flat,.02+.55*g**1.3)*(1-w)+flat*w)
+        flat=ring*(1-g)+first*g;w=ease(g)**1.6;rows.append(onhead(flat,(.02+.55*g**1.3+.95*ease((-7.6-flat[:,1])/1.5)*(1-.5*g))[:,None])*(1-w)+flat*w)
     for t in np.linspace(.13,.99,24):rows.append(wing_(t,b,0)[0])
     p=np.array(rows);p[:,-1]=p[:,0];n=normals(p,True);k=np.linspace(0,1,len(p))[:,None];n=n*np.sign((n[14:]*(p[14:]-p[14:].mean(1,keepdims=True))).sum())
     # A flute is round on its back and meets its neighbour in a sharp groove. All of them wind a little on their way.
-    q=np.linspace(0,flutes,cols)[None];h=abs(sin(pi*q))**.62;amp=np.interp(k,[0,.10,.35,.70,1],[.10,.26,.40,.32,.16]);p=p+n*(amp*(h-.35)+off)[...,None];m=normals(p,True);m=m*np.sign((m*n).sum());side=np.array([s,1.,1.]);p=p*side;m=m*side
-    v=np.stack([T.gloss(p[:,i],m[:,i],'head') for i in range(cols)],1);v=np.clip(v+.20*(1-h),.02,.98);u=np.where((q%1==0)&(q>0),1.,q%1);u=.08+.84*abs((q%2)-1);return piece(p,m,np.broadcast_to(u,v.shape),v)
+    q=np.linspace(0,flutes,cols)[None];h=abs(sin(pi*q))**.62*(.62+.38*abs(sin(pi*q/3.25+.6)));amp=np.interp(k,[0,.10,.35,.70,1],[.05,.10,.15,.13,.08]);p=p+n*(amp*(h-.35)+off)[...,None];m=normals(p,True);m=m*np.sign((m*n).sum());side=np.array([s,1.,1.]);p=p*side;m=m*side
+    v=np.stack([T.gloss(p[:,i],m[:,i],'head') for i in range(cols)],1);v=np.clip(v+.11*(1-h),.02,.98);u=np.where((q%1==0)&(q>0),1.,q%1);u=.08+.84*abs((q%2)-1);return piece(p,m,np.broadcast_to(u,v.shape),v)
 def crown():
     """Crimson hair combed back from the brow in two carved forms that turn outwards into level wings and run back beside the head."""
     yield T.cap(1,-.06,0,brow=.2)
     for s in(-1,1):yield T.tone(sculpted(s),0)
-    yield T.hug([[0,-5.62,-4.3],[0,-6.9,-4.3],[0,-8.4,-3.9],[0,-9.2,-1.8],[0,-9.2,.6]],.30,1,.10,26,shape=T.LEAF,flat=.45,start=.12)
     for i,x in enumerate((-2.5,-1.5,-.5,.5,1.5,2.5)):yield T.hug([[x*1.05,-9.2,.2],[x*1.05,-9.25,1.6],[x*.95,-8.5,3.3],[x*.62,-6.4,4.4],[x*.35,-4.7,4.6]],.98,i%2,.26-.06*(i%2),30,start=-.05,sink=.35)
     for s in(-1,1):
         for i,(a,y,w) in enumerate(((122,-2.6,.92),(142,-1.2,.86))):
@@ -187,7 +186,7 @@ def earrings():
 # ---------------------------------------------------------------- bodice
 def neckline(turn):
     """Wide off the shoulders. In front it rises over the breast on both sides and dips between them."""
-    a=TAU*np.asarray(turn);f=cos(a)>0;return 2.92+.98*bell(sin(a),.20)*f-.26*bell(abs(sin(a))-.52,.24)*f-.10*bell(abs(sin(a))-1,.25)-1.25*ease((.1-cos(a))/1.1)
+    a=TAU*np.asarray(turn);f=cos(a)>0;return 2.92+.98*bell(sin(a),.20)*f-.26*bell(abs(sin(a))-.52,.24)*f-.10*bell(abs(sin(a))-1,.25)-1.80*ease((.1-cos(a))/1.1)
 def onbod(turn,y,off):
     """The torso. Below the waist a long point lies on the skirt."""
     turn,y,off=np.broadcast_arrays(np.asarray(turn,float),np.asarray(y,float),np.asarray(off,float));p=torso(turn.ravel(),np.minimum(y,9.9).ravel(),(off+.30*np.clip((y-9.2)/.8,0,1)).ravel()).reshape(turn.shape+(3,));low=np.maximum(0,y-9.9);p[...,1]+=low;p[...,2]-=.30*low;return p
@@ -203,12 +202,12 @@ def bodice():
     """A cuirass of crimson satin. Black panels let into its sides make the waist slender, ribs of gold lie on its seams like the frame of a vault, and a heavy gold edge carries the neckline."""
     yield from deeper(corset(neckline,'ruby',1.75,shaded=panels(.56,((.030,.012),(.098,.040),(.300,.340),(.385,.440)),.24,.24)),('ruby',),1.25,.52,.03);t=np.linspace(0,1,97);yield 'metal',uv(tube(onbod(t,neckline(t)-.02,.20),.135,8),None,(.40,.98))
     for s in(-1,1):
-        y=np.linspace(0,1,27)[:,None];k=np.linspace(0,1,9)[None];a0=np.interp(y,[0,.35,.7,1],[.175,.150,.105,.062]);a1=np.interp(y,[0,.35,.7,1],[.268,.246,.232,.150]);a=a0+(a1-a0)*k;Y=neckline(a)+.05+(np.interp(k,[0,1],[10.7,9.8])-neckline(a)-.05)*y;p=onbod(s*a,Y,.165);yield lit(p,'dark',.50+.22*cos(pi*(k-.35)))
+        y=np.linspace(0,1,27)[:,None];k=np.linspace(0,1,9)[None];a0=np.interp(y,[0,.35,.7,1],[.175,.150,.105,.062]);a1=np.interp(y,[0,.35,.7,1],[.268,.246,.232,.150]);a=a0+(a1-a0)*k;Y=neckline(a)+.05+(np.interp(k,[0,1],[10.7,9.8])-neckline(a)-.05)*y;p=onbod(s*a,Y,.23);yield lit(p,'dark',.50+.22*cos(pi*(k-.35)))
         for j,r in((0,.085),(-1,.060)):yield cord_(p[:,j]+unit(p[:,j]*[1,0,1])*.03,'metal',r,6)
         # The frame: ribs that spring from the point, part over the waist and end in blades at the neckline.
         for i in(0,1):
             z=np.linspace(0,1,25);t=s*seam(i,neckline(seam(i,2.7))+.0+(11.2-neckline(seam(i,2.7)))*z);h=neckline(seam(i,2.7))+(11.2-neckline(seam(i,2.7)))*z;yield 'metal',uv(tube(onbod(t,h,.185),np.interp(z,[0,.12,.6,1],[.10,.085,.060,.040]),6),None,(.45,.95))
-        for y0,y1,w in((4.3,6.4,.21),(5.9,7.9,.18),(7.4,9.2,.15)):g=np.linspace(0,1,13);h=y0+(y1-y0)*g**1.3;b0=np.interp((h-2.6)/8,[0,.35,.7,1],[.175,.150,.105,.062]);b=np.interp((h-2.6)/8,[0,.35,.7,1],[.268,.246,.232,.150]);q=onbod(s*(b+(b0-b)*g),h,.215);yield from blade(q,outwards(np.stack([q,q+[0,.1,0]]))[0],w*np.interp(g,[0,.2,.6,1],[.25,1,.7,.05]))
+        for y0,y1,w in((4.3,6.4,.21),(5.9,7.9,.18),(7.4,9.2,.15)):g=np.linspace(0,1,13);h=y0+(y1-y0)*g**1.3;b0=np.interp((h-2.6)/8,[0,.35,.7,1],[.175,.150,.105,.062]);b=np.interp((h-2.6)/8,[0,.35,.7,1],[.268,.246,.232,.150]);q=onbod(s*(b+(b0-b)*g),h,.275);yield from blade(q,outwards(np.stack([q,q+[0,.1,0]]))[0],w*np.interp(g,[0,.2,.6,1],[.25,1,.7,.05]))
 def closing():
     """No lacing: a spine of gold runs down her back, blade over blade, each a little smaller."""
     for i,h in enumerate(np.linspace(2.9,8.6,7)):
@@ -293,10 +292,10 @@ def turned(side,_c={}):
         rows[0]=e;_c[side]=np.array(rows).transpose(1,0,2)
     return _c[side]
 def hips(grand=0):
-    """The great sweeps of crimson satin over both hips, turned back in front to show a lining of antique gold."""
+    """The great sweeps of crimson satin over both hips, turned back in front to show a deeper crimson."""
     for s in(-1,1):
-        p=sweepsheet(s);yield from deeper(G.lined(p,'ruby','gold',base=.54,up=((.10,.30),),gap=.12,grand=g_),('ruby',),1.55,.50,.0);yield cord_(p[-1]+facing_(p)[-1]*.02,'metal',.075,6)
-        q=turned(s);m=outwards(q);yield lit(q,'gold',.40+.34*sin(pi*np.linspace(0,1,9))[None],n=m);yield cord_(q[:,-1]+m[:,-1]*.02,'metal',.075,6);yield cord_(q[:,0]+m[:,0]*.02,'metal',.055,5);yield cord_(q[-1],'metal',.055,5)
+        p=sweepsheet(s);yield from deeper(G.lined(p,'ruby','wine',base=.54,up=((.10,.30),),gap=.12,grand=g_),('ruby',),1.55,.50,.0);yield cord_(p[-1]+facing_(p)[-1]*.02,'metal',.075,6)
+        q=turned(s);m=outwards(q);yield lit(q,'wine',.34+.30*sin(pi*np.linspace(0,1,9))[None],n=m);yield cord_(q[:,-1]+m[:,-1]*.02,'metal',.075,6);yield cord_(q[:,0]+m[:,0]*.02,'metal',.055,5);yield cord_(q[-1],'metal',.055,5)
 PANELS=((30,),(-30,),(66,),(-66,),(102,),(-102,))
 def girdle(grand=0):
     """A plain double bar of gold on the seam that carries the gown behind."""
@@ -362,19 +361,19 @@ def bustle(grand=0):
     """The satin caught up behind under a great clasp of gold blades."""
     for i,p in enumerate(bustlesheets()):
         yield from G.lined(p,'ruby','dark',base=.55,grand=g_,gap=.2,up=((.10,.30),));n=facing_(p);yield cord_(p[-1]+n[-1]*.02,'metal',.080,6)
-    c=Cover(G,g_).add(*bustlesheets());q,e,d,o=c.on(180,10.9,.30,3);o=unit(o*[1,0,1]+[0,-.1,0]);d=np.array([0,1.,0]);d=unit(d-o*(d@o));e=np.cross(d,o);yield from jewel(q,o,.42,'metal','stone',(1,1.4));k=np.linspace(0,1,9)
+    c=Cover(G,g_).add(*bustlesheets());q,e,d,o=c.on(180,10.9,.42,3);o=unit(o*[1,0,1]+[0,-.1,0]);d=np.array([0,1.,0]);d=unit(d-o*(d@o));e=np.cross(d,o);yield from jewel(q,o,.42,'metal','stone',(1,1.4));k=np.linspace(0,1,9)
     for s in(-1,1):
-        for a,l,z in((-.15,2.5,.36),(.30,2.0,.30),(-.55,1.7,.28),(.85,1.35,.22)):yield from blade(q-o*.05+(e*s*cos(a)+d*sin(a))*(.30+l*k)[:,None]+o*(.10*sin(pi*k)-.13*(l*k)**1.6*.6)[:,None]-d*(.10*l*k**2)[:,None],o,z*np.interp(k,[0,.28,.65,1],[.35,1,.7,.03]))
+        for a,l,z in((-.15,2.5,.36),(.30,2.0,.30),(-.55,1.7,.28),(.85,1.35,.22)):yield from blade(q+o*.16+(e*s*cos(a)+d*sin(a))*(.30+l*k)[:,None]+o*(.10*sin(pi*k)-.05*(l*k)**1.6*.6)[:,None]-d*(.10*l*k**2)[:,None],o,z*np.interp(k,[0,.28,.65,1],[.35,1,.7,.03]))
     yield from blade(q+d*(.45+2.3*k)[:,None]+o*(.06*sin(pi*k))[:,None],o,.30*np.interp(k,[0,.28,.65,1],[.35,1,.7,.03]))
 
 # ---------------------------------------------------------------- arms
 #        reach out, reach to front and back, root radius, root height, rise of the point, fall in front and behind, dome
-PLATES=((7.35,3.70,.95,-.25,1.55,1.75,.95),(6.45,3.55,1.35,1.35,.55,1.95,.90),(5.15,3.10,1.55,2.90,-.35,1.95,.75))
+PLATES=((7.35,3.70,.95,.10,1.90,1.75,.80),(6.45,3.55,1.35,1.35,.55,1.95,.90),(5.15,3.10,1.55,2.90,-.35,1.95,.75))
 def platesheet(side,j,cols=41,rows=15,under=0.):
     """One plate of the shoulder: a smooth shell that leaves the neck, rounds over the arm and runs out to one long point, a little behind the arm."""
     X,Z,r0,y0,lift,fall,dome=PLATES[j];u=np.linspace(-1,1,cols)[None];k=np.linspace(0,1,rows)[:,None];a=u*1.56-.0;S=np.clip(1-abs(u+.16)/1.05,0,1);point=S**2.6
     Rr=np.hypot(X*cos(a)*(.70+.30*point),Z*sin(a));r=r0+(Rr-r0)*k;y=y0-dome*sin(pi*np.clip(k**.85,0,1))*(.45+.55*cos(a)**2)+fall*k**1.6*abs(sin(a))**1.5+(1.15*(1-point)-lift*point)*k**2.2*cos(a)**2
-    p=np.stack(np.broadcast_arrays(side*(5.95+r*cos(a)),y+under*sin(pi*k**.7)**.6*(.55+.45*k),-r*sin(a)),-1);n=normals(p,False);n=n*np.sign((n*(p-[side*6.4,6.2,0])).sum());return p,n,point
+    p=np.stack(np.broadcast_arrays(side*(5.95+(.40 if j==0 else 0)+r*cos(a)),y+under*sin(pi*k**.7)**.6*(.55+.45*k),-r*sin(a)),-1);n=normals(p,False);n=n*np.sign((n*(p-[side*6.4,6.2,0])).sum());return p,n,point
 def shoulder(side=1):
     for name,m in capped(side,'velvet',.12,.52):v=m.vertices;d=np.clip((5.2-v[:,0]*side)/1.9,0,1);v[:,0]+=side*.85*d;v[:,1]+=.95*d*(v[:,1]<2);yield name,m
 def petals(side=1):
@@ -403,10 +402,10 @@ def mantlesheet(side,cols=57,rows=31):
     q=u+.035*sin(TAU*(k*.55+u))*k+.012*sin(TAU*(1.7*k+3*u));fold=.62*np.maximum(0,cos(TAU*3.4*q+.4))**1.15+.38*np.maximum(0,cos(TAU*5.9*q+1.9+.8*k))**1.4-.30;amp=.16+1.20*ease(k*1.1)*(.75+.25*sin(TAU*q*1.3+1));edge=ease(np.minimum(1,np.minimum(u,1-u)/.05));o=fold*amp*(.35+.65*edge)
     p=np.stack(np.broadcast_arrays(side*(rx+o)*abs(sin(a))**.85*np.sign(sin(a)),y,-(rz+o)*cos(a)),-1)
     # It lies outside the gown everywhere below the waist.
-    c=ground().__class__(G,g_).add(basesheet(),oversheet(),sweepsheet(1),sweepsheet(-1),turned(1),turned(-1));p=shift(p,np.maximum(0,c.at(p,3)+.40+.25*np.maximum(fold,-.2)-G.land(p,g_))*ease((y-9.5)/3));return p,fold
+    c=ground().__class__(G,g_).add(basesheet(),oversheet(),sweepsheet(1),sweepsheet(-1),turned(1),turned(-1));p=shift(p,np.maximum(0,c.at(p,3)+.85+.25*np.maximum(fold,-.2)-G.land(p,g_))*ease((y-9.)/3));return p,fold
 def hanging(side=1):
-    """The mantle: crimson satin outside, antique gold within, edged with one line of gold."""
-    p,f=mantlesheet(side);n=normals(p,False);n=n*np.sign((n*(p*[1,0,1])).sum());k=np.linspace(0,1,len(p))[:,None];yield lit(p,'ruby',np.clip(.46+.62*f-.04*k,.05,.95),n=n);yield lit(p-n*.10,'gold',np.clip(.44-.35*f,.05,.9),n=-n);rim=np.concatenate([p[:,0],p[-1,1:-1],p[:,-1][::-1]]);yield cord_(rim,'metal',.085,6)
+    """The mantle: crimson satin outside, black within so the waist stands clear against it, edged with one line of gold."""
+    p,f=mantlesheet(side);n=normals(p,False);n=n*np.sign((n*(p*[1,0,1])).sum());k=np.linspace(0,1,len(p))[:,None];yield lit(p,'ruby',np.clip(.46+.62*f-.04*k,.05,.95),n=n);yield lit(p-n*.10,'dark',np.clip(.44-.35*f,.05,.9),n=-n);rim=np.concatenate([p[:,0],p[-1,1:-1],p[:,-1][::-1]]);yield cord_(rim,'metal',.085,6)
 
 parts=dict(skin=R.bare_skin,crown=crown,coil=knot_,falls=falls,ears=ears,headdress=headdress,collar=collar,necklace=necklace,earrings=earrings,bodice=bodice,closing=closing,insert=insert,waist=waistpiece,shoulder=shoulder,petals=petals,sleeve=sleeve,hanging=hanging,under=under,skirt=skirt,overskirt=overskirt,hips=hips,girdle=girdle,train=train,bustle=bustle)
 TABLE=dict(ruby=('cloths',0),dark=('cloths',1),wine=('cloths',2),gold=('cloths',3),metal=('trims',0),stone=('trims',1),pearl=('trims',2),ivory=('silks',0),lining=('silks',1),crimson=('silks',2),garnet=('silks',3),thorn=('threads',0),crest=('threads',1),band=('threads',2),tonal=('threads',3),pale=('soft',0),goldwork=('soft',1),bronze=('trims',3))

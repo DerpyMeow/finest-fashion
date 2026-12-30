@@ -6,16 +6,18 @@ import java.util.*;
 /**
  * The long train of every outfit that has one, through standing, walking, turning on the spot, running, backing up, floating and sitting. The cloth
  * keeps its length and width, stays on the ground, never enters the skirt, comes to rest, and no drawn point jumps between two frames.
+ * Every length starts anew, so shares of them (share, of) can run side by side.
  */
 public class TrainCheck extends GaitCheck {
  static final String[] WAYS={"rest","regal","walk","turn","about","run","back","rise","sit","rest"};
  double[] net(){try{var f=Train.class.getDeclaredField("now");f.setAccessible(true);return (double[])f.get(Avatar.self.train);}catch(ReflectiveOperationException e){throw new AssertionError(e);}}
  @Override void verify(){
   com.mojang.blaze3d.vertex.PoseStack.real=true;Atelier.on=true;Setup.layers(new EntityRenderersEvent.AddLayers());d=Events.active.get(EntityRenderersEvent.AddLayers.current);step();
-  int outfits=0;var bad=new ArrayList<String>();
+  int outfits=0,turn=0;var bad=new ArrayList<String>();
   for(String id:Catalog.ids()){
    Look l=Look.preset(id);Avatar.self.look=l;Avatar.self.shown=null;Avatar.self.change(true);var cut=Train.worn(Wardrobe.current);if(cut==null)continue;outfits++;
    for(float size:Boolean.getBoolean("tell")?new float[]{1}:new float[]{1,Train.LEAST,Train.MOST}){
+    if(turn++%Integer.getInteger("of",1)!=Integer.getInteger("share",0))continue;
     l.train=size;p.f_20883_=0;p.x=p.y=p.z=0;p.ground=true;p.ride=p.run=false;Avatar.self.court=0;Events.motion.reset(p);Avatar.self.gait.reset();Avatar.self.train.reset();sizes=new int[0];
     double u=.9375/16*Wardrobe.current.build.tall,step=cut.step*size*u;
     for(String m:WAYS){

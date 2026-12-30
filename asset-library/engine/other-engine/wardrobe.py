@@ -182,8 +182,9 @@ def compare(work,classes,empty):
 
 def checks(ids):
     """Name, class and options of every check of a release. The long ones are cut into shares that run side by side."""
-    jobs=[('WardrobeCheck','-Dprobe=true'),('LoadCheck',),('ArmCheck',),('LookCheck','-Dgame=.'),('OwnerCheck',),('RestCheck',),('TimberCheck',),('ServerCheck',),('SwayCheck',),('TrainCheck',),('RuffCheck',),('RuffCheck','-Dneck=true')]
+    jobs=[('WardrobeCheck','-Dprobe=true'),('LoadCheck',),('ArmCheck',),('LookCheck','-Dgame=.'),('OwnerCheck',),('RestCheck',),('TimberCheck',),('ServerCheck',),('SwayCheck',),('RuffCheck',),('RuffCheck','-Dneck=true')]
     jobs+=[('FigureCheck',f'-Dshare={i}','-Dof=3') for i in range(3)]
+    jobs+=[('TrainCheck',f'-Dshare={i}','-Dof=3') for i in range(3)]
     for n in('HairCheck','GaitCheck','ArmorCheck','KneeCheck','HandbagCheck','UmbrellaCheck'):jobs+=[(n,f'-Dshare={i}','-Dof=6') for i in range(6)]
     jobs+=[('AtelierCheck',f'-Dshare={i}/4') for i in range(4)]
     # Wide gowns on the figures with higher hips, where the hands once sank into the skirt.
