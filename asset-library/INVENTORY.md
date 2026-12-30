@@ -597,8 +597,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-2-70 | Grand Black Skirt with Scrolled Panel | 2 | Raven Rosette |
 | 5-2-71 | Wine Skirt with Torn Lace | 2 | Wine Cascade |
 | 5-2-72 | Grand Wine Skirt with Torn Lace | 2 | Wine Cascade |
-| 5-2-73 | Rose Sheath with a Chiffon Train | 2 | Rose Soiree |
-| 5-2-74 | Grand Rose Sheath with a Chiffon Train | 2 | Rose Soiree |
+| 5-2-73 | Rose Sheath with a Chiffon Train | 3 | Rose Soiree |
+| 5-2-74 | Grand Rose Sheath with a Chiffon Train | 3 | Rose Soiree |
 | 5-2-75 | White Embroidered Velvet Skirt | 2 | Evergreen Winter Ball |
 | 5-2-76 | Grand White Embroidered Velvet Skirt | 2 | Evergreen Winter Ball |
 | 5-2-77 | Poppy Embroidered Ivory Skirt | 2 | Crimson Opera Robe |

@@ -1,6 +1,8 @@
 # Handoff • December 30, 2026
 
-**3.4.1, Pearl Regalia in a crouch (claude-040).** One correction on top of 3.4.0 and nothing else: the ivory skirt no longer shows through the black robe at the hips in a crouch (5-3-32 and 5-3-33). It takes the place of 3.4.0 as the candidate the owner checks.
+**3.4.2, the hem of Rose Soiree (claude-041).** One correction on top of 3.4.1 and nothing else: the lining of the chiffon train no longer comes out through the cloth in flat pleats at the hem (5-2-73 and 5-2-74). It takes the place of 3.4.1 as the candidate the owner checks.
+
+**Before it, 3.4.1, Pearl Regalia in a crouch (claude-040).** One correction on top of 3.4.0 and nothing else: the ivory skirt no longer shows through the black robe at the hips in a crouch (5-3-32 and 5-3-33).
 
 **Before it, 3.4.0, the finish before the owner's decision (claude-039).** Forty-three outfits, no new asset ID. The last candidate before the owner decides about going public, published privately like the ones before. New versions of all 50 single hairstyles (1-3-41, 42, 44 to 91) with a second depth of strands, and of 142 assets of the seventeen outfits of 3.1 with finer settings, raised embroidery, better edges and tailoring (`generators/finery.py`, design/outfits-3.1.md at the end). Faces, hair, shoes, fans, bags and umbrellas of the outfits are as before, the 26 older outfits are untouched. The two outfit keys reach every preset (`Trunk.known`), old wardrobes start once with the full rotation. The pause at the first sight of an outfit is gone or small (technical/materials-and-performance.md). `Herald` tells in the chat when a newer finished version is out. **Its address answers only when releases are public**, so until then it stays silent. Logo and author stand in `mods.toml`. The license is still The Unlicense, although the owner would like all rights reserved: that is the owner's decision, see the log. **Never name or publish a 4.0.0 without the owner.**
 

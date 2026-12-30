@@ -12,7 +12,11 @@ def layers(g):
 def under(grand=0):yield from G.under('rose',grand,.24)
 def skirt(grand=0):
     """The close length to the knee, and below it narrow pleats of chiffon."""
-    L=layers(grand);yield from G.lined(L.s['chiffon'],'chiffon',base=.60,up=((.1,.35),),grand=grand);h,m=along_hem(L.s['chiffon'],.10,3,.03);yield cord_(h[0]+m[0]*.02,'rose',.05,4)
+    # Where a pleat lies flat on the gown, the lining keeps a little distance. Its long straight pieces came out through the cloth there.
+    L=layers(grand);p=L.s['chiffon'];k,c=p.shape[:2]
+    for name,m in G.lined(p,'chiffon',base=.60,up=((.1,.35),),grand=grand):
+        q=m.vertices[k*c:,:3].reshape(3,c,3);q[1:]=shift(q[1:],-np.minimum(np.array([[.05],[.11]]),np.maximum(0,.16-G.land(p[-1:],grand))));m.vertices[k*c:,:3]=q.reshape(-1,3);yield name,m
+    h,m=along_hem(L.s['chiffon'],.10,3,.03);yield cord_(h[0]+m[0]*.02,'rose',.05,4)
     p=L.s['body'];n=away(p,True);yield lit(p,'silk',.55+.10*cos(TAU*2*np.linspace(0,1,97))[None],n=n);yield cord_(p[-1],'rose',.07,5,closed=True)
     # Ruched panels at both hips, each inside a pointed oval of feathers.
     c=Cover(G,grand).add(p)

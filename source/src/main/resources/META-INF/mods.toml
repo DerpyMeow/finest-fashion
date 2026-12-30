@@ -3,7 +3,7 @@ loaderVersion="[47,)"
 license="The Unlicense"
 [[mods]]
 modId="finest_fashion"
-version="3.4.1"
+version="3.4.2"
 displayName="Finest Fashion"
 authors="DerpyMeow"
 logoFile="finest_fashion.png"

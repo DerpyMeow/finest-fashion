@@ -5579,26 +5579,28 @@
   },
   "5-2-73": {
    "name": "Rose Sheath with a Chiffon Train",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Rose Soiree"],
    "history": {
     "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: two rows of silk petals at the knee, strewn crystals, crystal edge round the hip panels, thread loops at the hem"
+    "2": "2026-12-30: Finish of 3.4.0: two rows of silk petals at the knee, strewn crystals, crystal edge round the hip panels, thread loops at the hem",
+    "3": "2026-12-30: 3.4.2: the lining no longer comes through the chiffon in flat pleats at the hem"
    }
   },
   "5-2-74": {
    "name": "Grand Rose Sheath with a Chiffon Train",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Rose Soiree"],
    "history": {
     "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: two rows of silk petals at the knee, strewn crystals, crystal edge round the hip panels, thread loops at the hem"
+    "2": "2026-12-30: Finish of 3.4.0: two rows of silk petals at the knee, strewn crystals, crystal edge round the hip panels, thread loops at the hem",
+    "3": "2026-12-30: 3.4.2: the lining no longer comes through the chiffon in flat pleats at the hem"
    }
   },
   "5-2-75": {
