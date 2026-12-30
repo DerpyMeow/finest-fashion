@@ -29,6 +29,26 @@
 
 To find such a fault, dye the inner skirt red (`"dye":{"2":"#ff0000"}` in a look) and print the drawn points of both layers at one place. Guessing at the numbers did not find it.
 
+## Layers of different outfits, since 3.3
+
+Pieces of one outfit were made for each other. Between two outfits the game has to keep the order. What it does, and which fault each rule removed:
+
+| Rule | Where | Without it |
+|---|---|---|
+| Layers at rest are .35 px apart, sheer ones .45 (`ROOM`, `VEIL`). The middle of a face counts as well as its corners | `Fit.adapt`, `Fit.within` | Blotches of the skirt in a veil |
+| Below the bend of a train the measure from above goes on, but a hem that flares up to three pixels more is let out in full | `Fit.adapt` | The underskirt came through every narrower hem in jags. This was the largest fault of all |
+| All skirts of a mixture lean with the body by the same measure | `Fit.hung` | The first gowns lean a little higher up, so the layers crossed over the knees in a crouch |
+| Each layer has a number (`tier`), and bent cloth gets more room with it. An outfit by itself gets three tenths of that, and only while she sits, rides or swims | `FinestFashion.spaced`, `lap`, `giveWay`, `room` | Patches at the flank in the saddle |
+| Over two raised knees a short skirt goes with the thighs, however far it stands out | `FinestFashion.follow` | A long underskirt lay on the lap of a short skirt |
+| The lining of sheer cloth stays with its cloth | `Fit.pushed`, `sheer` | It was pushed back into the skirt below |
+| Long panels that go all round her together are cloth, not trims | `Mesh.sewn` | The panels of `rosempress` and `emerald` rose through every overskirt in the saddle |
+| A necklace is let out only at the neck | `Fit.worn` | It hung free before a wide collar |
+| A bodice never moves as loose cloth | `FinestFashion.emit` | Ruffles and laces slid into the bodice, or through a jacket |
+
+The hand that rests on a lap goes up by as much as a mixture needs. If `GaitCheck` says *hands under cloth* or `HandbagCheck` says *lost* on a saddle, a layer was given more room than an outfit by itself may have.
+
+To look at one mixture of the plan, take the three numbers from the report: *cover 0 19 7* is `look_at.py --cover 0,19,7 --act 5 --views front,right,left`.
+
 ## Hair under a hat, since 2.7
 
 Hair and hat of different outfits did not know each other. `Fit.under` measures the wall of a deep crown (five of eight directions meet one) and presses the hair together between the head and that wall, in its order, so it comes out from under the rim. Pins, combs, flat hats and the hair a hat was made for are left alone. Never into the face or the ears.

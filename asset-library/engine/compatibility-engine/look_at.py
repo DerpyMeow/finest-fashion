@@ -4,6 +4,7 @@ python asset-library/engine/compatibility-engine/look_at.py "rose" "rose skirt=5
   Each text is one look: a preset, then place=preset or place=asset ID, then switches with + or - (grand hair gloves stole headwear jewelry fan extra).
   bag=elbow or bag=elbow,left and parasol=overhead or parasol=closed,right say how a handbag or an umbrella is carried.
   --random 7,42,137   looks of compat.py --random by their numbers, with the --seed it had
+  --cover 0,19,7      a look of the plan of compat.py --cover 47, several as 0,19,7/1,38,40
   --views front,back,right,left,quarter,close,behind,under,feet,lap,seat,hip,flank,throat,brim,nape       front, back and close if you name none. Or yaw:pitch:distance:height:side
   --jar X.jar         instead of engine/build/candidate.jar
   --act 5             what she does meanwhile, by the numbers in Figure.java. 10 sits, 11 rides, 12 swims, 13 glides
@@ -27,10 +28,12 @@ def look(text):
         else:k,v=x.split('=');parts[k]={'from':'asset','asset':v} if v[0].isdigit() else {'from':v}
     return json.dumps(dict(finest_fashion=1,base=base,switches=state,components=parts,**more))
 def main():
-    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('looks',nargs='*');p.add_argument('--random',default='');p.add_argument('--seed',type=int,default=1);p.add_argument('--views',default='front,back,close');p.add_argument('--jar',type=Path,default=assetlib.LIBRARY/'engine/build/candidate.jar');p.add_argument('--saved',type=Path);p.add_argument('--act',type=int);p.add_argument('--gaze',default='');p.add_argument('-o','--output',type=Path,default=ROOT/'reference/showcase/combinations.png');p.add_argument('--scale',type=int,default=4);o=p.parse_args();views=o.views.split(',');VIEWS.update({v:v.replace(':',' ') for v in views if ':' in v});name={v:v.replace(':','_') for v in views};gazes=o.gaze.split('/')
+    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('looks',nargs='*');p.add_argument('--random',default='');p.add_argument('--seed',type=int,default=1);p.add_argument('--cover',default='');p.add_argument('--views',default='front,back,close');p.add_argument('--jar',type=Path,default=assetlib.LIBRARY/'engine/build/candidate.jar');p.add_argument('--saved',type=Path);p.add_argument('--act',type=int);p.add_argument('--gaze',default='');p.add_argument('-o','--output',type=Path,default=ROOT/'reference/showcase/combinations.png');p.add_argument('--scale',type=int,default=4);o=p.parse_args();views=o.views.split(',');VIEWS.update({v:v.replace(':',' ') for v in views if ':' in v});name={v:v.replace(':','_') for v in views};gazes=o.gaze.split('/')
     looks=[look(t) for t in o.looks]
     if o.random:
         import compat;wanted={int(x) for x in o.random.split(',')};text=compat.texts(o.jar.resolve(),max(wanted)+1,o.seed);looks+=[text[i] for i in sorted(wanted)]
+    if o.cover:
+        import compat;looks+=[compat.planned(o.jar.resolve(),n) for n in o.cover.split('/')]
     if not looks and not o.saved:p.error('Name a look')
     with tempfile.TemporaryDirectory(prefix='showcase',ignore_cleanup_errors=True) as t:
         work=Path(t);cam=showcase.camera(work);W,H=(x//o.scale*2 for x in showcase.PHOTO);lines=['set Taste ambience true',f'size {W*2} {H*2}']

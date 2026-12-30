@@ -38,11 +38,13 @@ A rule is taken by all presets and saved looks at once. It needs no new version 
 | `compat.py ID --solve` | Does this asset work on all presets? Which rule helps? |
 | `compat.py --hidden` | Does any piece vanish beside another? All pairs, about four minutes |
 | `compat.py --random 300` | Do mixtures of everything hold? |
+| `compat.py --cover 47 --part 1/12 --output FILE` | The same with a plan: every piece of a slot meets every piece of the others. Twelve parts, about three minutes each |
+| `compat.py --rows FILE.tsv ...` | One report of all parts |
 | `compat.py --plain` | Measures the presets again. After a change of approved assets or of the fit |
 | `look_at.py "rose skirt=5-2-20"` | How does it look in the real game? |
 | `look_at.py --random 7,42` | The same for numbers out of a report |
 
-`compat.py` stops at a broken point or a look that cannot be made. Everything else it measures. **Share outside** says how much of the covered area shows the lower layer outside the upper one, **mean depth** how far. Pleats, lace and open fronts do that by design, so the numbers of the approved presets stand beside them. The numbers are a list of places to look at, not a verdict. **Vanished** means that less than 45 percent of a piece is still seen compared with its own preset.
+`compat.py` stops at a broken point or a look that cannot be made. Everything else it measures. **Share outside** says how much of the covered area shows the lower layer outside the upper one, **mean depth** how far. Pleats, lace and open fronts do that by design, so the numbers of the approved presets stand beside them. The numbers are a list of places to look at, not a verdict. **Seen from eight sides** (since 3.3) is the number to go by. The figure is drawn from eight sides in nine movements, and what is seen of an inner layer right in front of an outer one is added up in square pixels of the model. `approved-seen.json` holds what the presets show by themselves. A few square pixels are a fold, above ten it is worth a photo. An underskirt seen through a slit counts too, so look before anything is changed. **Vanished** means that less than 45 percent of a piece is still seen compared with its own preset.
 
 ## What has to be tried
 
@@ -65,8 +67,8 @@ The tools cover all of it except what needs an eye: whether it is beautiful.
 * High collars of coats on off-shoulder bodices stand free at the front. `compat.py --random` measures the bodice about half a pixel through them.
 * A piece that exists only in one form is worn only with its switch. The Violet Satin Back Drape (5-4-1) belongs to the grand skirt and appears on no gown without it. It was the same in 2.1.1.
 * The train of the grand Rose Princess skirt shows a narrow dark red line at the hem, seen from behind. It was the same in 2.1.1 and was left alone, because the 22 outfits were not to change. It needs a new version of 5-2-8 or its underskirt.
-* A full underskirt under a narrower skirt of another outfit can show in patches at the hem, for example that of Verdant Estate under the Crimson Noblewoman's skirt. *Measure to Fit* or a smaller size of the underskirt helps.
-* In a deep crouch layers of different outfits may touch. The body bends there more than the cloth can follow.
+* An underskirt that is longer than the skirt over it, or has a train where the skirt has none, is seen below its hem. That is how it is cut.
+* In a deep crouch and at the back of a saddle layers of different outfits may still touch in a narrow strip. The body bends there more than the cloth can follow.
 * Combs, clips and pins were made for flat hair. Beside the full styles of 2.5 nine headpieces have fitting rules. The Reverie Flower Pins (2-1-9) belong into long loose hair: on a bob or a pinned-up style the lowest of them hang free at the neck.
 * A hood holds only the front of the Rounded Cloud Afro (1-3-64). Its sides stand outside.
 * A dark full underskirt such as 5-1-39 or 5-1-41 under the Rose Princess skirt shows at the hem while she crouches. It was the same in 2.4.

@@ -240,11 +240,22 @@ final class Fit {
             f.most(x,y,z,(float)Math.sqrt(x*x+z*z));
         }
     }
+    /** Between layers at rest. Folds swing a little differently, so they need some air. A veil needs more, for the least contact stands out as a patch. */
+    private static final float ROOM=.35f,VEIL=.45f;
+    /** Between its corners a face runs straight and lies deeper than they do. */
+    private static void within(Field f,Mesh m){
+        float[] v=m.v;
+        for(int q=0;q<m.index.length;q+=4){
+            float x=0,y=0,z=0;for(int k=0;k<4;k++){int j=m.index[q+k]*8;x+=v[j]*4;y+=v[j+1]*4;z+=v[j+2]*4;}
+            f.most(x,y,z,-(float)Math.sqrt(x*x+z*z));
+        }
+    }
     static List<Part> adapt(Look l,List<Part> list,Map<Part,String> origin){
         var all=new HashSet<String>();
         for(Part p:list)if(round(p))all.add(origin.get(p));
         var out=new ArrayList<>(list);
         if(all.size()>1||l.measured){
+            if(all.size()>1)hung(out,origin);
             tuck(out,origin,list);
             var below=new ArrayList<Part>();
             // How far each outfit was let out so far. What lies on a piece that moves goes with it, or its own drapes and bows would sink into it.
@@ -261,15 +272,16 @@ final class Fit {
                     under.grow(2);
                     // The inside of this layer, as the smallest distance.
                     Arrays.fill(inner.a,-99);
-                    for(int i:mine){Mesh m=out.get(i).mesh;for(int j=0;j<m.v.length;j+=8){float x=m.v[j]*16,y=m.v[j+1]*16,z=m.v[j+2]*16;inner.most(x,y,z,-(float)Math.sqrt(x*x+z*z));}}
-                    for(int i=0;i<push.a.length;i++)if(inner.a[i]>-99&&under.a[i]>0)push.a[i]=Math.max(0,Math.min(12,under.a[i]+.22f+inner.a[i]));
+                    boolean sheer=false;for(int i:mine){Mesh m=out.get(i).mesh;sheer|=out.get(i).alpha;for(int j=0;j<m.v.length;j+=8){float x=m.v[j]*16,y=m.v[j+1]*16,z=m.v[j+2]*16;inner.most(x,y,z,-(float)Math.sqrt(x*x+z*z));}within(inner,m);}
+                    for(int i=0;i<push.a.length;i++)if(inner.a[i]>-99&&under.a[i]>0)push.a[i]=Math.max(0,Math.min(12,under.a[i]+(sheer?VEIL:ROOM)+inner.a[i]));
                     // Near the floor a train runs away from the body, and distances from it say nothing. There the measure from above its bend goes on.
-                    int bend=(int)((21.6f+3)/.3f)*120;for(int i=bend+120;i<push.a.length;i++)push.a[i]=push.a[bend+i%120];
+                    // A hem that merely flares a little more than the one over it is no train. It came through in jags.
+                    int bend=(int)((21.6f+3)/.3f)*120;for(int i=bend+120;i<push.a.length;i++){float b=push.a[bend+i%120],d=push.a[i]-b;push.a[i]=b+(d>0?d*(1-ease((d-3)/3)):0);}
                     push.grow(2);push.cover(9);
                     var mixed=new HashMap<String,Field>();
                     for(String o:own){Field f=push,c=carried.get(o);if(c!=null){f=new Field(120,110,-3,.3f);f.join(push);f.join(c);}mixed.put(o,f);}
                     carried.putAll(mixed);
-                    for(int i:mine){Part p=out.get(i);Part q=new Part(p,pushed(p.mesh,mixed.get(from(p,origin,list)),layer.contains("jacket")),p.cloth,true);q.component=p.component;moved.put(q,origin.containsKey(p)?origin.get(p):moved.get(p));out.set(i,q);}
+                    for(int i:mine){Part p=out.get(i);Part q=new Part(p,pushed(p.mesh,mixed.get(from(p,origin,list)),layer.contains("jacket"),p.alpha,p.component.equals("necklace")),p.cloth,true);q.component=p.component;moved.put(q,origin.containsKey(p)?origin.get(p):moved.get(p));out.set(i,q);}
                 }
                 for(Part p:out)if(round(p)&&layer.contains(p.component))below.add(p);
             }
@@ -280,6 +292,19 @@ final class Fit {
         if(l.measured)measure(l,out);else if(!Objects.equals(l.source("headwear"),l.source("hair")))settle(l,out);
         moved.clear();
         return out;
+    }
+    /**
+     * How much of the upper body's lean a point of a skirt takes along. The first gowns have it a little higher up than the later ones.
+     * Alone that is their own, but between two of them the layers crossed over the knees in a crouch. In a mixture all have one measure.
+     */
+    private static void hung(List<Part> out,Map<Part,String> origin){
+        for(int i=0;i<out.size();i++){
+            Part p=out.get(i);if(p.slot!=5&&p.slot!=8||p.flex==0)continue;
+            Mesh m=p.mesh;float[] w=new float[m.weight.length];float most=0;
+            for(int k=0;k<w.length;k++){w[k]=ease((m.v[k*8+1]*16-9.8f)/13.9f);most=Math.max(most,Math.abs(w[k]-m.weight[k]));}
+            if(most<.004f)continue;
+            Part q=new Part(p,m.hung(w),p.cloth,true);q.component=p.component;origin.put(q,origin.get(p));out.set(i,q);
+        }
     }
     /** A train cut for high heels would lie in the ground on a wide gown. There it is taken up along its whole length, as a tailor would. */
     private static void level(Look l,List<Part> list,Map<Part,String> origin,List<Part> old){
@@ -320,7 +345,7 @@ final class Fit {
                 float gap=small?gap(inner,under):0;
                 push.grow(1);push.soften(3);
                 for(int i:free){Part p=list.get(i);Mesh r=p.mesh.retile(1);float[] v=r.v;
-                    for(int j=0;j<v.length;j+=8){float x=v[j]*16-cx,y=v[j+1]*16,z=v[j+2]*16,d=(float)Math.sqrt(x*x+z*z);if(d<.05f)continue;float k=(push.at(push.turn(x,z),y)*(small?1:flat(y,cx==0?.8f:1.1f))-Math.max(0,gap-slack))/d/16;v[j]+=x*k;v[j+2]+=z*k;}
+                    for(int j=0;j<v.length;j+=8){float x=v[j]*16-cx,y=v[j+1]*16,z=v[j+2]*16,d=(float)Math.sqrt(x*x+z*z);if(d<.05f)continue;float s=push.at(push.turn(x,z),y)*(small?1:flat(y,cx==0?.8f:1.1f));if(p.component.equals("necklace"))s=worn(s,y);float k=(s-Math.max(0,gap-slack))/d/16;v[j]+=x*k;v[j+2]+=z*k;}
                     replace(list,i,r);}
             }
             for(int i:mine)if(!list.get(i).alpha)trace(under,list.get(i).mesh,cx);
@@ -461,12 +486,17 @@ final class Fit {
     private static String from(Part p,Map<Part,String> origin,List<Part> list){String s=origin.get(p);return s!=null?s:moved.get(p);}
     /** The top of a shoulder lies flat. There a distance from the axis says nothing, and cloth that followed it would tear into teeth. */
     private static float flat(float y,float from){return ease((y-from)/1.7f);}
-    private static Mesh pushed(Mesh m,Field push,boolean shoulders){
+    /**
+     * What goes round the neck stays at the neck. A wide collar or the shoulder of a bodice stands far out at the sides, and let out as far a chain
+     * floated round her like a hoop. There it goes under the cloth instead. Below, on the chest, it lies on top.
+     */
+    private static float worn(float s,float y){float a=flat(y,.8f);return s*(a+(1-a)*(1-ease((s-.7f)/.8f)));}
+    private static Mesh pushed(Mesh m,Field push,boolean shoulders,boolean sheer,boolean neck){
         Mesh r=m.retile(1);var lining=m.lining();
         for(int j=0;j<r.v.length;j+=8){
             float x=r.v[j]*16,y=r.v[j+1]*16,z=r.v[j+2]*16,d=(float)Math.sqrt(x*x+z*z);if(d<.05f)continue;
-            // The lining has wider meshes. Where both are let out it stays a little further in, so it never comes through its own cloth.
-            float s=push.at(push.turn(x,z),y);if(lining.get(j/8))s-=.26f*Math.min(1,s*2);if(shoulders)s*=flat(y,.8f);
+            // The lining has wider meshes. Where both are let out it stays a little further in, so it never comes through its own cloth. Through sheer cloth everybody sees it, there it stays with it, or it would sink into the skirt below.
+            float s=push.at(push.turn(x,z),y);if(!sheer&&lining.get(j/8))s-=.26f*Math.min(1,s*2);if(shoulders)s*=flat(y,.8f);if(neck)s=worn(s,y);
             float k=s/d/16;r.v[j]+=x*k;r.v[j+2]+=z*k;
         }
         return r;

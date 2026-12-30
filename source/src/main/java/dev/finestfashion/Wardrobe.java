@@ -49,6 +49,14 @@ final class Wardrobe {
     Stature build=Stature.CLASSIC;
     /** The skirt is cut close or short, so the legs carry it. */
     boolean close,trousers,narrow;
+    /** Skirts and drapes come from more than one outfit. */
+    private boolean mixed;boolean mixed(){return mixed;}Wardrobe mixed(boolean on){mixed=on;return this;}
+    private int lining=-1;
+    /** A skirt is worn over an underskirt. */
+    boolean lined(){
+        if(lining<0){boolean in=false,out=false;for(Part p:parts)if((p.slot==5||p.component.equals("skirt"))&&p.visible(flags)){if(p.component.equals("underskirt"))in=true;else out=true;}lining=in&&out?1:0;}
+        return lining==1;
+    }
     /** Put together from parts of several outfits, or recoloured. Its parts are all worn, whatever the switches say. */
     boolean composed;
     /** The violet lace stole hangs from both elbows. Only a composed look can wear it with another gown. */
@@ -77,6 +85,8 @@ final class Wardrobe {
         RenderType cloth;
         /** Component name, set when an outfit is taken apart. */
         String component="";
+        /** Only a face has a second picture for closed eyes. A mask or a hat on the head keeps its own while she blinks. */
+        boolean face(){return cloth!=Timber.WOOD.solid&&!component.equals("headwear")&&!component.equals("hair")&&!component.equals("veil")&&!component.equals("earrings");}
         /** Sleeves that hang from the shoulder to the knee. */
         boolean hangs;
         /** A cape that reaches below the elbows. Its back stays behind when the arms go forward. */
@@ -173,7 +183,7 @@ final class Wardrobe {
     }
     /** The same outfit for another figure. Meshes and pictures are shared, motion and switches are not. */
     private Wardrobe(Wardrobe w){
-        purse=w.purse;parasol=w.parasol;close=w.close;trousers=w.trousers;narrow=w.narrow;build=w.build;cut=w.cut;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;bouquet=w.bouquet;
+        purse=w.purse;parasol=w.parasol;close=w.close;trousers=w.trousers;narrow=w.narrow;mixed=w.mixed;build=w.build;cut=w.cut;id=w.id;replace=w.replace;flags=w.flags;pose=w.pose;fur=w.fur;winter=w.winter;slim=w.slim;couture=w.couture;empress=w.empress;paired=w.paired;gala=w.gala;waves=w.waves;styled=w.styled;coat=w.coat;bouquet=w.bouquet;
         composed=w.composed;lace=w.lace;stoleCloth=w.stoleCloth;stoleMesh=w.stoleMesh;capelet=w.capelet;hangs=w.hangs;solid=w.solid;transparent=w.transparent;largest=w.largest;
         parts=new Part[w.parts.length];Part cord=null;
         for(int i=0;i<parts.length;i++){parts[i]=new Part(w.parts[i],w.parts[i].mesh,w.parts[i].cloth,false);if(w.parts[i]==w.rope)cord=parts[i];}

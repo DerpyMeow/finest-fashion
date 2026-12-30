@@ -331,6 +331,7 @@ final class Composer {
         }
         // Nothing gathered fits into the legs of trousers.
         if(skirt!=null&&Couturier.TROUSERS.contains(skirt))list.removeIf(p->p.component.equals("underskirt"));
+        var skirts=new HashSet<String>();for(Part p:list)if((p.slot==5||p.slot==8)&&origin.get(p)!=null)skirts.add(origin.get(p));
         hems(list);list=Fit.adapt(l,list,origin);Body.tuck(list);list=Armory.dress(l,list,gear);
         // Everything is cut and layered on one figure, then carried onto the one that wears it.
         Stature build=Stature.of(l);list=build.wear(list);
@@ -339,7 +340,7 @@ final class Composer {
         boolean hangs=false;for(Part p:list)if(p.slot==9&&p.component.equals("sleeves"))hangs=p.hangs=true;
         if(hangs&&!wrapped)list.removeIf(p->p.slot==9&&!p.hangs);
         var cape=l.asset("stole");if(cape!=null&&Ruff.FLOWING.contains(cape.id()))for(Part p:list)if(p.slot==9&&p.component.equals("stole"))p.flows=true;
-        var w=new Wardrobe(list,VESPERS.solid,VESPERS.glass);w.hangs=hangs;
+        var w=new Wardrobe(list,VESPERS.solid,VESPERS.glass).mixed(skirts.size()>1);w.hangs=hangs;
         w.build=build;
         w.gala=skirt!=null&&(Wardrobe.GOWNS.contains(skirt)||Wardrobe.COATS.contains(skirt));w.slim="accused".equals(skirt);w.close=skirt!=null&&Couturier.CLOSE.contains(skirt);w.trousers=skirt!=null&&Couturier.TROUSERS.contains(skirt);w.narrow=skirt!=null&&Couturier.NARROW.contains(skirt);w.cut=skirt!=null&&Couturier.COLUMNS.contains(skirt)?Couturier.HEELS.get(skirt):0;w.empress=false;w.paired="couturiere".equals(skirt);
         w.coat=w.rope!=null&&hand!=null&&(Wardrobe.COATS.contains(hand)||Wardrobe.BOUQUETS.contains(hand));w.bouquet=w.coat&&Wardrobe.BOUQUETS.contains(hand);w.fur=fur||lace;w.lace=lace;

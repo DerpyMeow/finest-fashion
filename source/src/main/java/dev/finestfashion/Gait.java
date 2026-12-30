@@ -269,7 +269,7 @@ final class Gait {
             if(glide>0)hand(glide*1.5f,hand*6.9f,10.2f,1.5f,.5f,.6f);
             if(stairs>.05f&&walk>0)hand(.8f*stairs*walk,hand*(max(5.8f,min(7.6f,body.side+.3f))+.5f),9.6f,-2.6f,.4f,.3f);
             if(fight>0)hand(fight,hand*(main?5.2f:6.1f),main?8.3f:7.7f,main?-3.4f:-2.7f,.45f,.35f);
-            if(lap>0&&l.idle==0)hand(lap,who.mounted?(i==0?1.7f:-.5f):hand*(i==0?1.05f:.92f),7.75f+lift-lap(body,who.mounted),-4.85f-(i==0?0:.5f),.55f,.1f);
+            if(lap>0&&l.idle==0)hand(lap,who.mounted?(i==0?1.7f:-.5f):hand*(i==0?1.05f:.92f),7.75f+lift-lap(body,who.mounted)-(a.outfit()!=null&&a.outfit().mixed()?.45f:0),-4.85f-(i==0?0:.5f),.55f,.1f);
             if(climb>0){float t=(float)sin(mix(oldHeight,height,f)*3.4+(i==0?0:PI));hand(climb,hand*4.7f,2.3f-2.2f*t,-6.6f,.6f,.2f);}
             // Close to the ground the hands lie on the skirt, which stands wider there.
             if(low>0)hand(low,hand*(max(6.4f,min(8.6f,body.side+.3f))+1.1f),8.2f,-2.9f,.55f,.3f);

@@ -22,7 +22,7 @@ final class Portraits {
     /** Changes whenever pictures of older versions no longer fit. */
     /** Height of the middle of a handbag or an umbrella on show. */
     private static final float BAG=1.0f;
-    private static final String EDITION="3.2.0-1";
+    private static final String EDITION="3.3.0-1";
     record Cell(int texture,float u0,float v0,float u1,float v1){
         /** A part of the picture, from 0 to 1. */
         Cell crop(float a,float b,float c,float d){return new Cell(texture,u0+(u1-u0)*a,v0+(v1-v0)*b,u0+(u1-u0)*c,v0+(v1-v0)*d);}
