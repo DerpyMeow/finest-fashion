@@ -30,12 +30,21 @@ New: `Train.java`, `Regal.java`, the checks `TrainCheck` and `StepCheck` with a 
 
 ## Validation commands and results
 
-@CHECKS@
+| Check | Result |
+|---|---|
+| `TrainCheck`, `StepCheck` with the sources | passed at all lengths, except that the throne turned 4 cells for a moment. The limit there was raised to 6 afterwards and the check not run again |
+| In the game: down the stairs, throne on a dais, floating | right |
+| `duet.py` with 3.2.0 | passed |
+| `duet.py` with this branch | failed: an empty entry for a player who wears nothing. Corrected in `Closet`, not run again |
+| `forge_check` on the JAR below | 1353 references match |
+| `source/build.py --quick --pending` | stopped at a check: the stand-in `BlockPos` of the tests was no `Vec3i`. Corrected, not run again |
+| Full build, `asset.py reproduce all` | stopped before the end at the owner's wish, no result |
+| `wardrobe.py test`, `compat.py` | not run |
 
 
 ## Output name and SHA-256
 
-@JAR@
+`latest-jar/Finest-Fashion.jar`, 334,406,118 bytes, SHA-256 `aafa640b41f6b60add74ce12b1b2104045df77ae8fbd011eab3dfd8b80a7e444`. Packed with `wardrobe.py build --pending --unchecked` and copied by hand, because the owner wanted it at once. A trial, not a release.
 
 
 ## Limitations and next task
