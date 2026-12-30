@@ -37,7 +37,7 @@ Cut, length and color are the same as before. Each one was put on several heads 
 | 1-3-69 | Tousled Crop | 2 → 3 | narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown | 12,562 → 17,246 |
 | 1-3-70 | Paris Bob | 2 → 3 | narrower locks half sunk into the broad ones, each with its own course; uneven strands in the fringe; a ragged hem instead of a smooth one under the lengths | 10,786 → 15,195 |
 | 1-3-71 | Swept A-Line Bob | 3 → 4 | narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths | 15,028 → 20,925 |
-| 1-3-72 | Finger-Waved Crop | 2 → 3 |  | 12,480 → 13,715 |
+| 1-3-72 | Finger-Waved Crop | 2 → 3 | finer strands | 12,480 → 13,715 |
 | 1-3-42 | Tapered Short Coils | 2 → 3 | more small coils of mixed size at the outline | 17,272 → 23,032 |
 | 1-3-73 | Round Curled Bob | 3 → 4 | finer strands round every curl; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths | 22,872 → 28,527 |
 | 1-3-74 | Asymmetric Tucked Bob | 3 → 4 | narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths | 11,318 → 15,493 |
