@@ -1,6 +1,6 @@
 // Offline packaging bridge. Production sources already use SRG member names.
 plugins { id 'base' }
-version = '3.4.0'
+version = '3.4.1'
 def win = System.getProperty('os.name').toLowerCase().startsWith('windows')
 def venv = file(win ? '../asset-library/engine/other-engine/.venv/Scripts/python.exe' : '../asset-library/engine/other-engine/.venv/bin/python')
 def pythonExe = providers.gradleProperty('ffPython').getOrElse(venv.exists() ? venv.absolutePath : (win ? 'python' : 'python3'))

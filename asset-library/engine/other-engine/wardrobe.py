@@ -6,7 +6,7 @@ python wardrobe.py build --quick -o X.jar    only the checks that take seconds
 python wardrobe.py check LookCheck GaitCheck --jar X.jar   some checks on a finished JAR
 python wardrobe.py test                      generators, tools and the movement of the oldest gowns against VV1.4
 python wardrobe.py validate|export recipe.json"""
-import argparse, hashlib, json, os, struct, subprocess, tempfile, sys
+import argparse, hashlib, json, os, struct, subprocess, tempfile, sys, threading, time
 import numpy as np
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
@@ -129,10 +129,27 @@ def launch(jar,cl,folder,cls,*options):
     folder.mkdir(exist_ok=True)
     # The checks describe the classic path. AtelierCheck compares the other one with it.
     java('-Xverify:all','-ea','-Dfinest_fashion.classic=true',*options,'-cp',os.pathsep.join(map(str,[jar,cl] if cl.name=='legacy' else [jar,cl.parent/'checks',*gson(),API])),('dev.rubydress.' if cl.name=='legacy' else 'dev.finestfashion.')+cls,cwd=folder)
+def spare():
+    """Free memory in GB. Where it is not known, there is enough for four checks."""
+    if os.name!='nt':return None
+    import ctypes
+    class State(ctypes.Structure):_fields_=[('size',ctypes.c_uint32),('load',ctypes.c_uint32)]+[(k,ctypes.c_uint64) for k in('all','free','page','pagefree','own','ownfree','more')]
+    s=State(size=ctypes.sizeof(State));ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(s));return min(s.free,s.pagefree)/2**30
 def together(jobs):
-    """Independent checks, each in its own folder. The first failure still stops the release."""
-    with ThreadPoolExecutor(4) as pool:
-        return [f.result() for f in [pool.submit(*job) for job in jobs]]
+    """Independent checks, each in its own folder. The first failure still stops the release.
+    Eight side by side on a large computer, and a new one waits while less than 9 GB of memory are free and others still run."""
+    many=8 if spare() is not None and (os.cpu_count() or 4)>=16 else 4;gate=threading.Lock();tally=threading.Lock();running=[0]
+    def go(job):
+        with gate:
+            if many>4:
+                time.sleep(2)
+                while running[0] and spare()<9:time.sleep(3)
+            with tally:running[0]+=1
+        try:return job[0](*job[1:])
+        finally:
+            with tally:running[0]-=1
+    with ThreadPoolExecutor(many) as pool:
+        return [f.result() for f in [pool.submit(go,job) for job in jobs]]
 # Corners of both shoes, of the fan with its cord, and of the fingers that close round it.
 SHOES,FAN,GRIP=2792,4476,1420
 def corners(file,plain):
@@ -190,6 +207,8 @@ def run(jar,cl,work,wanted=None):
     with ZipFile(jar) as z:ids=z.read('assets/finest_fashion/wardrobe/index.txt').decode().split()
     jobs=[j for j in checks(ids) if not wanted or j[0] in wanted or j[-1].removeprefix('-Dlook=') in wanted]
     if wanted and not jobs:raise ValueError('No check is called '+' or '.join(wanted))
+    # The longest first, so that none of them is left alone at the end.
+    long=('HandbagCheck','GaitCheck','ArmorCheck','AtelierCheck','HairCheck','KneeCheck');jobs.sort(key=lambda j:long.index(j[0]) if j[0] in long else len(long))
     together([(launch,jar,cl,work/f'{i}_{j[0]}',*j) for i,j in enumerate(jobs)])
 def main():
     parser=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)

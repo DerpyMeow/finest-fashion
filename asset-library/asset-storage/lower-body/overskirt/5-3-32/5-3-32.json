@@ -3,7 +3,7 @@
  "name": "Open Robe with Pearl Clasps",
  "type": "overskirt",
  "place": "overskirt",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "overskirt",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 36731,
-   "faces": 25737
+   "vertices": 36334,
+   "faces": 25496
   }
  ],
  "cloths": [

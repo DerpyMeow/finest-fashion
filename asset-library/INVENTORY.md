@@ -647,8 +647,8 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 5-3-29 | Grand Ruby Velvet Skirt with Striped Revers | 1 | chosen by the player |
 | 5-3-30 | Royal Ruby Brocade Skirt with Gold Lace | 2 | Scarlet Regent, Scarlet Regent, Stately |
 | 5-3-31 | Grand Royal Ruby Brocade Skirt with Gold Lace | 2 | Scarlet Regent, Scarlet Regent, Stately |
-| 5-3-32 | Open Robe with Pearl Clasps | 2 | Pearl Regalia |
-| 5-3-33 | Grand Open Robe with Pearl Clasps | 2 | Pearl Regalia |
+| 5-3-32 | Open Robe with Pearl Clasps | 3 | Pearl Regalia |
+| 5-3-33 | Grand Open Robe with Pearl Clasps | 3 | Pearl Regalia |
 | 5-3-34 | Sheer Black Veil Skirt | 2 | Antique Taffeta |
 | 5-3-35 | Grand Sheer Black Veil Skirt | 2 | Antique Taffeta |
 | 5-3-36 | Taffeta Hip Poufs | 2 | Raven Rosette |

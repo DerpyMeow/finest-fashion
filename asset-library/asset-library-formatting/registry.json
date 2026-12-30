@@ -6133,26 +6133,28 @@
   },
   "5-3-32": {
    "name": "Open Robe with Pearl Clasps",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
     "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: vine with pearls and leaves round the hem, braid, five raised sprays on the train, strings of pearls beside the clasps, clasps with gilt leaves"
+    "2": "2026-12-30: Finish of 3.4.0: vine with pearls and leaves round the hem, braid, five raised sprays on the train, strings of pearls beside the clasps, clasps with gilt leaves",
+    "3": "2026-12-30: Starts under the bodice and stands off a little more at hip and knee. In a crouch the ivory skirt came through there"
    }
   },
   "5-3-33": {
    "name": "Grand Open Robe with Pearl Clasps",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
     "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: vine with pearls and leaves round the hem, braid, five raised sprays on the train, strings of pearls beside the clasps, clasps with gilt leaves"
+    "2": "2026-12-30: Finish of 3.4.0: vine with pearls and leaves round the hem, braid, five raised sprays on the train, strings of pearls beside the clasps, clasps with gilt leaves",
+    "3": "2026-12-30: Starts under the bodice and stands off a little more at hip and knee. In a crouch the ivory skirt came through there"
    }
   },
   "5-3-34": {

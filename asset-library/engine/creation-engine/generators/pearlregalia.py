@@ -8,7 +8,8 @@ def layers(g):
     if g not in _L:
         L=_L[g]=Layers(G,g);L.base(count=18,depth=.24,lift=.14,cols=181,rows=13)
         L.panel('front',lambda t:-(6.5+17*t**.9),lambda t:6.5+17*t**.9,cols=43,y0=9.9,y1=23.45,rows=25)
-        L.robe('robe',*slit(3.2,17.5,.9),count=15,depth=.85,lift=.55,seed=5,gap=.34)
+        # In a crouch the hip folds here, and the ivory skirt with its few rows came through. The robe starts under the bodice and stands off a little more at the hip and above the knee.
+        p=L.robe('robe',*slit(3.2,17.5,.9),count=15,depth=.85,lift=.55,seed=5,gap=.42,ease_=.10,top=9.25);L.add('robe',shift(p,.32*np.exp(-((p[...,1]-10.3)/.7)**2)+.14*np.exp(-((p[...,1]-14.2)/2.)**2)))
     return _L[g]
 def under(grand=0):yield from G.under('ink',grand,.36)
 def skirt(grand=0):
