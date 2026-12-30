@@ -71,8 +71,8 @@ def trunk(a,y,off=0.,chest=1.):
     d+=front*.055*bell(ax-(.50-.40*np.clip((y+1.4)/2.2,0,1)),.13)*ease((y+2.0)/.5)*ease((.75-y)/.2)
     back_=np.clip(-cos(a)*1.6,0,1);d+=back_*(.10*bell(ax-1.25,.55)*bell(y-2.4,.8)-.12*bell(ax,.26)*bell(y-4.8,3.0))
     return np.stack([x,y,z+m-d*np.where(cos(a)>0,1,-1)],-1)
-def body():
-    y=np.r_[np.linspace(-2.6,.4,16),np.linspace(.5,1.6,16)[0:],np.linspace(1.75,5,24),np.linspace(5.2,11.3,28)];a=np.linspace(0,TAU,81)
+def body(low=11.3):
+    y=np.r_[np.linspace(-2.6,.4,16),np.linspace(.5,1.6,16)[0:],np.linspace(1.75,5,24),np.linspace(5.2,11.3,28)];y=y[y<=low+1e-6];a=np.linspace(0,TAU,81)
     yield 'skin',sheet(trunk(a[None],y[:,None]),.5,closed=True)
 def fitted(off=.05,low=11.25):
     """A plain dark suit for looking at her proportions without the gown."""

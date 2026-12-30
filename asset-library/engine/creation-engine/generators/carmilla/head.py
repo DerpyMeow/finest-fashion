@@ -70,8 +70,8 @@ def skin():
 def ear(side):
     """A long ear that ends in a point and lies close, with rim, inner ridge, hollow and lobe."""
     s=np.linspace(0,1,27);k=np.linspace(0,1,9)[:,None];rim=curve([(0,16.0),(-.55,15.75),(-1.15,14.6),(-1.85,12.9),(-2.75,11.0),(-3.75,8.75),(-2.25,9.85),(-.85,10.45),(.05,11.35),(.42,12.7),(.30,14.6),(0,16.0)],60);c=np.array([-.45,13.4])
-    a=np.linspace(0,1,60)[None];r=np.array([0,.25,.46,.62,.74,.84,.92,.98,1.])[:,None];q=c+(rim[None]-c)*r[...,None];out=np.array([-.05,-.10,-.02,.16,.14,.10,.30,.34,.16])[:,None]+0*a;back=np.clip(.2-q[...,0],0,5);X=6.22+.52*back**.9+out+.10*np.clip(11.-q[...,1],0,3);f=sheet(place(np.stack([side*X,q[...,1],q[...,0]-.30],-1)),.5,toward=(0,M.CROWN+13*M.CM,0))
-    w=np.array([0,.35,.8,1.4])[:,None];b=np.stack([side*(X[-1]-.02-w),c[1]+(rim[None,:,1]-c[1])*(1-.16*w),c[0]+(rim[None,:,0]-c[0])*(1-.22*w)-.30],-1);n=sheet(place(b),.5,toward=(side*20,M.CROWN+13*M.CM,3.));return [f,n]
+    a=np.linspace(0,1,60)[None];r=np.array([0,.25,.46,.62,.74,.84,.92,.98,1.])[:,None];q=c+(rim[None]-c)*r[...,None];out=np.array([-.05,-.10,-.02,.16,.14,.10,.30,.34,.16])[:,None]+0*a;back=np.clip(.2-q[...,0],0,5);X=6.22+.52*back**.9+out+.10*np.clip(11.-q[...,1],0,3);f=sheet(place(np.stack([side*X,q[...,1],q[...,0]-.75],-1)),.5,toward=(0,M.CROWN+13*M.CM,0))
+    w=np.array([0,.35,.8,1.4])[:,None];b=np.stack([side*(X[-1]-.02-w),c[1]+(rim[None,:,1]-c[1])*(1-.16*w),c[0]+(rim[None,:,0]-c[0])*(1-.22*w)-.75],-1);n=sheet(place(b),.5,toward=(side*20,M.CROWN+13*M.CM,3.));return [f,n]
 def lashes(side,shut=False):
     """Fine dark lashes that grow longer towards the outer corner."""
     out=[]
@@ -106,7 +106,7 @@ def paint(res=512,shut=False):
     # Smoke on the lid: dark garnet at the lashes, soft into the crease and out to the temple.
     lid=on*ease((up-Y)/.05)*ease((Y-cr+.42)/.55);mix('#6d3247',.62*lid*(.35+.65*ease((ax-2.2)/2.6)));mix('#2e1420',.62*on*np.exp(-np.clip(up-Y,0,9)/.20)*(Y<up+.05)*ease((ax-1.7)/1.3));mix('#4a1f30',.45*on*bell(Y-cr,.075)*ease((ax-2.1)/.6)*ease((5.9-ax)/.5));mix('#7c5068',.34*on*np.exp(-np.clip(Y-lo,0,9)/.26)*(Y>lo-.05)*ease((ax-2)/2))
     if not shut:
-        d=almond(x,Y);w=front*ease((d+.02)/.05);mix('#e9dfe4',w);mix('#8f7488',w*.62*np.exp(-np.clip(Y-up,0,9)/.20));mix('#b79aa8',w*.5*(bell(ax-1.75,.22)+bell(ax-5.38,.28)))
+        d=almond(x,Y);w=front*ease((d+.02)/.05);mix('#d9cad3',w);mix('#8f7488',w*.62*np.exp(-np.clip(Y-up,0,9)/.20));mix('#b79aa8',w*.5*(bell(ax-1.75,.22)+bell(ax-5.38,.28)))
         X,Q,R=IRIS;rad=np.hypot(ax-X,Y-Q);ang=np.arctan2(Y-Q,ax-X);iris=w*ease((R-rad)/.05);t=np.clip(rad/R,0,1)[...,None];fibre=(.5+.5*cos(23*ang+3*sin(5*ang)))[...,None]
         c=rgb('#f0b45a')*(1-ease((t-.25)/.45))+rgb('#b3202c')*ease((t-.25)/.45);c=c*(.82+.28*fibre*(1-t))*(1-.62*ease((t-.80)/.18));c=c*(1-.45*np.exp(-np.clip(Y-up,0,9)/.22))[...,None]+0;img=img*(1-iris[...,None])+c*iris[...,None];mix('#120408',w*np.exp(-(((ax-X)/.17)**2+((Y-Q)/.30)**2)**3));mix('#ffffff',w*np.exp(-(np.hypot(x-np.sign(x)*X-.17,Y-Q+.20)/.115)**4))
         mix('#c98d99',w*bell(ax-1.72,.12)*.8)
