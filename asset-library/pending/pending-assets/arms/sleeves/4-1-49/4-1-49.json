@@ -49,8 +49,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 5448,
-   "faces": 3965
+   "vertices": 8901,
+   "faces": 7590
   },
   {
    "name": "right_petals",
@@ -65,8 +65,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 5448,
-   "faces": 3965
+   "vertices": 8901,
+   "faces": 7590
   },
   {
    "name": "left_sleeve",
@@ -81,8 +81,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 2620,
-   "faces": 2113
+   "vertices": 3150,
+   "faces": 2580
   },
   {
    "name": "right_sleeve",
@@ -97,8 +97,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 2620,
-   "faces": 2113
+   "vertices": 3150,
+   "faces": 2580
   },
   {
    "name": "left_hanging",
@@ -113,8 +113,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 1341,
-   "faces": 977
+   "vertices": 4353,
+   "faces": 4056
   },
   {
    "name": "right_hanging",
@@ -129,8 +129,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 1341,
-   "faces": 977
+   "vertices": 4353,
+   "faces": 4056
   }
  ],
  "cloths": [
@@ -162,17 +162,6 @@
     [101, "trims_2", "880f23", "da6f7e"],
     [102, "trims_3", "e3dacf", "fffffd"],
     [103, "trims_4", "9a7436", "d6b670"]
-   ]
-  },
-  {
-   "name": "threads",
-   "file": "4-1-49_threads.png",
-   "fabric": "mmms",
-   "colors": [
-    [100, "threads_1", "b6934f", "e4c984"],
-    [101, "threads_2", "b3904d", "e4c984"],
-    [102, "threads_3", "281513", "d7b975"],
-    [103, "threads_4", "881427", "c83a50"]
    ]
   }
  ]

@@ -33,8 +33,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 4901,
-   "faces": 4068
+   "vertices": 5125,
+   "faces": 4448
   },
   {
    "name": "insert",
@@ -49,8 +49,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 5279,
-   "faces": 3484
+   "vertices": 481,
+   "faces": 432
   },
   {
    "name": "closing",
@@ -65,8 +65,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 520,
-   "faces": 333
+   "vertices": 1176,
+   "faces": 882
   },
   {
    "name": "waist",
@@ -81,25 +81,17 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 658,
-   "faces": 394
+   "vertices": 1169,
+   "faces": 820
   }
  ],
  "cloths": [
   {
    "name": "skin",
    "file": "3-1-54_skin.png",
-   "fabric": "s",
+   "fabric": "k",
    "colors": [
-    [0, "skin", "eee2e8", "fffbfc"]
-   ]
-  },
-  {
-   "name": "velvet",
-   "file": "3-1-54_velvet.png",
-   "fabric": "v",
-   "colors": [
-    [0, "velvet", "951129", "c62740"]
+    [0, "skin", "f7ecea", "fff5f3"]
    ]
   },
   {
@@ -133,17 +125,6 @@
     [101, "trims_2", "880f23", "da6f7e"],
     [102, "trims_3", "e3dacf", "fffffd"],
     [103, "trims_4", "9a7436", "d6b670"]
-   ]
-  },
-  {
-   "name": "threads",
-   "file": "3-1-54_threads.png",
-   "fabric": "mmms",
-   "colors": [
-    [100, "threads_1", "b6934f", "e4c984"],
-    [101, "threads_2", "b3904d", "e4c984"],
-    [102, "threads_3", "281513", "d7b975"],
-    [103, "threads_4", "881427", "c83a50"]
    ]
   }
  ]

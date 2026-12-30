@@ -27,7 +27,7 @@
    "file": "1-2-29_portrait.png",
    "fabric": "f",
    "colors": [
-    [0, "portrait", "f6eef1", "fbf3f5"]
+    [0, "portrait", "f7e9e8", "fbf0ec"]
    ]
   },
   {
@@ -35,7 +35,7 @@
    "file": "1-2-29_blink.png",
    "fabric": "f",
    "colors": [
-    [0, "blink", "f6eef1", "fbf3f5"]
+    [0, "blink", "f7e9e8", "fbefec"]
    ]
   }
  ]

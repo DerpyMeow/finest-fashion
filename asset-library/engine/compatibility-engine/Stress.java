@@ -205,6 +205,9 @@ public final class Stress{
     case "await"->await(a[1],a.length>2?Integer.parseInt(a[2]):90);
     // puts a look on as the wardrobe does, so the others get to know it. Without a look: nothing.
     case "put"->{String t=line.trim().substring(3).trim();run(()->{m(k("Closet"),"wear",k("Look")).invoke(null,t.isEmpty()?null:look(t));return null;});if(!t.isEmpty())ready();}
+    case "regal"->{int pace=Integer.parseInt(a[1]);run(()->{m(k("Closet"),"regal",boolean.class,int.class).invoke(null,pace>0,pace>0?pace:68);return null;});}
+    case "fly"->run(()->{var b=mc.f_91074_.m_150110_();b.f_35935_=a[1].equals("on");mc.f_91074_.m_6885_();return null;});
+    case "where"->log(name+" "+run(()->String.format(Locale.ROOT,"%.3f %.3f %.3f",mc.f_91074_.m_20185_(),mc.f_91074_.m_20186_(),mc.f_91074_.m_20189_())));
     case "gesture"->{int g=Integer.parseInt(a[1]);run(()->{m(k("Closet"),"gesture",int.class).invoke(null,g);return null;});}
     // this look, bare or nobody must be what this game shows of the other player within ten seconds
     case "expect"->{String t=line.trim().substring(7),want=t.matches("nobody|bare")?t:run(()->(String)m(k("Look"),"text").invoke(look(t))),is="";long from=System.nanoTime();while(!(is=other()).equals(want)&&System.nanoTime()-from<10_000_000_000L)Thread.sleep(20);

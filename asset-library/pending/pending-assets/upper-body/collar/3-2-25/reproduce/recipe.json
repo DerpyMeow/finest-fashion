@@ -78,53 +78,6 @@
      "lit": "#e2c37c"
     }
    ]
-  },
-  "threads": {
-   "kind": "at_sheet_vine",
-   "cells": [
-    {
-     "kind": "vq_thorn_vine",
-     "color": "#bd944a",
-     "deep": "#5e4219",
-     "lit": "#ead08c"
-    },
-    {
-     "kind": "vq_wing_vine",
-     "color": "#bd944a",
-     "deep": "#5e4219",
-     "lit": "#ead08c"
-    },
-    {
-     "kind": "vq_band",
-     "accent": "#160a10",
-     "color": "#bd944a",
-     "deep": "#5e4219",
-     "lit": "#ead08c"
-    },
-    {
-     "kind": "vq_lattice_vine",
-     "color": "#8a0c22",
-     "petal": "#8a0c22",
-     "lit": "#c93a50"
-    }
-   ]
-  },
-  "soft": {
-   "kind": "at_sheet_vine",
-   "cells": [
-    {
-     "kind": "vq_wing_vine",
-     "color": "#c9ad84",
-     "deep": "#8a7058",
-     "lit": "#efdcb8"
-    },
-    {
-     "kind": "vq_lattice_vine",
-     "color": "#b48c46",
-     "petal": "#b48c46",
-     "lit": "#e4c884"
-    }
-   ]
   }
  },
  "profiles": {

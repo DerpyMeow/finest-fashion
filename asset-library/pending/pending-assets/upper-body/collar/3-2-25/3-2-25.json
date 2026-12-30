@@ -17,8 +17,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 11946,
-   "faces": 8961
+   "vertices": 11169,
+   "faces": 8663
   }
  ],
  "cloths": [
@@ -50,28 +50,6 @@
     [101, "trims_2", "880f23", "da6f7e"],
     [102, "trims_3", "e3dacf", "fffffd"],
     [103, "trims_4", "9a7436", "d6b670"]
-   ]
-  },
-  {
-   "name": "threads",
-   "file": "3-2-25_threads.png",
-   "fabric": "mmms",
-   "colors": [
-    [100, "threads_1", "b6934f", "e4c984"],
-    [101, "threads_2", "b3904d", "e4c984"],
-    [102, "threads_3", "281513", "d7b975"],
-    [103, "threads_4", "881427", "c83a50"]
-   ]
-  },
-  {
-   "name": "soft",
-   "file": "3-2-25_soft.png",
-   "fabric": "msss",
-   "colors": [
-    [100, "soft_1", "bfa681", "ead6b2"],
-    [101, "soft_2", "ab894a", "e3c783"],
-    [102, "soft_3", "ac8a4b", "e4c884"],
-    [103, "soft_4", "ab894a", "e3c783"]
    ]
   }
  ]

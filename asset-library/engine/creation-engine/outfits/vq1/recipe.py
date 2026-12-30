@@ -12,23 +12,24 @@ mats=dict(
  soft=C('at_sheet_vine',cells=[C('vq_wing_vine',color='#c9ad84',deep='#8a7058',lit='#efdcb8'),C('vq_lattice_vine',color='#b48c46',petal='#b48c46',lit='#e4c884')]),
  device=C('vq_device_vine'),
  hair=C('tr_hair',color='#8a0f1f',deep='#2e040b',lit='#e25a58'),
- skin=C('at_cloth',color='#f6ebee',deep='#cdb6cf',lit='#fffafa',shadow='#a78fb0'),
- portrait=C('at_face',color='#fbf3f4',style='vesper'),blink=C('at_blink',color='#fbf3f4',style='vesper'))
+ # The game puts its own skin in the place of whatever is called skin, except on the ears, which belong to the hair.
+ skin=C('skin',color='#f8edeb'),ear=C('at_cloth',color='#f8edeb',deep='#dcc4cb',lit='#fffaf8',shadow='#c3a5b1'),
+ portrait=C('at_face',color='#fcf1ed',style='vesper'),blink=C('at_blink',color='#fcf1ed',style='vesper'))
 def P(i,part,bone,**k):return dict(id=i,kind='vesper',part=part,bone=bone,**k)
 arms=lambda i,p,**k:[P('left_'+i,p,'left',side=1,**k),P('right_'+i,p,'right',side=-1,**k)]
 A={
  '1-1':dict(figure='figure.json'),
  '1-2':dict(pieces=[dict(id='face',kind='penelope',part='face',bone='face')],materials=['portrait','blink']),
- '1-3':dict(pieces=[P('crown','crown','head'),P('coil','coil','head'),P('ears','ears','head'),P('falls','falls','fringe',motion='falls',span=[-2.,8.6])],materials=['hair','skin']),
- '2-1':dict(pieces=[P('headdress','headdress','head')],materials=['velvet','cloths','trims','threads']),
+ '1-3':dict(pieces=[P('crown','crown','head'),P('coil','coil','head'),P('ears','ears','head'),P('falls','falls','fringe',motion='falls',span=[-2.,8.6])],materials=['hair','ear','trims']),
+ '2-1':dict(pieces=[P('headdress','headdress','head')],materials=['trims']),
  '2-3':dict(pieces=[P('earrings','earrings','head')],materials=['trims']),
- '3-1':dict(pieces=[P('shoulders','skin','body'),P('bodice','bodice','body'),P('insert','insert','body'),P('closing','closing','body'),P('waist','waist','body')],materials=['skin','velvet','cloths','silks','trims','threads']),
- '3-2':dict(pieces=[P('collar','collar','body')],materials=['velvet','silks','trims','threads','soft']),
- '3-3':dict(pieces=[P('necklace','necklace','body')],materials=['trims','cloths','threads']),
+ '3-1':dict(pieces=[P('shoulders','skin','body'),P('bodice','bodice','body'),P('insert','insert','body'),P('closing','closing','body'),P('waist','waist','body')],materials=['skin','cloths','silks','trims']),
+ '3-2':dict(pieces=[P('collar','collar','body')],materials=['velvet','silks','trims']),
+ '3-3':dict(pieces=[P('necklace','necklace','body')],materials=['trims']),
  '5-1':dict(pieces=[P('under','under','skirt',motion='gala',span=[9.8,23.7])],materials=['cloths']),
- '5-2':dict(pieces=[P('skirt','skirt','skirt',motion='gala',span=[9.8,23.7])],materials=['cloths','silks','trims','threads']),
- '5-3':dict(pieces=[P('overskirt','overskirt','overskirt',motion='gala',span=[9.8,23.7]),P('train','train','overskirt',motion='gala',span=[9.8,23.7])],materials=['cloths','trims','threads','device']),
- '5-4':dict(pieces=[P(k,k,'overskirt',motion='gala',span=[9.8,23.7]) for k in('hips','girdle','bustle')],materials=['cloths','trims','threads','soft']),
- '4-1':dict(pieces=arms('shoulder','shoulder')+arms('petals','petals')+arms('sleeve','sleeve')+[P('left_hanging','hanging','capelet',side=1),P('right_hanging','hanging','capelet',side=-1)],materials=['velvet','cloths','trims','threads']),
+ '5-2':dict(pieces=[P('skirt','skirt','skirt',motion='gala',span=[9.8,23.7])],materials=['cloths','trims']),
+ '5-3':dict(pieces=[P('overskirt','overskirt','overskirt',motion='gala',span=[9.8,23.7]),P('train','train','overskirt',motion='gala',span=[9.8,23.7])],materials=['cloths','silks','trims']),
+ '5-4':dict(pieces=[P(k,k,'overskirt',motion='gala',span=[9.8,23.7]) for k in('hips','girdle','bustle')],materials=['cloths','trims']),
+ '4-1':dict(pieces=arms('shoulder','shoulder')+arms('petals','petals')+arms('sleeve','sleeve')+[P('left_hanging','hanging','capelet',side=1),P('right_hanging','hanging','capelet',side=-1)],materials=['velvet','cloths','trims']),
 }
 json.dump(dict(id='vesper',materials=mats,profiles=dict(falls=[.95,.17,.62,.9,.5],gala=[1.18,.205,.6,.86,.34]),assets=A),open(Path(__file__).with_name('vesper.json'),'w'),indent=1)

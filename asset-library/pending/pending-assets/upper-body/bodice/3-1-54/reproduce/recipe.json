@@ -37,18 +37,8 @@
  ],
  "materials": {
   "skin": {
-   "kind": "at_cloth",
-   "color": "#f6ebee",
-   "deep": "#cdb6cf",
-   "lit": "#fffafa",
-   "shadow": "#a78fb0"
-  },
-  "velvet": {
-   "kind": "nd_velvet",
-   "color": "#a3122c",
-   "deep": "#430716",
-   "lit": "#c82a42",
-   "shadow": "#22030b"
+   "kind": "skin",
+   "color": "#f8edeb"
   },
   "cloths": {
    "kind": "at_sheet_vine",
@@ -140,36 +130,6 @@
      "color": "#9a7436",
      "deep": "#4a3411",
      "lit": "#e2c37c"
-    }
-   ]
-  },
-  "threads": {
-   "kind": "at_sheet_vine",
-   "cells": [
-    {
-     "kind": "vq_thorn_vine",
-     "color": "#bd944a",
-     "deep": "#5e4219",
-     "lit": "#ead08c"
-    },
-    {
-     "kind": "vq_wing_vine",
-     "color": "#bd944a",
-     "deep": "#5e4219",
-     "lit": "#ead08c"
-    },
-    {
-     "kind": "vq_band",
-     "accent": "#160a10",
-     "color": "#bd944a",
-     "deep": "#5e4219",
-     "lit": "#ead08c"
-    },
-    {
-     "kind": "vq_lattice_vine",
-     "color": "#8a0c22",
-     "petal": "#8a0c22",
-     "lit": "#c93a50"
     }
    ]
   }

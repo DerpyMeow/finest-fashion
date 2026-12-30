@@ -17,8 +17,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 7454,
-   "faces": 6306
+   "vertices": 5888,
+   "faces": 5216
   },
   {
    "name": "girdle",
@@ -33,8 +33,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 3391,
-   "faces": 1986
+   "vertices": 1162,
+   "faces": 984
   },
   {
    "name": "bustle",
@@ -49,8 +49,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 5201,
-   "faces": 4116
+   "vertices": 4025,
+   "faces": 3332
   }
  ],
  "cloths": [
@@ -74,28 +74,6 @@
     [101, "trims_2", "880f23", "da6f7e"],
     [102, "trims_3", "e3dacf", "fffffd"],
     [103, "trims_4", "9a7436", "d6b670"]
-   ]
-  },
-  {
-   "name": "threads",
-   "file": "5-4-35_threads.png",
-   "fabric": "mmms",
-   "colors": [
-    [100, "threads_1", "b6934f", "e4c984"],
-    [101, "threads_2", "b3904d", "e4c984"],
-    [102, "threads_3", "281513", "d7b975"],
-    [103, "threads_4", "881427", "c83a50"]
-   ]
-  },
-  {
-   "name": "soft",
-   "file": "5-4-35_soft.png",
-   "fabric": "msss",
-   "colors": [
-    [100, "soft_1", "bfa681", "ead6b2"],
-    [101, "soft_2", "ab894a", "e3c783"],
-    [102, "soft_3", "ac8a4b", "e4c884"],
-    [103, "soft_4", "ab894a", "e3c783"]
    ]
   }
  ]

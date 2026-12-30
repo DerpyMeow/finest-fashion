@@ -55,6 +55,39 @@
     }
    ]
   },
+  "silks": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#efe4d3",
+     "deep": "#b7a4a8",
+     "lit": "#fffaf0",
+     "shadow": "#87748a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#d9cbbf",
+     "deep": "#94818c",
+     "lit": "#fbf3e8",
+     "shadow": "#6d5b6d"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#a5182f",
+     "deep": "#54091b",
+     "lit": "#d23c50",
+     "shadow": "#30050f"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#6d1025",
+     "deep": "#30060f",
+     "lit": "#9c2a42",
+     "shadow": "#1a0308"
+    }
+   ]
+  },
   "trims": {
    "kind": "at_sheet_vine",
    "cells": [
@@ -81,39 +114,6 @@
      "lit": "#e2c37c"
     }
    ]
-  },
-  "threads": {
-   "kind": "at_sheet_vine",
-   "cells": [
-    {
-     "kind": "vq_thorn_vine",
-     "color": "#bd944a",
-     "deep": "#5e4219",
-     "lit": "#ead08c"
-    },
-    {
-     "kind": "vq_wing_vine",
-     "color": "#bd944a",
-     "deep": "#5e4219",
-     "lit": "#ead08c"
-    },
-    {
-     "kind": "vq_band",
-     "accent": "#160a10",
-     "color": "#bd944a",
-     "deep": "#5e4219",
-     "lit": "#ead08c"
-    },
-    {
-     "kind": "vq_lattice_vine",
-     "color": "#8a0c22",
-     "petal": "#8a0c22",
-     "lit": "#c93a50"
-    }
-   ]
-  },
-  "device": {
-   "kind": "vq_device_vine"
   }
  },
  "profiles": {

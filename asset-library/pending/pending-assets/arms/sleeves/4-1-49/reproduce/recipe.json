@@ -128,36 +128,6 @@
      "lit": "#e2c37c"
     }
    ]
-  },
-  "threads": {
-   "kind": "at_sheet_vine",
-   "cells": [
-    {
-     "kind": "vq_thorn_vine",
-     "color": "#bd944a",
-     "deep": "#5e4219",
-     "lit": "#ead08c"
-    },
-    {
-     "kind": "vq_wing_vine",
-     "color": "#bd944a",
-     "deep": "#5e4219",
-     "lit": "#ead08c"
-    },
-    {
-     "kind": "vq_band",
-     "accent": "#160a10",
-     "color": "#bd944a",
-     "deep": "#5e4219",
-     "lit": "#ead08c"
-    },
-    {
-     "kind": "vq_lattice_vine",
-     "color": "#8a0c22",
-     "petal": "#8a0c22",
-     "lit": "#c93a50"
-    }
-   ]
   }
  },
  "profiles": {

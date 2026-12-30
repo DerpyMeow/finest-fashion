@@ -17,8 +17,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 11014,
-   "faces": 8763
+   "vertices": 7099,
+   "faces": 6384
   }
  ],
  "cloths": [
@@ -42,17 +42,6 @@
     [101, "trims_2", "880f23", "da6f7e"],
     [102, "trims_3", "e3dacf", "fffffd"],
     [103, "trims_4", "9a7436", "d6b670"]
-   ]
-  },
-  {
-   "name": "threads",
-   "file": "5-2-96_threads.png",
-   "fabric": "mmms",
-   "colors": [
-    [100, "threads_1", "b6934f", "e4c984"],
-    [101, "threads_2", "b3904d", "e4c984"],
-    [102, "threads_3", "281513", "d7b975"],
-    [103, "threads_4", "881427", "c83a50"]
    ]
   }
  ]

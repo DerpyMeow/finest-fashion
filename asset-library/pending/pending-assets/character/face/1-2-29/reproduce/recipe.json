@@ -14,12 +14,12 @@
  "materials": {
   "portrait": {
    "kind": "at_face",
-   "color": "#fbf3f4",
+   "color": "#fcf1ed",
    "style": "vesper"
   },
   "blink": {
    "kind": "at_blink",
-   "color": "#fbf3f4",
+   "color": "#fcf1ed",
    "style": "vesper"
   }
  },

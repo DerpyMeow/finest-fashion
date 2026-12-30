@@ -71,9 +71,13 @@ NEW=dict(
  celeste=one("Celeste's Face",'#5b3424',dict(top=4.49,peak=.62,low=5.18,yi=5.12,yo=4.55,fold=.20),dict(y=3.96,arch=.54,peak=.72,tail=.24,x0=.84,x1=3.52),(3.70,4.24),browsize=.90,brown=('#1b0f0b','#0a0504'),iris=HAZEL,eye=(1.99,4.84,.505),lash='#060303',warm='#331a14',cheek=.18,lid='#8a5a34',lashes=1.22,mouth=('#7e2f3e','#561426','#733040','#26060e'),smile=-.006,half=.52,lips=(1.20,1.18),nose=1.02,bone=.50,shadow=('#9a6a36',.34),tone=1),
  imani=one("Imani's Face",'#4a2a1e',dict(top=4.45,peak=.54,low=5.25,yi=5.08,yo=4.72,fold=.26),dict(y=3.86,arch=.36,peak=.62,tail=.38,x0=.78,x1=3.46),(3.52,4.50),browsize=1.16,brown=('#160c09','#070403'),iris=BROWN,eye=(1.96,4.87,.52),lash='#040202',warm='#28130e',cheek=.26,lid='#542c26',lashes=1.00,mouth=('#8d4540','#5e1f22','#813a38','#280a0c'),smile=.020,half=.59,lips=(1.10,1.28),nose=1.18,mole=(-1.62,5.92),tone=1))
 STYLES.update(NEW)
-# The vampire queen. Narrow eyes under a low lid, thin sharp brows, muted lips. veil: the lavender in which her white skin is shaded.
-STYLES['vesper']=one("Vesper's Face",'#fff9f5',dict(top=4.43,peak=.60,low=5.17,yi=5.16,yo=4.44,fold=.170,open_=.95,xi=.84,xo=3.32),dict(y=4.10,arch=.50,peak=.80,tail=.10,x0=.74,x1=3.60),(3.80,4.12),browsize=1.0,brown=('#5d2430','#2a0f18'),iris=('#2c0209','#7d0d1c','#b81f2c','#f29a68','#140105'),eye=(2.02,4.80,.60),
-    lash='#120910',warm='#694058',cheek=.05,lid='#8f78a8',lashes=1.20,crease_=1.15,mouth=('#a04a5c','#74192d','#982c42','#330a16'),smile=-.016,half=.66,lips=(1.28,1.2),nose=.88,bone=.55,shadow=('#6d3f63',.42),veil='#dcc6d2',veiled='#b89fba')
+# The vampire queen: the face of Seraphina, line by line, grown colder. The upper lid rests a little lower on the iris, the brows lie closer and run out
+# longer, the lips are fuller and deeper in color. veil: how much of the warmth in her skin turns to porcelain.
+STYLES['vesper']=dict(name="Vesper's Face",skin='#fcf1ed',upper=[(.90,5.105),(1.20,4.865),(1.62,4.635),(2.12,4.480),(2.60,4.435),(2.95,4.470),(3.17,4.515)],
+    lower=[(.90,5.105),(1.24,5.200),(1.70,5.250),(2.20,5.185),(2.64,5.000),(2.97,4.750),(3.17,4.515)],shut=[(.92,5.045),(1.26,5.120),(1.70,5.150),(2.20,5.085),(2.64,4.925),(2.97,4.710),(3.17,4.540)],
+    crease=[(1.22,4.620),(1.64,4.390),(2.14,4.225),(2.64,4.190),(3.08,4.260)],wing=(3.60,4.170),brow=[(.76,4.060),(1.28,3.855),(1.94,3.625),(2.60,3.480),(3.12,3.520),(3.54,3.700)],browsize=1.04,
+    brown=('#5a2a35','#2c1119'),iris=('#4a0613','#8e1426','#c93a48','#f39a94','#1c0308'),eye=(1.95,4.855,.530),lash='#150c12',warm='#7d4656',cheek=.09,lid='#a26a80',lashes=1.14,crease_=1.05,
+    mouth=('#c0606c','#8f2038','#b23a4c','#4c0f1f'),smile=-.006,half=.58,lips=(1.18,1.18),nose=.94,bone=.24,shadow=('#7b4560',.26),veil=.55)
 def recipes():
     return {k:dict(type='1-2',name=s['name'],pieces=PIECES,materials=dict(portrait=dict(kind='at_face',color=s['skin'],style=k),blink=dict(kind='at_blink',color=s['skin'],style=k))) for k,s in NEW.items()}
 # Colors of light on skin. On a darker complexion they are deepened with it.
@@ -87,7 +91,7 @@ def portrait(n,color,closed,S):
     base=mix(rgb(color),rgb('#e3a7a0')*tone,.18*(a/4)**4+.18*(1-y)**3+.14*y**12)
     def paint(c,t):
         nonlocal base
-        base=mix(base,(rgb(COLD.get(c,c) if cold else c)*tone if c in SKINS else rgb(c)) if isinstance(c,str) else c,t)
+        base=mix(base,((rgb(c)+(rgb(COLD.get(c,c))-rgb(c))*S['veil'] if cold else rgb(c))*tone if c in SKINS else rgb(c)) if isinstance(c,str) else c,t)
     def spot(dx,dy,w,h):return exp(-(dx/w)**2-(dy/h)**2)
     def cut(t,soft=1):return np.clip(.5+t*62/soft,0,1)
     def curve(points,m=48):return path(np.array([[p[0],p[1],0] for p in points],float),m)[:,:2]
@@ -102,11 +106,9 @@ def portrait(n,color,closed,S):
         if fade[0]:ink*=ease(at/fade[0])
         if fade[1]:ink*=ease((1-at)/fade[1])
         layer=np.zeros((n,n));layer[box]=ink;paint(c,layer)
-    if S.get('veil'):
-        # White skin takes its shade in lavender: few clear shapes at the temples, under the cheekbones, below brow, nose and lip.
-        V,W=S['veil'],S['veiled'];base=mix(rgb(color),rgb(V),.12*(a/4)**5);side=.13*(1+.50*(X>0));k=np.interp(Y,[2.6,4.2,5.2,5.9,6.6,7.3,8.0],[3.62,3.58,3.46,3.02,2.72,2.46,2.00]);base=mix(base,rgb(V),side*ease((a-k)/.42+.35)*ease((Y-2.4)/1.4));base=mix(base,rgb(W),.20*ease((a-k-.30)/.6)*ease((Y-5.0)/1.4))
-        for dx,dy,w,h,o in((a-1.02,Y-4.52,.42,.46,.42),(X-.02,Y-6.06,.34,.10,.34),(X,Y-6.86,.42,.10,.42),(a-2.2,Y-4.05,1.05,.20,.22)):base=mix(base,rgb(V),o*spot(dx,dy,w,h))
-        base=mix(base,rgb('#ffffff'),.55*spot(X+.4,Y-3.2,1.5,.9)+.45*spot(a-2.55,Y-5.32,.55,.16)+.40*spot(X+.05,Y-7.25,.42,.22))
+    if cold:
+        # Porcelain: the warm edges of the wash turn cool, and the light lies on forehead, cheekbones and chin.
+        base=mix(rgb(color),rgb('#d9bfcb'),.15*(a/4)**4+.10*(1-y)**3+.14*y**12);base=mix(base,rgb('#ffffff'),.40*spot(X+.3,Y-3.3,1.5,.8)+.30*spot(a-2.45,Y-5.36,.60,.18)+.25*spot(X+.05,Y-7.2,.45,.22))
     # Washes, nose.
     paint('#ffe6da',.50*spot(X,Y-5.2,1.5,2.2));paint('#ea8f93',S['cheek']*spot(a-2.62,Y-5.55,.98,.44));paint('#f4b3a6',.6*S['cheek']*spot(a-2.30,Y-5.90,1.2,.60))
     paint('#d99a94',.14*spot(a-3.95,Y-6.9,.85,1.5));paint('#c98a94',.20*bell(Y-3.02,.62));paint(S['lid'],.26*spot(a-2.15,Y-4.18,1.10,.34));paint(S['lid'],.18*spot(a-2.95,Y-4.34,.52,.28))

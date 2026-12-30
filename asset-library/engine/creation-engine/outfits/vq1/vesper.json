@@ -158,20 +158,24 @@
    "lit": "#e25a58"
   },
   "skin": {
+   "kind": "skin",
+   "color": "#f8edeb"
+  },
+  "ear": {
    "kind": "at_cloth",
-   "color": "#f6ebee",
-   "deep": "#cdb6cf",
-   "lit": "#fffafa",
-   "shadow": "#a78fb0"
+   "color": "#f8edeb",
+   "deep": "#dcc4cb",
+   "lit": "#fffaf8",
+   "shadow": "#c3a5b1"
   },
   "portrait": {
    "kind": "at_face",
-   "color": "#fbf3f4",
+   "color": "#fcf1ed",
    "style": "vesper"
   },
   "blink": {
    "kind": "at_blink",
-   "color": "#fbf3f4",
+   "color": "#fcf1ed",
    "style": "vesper"
   }
  },
@@ -243,7 +247,8 @@
    ],
    "materials": [
     "hair",
-    "skin"
+    "ear",
+    "trims"
    ]
   },
   "2-1": {
@@ -256,10 +261,7 @@
     }
    ],
    "materials": [
-    "velvet",
-    "cloths",
-    "trims",
-    "threads"
+    "trims"
    ]
   },
   "2-3": {
@@ -310,11 +312,9 @@
    ],
    "materials": [
     "skin",
-    "velvet",
     "cloths",
     "silks",
-    "trims",
-    "threads"
+    "trims"
    ]
   },
   "3-2": {
@@ -329,9 +329,7 @@
    "materials": [
     "velvet",
     "silks",
-    "trims",
-    "threads",
-    "soft"
+    "trims"
    ]
   },
   "3-3": {
@@ -344,9 +342,7 @@
     }
    ],
    "materials": [
-    "trims",
-    "cloths",
-    "threads"
+    "trims"
    ]
   },
   "5-1": {
@@ -383,9 +379,7 @@
    ],
    "materials": [
     "cloths",
-    "silks",
-    "trims",
-    "threads"
+    "trims"
    ]
   },
   "5-3": {
@@ -415,9 +409,8 @@
    ],
    "materials": [
     "cloths",
-    "trims",
-    "threads",
-    "device"
+    "silks",
+    "trims"
    ]
   },
   "5-4": {
@@ -458,9 +451,7 @@
    ],
    "materials": [
     "cloths",
-    "trims",
-    "threads",
-    "soft"
+    "trims"
    ]
   },
   "4-1": {
@@ -525,8 +516,7 @@
    "materials": [
     "velvet",
     "cloths",
-    "trims",
-    "threads"
+    "trims"
    ]
   }
  }
