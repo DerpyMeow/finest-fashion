@@ -1,0 +1,30 @@
+{
+ "outfit": "vesper",
+ "recipe": "outfits/vq1/vesper.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "face",
+   "kind": "penelope",
+   "part": "face",
+   "bone": "face"
+  }
+ ],
+ "materials": {
+  "portrait": {
+   "kind": "at_face",
+   "color": "#fbf3f4",
+   "style": "vesper"
+  },
+  "blink": {
+   "kind": "at_blink",
+   "color": "#fbf3f4",
+   "style": "vesper"
+  }
+ },
+ "profiles": {
+  "falls": [0.95, 0.17, 0.62, 0.9, 0.5],
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ }
+}

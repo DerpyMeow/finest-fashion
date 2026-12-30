@@ -29,6 +29,9 @@ def cutout(work,thread,petal,light,edge=.34):
 def modern_():
     from .modern import textile
     return textile
+def vesper_():
+    from .vesper import textile
+    return textile
 def season_():
     from .season import textile
     return textile
@@ -39,7 +42,7 @@ def textile(kind,color='#ffffff',res=504,deep='#404040',lit='#ffffff',shadow=Non
     if kind=='at_sheet_vine':
         # Four small cloths share one tile. Each has its own padding, see cells().
         from .needle import textile as stitched_
-        h=res//2;tiles=[np.pad((stitched_ if k['kind'].startswith('nd_') else modern_() if k['kind'].startswith('md_') else season_() if k['kind'].startswith('sn_') else textile)(res=h-8,**k),((4,4),(4,4),(0,0)),mode='edge') for k in cells]
+        h=res//2;tiles=[np.pad((vesper_() if k['kind'].startswith('vq_') else stitched_ if k['kind'].startswith('nd_') else modern_() if k['kind'].startswith('md_') else season_() if k['kind'].startswith('sn_') else textile)(res=h-8,**k),((4,4),(4,4),(0,0)),mode='edge') for k in cells]
         while len(tiles)<4:tiles.append(tiles[-1])
         return np.concatenate([np.concatenate(tiles[:2],1),np.concatenate(tiles[2:4],1)])
     y,x=np.mgrid[:res,:res]/res;X=x*TAU;Y=y*TAU;c=rgb(color);rng,grain=grainy(res,310+seed+sum(map(ord,kind)))

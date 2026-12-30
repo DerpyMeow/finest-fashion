@@ -1,0 +1,37 @@
+{
+ "id": "5-1-70",
+ "name": "Black Column Underskirt",
+ "type": "underskirt",
+ "place": "underskirt",
+ "panels": [
+  {
+   "name": "under",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 816,
+   "faces": 704
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-1-70_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "a9142d", "e04a5a"],
+    [101, "cloths_2", "1a0f15", "432c35"],
+    [102, "cloths_3", "580e21", "87223e"],
+    [103, "cloths_4", "af8842", "e2c37b"]
+   ]
+  }
+ ]
+}

@@ -9,7 +9,7 @@ final class Catalog {
     private Catalog(){}
     /** @param hair labels of the two hairstyles, the first worn while the hair switch is on. */
     record Card(String id,int person,String title,int defaults,String hairOn,String hairOff,String mood){}
-    static final String[] PEOPLE={"Rudbeckia","Penelope","Seraphina","Anok","Isolde","Rosalie","Vivienne","Amara","Marcelle","Odette","Maeve","Katya","Beatrice","Freya","Hana","Lucia","Noor","Elena","Mei","Priya","Marisol","Leila","Tala","Inez","Adaeze","Josephine","Zuri","Celeste","Imani"};
+    static final String[] PEOPLE={"Rudbeckia","Penelope","Seraphina","Anok","Isolde","Rosalie","Vivienne","Amara","Marcelle","Odette","Maeve","Katya","Beatrice","Freya","Hana","Lucia","Noor","Elena","Mei","Priya","Marisol","Leila","Tala","Inez","Adaeze","Josephine","Zuri","Celeste","Imani","Carmilla"};
     /** A picture that is one single cloth. */
     static final int WHOLE=99;
     /** Components that are chosen by kind and not by outfit. */
@@ -64,7 +64,7 @@ final class Catalog {
             if(!cards.containsKey(a[1])&&(bag||!OPTIONS.containsKey(a[2])))singles.put(a[1],new Card(a[1],0,a[4],2,a[4],a[4],""));traits(a,5);
         }
         for(String[] a:rows("fittings.txt",5))fittings.computeIfAbsent(a[0],k->new ArrayList<>()).add(new Fitting(a[1],three(a[2]),three(a[3]),three(a[4])));
-        // Figures: identity|name|habits|seven measures|body|arm|leg. The first one needs no measures.
+        // Figures: identity|name|habits|seven measures, or ten with length, width and jaw of the head|body|arm|leg. The first one needs no measures.
         for(String[] a:rows("figures.txt",3)){figures.put(a[0],a[1]);if(a.length>=7)measures.put(a[0],a);if(List.of(a[2].split(" ")).contains("legs"))legs=a[0];}
         for(String[] a:rows("retired.txt",3))retired.put(a[0],new Retired(a[0],a[1],List.of(a[2].split(" "))));
         try(var s=Catalog.class.getResourceAsStream("/assets/finest_fashion/wardrobe/components.txt")){
@@ -130,8 +130,8 @@ final class Catalog {
     /** The figure for a skirt that shows the legs, or null if this one does not. */
     static String legged(String skirt){return skirt!=null&&legs!=null&&traits.getOrDefault("mini",Set.of()).contains(skirt)?legs:null;}
     static Stature.Measures measures(String id){
-        String[] a=measures.get(id);if(a==null)return null;String[] n=a[3].split(" ");float[] f=new float[7];for(int i=0;i<7;i++)f[i]=Float.parseFloat(n[i]);
-        return new Stature.Measures(f[0],f[1],f[2],f[3],f[4],f[5],f[6],table(a[4]),table(a[5]),table(a[6]));
+        String[] a=measures.get(id);if(a==null)return null;String[] n=a[3].split(" ");float[] f={0,0,0,0,0,0,0,1,1,1};for(int i=0;i<Math.min(10,n.length);i++)f[i]=Float.parseFloat(n[i]);
+        return new Stature.Measures(f[0],f[1],f[2],f[3],f[4],f[5],f[6],f[7],f[8],f[9],table(a[4]),table(a[5]),table(a[6]));
     }
     private static float[][] table(String s){
         String[] rows=s.split(",");var out=new float[rows.length][];for(int i=0;i<rows.length;i++){String[] n=rows[i].split(" ");out[i]=new float[n.length];for(int k=0;k<n.length;k++)out[i][k]=Float.parseFloat(n[k]);}return out;

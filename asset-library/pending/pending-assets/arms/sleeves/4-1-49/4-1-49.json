@@ -1,0 +1,179 @@
+{
+ "id": "4-1-49",
+ "name": "Bladed Crimson Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "panels": [
+  {
+   "name": "left_shoulder",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "right_shoulder",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 606,
+   "faces": 508
+  },
+  {
+   "name": "left_petals",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5448,
+   "faces": 3965
+  },
+  {
+   "name": "right_petals",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5448,
+   "faces": 3965
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2620,
+   "faces": 2113
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2620,
+   "faces": 2113
+  },
+  {
+   "name": "left_hanging",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1335,
+   "faces": 977
+  },
+  {
+   "name": "right_hanging",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1335,
+   "faces": 977
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "4-1-49_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "951129", "c62740"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "4-1-49_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "a9142d", "e04a5a"],
+    [101, "cloths_2", "1a0f15", "432c35"],
+    [102, "cloths_3", "580e21", "87223e"],
+    [103, "cloths_4", "af8842", "e2c37b"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "4-1-49_trims.png",
+   "fabric": "mggm",
+   "colors": [
+    [100, "trims_1", "bd944a", "ead090"],
+    [101, "trims_2", "880f23", "da6f7e"],
+    [102, "trims_3", "e3dacf", "fffffd"],
+    [103, "trims_4", "9a7436", "d6b670"]
+   ]
+  },
+  {
+   "name": "threads",
+   "file": "4-1-49_threads.png",
+   "fabric": "mmms",
+   "colors": [
+    [100, "threads_1", "b6934f", "e4c984"],
+    [101, "threads_2", "b3904d", "e4c984"],
+    [102, "threads_3", "281513", "d7b975"],
+    [103, "threads_4", "881427", "c83a50"]
+   ]
+  }
+ ]
+}

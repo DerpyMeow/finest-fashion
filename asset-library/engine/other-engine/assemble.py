@@ -225,11 +225,11 @@ def build(lib=None,only=None,pending=False):
     return files,content
 def tints(p):return ';'.join(k+':'+','.join(f"{n}={c.lstrip('#')}" for n,c in d.items()) for k,d in p['dyes'].items())
 def figures(lib):
-    """One line for each figure: asset | name | habits | seven measures | body | arm | leg. All but the first are a map from it, see Stature."""
+    """One line for each figure: asset | name | habits | seven measures (ten with length, width and jaw of the head) | body | arm | leg. All but the first are a map from it, see Stature."""
     out=[];row=lambda r:' '.join('%g'%x for x in r)
     for i in sorted((i for i in lib.live() if parse(i)[0]=='1-1'),key=order):
         f=lib.get(i).facts;m=f.get('measures');line=[i,lib.assets[i]['name'],' '.join(f.get('traits',[]))]
-        if m:line+=[row(m[k] for k in('axis','limb','head','neck','out','foot','tall'))]+[','.join(map(row,m[k])) for k in('body','arm','leg')]
+        if m:line+=[row(m[k] for k in('axis','limb','head','neck','out','foot','tall')+(('long','slim','jaw') if 'long' in m else ()))]+[','.join(map(row,m[k])) for k in('body','arm','leg')]
         out.append('|'.join(line))
     return ''.join(l+'\n' for l in out).encode()
 def fittings(lib,order_=()):

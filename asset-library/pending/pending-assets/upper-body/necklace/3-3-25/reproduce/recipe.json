@@ -1,0 +1,110 @@
+{
+ "outfit": "vesper",
+ "recipe": "outfits/vq1/vesper.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "necklace",
+   "kind": "vesper",
+   "part": "necklace",
+   "bone": "body"
+  }
+ ],
+ "materials": {
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#bd944a",
+     "deep": "#63461b",
+     "lit": "#f3dc9e"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#8f1024",
+     "lit": "#f7a0ab"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#efe6da",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#9a7436",
+     "deep": "#4a3411",
+     "lit": "#e2c37c"
+    }
+   ]
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#b8142f",
+     "deep": "#560817",
+     "lit": "#e4505f",
+     "shadow": "#2a030b"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#1c1016",
+     "deep": "#0c0509",
+     "lit": "#483039",
+     "shadow": "#060204"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#5d0f22",
+     "deep": "#2a0610",
+     "lit": "#8a2440",
+     "shadow": "#170309"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#b98f45",
+     "deep": "#694b1c",
+     "lit": "#e4c67f",
+     "shadow": "#45300f"
+    }
+   ]
+  },
+  "threads": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "vq_thorn_vine",
+     "color": "#bd944a",
+     "deep": "#5e4219",
+     "lit": "#ead08c"
+    },
+    {
+     "kind": "vq_wing_vine",
+     "color": "#bd944a",
+     "deep": "#5e4219",
+     "lit": "#ead08c"
+    },
+    {
+     "kind": "vq_band",
+     "accent": "#160a10",
+     "color": "#bd944a",
+     "deep": "#5e4219",
+     "lit": "#ead08c"
+    },
+    {
+     "kind": "vq_lattice_vine",
+     "color": "#8a0c22",
+     "petal": "#8a0c22",
+     "lit": "#c93a50"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "falls": [0.95, 0.17, 0.62, 0.9, 0.5],
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ }
+}

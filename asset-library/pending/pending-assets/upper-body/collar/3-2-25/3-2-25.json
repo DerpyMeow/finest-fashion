@@ -1,0 +1,78 @@
+{
+ "id": "3-2-25",
+ "name": "Ivory Bat-Wing Collar",
+ "type": "collar",
+ "place": "collar",
+ "panels": [
+  {
+   "name": "collar",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 11946,
+   "faces": 8961
+  }
+ ],
+ "cloths": [
+  {
+   "name": "velvet",
+   "file": "3-2-25_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "951129", "c62740"]
+   ]
+  },
+  {
+   "name": "silks",
+   "file": "3-2-25_silks.png",
+   "fabric": "s",
+   "colors": [
+    [100, "silks_1", "e5d9cc", "fefaee"],
+    [101, "silks_2", "cebfb7", "f9f0e5"],
+    [102, "silks_3", "9b172d", "d0394e"],
+    [103, "silks_4", "661023", "992840"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-2-25_trims.png",
+   "fabric": "mggm",
+   "colors": [
+    [100, "trims_1", "bd944a", "ead090"],
+    [101, "trims_2", "880f23", "da6f7e"],
+    [102, "trims_3", "e3dacf", "fffffd"],
+    [103, "trims_4", "9a7436", "d6b670"]
+   ]
+  },
+  {
+   "name": "threads",
+   "file": "3-2-25_threads.png",
+   "fabric": "mmms",
+   "colors": [
+    [100, "threads_1", "b6934f", "e4c984"],
+    [101, "threads_2", "b3904d", "e4c984"],
+    [102, "threads_3", "281513", "d7b975"],
+    [103, "threads_4", "881427", "c83a50"]
+   ]
+  },
+  {
+   "name": "soft",
+   "file": "3-2-25_soft.png",
+   "fabric": "msss",
+   "colors": [
+    [100, "soft_1", "bfa681", "ead6b2"],
+    [101, "soft_2", "ab894a", "e3c783"],
+    [102, "soft_3", "ac8a4b", "e4c884"],
+    [103, "soft_4", "ab894a", "e3c783"]
+   ]
+  }
+ ]
+}

@@ -34,7 +34,7 @@ final class Stature {
     float arm(float y){return 1.05f+(y-1.05f)*limb;}
 
     /** The numbers of a figure, as the library has them. body, arm and leg are tables like those below. */
-    record Measures(float axis,float limb,float head,float neck,float out,float foot,float tall,float[][] body,float[][] arm,float[][] leg){}
+    record Measures(float axis,float limb,float head,float neck,float out,float foot,float tall,float longer,float slim,float jaw,float[][] body,float[][] arm,float[][] leg){}
     private static final Map<String,Stature> made=new HashMap<>();
     /** Whose body a look shows. */
     static Stature of(Look l){
@@ -87,7 +87,7 @@ final class Stature {
     }
     private float read(float y,int k){float f=Math.max(0,Math.min(N,(y+10)*16));int i=(int)f;f-=i;return fine[i][k]+(fine[i+1][k]-fine[i][k])*f;}
     static final Stature CLASSIC=new Stature(5.95f,5.62f,1,11.5f,17.4f,22.1f,1.72f,1.38f,10.9f,1,null,2.05f,1.34f,.92f,2.02f,2.05f,2.00f,1.85f,1.66f,1.48f,1.34f,1.24f,1.20f,1.26f,1.16f,.92f,.74f,.8f);
-    static final Stature SLENDER=new Stature(new Measures(AXIS,LIMB,HEAD,NECK,1.70f,1.26f,1,BODY,ARM,LEG));
+    static final Stature SLENDER=new Stature(new Measures(AXIS,LIMB,HEAD,NECK,1.70f,1.26f,1,1,1,1,BODY,ARM,LEG));
     private Stature(Measures c){
         this(c.axis,c.axis-.33f,c.limb,limb(c,11.5f),limb(c,17.4f),22.1f,c.out,c.foot,8.6f,c.tall,c,radius(c,limb(c,11.9f)),radius(c,limb(c,16.9f)),radius(c,limb(c,21.9f)),around(c));
         fine=fine(c);
@@ -112,7 +112,12 @@ final class Stature {
         float r=(float)Math.sqrt(x*x+z*z)+1e-5f,q=over(r,read(y,9),read(y,10))/r;to[0]=x*q;to[1]=y>-10&&y<30?read(y,11):y;to[2]=z*q;
     }
     /** Head, hair and everything on them, a little smaller and on a longer neck. Long veils still reach the floor. */
-    private void head(float x,float y,float z,float[] to){float k=1-ease((y-7f)/15f),f=1-(1-cut.head)*k;to[0]=x*f;to[2]=z*f;to[1]=y-((1-cut.head)*y+cut.neck)*k;}
+    private void head(float x,float y,float z,float[] to){
+        float k=1-ease((y-7f)/15f),f=1-(1-cut.head)*k,w=1-(1-cut.slim)*k;
+        // Only the face narrows towards the chin, and what lies on it. The back of the head and the neck keep their width.
+        if(cut.jaw!=1)w*=1-(1-cut.jaw)*ease((y+4.4f)/4f)*(1-ease((y-.3f)/2.5f))*ease((1.2f-z)/3.2f);
+        to[0]=x*f*w;to[2]=z*f;to[1]=y-((1-cut.head)*y+cut.neck)*k+cut.head*(cut.longer-1)*Math.min(y,0);
+    }
     private void map(int slot,float x,float y,float z,float[] to){
         switch(slot){case 0,1,6,7,19->head(x,y,z,to);case 3->arm(x,y,z,1,to);case 4->arm(x,y,z,-1,to);case 12->leg(x,y,z,to);case 16,17,18,20->{to[0]=x;to[1]=y;to[2]=z;}default->trunk(x,y,z,to);}
     }

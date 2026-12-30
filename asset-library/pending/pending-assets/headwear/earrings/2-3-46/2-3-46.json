@@ -1,0 +1,37 @@
+{
+ "id": "2-3-46",
+ "name": "Long Gold Point Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 684,
+   "faces": 330
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-46_trims.png",
+   "fabric": "mggm",
+   "colors": [
+    [100, "trims_1", "bd944a", "ead090"],
+    [101, "trims_2", "880f23", "da6f7e"],
+    [102, "trims_3", "e3dacf", "fffffd"],
+    [103, "trims_4", "9a7436", "d6b670"]
+   ]
+  }
+ ]
+}

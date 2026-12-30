@@ -26,7 +26,7 @@ class Mesh:
         v,f=self.vertices,self.faces
         if v.ndim!=2 or v.shape[1]!=8 or not 3<=len(v)<=65535: raise ValueError('Invalid vertex buffer')
         if f.ndim!=2 or f.shape[1]!=4 or not len(f) or f.min()<0 or f.max()>=len(v): raise ValueError('Bad quad indices')
-        if not np.isfinite(v).all() or np.max(np.abs(v[:,:3]))>120: raise ValueError('Bad coordinates')
+        if not np.isfinite(v).all() or np.max(np.abs(v[:,:3]))>200: raise ValueError('Bad coordinates')
         if v[:,3:5].min()<0 or v[:,3:5].max()>1: raise ValueError('UV outside tile')
         if np.max(abs(np.linalg.norm(v[:,5:],axis=1)-1))>1e-4: raise ValueError('Bad normal')
         p=v[f,:3]

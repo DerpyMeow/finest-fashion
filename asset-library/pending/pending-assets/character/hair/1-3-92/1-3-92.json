@@ -1,0 +1,90 @@
+{
+ "id": "1-3-92",
+ "name": "Crimson Winged Coiffure",
+ "type": "hair",
+ "place": "hair",
+ "panels": [
+  {
+   "name": "crown",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 10032,
+   "faces": 8640
+  },
+  {
+   "name": "coil",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 935,
+   "faces": 820
+  },
+  {
+   "name": "ears",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 390,
+   "faces": 336
+  },
+  {
+   "name": "falls",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.170000002,
+    "drag": 0.620000005,
+    "flex": 0.899999976,
+    "flutter": 0.5,
+    "start": -2.0,
+    "end": 8.600000381
+   },
+   "vertices": 1066,
+   "faces": 906
+  }
+ ],
+ "cloths": [
+  {
+   "name": "hair",
+   "file": "1-3-92_hair.png",
+   "fabric": "h",
+   "colors": [
+    [0, "hair", "6b0c19", "9c222d"]
+   ]
+  },
+  {
+   "name": "skin",
+   "file": "1-3-92_skin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "skin", "eee2e8", "fffbfc"]
+   ]
+  }
+ ]
+}

@@ -6,6 +6,7 @@ fits every figure. Here the body itself is carried, so the asset shows the figur
 measures: axis distance of an arm from the middle, limb length of the arms, head size of the head, neck how much higher it sits, out and foot how far
 leg and ankle stand from the middle, tall how much larger all of her is drawn from the ground up.
 body: height on the first figure, height on this one, half width, front and back of the first, then of this one. arm, leg: height, radius of the first, of this one.
+long, slim, jaw, if named: how much longer and how wide head and hair are, and how wide the front of the face is at the chin. 1 is the first figure.
 A leg may have a fourth number, its height on this figure, if her legs are placed apart from her skirts. A short hem then ends higher on a longer leg."""
 import numpy as np
 def ease(a):a=np.clip(a,0,1);return a*a*(3-2*a)
@@ -20,7 +21,10 @@ def section(w,f,b,s,c):return np.maximum((np.abs(s)/w)**2.45+(np.abs(c)/np.where
 def over(r,old,now):return np.where(r<old,r*now/old,now+r-old)
 def place(m,bone,p):
     x,y,z=np.moveaxis(np.asarray(p,float),-1,0)
-    if bone in(0,1,6,7,19):k=1-ease((y-7)/15);f=1-(1-m['head'])*k;return np.stack((x*f,y-((1-m['head'])*y+m['neck'])*k,z*f),-1)
+    if bone in(0,1,6,7,19):
+        k=1-ease((y-7)/15);f=1-(1-m['head'])*k;long,slim,jaw=(m.get(n,1.) for n in('long','slim','jaw'));w=1-(1-slim)*k
+        # Only the face narrows towards the chin, and what lies on it. The back of the head and the neck keep their width.
+        w=w*(1-(1-jaw)*ease((y+4.4)/4.0)*(1-ease((y-.3)/2.5))*ease((1.2-z)/3.2));return np.stack((x*f*w,y-((1-m['head'])*y+m['neck'])*k+m['head']*(long-1)*np.minimum(y,0),z*f),-1)
     if bone in(3,4):
         side=1 if bone==3 else -1;x=x-side*5.95;r=np.hypot(x,z)+1e-5;q=over(r,at(m['arm'],y,1),at(m['arm'],y,2))/r;return np.stack((side*m['axis']+x*q,1.05+(y-1.05)*np.where(y<1.05,1,m['limb']),z*q),-1)
     if bone==12:r=np.hypot(x,z)+1e-5;q=over(r,at(m['leg'],y,1),at(m['leg'],y,2))/r;return np.stack((x*q,limb(m,y),z*q),-1)

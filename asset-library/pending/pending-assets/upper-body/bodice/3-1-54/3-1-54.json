@@ -1,0 +1,150 @@
+{
+ "id": "3-1-54",
+ "name": "Crimson Winged Bodice",
+ "type": "bodice",
+ "place": "bodice",
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4901,
+   "faces": 4068
+  },
+  {
+   "name": "insert",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 5279,
+   "faces": 3484
+  },
+  {
+   "name": "closing",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 520,
+   "faces": 333
+  },
+  {
+   "name": "waist",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 658,
+   "faces": 394
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-54_skin.png",
+   "fabric": "s",
+   "colors": [
+    [0, "skin", "eee2e8", "fffbfc"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "3-1-54_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [0, "velvet", "951129", "c62740"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-54_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "a9142d", "e04a5a"],
+    [101, "cloths_2", "1a0f15", "432c35"],
+    [102, "cloths_3", "580e21", "87223e"],
+    [103, "cloths_4", "af8842", "e2c37b"]
+   ]
+  },
+  {
+   "name": "silks",
+   "file": "3-1-54_silks.png",
+   "fabric": "s",
+   "colors": [
+    [100, "silks_1", "e5d9cc", "fefaee"],
+    [101, "silks_2", "cebfb7", "f9f0e5"],
+    [102, "silks_3", "9b172d", "d0394e"],
+    [103, "silks_4", "661023", "992840"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-54_trims.png",
+   "fabric": "mggm",
+   "colors": [
+    [100, "trims_1", "bd944a", "ead090"],
+    [101, "trims_2", "880f23", "da6f7e"],
+    [102, "trims_3", "e3dacf", "fffffd"],
+    [103, "trims_4", "9a7436", "d6b670"]
+   ]
+  },
+  {
+   "name": "threads",
+   "file": "3-1-54_threads.png",
+   "fabric": "mmms",
+   "colors": [
+    [100, "threads_1", "b6934f", "e4c984"],
+    [101, "threads_2", "b3904d", "e4c984"],
+    [102, "threads_3", "281513", "d7b975"],
+    [103, "threads_4", "881427", "c83a50"]
+   ]
+  }
+ ]
+}

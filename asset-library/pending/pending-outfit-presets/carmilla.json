@@ -1,0 +1,56 @@
+{
+ "id": "carmilla",
+ "title": "Carmilla",
+ "character": "Carmilla",
+ "person": 29,
+ "mood": "court",
+ "defaults": 54,
+ "hair": ["Winged coronet", "Winged coronet"],
+ "wears": {
+  "1-1": {
+   "": "1-1-5"
+  },
+  "1-2": {
+   "": "1-2-29"
+  },
+  "3-1": {
+   "": "3-1-54"
+  },
+  "9-1": {
+   "": "9-1-8"
+  },
+  "2-1": {
+   "": "2-1-43"
+  },
+  "2-3": {
+   "": "2-3-46"
+  },
+  "3-2": {
+   "": "3-2-25"
+  },
+  "3-3": {
+   "": "3-3-25"
+  },
+  "4-1": {
+   "": "4-1-49"
+  },
+  "1-3": {
+   "": "1-3-92"
+  },
+  "5-1": {
+   "": "5-1-70"
+  },
+  "5-2": {
+   "": "5-2-96"
+  },
+  "5-3": {
+   "": "5-3-60"
+  },
+  "5-4": {
+   "": "5-4-35"
+  }
+ },
+ "adjustments": [],
+ "traits": ["gown"],
+ "notes": "In work on the carmilla branch. Begun from Scarlet Regent. Not approved."
+}

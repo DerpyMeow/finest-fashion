@@ -1,0 +1,102 @@
+{
+ "id": "5-4-35",
+ "name": "Sweeping Crimson Panels",
+ "type": "drapery",
+ "place": "drapery",
+ "panels": [
+  {
+   "name": "hips",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 7454,
+   "faces": 6306
+  },
+  {
+   "name": "girdle",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 3391,
+   "faces": 1986
+  },
+  {
+   "name": "bustle",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 5201,
+   "faces": 4116
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-4-35_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "a9142d", "e04a5a"],
+    [101, "cloths_2", "1a0f15", "432c35"],
+    [102, "cloths_3", "580e21", "87223e"],
+    [103, "cloths_4", "af8842", "e2c37b"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-4-35_trims.png",
+   "fabric": "mggm",
+   "colors": [
+    [100, "trims_1", "bd944a", "ead090"],
+    [101, "trims_2", "880f23", "da6f7e"],
+    [102, "trims_3", "e3dacf", "fffffd"],
+    [103, "trims_4", "9a7436", "d6b670"]
+   ]
+  },
+  {
+   "name": "threads",
+   "file": "5-4-35_threads.png",
+   "fabric": "mmms",
+   "colors": [
+    [100, "threads_1", "b6934f", "e4c984"],
+    [101, "threads_2", "b3904d", "e4c984"],
+    [102, "threads_3", "281513", "d7b975"],
+    [103, "threads_4", "881427", "c83a50"]
+   ]
+  },
+  {
+   "name": "soft",
+   "file": "5-4-35_soft.png",
+   "fabric": "msss",
+   "colors": [
+    [100, "soft_1", "bfa681", "ead6b2"],
+    [101, "soft_2", "ab894a", "e3c783"],
+    [102, "soft_3", "ac8a4b", "e4c884"],
+    [103, "soft_4", "ab894a", "e3c783"]
+   ]
+  }
+ ]
+}

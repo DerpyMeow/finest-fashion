@@ -1,0 +1,83 @@
+{
+ "id": "5-3-60",
+ "name": "Crimson Satin Gown with a Ceremonial Train",
+ "type": "overskirt",
+ "place": "overskirt",
+ "panels": [
+  {
+   "name": "overskirt",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 13268,
+   "faces": 11610
+  },
+  {
+   "name": "train",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 26088,
+   "faces": 22432
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-3-60_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "a9142d", "e04a5a"],
+    [101, "cloths_2", "1a0f15", "432c35"],
+    [102, "cloths_3", "580e21", "87223e"],
+    [103, "cloths_4", "af8842", "e2c37b"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-3-60_trims.png",
+   "fabric": "mggm",
+   "colors": [
+    [100, "trims_1", "bd944a", "ead090"],
+    [101, "trims_2", "880f23", "da6f7e"],
+    [102, "trims_3", "e3dacf", "fffffd"],
+    [103, "trims_4", "9a7436", "d6b670"]
+   ]
+  },
+  {
+   "name": "threads",
+   "file": "5-3-60_threads.png",
+   "fabric": "mmms",
+   "colors": [
+    [100, "threads_1", "b6934f", "e4c984"],
+    [101, "threads_2", "b3904d", "e4c984"],
+    [102, "threads_3", "281513", "d7b975"],
+    [103, "threads_4", "881427", "c83a50"]
+   ]
+  },
+  {
+   "name": "device",
+   "file": "5-3-60_device.png",
+   "fabric": "m",
+   "colors": [
+    [0, "device", "cba763", "f0d9a3"]
+   ]
+  }
+ ]
+}

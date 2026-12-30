@@ -1,0 +1,53 @@
+{
+ "outfit": "vesper",
+ "recipe": "outfits/vq1/vesper.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "crown",
+   "kind": "vesper",
+   "part": "crown",
+   "bone": "head"
+  },
+  {
+   "id": "coil",
+   "kind": "vesper",
+   "part": "coil",
+   "bone": "head"
+  },
+  {
+   "id": "ears",
+   "kind": "vesper",
+   "part": "ears",
+   "bone": "head"
+  },
+  {
+   "id": "falls",
+   "kind": "vesper",
+   "part": "falls",
+   "bone": "fringe",
+   "motion": "falls",
+   "span": [-2.0, 8.6]
+  }
+ ],
+ "materials": {
+  "hair": {
+   "kind": "tr_hair",
+   "color": "#8a0f1f",
+   "deep": "#2e040b",
+   "lit": "#e25a58"
+  },
+  "skin": {
+   "kind": "at_cloth",
+   "color": "#f6ebee",
+   "deep": "#cdb6cf",
+   "lit": "#fffafa",
+   "shadow": "#a78fb0"
+  }
+ },
+ "profiles": {
+  "falls": [0.95, 0.17, 0.62, 0.9, 0.5],
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ }
+}

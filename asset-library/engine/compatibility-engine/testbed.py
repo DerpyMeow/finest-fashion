@@ -10,6 +10,7 @@ from pathlib import Path
 import ctypes as C,json,os,shutil,subprocess,sys,tempfile,zipfile
 here=Path(__file__).resolve().parent;root=here.parents[2]
 TESTBED=dict(card='RTX 3050',monitor='DEL400D')     # DEL400D is the DELL 1905FP, 1280x1024, connected to the RTX 3050
+SECOND=dict(card='',monitor='DEL41F6')              # the owner's other computer: DEL41F6 is the DELL S2721H, its second monitor. Any graphics card will do there
 STORE=root/'asset-library/engine/build/testbed';NAME='finest-test-java.exe';PROFILE='Finest Fashion test games'
 CARD_SETTING=0x20D0F3E6                             # OGL_IMPLICIT_GPU_AFFINITY, "OpenGL rendering GPU" in the NVIDIA control panel
 MC=Path(os.environ.get('APPDATA','.'))/'.minecraft/libraries'
@@ -48,6 +49,20 @@ class Driver:
         p=self.find()
         if p is not None:self.call('delete profile',0x17093206,self.h,p);self.call('save',0xFCBC7E14,self.h)
 class Display(C.Structure):_fields_=[('cb',U),('name',C.c_wchar*32),('string',C.c_wchar*128),('flags',U),('id',C.c_wchar*128),('key',C.c_wchar*128)]
+def connected(monitor):
+    """Whether a monitor is part of the desktop."""
+    ask=C.windll.user32.EnumDisplayDevicesW;i=0
+    while True:
+        d=Display();d.cb=C.sizeof(d)
+        if not ask(None,i,C.byref(d),0):return False
+        i+=1;m=Display();m.cb=C.sizeof(m)
+        if d.flags&1 and ask(d.name,0,C.byref(m),1) and f'#{monitor}#' in m.id:return True
+def bench():
+    """Takes the second computer's rule where only its monitor is connected."""
+    if not connected(TESTBED['monitor']) and connected(SECOND['monitor']):TESTBED.update(SECOND)
+def single():
+    """With one NVIDIA card there is nothing to choose, so the driver keeps its settings."""
+    return len(subprocess.run(['nvidia-smi','--query-gpu=name','--format=csv,noheader'],capture_output=True,text=True).stdout.split('\n'))<=2
 def display():
     """The name of the chosen monitor today, such as \\\\.\\DISPLAY7. It must hang on the chosen card."""
     ask=C.windll.user32.EnumDisplayDevicesW;i=0
@@ -70,8 +85,9 @@ def prepare():
     """Returns the Java to start, the switches it needs and the environment."""
     if os.getenv('FINEST_TESTBED')=='off':return None
     import showcase
-    number,_=identity();screen=display()
-    with Driver() as d:
+    bench();number,_=identity();screen=display()
+    if TESTBED['card'] and not single():
+     with Driver() as d:
         card=next((c for c in d.cards() if f':{number}' in c.upper()),None)
         if not card:sys.exit('The driver does not offer '+TESTBED['card']+' for OpenGL. No test game is started.')
         p=d.find()

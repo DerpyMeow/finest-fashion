@@ -1,0 +1,47 @@
+{
+ "outfit": "vesper",
+ "recipe": "outfits/vq1/vesper.json",
+ "tile": 512,
+ "grid": true,
+ "pieces": [
+  {
+   "id": "earrings",
+   "kind": "vesper",
+   "part": "earrings",
+   "bone": "head"
+  }
+ ],
+ "materials": {
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#bd944a",
+     "deep": "#63461b",
+     "lit": "#f3dc9e"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#8f1024",
+     "lit": "#f7a0ab"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#efe6da",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#9a7436",
+     "deep": "#4a3411",
+     "lit": "#e2c37c"
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "falls": [0.95, 0.17, 0.62, 0.9, 0.5],
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
+ }
+}

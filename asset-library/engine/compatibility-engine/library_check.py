@@ -58,7 +58,9 @@ def shape(a):
         if len(v)>65535:say('has more than 65535 vertices');continue
         if f.max()>=len(v):say('names a vertex that does not exist');continue
         if not np.isfinite(v).all():say('has a value that is no number');continue
-        if np.abs(v[:,:3]).max()>64:say('reaches further than four blocks. Coordinates are model pixels, 16 to a block')
+        # Only a court train may lie further behind her, up to ten blocks. To the sides, up and in front it keeps the common limit.
+        far=v[:,:3]*[1,1,.4] if p.name=='train' and v[:,2].min()>-64 else v[:,:3]
+        if np.abs(far).max()>64:say('reaches further than four blocks. Coordinates are model pixels, 16 to a block')
         if v[:,3:5].min()<-1e-4 or v[:,3:5].max()>1.0001:say('leaves its cloth. Texture coordinates run from 0 to 1')
         if abs(np.linalg.norm(v[:,5:],axis=1)-1).max()>.01:say('has normals that are not one long')
         if p.cloth.max()>=len(a.cloths):say('uses a cloth that does not exist')

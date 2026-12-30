@@ -71,19 +71,23 @@ NEW=dict(
  celeste=one("Celeste's Face",'#5b3424',dict(top=4.49,peak=.62,low=5.18,yi=5.12,yo=4.55,fold=.20),dict(y=3.96,arch=.54,peak=.72,tail=.24,x0=.84,x1=3.52),(3.70,4.24),browsize=.90,brown=('#1b0f0b','#0a0504'),iris=HAZEL,eye=(1.99,4.84,.505),lash='#060303',warm='#331a14',cheek=.18,lid='#8a5a34',lashes=1.22,mouth=('#7e2f3e','#561426','#733040','#26060e'),smile=-.006,half=.52,lips=(1.20,1.18),nose=1.02,bone=.50,shadow=('#9a6a36',.34),tone=1),
  imani=one("Imani's Face",'#4a2a1e',dict(top=4.45,peak=.54,low=5.25,yi=5.08,yo=4.72,fold=.26),dict(y=3.86,arch=.36,peak=.62,tail=.38,x0=.78,x1=3.46),(3.52,4.50),browsize=1.16,brown=('#160c09','#070403'),iris=BROWN,eye=(1.96,4.87,.52),lash='#040202',warm='#28130e',cheek=.26,lid='#542c26',lashes=1.00,mouth=('#8d4540','#5e1f22','#813a38','#280a0c'),smile=.020,half=.59,lips=(1.10,1.28),nose=1.18,mole=(-1.62,5.92),tone=1))
 STYLES.update(NEW)
+# The vampire queen. Narrow eyes under a low lid, thin sharp brows, muted lips. veil: the lavender in which her white skin is shaded.
+STYLES['vesper']=one("Vesper's Face",'#fff9f5',dict(top=4.43,peak=.60,low=5.17,yi=5.16,yo=4.44,fold=.170,open_=.95,xi=.84,xo=3.32),dict(y=4.10,arch=.50,peak=.80,tail=.10,x0=.74,x1=3.60),(3.80,4.12),browsize=1.0,brown=('#5d2430','#2a0f18'),iris=('#2c0209','#7d0d1c','#b81f2c','#f29a68','#140105'),eye=(2.02,4.80,.60),
+    lash='#120910',warm='#694058',cheek=.05,lid='#8f78a8',lashes=1.20,crease_=1.15,mouth=('#a04a5c','#74192d','#982c42','#330a16'),smile=-.016,half=.66,lips=(1.28,1.2),nose=.88,bone=.55,shadow=('#6d3f63',.42),veil='#c6b2d2',veiled='#9a86b2')
 def recipes():
     return {k:dict(type='1-2',name=s['name'],pieces=PIECES,materials=dict(portrait=dict(kind='at_face',color=s['skin'],style=k),blink=dict(kind='at_blink',color=s['skin'],style=k))) for k,s in NEW.items()}
 # Colors of light on skin. On a darker complexion they are deepened with it.
 SKINS=set('#ffe6da #ea8f93 #f4b3a6 #d99a94 #c98a94 #d18d86 #e39a8f #fff9f0 #a65c5c #ffe9e2 #bd7a74 #d79a92 #fff0e6 #fff3ea'.split())
 
+COLD={'#ffe6da':'#fdf8fb','#ea8f93':'#dda0b4','#f4b3a6':'#e6c0d2','#d99a94':'#bda6cf','#c98a94':'#a78fc0','#d18d86':'#b39bc6','#e39a8f':'#d6b2c8','#a65c5c':'#7b4b68','#bd7a74':'#a588b4','#ffe9e2':'#fdeef2','#d79a92':'#cfb6d2'}
 def portrait(n,color,closed,S):
-    y,x=np.mgrid[:n,:n]/(n-1);X=(x-.5)*8;Y=y*8;a=abs(X)
+    y,x=np.mgrid[:n,:n]/(n-1);X=(x-.5)*8;Y=y*8;a=abs(X);cold=bool(S.get('veil'))
     def mix(c,b,t):return c+(b-c)*np.clip(t,0,1)[...,None]
     tone=np.minimum(1,rgb(color)/rgb('#ffeee4'))**.92 if S.get('tone') else 1.
     base=mix(rgb(color),rgb('#e3a7a0')*tone,.18*(a/4)**4+.18*(1-y)**3+.14*y**12)
     def paint(c,t):
         nonlocal base
-        base=mix(base,(rgb(c)*tone if c in SKINS else rgb(c)) if isinstance(c,str) else c,t)
+        base=mix(base,(rgb(COLD.get(c,c) if cold else c)*tone if c in SKINS else rgb(c)) if isinstance(c,str) else c,t)
     def spot(dx,dy,w,h):return exp(-(dx/w)**2-(dy/h)**2)
     def cut(t,soft=1):return np.clip(.5+t*62/soft,0,1)
     def curve(points,m=48):return path(np.array([[p[0],p[1],0] for p in points],float),m)[:,:2]
@@ -98,6 +102,11 @@ def portrait(n,color,closed,S):
         if fade[0]:ink*=ease(at/fade[0])
         if fade[1]:ink*=ease((1-at)/fade[1])
         layer=np.zeros((n,n));layer[box]=ink;paint(c,layer)
+    if S.get('veil'):
+        # White skin takes its shade in lavender: few clear shapes at the temples, under the cheekbones, below brow, nose and lip.
+        V,W=S['veil'],S['veiled'];base=mix(rgb(color),rgb(V),.20*(a/4)**5);side=.17*(1+.50*(X>0));k=np.interp(Y,[2.6,4.2,5.2,5.9,6.6,7.3,8.0],[3.62,3.58,3.46,3.02,2.72,2.46,2.00]);base=mix(base,rgb(V),side*ease((a-k)/.42+.35)*ease((Y-2.4)/1.4));base=mix(base,rgb(W),.20*ease((a-k-.30)/.6)*ease((Y-5.0)/1.4))
+        for dx,dy,w,h,o in((a-1.02,Y-4.52,.42,.46,.42),(X-.02,Y-6.06,.34,.10,.34),(X,Y-6.86,.42,.10,.42),(a-2.2,Y-4.05,1.05,.20,.22)):base=mix(base,rgb(V),o*spot(dx,dy,w,h))
+        base=mix(base,rgb('#ffffff'),.55*spot(X+.4,Y-3.2,1.5,.9)+.45*spot(a-2.55,Y-5.32,.55,.16)+.40*spot(X+.05,Y-7.25,.42,.22))
     # Washes, nose.
     paint('#ffe6da',.50*spot(X,Y-5.2,1.5,2.2));paint('#ea8f93',S['cheek']*spot(a-2.62,Y-5.55,.98,.44));paint('#f4b3a6',.6*S['cheek']*spot(a-2.30,Y-5.90,1.2,.60))
     paint('#d99a94',.14*spot(a-3.95,Y-6.9,.85,1.5));paint('#c98a94',.20*bell(Y-3.02,.62));paint(S['lid'],.26*spot(a-2.15,Y-4.18,1.10,.34));paint(S['lid'],.18*spot(a-2.95,Y-4.34,.52,.28))

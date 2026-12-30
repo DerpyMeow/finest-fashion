@@ -1,0 +1,533 @@
+{
+ "id": "vesper",
+ "materials": {
+  "velvet": {
+   "kind": "nd_velvet",
+   "color": "#a3122c",
+   "deep": "#430716",
+   "lit": "#c82a42",
+   "shadow": "#22030b"
+  },
+  "cloths": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#b8142f",
+     "deep": "#560817",
+     "lit": "#e4505f",
+     "shadow": "#2a030b"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#1c1016",
+     "deep": "#0c0509",
+     "lit": "#483039",
+     "shadow": "#060204"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#5d0f22",
+     "deep": "#2a0610",
+     "lit": "#8a2440",
+     "shadow": "#170309"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#b98f45",
+     "deep": "#694b1c",
+     "lit": "#e4c67f",
+     "shadow": "#45300f"
+    }
+   ]
+  },
+  "trims": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_plate",
+     "color": "#bd944a",
+     "deep": "#63461b",
+     "lit": "#f3dc9e"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#8f1024",
+     "lit": "#f7a0ab"
+    },
+    {
+     "kind": "at_gem",
+     "color": "#efe6da",
+     "lit": "#ffffff"
+    },
+    {
+     "kind": "at_plate",
+     "color": "#9a7436",
+     "deep": "#4a3411",
+     "lit": "#e2c37c"
+    }
+   ]
+  },
+  "silks": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "at_cloth",
+     "color": "#efe4d3",
+     "deep": "#b7a4a8",
+     "lit": "#fffaf0",
+     "shadow": "#87748a"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#d9cbbf",
+     "deep": "#94818c",
+     "lit": "#fbf3e8",
+     "shadow": "#6d5b6d"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#a5182f",
+     "deep": "#54091b",
+     "lit": "#d23c50",
+     "shadow": "#30050f"
+    },
+    {
+     "kind": "at_cloth",
+     "color": "#6d1025",
+     "deep": "#30060f",
+     "lit": "#9c2a42",
+     "shadow": "#1a0308"
+    }
+   ]
+  },
+  "threads": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "vq_thorn_vine",
+     "color": "#bd944a",
+     "deep": "#5e4219",
+     "lit": "#ead08c"
+    },
+    {
+     "kind": "vq_wing_vine",
+     "color": "#bd944a",
+     "deep": "#5e4219",
+     "lit": "#ead08c"
+    },
+    {
+     "kind": "vq_band",
+     "accent": "#160a10",
+     "color": "#bd944a",
+     "deep": "#5e4219",
+     "lit": "#ead08c"
+    },
+    {
+     "kind": "vq_lattice_vine",
+     "color": "#8a0c22",
+     "petal": "#8a0c22",
+     "lit": "#c93a50"
+    }
+   ]
+  },
+  "soft": {
+   "kind": "at_sheet_vine",
+   "cells": [
+    {
+     "kind": "vq_wing_vine",
+     "color": "#c9ad84",
+     "deep": "#8a7058",
+     "lit": "#efdcb8"
+    },
+    {
+     "kind": "vq_lattice_vine",
+     "color": "#b48c46",
+     "petal": "#b48c46",
+     "lit": "#e4c884"
+    }
+   ]
+  },
+  "device": {
+   "kind": "vq_device_vine"
+  },
+  "hair": {
+   "kind": "tr_hair",
+   "color": "#8a0f1f",
+   "deep": "#2e040b",
+   "lit": "#e25a58"
+  },
+  "skin": {
+   "kind": "at_cloth",
+   "color": "#f6ebee",
+   "deep": "#cdb6cf",
+   "lit": "#fffafa",
+   "shadow": "#a78fb0"
+  },
+  "portrait": {
+   "kind": "at_face",
+   "color": "#fbf3f4",
+   "style": "vesper"
+  },
+  "blink": {
+   "kind": "at_blink",
+   "color": "#fbf3f4",
+   "style": "vesper"
+  }
+ },
+ "profiles": {
+  "falls": [
+   0.95,
+   0.17,
+   0.62,
+   0.9,
+   0.5
+  ],
+  "gala": [
+   1.18,
+   0.205,
+   0.6,
+   0.86,
+   0.34
+  ]
+ },
+ "assets": {
+  "1-1": {
+   "figure": "figure.json"
+  },
+  "1-2": {
+   "pieces": [
+    {
+     "id": "face",
+     "kind": "penelope",
+     "part": "face",
+     "bone": "face"
+    }
+   ],
+   "materials": [
+    "portrait",
+    "blink"
+   ]
+  },
+  "1-3": {
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "vesper",
+     "part": "crown",
+     "bone": "head"
+    },
+    {
+     "id": "coil",
+     "kind": "vesper",
+     "part": "coil",
+     "bone": "head"
+    },
+    {
+     "id": "ears",
+     "kind": "vesper",
+     "part": "ears",
+     "bone": "head"
+    },
+    {
+     "id": "falls",
+     "kind": "vesper",
+     "part": "falls",
+     "bone": "fringe",
+     "motion": "falls",
+     "span": [
+      -2.0,
+      8.6
+     ]
+    }
+   ],
+   "materials": [
+    "hair",
+    "skin"
+   ]
+  },
+  "2-1": {
+   "pieces": [
+    {
+     "id": "headdress",
+     "kind": "vesper",
+     "part": "headdress",
+     "bone": "head"
+    }
+   ],
+   "materials": [
+    "velvet",
+    "cloths",
+    "trims",
+    "threads"
+   ]
+  },
+  "2-3": {
+   "pieces": [
+    {
+     "id": "earrings",
+     "kind": "vesper",
+     "part": "earrings",
+     "bone": "head"
+    }
+   ],
+   "materials": [
+    "trims"
+   ]
+  },
+  "3-1": {
+   "pieces": [
+    {
+     "id": "shoulders",
+     "kind": "vesper",
+     "part": "skin",
+     "bone": "body"
+    },
+    {
+     "id": "bodice",
+     "kind": "vesper",
+     "part": "bodice",
+     "bone": "body"
+    },
+    {
+     "id": "insert",
+     "kind": "vesper",
+     "part": "insert",
+     "bone": "body"
+    },
+    {
+     "id": "closing",
+     "kind": "vesper",
+     "part": "closing",
+     "bone": "body"
+    },
+    {
+     "id": "waist",
+     "kind": "vesper",
+     "part": "waist",
+     "bone": "body"
+    }
+   ],
+   "materials": [
+    "skin",
+    "velvet",
+    "cloths",
+    "silks",
+    "trims",
+    "threads"
+   ]
+  },
+  "3-2": {
+   "pieces": [
+    {
+     "id": "collar",
+     "kind": "vesper",
+     "part": "collar",
+     "bone": "body"
+    }
+   ],
+   "materials": [
+    "velvet",
+    "silks",
+    "trims",
+    "threads",
+    "soft"
+   ]
+  },
+  "3-3": {
+   "pieces": [
+    {
+     "id": "necklace",
+     "kind": "vesper",
+     "part": "necklace",
+     "bone": "body"
+    }
+   ],
+   "materials": [
+    "trims",
+    "cloths",
+    "threads"
+   ]
+  },
+  "5-1": {
+   "pieces": [
+    {
+     "id": "under",
+     "kind": "vesper",
+     "part": "under",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ],
+   "materials": [
+    "cloths"
+   ]
+  },
+  "5-2": {
+   "pieces": [
+    {
+     "id": "skirt",
+     "kind": "vesper",
+     "part": "skirt",
+     "bone": "skirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ],
+   "materials": [
+    "cloths",
+    "silks",
+    "trims",
+    "threads"
+   ]
+  },
+  "5-3": {
+   "pieces": [
+    {
+     "id": "overskirt",
+     "kind": "vesper",
+     "part": "overskirt",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    },
+    {
+     "id": "train",
+     "kind": "vesper",
+     "part": "train",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ],
+   "materials": [
+    "cloths",
+    "trims",
+    "threads",
+    "device"
+   ]
+  },
+  "5-4": {
+   "pieces": [
+    {
+     "id": "hips",
+     "kind": "vesper",
+     "part": "hips",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    },
+    {
+     "id": "girdle",
+     "kind": "vesper",
+     "part": "girdle",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    },
+    {
+     "id": "bustle",
+     "kind": "vesper",
+     "part": "bustle",
+     "bone": "overskirt",
+     "motion": "gala",
+     "span": [
+      9.8,
+      23.7
+     ]
+    }
+   ],
+   "materials": [
+    "cloths",
+    "trims",
+    "threads",
+    "soft"
+   ]
+  },
+  "4-1": {
+   "pieces": [
+    {
+     "id": "left_shoulder",
+     "kind": "vesper",
+     "part": "shoulder",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "right_shoulder",
+     "kind": "vesper",
+     "part": "shoulder",
+     "bone": "right",
+     "side": -1
+    },
+    {
+     "id": "left_petals",
+     "kind": "vesper",
+     "part": "petals",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "right_petals",
+     "kind": "vesper",
+     "part": "petals",
+     "bone": "right",
+     "side": -1
+    },
+    {
+     "id": "left_sleeve",
+     "kind": "vesper",
+     "part": "sleeve",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "right_sleeve",
+     "kind": "vesper",
+     "part": "sleeve",
+     "bone": "right",
+     "side": -1
+    },
+    {
+     "id": "left_hanging",
+     "kind": "vesper",
+     "part": "hanging",
+     "bone": "left",
+     "side": 1
+    },
+    {
+     "id": "right_hanging",
+     "kind": "vesper",
+     "part": "hanging",
+     "bone": "right",
+     "side": -1
+    }
+   ],
+   "materials": [
+    "velvet",
+    "cloths",
+    "trims",
+    "threads"
+   ]
+  }
+ }
+}
