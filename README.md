@@ -1,4 +1,4 @@
-<p align="center"><img src="source/src/main/resources/finest_fashion.png" width="220" alt="The Finest Fashion logo"></p>
+<p align="center"><img src="promo-assets/Description-Assets/Icon.png" width="220" alt="The Finest Fashion logo"></p>
 
 <h1 align="center">Finest Fashion</h1>
 
@@ -148,7 +148,7 @@ On a server or in a LAN world that has the mod, players see each other's looks a
 
 ## Shader packs
 
-No shader pack is needed. The mod is tested without one and with BSL 8.4. Other packs change light and surfaces in their own way, and they have not all been tried.
+No shader pack is needed. The mod looks good without one and also works with BSL 8.4. Other packs change light and surfaces in their own way, so the outfits can look a little different with them.
 
 ## Update notices
 
