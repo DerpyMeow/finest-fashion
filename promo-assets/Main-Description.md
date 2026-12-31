@@ -1,4 +1,8 @@
-[Finest Fashion Header]
+<img width="1920" height="1080" alt="Main Page Banner" src="https://github.com/user-attachments/assets/f75024b1-6078-42a7-9dd0-ed57249eb559" />
+
+---
+
+<img width="2184" height="270" alt="Description Header" src="https://github.com/user-attachments/assets/e7a034d4-03d5-4de0-80c4-f70f3047b135" />
 
 ---
 
@@ -6,11 +10,17 @@ Have you ever gotten bored of basic Minecraft skins? Have you ever wished there 
 
 ---
 
-[Showcase Header]
+<img width="2184" height="270" alt="Description Header (3)" src="https://github.com/user-attachments/assets/51f689a5-714f-4b30-929d-349d4af7c7c4" />
 
 ---
 
-[Showcase Photos]
+<img width="1920" height="1080" alt="Showcase Banner" src="https://github.com/user-attachments/assets/71730c10-f5bd-4f7a-826b-70f50ead3993" />
+<img width="1920" height="1080" alt="Showcase Banner (3)" src="https://github.com/user-attachments/assets/a52660b7-daf5-4275-ae00-635b737bf259" />
+<img width="1920" height="1080" alt="Showcase Banner (6)" src="https://github.com/user-attachments/assets/718a553c-a652-494e-8b52-cefe924f2819" />
+<img width="1920" height="1080" alt="Showcase Banner (5)" src="https://github.com/user-attachments/assets/95886c34-315f-403a-a82d-760d1bbc307f" />
+<img width="1920" height="1080" alt="Showcase Banner (4)" src="https://github.com/user-attachments/assets/0162756b-e45a-4086-8980-e434bac2f192" />
+<img width="1920" height="1080" alt="Showcase Banner (2)" src="https://github.com/user-attachments/assets/ebe0bd32-6ec6-4415-9f15-4029c1b57db9" />
+<img width="1920" height="1080" alt="Showcase Banner (7)" src="https://github.com/user-attachments/assets/19089d5f-3479-4158-a871-e0950f5b94d3" />
 
 ### Features:
 
@@ -24,7 +34,8 @@ Have you ever gotten bored of basic Minecraft skins? Have you ever wished there 
 
 ---
 
-[How To Play Header]
+<img width="2184" height="270" alt="Description Header (2)" src="https://github.com/user-attachments/assets/9cd58cc0-b5e7-4f0c-8a70-abe24a54c7d9" />
+
 
 ---
 
@@ -37,7 +48,7 @@ For now, this mod is only available for *Forge 1.20.1*, but more versions will c
 
 ---
 
-[Other Header]
+<img width="2184" height="270" alt="Description Header (4)" src="https://github.com/user-attachments/assets/2fe34c7b-e98a-4150-9dc7-4e4191fc4e41" />
 
 ---
 
@@ -56,7 +67,7 @@ For now, this mod is only available for *Forge 1.20.1*, but more versions will c
 
 ### Will this mod ever be on a different client or version?
 
-- Maybe! Join our discord or leave a comment on the Curseforge page with your ideas!
+- Maybe! Join our [discord](https://discord.gg/6ZcxppHKmF) or leave a comment on the Curseforge page with your ideas!
 
 ---
 
