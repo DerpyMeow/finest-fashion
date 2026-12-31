@@ -1,0 +1,65 @@
+{
+ "id": "5-2-88-3",
+ "name": "Two-Colour High and Low Skirt",
+ "type": "skirt",
+ "place": "skirt",
+ "traits": ["short"],
+ "panels": [
+  {
+   "name": "skirt",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 28430,
+   "faces": 26212
+  }
+ ],
+ "cloths": [
+  {
+   "name": "rose",
+   "file": "5-2-88-3_rose.png",
+   "fabric": "s",
+   "colors": [
+    [0, "rose", "dd438e", "fe9bc6"]
+   ]
+  },
+  {
+   "name": "amber",
+   "file": "5-2-88-3_amber.png",
+   "fabric": "s",
+   "colors": [
+    [0, "amber", "de6e1b", "fed541"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "5-2-88-3_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "c4337a", "ef7bb3"],
+    [101, "cloths_2", "cd5a1a", "f69f4c"],
+    [102, "cloths_3", "e26a94", "fbb4cc"],
+    [103, "cloths_4", "e69b2e", "fdd581"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "5-2-88-3_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "cba04a", "f6cd6c"],
+    [101, "trims_2", "e7decb", "fffffb"],
+    [102, "trims_3", "e7decb", "fffffb"],
+    [103, "trims_4", "e7decb", "fffffb"]
+   ]
+  }
+ ]
+}

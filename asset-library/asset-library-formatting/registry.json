@@ -4,15 +4,15 @@
   "1-1": 5,
   "1-2": 29,
   "1-3": 92,
-  "2-1": 43,
+  "2-1": 44,
   "2-2": 7,
-  "2-3": 46,
+  "2-3": 47,
   "3-1": 54,
   "3-2": 25,
-  "3-3": 25,
+  "3-3": 26,
   "3-4": 12,
   "3-5": 17,
-  "4-1": 49,
+  "4-1": 50,
   "4-2": 27,
   "5-1": 70,
   "5-2": 96,
@@ -368,22 +368,26 @@
   },
   "1-3-2": {
    "name": "Golden Smooth Waves",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "violet",
    "form": "style0",
    "presets": ["Violet Aristocrat", "Winter Duchess", "Rose Princess"],
    "history": {
-    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: made anew with depth, falls behind the shoulders, the band of gold sits on the hair and comes off under a hat"
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: made anew with depth, falls behind the shoulders, the band of gold sits on the hair and comes off under a hat",
+    "3": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-3": {
    "name": "Golden Winter Waves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "winter",
    "form": "style1",
-   "presets": ["Winter Duchess"]
+   "presets": ["Winter Duchess"],
+   "history": {
+    "2": "2026-12-31: 3.4.4: the back of the head is closed and calm. Released on request, waits for the review of the owner"
+   }
   },
   "1-3-4": {
    "name": "Rose-Red Waves, Loose at the Front",
@@ -459,11 +463,14 @@
   },
   "1-3-13": {
    "name": "Dark Court Curls",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sapphire",
    "form": "style1",
-   "presets": ["Sapphire Aristocrat"]
+   "presets": ["Sapphire Aristocrat"],
+   "history": {
+    "2": "2026-12-31: 3.4.4: the back of the head is closed and calm. Released on request, waits for the review of the owner"
+   }
   },
   "1-3-14": {
    "name": "Dark Long Curls",
@@ -531,11 +538,14 @@
   },
   "1-3-22": {
    "name": "Dark Rolled Curls",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "mourning",
    "form": "style1",
-   "presets": ["Porcelain Duchess", "Rosewood Mourning", "Sapphire Frost"]
+   "presets": ["Porcelain Duchess", "Rosewood Mourning", "Sapphire Frost"],
+   "history": {
+    "2": "2026-12-31: 3.4.4: the back of the head is closed and calm. Released on request, waits for the review of the owner"
+   }
   },
   "1-3-23": {
    "name": "Golden Low Braid",
@@ -547,11 +557,14 @@
   },
   "1-3-24": {
    "name": "Rose-Red Low Updo for a Hat",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "burgundy",
    "form": "style1",
-   "presets": ["Imperial Burgundy"]
+   "presets": ["Imperial Burgundy"],
+   "history": {
+    "2": "2026-12-31: 3.4.4: the back of the head is closed and calm. Released on request, waits for the review of the owner"
+   }
   },
   "1-3-25": {
    "name": "Black Low Updo for a Hat",
@@ -563,11 +576,14 @@
   },
   "1-3-26": {
    "name": "Pink Low Twist",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "blossom",
    "form": "style1",
-   "presets": ["Winter Blossom"]
+   "presets": ["Winter Blossom"],
+   "history": {
+    "2": "2026-12-31: 3.4.4: the back of the head is closed and calm. Released on request, waits for the review of the owner"
+   }
   },
   "1-3-27": {
    "name": "Pink Long Waves under a Bonnet",
@@ -692,7 +708,7 @@
   },
   "1-3-41": {
    "name": "Court Lady Straight Cut",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -700,7 +716,8 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; uneven strands in the fringe; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10578 quads before, 15955 now"
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; uneven strands in the fringe; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10578 quads before, 15955 now",
+    "4": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-42": {
@@ -726,7 +743,7 @@
   },
   "1-3-44": {
    "name": "Long Centre-Parted Sheen",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -735,12 +752,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths; a few loose hairs before the ears. Same cut, length and color. 11556 quads before, 16435 now"
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths; a few loose hairs before the ears. Same cut, length and color. 11556 quads before, 16435 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-45": {
    "name": "Screen Waves over One Shoulder",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -749,12 +767,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown. Same cut, length and color. 15918 quads before, 23052 now"
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown. Same cut, length and color. 15918 quads before, 23052 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-46": {
    "name": "Feathered Layers with a Curtain Fringe",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -763,12 +782,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 16030 quads before, 22687 now"
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 16030 quads before, 22687 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-47": {
    "name": "Siren Waves",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -777,12 +797,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 19456 quads before, 26287 now"
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 19456 quads before, 26287 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-48": {
    "name": "Long Ringlet Fall",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -791,7 +812,8 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: finer strands round every curl; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 21658 quads before, 27992 now"
+    "4": "2026-12-30: Finish of 3.4.0: finer strands round every curl; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 21658 quads before, 27992 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-49": {
@@ -837,7 +859,7 @@
   },
   "1-3-52": {
    "name": "Rope-Twist Crown with Loose Waves",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -846,12 +868,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 19890 quads before, 26024 now"
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 19890 quads before, 26024 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-53": {
    "name": "Half-Up Top Knot",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -859,12 +882,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: combed strands on the knot; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 17424 quads before, 25705 now"
+    "3": "2026-12-30: Finish of 3.4.0: combed strands on the knot; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 17424 quads before, 25705 now",
+    "4": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-54": {
    "name": "Slicked-Back Long Hair",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -872,12 +896,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10734 quads before, 16641 now"
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10734 quads before, 16641 now",
+    "4": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-55": {
    "name": "Long Wolf Shag",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -885,12 +910,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; finer locks over the layers; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 18332 quads before, 25353 now"
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; finer locks over the layers; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 18332 quads before, 25353 now",
+    "4": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-56": {
    "name": "Pinned-Side Spiral Curls",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -899,12 +925,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: finer strands round every curl; narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown. Same cut, length and color. 22314 quads before, 27923 now"
+    "4": "2026-12-30: Finish of 3.4.0: finer strands round every curl; narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown. Same cut, length and color. 22314 quads before, 27923 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-57": {
    "name": "Rolled Butterfly Blow-Out",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -913,12 +940,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 16010 quads before, 23421 now"
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 16010 quads before, 23421 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-58": {
    "name": "Collarbone Blunt Cut",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -927,12 +955,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10042 quads before, 13878 now"
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10042 quads before, 13878 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-59": {
    "name": "Page-Boy with a Full Fringe",
-   "version": 3,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -940,12 +969,14 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10462 quads before, 15869 now"
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10462 quads before, 15869 now",
+    "4": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner",
+    "5": "2026-12-31: 3.4.4: ends as high as in 2.7.0 again, so it stays above a standing collar. Released on request, waits for the review of the owner"
    }
   },
   "1-3-60": {
    "name": "Deep-Parted Shoulder Waves",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -954,12 +985,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 15416 quads before, 22047 now"
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 15416 quads before, 22047 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-61": {
    "name": "Curly Shag with Curled Fringe",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -967,7 +999,8 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: finer strands round every curl; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 21260 quads before, 28187 now"
+    "3": "2026-12-30: Finish of 3.4.0: finer strands round every curl; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 21260 quads before, 28187 now",
+    "4": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-62": {
@@ -985,7 +1018,7 @@
   },
   "1-3-63": {
    "name": "Bouffant Flip",
-   "version": 3,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -993,7 +1026,9 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 13400 quads before, 20110 now"
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 13400 quads before, 20110 now",
+    "4": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner",
+    "5": "2026-12-31: 3.4.4: the flipped ends are as high as in 2.7.0 again, so they stay above a standing collar, and the nape is closed. Released on request, waits for the review of the owner"
    }
   },
   "1-3-64": {
@@ -1011,7 +1046,7 @@
   },
   "1-3-65": {
    "name": "Winged Mid-Length Sweep",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1020,12 +1055,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 11490 quads before, 17182 now"
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 11490 quads before, 17182 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-66": {
    "name": "Twin-Twist Half-Up Waves",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1034,7 +1070,8 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: combed strands on the knot; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 15978 quads before, 21296 now"
+    "4": "2026-12-30: Finish of 3.4.0: combed strands on the knot; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 15978 quads before, 21296 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-67": {
@@ -1052,7 +1089,7 @@
   },
   "1-3-68": {
    "name": "Long-Fringed Pixie",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1061,12 +1098,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: narrower locks along the combed crown. Same cut, length and color. 11600 quads before, 16204 now"
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks along the combed crown. Same cut, length and color. 11600 quads before, 16204 now",
+    "5": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-69": {
    "name": "Tousled Crop",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1074,12 +1112,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown. Same cut, length and color. 12562 quads before, 17246 now"
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown. Same cut, length and color. 12562 quads before, 17246 now",
+    "4": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-70": {
    "name": "Paris Bob",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1087,12 +1126,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; uneven strands in the fringe; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10786 quads before, 15195 now"
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; uneven strands in the fringe; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 10786 quads before, 15195 now",
+    "4": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-71": {
    "name": "Swept A-Line Bob",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1101,12 +1141,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 15028 quads before, 20925 now"
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 15028 quads before, 20925 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-72": {
    "name": "Finger-Waved Crop",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1114,12 +1155,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: finer strands. Same cut, length and color. 12480 quads before, 13715 now"
+    "3": "2026-12-30: Finish of 3.4.0: finer strands. Same cut, length and color. 12480 quads before, 13715 now",
+    "4": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-73": {
    "name": "Round Curled Bob",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1128,12 +1170,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: Locks lie closer to the head and no longer stand away in loops",
     "3": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "4": "2026-12-30: Finish of 3.4.0: finer strands round every curl; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 22872 quads before, 28527 now"
+    "4": "2026-12-30: Finish of 3.4.0: finer strands round every curl; narrower locks half sunk into the broad ones, each with its own course; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 22872 quads before, 28527 now",
+    "5": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-74": {
    "name": "Asymmetric Tucked Bob",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1142,12 +1185,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 11318 quads before, 15493 now"
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; narrower locks along the combed crown; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 11318 quads before, 15493 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-75": {
    "name": "Soft Nape-Length Cut",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1156,12 +1200,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: Locks lie closer to the head and no longer stand away in loops",
     "3": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; finer locks over the layers; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 13698 quads before, 20015 now"
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks half sunk into the broad ones, each with its own course; finer locks over the layers; a ragged hem instead of a smooth one under the lengths. Same cut, length and color. 13698 quads before, 20015 now",
+    "5": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
    }
   },
   "1-3-76": {
    "name": "Slicked Side-Parted Crop",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1169,12 +1214,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: narrower locks along the combed crown. Same cut, length and color. 6720 quads before, 9864 now"
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks along the combed crown. Same cut, length and color. 6720 quads before, 9864 now",
+    "4": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-77": {
    "name": "French Twist",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1182,12 +1228,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: narrower locks along the combed crown; a few loose hairs before the ears. Same cut, length and color. 13786 quads before, 19291 now"
+    "3": "2026-12-30: Finish of 3.4.0: narrower locks along the combed crown; a few loose hairs before the ears. Same cut, length and color. 13786 quads before, 19291 now",
+    "4": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-78": {
    "name": "Gibson Pouf",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1195,12 +1242,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: combed strands on the knot. Same cut, length and color. 12264 quads before, 18534 now"
+    "3": "2026-12-30: Finish of 3.4.0: combed strands on the knot. Same cut, length and color. 12264 quads before, 18534 now",
+    "4": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-79": {
    "name": "Victory Rolls",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1208,12 +1256,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: combed strands on the rolls; narrower locks along the combed crown. Same cut, length and color. 14090 quads before, 17230 now"
+    "3": "2026-12-30: Finish of 3.4.0: combed strands on the rolls; narrower locks along the combed crown. Same cut, length and color. 14090 quads before, 17230 now",
+    "4": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-80": {
    "name": "High Straight Ponytail",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1222,12 +1271,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Crest of the tail opened for 2.7.0: the locks part where the tail bends over, instead of standing up in one point. Cut, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: a few loose hairs before the ears. Same cut, length and color. 14962 quads before, 22022 now"
+    "4": "2026-12-30: Finish of 3.4.0: a few loose hairs before the ears. Same cut, length and color. 14962 quads before, 22022 now",
+    "5": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-81": {
    "name": "Low Ribbon-Wrapped Tail",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1236,12 +1286,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: narrower locks along the combed crown. Same cut, length and color. 18182 quads before, 25732 now"
+    "4": "2026-12-30: Finish of 3.4.0: narrower locks along the combed crown. Same cut, length and color. 18182 quads before, 25732 now",
+    "5": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-82": {
    "name": "Twin Buns with a Fringe",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1249,12 +1300,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: combed strands on the knot; narrower locks half sunk into the broad ones, each with its own course; finer locks over the layers. Same cut, length and color. 15904 quads before, 22741 now"
+    "3": "2026-12-30: Finish of 3.4.0: combed strands on the knot; narrower locks half sunk into the broad ones, each with its own course; finer locks over the layers. Same cut, length and color. 15904 quads before, 22741 now",
+    "4": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-83": {
    "name": "Regency Curls",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1262,7 +1314,8 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: finer strands round every curl; a second, finer strand in every ringlet and looser ends; finer strands and light on every crossing of the braids. Same cut, length and color. 18173 quads before, 23827 now"
+    "3": "2026-12-30: Finish of 3.4.0: finer strands round every curl; a second, finer strand in every ringlet and looser ends; finer strands and light on every crossing of the braids. Same cut, length and color. 18173 quads before, 23827 now",
+    "4": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-84": {
@@ -1280,7 +1333,7 @@
   },
   "1-3-85": {
    "name": "Powdered Rococo Pompadour",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1288,12 +1341,13 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: finer strands round every curl; combed strands on the rolls; combed strands on the knot. Same cut, length and color. 25990 quads before, 29925 now"
+    "3": "2026-12-30: Finish of 3.4.0: finer strands round every curl; combed strands on the rolls; combed strands on the knot. Same cut, length and color. 25990 quads before, 29925 now",
+    "4": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-86": {
    "name": "Heavy Braid over the Shoulder",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1302,12 +1356,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: finer strands and light on every crossing of the braids; narrower locks along the combed crown. Same cut, length and color. 10309 quads before, 12517 now"
+    "4": "2026-12-30: Finish of 3.4.0: finer strands and light on every crossing of the braids; narrower locks along the combed crown. Same cut, length and color. 10309 quads before, 12517 now",
+    "5": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-87": {
    "name": "Twin Plaits",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1316,12 +1371,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: finer strands and light on every crossing of the braids; narrower locks along the combed crown. Same cut, length and color. 11728 quads before, 14643 now"
+    "4": "2026-12-30: Finish of 3.4.0: finer strands and light on every crossing of the braids; narrower locks along the combed crown. Same cut, length and color. 11728 quads before, 14643 now",
+    "5": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-88": {
    "name": "Halo Braid",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1329,7 +1385,8 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: finer strands and light on every crossing of the braids; narrower locks along the combed crown. Same cut, length and color. 14783 quads before, 18908 now"
+    "3": "2026-12-30: Finish of 3.4.0: finer strands and light on every crossing of the braids; narrower locks along the combed crown. Same cut, length and color. 14783 quads before, 18908 now",
+    "4": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-89": {
@@ -1347,7 +1404,7 @@
   },
   "1-3-90": {
    "name": "Looped Court Braids",
-   "version": 4,
+   "version": 5,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1356,12 +1413,13 @@
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
     "3": "2026-12-29: Hairline sculpted anew for 2.7.0: fine locks sweep from the parting to the temples instead of the straight lower edge of the base layer. Cut, parting, length, dyes and movement as before.",
-    "4": "2026-12-30: Finish of 3.4.0: finer strands and light on every crossing of the braids; combed strands on the knot; narrower locks along the combed crown. Same cut, length and color. 14162 quads before, 18092 now"
+    "4": "2026-12-30: Finish of 3.4.0: finer strands and light on every crossing of the braids; combed strands on the knot; narrower locks along the combed crown. Same cut, length and color. 14162 quads before, 18092 now",
+    "5": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "1-3-91": {
    "name": "High Ballet Bun",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "hair",
    "form": "",
@@ -1369,7 +1427,8 @@
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
-    "3": "2026-12-30: Finish of 3.4.0: combed strands on the knot; narrower locks along the combed crown; a few loose hairs before the ears. Same cut, length and color. 13046 quads before, 18301 now"
+    "3": "2026-12-30: Finish of 3.4.0: combed strands on the knot; narrower locks along the combed crown; a few loose hairs before the ears. Same cut, length and color. 13046 quads before, 18301 now",
+    "4": "2026-12-31: 3.4.4: back to the calmer form of 2.7.0. Released on request, waits for the review of the owner"
    }
   },
   "2-1-1": {
@@ -1783,6 +1842,17 @@
    "history": {
     "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
     "2": "2026-12-30: Finish of 3.4.0: second row of filigree, palmette and pearl drop"
+   }
+  },
+  "2-1-43": {
+   "name": "Half Wreath of Gold Rays",
+   "version": 1,
+   "status": "approved",
+   "source": "headwear",
+   "form": "",
+   "presets": ["Sunset Cascade"],
+   "history": {
+    "1": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "2-2-1": {
@@ -2292,7 +2362,7 @@
   },
   "2-3-42": {
    "name": "Little Gold Drops",
-   "version": 3,
+   "version": 4,
    "status": "approved",
    "source": "earrings",
    "form": "",
@@ -2300,7 +2370,8 @@
    "history": {
     "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
     "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
-    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek",
+    "4": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "2-3-43": {
@@ -2340,6 +2411,17 @@
     "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
     "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
     "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
+  },
+  "2-3-46": {
+   "name": "Wine Stones in Two Tiers",
+   "version": 1,
+   "status": "approved",
+   "source": "earrings",
+   "form": "",
+   "presets": ["Wine Cascade"],
+   "history": {
+    "1": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "3-1-1": {
@@ -2692,14 +2774,15 @@
   },
   "3-1-41": {
    "name": "Ruched Dusk Corset",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: small sprays, bone ends, finer frill, lacing with placket"
+    "2": "2026-12-30: Finish of 3.4.0: small sprays, bone ends, finer frill, lacing with placket",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "3-1-42": {
@@ -2800,14 +2883,15 @@
   },
   "3-1-50": {
    "name": "Two-Colour Pleated V Bodice",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "bodice",
    "form": "",
    "presets": ["Sunset Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: gold beads and stitches along the V, small stones at the shoulders"
+    "2": "2026-12-30: Finish of 3.4.0: gold beads and stitches along the V, small stones at the shoulders",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "3-1-51": {
@@ -3232,14 +3316,15 @@
   },
   "3-3-18": {
    "name": "Dark Cord with a Silver Bell",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "necklace",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: twisted chain with leaves and a drop"
+    "2": "2026-12-30: Finish of 3.4.0: twisted chain with leaves and a drop",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "3-3-19": {
@@ -3312,6 +3397,17 @@
    "history": {
     "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
     "2": "2026-12-30: Finish of 3.4.0: halo and pearl drop"
+   }
+  },
+  "3-3-25": {
+   "name": "Rising Sun Necklace",
+   "version": 1,
+   "status": "approved",
+   "source": "necklace",
+   "form": "",
+   "presets": ["Sunset Cascade"],
+   "history": {
+    "1": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "3-4-1": {
@@ -3399,14 +3495,15 @@
   },
   "3-4-11": {
    "name": "Twisted Two-Colour Sash",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "waist",
    "form": "",
    "presets": ["Sunset Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: gold buckle of leaves and two tassels, row of beads"
+    "2": "2026-12-30: Finish of 3.4.0: gold buckle of leaves and two tassels, row of beads",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "3-5-1": {
@@ -3868,13 +3965,14 @@
   },
   "4-1-37": {
    "name": "Crushed Wine Puffs",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sleeves",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
+    "2": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "4-1-38": {
@@ -4006,6 +4104,17 @@
    "history": {
     "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
     "2": "2026-12-30: Finish of 3.4.0: gold sprays on the velvet"
+   }
+  },
+  "4-1-49": {
+   "name": "Sunray Cuffs and Bangles",
+   "version": 1,
+   "status": "approved",
+   "source": "sleeves",
+   "form": "",
+   "presets": ["Sunset Cascade"],
+   "history": {
+    "1": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "4-2-1": {
@@ -4201,14 +4310,15 @@
   },
   "4-2-24": {
    "name": "Crushed Wine Long Gloves",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "gloves",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: buttons and bound edge"
+    "2": "2026-12-30: Finish of 3.4.0: buttons and bound edge",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "4-2-25": {
@@ -4732,24 +4842,26 @@
   },
   "5-1-48": {
    "name": "Charcoal Petticoat",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "underskirt",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
+    "2": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "5-1-49": {
    "name": "Grand Charcoal Petticoat",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "underskirt",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
-    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0"
+    "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
+    "2": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "5-1-50": {
@@ -5642,26 +5754,28 @@
   },
   "5-2-71": {
    "name": "Wine Skirt with Torn Lace",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: raised vine with dusk flowers above the lace, bound hem"
+    "2": "2026-12-30: Finish of 3.4.0: raised vine with dusk flowers above the lace, bound hem",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "5-2-72": {
    "name": "Grand Wine Skirt with Torn Lace",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: raised vine with dusk flowers above the lace, bound hem"
+    "2": "2026-12-30: Finish of 3.4.0: raised vine with dusk flowers above the lace, bound hem",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "5-2-73": {
@@ -5846,26 +5960,28 @@
   },
   "5-2-88": {
    "name": "Two-Colour High and Low Skirt",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Sunset Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: gold thread in the folds, bound ruffles with a gathered heading"
+    "2": "2026-12-30: Finish of 3.4.0: gold thread in the folds, bound ruffles with a gathered heading",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "5-2-89": {
    "name": "Grand Two-Colour High and Low Skirt",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "skirt",
    "form": "",
    "presets": ["Sunset Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: gold thread in the folds, bound ruffles with a gathered heading"
+    "2": "2026-12-30: Finish of 3.4.0: gold thread in the folds, bound ruffles with a gathered heading",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "5-2-90": {
@@ -6296,26 +6412,28 @@
   },
   "5-3-38": {
    "name": "Cowled Wine Apron and Scarves",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: bound and fringed edges, tonal vine on the apron"
+    "2": "2026-12-30: Finish of 3.4.0: bound and fringed edges, tonal vine on the apron",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "5-3-39": {
    "name": "Grand Cowled Wine Apron and Scarves",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: bound and fringed edges, tonal vine on the apron"
+    "2": "2026-12-30: Finish of 3.4.0: bound and fringed edges, tonal vine on the apron",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "5-3-40": {
@@ -6464,26 +6582,28 @@
   },
   "5-3-52": {
    "name": "Cascading Edge Ruffles",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Sunset Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: bound ruffles with a gathered heading, free of the skirt"
+    "2": "2026-12-30: Finish of 3.4.0: bound ruffles with a gathered heading, free of the skirt",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "5-3-53": {
    "name": "Grand Cascading Edge Ruffles",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "overskirt",
    "form": "",
    "presets": ["Sunset Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: bound ruffles with a gathered heading, free of the skirt"
+    "2": "2026-12-30: Finish of 3.4.0: bound ruffles with a gathered heading, free of the skirt",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "5-3-54": {
@@ -7357,26 +7477,28 @@
   },
   "7-1-33": {
    "name": "Rolled Silk Roses",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "flourish",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: sculpted roses with leaves in front, a smaller cluster with cords and bells behind"
+    "2": "2026-12-30: Finish of 3.4.0: sculpted roses with leaves in front, a smaller cluster with cords and bells behind",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "7-1-34": {
    "name": "Grand Rolled Silk Roses",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "flourish",
    "form": "",
    "presets": ["Wine Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Wine Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: sculpted roses with leaves in front, a smaller cluster with cords and bells behind"
+    "2": "2026-12-30: Finish of 3.4.0: sculpted roses with leaves in front, a smaller cluster with cords and bells behind",
+    "3": "2026-12-31: 3.4.4: richer cloth, folds and jewelry as the owner asked. Released on request"
    }
   },
   "7-1-35": {

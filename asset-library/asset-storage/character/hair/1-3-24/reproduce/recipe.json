@@ -7,8 +7,8 @@
  "pieces": [
   {
    "id": "twist",
-   "kind": "celestial",
-   "part": "scalp",
+   "kind": "manes",
+   "part": "closed",
    "bone": "head",
    "require": ["hair"]
   },

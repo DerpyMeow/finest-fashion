@@ -105,7 +105,7 @@ final class Fit {
         private final float[] mid=new float[28];
         /** The upper body leans in a run, and in a crouch the hips swing far back. The axis follows, one value for each pixel from -1 down. */
         private float axis(float y){float f=Math.max(0,Math.min(25.99f,y+1));int i=(int)f;f-=i;return mid[i]*(1-f)+mid[i+1]*f;}
-        void begin(float lean,float tilt){cloth.clear();push.clear();any=false;reach=9;front=5.5f;for(int i=0;i<28;i++){float y=i-1;mid[i]=(y>=12?0:-lean*(12-y)/12)-(y<Gait.HIP?(Gait.HIP-y)*tilt:0);}}
+        void begin(float lean,float tilt){cloth.clear();push.clear();any=false;reach=11f;front=5.5f;for(int i=0;i<28;i++){float y=i-1;mid[i]=(y>=12?0:-lean*(12-y)/12)-(y<Gait.HIP?(Gait.HIP-y)*tilt:0);}}
         /** How deep a point may lie inside and still belong to the hair behind. */
         private float reach,front;
         /** On higher hips a seated gown stands higher against the hair. Then hair that starts deep inside still comes out, and what lies too deep is let go little by little. */
@@ -124,9 +124,10 @@ final class Fit {
             for(int i=from,j=from*6;i<points;i++,j+=6){
                 float y=d[j+1]*16;if(y<.6f||y>25.8f)continue;
                 float x=d[j]*16,z=d[j+2]*16-axis(y),r=(float)Math.sqrt(x*x+z*z),t=push.turn(x,z),need=cloth.at(t,y);
+                if(rest>0&&z>-1){need*=1-rest*ease((y-7.5f)/2);}
                 // Points far inside the body are roots or the far side of a lock that lies in front. They are let go little by little, or a lock would jump when an arm lifts the cape above it.
                 if(need<=0||r>=need+GAP||r<need-(z>-1?reach:front))continue;
-                float k=need+GAP-r;k*=Math.min(1,(r-need+(z>-1?reach:front))/(front>5.5f?2.5f:1.5f));push.most(x,y,z,k*ease((y-.6f)/2.6f));any=true;
+                float k=need+GAP-r;k*=Math.min(1,(r-need+(z>-1?reach:front))/(front>5.5f?2.5f:z>-1?2.5f:1.5f));push.most(x,y,z,k*ease((y-.6f)/2.6f));any=true;
             }
             return any;
         }
@@ -153,6 +154,43 @@ final class Fit {
         void move(){if(any)share(hairs,hairSpans,null,(l,d,from,to)->move(d,from,to));}
         void settle(){if(any){push.grow(1);push.soften(3);}}
         void again(){push.clear();any=false;}
+        // ---- hair behind her in a side saddle: it falls down her back, bends on the skirt and lies there
+        /** How far she sits so, from 0 to 1. */
+        float rest;
+        private static final int WIDE=44;private static final float CELL=.75f,BARE=11.2f;
+        private float[] top,spare;
+        /** The upper side of the skirts behind her, seen from above. */
+        void bed(List<float[]> skirts,List<Integer> points){
+            if(top==null){top=new float[WIDE*WIDE];spare=new float[WIDE*WIDE];}
+            Arrays.fill(top,99);
+            for(int k=0;k<skirts.size();k++){float[] d=skirts.get(k);for(int j=0,n=points.get(k)*6;j<n;j+=6){
+                float y=d[j+1]*16;if(y<7.5f||y>24)continue;
+                int a=Math.round(d[j]*16/CELL+WIDE/2f),b=Math.round((d[j+2]*16+6)/CELL);if(a<0||b<0||a>=WIDE||b>=WIDE)continue;
+                if(y<top[b*WIDE+a])top[b*WIDE+a]=y;}}
+            // Neighbours close the gaps between the points of the cloth, then the folds are evened out.
+            for(int turn=0;turn<5;turn++){
+                for(int b=0;b<WIDE;b++)for(int a=0;a<WIDE;a++){
+                    float m=top[b*WIDE+a],s=0,w=0;
+                    for(int v=Math.max(0,b-1);v<Math.min(WIDE,b+2);v++)for(int u=Math.max(0,a-1);u<Math.min(WIDE,a+2);u++){float q=top[v*WIDE+u];if(turn<2){if(q<90&&(m>90||turn==0))m=Math.min(m,q);}else{s+=q>90?BARE:q;w++;}}
+                    spare[b*WIDE+a]=turn<2?m:s/w;}
+                float[] t=top;top=spare;spare=t;
+            }
+        }
+        private float bed(float x,float z){
+            float u=Math.max(0,Math.min(WIDE-1.01f,x/CELL+WIDE/2f)),v=Math.max(0,Math.min(WIDE-1.01f,(z+6)/CELL));int a=(int)u,b=(int)v;u-=a;v-=b;int i=b*WIDE+a;
+            return (top[i]*(1-u)+top[i+1]*u)*(1-v)+(top[i+WIDE]*(1-u)+top[i+WIDE+1]*u)*v;
+        }
+        /** What would hang below the cloth goes on over it, a little gathered. Locks that lay further out come to lie on top. */
+        void lay(float[] d,int points){
+            for(int j=0;j<points*6;j+=6){
+                float y=d[j+1]*16,z=d[j+2]*16;if(y<6.5f||z<-1)continue;
+                float x=d[j]*16,over=y-bed(x,z)+GAP+1.6f;if(over<=0)continue;
+                float side=rest*ease((z+1)/2.5f),more=(over<3.2f?over*over/6.4f:over-1.6f)*side,far=.62f*more,on=ease(more/1.6f);
+                float nx=x*(1+.045f*far),nz=z+far,ny=y-more;ny+=(bed(nx,nz)-GAP-.25f-.30f*Math.max(0,Math.min(4,z-3.2f))-ny)*on;
+                d[j]=nx/16;d[j+1]=ny/16;d[j+2]=nz/16;
+                float turn=1.2f*on,c=(float)Math.cos(turn),s=(float)Math.sin(turn),a=d[j+4],b=d[j+5];d[j+4]=a*c-b*s;d[j+5]=b*c+a*s;
+            }
+        }
         private void move(float[] d,int from,int points){
             for(int i=from,j=from*6;i<points;i++,j+=6){
                 float y=d[j+1]*16;if(y<.2f||y>26.4f)continue;

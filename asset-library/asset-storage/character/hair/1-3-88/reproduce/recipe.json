@@ -1,34 +1,3 @@
 {
- "outfit": "tresses",
- "recipe": "outfits/ga1/tresses.json",
- "tile": 512,
- "grid": true,
- "pieces": [
-  {
-   "id": "crown",
-   "kind": "tresses",
-   "part": "halo_head",
-   "bone": "head"
-  },
-  {
-   "id": "framing",
-   "kind": "tresses",
-   "part": "halo_fringe",
-   "bone": "fringe",
-   "motion": "sidecurl",
-   "span": [-3.8, 3.2]
-  }
- ],
- "materials": {
-  "hair": {
-   "kind": "tr_hair",
-   "color": "#e2c08c",
-   "deep": "#9d7440",
-   "lit": "#fff2d2",
-   "rich": 0.6
-  }
- },
- "profiles": {
-  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6]
- }
+ "base": "1-3-88-2"
 }

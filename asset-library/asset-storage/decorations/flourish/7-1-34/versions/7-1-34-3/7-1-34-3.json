@@ -1,0 +1,48 @@
+{
+ "id": "7-1-34-3",
+ "name": "Grand Rolled Silk Roses",
+ "type": "flourish",
+ "place": "flourish",
+ "panels": [
+  {
+   "name": "flourish",
+   "bone": "overskirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 25419,
+   "faces": 18209
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "7-1-34-3_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "512027", "864c5a"],
+    [101, "cloths_2", "2f2930", "5a525b"],
+    [102, "cloths_3", "584967", "9c88a8"],
+    [103, "cloths_4", "584967", "9c88a8"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "7-1-34-3_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "a7a4ab", "d5d2da"],
+    [101, "trims_2", "741424", "be4054"],
+    [102, "trims_3", "741424", "be4054"],
+    [103, "trims_4", "741424", "be4054"]
+   ]
+  }
+ ]
+}

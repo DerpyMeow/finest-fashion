@@ -8,7 +8,7 @@
   "form": "style1",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "bangs",
@@ -74,27 +74,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 4786,
-   "faces": 4053
-  },
-  {
-   "name": "low_back",
-   "bone": "head",
-   "see_through": false,
-   "motion": {
-    "mass": 1.0,
-    "stiffness": 0.300000012,
-    "drag": 0.319999993,
-    "flex": 0.0,
-    "flutter": 0.0,
-    "start": 0.0,
-    "end": 8.0
-   },
-   "vertices": 2546,
-   "faces": 2187,
-   "worn": {
-    "without": ["headwear"]
-   }
+   "vertices": 20224,
+   "faces": 18029
   },
   {
    "name": "low_pinktwist",
@@ -119,7 +100,7 @@
    "file": "1-3-26_skin.png",
    "fabric": "k",
    "colors": [
-    [1, "skin", "fee9df", "fff1e7"]
+    [0, "skin", "fee9df", "fff1e7"]
    ]
   },
   {
@@ -127,7 +108,7 @@
    "file": "1-3-26_wine.png",
    "fabric": "h",
    "colors": [
-    [2, "wine", "da9db1", "ebb9c9"]
+    [0, "wine", "da9db1", "ebb9c9"]
    ]
   },
   {
@@ -135,7 +116,7 @@
    "file": "1-3-26_berry.png",
    "fabric": "h",
    "colors": [
-    [3, "berry", "eab6c6", "f6d1db"]
+    [0, "berry", "eab6c6", "f6d1db"]
    ]
   },
   {
@@ -143,10 +124,10 @@
    "file": "1-3-26_cloths.png",
    "fabric": "lsss",
    "colors": [
-    [100, "leather", "ddd5c9", "fdf5e7"],
-    [101, "cloth", "e5d5c5", "fef8ed"],
-    [102, "cloth", "854f59", "bb858e"],
-    [103, "cloth", "d4939f", "f7ced2"]
+    [100, "cloths_1", "ded6ca", "fef6e7"],
+    [101, "cloths_2", "e5d5c4", "fef9ee"],
+    [102, "cloths_3", "854f59", "bd8690"],
+    [103, "cloths_4", "d4939f", "f8d0d3"]
    ]
   }
  ]

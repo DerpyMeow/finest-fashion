@@ -3,7 +3,7 @@
  "name": "Twin Plaits",
  "type": "hair",
  "place": "hair",
- "version": 4,
+ "version": 5,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 12465,
-   "faces": 10149
+   "vertices": 8545,
+   "faces": 7234
   },
   {
    "name": "framing",
@@ -44,7 +44,7 @@
    "file": "1-3-87_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "513220", "734b34"]
+    [0, "hair", "4f2f1e", "714932"]
    ]
   }
  ]

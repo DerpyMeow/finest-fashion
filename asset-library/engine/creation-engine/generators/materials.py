@@ -103,6 +103,9 @@ def atlas(materials,res):
         elif spec["kind"].startswith("st_"):
             from .styles import textile
             piece=textile(res=res-8,**spec)
+        elif spec["kind"].startswith("mn_"):
+            from .manes import textile
+            piece=textile(res=res-8,**spec)
         elif spec["kind"].startswith("tr_"):
             from .tresses import textile
             piece=textile(res=res-8,**spec)

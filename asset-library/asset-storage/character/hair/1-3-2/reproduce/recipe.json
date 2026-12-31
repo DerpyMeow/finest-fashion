@@ -1,39 +1,38 @@
 {
- "outfit": "tresses",
- "recipe": "outfits/ga1/tresses.json",
+ "outfit": "manes",
+ "recipe": "outfits/ga1/manes.json",
  "tile": 512,
  "grid": true,
  "pieces": [
   {
    "id": "head",
-   "kind": "tresses",
+   "kind": "manes",
    "part": "smoothwaves_banded",
    "bone": "head"
   },
   {
    "id": "fringe",
-   "kind": "tresses",
+   "kind": "manes",
    "part": "smoothwaves_fringe",
    "bone": "fringe",
    "motion": "sidecurl",
-   "span": [-3.8, 6.6]
+   "span": [-3.8, 6.9]
   },
   {
    "id": "lengths",
-   "kind": "tresses",
+   "kind": "manes",
    "part": "smoothwaves_hair",
    "bone": "hair",
    "motion": "loose",
-   "span": [-3.8, 11.2]
+   "span": [-3.8, 11.9]
   }
  ],
  "materials": {
   "hair": {
-   "kind": "tr_hair",
+   "kind": "mn_hair",
    "color": "#e7c88f",
    "deep": "#a57a42",
-   "lit": "#fff2d4",
-   "rich": 0.6
+   "lit": "#fff2d4"
   },
   "silver": {
    "kind": "at_plate",

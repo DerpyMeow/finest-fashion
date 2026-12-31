@@ -3,7 +3,7 @@
  "name": "High Straight Ponytail",
  "type": "hair",
  "place": "hair",
- "version": 4,
+ "version": 5,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 19323,
-   "faces": 15755
+   "vertices": 12784,
+   "faces": 10810
   },
   {
    "name": "lengths",
@@ -34,8 +34,8 @@
     "start": -3.799999952,
     "end": 7.800000191
    },
-   "vertices": 7630,
-   "faces": 6267
+   "vertices": 4884,
+   "faces": 4152
   }
  ],
  "cloths": [
@@ -44,7 +44,7 @@
    "file": "1-3-80_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "281d1d", "413231"]
+    [0, "hair", "241a1a", "3f3130"]
    ]
   }
  ]

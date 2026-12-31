@@ -363,6 +363,8 @@ final class Composer {
         if(d==null)return;
         dyes.add(d);q.shut=placed(q.mesh.retile(1),null,null,d,q.mesh);q.shutCloth=d.page.sheet.solid;
     }
+    /** Violet's brown swag right under the violet cloth, for a day and for a grand skirt, the pale side of Celestial's drapes, and the deep underside of Sunset's ruffles. */
+    private static final Map<String,Integer> LOW=Map.of("5-2-9",5,"5-2-10",5,"5-3-1",1,"5-3-2",2,"5-4-5",3,"5-4-6",3,"5-3-52",4,"5-3-53",4);
     /** Switches and habits of the finished look. */
     private static Made dressed(Look l,List<Part> list,Map<Part,String> origin,Set<Dye.Slot> dyes,Gear gear){
         String skirt=l.source("skirt"),stole=l.source("stole"),hand=l.source("handpiece");
@@ -384,6 +386,7 @@ final class Composer {
         boolean hangs=false;for(Part p:list)if(p.slot==9&&p.component.equals("sleeves"))hangs=p.hangs=true;
         if(hangs&&!wrapped)list.removeIf(p->p.slot==9&&!p.hangs);
         var cape=l.asset("stole");if(cape!=null&&Ruff.FLOWING.contains(cape.id()))for(Part p:list)if(p.slot==9&&p.component.equals("stole"))p.flows=true;
+        for(String place:new String[]{"skirt","overskirt","drapery"}){var a=l.asset(place);Integer low=a==null?null:LOW.get(a.id());if(low!=null)for(Part p:list)if(p.component.equals(place))p.low=low;}
         var w=new Wardrobe(list,VESPERS.solid,VESPERS.glass).mixed(skirts.size()>1);w.hangs=hangs;
         w.build=build;
         w.gala=skirt!=null&&(Wardrobe.GOWNS.contains(skirt)||Wardrobe.COATS.contains(skirt));w.slim="accused".equals(skirt);w.close=skirt!=null&&Couturier.CLOSE.contains(skirt);w.trousers=skirt!=null&&Couturier.TROUSERS.contains(skirt);w.narrow=skirt!=null&&Couturier.NARROW.contains(skirt);w.cut=skirt!=null&&Couturier.COLUMNS.contains(skirt)?Couturier.HEELS.get(skirt):0;w.empress=false;w.paired="couturiere".equals(skirt);

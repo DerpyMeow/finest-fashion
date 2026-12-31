@@ -17,26 +17,32 @@ For color, use deeper roots and narrow directional highlights aligned with the s
 
 `accused.waves` lays three depths of locks over one back curve. Neighbours share almost the same wave phase and drift slowly across the width. Equal short waves look like rows of scales, and widely different phases look woven. Start the wave at mid-head, widen it toward the hip, and turn only the last stretch into a curl. Long pieces that begin at the temples belong on the hair bone. On the head bone their ends swing out rigidly when the player looks down.
 
-## Sculpted locks, since 2.5.1
+## One head of hair, since 3.4.4
 
-`generators/tresses.py` made the fifty single hairstyles again so that they can stand beside the hair of the outfits. The first fifty looked poorer for four reasons: locks were flat bands or plain tubes, the picture had hard stripes that ran against the lock, ends were open sleeves, and locks stood off the head in loops. What works:
+**More strands do not make better hair.** The owner loved the single hairstyles of 2.7.0 and called those of 3.4.0 straw. 3.4.0 had laid one to three narrow locks over every broad one, so that "they do not look plain beside the outfits". That was wrong. It gave 1.05 million quads, many thin tubes, a line of shadow between all of them and teeth at the hem. The note that recommended it stood here and is gone. `generators/manes.py` makes everything that hangs or is combed:
 
-* `strand` is one lock along finished points. Its section is a low vault with a groove or two and one higher shoulder. Its width breathes. It is closed at the end. `thin` gives it points only where it bends or changes its width, so a straight lock costs little.
+* **Few broad locks.** Half a lock is one to two pixels wide. It wraps the head like cloth, overlaps its neighbours and shows no ground between them. Fine hair is in the picture (`textile`), where it runs on from lock to lock without a dark margin.
+* **Neighbours move together.** One wave runs through all of the hair (`flow`), a little later from lock to lock. A wave of its own for each lock looks chopped.
+* **Three sizes.** Broad locks that close the shape (`core` and the first row of `drop`), the locks one sees, a few slimmer ones on top.
+* **Ends.** Two or three neighbours lean a little to one tip (`gathered`), tips are round (`HEM`, `FULL`), the shape below ends before them. Strong gathering makes teeth. A blunt cut (`cut=True`) ends in one full, slightly turned edge.
+* **The crown is one shape.** Volume begins below the crown. Where a lower row kept its full height up there, it stood beside the head like a loose handle. The crown pieces end under the lengths (`under`), or one sees a step at the ear.
+* **Roots lie along the parting, not in one point.** `hairline` has four broad locks on each side that leave the parting one behind the other.
+* **No shine like plastic.** One wide, broken gloss, and a normal that follows the whole lock (`polish`).
+
+Never shorten a style to hide a problem, and never call a style good without a picture from the game beside its version of 2.7.0. If it is not better, take the old version back with `"base": "1-3-61-2"` in the recipe.
+
+An updo without a knot on the crown needs no raised seat there. The scalp of 1-3-19 has one for its bun. `closed` in `manes.py` closes the back of the head as one calm surface that runs into a low roll. **The hair that closes the head never depends on headwear.** A panel that was switched off by any headwear left a hole behind a small comb.
+
+## Curls, coils, twists and braids, since 2.5.1
+
+`generators/tresses.py` made the fifty single hairstyles so that they can stand beside the hair of the outfits. Its springs, coils, twists, braids and knots are still used:
+
 * `even` lays the points of a way at equal distances. **A way that stalls or turns back for a moment folds the lock over itself.** It looks like a torn crease across the lock. This happened where the hair leaves the head, because the way on the head and the way in the air met there. Measure the bend from point to point: above about 15 degrees there is a fold.
-* `textile` paints fine strands from root to tip with darker roots and margins and one gloss. `gloss` moves that gloss to where the lock turns from the crown to the side, or, on curls, to where it faces the light. The game lights the rest. Stripes, white streaks and a second painted light look like plastic.
-* Lay three depths: `veil`, a closed mass; `layered` and `mass`, broad locks; `wisp`, a few narrow ones. No two neighbours share width, length or bend.
+* The game lights the hair. Stripes, white streaks and a second painted light look like plastic.
 * `roots` and `napes` begin and end the hair in fine points along the hairline and the nape. No edge of a cap is ever seen.
-* Cut ends (`HEM`, `SCALLOP`) thin out over the last bit. Pointed ends on a blunt bob look torn, a straight edge looks like cardboard.
 * `spring`, `coil`, `cloud`, `rope`, `plait`, `chain`, `scroll`, `bun` are for curls, coils, afros, twists, braids, rolls and knots. A braid never gets curls, and a straight style no waves, only because the kit has them.
-* A parted style shows its forehead. The base layer (`cap`) must not end in a straight strip there. `cap(brow=BROW)` ends it higher and `hairline` lets fine locks sweep from the parting to the temples (since 2.7).
+* A parted style shows its forehead. The base layer (`cap`) must not end in a straight strip there. `cap(brow=BROW)` ends it higher and `hairline` sweeps from the parting to the temples.
 * The crest of a high tail opens where it bends over (`tail(..., crest=)`). Closed, it stands up like an ear.
 * The lengths bend over a span. For short hair it begins at y -3.8 and ends no higher than y 3.2, or there is a fold at the jaw.
-
-In 3.4.0 all fifty were made once more with a second depth of detail, so that they do not look plain beside the outfits. Cut, parting, length and color stayed:
-
-* `parted`: over a broad lock run one to three narrower ones, half sunk into it. Each begins and ends somewhere else and strays a little. This gives combed hair its strands without a uniform grid. More sides on the same lock add weight and no detail.
-* `spring` carries a second, thinner strand beside the first and loosens towards its end, `rope` and `plait` got a finer surface, `veil` a ragged hem.
-* `down` lays a few loose hairs before the ear. Use them where a style is put up, never on a blunt bob.
-* Weight: 1.05 million quads for all fifty instead of 0.79, 29,900 at most (the powdered pompadour).
 
 Look at each style from the front, the side, the back and close by, in the game, beside a hairstyle of an outfit. Fold and gap show close by, silhouette and gloss at walking distance.

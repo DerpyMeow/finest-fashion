@@ -13,8 +13,8 @@
   },
   {
    "id": "scalp",
-   "kind": "sapphire",
-   "part": "scalp",
+   "kind": "manes",
+   "part": "closed",
    "bone": "head",
    "require": ["hair"]
   },

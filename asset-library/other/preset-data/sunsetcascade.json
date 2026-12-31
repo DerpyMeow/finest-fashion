@@ -4,7 +4,7 @@
  "character": "Odette",
  "person": 9,
  "mood": "garden",
- "defaults": 35,
+ "defaults": 51,
  "hair": ["Feathered layers", "Screen waves"],
  "wears": {
   "1-1": {
@@ -36,6 +36,15 @@
   },
   "9-1": {
    "": "9-1-47"
+  },
+  "3-3": {
+   "": "3-3-25"
+  },
+  "4-1": {
+   "": "4-1-49"
+  },
+  "2-1": {
+   "": "2-1-43"
   }
  },
  "adjustments": [],

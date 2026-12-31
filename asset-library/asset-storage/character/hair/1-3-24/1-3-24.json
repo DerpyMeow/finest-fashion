@@ -8,7 +8,7 @@
   "form": "style1",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "twist",
@@ -23,8 +23,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 10412,
-   "faces": 9371
+   "vertices": 20224,
+   "faces": 18029
   },
   {
    "name": "low_lowroll",
@@ -97,7 +97,7 @@
    "file": "1-3-24_skin.png",
    "fabric": "k",
    "colors": [
-    [1, "skin", "fee8dc", "ffefe3"]
+    [0, "skin", "fee8dc", "ffefe3"]
    ]
   },
   {
@@ -105,7 +105,7 @@
    "file": "1-3-24_wine.png",
    "fabric": "h",
    "colors": [
-    [2, "wine", "852352", "ad3c74"]
+    [0, "wine", "852352", "ad3c74"]
    ]
   },
   {
@@ -113,7 +113,7 @@
    "file": "1-3-24_berry.png",
    "fabric": "h",
    "colors": [
-    [3, "berry", "bb3074", "eb4b9a"]
+    [0, "berry", "bb3074", "eb4b9a"]
    ]
   }
  ]

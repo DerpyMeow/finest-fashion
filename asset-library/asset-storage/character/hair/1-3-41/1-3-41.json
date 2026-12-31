@@ -3,7 +3,7 @@
  "name": "Court Lady Straight Cut",
  "type": "hair",
  "place": "hair",
- "version": 3,
+ "version": 4,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 7423,
-   "faces": 5990
+   "vertices": 7564,
+   "faces": 6674
   },
   {
    "name": "framing",
@@ -34,8 +34,8 @@
     "start": -3.799999952,
     "end": 3.200000048
    },
-   "vertices": 2652,
-   "faces": 2118
+   "vertices": 1835,
+   "faces": 1616
   },
   {
    "name": "lengths",
@@ -50,8 +50,8 @@
     "start": -3.799999952,
     "end": 9.899999619
    },
-   "vertices": 9504,
-   "faces": 7847
+   "vertices": 9039,
+   "faces": 8036
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-41_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "251e20", "3a3033"]
+    [0, "hair", "2a2224", "382f31"]
    ]
   }
  ]

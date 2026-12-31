@@ -3,7 +3,7 @@
  "name": "Swept A-Line Bob",
  "type": "hair",
  "place": "hair",
- "version": 4,
+ "version": 5,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 9510,
-   "faces": 7760
+   "vertices": 11713,
+   "faces": 10178
   },
   {
    "name": "framing",
@@ -34,8 +34,8 @@
     "start": -3.799999952,
     "end": 3.200000048
    },
-   "vertices": 4132,
-   "faces": 3397
+   "vertices": 2012,
+   "faces": 1778
   },
   {
    "name": "lengths",
@@ -50,8 +50,8 @@
     "start": -3.799999952,
     "end": 3.200000048
    },
-   "vertices": 11978,
-   "faces": 9768
+   "vertices": 8376,
+   "faces": 7400
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-71_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "b0aaaf", "d6d1d2"]
+    [0, "hair", "c2bcbf", "e0d9d9"]
    ]
   }
  ]

@@ -1,0 +1,54 @@
+{
+ "id": "4-1-49",
+ "name": "Sunray Cuffs and Bangles",
+ "type": "sleeves",
+ "place": "sleeves",
+ "version": 1,
+ "panels": [
+  {
+   "name": "left_cuff",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2878,
+   "faces": 2002
+  },
+  {
+   "name": "right_cuff",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2878,
+   "faces": 2002
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "4-1-49_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "cba04a", "f6cd6c"],
+    [101, "trims_2", "e7decb", "fffffb"],
+    [102, "trims_3", "e7decb", "fffffb"],
+    [103, "trims_4", "e7decb", "fffffb"]
+   ]
+  }
+ ]
+}

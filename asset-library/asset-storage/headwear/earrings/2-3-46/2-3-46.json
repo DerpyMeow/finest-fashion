@@ -1,0 +1,38 @@
+{
+ "id": "2-3-46",
+ "name": "Wine Stones in Two Tiers",
+ "type": "earrings",
+ "place": "earrings",
+ "version": 1,
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2120,
+   "faces": 1072
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-46_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "a7a4ab", "d5d2da"],
+    [101, "trims_2", "741424", "be4054"],
+    [102, "trims_3", "741424", "be4054"],
+    [103, "trims_4", "741424", "be4054"]
+   ]
+  }
+ ]
+}

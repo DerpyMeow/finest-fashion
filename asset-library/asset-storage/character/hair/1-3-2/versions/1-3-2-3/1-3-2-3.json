@@ -1,0 +1,95 @@
+{
+ "id": "1-3-2-3",
+ "name": "Golden Smooth Waves",
+ "type": "hair",
+ "place": "hair",
+ "origin": {
+  "outfit": "Violet Aristocrat",
+  "form": "style0",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "head",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 16300,
+   "faces": 12526
+  },
+  {
+   "name": "fringe",
+   "bone": "fringe",
+   "see_through": false,
+   "motion": {
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -3.799999952,
+    "end": 6.900000095
+   },
+   "vertices": 1727,
+   "faces": 1530
+  },
+  {
+   "name": "lengths",
+   "bone": "hair",
+   "see_through": false,
+   "motion": {
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -3.799999952,
+    "end": 11.899999619
+   },
+   "vertices": 16386,
+   "faces": 14740
+  }
+ ],
+ "cloths": [
+  {
+   "name": "hair",
+   "file": "1-3-2-3_hair.png",
+   "fabric": "h",
+   "colors": [
+    [0, "hair", "dfc088", "f9dfa8"]
+   ]
+  },
+  {
+   "name": "silver",
+   "file": "1-3-2-3_silver.png",
+   "fabric": "m",
+   "colors": [
+    [8, "silver", "d4ad7c", "fbe9c8"]
+   ]
+  },
+  {
+   "name": "pearls",
+   "file": "1-3-2-3_pearls.png",
+   "fabric": "p",
+   "colors": [
+    [9, "pearls", "eed7c1", "fffbef"]
+   ]
+  },
+  {
+   "name": "gems",
+   "file": "1-3-2-3_gems.png",
+   "fabric": "g",
+   "colors": [
+    [10, "gems", "455e7f", "9dabba"]
+   ]
+  }
+ ]
+}

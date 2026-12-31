@@ -7,7 +7,7 @@ from pathlib import Path
 import hashlib, os, subprocess, sys, shutil, zipfile, tempfile
 here=Path(__file__).resolve().parent
 root=here.parent
-VERSION='3.4.3'
+VERSION='3.4.4'
 NAME='Finest-Fashion.jar'
 # The first presets with a file of their own. New ones come after them, and none of these may move.
 IDS=b'winter rose emerald celestial accused empress couturiere sapphire porcelain rosempress reverie rosarium nocturne verdant mourning woodland burgundy sovereign frost blossom'.split()

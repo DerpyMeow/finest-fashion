@@ -1,24 +1,3 @@
 {
- "outfit": "tresses",
- "recipe": "outfits/ga1/tresses.json",
- "tile": 512,
- "grid": true,
- "pieces": [
-  {
-   "id": "crown",
-   "kind": "tresses",
-   "part": "frenchtwist_head",
-   "bone": "head"
-  }
- ],
- "materials": {
-  "hair": {
-   "kind": "tr_hair",
-   "color": "#c08a5a",
-   "deep": "#744824",
-   "lit": "#f2cfa3",
-   "rich": 0.6
-  }
- },
- "profiles": {}
+ "base": "1-3-77-2"
 }

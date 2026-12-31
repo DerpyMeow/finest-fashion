@@ -1,34 +1,3 @@
 {
- "outfit": "tresses",
- "recipe": "outfits/ga1/tresses.json",
- "tile": 512,
- "grid": true,
- "pieces": [
-  {
-   "id": "crown",
-   "kind": "tresses",
-   "part": "spacebuns_head",
-   "bone": "head"
-  },
-  {
-   "id": "framing",
-   "kind": "tresses",
-   "part": "spacebuns_fringe",
-   "bone": "fringe",
-   "motion": "sidecurl",
-   "span": [-3.8, 3.2]
-  }
- ],
- "materials": {
-  "hair": {
-   "kind": "tr_hair",
-   "color": "#e4a7b4",
-   "deep": "#a4606f",
-   "lit": "#ffe6ea",
-   "rich": 0.6
-  }
- },
- "profiles": {
-  "sidecurl": [0.88, 0.214, 0.57, 0.66, 0.6]
- }
+ "base": "1-3-82-2"
 }

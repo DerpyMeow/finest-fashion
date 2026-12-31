@@ -3,7 +3,7 @@
  "name": "Collarbone Blunt Cut",
  "type": "hair",
  "place": "hair",
- "version": 4,
+ "version": 5,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 6643,
-   "faces": 5496
+   "vertices": 8181,
+   "faces": 7190
   },
   {
    "name": "framing",
@@ -34,8 +34,8 @@
     "start": -3.799999952,
     "end": 3.200000048
    },
-   "vertices": 3124,
-   "faces": 2557
+   "vertices": 2138,
+   "faces": 1894
   },
   {
    "name": "lengths",
@@ -50,8 +50,8 @@
     "start": -3.799999952,
     "end": 3.200000048
    },
-   "vertices": 7110,
-   "faces": 5825
+   "vertices": 7960,
+   "faces": 7040
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-58_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "332420", "4e3a34"]
+    [0, "hair", "3a2925", "4c3833"]
    ]
   }
  ]

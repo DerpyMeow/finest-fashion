@@ -26,9 +26,10 @@ class Library:
 def plan(name):return json.loads((ASSEMBLY/(name+'.json')).read_text(encoding='utf8'))
 PENDING_PRESETS=LIBRARY/'pending/pending-outfit-presets'
 def presets(pending=False):
-    """Every preset in the order of the wardrobe. Those in work come last."""
+    """Every preset in the order of the wardrobe. Those in work come last. One in work with the id of an approved preset stands in for it, to look at a change."""
     read=lambda f:{p.stem:json.loads(p.read_text(encoding='utf8')) for p in sorted(f.glob('*.json'))}
-    d=read(PRESET_DATA);return [d[k] for k in json.loads((OTHERS/'wardrobe-order.json').read_text(encoding='utf8')) if k in d]+(list(read(PENDING_PRESETS).values()) if pending else [])
+    d=read(PRESET_DATA);work=read(PENDING_PRESETS) if pending else {}
+    return [work.pop(k,d[k]) for k in json.loads((OTHERS/'wardrobe-order.json').read_text(encoding='utf8')) if k in d]+list(work.values())
 def rest(box):return read_files(ASSEMBLY/'rest'/box,box) if (ASSEMBLY/'rest'/box).is_dir() else None
 def at_last(cloths,side):
     """The mod looks for closed eyes in the last place. A picture without a plan of its own puts them there."""
@@ -91,13 +92,26 @@ def shared(lib,x,what):
         if first is None:first=(a,ident,p)
         elif p.vertices.shape!=first[2].vertices.shape or np.abs(p.vertices-first[2].vertices).max()>2e-3:raise ValueError(f'{what}: {ident} and {first[1]} share the panel {n}, but it differs now. Give both forms their new version together, or give the panel another name in one of them')
     return first
+def firsts(p):
+    """Which hairstyle of an outfit is the first one, by the panels that belong to one of them only."""
+    out={}
+    for x in p['panels']:
+        if x.get('place')=='hair' and len(x.get('of',()))==1:
+            if x['on']&2:out[x['of'][0][0]]=True
+            elif x['off']&2:out[x['of'][0][0]]=False
+    return out
 def box(lib,name):
     """Mesh file, picture, letters and listing of one outfit, of the figure or of the bags."""
     p=plan(name);full,side,at,facts=sheet(lib,name,p['cloths']);left=rest(name);out=[];lines=[('sheet ' if name in('figure','handbags') else 'outfit ')+name];known=set()
     def put(x,v,q):
         out.append(dict(bone=q.bone,effect=q.effect,on=x['on'],off=x['off'],alpha=q.alpha,motion=q.motion,v=v,f=q.faces));lines.append(f"p {len(out)-1} {x['place']} {x['name']}")
-    forms={}
-    for x in p['panels']:
+    forms={};first=firsts(p)
+    def apart(x):
+        """Two hairstyles of one outfit may share a panel. Once a new version changes it in one of them, or leaves it out, each brings its own."""
+        a=[(h[0],panel(lib,*h)[1]) for h in x['of']];q=[p for _,p in a]
+        if len(a)!=2 or x['place']!='hair' or len({i for i,_ in a}&set(first))!=2 or all(p is None for p in q) or all(p is not None for p in q) and q[0].vertices.shape==q[1].vertices.shape and np.abs(q[0].vertices-q[1].vertices).max()<=2e-3:return [x]
+        return [dict(x,of=[h],on=x['on']|(2 if first[h[0]] else 0),off=x['off']|(0 if first[h[0]] else 2)) for h,p in zip(x['of'],q) if p is not None]
+    for x in [y for x in p['panels'] for y in ([x] if 'rest' in x else apart(x))]:
         if 'rest' in x:
             q=next(q for q in left.panels if q.name==x['rest']);put(x,to_atlas(q.vertices,np.array(left.facts['tiles'])[q.cloth],side),q);continue
         got=shared(lib,x,name)

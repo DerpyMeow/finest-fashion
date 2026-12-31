@@ -1,0 +1,37 @@
+{
+ "id": "5-1-48-2",
+ "name": "Charcoal Petticoat",
+ "type": "underskirt",
+ "place": "underskirt",
+ "panels": [
+  {
+   "name": "under",
+   "bone": "skirt",
+   "see_through": false,
+   "motion": {
+    "mass": 1.179999948,
+    "stiffness": 0.204999998,
+    "drag": 0.600000024,
+    "flex": 0.860000014,
+    "flutter": 0.340000004,
+    "start": 9.800000191,
+    "end": 23.700000763
+   },
+   "vertices": 7808,
+   "faces": 5568
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "5-1-48-2_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "512027", "864c5a"],
+    [101, "cloths_2", "2f2930", "5a525b"],
+    [102, "cloths_3", "584967", "9c88a8"],
+    [103, "cloths_4", "584967", "9c88a8"]
+   ]
+  }
+ ]
+}

@@ -112,13 +112,15 @@ final class Loom implements MultiBufferSource {
     private final Fit.Comb comb=new Fit.Comb();
     /** How much higher than on the first figure the gown lies while she sits, in pixels. */
     float raised;
+    /** How far she sits in a side saddle, from 0 to 1. */
+    float beside;
     /** Eases long hair off the clothes as they lie at this moment. lean: how far the shoulders are in front of the waist, in pixels. */
     void clear(float lean,float tilt,boolean crouch){
         if(!Fit.on)return;
         boolean loose=false;
         for(int i=0;i<used;i++){Bolt b=bolts.get(i);loose|=b.mesh!=null&&(b.slot==6||b.slot==7);}
         if(!loose){if(kit!=null&&kit.standing()){comb.begin(lean,tilt);drape();}return;}
-        comb.begin(lean,tilt);comb.seated(raised);
+        comb.begin(lean,tilt);comb.seated(raised);comb.rest=crouch?0:beside;
         if(crouch){comb.crouch();for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==2||b.slot==5))comb.front(b.data,b.mesh.weight.length);}comb.found();}
         for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==2||b.slot==5||b.slot==8||b.slot==9&&!(kit!=null&&kit.hangs(b.mesh))||b.slot>=13&&b.slot<=15||b.slot==11))comb.add(false,b.data,b.mesh.weight.length);else if(b.mesh!=null&&(b.slot==6||b.slot==7))comb.add(true,b.data,b.mesh.weight.length);}
         comb.garments();comb.ready();
@@ -128,6 +130,11 @@ final class Loom implements MultiBufferSource {
         }
         comb.finish();
         if(kit!=null&&kit.standing())drape();
+        if(comb.rest>0){
+            for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&(b.slot==5||b.slot==8||b.slot>=13&&b.slot<=15)){lengths.add(b.data);points.add(b.mesh.weight.length);}}
+            if(!lengths.isEmpty()){comb.bed(lengths,points);for(int i=0;i<used;i++){Bolt b=bolts.get(i);if(b.mesh!=null&&b.slot==7)comb.lay(b.data,b.mesh.weight.length);}}
+            lengths.clear();points.clear();
+        }
     }
     /** What is worn. A collar that stands behind the head is known to it. */
     Wardrobe kit;

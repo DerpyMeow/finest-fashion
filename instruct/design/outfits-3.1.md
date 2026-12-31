@@ -7,7 +7,7 @@ Each answers one picture of the owner's set of 2026-12-29, by number. A picture 
 | 1 | `pearlregalia` | Beatrice | black crinkled robe over ivory and gold, petal ruff, hanging sleeves, pearl clasps | ruff of needle lace petals in two rows, brocade bands, cap with pearl pins |
 | 2 | `antiquetaffeta` | Elena | rose lace yoke, striped corset, crumpled dark taffeta sleeves, sheer dark skirt over bronze | scrollwork, pattern of the yoke |
 | 3 | `ravenrosette` | Katya | nude corset caged in black bands, taffeta puffs, rosettes at the shoulders, wire on the head | scrollwork below the puffs, coil headpiece |
-| 4 | `winecascade` | Inez | violet corset, wine apron in deep cowls between ragged scarves, crushed gloves | spray of rolled roses, dark cord with a bell |
+| 4 | `winecascade` | Inez | violet corset, crushed and gathered hip panels, wine apron in deep cowls between ragged fringed scarves, crushed gloves and puffs (3.4.4) | small natural roses in the drapery, choker with a wine red stone, earrings 2-3-46, brooch, beading |
 | 5 | `houndstoothatelier` | Josephine | wide checked trousers, cropped jacket, red hat, gloves with red palms | the check itself, drawn anew |
 | 6 | `rosesoiree` | Freya | close pink dress under rows of cut feathers, crystal, ruched hips, chiffon train | order of the crystal scrolls |
 | 7 | `evergreenwinterball` | Noor | green velvet, ivory lace tiers, champagne swags, pearls, roses, round bonnet | gold snowflakes, embroidered front, halo |
@@ -17,7 +17,7 @@ Each answers one picture of the owner's set of 2026-12-29, by number. A picture 
 | 11 | `gildedmeadow` | Lucia | golden gown under tulle with mauve blossoms, airy sleeves, band across the brow | the plants |
 | 12 | `moonwatersatin` | Zuri | ice-blue halter gathered to a brooch, beads on the arms, pinned drape behind | brooch |
 | 13 | `tealmedallion` | Leila | teal cape lined in gold, beaded collar, plaited front, round openwork at the hem | knots, coins, scrolls |
-| 14 | `sunsetcascade` | Odette | half orange, half pink, short in front and long behind, ruffled edge | twisted sash |
+| 14 | `sunsetcascade` | Odette | half orange, half pink, fine pleats at shoulders and waist, soft irregular ruffles whose underside shows, short in front and long behind (3.4.4) | sash of twisted cloth, gold set 3-3-25, 4-1-49, 2-1-43 |
 | 15 | `midnightarcade` | Hana | black tiers, architecture in gold, tulle fans, pale flowers, wide lace hat | the arcade, built from columns and arches |
 | 16 | `glacialprocession` | Celeste | powder-blue satin, silver fur, sapphires down every edge, hood | girdle, snow stars |
 | 17 | `royalmasquerade` | Priya | royal blue velvet in gold lace over ivory and yellow, fan ruff, mask, small tiara | filigree of mask and tiara |

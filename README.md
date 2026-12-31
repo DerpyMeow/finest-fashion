@@ -86,13 +86,13 @@ Most outfits hold more than one look: a second hairstyle, gloves, a stole or cap
 | **Pearl Regalia** | Crinkled black silk, gold brocade and ropes of pearls |
 | **Antique Taffeta** | Rose lace yoke, striped corset and sheer dark skirt |
 | **Raven Rosette** | Caged corset, black roses and a headpiece of wire coils |
-| **Wine Cascade** | Dusk violet corset, deep wine red folds and rolled roses |
+| **Wine Cascade** | Dusk violet corset, crushed wine red folds, fringed dark scarves and a choker with a wine red stone |
 | **Rose Soiree** | Close dusty pink dress of cut feathers and crystal |
 | **Violet Polonaise** | Purple and black brocade over black lace |
 | **Gilded Meadow** | Golden gown under tulle, grown over with mauve blossoms |
 | **Moonwater Satin** | Ice-blue satin gathered to a silver brooch |
 | **Teal Medallion** | Teal column, embroidered cape and a cut-out train |
-| **Sunset Cascade** | Half amber, half rose, short in front and long behind |
+| **Sunset Cascade** | Half amber, half rose, soft cascading ruffles, short in front and long behind, with gold jewelry |
 | **Midnight Arcade** | Dusk-blue satin under a gilded arcade, and a wide hat |
 | **Royal Masquerade** | Royal blue and gold with a fan ruff and a filigree mask |
 

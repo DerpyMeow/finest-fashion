@@ -3,7 +3,7 @@
  "name": "Two-Colour Pleated V Bodice",
  "type": "bodice",
  "place": "bodice",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "shoulders",
@@ -34,8 +34,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 20574,
-   "faces": 17130
+   "vertices": 27132,
+   "faces": 23426
   }
  ],
  "cloths": [
@@ -52,10 +52,10 @@
    "file": "3-1-50_cloths.png",
    "fabric": "s",
    "colors": [
-    [100, "cloths_1", "cd5284", "f19bbc"],
-    [101, "cloths_2", "d3732e", "f6b76e"],
-    [102, "cloths_3", "e17aa0", "f9bfd4"],
-    [103, "cloths_4", "e19b39", "fbd388"]
+    [100, "cloths_1", "c4337a", "ef7bb3"],
+    [101, "cloths_2", "cd5a1a", "f69f4c"],
+    [102, "cloths_3", "e26a94", "fbb4cc"],
+    [103, "cloths_4", "e69b2e", "fdd581"]
    ]
   },
   {

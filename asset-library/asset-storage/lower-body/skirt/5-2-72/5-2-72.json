@@ -3,7 +3,7 @@
  "name": "Grand Wine Skirt with Torn Lace",
  "type": "skirt",
  "place": "skirt",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "skirt",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 21237,
-   "faces": 15004
+   "vertices": 34237,
+   "faces": 25028
   }
  ],
  "cloths": [
@@ -36,21 +36,21 @@
    "file": "5-2-72_cloths.png",
    "fabric": "s",
    "colors": [
-    [100, "cloths_1", "572228", "904d55"],
+    [100, "cloths_1", "512027", "864c5a"],
     [101, "cloths_2", "2f2930", "5a525b"],
-    [102, "cloths_3", "564e63", "8a7f99"],
-    [103, "cloths_4", "564e63", "8a7f99"]
+    [102, "cloths_3", "584967", "9c88a8"],
+    [103, "cloths_4", "584967", "9c88a8"]
    ]
   },
   {
    "name": "trims",
    "file": "5-2-72_trims.png",
-   "fabric": "m",
+   "fabric": "mggg",
    "colors": [
     [100, "trims_1", "a7a4ab", "d5d2da"],
-    [101, "trims_2", "a7a4ab", "d5d2da"],
-    [102, "trims_3", "a7a4ab", "d5d2da"],
-    [103, "trims_4", "a7a4ab", "d5d2da"]
+    [101, "trims_2", "741424", "be4054"],
+    [102, "trims_3", "741424", "be4054"],
+    [103, "trims_4", "741424", "be4054"]
    ]
   }
  ]

@@ -3,7 +3,7 @@
  "name": "Round Curled Bob",
  "type": "hair",
  "place": "hair",
- "version": 4,
+ "version": 5,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 6737,
-   "faces": 5534
+   "vertices": 5639,
+   "faces": 4704
   },
   {
    "name": "framing",
@@ -34,8 +34,8 @@
     "start": -3.799999952,
     "end": 3.200000048
    },
-   "vertices": 6624,
-   "faces": 5688
+   "vertices": 5976,
+   "faces": 5168
   },
   {
    "name": "lengths",
@@ -50,8 +50,8 @@
     "start": -3.799999952,
     "end": 3.200000048
    },
-   "vertices": 20382,
-   "faces": 17305
+   "vertices": 15024,
+   "faces": 13000
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-73_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "843627", "ac5240"]
+    [0, "hair", "833325", "ab503e"]
    ]
   }
  ]

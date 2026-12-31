@@ -10,11 +10,14 @@ python instruct/showcase/showcase.py rose winter --name garden   several outfits
 python instruct/showcase/showcase.py all --no-film              photos only (or --no-photos)
 python instruct/showcase/showcase.py rose --jar some.jar        a candidate that is not in latest-jar yet
 python instruct/showcase/showcase.py rose --presets             the six pictures for the asset library
+python instruct/showcase/showcase.py --hair 1-3-2 1-3-46 --name hair   hairstyles alone, one film
 ```
 
 One outfit takes about 40 seconds, two take 50. Results are in `reference/showcase/<name>`, which Git ignores: `photos/09_the-rose-couturiere_1-front.png` and `Finest-Fashion_<name>_360.mp4`.
 
 With `--presets` the pictures go to `asset-library/full-outfit-presets/outfit-preset-pictures/<name>`: front, right, back, left, three-quarter and close-up, as JPEG, because these are in Git. All 22 outfits take a minute and a half. To look at one asset on another outfit use `asset-library/engine/compatibility-engine/look_at.py`. It uses the same stage without labels.
+
+With `--hair` every hairstyle turns once in 20 seconds, with its name large and its ID small. Head and lengths fill the picture. Outfit, light, background and hair color are the same for all, and nothing is worn on the head. They come in the order of the salon.
 
 ## What the owner wants to see
 

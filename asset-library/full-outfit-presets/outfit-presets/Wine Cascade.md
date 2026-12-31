@@ -10,6 +10,7 @@ Worn by Inez. In the mod its id is `winecascade`.
 | 1-2-23 | Inez's Face | face | every |
 | 1-3-44 | Long Centre-Parted Sheen | hair | first hairstyle |
 | 1-3-52 | Rope-Twist Crown with Loose Waves | hair | second hairstyle |
+| 2-3-46 | Wine Stones in Two Tiers | earrings | every |
 | 3-1-41 | Ruched Dusk Corset | bodice | every |
 | 3-3-18 | Dark Cord with a Silver Bell | necklace | every |
 | 4-1-37 | Crushed Wine Puffs | sleeves | every |

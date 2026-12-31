@@ -1,24 +1,3 @@
 {
- "outfit": "tresses",
- "recipe": "outfits/ga1/tresses.json",
- "tile": 512,
- "grid": true,
- "pieces": [
-  {
-   "id": "crown",
-   "kind": "tresses",
-   "part": "fingerwave_head",
-   "bone": "head"
-  }
- ],
- "materials": {
-  "hair": {
-   "kind": "tr_hair",
-   "color": "#3a2320",
-   "deep": "#180c0a",
-   "lit": "#94655c",
-   "rich": 0.6
-  }
- },
- "profiles": {}
+ "base": "1-3-72-2"
 }

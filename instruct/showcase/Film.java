@@ -21,7 +21,7 @@ public class Film{
  static byte[] blend(byte[] a,byte[] b,float t){int q=(int)(t*256);for(int i=0;i<N;i++)a[i]=(byte)(((a[i]&255)*(256-q)+(b==null?0:(b[i]&255)*q)+128)>>8);return a;}
  /** Clips from up to before to, with the dissolve into the clip that follows. */
  static int part(int from,int to,Path file)throws Exception{int n=clip.length,made=0;
-  var e=new ProcessBuilder(ff,"-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",W+"x"+H,"-r","60","-i","-","-vf","scale=out_color_matrix=bt709:out_range=tv,format=yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-color_range","tv","-c:v","libopenh264","-profile:v","high","-rc_mode","bitrate","-b:v","18M","-maxrate","30M","-g","60",file.toString()).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.INHERIT).start();
+  var e=new ProcessBuilder(ff,"-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",W+"x"+H,"-r","60","-i","-","-vf","scale=out_color_matrix=bt709:out_range=tv,format=yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-color_range","tv","-c:v","libopenh264","-profile:v","high","-rc_mode","bitrate","-b:v",turn>600?"9M":"18M","-maxrate",turn>600?"16M":"30M","-g","60",file.toString()).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.INHERIT).start();
   try(var out=e.getOutputStream()){Clip c=new Clip(from);if(from>0)for(int k=0;k<mix;k++)c.next();
    for(int i=from;i<to;i++){
     for(int k=i==0?0:mix;k<turn;k++){byte[] f=c.next();if(i==0&&k<FADE)blend(f,null,1-k/(float)FADE);out.write(f);made++;}

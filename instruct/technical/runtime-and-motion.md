@@ -40,6 +40,17 @@ Slot 18 holds a rope that belongs to neither arm. Only a recipe with bone `rope`
 * The curtsy bends the knees less than half as deep as before and stays upright. The skirt is held out, the head bows. Judge it from the side as well.
 * Beside a horse she is turned to the side of her legs, the hem ends above the shoes, and the gown falls lower over the croup than on the far side. A sleeve that hangs from the shoulder bends at the lap and lies back over the gown (`Dress.laid`).
 
+## Beside a horse (3.4.4)
+
+* `Dress.beside` is the side saddle, `saddle` only the seat astride. Heavy cloth comes down on three sides at once: over the thighs and round the knees on her left (`leg`), over the flank on her right, in short folds on the croup behind her. `RIDGE` is half the width of what the cloth hangs over.
+* A table cloth has corners that stick out. What would run on straight backwards therefore turns to the nearer flank (`fan`), and on the croup a long gown takes about half of the way it is long.
+* `weighed` pulls the layers together: what lies close keeps its distance, what stood off far lies closer. Drawn in by one factor for all, the layers came through each other. Not drawn in at all, the hem of `celestial` stood up and showed its lining.
+* `spaced` splits the distance of a layer into its own billow and `kept`, the part that says which layer lies above which. Only the billow is pressed. When both were pressed, the grand skirts of `violet` and `emerald` came through themselves in blotches, seen only close and from behind. `BROAD` is the distance between layers on a horse. At full distance the skirts stood out as far as before the repair.
+* A second sheet inside one piece, a hair's breadth below the first, has no rank of its own. Name it in `Composer.LOW` and `Mesh.below`, as the white sheet of `emerald`.
+* Hair rests. `Loom` hands the tops of the skirts to `Comb.bed`, a small height map of the cloth behind her, and `Comb.lay` lets the lengths fall down her back, bend where they meet it and lie on it. Nothing of this runs outside the side saddle.
+* The croup of the horse has corners. `square` makes the ridge squarer behind her, or a corner of the horse looks out of a long skirt. Pushing points out of the horse afterwards was tried: the hem got pointed tips and the layers came through each other.
+* Judge it on a real horse, from her legs, from the other side, from behind and from above, with a day skirt and a grand one.
+
 ## First-person arm
 
 `Events.arm` cancels Forge's RenderArmEvent for the wearer. `Dress.firstPerson` repeats vanilla's straight arm pose and draws the current outfit's slot 3 or 4 panels, so new outfits need no extra work. The third-person fan, sprint and rope poses do not apply. Rope wraps still show while the rope pose is active. Ribbons use a fixed screen-down pose.

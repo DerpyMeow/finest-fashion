@@ -17,10 +17,10 @@
    "cells": [
     {
      "kind": "at_cloth",
-     "color": "#5e242b",
-     "deep": "#2c0d12",
-     "lit": "#96525a",
-     "shadow": "#1b070b"
+     "color": "#582229",
+     "deep": "#260c10",
+     "lit": "#8b5160",
+     "shadow": "#160709"
     },
     {
      "kind": "at_cloth",
@@ -31,17 +31,17 @@
     },
     {
      "kind": "at_cloth",
-     "color": "#5a5167",
-     "deep": "#2f293a",
-     "lit": "#8d829c",
-     "shadow": "#1f1b28"
+     "color": "#5b4c6b",
+     "deep": "#30233c",
+     "lit": "#a08cac",
+     "shadow": "#1f1628"
     },
     {
      "kind": "at_cloth",
-     "color": "#5a5167",
-     "deep": "#2f293a",
-     "lit": "#8d829c",
-     "shadow": "#1f1b28"
+     "color": "#5b4c6b",
+     "deep": "#30233c",
+     "lit": "#a08cac",
+     "shadow": "#1f1628"
     }
    ]
   },
@@ -55,22 +55,19 @@
      "lit": "#dedbe3"
     },
     {
-     "kind": "at_plate",
-     "color": "#a7a4ab",
-     "deep": "#5c5a5e",
-     "lit": "#dedbe3"
+     "kind": "at_gem",
+     "color": "#7a1526",
+     "lit": "#d8566a"
     },
     {
-     "kind": "at_plate",
-     "color": "#a7a4ab",
-     "deep": "#5c5a5e",
-     "lit": "#dedbe3"
+     "kind": "at_gem",
+     "color": "#7a1526",
+     "lit": "#d8566a"
     },
     {
-     "kind": "at_plate",
-     "color": "#a7a4ab",
-     "deep": "#5c5a5e",
-     "lit": "#dedbe3"
+     "kind": "at_gem",
+     "color": "#7a1526",
+     "lit": "#d8566a"
     }
    ]
   }
@@ -307,6 +304,18 @@
      "kind": "winecascade",
      "part": "necklace",
      "bone": "body"
+    }
+   ]
+  },
+  "earrings": {
+   "type": "earrings",
+   "name": "Wine Stones in Two Tiers",
+   "pieces": [
+    {
+     "id": "earrings",
+     "kind": "winecascade",
+     "part": "earrings",
+     "bone": "head"
     }
    ]
   }

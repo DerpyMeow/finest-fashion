@@ -1,0 +1,72 @@
+{
+ "id": "3-1-50-3",
+ "name": "Two-Colour Pleated V Bodice",
+ "type": "bodice",
+ "place": "bodice",
+ "panels": [
+  {
+   "name": "shoulders",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1322,
+   "faces": 1192
+  },
+  {
+   "name": "bodice",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 27132,
+   "faces": 23426
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "3-1-50-3_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "f6e4db", "ffece3"]
+   ]
+  },
+  {
+   "name": "cloths",
+   "file": "3-1-50-3_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "c4337a", "ef7bb3"],
+    [101, "cloths_2", "cd5a1a", "f69f4c"],
+    [102, "cloths_3", "e26a94", "fbb4cc"],
+    [103, "cloths_4", "e69b2e", "fdd581"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-1-50-3_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "cba04a", "f6cd6c"],
+    [101, "trims_2", "e7decb", "fffffb"],
+    [102, "trims_3", "e7decb", "fffffb"],
+    [103, "trims_4", "e7decb", "fffffb"]
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@
  "name": "Little Gold Drops",
  "type": "earrings",
  "place": "earrings",
- "version": 3,
+ "version": 4,
  "panels": [
   {
    "name": "earrings",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 944,
-   "faces": 410
+   "vertices": 1094,
+   "faces": 490
   }
  ],
  "cloths": [

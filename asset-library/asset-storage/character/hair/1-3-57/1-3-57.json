@@ -3,7 +3,7 @@
  "name": "Rolled Butterfly Blow-Out",
  "type": "hair",
  "place": "hair",
- "version": 4,
+ "version": 5,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 7104,
-   "faces": 5876
+   "vertices": 7713,
+   "faces": 6790
   },
   {
    "name": "framing",
@@ -32,10 +32,10 @@
     "flex": 0.660000026,
     "flutter": 0.600000024,
     "start": -3.799999952,
-    "end": 4.400000095
+    "end": 4.900000095
    },
-   "vertices": 3365,
-   "faces": 2799
+   "vertices": 3165,
+   "faces": 2806
   },
   {
    "name": "lengths",
@@ -48,10 +48,10 @@
     "flex": 1.0,
     "flutter": 0.699999988,
     "start": -3.799999952,
-    "end": 9.199999809
+    "end": 9.699999809
    },
-   "vertices": 17612,
-   "faces": 14746
+   "vertices": 16529,
+   "faces": 14798
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-57_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "b08957", "d5b07c"]
+    [0, "hair", "c29a65", "e0b781"]
    ]
   }
  ]

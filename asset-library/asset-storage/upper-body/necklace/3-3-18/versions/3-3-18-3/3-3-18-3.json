@@ -1,0 +1,48 @@
+{
+ "id": "3-3-18-3",
+ "name": "Dark Cord with a Silver Bell",
+ "type": "necklace",
+ "place": "necklace",
+ "panels": [
+  {
+   "name": "necklace",
+   "bone": "body",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4527,
+   "faces": 2943
+  }
+ ],
+ "cloths": [
+  {
+   "name": "cloths",
+   "file": "3-3-18-3_cloths.png",
+   "fabric": "s",
+   "colors": [
+    [100, "cloths_1", "512027", "864c5a"],
+    [101, "cloths_2", "2f2930", "5a525b"],
+    [102, "cloths_3", "584967", "9c88a8"],
+    [103, "cloths_4", "584967", "9c88a8"]
+   ]
+  },
+  {
+   "name": "trims",
+   "file": "3-3-18-3_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "a7a4ab", "d5d2da"],
+    [101, "trims_2", "741424", "be4054"],
+    [102, "trims_3", "741424", "be4054"],
+    [103, "trims_4", "741424", "be4054"]
+   ]
+  }
+ ]
+}

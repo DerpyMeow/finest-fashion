@@ -3,7 +3,7 @@
  "name": "Feathered Layers with a Curtain Fringe",
  "type": "hair",
  "place": "hair",
- "version": 4,
+ "version": 5,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 7925,
-   "faces": 6555
+   "vertices": 8095,
+   "faces": 7106
   },
   {
    "name": "framing",
@@ -32,10 +32,10 @@
     "flex": 0.660000026,
     "flutter": 0.600000024,
     "start": -3.799999952,
-    "end": 3.200000048
+    "end": 3.5
    },
-   "vertices": 2933,
-   "faces": 2447
+   "vertices": 2415,
+   "faces": 2140
   },
   {
    "name": "lengths",
@@ -48,10 +48,10 @@
     "flex": 1.0,
     "flutter": 0.699999988,
     "start": -3.799999952,
-    "end": 8.600000381
+    "end": 9.0
    },
-   "vertices": 16430,
-   "faces": 13685
+   "vertices": 15296,
+   "faces": 13660
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-46_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "906035", "b8834f"]
+    [0, "hair", "a26d3d", "c1874f"]
    ]
   }
  ]

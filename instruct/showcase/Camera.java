@@ -102,7 +102,7 @@ public final class Camera{
    if(e.phase==TickEvent.Phase.START){
     if(!film)return;
     if(lab==null){RenderTarget t=mc.m_91385_();clock=f(Minecraft.class,"f_90991_").get(mc);f(Minecraft.class,"f_90991_").set(mc,new Clock());Files.createDirectories(Path.of("shots"));
-     lab=new ProcessBuilder(System.getenv("SHOWCASE_FFMPEG"),"-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb0","-s",t.f_83915_/2+"x"+t.f_83916_/2,"-r","60","-i","-","-vf","vflip,format=yuv420p","-c:v","libopenh264","-rc_mode","bitrate","-b:v","90M","-maxrate","120M","-g","30","shots/"+name+".mp4")
+     lab=new ProcessBuilder(System.getenv("SHOWCASE_FFMPEG"),"-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb0","-s",t.f_83915_/2+"x"+t.f_83916_/2,"-r","60","-i","-","-vf","vflip,format=yuv420p","-c:v","libopenh264","-rc_mode","bitrate","-b:v",turn>600?"40M":"90M","-maxrate",turn>600?"60M":"120M","-g","30","shots/"+name+".mp4")
       .redirectError(new java.io.File("film.log")).redirectOutput(ProcessBuilder.Redirect.DISCARD).start();}
     turned(-360f*made/turn);return;
    }

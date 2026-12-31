@@ -1,0 +1,922 @@
+{
+ "id": "manes",
+ "recipe": "outfits/ga1/manes.json",
+ "assets": {
+  "smoothwaves": {
+   "type": "1-3",
+   "name": "Golden Smooth Waves",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "smoothwaves_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "smoothwaves_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      6.9
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "smoothwaves_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      11.9
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#e7c88f",
+    "deep": "#a57a42",
+    "lit": "#fff2d4"
+   }
+  },
+  "glass": {
+   "type": "1-3",
+   "name": "Long Centre-Parted Sheen",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "glass_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "glass_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      4.7
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "glass_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      13.1
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#4b3022",
+    "deep": "#23140d",
+    "lit": "#9a6c4e",
+    "gleam": 1.25
+   }
+  },
+  "feather": {
+   "type": "1-3",
+   "name": "Feathered Layers with a Curtain Fringe",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "feather_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "feather_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.5
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "feather_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      9.0
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#a9713f",
+    "deep": "#5d3718",
+    "lit": "#e5b97f"
+   }
+  },
+  "hime": {
+   "type": "1-3",
+   "name": "Court Lady Straight Cut",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "hime_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "hime_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "hime_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      9.9
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#2a2224",
+    "deep": "#120d0f",
+    "lit": "#6a5a5e"
+   }
+  },
+  "oneside": {
+   "type": "1-3",
+   "name": "Screen Waves over One Shoulder",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "oneside_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "oneside_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      8.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "oneside_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      8.7
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#c79a5b",
+    "deep": "#7d5527",
+    "lit": "#f3dcaa"
+   }
+  },
+  "siren": {
+   "type": "1-3",
+   "name": "Siren Waves",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "siren_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "siren_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      7.9
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "siren_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      12.8
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#8e4a2c",
+    "deep": "#4a1f10",
+    "lit": "#d98d60"
+   }
+  },
+  "ringlets": {
+   "type": "1-3",
+   "name": "Long Ringlet Fall",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "ringlets_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "ringlets_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      4.6
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "ringlets_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      8.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#6b4128",
+    "deep": "#34190c",
+    "lit": "#b98258"
+   }
+  },
+  "pinned": {
+   "type": "1-3",
+   "name": "Pinned-Side Spiral Curls",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "pinned_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "pinned_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      5.5
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "pinned_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      7.4
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#7a2f2a",
+    "deep": "#3a100f",
+    "lit": "#c96f60"
+   }
+  },
+  "bouffant": {
+   "type": "1-3",
+   "name": "Bouffant Flip",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "bouffant_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "bouffant_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "bouffant_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#a34a2a",
+    "deep": "#561d0c",
+    "lit": "#e69a72"
+   }
+  },
+  "twistcrown": {
+   "type": "1-3",
+   "name": "Rope-Twist Crown with Loose Waves",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "twistcrown_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "twistcrown_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.6
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "twistcrown_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      9.3
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#b5803f",
+    "deep": "#6a4117",
+    "lit": "#ecc78a"
+   }
+  },
+  "halfknot": {
+   "type": "1-3",
+   "name": "Half-Up Top Knot",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "halfknot_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "halfknot_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "halfknot_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      7.8
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#d8b27a",
+    "deep": "#8d6433",
+    "lit": "#fbe9c4"
+   }
+  },
+  "wetback": {
+   "type": "1-3",
+   "name": "Slicked-Back Long Hair",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "wetback_head",
+     "bone": "head"
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "wetback_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      11.5
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#1f1c22",
+    "deep": "#0a090c",
+    "lit": "#6e6b7a",
+    "gleam": 1.15
+   }
+  },
+  "shag": {
+   "type": "1-3",
+   "name": "Long Wolf Shag",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "shag_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "shag_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "shag_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      8.7
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#574238",
+    "deep": "#2a1c16",
+    "lit": "#9d8070"
+   }
+  },
+  "blowout": {
+   "type": "1-3",
+   "name": "Rolled Butterfly Blow-Out",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "blowout_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "blowout_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      4.9
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "blowout_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      9.7
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#caa06a",
+    "deep": "#80582a",
+    "lit": "#f7dfb4"
+   }
+  },
+  "lob": {
+   "type": "1-3",
+   "name": "Collarbone Blunt Cut",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "lob_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "lob_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "lob_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#3b2a26",
+    "deep": "#1a100e",
+    "lit": "#84675c"
+   }
+  },
+  "pageboy": {
+   "type": "1-3",
+   "name": "Page-Boy with a Full Fringe",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "pageboy_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "pageboy_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "pageboy_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#d9b987",
+    "deep": "#95703f",
+    "lit": "#fdf0d2"
+   }
+  },
+  "sidewave": {
+   "type": "1-3",
+   "name": "Deep-Parted Shoulder Waves",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "sidewave_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "sidewave_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "sidewave_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#6e4a33",
+    "deep": "#362014",
+    "lit": "#b98d6a"
+   }
+  },
+  "winged": {
+   "type": "1-3",
+   "name": "Winged Mid-Length Sweep",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "winged_head",
+     "bone": "head"
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "winged_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.4
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#7b5a45",
+    "deep": "#3e2a1d",
+    "lit": "#c7a386"
+   }
+  },
+  "twotwists": {
+   "type": "1-3",
+   "name": "Twin-Twist Half-Up Waves",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "twotwists_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "twotwists_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "twotwists_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      6.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#e0b9a0",
+    "deep": "#a1705a",
+    "lit": "#fff0e2"
+   }
+  },
+  "frenchbob": {
+   "type": "1-3",
+   "name": "Paris Bob",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "frenchbob_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "frenchbob_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "frenchbob_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#241d1f",
+    "deep": "#0d090a",
+    "lit": "#6c5d62"
+   }
+  },
+  "aline": {
+   "type": "1-3",
+   "name": "Swept A-Line Bob",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "aline_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "aline_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "aline_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#c9c2c4",
+    "deep": "#7f7a86",
+    "lit": "#ffffff"
+   }
+  },
+  "asym": {
+   "type": "1-3",
+   "name": "Asymmetric Tucked Bob",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "asym_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "asym_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "asym_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#5b3a5c",
+    "deep": "#2a162b",
+    "lit": "#a87fa9"
+   }
+  },
+  "softmullet": {
+   "type": "1-3",
+   "name": "Soft Nape-Length Cut",
+   "pieces": [
+    {
+     "id": "crown",
+     "kind": "manes",
+     "part": "softmullet_head",
+     "bone": "head"
+    },
+    {
+     "id": "framing",
+     "kind": "manes",
+     "part": "softmullet_fringe",
+     "bone": "fringe",
+     "motion": "sidecurl",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    },
+    {
+     "id": "lengths",
+     "kind": "manes",
+     "part": "softmullet_hair",
+     "bone": "hair",
+     "motion": "loose",
+     "span": [
+      -3.8,
+      3.2
+     ]
+    }
+   ],
+   "material": {
+    "kind": "mn_hair",
+    "color": "#8d7a6a",
+    "deep": "#4b3c30",
+    "lit": "#d8c7b5"
+   }
+  }
+ },
+ "profiles": {
+  "sidecurl": [
+   0.88,
+   0.214,
+   0.57,
+   0.66,
+   0.6
+  ],
+  "loose": [
+   0.95,
+   0.155,
+   0.64,
+   1,
+   0.7
+  ]
+ }
+}

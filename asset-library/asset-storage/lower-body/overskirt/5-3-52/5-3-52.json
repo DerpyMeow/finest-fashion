@@ -3,7 +3,7 @@
  "name": "Cascading Edge Ruffles",
  "type": "overskirt",
  "place": "overskirt",
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "ruffles",
@@ -18,8 +18,8 @@
     "start": 9.800000191,
     "end": 23.700000763
    },
-   "vertices": 49054,
-   "faces": 36941
+   "vertices": 28366,
+   "faces": 23844
   }
  ],
  "cloths": [
@@ -28,7 +28,7 @@
    "file": "5-3-52_rose.png",
    "fabric": "s",
    "colors": [
-    [0, "rose", "d75289", "fe99ca"]
+    [0, "rose", "dd438e", "fe9bc6"]
    ]
   },
   {
@@ -36,7 +36,7 @@
    "file": "5-3-52_amber.png",
    "fabric": "s",
    "colors": [
-    [0, "amber", "d96d2c", "fec64d"]
+    [0, "amber", "de6e1b", "fed541"]
    ]
   },
   {
@@ -44,10 +44,10 @@
    "file": "5-3-52_cloths.png",
    "fabric": "s",
    "colors": [
-    [100, "cloths_1", "cd5284", "f19bbc"],
-    [101, "cloths_2", "d3732e", "f6b76e"],
-    [102, "cloths_3", "e17aa0", "f9bfd4"],
-    [103, "cloths_4", "e19b39", "fbd388"]
+    [100, "cloths_1", "c4337a", "ef7bb3"],
+    [101, "cloths_2", "cd5a1a", "f69f4c"],
+    [102, "cloths_3", "e26a94", "fbb4cc"],
+    [103, "cloths_4", "e69b2e", "fdd581"]
    ]
   }
  ]

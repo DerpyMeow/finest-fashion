@@ -3,7 +3,7 @@
  "name": "Rope-Twist Crown with Loose Waves",
  "type": "hair",
  "place": "hair",
- "version": 4,
+ "version": 5,
  "panels": [
   {
    "name": "crown",
@@ -18,8 +18,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 12713,
-   "faces": 10583
+   "vertices": 10084,
+   "faces": 8628
   },
   {
    "name": "framing",
@@ -32,10 +32,10 @@
     "flex": 0.660000026,
     "flutter": 0.600000024,
     "start": -3.799999952,
-    "end": 3.200000048
+    "end": 3.599999905
    },
-   "vertices": 1230,
-   "faces": 1027
+   "vertices": 1661,
+   "faces": 1470
   },
   {
    "name": "lengths",
@@ -48,10 +48,10 @@
     "flex": 1.0,
     "flutter": 0.699999988,
     "start": -3.799999952,
-    "end": 9.100000381
+    "end": 9.300000191
    },
-   "vertices": 16768,
-   "faces": 14414
+   "vertices": 15542,
+   "faces": 13974
   }
  ],
  "cloths": [
@@ -60,7 +60,7 @@
    "file": "1-3-52_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "9c6d35", "c29252"]
+    [0, "hair", "ae7b3d", "cc9751"]
    ]
   }
  ]

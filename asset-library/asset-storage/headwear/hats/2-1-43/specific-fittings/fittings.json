@@ -1,0 +1,21 @@
+{
+ "asset": "2-1-43",
+ "rules": [
+  {
+   "beside": "1-3-62",
+   "move": [0.0, -0.29, 0.96],
+   "why": "In this hairstyle the piece would sink into the hair"
+  },
+  {
+   "beside": "1-3-64",
+   "move": [0.01, -0.43, 1.44],
+   "why": "In this hairstyle the piece would sink into the hair"
+  },
+  {
+   "beside": "1-3-73",
+   "move": [0.0, -0.14, 0.48],
+   "why": "In this hairstyle the piece would sink into the hair"
+  }
+ ],
+ "panels": []
+}

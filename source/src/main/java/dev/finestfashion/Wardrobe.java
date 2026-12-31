@@ -91,6 +91,8 @@ final class Wardrobe {
         boolean hangs;
         /** A cape that reaches below the elbows. Its back stays behind when the arms go forward. */
         boolean flows;
+        /** Which cloth of this piece lies under the others on a seat or a horse, see Mesh.below. 0: none. */
+        int low;
         /** Openwork that is cut out, so the skin behind it shows. */
         boolean open;
         /** A dyed face keeps its closed eyes on another place of the page. */
@@ -129,7 +131,7 @@ final class Wardrobe {
         Part(Part p,Mesh mesh,RenderType cloth,boolean always){this(p,mesh,cloth,always,p.slot>=13&&p.slot<=15&&always?8:p.slot);}
         Part(Part p,Mesh mesh,RenderType cloth,boolean always,int slot){
             this.slot=slot;on=always?0:p.on;off=always?0:p.off;alpha=p.alpha;twinkle=p.twinkle;streamer=p.streamer;this.mesh=mesh;fit=p.fit;wrap=p.wrap;hinge=p.hinge;stands=p.stands;limb=p.limb;fist=p.fist;near=p.near;hidden=p.hidden;shut=p.shut;shutCloth=p.shutCloth;
-            stiffness=p.stiffness;drag=p.drag;flex=p.flex;flutter=p.flutter;this.cloth=cloth;component=p.component;hangs=p.hangs;flows=p.flows;open=p.open;palm=p.palm;
+            stiffness=p.stiffness;drag=p.drag;flex=p.flex;flutter=p.flutter;this.cloth=cloth;component=p.component;hangs=p.hangs;flows=p.flows;open=p.open;palm=p.palm;low=p.low;
         }
         /** A panel of the two outfits that predate the catalog. motion: mass, stiffness, drag, flex, flutter. */
         Part(int slot,Mesh mesh,int on,int off,boolean alpha,RenderType cloth,String component,float... motion){

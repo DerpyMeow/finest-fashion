@@ -8,7 +8,7 @@
   "form": "style1",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "parting",
@@ -27,7 +27,7 @@
    "faces": 7183
   },
   {
-   "name": "crown",
+   "name": "band",
    "bone": "head",
    "see_through": false,
    "motion": {
@@ -98,6 +98,41 @@
    "worn": {
     "without": ["stole"]
    }
+  },
+  {
+   "name": "back",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4030,
+   "faces": 3516
+  },
+  {
+   "name": "lowcrown",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 4444,
+   "faces": 3870,
+   "worn": {
+    "with": ["headwear"]
+   }
   }
  ],
  "cloths": [
@@ -106,7 +141,7 @@
    "file": "1-3-3_flax.png",
    "fabric": "h",
    "colors": [
-    [9, "flax", "e5c99c", "feeabd"]
+    [0, "flax", "e5c99c", "feeabd"]
    ]
   },
   {
@@ -114,7 +149,7 @@
    "file": "1-3-3_honey.png",
    "fabric": "h",
    "colors": [
-    [10, "honey", "d9b583", "eecd9a"]
+    [0, "honey", "d9b583", "eecd9a"]
    ]
   }
  ]

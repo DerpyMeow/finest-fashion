@@ -3,6 +3,11 @@
  "recipe": "outfits/ga1/sunsetcascade.json",
  "tile": 512,
  "grid": true,
+ "surfaces": {
+  "cloths": "satin",
+  "rose": "satin",
+  "amber": "satin"
+ },
  "pieces": [
   {
    "id": "shoulders",
@@ -22,36 +27,46 @@
    "kind": "skin",
    "color": "#f7e5dc"
   },
+  "rose": {
+   "kind": "sn_ombre",
+   "color": "#ec5a90",
+   "stops": ["#f58fb0", "#f0628f", "#e23a86", "#cf239a"]
+  },
+  "amber": {
+   "kind": "sn_ombre",
+   "color": "#ee8f22",
+   "stops": ["#f9bd3a", "#f59a22", "#e76716", "#cd3c12"]
+  },
   "cloths": {
    "kind": "at_sheet_vine",
    "cells": [
     {
      "kind": "at_cloth",
-     "color": "#d9568a",
-     "deep": "#93305c",
-     "lit": "#f3a3c1",
-     "shadow": "#6e2143"
+     "color": "#d0357f",
+     "deep": "#861a58",
+     "lit": "#f283b8",
+     "shadow": "#5f1040"
     },
     {
      "kind": "at_cloth",
-     "color": "#df7a2f",
-     "deep": "#97461b",
-     "lit": "#f7bd75",
-     "shadow": "#703213"
+     "color": "#d95f1a",
+     "deep": "#8e350e",
+     "lit": "#f8a652",
+     "shadow": "#66250a"
     },
     {
      "kind": "at_cloth",
-     "color": "#ea7fa6",
-     "deep": "#a84670",
-     "lit": "#f9c3d6",
-     "shadow": "#833255"
+     "color": "#ec6d98",
+     "deep": "#a83a68",
+     "lit": "#fbb9cf",
+     "shadow": "#80284d"
     },
     {
      "kind": "at_cloth",
-     "color": "#eba139",
-     "deep": "#a8651c",
-     "lit": "#fbd68e",
-     "shadow": "#7f4a13"
+     "color": "#f0a22c",
+     "deep": "#ab6115",
+     "lit": "#fdd888",
+     "shadow": "#7f450e"
     }
    ]
   },
@@ -82,8 +97,7 @@
    ]
   }
  },
- "profiles": {},
- "surfaces": {
-  "cloths": "satin"
+ "profiles": {
+  "gala": [1.18, 0.205, 0.6, 0.86, 0.34]
  }
 }

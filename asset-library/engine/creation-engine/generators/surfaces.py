@@ -9,7 +9,7 @@ KINDS={k:v for v,ks in dict(
     satin='sn_ombre sn_fringe_vine sn_crumple cp_sprigs_vine cp_brocade_vine cp_fringe_vine cp_wing_vine zp_mask_vine zp_lozenge_vine satin rose_silk em_satin sky_lining ac_ribbon rc_satin rc_corset rc_cloth sv_flounce sv_wrap at_cloth at_damask_vine at_vine ob_taffeta ob_silk ob_train ob_slip nd_stripe nd_pinstripe nd_damask_vine nd_ogee_vine md_twill md_satin md_bead',
     velvet='velvet em_jade sky_velvet sky_glove ac_band sv_glove nd_velvet',
     silk='silk brocade vv_damask rose_skirt rose_corset em_shawl ac_skirt sv_deep at_art_bodice ob_lining ob_ruche nd_damask nd_briar',
-    hair='hair vv_blonde pe_hair sv_hair ac_hair rc_hair at_hair sky_brush an_wave an_curl st_hair tr_hair',
+    hair='hair vv_blonde pe_hair sv_hair ac_hair rc_hair at_hair sky_brush an_wave an_curl st_hair tr_hair mn_hair',
     metal='sn_ring_vine sn_arch_vine cp_stars_vine cp_veins_vine gold silver rc_silver rc_vine sv_metal sv_leaf at_metal at_plate md_chain nd_guipure_vine nd_scroll_vine nd_crest_vine nd_orphrey',
     pearl='pearl cp_beading_vine',gem='sn_crystal_vine gem md_net_vine sky_gem rc_crystal at_gem ob_gem',skin='skin an_skin',
     face='pe_face pe_blink sv_face sv_blink at_face at_blink an_face an_blink',

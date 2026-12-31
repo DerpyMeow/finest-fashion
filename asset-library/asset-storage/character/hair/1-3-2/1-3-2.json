@@ -8,7 +8,7 @@
   "form": "style0",
   "release": "2.1.1"
  },
- "version": 2,
+ "version": 3,
  "panels": [
   {
    "name": "head",
@@ -23,8 +23,8 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 16198,
-   "faces": 11994
+   "vertices": 16300,
+   "faces": 12526
   },
   {
    "name": "fringe",
@@ -37,10 +37,10 @@
     "flex": 0.660000026,
     "flutter": 0.600000024,
     "start": -3.799999952,
-    "end": 6.599999905
+    "end": 6.900000095
    },
-   "vertices": 1739,
-   "faces": 1467
+   "vertices": 1727,
+   "faces": 1530
   },
   {
    "name": "lengths",
@@ -53,10 +53,10 @@
     "flex": 1.0,
     "flutter": 0.699999988,
     "start": -3.799999952,
-    "end": 11.199999809
+    "end": 11.899999619
    },
-   "vertices": 15947,
-   "faces": 13588
+   "vertices": 16386,
+   "faces": 14740
   }
  ],
  "cloths": [
@@ -65,7 +65,7 @@
    "file": "1-3-2_hair.png",
    "fabric": "h",
    "colors": [
-    [0, "hair", "ceac76", "edd3a0"]
+    [0, "hair", "dfc088", "f9dfa8"]
    ]
   },
   {

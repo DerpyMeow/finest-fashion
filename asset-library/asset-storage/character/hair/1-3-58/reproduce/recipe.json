@@ -1,18 +1,18 @@
 {
- "outfit": "tresses",
- "recipe": "outfits/ga1/tresses.json",
+ "outfit": "manes",
+ "recipe": "outfits/ga1/manes.json",
  "tile": 512,
  "grid": true,
  "pieces": [
   {
    "id": "crown",
-   "kind": "tresses",
+   "kind": "manes",
    "part": "lob_head",
    "bone": "head"
   },
   {
    "id": "framing",
-   "kind": "tresses",
+   "kind": "manes",
    "part": "lob_fringe",
    "bone": "fringe",
    "motion": "sidecurl",
@@ -20,7 +20,7 @@
   },
   {
    "id": "lengths",
-   "kind": "tresses",
+   "kind": "manes",
    "part": "lob_hair",
    "bone": "hair",
    "motion": "loose",
@@ -29,11 +29,10 @@
  ],
  "materials": {
   "hair": {
-   "kind": "tr_hair",
+   "kind": "mn_hair",
    "color": "#3b2a26",
    "deep": "#1a100e",
-   "lit": "#84675c",
-   "rich": 0.6
+   "lit": "#84675c"
   }
  },
  "profiles": {

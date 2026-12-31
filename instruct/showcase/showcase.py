@@ -4,6 +4,7 @@ python instruct/showcase/showcase.py rose                 a preview of one outfi
 python instruct/showcase/showcase.py all                  photos and one film of every preset
 python instruct/showcase/showcase.py rose winter --jar asset-library/engine/build/candidate.jar --name garden
 python instruct/showcase/showcase.py all --presets        six pictures of every preset for the asset library, without a film
+python instruct/showcase/showcase.py --hair 1-3-2 1-3-24 --name hair       one film of single hairstyles, 20 seconds each, on one plain outfit and without headwear
 
 Results go to reference/showcase/<name>, which Git ignores. With --presets they go to asset-library/full-outfit-presets/outfit-preset-pictures. Read instruct/showcase/README.md first.
 """
@@ -19,6 +20,32 @@ VIEWS=[('Front','0 4 4.8 1.0 0'),('Side','90 4 5.1 1.0 0'),('Back','180 5 4.85 1
 # The preset pictures of the asset library.
 ANGLES=[('Front','0 4 4.8 1.0 0'),('Right','-90 4 5.1 1.0 0'),('Back','180 5 4.85 1.0 0'),('Left','90 4 5.1 1.0 0'),('Three-quarter','-35 6 4.9 1.0 0'),('Close-up','-22 3 1.95 1.55 0')]
 STAGE='0 4 4.6 1.06 0'
+
+# Single hairstyles: one slow turn, the same plain outfit and hair color for all, the camera as close as the length allows.
+SLOW,WEARS=20,('moonwatersatin','-grand','-gloves','-stole','-headwear','-jewelry','-fan','-extra')
+COLOR='#a8703c'
+def hairstyles(ids):
+    """Name, highest and lowest point of hairstyles, in the order of the salon: first those of the presets, then by number."""
+    import assemble,assetlib,numpy as np
+    reg=assemble.presets(True);first=list(dict.fromkeys(i for p in reg for f in('style1','style0','') for i in [p['wears'].get('1-3',{}).get(f)] if i));out={}
+    names=json.loads((root/'asset-library/asset-library-formatting/registry.json').read_text(encoding='utf8'))['assets']
+    for i in sorted(dict.fromkeys(ids),key=lambda i:(first.index(i) if i in first else 999,int(i.split('-')[2]))):
+        if i not in names or not i.startswith('1-3-'):sys.exit(f'{i} is no hairstyle')
+        f=next(p for p in (root/f'asset-library/pending/pending-assets/character/hair/{i}/{i}.npz',root/f'asset-library/asset-storage/character/hair/{i}/{i}.npz') if p.exists());z=np.load(f)
+        v=[z[k][:,1] for k in z.files if k.endswith('.vertices')];out[i]=(names[i]['name'],float(min(y.min() for y in v)),float(max(np.percentile(y,99.5) for y in v)))
+    return out
+def hair_view(high,low):
+    """The camera for one length: from a little above the head, or the hair piled on it, to a little below the tips, with room for the name."""
+    top,end=min(-10.6,high-.8),max(low,.5)+3.6;return f'0 4 {max(1.5,(end-top)*.113):.3f} {(24-(top+end)/2)/16*.94+.045:.3f} 0'
+def hair_look(i,jar):
+    """The hairstyle over the plain dress, all of its cloths in one color. Their numbers differ from file to file, so they come from the JAR."""
+    import look_at
+    with zipfile.ZipFile(jar) as z:text=[z.read(f'assets/finest_fashion/wardrobe/{n}.txt').decode() for n in ('assets','components')]
+    homes={a[-1] if len(a)>6 and a[6] else a[1] for a in (l.split('|')[:7] for l in text[0].split('\n')) if a[0]==i};dye,at={},None
+    for a in map(str.split,text[1].split('\n')):
+        if a and a[0] in ('sheet','outfit'):at=a[1]
+        elif a and a[0]=='t' and a[3]=='h' and at in homes:dye[a[1]]=COLOR
+    d=json.loads(look_at.look(' '.join((*WEARS,f'hair={i}'))));d['components']['hair']['dye']=dye or {'0':COLOR};return json.dumps(d)
 
 def catalog():
     """Ids, titles and characters in the order of the wardrobe."""
@@ -86,9 +113,13 @@ def start(work,number,jar,cam,lines,ff,saved=None):
     return game,subprocess.Popen(cmd,cwd=game,stdout=open(game/'log.txt','w'),stderr=subprocess.STDOUT,env=dict(os.environ,SHOWCASE_FFMPEG=ff or '',**env))
 def main():
     cards=catalog();a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('outfits',nargs='+',help='ids, or: all');a.add_argument('--jar',default=root/'latest-jar/Finest-Fashion.jar',type=Path)
+    a.add_argument('outfits',nargs='*',help='ids, or: all');a.add_argument('--jar',default=root/'latest-jar/Finest-Fashion.jar',type=Path)
     a.add_argument('--name',help='folder and file name of the result');a.add_argument('--no-film',action='store_true');a.add_argument('--no-photos',action='store_true')
-    a.add_argument('--presets',action='store_true',help='six pictures for the asset library');a.add_argument('--games',type=int,default=2,help='games at the same time, about 3.5 GB of graphics memory each');o=a.parse_args();o.no_film|=o.presets;VIEWS=ANGLES if o.presets else globals()['VIEWS']
+    a.add_argument('--presets',action='store_true',help='six pictures for the asset library');a.add_argument('--games',type=int,default=2,help='games at the same time, about 3.5 GB of graphics memory each');a.add_argument('--hair',nargs='+',metavar='ID',help='single hairstyles instead of outfits, 20 seconds each');o=a.parse_args();o.no_film|=o.presets;VIEWS=ANGLES if o.presets else globals()['VIEWS']
+    global TURN
+    heads=hairstyles(o.hair) if o.hair else {}
+    if heads:TURN=SLOW*60;o.no_photos=True;cards={i:(n,i) for i,(n,*_) in heads.items()};o.outfits=list(heads);o.name=o.name or 'hair'
+    if not o.outfits:a.error('Name an outfit, all, or --hair')
     ids=[]
     for x in o.outfits:ids+=list(cards) if x=='all' else [x]
     ids=list(dict.fromkeys(ids));bad=[i for i in ids if i not in cards]
@@ -101,12 +132,12 @@ def main():
         for g in range(min(o.games,len(ids))):
             lines=[]
             # Film and photos are separate rounds, because every change of size costs a moment.
-            if not o.no_film:lines+=['set Taste ambience false',f'size {FILM[0]*2} {FILM[1]*2}',f'view {STAGE}']+[l for i in ids[g::o.games] for l in (f'pick {i}',f'film {i} {TURN} {TURN+MIX}')]
+            if not o.no_film:lines+=['set Taste ambience false',f'size {FILM[0]*2} {FILM[1]*2}',f'view {STAGE}']+[l for i in ids[g::o.games] for l in (*((f'look {hair_look(i,o.jar)}',f'view {hair_view(*heads[i][1:])}') if heads else (f'pick {i}',)),f'film {i} {TURN} {TURN+MIX}')]
             if not o.no_photos:lines+=['set Taste ambience true',f'size {PHOTO[0]*2} {PHOTO[1]*2}']+[l for i in ids[g::o.games] for l in (f'pick {i}',*(x for n,(_,v) in enumerate(VIEWS) for x in (f'view {v}',f'photo {i}_{n+1}')))]
             runs.append(start(work,g,o.jar,cam,lines+['exit'],ff))
         try:
             for game,p in runs:
-                if p.wait(240+60*len(ids)) or 'SHOWCASE DONE' not in (game/'log.txt').read_text(errors='replace'):
+                if p.wait(240+(150 if heads else 60)*len(ids)) or 'SHOWCASE DONE' not in (game/'log.txt').read_text(errors='replace'):
                     log=(game/'log.txt').read_text(errors='replace').splitlines();sys.exit('The game stopped:\n'+'\n'.join([l for l in log if 'SHOWCASE FAIL' in l or 'Exception' in l or 'Caused' in l][:12] or log[-15:]))
         finally:
             for _,p in runs:
@@ -123,7 +154,7 @@ def main():
         subprocess.run([java(17,'java'),'-Xmx8g','-Djava.util.concurrent.ForkJoinPool.common.parallelism=7',str(here/'Label.java'),str(work/'list.txt')],check=True)
         if ff:
             film=out/f'Finest-Fashion_{name}_360.mp4';new=work/'film.mp4'
-            subprocess.run([java(17,'java'),str(here/'Film.java'),ff,str(new),str(TURN),str(MIX),'Finest Fashion, '+(cards[ids[0]][0] if len(ids)==1 else f'{len(ids)} outfits'),*(x for i in ids for x in (str(shot(f'{i}.mp4')),str(work/f'{i}.png')))],check=True);shutil.move(new,film)
+            subprocess.run([java(17,'java'),str(here/'Film.java'),ff,str(new),str(TURN),str(MIX),'Finest Fashion, '+(cards[ids[0]][0] if len(ids)==1 else f'{len(ids)} {"hairstyles" if heads else "outfits"}'),*(x for i in ids for x in (str(shot(f'{i}.mp4')),str(work/f'{i}.png')))],check=True);shutil.move(new,film)
         if not o.presets and not any((out/'photos').iterdir()):(out/'photos').rmdir()
-    print(f'{len(ids)} outfits in {time.time()-began:.0f} s:',shelf if o.presets else out)
+    print(f'{len(ids)} {"hairstyles" if heads else "outfits"} in {time.time()-began:.0f} s:',shelf if o.presets else out)
 if __name__=='__main__':main()
