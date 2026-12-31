@@ -33,3 +33,4 @@ Thumbs.db
 # The JAR in creation-engine/baseline, tests/api.jar and the OBJ of the examples, all in asset-library/engine, are needed for a build.
 # old-library and source/extracted keep their own copies as they were.
 other/ChatGPT-History.pdf
+/reference/saved-opinions-3.4.2
