@@ -167,6 +167,10 @@ final class Gait {
     float px,py,pz,pitch,yawing,roll;
     /** Nodding and turning of the head beyond level. */
     float nod,glance,tip;
+    /** How far the game turns the head against the hips. On a seat the shoulders go some of the way with it. */
+    float facing;
+    /** How far long hair goes with a head that looks over its shoulder. Held at the back alone it would be torn off the neck. */
+    float falls(){float a=live?facing-.86f*yawing:facing,e=max(0,abs(a)-.75f);return signum(a)*min(1.1f,e*e/(e+.25f));}
     /** The figure whose limbs are led. */
     Stature build=Stature.CLASSIC;
     /** Goal of each hand in the frame of the upper body, how much it holds, and where the elbow points. */
@@ -233,14 +237,14 @@ final class Gait {
         // Breath, and weight that wanders from one foot to the other.
         float breath=(float)sin(time*.083),lean=slow(time,.0171,.0293),look=slow(time,.0113,.0237);
         px=rest*.46f*lean+pc*(walk*(.42f+.20f*calm)*s.sway*n+run*.70f*n+gather*.30f*n);
-        py=-rest*.055f*breath-pc*(walk*(.20f-.05f*calm)*c2*-1+run*(.36f*(-c2)+.15f)+gather*.36f*-c2)*1f+jolt*1.25f+bow*3.3f;
-        pz=-rest*.03f*breath-run*pc*.35f+bow*.7f;
-        pitch=rest*(.006f*breath-.012f)+pc*(walk*(.018f-.020f*calm+.008f*c2)+run*s.lean*(.074f+.010f*c2)+gather*(.052f+.012f*c2))+air*(.05f-.10f*max(-.4f,min(.4f,up)))+jolt*.05f+fight*.055f+bow*.20f+climb*.04f+.05f*max(0,stairs)*walk;
-        yawing=rest*.022f*look+side*.07f-pc*c*(walk*(.082f+.020f*calm)*s.sway+run*.120f+gather*.070f)-spin*.16f*(rest+walk+run)+fight*.13f*(who.right?-1:1);
+        py=-rest*.055f*breath-pc*(walk*(.20f-.05f*calm)*c2*-1+run*(.36f*(-c2)+.15f)+gather*.36f*-c2)*1f+jolt*1.25f+bow*2.0f;
+        pz=-rest*.03f*breath-run*pc*.35f+bow*.15f;
+        pitch=rest*(.006f*breath-.012f)+pc*(walk*(.018f-.020f*calm+.008f*c2)+run*s.lean*(.074f+.010f*c2)+gather*(.052f+.012f*c2))+air*(.05f-.10f*max(-.4f,min(.4f,up)))+jolt*.05f+fight*.055f+bow*.045f+climb*.04f+.05f*max(0,stairs)*walk;
+        yawing=rest*.022f*look+side*.29f+(side+ride+chair)*.30f*max(-1.9f,min(1.9f,facing))-pc*c*(walk*(.082f+.020f*calm)*s.sway+run*.120f+gather*.070f)-spin*.16f*(rest+walk+run)+fight*.13f*(who.right?-1:1);
         roll=rest*.018f*lean-pc*n*(walk*(.020f+.014f*calm)*s.sway+run*.034f)-spin*(.05f*walk+.11f*run);
         pitch+=mix(wasBent,bent,f);
-        nod=.35f*mix(wasBent,bent,f)+rest*(.018f+.010f*(float)sin(time*.083-.6))+run*.012f+bow*.30f+walk*(.012f-.026f*calm);
-        glance=rest*.045f*slow(time,.0131,.0211)+pc*c*(walk*.012f+run*.018f);tip=rest*.025f*look+bow*.05f;
+        nod=.35f*mix(wasBent,bent,f)+rest*(.018f+.010f*(float)sin(time*.083-.6))+run*.012f+bow*.28f+walk*(.012f-.026f*calm);
+        glance=rest*.045f*slow(time,.0131,.0211)+pc*c*(walk*.012f+run*.018f);tip=rest*.025f*look+bow*.09f;
         // Now and then she smooths her skirt, puts a lock back, straightens a glove or looks about.
         int act=0;float e=0,go=0;
         if(rest>.6f&&pose==0&&gesture==0){float at=(time+salt)%310;int turnNo=(int)((time+salt)/310);act=1+floorMod(turnNo*2654435+salt,5);e=ease(at/17)*(1-ease((at-52)/20))*rest;go=ease((at-14)/34);if(e<=0)act=0;}
@@ -274,7 +278,7 @@ final class Gait {
             // Close to the ground the hands lie on the skirt, which stands wider there.
             if(low>0)hand(low,hand*(max(6.4f,min(8.6f,body.side+.3f))+1.1f),8.2f,-2.9f,.55f,.3f);
             // She holds her skirt until she stands again. An arm that let go before would fall through it.
-            float dip=min(1,bow*2+w[CURTSY]*(1-min(1,rest*2)));if(dip>0)hand(dip*2,hand*(max(6.6f,min(9.6f,body.side+.4f))+.8f),9.0f-3.6f*bow-.75f*build.up,-1.9f,.40f,.35f);
+            float dip=min(1,bow*2+w[CURTSY]*(1-min(1,rest*2)));if(dip>0)hand(dip*2,hand*(max(6.6f,min(9.6f,body.side+.4f))+.8f+1.1f*bow),9.4f-1.9f*bow-.75f*build.up,-1.5f,.40f,.35f);
             float total=min(1,sumW),k=sumW>0?1/sumW:0;
             // Goals are those of the first figure. The other has her shoulders closer together.
             hx[i]=sumX*k-hand*(5.95f-build.axis)*(1-min(1,folded+lap+climb+gather));hy[i]=sumY*k-.95f*build.up*gather*min(1,sumW);hz[i]=sumZ*k;pole[i]=sumP*k;poleBack[i]=sumB*k;
@@ -295,7 +299,7 @@ final class Gait {
             // An arm that swings has a half closed hand.
             loose[i]=(carried?0:.42f*gather*pc)+.07f*run*pc+.12f*walk*(1-.6f*calm)*pc+.10f*air;
             // The cloth beside the hips rises a moment after the step.
-            spread[i]=run*pc*(.40f+.17f*hand*(.55f*c+.83f*n))+bow*.32f+air*.24f;
+            spread[i]=run*pc*(.40f+.17f*hand*(.55f*c+.83f*n))+bow*.50f+air*.24f;
         }
         reach=mix(1.76f,mix(2.05f,2.75f,calm)*s.stride,walk);reachBack=mix(1.23f,mix(1.5f,2.25f,calm)*s.stride,walk);heel=1.06f;
         reach=mix(reach,2.48f,gather);reachBack=mix(reachBack,1.6f,gather);heel=mix(heel,2.0f,gather);

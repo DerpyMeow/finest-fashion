@@ -33,7 +33,7 @@ final class Vitrine extends EntityRenderer<Mannequin> {
     static final class Hours {
         @SubscribeEvent public static void stage(RenderLevelStageEvent e){
             if(e.getStage()==RenderLevelStageEvent.Stage.AFTER_SKY){frame++;inLevel=true;view=new Matrix4f(e.getPoseStack().m_85850_().m_252922_()).setTranslation(0,0,0);work();}
-            else if(e.getStage()==RenderLevelStageEvent.Stage.AFTER_ENTITIES){inLevel=false;later();}
+            else if(e.getStage()==RenderLevelStageEvent.Stage.AFTER_ENTITIES){inLevel=false;}
         }
     }
     Vitrine(EntityRendererProvider.Context c){super(c);f_114477_=.45f;}
@@ -160,14 +160,12 @@ final class Vitrine extends EntityRenderer<Mannequin> {
     }
 
     // ------------------------------------------------------------------ drawing
-    private record Veil(Panel panel,VertexBuffer mesh,Matrix4f at,int light){}
     /** Whether a figure at this place is small on the screen. A spyglass brings her near again. */
     private static boolean far(Mannequin m){
         var projection=RenderSystem.getProjectionMatrix();float zoom=projection.m33()==1?1:projection.m11()/1.43f;
         double from=Minecraft.m_91087_().f_91063_.m_109153_().m_90583_().m_82554_(m.m_20182_())/Math.max(.2f,zoom);
         return from>(Taste.quality==0?26:Taste.quality==1?18:11);
     }
-    private static final ArrayList<Veil> veils=new ArrayList<>();
     private static void draw(Panel p,VertexBuffer mesh,Matrix4f at,int light){
         boolean turned=!packed&&p.lamp>=0&&!p.type.toString().contains("finest_fashion");
         p.type.m_110185_();
@@ -180,12 +178,6 @@ final class Vitrine extends EntityRenderer<Mannequin> {
     private static Matrix4f view=new Matrix4f();
     /** The shader of the game expects finished normals. For figures on the graphics card the light is turned the other way instead. */
     private static void lights(Matrix4f m){var w=Minecraft.m_91087_().f_91073_;if(w!=null&&w.m_104583_().m_108885_())com.mojang.blaze3d.platform.Lighting.m_252995_(m);else com.mojang.blaze3d.platform.Lighting.m_252756_(m);}
-    /** Lace and veils come after everything solid, the farthest first. */
-    private static void later(){
-        if(veils.isEmpty())return;
-        veils.sort(Comparator.comparingDouble(v->-(v.at.m30()*v.at.m30()+v.at.m31()*v.at.m31()+v.at.m32()*v.at.m32())));
-        for(Veil v:veils)if(!v.mesh.m_231230_())draw(v.panel,v.mesh,v.at,v.light);veils.clear();
-    }
     @Override public void m_7392_(Mannequin m,float yaw,float partial,PoseStack s,MultiBufferSource buffers,int light){
         Cast c=of(m);var setup=m.setup();
         if(c!=null){
@@ -193,7 +185,7 @@ final class Vitrine extends EntityRenderer<Mannequin> {
             float t=m.f_19797_-m.wobble+partial;if(t>=0&&t<10)s.m_252781_(Axis.f_252403_.m_252977_((float)Math.sin(t*1.9)*(10-t)*.35f));
             Matrix4f at=new Matrix4f(s.m_85850_().m_252922_());
             boolean far=inLevel&&far(m);
-            for(Panel p:c.panels){var mesh=p.mesh(far);if(p.glass&&inLevel&&!packed)veils.add(new Veil(p,mesh,at,light));else draw(p,mesh,at,light);}
+            for(Panel p:c.panels){var mesh=p.mesh(far);if(p.glass&&inLevel&&!packed&&Haze.waits())Haze.put(new Matrix4f(at).translate(0,1.2f,0),()->{if(!mesh.m_231230_())draw(p,mesh,at,light);});else draw(p,mesh,at,light);}
             items(setup,c.palms,m.look(),s,buffers,light,m.m_19879_());
             s.m_85849_();
         }

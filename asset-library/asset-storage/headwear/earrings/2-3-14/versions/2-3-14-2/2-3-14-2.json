@@ -1,0 +1,43 @@
+{
+ "id": "2-3-14-2",
+ "name": "Woodland Amber Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "Woodland Heiress",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 580,
+   "faces": 198
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-14-2_trims.png",
+   "fabric": "mgms",
+   "colors": [
+    [100, "trims_1", "a07c44", "d7b77e"],
+    [101, "trims_2", "83461d", "d4955d"],
+    [102, "trims_3", "94652f", "ce9f5f"],
+    [103, "trims_4", "865e2f", "c4975c"]
+   ]
+  }
+ ]
+}

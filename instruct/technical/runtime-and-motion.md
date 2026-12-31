@@ -31,6 +31,15 @@ Slot 18 holds a rope that belongs to neither arm. Only a recipe with bone `rope`
 * On a seat, on a horse and in water `free` is 0, because the cloth lies there. After a teleport or a change of world the net starts empty.
 * `SwayCheck` plays 30,000 random ticks for three weights and fails on a point that goes too far, a jump, two wearers who differ, or cloth that does not come to rest. After a change of the numbers also run `GaitCheck` whole.
 
+## Sheer cloth, turned heads and sleeves (3.4.3)
+
+* `Haze` draws veils and other sheer cloth after the world. Drawn with the player, a veil filled the depth buffer, and every boat, animal and block of water behind it was missing. A figure seen freely is drawn after the weather, one behind glass or water before it. With a shader pack everything stays as it was. `Vitrine` uses it for mannequins as well.
+* `Gait.facing` is how far the game turns the head against the hips. On a seat the shoulders follow some of the way, and beyond about 43 degrees long hair follows too (`Gait.falls`). Held at the back alone it tore off the neck.
+* `Dress.overShoulders` lays the locks at the face in front of a sleeve while the head is turned far or she swims. Only slot 6: the thick hair of the back collapses if single points are pushed.
+* `Body.under` keeps the arm inside a sleeve from the wrist up to where the cloth lies close. Before, one looked past the hand into an empty cuff.
+* The curtsy bends the knees less than half as deep as before and stays upright. The skirt is held out, the head bows. Judge it from the side as well.
+* Beside a horse she is turned to the side of her legs, the hem ends above the shoes, and the gown falls lower over the croup than on the far side. A sleeve that hangs from the shoulder bends at the lap and lies back over the gown (`Dress.laid`).
+
 ## First-person arm
 
 `Events.arm` cancels Forge's RenderArmEvent for the wearer. `Dress.firstPerson` repeats vanilla's straight arm pose and draws the current outfit's slot 3 or 4 panels, so new outfits need no extra work. The third-person fan, sprint and rope poses do not apply. Rope wraps still show while the rope pose is active. Ribbons use a fixed screen-down pose.

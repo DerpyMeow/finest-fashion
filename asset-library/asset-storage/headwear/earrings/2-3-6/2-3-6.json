@@ -9,7 +9,7 @@
   "release": "2.1.1"
  },
  "switch": "veil",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "earrings",
@@ -34,10 +34,10 @@
    "file": "2-3-6_trims.png",
    "fabric": "mggs",
    "colors": [
-    [100, "plate", "b8a16d", "ecdcae"],
-    [101, "gem", "dddad4", "ffffff"],
-    [102, "gem", "2a5b8e", "99bcde"],
-    [103, "cloth", "769fcd", "cde0f4"]
+    [100, "trims_1", "b8a16d", "ecdcae"],
+    [101, "trims_2", "dddad4", "ffffff"],
+    [102, "trims_3", "2a5b8e", "99bcdf"],
+    [103, "trims_4", "769fcd", "d0e2f6"]
    ]
   }
  ]

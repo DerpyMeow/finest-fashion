@@ -8,7 +8,7 @@
   "form": "bare",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "left",
@@ -23,7 +23,7 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 1987,
+   "vertices": 2013,
    "faces": 1480
   },
   {
@@ -39,7 +39,7 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 1987,
+   "vertices": 2013,
    "faces": 1480
   }
  ],

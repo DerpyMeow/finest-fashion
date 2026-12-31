@@ -1,6 +1,8 @@
 # Handoff • December 30, 2026
 
-**3.4.2, the hem of Rose Soiree (claude-041).** One correction on top of 3.4.1 and nothing else: the lining of the chiffon train no longer comes out through the cloth in flat pleats at the hem (5-2-73 and 5-2-74). It takes the place of 3.4.1 as the candidate the owner checks.
+**3.4.3, the owner's first six reviews (claude-042).** The owner looked through `violet`, `crimson`, `winter`, `rose`, `emerald` and `celestial` and named what is wrong. All of it is corrected, and the same faults were looked for in the other 37 outfits. New versions: the smooth waves 1-3-2 made anew, all 36 pairs of earrings on the lobe of the ear, the sleeves 4-1-2, 4-1-3, 4-1-6 and 4-1-7 with covered shoulders. The second hairstyle of `crimson` is the High Curly Puff 1-3-84; looks saved under a name of their own keep the golden one (`Look.keepWaves`). In the game code, for all outfits: veils that hid boats and animals, arms missing behind the hand, hair of a turned head in a boat, curtsy, side saddle, hair in a crouch and in water (technical/runtime-and-motion.md). It takes the place of 3.4.2 as the candidate the owner checks.
+
+**Before it, 3.4.2, the hem of Rose Soiree (claude-041).** One correction on top of 3.4.1 and nothing else: the lining of the chiffon train no longer comes out through the cloth in flat pleats at the hem (5-2-73 and 5-2-74). It takes the place of 3.4.1 as the candidate the owner checks.
 
 **Before it, 3.4.1, Pearl Regalia in a crouch (claude-040).** One correction on top of 3.4.0 and nothing else: the ivory skirt no longer shows through the black robe at the hips in a crouch (5-3-32 and 5-3-33).
 

@@ -1,0 +1,111 @@
+{
+ "id": "4-1-6-2",
+ "name": "Blush Petal Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Rose Princess",
+  "form": "bare",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "left",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6371,
+   "faces": 5244
+  },
+  {
+   "name": "right",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 6371,
+   "faces": 5244
+  }
+ ],
+ "cloths": [
+  {
+   "name": "blush",
+   "file": "4-1-6-2_blush.png",
+   "fabric": "t",
+   "colors": [
+    [0, "blush", "f7d0ca", "fee9e0"]
+   ]
+  },
+  {
+   "name": "silk",
+   "file": "4-1-6-2_silk.png",
+   "fabric": "s",
+   "colors": [
+    [0, "silk", "fff1e9", "fffef9"]
+   ]
+  },
+  {
+   "name": "corset",
+   "file": "4-1-6-2_corset.png",
+   "fabric": "t",
+   "colors": [
+    [0, "corset", "f3d6cf", "fef5e9"]
+   ]
+  },
+  {
+   "name": "ribbon",
+   "file": "4-1-6-2_ribbon.png",
+   "fabric": "s",
+   "colors": [
+    [0, "ribbon", "df8f8a", "ee9994"]
+   ]
+  },
+  {
+   "name": "lining",
+   "file": "4-1-6-2_lining.png",
+   "fabric": "s",
+   "colors": [
+    [0, "lining", "c97776", "d6807f"]
+   ]
+  },
+  {
+   "name": "gold",
+   "file": "4-1-6-2_gold.png",
+   "fabric": "m",
+   "colors": [
+    [0, "gold", "c1a16f", "ffeca3"]
+   ]
+  },
+  {
+   "name": "pearl",
+   "file": "4-1-6-2_pearl.png",
+   "fabric": "p",
+   "colors": [
+    [0, "pearl", "fdf6e9", "ffffff"]
+   ]
+  },
+  {
+   "name": "skin",
+   "file": "4-1-6-2_skin.png",
+   "fabric": "k",
+   "colors": [
+    [0, "skin", "fee8de", "ffefe5"]
+   ]
+  }
+ ]
+}

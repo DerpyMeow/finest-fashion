@@ -51,7 +51,11 @@ public class OwnerCheck extends WardrobeCheck.Scenario {
    if(o[0].equals("regentstately"))assert l.asset("fan").id().equals("8-2-8"):l.text();
    Look n=Look.parse("{\"finest_fashion\":1,\"name\":\""+title+"\",\"base\":\""+o[0]+"\",\"switches\":"+state+"}",true);assert n.asset("face").id().equals(Look.preset(o[0]).asset("face").id())&&!n.altered():n.text();
    Look m=Look.preset(o[0]);m.id="abcd1234";m.name="Mine";assert Look.parse(m.text(),true).asset("hair").id().equals(m.asset("hair").id())&&Look.parse(m.text(),true).own("face"):m.text();
-   Look s=Look.parse("{\"finest_fashion\":1,\"id\":\"abcd1234\",\"name\":\"Mine\",\"base\":\""+o[0]+"\",\"switches\":1}",true);assert s.own("hair")&&s.asset("hair").id().equals(Catalog.asset(o[0],"hair",true,false,0).id()):s.text();
+   Look s=Look.parse("{\"finest_fashion\":1,\"id\":\"abcd1234\",\"name\":\"Mine\",\"base\":\""+o[0]+"\",\"switches\":1}",true);boolean waves=o[0].equals("crimson");String second=Catalog.asset(o[0],"hair",true,false,0).id();
+   // Crimson's second hairstyle was the golden one until 3.4.2. Looks of that time keep it, later ones wear the new one.
+   assert waves?s.asset("hair").id().equals("1-3-2")&&!second.equals("1-3-2"):s.own("hair")&&s.asset("hair").id().equals(second):s.text();assert Look.parse(s.text(),true).text().equals(s.text());
+   Look later=Look.parse("{\"finest_fashion\":1,\"id\":\"abcd1234\",\"name\":\"Mine\",\"base\":\""+o[0]+"\",\"switches\":1,\"since\":43}",true);assert later.own("hair")&&later.asset("hair").id().equals(second):later.text();
+   if(waves){Look plain=Look.parse("{\"finest_fashion\":1,\"name\":\""+title+"\",\"base\":\"crimson\",\"switches\":1}",true);assert plain.own("hair")&&plain.asset("hair").id().equals(second):plain.text();}
   }
   Look v=Look.parse("{\"finest_fashion\":1,\"name\":\"Verdant Estate\",\"base\":\"verdant\",\"switches\":55,\"components\":{\"hair\":{\"dye\":{\"1\":\"#102030\",\"2\":\"#405060\"}}}}",true);
   assert v.asset("hair").id().equals("1-3-21")&&v.piece("hair").dye.equals(Map.of(0,0x102030,1,0x405060))&&v.own("face"):v.text();

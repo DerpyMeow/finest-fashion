@@ -8,7 +8,7 @@
   "form": "style0",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "head",
@@ -16,72 +16,56 @@
    "see_through": false,
    "motion": {
     "mass": 1.0,
-    "stiffness": 0.3,
-    "drag": 0.32,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
     "flex": 0.0,
     "flutter": 0.0,
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 7792,
-   "faces": 5384
+   "vertices": 16198,
+   "faces": 11994
   },
   {
    "name": "fringe",
    "bone": "fringe",
    "see_through": false,
    "motion": {
-    "mass": 0.9,
-    "stiffness": 0.2,
-    "drag": 0.61,
-    "flex": 0.83,
-    "flutter": 0.75,
-    "start": -3.0,
-    "end": 10.0
+    "mass": 0.879999995,
+    "stiffness": 0.214000002,
+    "drag": 0.569999993,
+    "flex": 0.660000026,
+    "flutter": 0.600000024,
+    "start": -3.799999952,
+    "end": 6.599999905
    },
-   "vertices": 540,
-   "faces": 384
+   "vertices": 1739,
+   "faces": 1467
   },
   {
    "name": "lengths",
    "bone": "hair",
    "see_through": false,
    "motion": {
-    "mass": 0.9,
-    "stiffness": 0.2,
-    "drag": 0.61,
-    "flex": 0.83,
-    "flutter": 0.75,
-    "start": -3.0,
-    "end": 10.0
+    "mass": 0.949999988,
+    "stiffness": 0.155000001,
+    "drag": 0.639999986,
+    "flex": 1.0,
+    "flutter": 0.699999988,
+    "start": -3.799999952,
+    "end": 11.199999809
    },
-   "vertices": 3530,
-   "faces": 2656
+   "vertices": 15947,
+   "faces": 13588
   }
  ],
  "cloths": [
-  {
-   "name": "skin",
-   "file": "1-3-2_skin.png",
-   "fabric": "k",
-   "colors": [
-    [1, "skin", "fbe0d1", "ffe9db"]
-   ]
-  },
   {
    "name": "hair",
    "file": "1-3-2_hair.png",
    "fabric": "h",
    "colors": [
-    [2, "hair", "f6dfb1", "fff7dc"]
-   ]
-  },
-  {
-   "name": "hair_light",
-   "file": "1-3-2_hair_light.png",
-   "fabric": "h",
-   "colors": [
-    [3, "hair_light", "eac897", "fde7b8"]
+    [0, "hair", "ceac76", "edd3a0"]
    ]
   },
   {
@@ -106,14 +90,6 @@
    "fabric": "g",
    "colors": [
     [10, "gems", "455e7f", "9dabba"]
-   ]
-  },
-  {
-   "name": "skirt_light",
-   "file": "1-3-2_skirt_light.png",
-   "fabric": "t",
-   "colors": [
-    [14, "skirt_light", "cfa062", "eec983"]
    ]
   }
  ]

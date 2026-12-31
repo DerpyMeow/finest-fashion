@@ -209,11 +209,11 @@ public final class Look {
                 if(swapped){p.unplace();p.locked=false;if(slot.equals("face"))p.dye.headMap(2000).clear();else p.dye.clear();}
                 if(!p.plain())l.pieces.put(c.getKey(),p);
             }
-            if(rest==null&&!o.has("since"))l.keep();
+            if(rest==null){if(!o.has("since"))l.keep();if(!o.has("since")||o.get("since").getAsInt()<DRESSED)l.keepWaves();}
             return l;
         }catch(RuntimeException|StackOverflowError e){return null;}
     }
-    private static final int DRESSED=32;
+    private static final int DRESSED=43;
     /** What five presets wore until 3.1, as place and the outfit that has it. */
     private static final Map<String,Map<String,String>> BEFORE=Map.of("verdant",Map.of("face","violet","hair","a1_3_21"),"crimson",Map.of("face","violet","hair","rose"),"porcelain",Map.of("face","violet","hair","rose"),
         "celestial",Map.of("face","emerald"),"regentstately",Map.of("face","scarletregent","hair","scarletregent","fan","scarletregent"));
@@ -226,6 +226,12 @@ public final class Look {
             if(hair&&(p!=null&&p.style>=0?p.style==0:!on(HAIR))||!named&&!(hair&&p!=null&&!p.dye.isEmpty()))return;
             if(p==null)p=edit(slot);p.from=from;if(hair&&base.equals("verdant"))rename(p,"verdant",from);
         });
+    }
+    /** The second hairstyle of the Crimson Noblewoman was the golden one of the violet gown until 3.4.2. A look with a name of its own that shows it keeps it, and so does one that dyed it. */
+    private void keepWaves(){
+        if(!base.equals("crimson"))return;Piece p=pieces.get("hair");boolean named=custom()||!name.equals(clean(Catalog.card(base).title(),32));
+        if(p!=null&&p.from!=null||(p!=null&&p.style>=0?p.style==1:on(HAIR))||!named&&(p==null||p.dye.isEmpty()))return;
+        if(p==null)p=edit("hair");p.from="violet";p.style=0;
     }
     /** Dyes go from the cloths of one file to the same cloths in another. */
     private static void rename(Piece p,String was,String now){

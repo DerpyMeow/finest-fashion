@@ -1,0 +1,71 @@
+{
+ "id": "4-1-2-2",
+ "name": "Crimson Court Sleeves",
+ "type": "sleeves",
+ "place": "sleeves",
+ "origin": {
+  "outfit": "Crimson Noblewoman",
+  "form": "bare",
+  "release": "2.1.1"
+ },
+ "panels": [
+  {
+   "name": "left",
+   "bone": "left",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2013,
+   "faces": 1480
+  },
+  {
+   "name": "right",
+   "bone": "right",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.3,
+    "drag": 0.32,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 2013,
+   "faces": 1480
+  }
+ ],
+ "cloths": [
+  {
+   "name": "skin",
+   "file": "4-1-2-2_skin.png",
+   "fabric": "k",
+   "colors": [
+    [1, "skin", "fbe0d1", "ffe9db"]
+   ]
+  },
+  {
+   "name": "velvet",
+   "file": "4-1-2-2_velvet.png",
+   "fabric": "v",
+   "colors": [
+    [4, "velvet", "471828", "541c30"]
+   ]
+  },
+  {
+   "name": "brocade",
+   "file": "4-1-2-2_brocade.png",
+   "fabric": "s",
+   "colors": [
+    [13, "brocade", "7b233d", "8f2b48"]
+   ]
+  }
+ ]
+}

@@ -197,7 +197,7 @@ final class Loom implements MultiBufferSource {
     void draw(PoseStack.Pose root,MultiBufferSource buffers){
         read(root);
         shade.finish();
-        boolean woven=Weave.ready();
+        boolean woven=Weave.ready();MultiBufferSource haze=null;
         for(int pass=0;pass<2;pass++)for(int i=0;i<used;i++){
             Bolt first=bolts.get(i);
             if(glass(first)!=(pass==1)||first.count==0)continue;
@@ -206,7 +206,8 @@ final class Loom implements MultiBufferSource {
             if(seen)continue;
             if(first.sheet!=null&&Buffers.usable)Weave.hang(first.sheet);
             RenderType type=woven?Weave.type(first.sheet,first.type):first.type;
-            VertexConsumer out=buffers.m_6299_(type);
+            if(pass==1&&haze==null&&(haze=Haze.of(root,buffers))==null)haze=buffers;
+            VertexConsumer out=(pass==1?haze:buffers).m_6299_(type);
             boolean cloth=type!=first.type;
             for(int k=i;k<used;k++){
                 Bolt b=bolts.get(k);

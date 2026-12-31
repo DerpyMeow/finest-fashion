@@ -19,5 +19,8 @@
    "lit": "#dcd7ca"
   }
  },
- "profiles": {}
+ "profiles": {},
+ "shift": {
+  "earrings": [-0.158, -0.142, 1.51, 1.0]
+ }
 }

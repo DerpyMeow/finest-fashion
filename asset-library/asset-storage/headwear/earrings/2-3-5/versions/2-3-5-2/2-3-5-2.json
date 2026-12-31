@@ -1,0 +1,48 @@
+{
+ "id": "2-3-5-2",
+ "name": "Rose Crystal Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "The Rose Couturière",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "outer",
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 1486,
+   "faces": 644
+  }
+ ],
+ "cloths": [
+  {
+   "name": "silver",
+   "file": "2-3-5-2_silver.png",
+   "fabric": "m",
+   "colors": [
+    [0, "silver", "bcbbc4", "ffffff"]
+   ]
+  },
+  {
+   "name": "crystal",
+   "file": "2-3-5-2_crystal.png",
+   "fabric": "g",
+   "colors": [
+    [0, "crystal", "d7d6e4", "ffffff"]
+   ]
+  }
+ ]
+}

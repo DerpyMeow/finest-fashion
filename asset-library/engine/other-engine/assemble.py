@@ -50,6 +50,8 @@ def sheet(lib,name,cloths,side=None):
     for ident in {i for c in cloths if c for i,_ in c.get('of',())}:
         for x in lib.get(ident).cloths:
             if (ident,x.name) not in at and all(q is not x for _,q in late):late.append((ident,x))
+    # A cloth that no asset has any more leaves its place to the new ones.
+    free+=[i for i,c in enumerate(cloths) if c and 'spare' not in c and tiles[i] is None and i not in free]
     for ident,x in late:
         same=next((i for i,t in enumerate(tiles) if t is not None and t.shape==x.pixels.shape and np.array_equal(t,x.pixels) and i not in free),None)
         if same is None:

@@ -8,7 +8,7 @@
   "form": "bare",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "left",
@@ -23,7 +23,7 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 6346,
+   "vertices": 6371,
    "faces": 5244
   },
   {
@@ -39,7 +39,7 @@
     "start": 0.0,
     "end": 8.0
    },
-   "vertices": 6346,
+   "vertices": 6371,
    "faces": 5244
   }
  ],
@@ -57,7 +57,7 @@
    "file": "4-1-6_silk.png",
    "fabric": "s",
    "colors": [
-    [2, "silk", "fff1e9", "fffef9"]
+    [0, "silk", "fff1e9", "fffef9"]
    ]
   },
   {
@@ -65,7 +65,7 @@
    "file": "4-1-6_corset.png",
    "fabric": "t",
    "colors": [
-    [3, "corset", "f3d6cf", "fef5e9"]
+    [0, "corset", "f3d6cf", "fef5e9"]
    ]
   },
   {
@@ -73,7 +73,7 @@
    "file": "4-1-6_ribbon.png",
    "fabric": "s",
    "colors": [
-    [4, "ribbon", "df8f8a", "ee9994"]
+    [0, "ribbon", "df8f8a", "ee9994"]
    ]
   },
   {
@@ -81,7 +81,7 @@
    "file": "4-1-6_lining.png",
    "fabric": "s",
    "colors": [
-    [5, "lining", "c97776", "d6807f"]
+    [0, "lining", "c97776", "d6807f"]
    ]
   },
   {
@@ -89,7 +89,7 @@
    "file": "4-1-6_gold.png",
    "fabric": "m",
    "colors": [
-    [8, "gold", "c1a16f", "ffeca3"]
+    [0, "gold", "c1a16f", "ffeca3"]
    ]
   },
   {
@@ -97,7 +97,7 @@
    "file": "4-1-6_pearl.png",
    "fabric": "p",
    "colors": [
-    [9, "pearl", "fdf6e9", "ffffff"]
+    [0, "pearl", "fdf6e9", "ffffff"]
    ]
   },
   {
@@ -105,7 +105,7 @@
    "file": "4-1-6_skin.png",
    "fabric": "k",
    "colors": [
-    [11, "skin", "fee8de", "ffefe5"]
+    [0, "skin", "fee8de", "ffefe5"]
    ]
   }
  ]

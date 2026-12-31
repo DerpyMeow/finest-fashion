@@ -130,12 +130,42 @@ def dented(p,dents):
     for at,y,wide,high,deep in dents:
         d=np.hypot(((a-at+180)%360-180)/wide,(p[:,1]-y)/high);k=np.clip(2-d,0,1);go=np.maximum(go,deep*k*k*(3-2*k))
     k=np.maximum(.2,1-go/np.maximum(r,1e-6));p[:,0]*=k;p[:,2]*=k;return p
+def carried(got,spec):
+    """What a recipe does with finished panels, as [(name, vertices)]. 'shift' carries a panel elsewhere: outwards on both sides, down and back, in pixels.
+    A fourth number is its size, seen from its top."""
+    for n,v in got:
+        d=spec.get('shift',{}).get(n)
+        if not d:continue
+        if len(d)>3:
+            top=v[:,1].min();side=np.sign(v[:,0]);mid=[np.mean((np.abs(v[:,k]) if k==0 else v[:,k])[v[:,1]<top+.3]) for k in(0,2)]
+            v[:,0]=side*(mid[0]+(np.abs(v[:,0])-mid[0])*d[3]);v[:,1]=top+(v[:,1]-top)*d[3];v[:,2]=mid[1]+(v[:,2]-mid[1])*d[3]
+        v[:,0]+=np.sign(v[:,0])*d[0];v[:,1]+=d[1];v[:,2]+=d[2]
+def recut(panels,cloths,spec):
+    """'recloth' gives the quads of one cloth above a height another one: [[from, to, height]]. It must be in the asset already. A cloth nobody uses then goes."""
+    names=[c.name for c in cloths]
+    for old,new,low in spec.get('recloth',[]):
+        for p in panels:
+            f=np.array(p.faces).astype(int);c=np.array(p.cloth);m=(c[f[:,0]]==names.index(old))&(p.vertices[f][:,:,1].mean(1)<low)
+            if not m.any():continue
+            own,at=np.unique(f[m],return_inverse=True);f[m]=len(c)+at.reshape(-1,4);v=np.concatenate([p.vertices,p.vertices[own]]);c=np.concatenate([c,np.full(len(own),names.index(new),c.dtype)])
+            used,at=np.unique(f,return_inverse=True);p.vertices=v[used];p.cloth=c[used];p.faces=at.reshape(-1,4).astype(np.asarray(p.faces).dtype)
+    worn=sorted({int(k) for p in panels for k in np.unique(p.cloth)})
+    if spec.get('recloth'):
+        for p in panels:p.cloth=np.searchsorted(worn,p.cloth)
+        cloths[:]=[cloths[k] for k in worn]
+    return panels
+def changed(ident,name,spec):
+    """An approved version with a change that needs no generator. 'base' names the version, as in 4-1-2-1."""
+    a=load(spec['base']);a.id=ident;a.name=name
+    for p in a.panels:p.vertices=np.array(p.vertices)
+    carried([(p.name,p.vertices) for p in a.panels],spec);recut(a.panels,a.cloths,spec);return Asset(ident,name,a.panels,a.cloths)
 def baked(ident,name,spec):
     """An asset from pieces of a recipe: pieces, materials and profiles as in engine/creation-engine/outfits."""
     if 'figure' in spec:return figure(ident,name,spec)
+    if 'base' in spec:return changed(ident,name,spec)
     import tempfile
     from generators import build
-    bones={p.get('bone') or 'body' for p in spec['pieces']};full=dict(id='one_asset',materials=spec['materials'],tile=spec.get('tile',512),grid=spec.get('grid',True),replace=sorted(bones&{'boots','fan','handle'}),profiles=spec.get('profiles',{}),pieces=spec['pieces'],budget=250000,**({'surfaces':spec['surfaces']} if spec.get('surfaces') else {}))
+    bones={p.get('bone') or 'body' for p in spec['pieces']};full=dict(id='one_asset',materials={k:{a:b for a,b in m.items() if a!='like'} for k,m in spec['materials'].items()},tile=spec.get('tile',512),grid=spec.get('grid',True),replace=sorted(bones&{'boots','fan','handle'}),profiles=spec.get('profiles',{}),pieces=spec['pieces'],budget=250000,**({'surfaces':spec['surfaces']} if spec.get('surfaces') else {}))
     with tempfile.TemporaryDirectory() as t:
         f=Path(t)/'one_asset.json'
         for p in full['pieces']:
@@ -147,12 +177,15 @@ def baked(ident,name,spec):
     used=sorted(used)+[t for t,m in enumerate(mats) if m in('blink','closed_eyes') and t not in used];cloths=[]
     for t in used:
         x,y=t%side,t//side;fabric=''.join(letters[int((y+(b+.5)/2)*8/side)*8+int((x+(a+.5)/2)*8/side)] for b in(0,1) for a in(0,1)) if len(letters)==64 else letters
-        cloths.append(cloth_of(mats[t],sheet[y*s:y*s+s,x*s:x*s+s],fabric,'cells' in spec['materials'][mats[t]]))
+        # 'like' takes the cloth of another asset as it is, so both share one place in the file of an outfit.
+        like=spec['materials'][mats[t]].get('like')
+        cloths.append(Cloth(mats[t],*(lambda c:(c.pixels,c.fabric,c.colors))(next(c for c in load(like[0]).cloths if c.name==like[1]))) if like else cloth_of(mats[t],sheet[y*s:y*s+s,x*s:x*s+s],fabric,'cells' in spec['materials'][mats[t]]))
     for n,q,v,t in got:v[:,:3]=dented(v[:,:3],spec.get('dents',{}).get(n,[]))
+    carried([(n,v) for n,_,v,_ in got],spec)
     seen={}
     for n,q,v,t in got:
-        seen[n]=seen.get(n,0)+1;out.append(Panel(n if seen[n]==1 else f'{n}_{seen[n]}',q['bone'],v,q['f'],np.array([used.index(i) for i in np.asarray(t).ravel()]).reshape(np.shape(t)),q['alpha'],q['motion'],q['effect']))
-    return Asset(ident,name,out,cloths)
+        seen[n]=seen.get(n,0)+1;out.append(Panel(n if seen[n]==1 else f'{n}_{seen[n]}',q['bone'],v,q['f'],np.array([used.index(i) for i in np.asarray(t).ravel()]).reshape(np.shape(t)),q['alpha'],q['motion'],q['effect'],spec.get('worn',{}).get(n)))
+    return Asset(ident,name,recut(out,cloths,spec),cloths)
 
 # ---------------------------------------------------------------------- what to look at
 def region(kind):

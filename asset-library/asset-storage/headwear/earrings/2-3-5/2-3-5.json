@@ -9,7 +9,7 @@
   "release": "2.1.1"
  },
  "switch": "outer",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "earrings",
@@ -34,7 +34,7 @@
    "file": "2-3-5_silver.png",
    "fabric": "m",
    "colors": [
-    [8, "silver", "bcbbc4", "ffffff"]
+    [0, "silver", "bcbbc4", "ffffff"]
    ]
   },
   {
@@ -42,7 +42,7 @@
    "file": "2-3-5_crystal.png",
    "fabric": "g",
    "colors": [
-    [9, "crystal", "d7d6e4", "ffffff"]
+    [0, "crystal", "d7d6e4", "ffffff"]
    ]
   }
  ]

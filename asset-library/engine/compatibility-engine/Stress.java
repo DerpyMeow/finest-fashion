@@ -157,6 +157,8 @@ public final class Stress{
     case "keys"->keys(List.of(a));
     // degrees, milliseconds: the player turns like with the mouse, while the plan goes on
     case "spin"->{float by=Float.parseFloat(a[1]);long time=Long.parseLong(a[2]);var t=new Thread(()->{try{long from=System.nanoTime();float[] done={0};while(done[0]!=by){float to=by*(float)Math.min(1,(System.nanoTime()-from)/1e6/time);run(()->{mc.f_91074_.m_146922_(mc.f_91074_.m_146908_()+to-done[0]);return null;});done[0]=to;Thread.sleep(6);}}catch(Throwable x){stop(x);}},"stress spin");t.setDaemon(true);t.start();}
+    // degrees below the horizon the player looks at
+    case "tilt"->run(()->{mc.f_91074_.m_146926_(Float.parseFloat(a[1]));return null;});
     // name, pictures, milliseconds between two
     case "reel"->{every=(long)(1e6*Double.parseDouble(a[3]));wanted=Integer.parseInt(a[2]);taken=0;due=System.nanoTime();reel=a[1];while(reel!=null)Thread.sleep(5);paper.submit(()->null).get();log("reel "+a[1]);}
     case "bare"->{run(()->{m(k("Avatar"),"wear",k("Look")).invoke(self(),(Object)null);return null;});}

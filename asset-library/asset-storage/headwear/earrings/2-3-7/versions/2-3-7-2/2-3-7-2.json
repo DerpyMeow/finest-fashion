@@ -1,0 +1,43 @@
+{
+ "id": "2-3-7-2",
+ "name": "Porcelain Pearl Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "Porcelain Duchess",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 580,
+   "faces": 198
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-7-2_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "b8c1c2", "f3f5f5"],
+    [101, "trims_2", "e0ded8", "ffffff"],
+    [102, "trims_3", "79adc3", "ceecf8"],
+    [103, "trims_4", "79adc3", "ceecf8"]
+   ]
+  }
+ ]
+}

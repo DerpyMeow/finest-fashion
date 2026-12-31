@@ -1,0 +1,54 @@
+{
+ "id": "2-3-9-2",
+ "name": "Reverie Pearl Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "Porcelain Reverie",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 528,
+   "faces": 228
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-9-2_trims.png",
+   "fabric": "mggg",
+   "colors": [
+    [100, "trims_1", "c3c7d1", "eff1f6"],
+    [101, "trims_2", "e6e1da", "ffffff"],
+    [102, "trims_3", "789ecc", "c8e0fc"],
+    [103, "trims_4", "789ecc", "c8e0fc"]
+   ]
+  },
+  {
+   "name": "petals",
+   "file": "2-3-9-2_petals.png",
+   "fabric": ".",
+   "colors": [
+    [100, "petals_1", "bcbaa1", "fefbf1"],
+    [101, "petals_2", "889e9d", "cee0f4"],
+    [102, "petals_3", "b9aa9d", "fce8e2"],
+    [103, "petals_4", "b6a99b", "fce7e1"]
+   ]
+  }
+ ]
+}

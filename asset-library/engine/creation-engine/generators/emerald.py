@@ -51,9 +51,10 @@ def star(center,r,material='pearl'):
 
 def earrings():
     for s in (-1,1):
-        yield 'gold',orb([s*3.93,-2.15,-2.96],.132,9,5)
-        yield 'gold',cord([[s*3.93,-2.14,-2.95],[s*4.12,-1.77,-3.08],[s*4.13,-1.45,-3.21]],.038,9,5)
-        yield from star([s*4.13,-1.33,-3.24],.446)
+        # They hang from the lobes of the ears.
+        yield 'gold',orb([s*4.15,-1.73,-.41],.132,9,5)
+        yield 'gold',cord([[s*4.17,-1.72,-.41],[s*4.31,-1.38,-.42],[s*4.33,-1.06,-.43]],.038,9,5)
+        yield from star([s*4.33,-.94,-.43],.446)
         for j in [0,1]:
             yield 'jade',cord([[s*4.21,-4.34+.16*j,-2.88],[s*4.74,-4.73+.31*j,-2.02],[s*4.82,-5.12+.45*j,-1.08]], [.09,.137,.065],12,6,.66)
         yield 'gold',orb([s*4.74,-4.46,-2.11],.121,7,4)

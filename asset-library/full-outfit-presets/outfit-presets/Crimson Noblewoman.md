@@ -9,7 +9,7 @@ Worn by Rudbeckia. In the mod its id is `crimson`.
 | 1-1-1 | Classic Court Figure | base model shape | every |
 | 1-2-27 | Celeste's Face | face | every |
 | 1-3-64 | Rounded Cloud Afro | hair | first hairstyle |
-| 1-3-2 | Golden Smooth Waves | hair | second hairstyle |
+| 1-3-84 | High Curly Puff | hair | second hairstyle |
 | 2-3-1 | Amethyst Court Drops | earrings | every |
 | 3-1-2 | Crimson Velvet Court Bodice | bodice | every |
 | 4-1-2 | Crimson Court Sleeves | sleeves | without gloves |
@@ -28,7 +28,7 @@ Worn by Rudbeckia. In the mod its id is `crimson`.
 
 First hairstyle, gloves.
 
-The first hairstyle is called Rounded cloud, the second Smooth waves.
+The first hairstyle is called Rounded cloud, the second High curly puff.
 
 ## Adjustments
 

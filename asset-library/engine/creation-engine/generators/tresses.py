@@ -218,7 +218,7 @@ def way(root,a,y1,lay=0,vol=0.,n=26,lift=.10,narrow=0.,front=None,free=-3.9,lean
     s=1 if a>=0 else -1;b=abs(a);front=b<86 if front is None else front;root=np.asarray(root,float);W=at(a,free);h=np.linspace(0,1,9)[:,None];g=root*(1-h)+W*h
     mid=np.linalg.norm((g-MID)/HALF,axis=1,keepdims=True);g=g+np.array([0,-1.,0])*np.clip(.55-mid,0,1)*3;H=onhead(g,.03+.19*max(lay,0)*ease(h*3.2)+(lift+.05*lay)*ease(h*1.5)+vol*bow*.6*sin(pi*np.clip(h*.62,0,1))**1.4)
     if y1>free+.4:
-        y=np.linspace(free,y1,10)[1:];k=(ease((y+2.6)/4.2) if not front else ease((y+3.4)/4.4)*ease((y1+.9)/1.4));x0,z0=H[-1,0],H[-1,2];f=np.clip((y-free)/max(1e-6,y1-free),0,1)
+        y=np.linspace(free,y1,10)[1:];k=(ease((y+2.6+NOW.get('early',0))/(4.2+NOW.get('early',0))) if not front else ease((y+3.4)/4.4)*ease((y1+.9)/1.4));x0,z0=H[-1,0],H[-1,2];f=np.clip((y-free)/max(1e-6,y1-free),0,1)
         if front:x1=s*(3.55+.75*(b-55)/35);z1=-3.95-.25*(b<70)
         else:x1=np.clip(abs(x0)*1.06,0,4.75+.5*vol)*np.sign(x0)*(1-narrow);z1=.35+4.75*np.sqrt(1-min(.80,(x1/5.3)**2))
         X=x0+(x1-x0)*k;Z=z0+(z1-z0)*k+(0 if front else .55*ease((y-1)/8));q=path(np.vstack([H,np.stack([X+lean_*ease(f),y,Z],1)]),96);y=q[:,1];r=1+((vol*.24)*bell(y+1.2-1.8*(y1>3),4.5)+.05*lay)*ease((y+7.2)/7.6);q[:,0]*=r;q[:,2]=.3+(q[:,2]-.3)*r
@@ -227,7 +227,7 @@ def way(root,a,y1,lay=0,vol=0.,n=26,lift=.10,narrow=0.,front=None,free=-3.9,lean
         q=H.copy();q[:,1]+=(y1-free)*ease(np.linspace(0,1,9));q[:]=onhead(q,.03+.19*max(lay,0)*ease(h*3.2)+(lift+.05*lay)*ease(h*1.5)+vol*.6*sin(pi*np.clip(h*.62,0,1))**1.4+vol*.35*h)
     return even(q if len(q)==96 else path(q,96))
 def waved(c,wave,length,phase,y1,grow=3.6):
-    tan,o,e=frame(c);y=c[:,1];top=max(-6.8,min(-4.,y1-6));g=wave*ease((y-top)/grow);B=TAU*(y-top)/length+phase;return c+e*(g*sin(B))[:,None]+o*(.45*g*cos(B))[:,None]
+    tan,o,e=frame(c);y=c[:,1];top=NOW.get('waves_from',max(-6.8,min(-4.,y1-6)));g=wave*ease((y-top)/NOW.get('waves_grow',grow));B=TAU*(y-top)/length+phase;return c+e*(g*sin(B))[:,None]+o*(.45*g*cos(B))[:,None]
 def hang(root,a,y1,w,t=0,lay=0,vol=0.,wave=0.,length=6.,phase=0.,end='',tip=None,n=26,curl=0.,turn=3.,sides=7,flat=.40,seat=0.,drift=None,hook=1.,swirl=None,**k):
     """A lock from its root over the head, down past the ear and on to y1, in one sweep.
     vol: how far it stands off, wave and length: soft waves, curl and turn: a spiral, end: 'in' or 'out', hook: how strongly. drift: how far it strays on its way."""
@@ -872,6 +872,35 @@ def _():
     kn=lambda s:chain(tie((s*4.35,-3.7,1.1),(s,0,.1),.86,.15,1,2),bun((s*4.35,-3.9,1.1),(s,-.05,.1),.98,2.1,w=.36,phase=1.+s))
     return dict(head=lambda:chain(cap(brow=BROW),hairline(0),seam(0),temple(0,3,-3.2,.66),slick(0,72,100,4,-3.8,.8),(hug([[s*.08,-9.2+1.10*i,2.0+.6*min(i,4)],[s*1.9,-8.2+.82*i,3.2+.2*min(i,4)],[s*3.7,-6.0+.36*i,2.8],[s*4.3,-4.1,1.5]],.98*(1+.14*sin(3*i+s)),int(i%3==1),.16+.05*(i%2),20,LAID) for s in(-1,1) for i in range(7)),(hug([at(s*a,line(a)+.1),at(s*(a-22),-2.2),at(s*(a-50),-3.2)],.62,int(i==1),.14,14,(.8,.95,1.,1.,.8),sink=.2) for s in(-1,1) for i,a in enumerate((172,158,144))),kn(1),kn(-1)),fringe=lambda:chain(lp(1),lp(-1)),hair=lambda:iter(()))
 
+# ---- the second hair of the four oldest gowns, 1-3-2, made anew in 3.4.3
+@style('smoothwaves','Golden Smooth Waves','#e7c88f','#a57a42','#fff2d4',parts=dict(riders=1.3,stray=.10,open=.40,early=1.6,waves_from=-3.2,waves_grow=8.))
+def _():
+    # Smooth over the crown under a soft full fringe, then long shallow waves. They fall behind the shoulders in three depths and end in uneven points, and beside the face a slim lock falls in front of them.
+    f=lambda a:10.9-2.1*((180-a)/90)**2;w=lambda g,l:dict(wave=g,length=l);P=lambda d:lambda i:.5+d+.55*sin(1.9*i)
+    fr=lambda:layered([(-3.6,-3.95,.22,.85),(-2.9,-4.42,.18,1.),(-2.1,-4.66,.10,.85),(-1.3,-4.50,.12,1.05),(-.5,-4.80,.02,.88),(.3,-4.56,-.05,1.),(1.05,-4.80,-.02,.85),(1.8,-4.50,-.12,1.05),(2.55,-4.62,-.10,.85),(3.2,-4.28,-.18,1.),(3.75,-3.75,-.2,.75)],w=.68,lift=.20,root=-1.6)
+    return dict(head=lambda:chain(cap(),fr(),slick(0,60,94,4,-2.6,.86)),fringe=lambda:chain(curtain(0,((62,4.4),(-63,5.0),(70,6.2),(-71,5.6)),.60,1,0,vol=.35,front=True,phase=P(.0),n=34,jitter=.3,**w(.44,7.4)),curtain(0,((66,2.4),(-67,3.2)),.30,2,0,vol=.5,front=True,phase=P(.3),n=30,jitter=.5,**w(.42,7.4))),
+        hair=lambda:chain(veil(0,86,180,f,vol=.35,short=1.1,phase=1.2,n=30,**w(.36,7.4)),curtain(0,both(88,180,8,f),1.04,1,0,vol=.45,n=42,phase=P(.0),**w(.54,7.4)),curtain(0,both(93,173,6,lambda a:f(a)-1.7),.62,2,0,vol=.65,n=40,phase=P(.35),seed=3,jitter=.9,**w(.58,7.4)),curtain(0,both(101,163,4,lambda a:f(a)-4.6),.36,3,0,vol=.8,n=34,phase=P(.6),seed=5,jitter=1.2,**w(.52,7.4))))
+def headband():
+    """A curved band of gold from ear to ear, edged with pearls, with sapphires and pearls in turn. It lies on the hair and leaves the ears free."""
+    from .finery import jewel,merged
+    n=61;t=np.radians(np.linspace(-97,97,n));mid=lambda k:np.stack([4.6*sin(t),-4.55-4.75*cos(t),-1.35+1.15*cos(t)**2+k*(.52+.10*cos(t))],-1);rise=.50;o=normal(onhead(mid(0),rise))
+    k=np.linspace(-1,1,7);p=np.stack([onhead(mid(x),rise+.10*(1-x*x)) for x in k]);m=grid(p);v=m.vertices
+    if (v[:,5:]*normal(v[:,:3])).sum()<0:v[:,5:]*=-1;m.faces=m.faces[:,::-1]
+    q=p-normal(p)*.16;b=grid(q);z=b.vertices
+    if (z[:,5:]*normal(z[:,:3])).sum()>0:z[:,5:]*=-1;b.faces=b.faces[:,::-1]
+    out=[('band',m),('band',b)]
+    from .atelier import tube
+    for x in(-1,1):
+        e=onhead(mid(x),rise-.02);out.append(('gold',tube(e,.075,6)))
+        L=np.r_[0,np.linalg.norm(np.diff(e,axis=0),axis=1).cumsum()];c=int(L[-1]/.31)
+        for s in np.linspace(.12,L[-1]-.12,c):P=np.array([np.interp(s,L,e[:,i]) for i in range(3)]);out.append(('pearl',orb(P+normal(P[None])[0]*.10,[.10]*3,6,4)))
+    e=onhead(mid(0),rise+.12);L=np.r_[0,np.linalg.norm(np.diff(e,axis=0),axis=1).cumsum()]
+    for i,s in enumerate(np.linspace(.5,L[-1]-.5,17)):
+        P=np.array([np.interp(s,L,e[:,j]) for j in range(3)]);O=normal(P[None])[0]
+        if i%2:out.append(('pearl',orb(P+O*.05,[.15]*3,8,5)))
+        else:out+=jewel(P,O,.25 if i!=8 else .34,'gold','gem')
+    yield from merged(out)
+
 MOVES=dict(fringe='sidecurl',hair='loose')
 def _piece(key,bone):
     def f():
@@ -879,7 +908,12 @@ def _piece(key,bone):
         try:yield from STYLES[key]['make']()[bone]()
         finally:NOW.clear()
     return f
-parts={f'{k}_{b}':_piece(k,b) for k in STYLES for b in('head','fringe','hair')}
+parts={f'{k}_{b}':_piece(k,b) for k in STYLES for b in('head','fringe','hair')};parts['headband']=headband
+def _banded():
+    """The hair of the head with its band in one panel. The band uses the metal, the pearls and the stones of the outfit it came with."""
+    yield from parts['smoothwaves_head']()
+    for c,p in headband():yield dict(band='silver',gold='silver',pearl='pearls',gem='gems')[c],p
+parts['smoothwaves_banded']=_banded
 def recipes():
     """One entry for the recipe of every style. Empty parts are left out. Spans follow the real length, but short hair gets the span of longer hair:
     its ends then move less, and the bend is spread over the whole lock instead of folding it at the jaw."""

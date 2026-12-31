@@ -8,7 +8,7 @@
   "form": "",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "drops",
@@ -33,7 +33,7 @@
    "file": "2-3-3_rose.png",
    "fabric": "g",
    "colors": [
-    [10, "rose", "d38db6", "fef6ff"]
+    [0, "rose", "d38db6", "fef6ff"]
    ]
   },
   {
@@ -41,7 +41,7 @@
    "file": "2-3-3_silver.png",
    "fabric": "m",
    "colors": [
-    [11, "silver", "b7c1d9", "feffff"]
+    [0, "silver", "b7c1d9", "feffff"]
    ]
   },
   {
@@ -49,7 +49,7 @@
    "file": "2-3-3_pearl.png",
    "fabric": "p",
    "colors": [
-    [12, "pearl", "fbf7fd", "ffffff"]
+    [0, "pearl", "fbf7fd", "ffffff"]
    ]
   }
  ]

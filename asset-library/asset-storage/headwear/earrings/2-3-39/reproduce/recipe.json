@@ -76,5 +76,8 @@
  "profiles": {},
  "surfaces": {
   "cloths": "satin"
+ },
+ "shift": {
+  "earrings": [0.119, 0.055, 1.565, 1.0]
  }
 }

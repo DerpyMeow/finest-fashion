@@ -368,11 +368,14 @@
   },
   "1-3-2": {
    "name": "Golden Smooth Waves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "violet",
    "form": "style0",
-   "presets": ["Violet Aristocrat", "Crimson Noblewoman", "Winter Duchess", "Rose Princess"]
+   "presets": ["Violet Aristocrat", "Winter Duchess", "Rose Princess"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: made anew with depth, falls behind the shoulders, the band of gold sits on the hair and comes off under a hat"
+   }
   },
   "1-3-3": {
    "name": "Golden Winter Waves",
@@ -1268,7 +1271,7 @@
    "status": "approved",
    "source": "hair",
    "form": "",
-   "presets": ["Verdant Estate"],
+   "presets": ["Crimson Noblewoman", "Verdant Estate"],
    "history": {
     "1": "2026-12-27: First version, one of the 97 single pieces of 2.5",
     "2": "2026-12-27: The same hairstyle, every lock sculpted anew to stand beside the hair of the outfits",
@@ -1839,147 +1842,201 @@
   },
   "2-3-1": {
    "name": "Amethyst Court Drops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "violet",
    "form": "",
-   "presets": ["Violet Aristocrat", "Crimson Noblewoman"]
+   "presets": ["Violet Aristocrat", "Crimson Noblewoman"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-2": {
    "name": "Emerald Drops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "emerald",
    "form": "",
-   "presets": ["Emerald Heiress"]
+   "presets": ["Emerald Heiress"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-3": {
    "name": "Starlight Drops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "celestial",
    "form": "",
-   "presets": ["Celestial Duchess"]
+   "presets": ["Celestial Duchess"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-4": {
    "name": "Jet Chandelier Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "empress",
    "form": "",
-   "presets": ["The Crimson Empress"]
+   "presets": ["The Crimson Empress"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-5": {
    "name": "Rose Crystal Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "couturiere",
    "form": "",
-   "presets": ["The Rose Couturière"]
+   "presets": ["The Rose Couturière"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-6": {
    "name": "Sapphire Court Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sapphire",
    "form": "",
-   "presets": ["Sapphire Aristocrat"]
+   "presets": ["Sapphire Aristocrat"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-7": {
    "name": "Porcelain Pearl Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "porcelain",
    "form": "",
-   "presets": ["Porcelain Duchess", "Ivory Promenade"]
+   "presets": ["Porcelain Duchess", "Ivory Promenade"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-8": {
    "name": "Rosé Heart Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosempress",
    "form": "",
-   "presets": ["Rosé Empress"]
+   "presets": ["Rosé Empress"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-9": {
    "name": "Reverie Pearl Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "reverie",
    "form": "",
-   "presets": ["Porcelain Reverie"]
+   "presets": ["Porcelain Reverie"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-10": {
    "name": "Rosarium Garnet Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rosarium",
    "form": "",
-   "presets": ["Midnight Rosarium"]
+   "presets": ["Midnight Rosarium"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-11": {
    "name": "Nocturne Silver Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "nocturne",
    "form": "",
-   "presets": ["Nocturne Brocade"]
+   "presets": ["Nocturne Brocade"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-12": {
    "name": "Estate Gold Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "verdant",
    "form": "",
-   "presets": ["Verdant Estate"]
+   "presets": ["Verdant Estate"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-13": {
    "name": "Rosewood Jet Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "mourning",
    "form": "",
-   "presets": ["Rosewood Mourning"]
+   "presets": ["Rosewood Mourning"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-14": {
    "name": "Woodland Amber Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "woodland",
    "form": "",
-   "presets": ["Woodland Heiress"]
+   "presets": ["Woodland Heiress"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-15": {
    "name": "Burgundy Garnet Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "burgundy",
    "form": "",
-   "presets": ["Imperial Burgundy"]
+   "presets": ["Imperial Burgundy"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-16": {
    "name": "Sovereign Ruby Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "sovereign",
    "form": "",
-   "presets": ["Winter Sovereign"]
+   "presets": ["Winter Sovereign"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-17": {
    "name": "Frost Sapphire Earrings",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "frost",
    "form": "",
-   "presets": ["Sapphire Frost"]
+   "presets": ["Sapphire Frost"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-18": {
    "name": "Winter Blossom Pearls",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "blossom",
    "form": "",
-   "presets": ["Winter Blossom"]
+   "presets": ["Winter Blossom"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
+   }
   },
   "2-3-19": {
    "name": "Maison Pearl Earrings",
@@ -2055,216 +2112,234 @@
   },
   "2-3-28": {
    "name": "Plain Pewter Hoops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Mayfair Check"],
    "history": {
-    "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving."
+    "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving.",
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-29": {
    "name": "Gold Leaf and Garnet Drops",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Scarlet Regent", "Scarlet Regent, Stately"],
    "history": {
-    "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving."
+    "1": "2026-12-27: The owner asked on 2026-12-26 to make, commit and release this without waiting for a confirmation. Looked at in the game from all sides, standing and moving.",
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-30": {
    "name": "Polished Gold Hoops",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Houndstooth Atelier"],
    "history": {
     "1": "2026-12-29: First version, made for Houndstooth Atelier in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: turned rib on the hoop"
+    "2": "2026-12-30: Finish of 3.4.0: turned rib on the hoop",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-31": {
    "name": "Pear Pearl Drops",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Pearl Regalia"],
    "history": {
     "1": "2026-12-29: First version, made for Pearl Regalia in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-32": {
    "name": "Jet Drops in Old Gold",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Antique Taffeta"],
    "history": {
     "1": "2026-12-29: First version, made for Antique Taffeta in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-33": {
    "name": "Single Jet Lace Drop",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Raven Rosette"],
    "history": {
     "1": "2026-12-29: First version, made for Raven Rosette in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-34": {
    "name": "Small Crystal Chandeliers",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Rose Soiree"],
    "history": {
     "1": "2026-12-29: First version, made for Rose Soiree in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-35": {
    "name": "Long Pearl Drops",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Evergreen Winter Ball"],
    "history": {
     "1": "2026-12-29: First version, made for Evergreen Winter Ball in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-36": {
    "name": "Long Crystal Chandeliers",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Crimson Opera Robe"],
    "history": {
     "1": "2026-12-29: First version, made for Crimson Opera Robe in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-37": {
    "name": "Silver and Jet Drops",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Violet Polonaise"],
    "history": {
     "1": "2026-12-29: First version, made for Violet Polonaise in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-38": {
    "name": "Broad Gold Hoops",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Camel Tartan"],
    "history": {
     "1": "2026-12-29: First version, made for Camel Tartan in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: turned ribs on the hoops"
+    "2": "2026-12-30: Finish of 3.4.0: turned ribs on the hoops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-39": {
    "name": "Garnet Drops",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Gilded Meadow"],
    "history": {
     "1": "2026-12-29: First version, made for Gilded Meadow in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-40": {
    "name": "Long Silver Drops",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Moonwater Satin"],
    "history": {
     "1": "2026-12-29: First version, made for Moonwater Satin in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-41": {
    "name": "Emerald and Gold Chandeliers",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Teal Medallion"],
    "history": {
     "1": "2026-12-29: First version, made for Teal Medallion in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-42": {
    "name": "Little Gold Drops",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Sunset Cascade"],
    "history": {
     "1": "2026-12-29: First version, made for Sunset Cascade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-43": {
    "name": "Tiered Crystal Drops",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Midnight Arcade"],
    "history": {
     "1": "2026-12-29: First version, made for Midnight Arcade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-44": {
    "name": "Three-Drop Sapphire Earrings",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Glacial Procession"],
    "history": {
     "1": "2026-12-29: First version, made for Glacial Procession in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "2-3-45": {
    "name": "Sapphire Trefoil Drops",
-   "version": 2,
+   "version": 3,
    "status": "approved",
    "source": "earrings",
    "form": "",
    "presets": ["Royal Masquerade"],
    "history": {
     "1": "2026-12-29: First version, made for Royal Masquerade in 3.1.0",
-    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops"
+    "2": "2026-12-30: Finish of 3.4.0: finer settings, facets and drops",
+    "3": "2026-12-30: 3.4.3, owner review of 3.4.2: hangs from the lobe of the ear and no longer on the cheek"
    }
   },
   "3-1-1": {
@@ -3475,19 +3550,25 @@
   },
   "4-1-2": {
    "name": "Crimson Court Sleeves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "crimson",
    "form": "bare",
-   "presets": ["Crimson Noblewoman"]
+   "presets": ["Crimson Noblewoman"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: the top of the shoulder is covered with the cloth of the sleeve"
+   }
   },
   "4-1-3": {
    "name": "Crimson Court Sleeves with Gloves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "crimson",
    "form": "gloved",
-   "presets": ["Crimson Noblewoman"]
+   "presets": ["Crimson Noblewoman"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: the top of the shoulder is covered with the cloth of the sleeve"
+   }
   },
   "4-1-4": {
    "name": "Slate Blue Winter Sleeves",
@@ -3507,19 +3588,25 @@
   },
   "4-1-6": {
    "name": "Blush Petal Sleeves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rose",
    "form": "bare",
-   "presets": ["Rose Princess"]
+   "presets": ["Rose Princess"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: the top of the shoulder is covered with the cloth of the sleeve"
+   }
   },
   "4-1-7": {
    "name": "Blush Petal Sleeves with Gloves",
-   "version": 1,
+   "version": 2,
    "status": "approved",
    "source": "rose",
    "form": "gloved",
-   "presets": ["Rose Princess"]
+   "presets": ["Rose Princess"],
+   "history": {
+    "2": "2026-12-30: 3.4.3, owner review of 3.4.2: the top of the shoulder is covered with the cloth of the sleeve"
+   }
   },
   "4-1-8": {
    "name": "Cream Short Sleeves",

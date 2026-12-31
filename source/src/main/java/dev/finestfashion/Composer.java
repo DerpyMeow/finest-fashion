@@ -136,16 +136,21 @@ final class Composer {
             new Part(5,a[5],0,G,false,v,"skirt",SILK),new Part(5,tucked(a[5]),G,0,false,v,"skirt",SILK),new Part(8,a[8],0,G,false,v,"overskirt",SILK),
             new Part(8,a[13],G,0,false,SATIN.solid,"overskirt",SILK),new Part(8,a[14],G,0,false,SATIN.solid,"overskirt",SILK),new Part(8,a[15],G,0,false,SATIN.solid,"drapery",SILK),
             new Part(12,a[12],0,0,false,v,"shoes",FIXED),new Part(16,a[9],0,0,false,v,"fan",FIXED),new Part(17,a[10],0,0,false,v,"fan",FIXED),
-            new Part(1,a[1],0,H,false,v,"hair",FIXED),new Part(6,a[6],0,H,false,v,"hair",LOOSE),new Part(7,a[7],0,H,false,v,"hair",LOOSE),
+            new Part(1,band(a[1],false),0,H,false,v,"hair",FIXED),new Part(1,band(a[1],true),0,H|Look.HAT,false,v,"hair",FIXED),new Part(6,a[6],0,H,false,v,"hair",LOOSE),new Part(7,a[7],0,H,false,v,"hair",LOOSE),
             new Part(1,b[19],H,0,false,v,"hair",FIXED),new Part(6,b[20],H,0,false,v,"hair",LOOSE),new Part(7,b[21],H,0,false,v,"hair",LOOSE),new Part(1,b[22],0,0,false,c,"earrings",FIXED)));
         if(crimson==null)crimson=sewn("crimson",List.of(
             new Part(2,b[2],0,0,false,c,"bodice",FIXED),new Part(3,b[3],L,0,false,c,"sleeves",FIXED),new Part(4,b[4],L,0,false,c,"sleeves",FIXED),
             new Part(3,b[9],0,L,false,c,"sleeves",FIXED),new Part(4,b[10],0,L,false,c,"sleeves",FIXED),
             new Part(5,b[5],0,G,false,c,"skirt",SILK),new Part(8,b[8],0,G,false,c,"overskirt",SILK),new Part(5,b[13],G,0,false,c,"skirt",SILK),new Part(8,b[14],G,0,false,c,"overskirt",SILK),
             new Part(12,b[12],0,0,false,c,"shoes",FIXED),new Part(16,b[16],0,0,false,c,"fan",FIXED),new Part(17,b[17],0,0,false,c,"fan",FIXED),
-            new Part(1,a[1],0,H,false,v,"hair",FIXED),new Part(6,a[6],0,H,false,v,"hair",LOOSE),new Part(7,a[7],0,H,false,v,"hair",LOOSE),
+            new Part(1,band(a[1],false),0,H,false,v,"hair",FIXED),new Part(1,band(a[1],true),0,H|Look.HAT,false,v,"hair",FIXED),new Part(6,a[6],0,H,false,v,"hair",LOOSE),new Part(7,a[7],0,H,false,v,"hair",LOOSE),
             new Part(1,b[1],H,0,false,v,"hair",FIXED),new Part(6,b[6],H,0,false,v,"hair",LOOSE),new Part(7,b[7],H,0,false,v,"hair",LOOSE),new Part(1,b[15],0,0,false,c,"earrings",FIXED)));
         return id.equals("violet")?violet:crimson;
+    }
+    /** The hair of the head and the band of gold on it, which are one panel. Under a hat she leaves the band off. */
+    private static Mesh band(Mesh m,boolean gold){
+        var q=new ArrayList<Integer>();for(int i=0;i<m.index.length;i+=4){int j=m.index[i]*8,t=(int)(m.v[j+3]*4)+4*(int)(m.v[j+4]*4);if((t>=8&&t<=10)==gold)q.add(i);}
+        return m.only(q);
     }
     /** Later work that is sewn onto the two oldest gowns: laced backs, frills, flounces and cords. It uses their own cloth. */
     private static List<Part> sewn(String id,List<Part> gown){

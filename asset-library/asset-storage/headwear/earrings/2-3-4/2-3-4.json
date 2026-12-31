@@ -9,7 +9,7 @@
   "release": "2.1.1"
  },
  "switch": "hair",
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "earrings",
@@ -34,7 +34,7 @@
    "file": "2-3-4_metal.png",
    "fabric": "m",
    "colors": [
-    [13, "metal", "5a5860", "b4b1c2"]
+    [0, "metal", "5a5860", "b4b1c2"]
    ]
   }
  ]

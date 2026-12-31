@@ -8,7 +8,7 @@
   "form": "",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "earrings",
@@ -33,7 +33,7 @@
    "file": "2-3-2_jade.png",
    "fabric": "v",
    "colors": [
-    [5, "jade", "115851", "31786a"]
+    [0, "jade", "115851", "31786a"]
    ]
   },
   {
@@ -41,7 +41,7 @@
    "file": "2-3-2_gold.png",
    "fabric": "m",
    "colors": [
-    [11, "gold", "c49f5f", "ffe88b"]
+    [0, "gold", "c49f5f", "ffe88b"]
    ]
   },
   {
@@ -49,7 +49,7 @@
    "file": "2-3-2_pearl.png",
    "fabric": "p",
    "colors": [
-    [13, "pearl", "fdfbf4", "ffffff"]
+    [0, "pearl", "fdfbf4", "ffffff"]
    ]
   }
  ]

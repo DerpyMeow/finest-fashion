@@ -290,6 +290,7 @@ final class Fit {
         level(l,out,origin,list);
         hat(l,out,origin);
         if(l.measured)measure(l,out);else if(!Objects.equals(l.source("headwear"),l.source("hair")))settle(l,out);
+        if(!l.measured)jewels(l,out);
         moved.clear();
         return out;
     }

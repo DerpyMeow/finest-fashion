@@ -312,6 +312,16 @@ final class Wardrobe {
     /** Long open sleeves swing with the arms. Hair is not laid over them. */
     boolean hangs(FinestFashion.Mesh m){for(Part p:parts)if(p.hangs&&p.mesh==m)return true;return false;}
     boolean stands(FinestFashion.Mesh m){for(Part p:parts)if(p.stands&&p.mesh==m)return true;return false;}
+    private float[] girth;
+    /** How far the sleeves reach from the middle of the arm, for every pixel from four above the shoulder down to the hand. */
+    float[] girth(){
+        if(girth!=null)return girth;
+        float[] a=new float[16],b=new float[16];
+        for(Part p:parts)if(p.slot==3&&!p.hangs&&!p.alpha)for(int j=0;j<p.mesh.v.length;j+=8){int y=Math.round(p.mesh.v[j+1]*16)+4;if(y>=0&&y<16)a[y]=Math.max(a[y],Math.min(3.8f,(float)Math.hypot(p.mesh.v[j]*16-5.95f,p.mesh.v[j+2]*16)));}
+        // Above the highest cloth it ends in a slope, so a lock glides on instead of being kinked.
+        for(int y=0;y<16;y++)b[y]=Math.max(a[y],Math.max(y>0?a[y-1]*.8f:0,y<15?a[y+1]*.8f:0));
+        return girth=b;
+    }
     void render(Dress d,int slot,PoseStack.Pose pose,PoseStack.Pose root,MultiBufferSource buffers,int light){
         int state=state();
         boolean hair=slot==1||slot==6||slot==7;

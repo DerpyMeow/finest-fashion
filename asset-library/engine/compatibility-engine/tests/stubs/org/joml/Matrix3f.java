@@ -1,6 +1,7 @@
 package org.joml;
 public class Matrix3f implements Matrix3fc{
  public float[] m={1,0,0, 0,1,0, 0,0,1};
+ public Matrix3f set(Matrix3fc o){m=((Matrix3f)o).m.clone();return this;}
  public Matrix3f(){} public Matrix3f(Matrix3fc o){m=((Matrix3f)o).m.clone();}
  public Vector3f transform(float x,float y,float z,Vector3f v){v.x=m[0]*x+m[1]*y+m[2]*z;v.y=m[3]*x+m[4]*y+m[5]*z;v.z=m[6]*x+m[7]*y+m[8]*z;return v;}
  public void turn(Quaternionf q){turn(m,3,q);}

@@ -8,7 +8,7 @@
   "form": "gloved",
   "release": "2.1.1"
  },
- "version": 1,
+ "version": 2,
  "panels": [
   {
    "name": "left_gloved",
@@ -44,14 +44,6 @@
   }
  ],
  "cloths": [
-  {
-   "name": "skin",
-   "file": "4-1-3_skin.png",
-   "fabric": "k",
-   "colors": [
-    [1, "skin", "fbe0d1", "ffe9db"]
-   ]
-  },
   {
    "name": "velvet",
    "file": "4-1-3_velvet.png",

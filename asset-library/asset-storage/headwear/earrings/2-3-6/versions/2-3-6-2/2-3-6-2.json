@@ -1,0 +1,43 @@
+{
+ "id": "2-3-6-2",
+ "name": "Sapphire Court Earrings",
+ "type": "earrings",
+ "place": "earrings",
+ "origin": {
+  "outfit": "Sapphire Aristocrat",
+  "form": "",
+  "release": "2.1.1"
+ },
+ "switch": "veil",
+ "panels": [
+  {
+   "name": "earrings",
+   "bone": "head",
+   "see_through": false,
+   "motion": {
+    "mass": 1.0,
+    "stiffness": 0.300000012,
+    "drag": 0.319999993,
+    "flex": 0.0,
+    "flutter": 0.0,
+    "start": 0.0,
+    "end": 8.0
+   },
+   "vertices": 640,
+   "faces": 238
+  }
+ ],
+ "cloths": [
+  {
+   "name": "trims",
+   "file": "2-3-6-2_trims.png",
+   "fabric": "mggs",
+   "colors": [
+    [100, "trims_1", "b8a16d", "ecdcae"],
+    [101, "trims_2", "dddad4", "ffffff"],
+    [102, "trims_3", "2a5b8e", "99bcdf"],
+    [103, "trims_4", "769fcd", "d0e2f6"]
+   ]
+  }
+ ]
+}

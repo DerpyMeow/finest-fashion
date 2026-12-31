@@ -80,7 +80,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | ID | Name | Version | Worn by |
 |---|---|---|---|
 | 1-3-1 | Golden Long Curls | 1 | Violet Aristocrat, Rose Princess, The Rose Couturière, Porcelain Reverie, Verdant Estate, Woodland Heiress |
-| 1-3-2 | Golden Smooth Waves | 1 | Violet Aristocrat, Crimson Noblewoman, Winter Duchess, Rose Princess |
+| 1-3-2 | Golden Smooth Waves | 2 | Violet Aristocrat, Winter Duchess, Rose Princess |
 | 1-3-3 | Golden Winter Waves | 1 | Winter Duchess |
 | 1-3-4 | Rose-Red Waves, Loose at the Front | 1 | Emerald Heiress |
 | 1-3-5 | Rose-Red Waves, Tucked Back | 1 | Emerald Heiress |
@@ -151,7 +151,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 1-3-81 | Low Ribbon-Wrapped Tail | 4 | chosen by the player |
 | 1-3-82 | Twin Buns with a Fringe | 3 | chosen by the player |
 | 1-3-83 | Regency Curls | 3 | Crimson Opera Robe, Violet Polonaise, Royal Masquerade |
-| 1-3-84 | High Curly Puff | 3 | Verdant Estate |
+| 1-3-84 | High Curly Puff | 3 | Crimson Noblewoman, Verdant Estate |
 | 1-3-85 | Powdered Rococo Pompadour | 3 | chosen by the player |
 | 1-3-86 | Heavy Braid over the Shoulder | 4 | Violet Polonaise |
 | 1-3-87 | Twin Plaits | 4 | chosen by the player |
@@ -217,42 +217,42 @@ Written by `preset.py pages`. Do not edit it by hand.
 
 | ID | Name | Version | Worn by |
 |---|---|---|---|
-| 2-3-1 | Amethyst Court Drops | 1 | Violet Aristocrat, Crimson Noblewoman |
-| 2-3-2 | Emerald Drops | 1 | Emerald Heiress |
-| 2-3-3 | Starlight Drops | 1 | Celestial Duchess |
-| 2-3-4 | Jet Chandelier Earrings | 1 | The Crimson Empress |
-| 2-3-5 | Rose Crystal Earrings | 1 | The Rose Couturière |
-| 2-3-6 | Sapphire Court Earrings | 1 | Sapphire Aristocrat |
-| 2-3-7 | Porcelain Pearl Earrings | 1 | Porcelain Duchess, Ivory Promenade |
-| 2-3-8 | Rosé Heart Earrings | 1 | Rosé Empress |
-| 2-3-9 | Reverie Pearl Earrings | 1 | Porcelain Reverie |
-| 2-3-10 | Rosarium Garnet Earrings | 1 | Midnight Rosarium |
-| 2-3-11 | Nocturne Silver Earrings | 1 | Nocturne Brocade |
-| 2-3-12 | Estate Gold Earrings | 1 | Verdant Estate |
-| 2-3-13 | Rosewood Jet Earrings | 1 | Rosewood Mourning |
-| 2-3-14 | Woodland Amber Earrings | 1 | Woodland Heiress |
-| 2-3-15 | Burgundy Garnet Earrings | 1 | Imperial Burgundy |
-| 2-3-16 | Sovereign Ruby Earrings | 1 | Winter Sovereign |
-| 2-3-17 | Frost Sapphire Earrings | 1 | Sapphire Frost |
-| 2-3-18 | Winter Blossom Pearls | 1 | Winter Blossom |
-| 2-3-28 | Plain Pewter Hoops | 1 | Mayfair Check |
-| 2-3-29 | Gold Leaf and Garnet Drops | 1 | Scarlet Regent, Scarlet Regent, Stately |
-| 2-3-30 | Polished Gold Hoops | 2 | Houndstooth Atelier |
-| 2-3-31 | Pear Pearl Drops | 2 | Pearl Regalia |
-| 2-3-32 | Jet Drops in Old Gold | 2 | Antique Taffeta |
-| 2-3-33 | Single Jet Lace Drop | 2 | Raven Rosette |
-| 2-3-34 | Small Crystal Chandeliers | 2 | Rose Soiree |
-| 2-3-35 | Long Pearl Drops | 2 | Evergreen Winter Ball |
-| 2-3-36 | Long Crystal Chandeliers | 2 | Crimson Opera Robe |
-| 2-3-37 | Silver and Jet Drops | 2 | Violet Polonaise |
-| 2-3-38 | Broad Gold Hoops | 2 | Camel Tartan |
-| 2-3-39 | Garnet Drops | 2 | Gilded Meadow |
-| 2-3-40 | Long Silver Drops | 2 | Moonwater Satin |
-| 2-3-41 | Emerald and Gold Chandeliers | 2 | Teal Medallion |
-| 2-3-42 | Little Gold Drops | 2 | Sunset Cascade |
-| 2-3-43 | Tiered Crystal Drops | 2 | Midnight Arcade |
-| 2-3-44 | Three-Drop Sapphire Earrings | 2 | Glacial Procession |
-| 2-3-45 | Sapphire Trefoil Drops | 2 | Royal Masquerade |
+| 2-3-1 | Amethyst Court Drops | 2 | Violet Aristocrat, Crimson Noblewoman |
+| 2-3-2 | Emerald Drops | 2 | Emerald Heiress |
+| 2-3-3 | Starlight Drops | 2 | Celestial Duchess |
+| 2-3-4 | Jet Chandelier Earrings | 2 | The Crimson Empress |
+| 2-3-5 | Rose Crystal Earrings | 2 | The Rose Couturière |
+| 2-3-6 | Sapphire Court Earrings | 2 | Sapphire Aristocrat |
+| 2-3-7 | Porcelain Pearl Earrings | 2 | Porcelain Duchess, Ivory Promenade |
+| 2-3-8 | Rosé Heart Earrings | 2 | Rosé Empress |
+| 2-3-9 | Reverie Pearl Earrings | 2 | Porcelain Reverie |
+| 2-3-10 | Rosarium Garnet Earrings | 2 | Midnight Rosarium |
+| 2-3-11 | Nocturne Silver Earrings | 2 | Nocturne Brocade |
+| 2-3-12 | Estate Gold Earrings | 2 | Verdant Estate |
+| 2-3-13 | Rosewood Jet Earrings | 2 | Rosewood Mourning |
+| 2-3-14 | Woodland Amber Earrings | 2 | Woodland Heiress |
+| 2-3-15 | Burgundy Garnet Earrings | 2 | Imperial Burgundy |
+| 2-3-16 | Sovereign Ruby Earrings | 2 | Winter Sovereign |
+| 2-3-17 | Frost Sapphire Earrings | 2 | Sapphire Frost |
+| 2-3-18 | Winter Blossom Pearls | 2 | Winter Blossom |
+| 2-3-28 | Plain Pewter Hoops | 2 | Mayfair Check |
+| 2-3-29 | Gold Leaf and Garnet Drops | 2 | Scarlet Regent, Scarlet Regent, Stately |
+| 2-3-30 | Polished Gold Hoops | 3 | Houndstooth Atelier |
+| 2-3-31 | Pear Pearl Drops | 3 | Pearl Regalia |
+| 2-3-32 | Jet Drops in Old Gold | 3 | Antique Taffeta |
+| 2-3-33 | Single Jet Lace Drop | 3 | Raven Rosette |
+| 2-3-34 | Small Crystal Chandeliers | 3 | Rose Soiree |
+| 2-3-35 | Long Pearl Drops | 3 | Evergreen Winter Ball |
+| 2-3-36 | Long Crystal Chandeliers | 3 | Crimson Opera Robe |
+| 2-3-37 | Silver and Jet Drops | 3 | Violet Polonaise |
+| 2-3-38 | Broad Gold Hoops | 3 | Camel Tartan |
+| 2-3-39 | Garnet Drops | 3 | Gilded Meadow |
+| 2-3-40 | Long Silver Drops | 3 | Moonwater Satin |
+| 2-3-41 | Emerald and Gold Chandeliers | 3 | Teal Medallion |
+| 2-3-42 | Little Gold Drops | 3 | Sunset Cascade |
+| 2-3-43 | Tiered Crystal Drops | 3 | Midnight Arcade |
+| 2-3-44 | Three-Drop Sapphire Earrings | 3 | Glacial Procession |
+| 2-3-45 | Sapphire Trefoil Drops | 3 | Royal Masquerade |
 
 ## 3-1 Bodice
 
@@ -389,12 +389,12 @@ Written by `preset.py pages`. Do not edit it by hand.
 | ID | Name | Version | Worn by |
 |---|---|---|---|
 | 4-1-1 | Lilac Puffed Court Sleeves | 1 | Violet Aristocrat |
-| 4-1-2 | Crimson Court Sleeves | 1 | Crimson Noblewoman |
-| 4-1-3 | Crimson Court Sleeves with Gloves | 1 | Crimson Noblewoman |
+| 4-1-2 | Crimson Court Sleeves | 2 | Crimson Noblewoman |
+| 4-1-3 | Crimson Court Sleeves with Gloves | 2 | Crimson Noblewoman |
 | 4-1-4 | Slate Blue Winter Sleeves | 1 | Winter Duchess |
 | 4-1-5 | Slate Blue Winter Sleeves with Gloves | 1 | Winter Duchess |
-| 4-1-6 | Blush Petal Sleeves | 1 | Rose Princess |
-| 4-1-7 | Blush Petal Sleeves with Gloves | 1 | Rose Princess |
+| 4-1-6 | Blush Petal Sleeves | 2 | Rose Princess |
+| 4-1-7 | Blush Petal Sleeves with Gloves | 2 | Rose Princess |
 | 4-1-8 | Cream Short Sleeves | 1 | Emerald Heiress |
 | 4-1-9 | Cream Short Sleeves with Gloves | 1 | Emerald Heiress |
 | 4-1-10 | Jeweled Midnight Sleeves | 1 | Celestial Duchess |

@@ -156,18 +156,21 @@ final class Body {
             Cast cloth=new Cast();for(Part p:list)if(p.slot==slot&&!p.alpha&&!SELF.equals(p.component)&&!p.open)cloth.add(p.mesh);
             if(cloth.empty())continue;
             for(int i=0;i<list.size();i++){Part p=list.get(i);if(p.slot!=slot||!SELF.equals(p.component)||p.mesh.hold!=null)continue;
-                Mesh m=under(p.mesh,cloth);if(m==p.mesh)continue;if(m==null){list.remove(i--);continue;}
+                Mesh m=under(p.mesh,cloth,slot!=2);if(m==p.mesh)continue;if(m==null){list.remove(i--);continue;}
                 Part q=new Part(p,m,p.cloth,true);list.set(i,q);}
         }
     }
     /** Down to this height the neck is never cut away. Whoever looks past the chin into a high collar would see that nothing is there. */
     private static final float COLLAR=.25f;
     private static final float NEAR=.13f,DEEP=1.05f,OVER=1.7f;
-    private static Mesh under(Mesh m,Cast cloth){
-        int n=m.weight.length;float[] v=m.v,d=new float[n];boolean[] hidden=new boolean[n];boolean any=false;
+    /** Cloth that stands off the skin by more than this can be looked into. */
+    private static final float WIDE=.24f;
+    /** arm: a sleeve is open at the hand, so the arm stays in it from the hand up to where the cloth lies close. */
+    private static Mesh under(Mesh m,Cast cloth,boolean arm){
+        int n=m.weight.length;float[] v=m.v,d=new float[n],gap=new float[n];boolean[] hidden=new boolean[n];boolean any=false;
         for(int i=0,j=0;i<n;i++,j+=8){
             float x=v[j]*16,y=v[j+1]*16,z=v[j+2]*16,nx=v[j+5],ny=v[j+6],nz=v[j+7],t=cloth.first(x,y,z,nx,ny,nz,-DEEP,OVER);
-            if(t==Cast.MISS)continue;hidden[i]=true;any=true;if(t<NEAR)d[i]=NEAR-t;
+            if(t==Cast.MISS)continue;hidden[i]=true;any=true;gap[i]=t;if(t<NEAR)d[i]=NEAR-t;
         }
         if(!any)return m;
         // Neighbours follow, so the skin sinks in under an edge instead of folding there.
@@ -176,6 +179,12 @@ final class Body {
         var twin=new HashMap<Long,Integer>();for(int i=0,j=0;i<n;i++,j+=8){long key=(round(v[j]*32768)&0x1fffffL)<<42|(round(v[j+1]*32768)&0x1fffffL)<<21|round(v[j+2]*32768)&0x1fffffL;Integer o=twin.putIfAbsent(key,i);if(o!=null&&(d[i]>0||d[o]>0))d[i]=d[o]=Math.max(d[i],d[o]);}
         // One row of covered skin stays as a border.
         boolean[] keep=new boolean[n];for(int q=0;q<m.index.length;q+=4){boolean open=false;for(int k=0;k<4;k++)open|=!hidden[m.index[q+k]];if(open)for(int k=0;k<4;k++)keep[m.index[q+k]]=true;}
+        if(arm){
+            float end=-99;for(int j=1;j<v.length;j+=8)end=Math.max(end,v[j]*16);
+            for(int q=0;q<m.index.length;q+=4){boolean last=false;for(int k=0;k<4;k++)last|=v[m.index[q+k]*8+1]*16>end-.3f;if(last)for(int k=0;k<4;k++)keep[m.index[q+k]]=true;}
+            for(boolean more=true;more;){more=false;for(int q=0;q<m.index.length;q+=4){int in=0;boolean wide=false;for(int k=0;k<4;k++){int i=m.index[q+k];if(keep[i]){in++;wide|=!hidden[i]||gap[i]>WIDE;}}
+                if(wide&&in<4){more=true;for(int k=0;k<4;k++)keep[m.index[q+k]]=true;}}}
+        }
         var quads=new ArrayList<Integer>();for(int q=0;q<m.index.length;q+=4){boolean shown=false;for(int k=0;k<4;k++)shown|=keep[m.index[q+k]]||v[m.index[q+k]*8+1]*16<COLLAR;if(shown)quads.add(q);}
         if(quads.isEmpty())return null;
         Mesh r=m.retile(1);for(int i=0,j=0;i<n;i++,j+=8)for(int k=0;k<3;k++)r.v[j+k]-=v[j+5+k]*d[i]/16;

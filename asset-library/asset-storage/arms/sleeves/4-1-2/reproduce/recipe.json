@@ -1,0 +1,6 @@
+{
+ "base": "4-1-2-1",
+ "recloth": [
+  ["skin", "brocade", 3.4]
+ ]
+}
