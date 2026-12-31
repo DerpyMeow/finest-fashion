@@ -1,0 +1,41 @@
+Finest Fashion
+Copyright (c) 2026 DerpyMeow. All Rights Reserved.
+
+1. What this covers
+
+Everything in this repository, and every released version of the Finest
+Fashion mod that names this license, belongs to DerpyMeow, except for the
+material listed in section 3. This includes the source code, models,
+textures, shaders, outfits, tools, recipes, documentation and promotional
+images.
+
+No part of it may be copied, modified, redistributed, re-uploaded, sold or
+used in another project without written permission from DerpyMeow.
+
+2. Playing the mod
+
+You may download the mod from its official pages and use it in your own game
+or on your own server, and share screenshots and videos of it. All other
+rights are reserved.
+
+3. Material that is not covered
+
+The following files are not claimed under this license:
+
+  - asset-library/engine/compatibility-engine/tests/api.jar
+  - asset-library/old-library/tests/api.jar
+
+They only list names from Minecraft, Forge and other libraries so that the
+mod can be compiled. They contain no game code. What they name belongs to its
+respective owners and remains under their licenses and terms.
+
+Names, characters and trademarks of others belong to their respective owners.
+Finest Fashion is not an official Minecraft product and is not approved by or
+associated with Mojang or Microsoft.
+
+4. No warranty
+
+The mod is provided "as is", without warranty of any kind. To the extent the
+law allows, DerpyMeow is not liable for any damage arising from its use.
+
+Permission requests: https://www.curseforge.com/members/derpymeow

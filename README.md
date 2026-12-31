@@ -163,6 +163,6 @@ When a newer version is out, one line in the chat tells you so when you join a w
 - In rare mixtures of very different skirts, a little of a lower layer can show through in deep poses, such as sitting sidesaddle. *Measure to Fit* or a small adjustment in the salon helps.
 - Pumpkins and mob heads look as they do in the normal game.
 
-## Author
+## Author and license
 
-Made by **DerpyMeow**.
+Made by **DerpyMeow**. [All rights reserved](LICENSE).
