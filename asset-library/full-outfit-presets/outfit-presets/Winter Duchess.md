@@ -8,8 +8,8 @@ Worn by Rudbeckia. In the mod its id is `winter`.
 |---|---|---|---|
 | 1-1-1 | Classic Court Figure | base model shape | every |
 | 1-2-1 | Rudbeckia's Face | face | every |
-| 1-3-3 | Golden Winter Waves | hair | first hairstyle |
-| 1-3-2 | Golden Smooth Waves | hair | second hairstyle |
+| 1-3-1 | Golden Long Curls | hair | first hairstyle |
+| 1-3-12 | Golden Curls under a Hat | hair | second hairstyle |
 | 2-1-1 | Slate Winter Bonnet | hats | every |
 | 3-1-3 | Slate Blue Winter Bodice | bodice | every |
 | 4-1-4 | Slate Blue Winter Sleeves | sleeves | without gloves |
@@ -24,7 +24,7 @@ Worn by Rudbeckia. In the mod its id is `winter`.
 
 First hairstyle, gloves, stole and handpiece, headwear.
 
-The first hairstyle is called Winter waves, the second Smooth waves.
+The first hairstyle is called Long curls, the second Curls under a hat.
 
 ## Adjustments
 

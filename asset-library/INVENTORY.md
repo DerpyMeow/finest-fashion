@@ -79,9 +79,9 @@ Written by `preset.py pages`. Do not edit it by hand.
 
 | ID | Name | Version | Worn by |
 |---|---|---|---|
-| 1-3-1 | Golden Long Curls | 1 | Violet Aristocrat, Rose Princess, The Rose Couturière, Porcelain Reverie, Verdant Estate, Woodland Heiress |
-| 1-3-2 | Golden Smooth Waves | 3 | Violet Aristocrat, Winter Duchess, Rose Princess |
-| 1-3-3 | Golden Winter Waves | 2 | Winter Duchess |
+| 1-3-1 | Golden Long Curls | 1 | Violet Aristocrat, Winter Duchess, Rose Princess, The Rose Couturière, Porcelain Reverie, Verdant Estate, Woodland Heiress |
+| 1-3-2 | Golden Smooth Waves | 3 | Violet Aristocrat, Rose Princess |
+| 1-3-3 | Golden Winter Waves | 2 | chosen by the player |
 | 1-3-4 | Rose-Red Waves, Loose at the Front | 1 | Emerald Heiress |
 | 1-3-5 | Rose-Red Waves, Tucked Back | 1 | Emerald Heiress |
 | 1-3-6 | Rose-Red Chignon, Loose Temples | 1 | Celestial Duchess |
@@ -90,7 +90,7 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 1-3-9 | Rose-Red Long Waves, Tucked Back | 1 | The Accused Duchess |
 | 1-3-10 | Black Lacquered Updo | 1 | The Crimson Empress, Nocturne Brocade |
 | 1-3-11 | Black Long Hair | 1 | The Crimson Empress, Nocturne Brocade, Winter Sovereign |
-| 1-3-12 | Golden Curls under a Hat | 1 | The Rose Couturière |
+| 1-3-12 | Golden Curls under a Hat | 1 | Winter Duchess, The Rose Couturière |
 | 1-3-13 | Dark Court Curls | 2 | Sapphire Aristocrat |
 | 1-3-14 | Dark Long Curls | 1 | Sapphire Aristocrat, Rosewood Mourning, Sapphire Frost |
 | 1-3-15 | Golden Blossom Updo | 1 | Porcelain Duchess |
@@ -126,11 +126,11 @@ Written by `preset.py pages`. Do not edit it by hand.
 | 1-3-56 | Pinned-Side Spiral Curls | 5 | Moonwater Satin |
 | 1-3-57 | Rolled Butterfly Blow-Out | 5 | Rose Soiree |
 | 1-3-58 | Collarbone Blunt Cut | 5 | chosen by the player |
-| 1-3-59 | Page-Boy with a Full Fringe | 4 | chosen by the player |
+| 1-3-59 | Page-Boy with a Full Fringe | 5 | chosen by the player |
 | 1-3-60 | Deep-Parted Shoulder Waves | 5 | Camel Tartan |
 | 1-3-61 | Curly Shag with Curled Fringe | 4 | chosen by the player |
 | 1-3-62 | Shoulder Twist-Out | 3 | chosen by the player |
-| 1-3-63 | Bouffant Flip | 4 | chosen by the player |
+| 1-3-63 | Bouffant Flip | 5 | chosen by the player |
 | 1-3-64 | Rounded Cloud Afro | 3 | Crimson Noblewoman, Scarlet Regent, Stately |
 | 1-3-65 | Winged Mid-Length Sweep | 5 | chosen by the player |
 | 1-3-66 | Twin-Twist Half-Up Waves | 5 | Evergreen Winter Ball |

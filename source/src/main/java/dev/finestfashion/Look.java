@@ -92,7 +92,7 @@ public final class Look {
     /** The asset of the library that is worn in a place now, or null. */
     Catalog.Asset asset(String slot){
         String from=source(slot);if(from==null)return null;Piece p=pieces.get(slot);
-        int style=p!=null&&p.style>=0?p.style:p!=null&&p.from!=null?1:on(from.equals("empress")||from.equals("couturiere")?HAT:HAIR)?1:0;
+        int style=slot.equals("hair")?Composer.style(this):p!=null&&p.style>=0?p.style:p!=null&&p.from!=null?1:on(from.equals("empress")||from.equals("couturiere")?HAT:HAIR)?1:0;
         return Catalog.asset(from,slot,on(GRAND),on(GLOVES),style);
     }
 
@@ -127,6 +127,7 @@ public final class Look {
         if(pieces.values().stream().anyMatch(p->!p.dye.isEmpty()&&"scarletregent".equals(p.from==null?base:p.from)))o.addProperty("cloths",SEWN);
         // Five presets come with another face and hairstyle since 3.2. Without this mark a look means the ones before.
         if(BEFORE.containsKey(base))o.addProperty("since",DRESSED);
+        if(base.equals("winter"))o.addProperty("since",CURLED);
         if(all.size()>0)o.add("components",all);
         return o;
     }
@@ -196,6 +197,8 @@ public final class Look {
                     String v=d.getValue().isJsonPrimitive()?d.getValue().getAsString():"";
                     if(d.getKey().matches("[0-9]{1,4}")&&v.matches("#[0-9a-fA-F]{6}"))p.dye.put(Integer.parseInt(d.getKey()),Integer.parseInt(v.substring(1),16));
                 }
+                // The two hairstyles Winter Duchess had until 3.4.4 are found at their own places now.
+                if(slot.equals("hair")&&(WAVES.equals(p.from)||"winter".equals(p.from))){if(p.style==0)p.from="violet";else{p.from=WAVES;if("winter".equals(word(q,"from",null)))rename(p,"winter",WAVES);}}
                 if(!o.has("cloths"))recolor(p,word(q,"from",l.base),p.from==null?l.base:p.from,slot);
                 if(q.has("move")&&q.get("move").isJsonArray()&&q.getAsJsonArray("move").size()==3){
                     var a=q.getAsJsonArray("move");p.x=limit(a.get(0).getAsFloat(),-3,3,0);p.y=limit(a.get(1).getAsFloat(),-3,3,0);p.z=limit(a.get(2).getAsFloat(),-3,3,0);}
@@ -209,7 +212,7 @@ public final class Look {
                 if(swapped){p.unplace();p.locked=false;if(slot.equals("face"))p.dye.headMap(2000).clear();else p.dye.clear();}
                 if(!p.plain())l.pieces.put(c.getKey(),p);
             }
-            if(rest==null){if(!o.has("since"))l.keep();if(!o.has("since")||o.get("since").getAsInt()<DRESSED)l.keepWaves();}
+            if(rest==null){if(!o.has("since"))l.keep();if(!o.has("since")||o.get("since").getAsInt()<DRESSED)l.keepWaves();if(!o.has("since")||o.get("since").getAsInt()<CURLED)l.keepWinter();}
             return l;
         }catch(RuntimeException|StackOverflowError e){return null;}
     }
@@ -232,6 +235,15 @@ public final class Look {
         if(!base.equals("crimson"))return;Piece p=pieces.get("hair");boolean named=custom()||!name.equals(clean(Catalog.card(base).title(),32));
         if(p!=null&&p.from!=null||(p!=null&&p.style>=0?p.style==1:on(HAIR))||!named&&(p==null||p.dye.isEmpty()))return;
         if(p==null)p=edit("hair");p.from="violet";p.style=0;
+    }
+    private static final int CURLED=45;
+    private static final String WAVES="a1_3_3";
+    /** Winter Duchess wore winter waves and the golden waves of the violet gown until 3.4.4. A look with a name of its own keeps them, and so does one that dyed them. */
+    private void keepWinter(){
+        if(!base.equals("winter"))return;Piece p=pieces.get("hair");boolean named=custom()||!name.equals(clean(Catalog.card(base).title(),32));
+        if(p!=null&&p.from!=null||!named&&(p==null||p.dye.isEmpty()))return;
+        boolean first=p!=null&&p.style>=0?p.style==1:on(HAIR);if(p==null)p=edit("hair");
+        if(first){p.from=WAVES;p.style=1;rename(p,"winter",WAVES);}else{p.from="violet";p.style=0;}
     }
     /** Dyes go from the cloths of one file to the same cloths in another. */
     private static void rename(Piece p,String was,String now){

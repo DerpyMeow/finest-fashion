@@ -364,7 +364,7 @@
    "status": "approved",
    "source": "rose",
    "form": "style1",
-   "presets": ["Violet Aristocrat", "Rose Princess", "The Rose Couturière", "Porcelain Reverie", "Verdant Estate", "Woodland Heiress"]
+   "presets": ["Violet Aristocrat", "Winter Duchess", "Rose Princess", "The Rose Couturière", "Porcelain Reverie", "Verdant Estate", "Woodland Heiress"]
   },
   "1-3-2": {
    "name": "Golden Smooth Waves",
@@ -372,7 +372,7 @@
    "status": "approved",
    "source": "violet",
    "form": "style0",
-   "presets": ["Violet Aristocrat", "Winter Duchess", "Rose Princess"],
+   "presets": ["Violet Aristocrat", "Rose Princess"],
    "history": {
     "2": "2026-12-30: 3.4.3, owner review of 3.4.2: made anew with depth, falls behind the shoulders, the band of gold sits on the hair and comes off under a hat",
     "3": "2026-12-31: 3.4.4: made anew with few broad locks that move together. Released on request, waits for the review of the owner"
@@ -384,7 +384,7 @@
    "status": "approved",
    "source": "winter",
    "form": "style1",
-   "presets": ["Winter Duchess"],
+   "presets": [],
    "history": {
     "2": "2026-12-31: 3.4.4: the back of the head is closed and calm. Released on request, waits for the review of the owner"
    }
@@ -459,7 +459,7 @@
    "status": "approved",
    "source": "couturiere",
    "form": "style1",
-   "presets": ["The Rose Couturière"]
+   "presets": ["Winter Duchess", "The Rose Couturière"]
   },
   "1-3-13": {
    "name": "Dark Court Curls",

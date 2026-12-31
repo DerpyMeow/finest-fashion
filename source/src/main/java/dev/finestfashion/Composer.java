@@ -184,11 +184,18 @@ final class Composer {
     static boolean paired(String outfit){return outfit.equals("empress")||outfit.equals("couturiere");}
     static int style(Look l){
         Look.Piece p=l.piece("hair");
-        if(p!=null&&p.style>=0)return p.style;
+        if(p!=null&&p.style>=0)return p.from==null?lent(l,p.style):p.style;
         String from=l.source("hair");
-        if(from==null)return 1;
-        if(!from.equals(l.base)&&!l.own("hair"))return 1;
-        return l.on(paired(from)?Look.HAT:Look.HAIR)?1:0;
+        if(from==null||!from.equals(l.base)&&!l.own("hair"))return 1;
+        return lent(l,l.on(paired(l.base)?Look.HAT:Look.HAIR)?1:0);
+    }
+    /** A preset may borrow a hairstyle that is the other one of the two at its lender: the second of Winter Duchess is the first of The Rose Couturiere. */
+    private static int lent(Look l,int style){
+        return lent(Catalog.asset(l.base,"hair",l.on(Look.GRAND),l.on(Look.GLOVES),style),style);
+    }
+    static int lent(Catalog.Asset a,int style){
+        if(a!=null&&a.home()!=null)for(var b:Catalog.asset(a.id()))if(b.outfit().equals(a.home())&&b.form().contains("style"))return b.form().contains("style0")?0:1;
+        return style;
     }
     /** The hair of an outfit in one of its two styles. */
     static List<Part> hair(String outfit,int style,boolean hat,boolean cloak,int state){
@@ -218,7 +225,7 @@ final class Composer {
         if(from==null||Catalog.OPTIONS.containsKey(slot))return List.of();
         boolean own=from.equals(l.base)||l.own(slot),hat=l.source("headwear")!=null&&(l.on(Look.HAT)||l.piece("headwear")!=null&&l.piece("headwear").from!=null);
         if(slot.equals("face")){var list=new ArrayList<Part>();for(Part p:parts(portrait(l)))if(p.slot==0)list.add(p);return list;}
-        if(slot.equals("hair"))return hair(from,style(l),hat,from.equals("winter")&&"winter".equals(l.source("stole"))&&l.on(Look.OUTER),l.state);
+        if(slot.equals("hair"))return hair(from,style(l),hat,from.equals("a1_3_3")&&"winter".equals(l.source("stole"))&&l.on(Look.OUTER),l.state);
         int state=l.state;
         // The hat of a paired outfit is worn over its own updo or not at all.
         if(!own){state=l.state&(Look.GRAND|Look.GLOVES)|Look.HAIR|Look.OUTER|Look.HAT|Look.VEIL|Look.EXTRA;if(slot.equals("gloves"))state|=Look.GLOVES;}

@@ -100,11 +100,11 @@ def main():
             mine=p['wears'].setdefault(k,{})
             if not form or '' in mine:mine.clear()
             mine[form]=i
-            # A preset with a model file of its own finds what belongs to the file of another outfit there, in the same form.
+            # A preset with a model file of its own finds what belongs to the file of another outfit there, in the same form. Only hair may be the other one of the two there (Composer.lent).
             if (assemble.ASSEMBLY/(p['id']+'.json')).is_file():
                 p.get('lent',{}).pop(i,None);own=held(p['id'])
                 if i not in own and i not in assemble.settled():
-                    of=next((q['id'] for q in assemble.presets() if q['id'] in(at,'' if at else q['id']) and q['id']!=p['id'] and i in held(q['id']) and q['wears'].get(k,{}).get(form)==i),None) or stop(f'No outfit file holds {i} in the form {form or "every"}')
+                    of=next((q['id'] for q in assemble.presets() if q['id'] in(at,'' if at else q['id']) and q['id']!=p['id'] and i in held(q['id']) and (i in q['wears'].get(k,{}).values() if k=='1-3' else q['wears'].get(k,{}).get(form)==i)),None) or stop(f'No outfit file holds {i} in the form {form or "every"}')
                     p.setdefault('lent',{})[i]=of
         if not p.get('lent',1):p.pop('lent')
     elif c=='bare':

@@ -669,9 +669,9 @@ final class Salon extends Screen {
     /** Outfits that inherit a hairstyle are shown only once. */
     private static String same(String o,int style){
         if(style==0&&(o.equals("couturiere")||Wardrobe.STYLED.contains(o))||style==1&&o.equals("porcelain"))return "crimson1";
-        if(style==0&&(o.equals("winter")||o.equals("rose")||o.equals("crimson")))return "violet0";
+        if(style==0&&(o.equals("rose")||o.equals("crimson")))return "violet0";
         // Hair with a file of its own is shown there.
-        var one=Catalog.known(o)?Catalog.asset(o,"hair",false,false,style):null;if(one!=null&&one.home()!=null)return same(one.home(),Catalog.single(one.home())?1:style);
+        var one=Catalog.known(o)?Catalog.asset(o,"hair",false,false,style):null;if(one!=null&&one.home()!=null)return same(one.home(),Catalog.single(one.home())?1:Composer.lent(one,style));
         // Presets put together from assets may wear the same hair.
         if(Catalog.mixed(o)){var a=Catalog.asset(o,"hair",false,false,style);if(a!=null)for(var b:Catalog.asset(a.id()))if(Catalog.known(b.outfit())&&!b.outfit().equals(o)&&Catalog.ids().indexOf(b.outfit())<Catalog.ids().indexOf(o))return same(b.outfit(),b.form().contains("style0")?0:1);}
         return o+style;
