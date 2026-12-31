@@ -1,1 +1,0 @@
-package dev.mian.ronova.platform; public class Services {public static final Platform PLATFORM=()->java.nio.file.Path.of("testconfig");}

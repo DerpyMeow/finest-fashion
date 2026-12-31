@@ -1,1 +1,0 @@
-package net.minecraft.client; public class Minecraft {public net.minecraft.client.player.LocalPlayer f_91074_;public net.minecraft.client.gui.screens.Screen f_91080_;}

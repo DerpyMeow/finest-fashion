@@ -1,1 +1,0 @@
-package dev.mian.ronova.ability; public class RealmPeekAbility {public static boolean isPeeking(net.minecraft.server.level.ServerPlayer p){return false;}}

@@ -1,1 +1,0 @@
-package dev.mian.ronova; public class Ronova {public static net.minecraft.resources.ResourceLocation id(String v){return null;}}

@@ -1,1 +1,0 @@
-package net.minecraft.client.multiplayer; public class ClientLevel extends net.minecraft.world.level.Level {public long time; public long m_46467_(){return time;}}

@@ -1,9 +1,0 @@
-set -e
-J=../../ronova-1.14.0-ap-Celestial-2.1.jar
-python3 fixtures.py
-java -m jdk.compiler/com.sun.tools.javac.Main -source 17 -target 17 -d mock -cp test:$J $(find fixture -name '*.java') Check.java
-java -ea -Xverify:all -cp mock:test:$J dev.mian.ronova.client.look.Check
-java -m jdk.compiler/com.sun.tools.javac.Main -source 17 -target 17 -d mock -cp mock:test:$J Bench.java Optimized.java PerfCheck.java
-for mode in balanced ultra performance;do
- java -ea -Xverify:all -Dronova.celestial.quality=$mode -cp mock:test:$J dev.mian.ronova.client.look.PerfCheck
-done

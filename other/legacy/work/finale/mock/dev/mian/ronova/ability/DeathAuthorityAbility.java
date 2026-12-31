@@ -1,1 +1,0 @@
-package dev.mian.ronova.ability; public class DeathAuthorityAbility {public static net.minecraft.resources.ResourceLocation ID;}

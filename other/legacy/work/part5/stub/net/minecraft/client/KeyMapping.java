@@ -1,1 +1,0 @@
-package net.minecraft.client; public class KeyMapping {public KeyMapping(String name,com.mojang.blaze3d.platform.InputConstants.Type t,int i,String cat){}public int clicks;public boolean down;public boolean m_90859_(){if(clicks>0){clicks--;return true;}return false;}public boolean m_90857_(){return down;}}

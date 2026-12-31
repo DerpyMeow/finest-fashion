@@ -1,5 +1,0 @@
-set -e
-python3 sim.py
-J=../../ronova-1.14.0-ap-Celestial-3.0-Part-1.jar
-java -m jdk.compiler/com.sun.tools.javac.Main -Xlint:-options -source 17 -target 17 -cp test:$J -d sim $(find mock -name '*.java') Test.java KeyTest.java
-for test in ability.Test client.KeyTest;do java -ea -Xverify:all -cp sim:test:$J dev.mian.ronova.$test;done

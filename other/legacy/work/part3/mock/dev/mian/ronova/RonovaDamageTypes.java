@@ -1,1 +1,0 @@
-package dev.mian.ronova; public class RonovaDamageTypes {public static net.minecraft.resources.ResourceKey DOOM;}

@@ -1,5 +1,0 @@
-set -e
-python3 stubs.py
-function compile17(){ java -m jdk.compiler/com.sun.tools.javac.Main -Xlint:-options -source 17 -target 17 "$@"; }
-compile17 -d test $(find stub -name '*.java')
-compile17 -cp test:src.jar -d build Verdict.java Silence.java VerdictKey.java Threads.java

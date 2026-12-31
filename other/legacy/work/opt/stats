@@ -1,8 +1,0 @@
-import zipfile,json,glob,numpy as np,collections
-z=zipfile.ZipFile(glob.glob('../../*2.0.jar')[0])
-for filename in ['armor','veil','dress','wing_mesh']:
- data=json.loads(z.read('assets/ronova/meshes/celestial/custom_'+filename+'.json'))
- for k,m in data.items():
-  if not isinstance(m,dict) or 'q' not in m: continue
-  v=np.array(m['v']).reshape(-1,8); q=np.array(m['q']).reshape(-1,4);a=q-q.min(axis=1)[:,None]
-  print(k,len(q),'unique',len(np.unique(np.sort(q),axis=0)),collections.Counter(map(tuple,a.tolist())).most_common(3),'first',q[:2].tolist())

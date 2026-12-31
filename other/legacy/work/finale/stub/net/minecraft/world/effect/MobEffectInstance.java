@@ -1,1 +1,0 @@
-package net.minecraft.world.effect; public class MobEffectInstance {public MobEffectInstance(MobEffect m,int t,int a,boolean b,boolean c,boolean d){}}

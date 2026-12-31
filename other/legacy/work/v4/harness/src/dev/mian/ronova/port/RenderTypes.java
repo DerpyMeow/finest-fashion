@@ -1,2 +1,0 @@
-package dev.mian.ronova.port;
-public class RenderTypes{public static net.minecraft.client.renderer.RenderType armorCutoutNoCull(net.minecraft.resources.ResourceLocation tex){return new net.minecraft.client.renderer.RenderType();}}

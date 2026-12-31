@@ -1,2 +1,0 @@
-package net.minecraft.client.model;
-public class PlayerModel extends EntityModel {public final net.minecraft.client.model.geom.ModelPart f_102811_=new net.minecraft.client.model.geom.ModelPart("sleeveR");public final net.minecraft.client.model.geom.ModelPart f_102812_=new net.minecraft.client.model.geom.ModelPart("sleeveL");public final net.minecraft.client.model.geom.ModelPart f_102813_=new net.minecraft.client.model.geom.ModelPart("bootR");public final net.minecraft.client.model.geom.ModelPart f_102814_=new net.minecraft.client.model.geom.ModelPart("bootL");}

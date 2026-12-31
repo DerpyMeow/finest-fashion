@@ -1,1 +1,0 @@
-package dev.mian.ronova.net; public class RonovaNetworking {public static int phase=-1;public static void sendFxAround(net.minecraft.world.entity.Entity e,net.minecraft.server.level.ServerPlayer p,AbilityFxPayload v){phase=(int)v.aux().f_82479_;}}

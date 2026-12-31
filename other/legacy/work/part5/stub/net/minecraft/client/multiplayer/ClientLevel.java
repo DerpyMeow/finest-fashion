@@ -1,1 +1,0 @@
-package net.minecraft.client.multiplayer; public class ClientLevel extends net.minecraft.world.level.Level {public java.util.Map<Integer,net.minecraft.world.entity.Entity> map=new java.util.HashMap<>();public net.minecraft.world.entity.Entity m_6815_(int i){return map.get(i);}public long time; public long m_46467_(){return time;}}

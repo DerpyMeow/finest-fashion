@@ -1,1 +1,0 @@
-package net.minecraft.client.model.geom; public class ModelPart {public float f_104203_,f_104204_,f_104205_; public void m_104315_(ModelPart other){f_104203_=other.f_104203_;f_104204_=other.f_104204_;f_104205_=other.f_104205_;}}

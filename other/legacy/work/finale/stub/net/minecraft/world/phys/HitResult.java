@@ -1,1 +1,0 @@
-package net.minecraft.world.phys; public class HitResult {public Vec3 v;public HitResult(Vec3 x){v=x;}public Vec3 m_82450_(){return v;}}

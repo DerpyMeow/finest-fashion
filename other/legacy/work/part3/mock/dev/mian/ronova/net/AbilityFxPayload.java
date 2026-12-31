@@ -1,1 +1,0 @@
-package dev.mian.ronova.net; public record AbilityFxPayload(net.minecraft.resources.ResourceLocation fx,int entityId,net.minecraft.world.phys.Vec3 pos,net.minecraft.world.phys.Vec3 aux){}

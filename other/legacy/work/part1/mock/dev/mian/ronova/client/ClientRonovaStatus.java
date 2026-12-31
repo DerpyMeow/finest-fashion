@@ -1,1 +1,0 @@
-package dev.mian.ronova.client; public class ClientRonovaStatus {public static boolean is(net.minecraft.world.entity.Entity e){return true;}}

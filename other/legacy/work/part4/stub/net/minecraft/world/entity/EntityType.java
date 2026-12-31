@@ -1,1 +1,0 @@
-package net.minecraft.world.entity; public class EntityType<T> {public String m_20675_(){return "entity.minecraft.zombie";}}

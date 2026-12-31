@@ -1,6 +1,0 @@
-set -e
-J=../../ronova-1.14.0-ap-Celestial-2.1.jar
-for t in C S;do java -cp mock:test:../../ronova-1.14.0-ap-Celestial-2.0.jar dev.mian.ronova.client.look.Bench $t;done
-for mode in balanced ultra performance;do
- echo $mode; java -Dronova.celestial.quality=$mode -cp mock:test:$J dev.mian.ronova.client.look.Optimized S
-done
