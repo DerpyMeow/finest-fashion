@@ -57,11 +57,34 @@ def pixels(png):
             up=np.frombuffer(bytes(line),'u1').reshape(w,k)
         o[y]=up
     return head,o
+def rows(p,*sets):
+    """The rows of a picture behind the filter that suits each one, as PNG stores them: once for every set of allowed filters.
+    A strip at a time, because a whole picture in five filters needs more than a gigabyte."""
+    h,w,k=p.shape;out=[np.empty((h,1+w*k),'u1') for _ in sets];zero=np.zeros((1,w,k),'u1');step=max(1,min(h,(1<<18)//(w*k)))
+    for y in range(0,h,step):
+        q=p[y:y+step];n=len(q);b=np.concatenate((zero if y==0 else p[y-1:y],q[:-1]));a=np.zeros_like(q);a[:,1:]=q[:,:-1];F=[q,q-a,q-b]
+        if max(map(max,sets))>2:
+            c=np.zeros_like(q);c[:,1:]=b[:,:-1];A,B,C=(x.astype('i2') for x in(a,b,c));d,e=B-C,A-C;x,y_,z=abs(d),abs(e),abs(d+e);F+=[q-((A+B)>>1).astype('u1'),q-np.where((x<=y_)&(x<=z),a,np.where(y_<=z,b,c))]
+        F=np.stack(F).reshape(len(F),n,w*k);cost=np.minimum(F,0-F).sum(2,dtype='i8');line=np.arange(n)
+        for o,s in zip(out,sets):best=cost[list(s)].argmin(0);o[y:y+n,0]=best;o[y:y+n,1:]=F[best,line]
+    return out
+def wrap(head,body):
+    """A PNG file. head: what stands in IHDR."""
+    ch=lambda t,d:struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d));return b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',head)+ch(b'IDAT',body)+ch(b'IEND',b'')
+def squeeze(lines,level=9):
+    q=zlib.compressobj(level,zlib.DEFLATED,15,9,zlib.Z_FILTERED);return q.compress(lines)+q.flush()
+SIMPLE,EVERY=(0,1,2),(0,1,2,3,4)
+def solid(p):return p[...,:3] if p.shape[2]==4 and (p[...,3]==255).all() else p
+def head(p):return struct.pack('>IIBBBBB',p.shape[1],p.shape[0],8,{3:2,4:6}[p.shape[2]],0,0,0)
+def smallest(p):
+    """The PNG of a picture for the JAR: with all five filters, or with the three simple ones where that is smaller."""
+    from concurrent.futures import ThreadPoolExecutor
+    p=solid(p);h=head(p)
+    # zlib works beside the interpreter, so both are tried at once.
+    with ThreadPoolExecutor(2) as pool:simple,every=(wrap(h,b) for b in pool.map(squeeze,rows(p,SIMPLE,EVERY)))
+    return every if len(every)<len(simple) else simple
 def picture(png,level=9):
     """The same pixels behind the row filter that suits each row. Returns the smaller file."""
     r=pixels(png)
     if r is None:return png
-    head,p=r;h,w,k=p.shape;a=np.zeros_like(p);a[:,1:]=p[:,:-1];b=np.zeros_like(p);b[1:]=p[:-1];c=np.zeros_like(p);c[1:,1:]=p[:-1,:-1];A,B,C=(x.astype('i2') for x in(a,b,c));e=A+B-C;x,y,z=abs(e-A),abs(e-B),abs(e-C);pa=np.where((x<=y)&(x<=z),a,np.where(y<=z,b,c)).astype('u1')
-    F=[p,p-a,p-b,p-((A+B)//2).astype('u1'),p-pa];cost=np.stack([np.minimum(f.astype('i2'),256-f.astype('i2')).sum((1,2)) for f in F]);best=cost.argmin(0);rows=b''.join(bytes([t])+F[t][i].tobytes() for i,t in enumerate(best))
-    q=zlib.compressobj(level,zlib.DEFLATED,15,9,zlib.Z_FILTERED);body=q.compress(rows)+q.flush();ch=lambda t,d:struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d));out=b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',head)+ch(b'IDAT',body)+ch(b'IEND',b'')
-    return out if len(out)<len(png) else png
+    out=wrap(r[0],squeeze(rows(r[1],EVERY)[0],level));return out if len(out)<len(png) else png

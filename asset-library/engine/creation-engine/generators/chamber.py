@@ -5,7 +5,7 @@ from pathlib import Path
 from . import racks,salon,salon_paint,salon_ui,materials
 HERE=Path(__file__).parent
 def files(content):
-    stamp=hashlib.sha256(b''.join((HERE/(n+'.py')).read_bytes() for n in ('chamber','salon','salon_paint','salon_ui','core','armory','materials'))).hexdigest()[:20]
+    stamp=hashlib.sha256(b''.join((HERE/(n+'.py')).read_bytes() for n in ('chamber','salon','salon_paint','salon_ui','core','armory','materials','racks'))).hexdigest()[:20]
     kept=Path(tempfile.gettempdir())/'finest-fashion-salon'/stamp;names=('salon.bin','salon.png','ui.png','ui.txt','fall.npy')
     if not all((kept/n).is_file() for n in names):
         kept.mkdir(parents=True,exist_ok=True);sheet=salon_paint.sheet();image,places=salon_ui.sheet()

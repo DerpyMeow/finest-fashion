@@ -3,16 +3,17 @@
 
 python wardrobe.py build -o X.jar            the whole library and every check
 python wardrobe.py build --quick -o X.jar    only the checks that take seconds
+python wardrobe.py build --unchecked -o X.jar   no checks: seconds, if little has changed since the last build
 python wardrobe.py check LookCheck GaitCheck --jar X.jar   some checks on a finished JAR
 python wardrobe.py test                      generators, tools and the movement of the oldest gowns against VV1.4
 python wardrobe.py validate|export recipe.json"""
-import argparse, hashlib, json, os, struct, subprocess, tempfile, sys, threading, time
+import argparse, hashlib, inspect, json, os, shutil, struct, subprocess, tempfile, sys, threading, time
 import numpy as np
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures import Future, ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
-from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
+from zipfile import ZipFile
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-import assetlib,assemble
+import assetlib,assemble,shelf,shop
 from assetlib import LIBRARY,COMPATIBILITY
 from generators.build import ROOT,REPO,BASE,BONES,make,export,fabrics,load
 from generators import pack
@@ -34,13 +35,26 @@ def javac(target,classpath,sources,work):
     args.write_text('-proc:none -encoding UTF-8 --release 17 -Xlint:-options -d "%s" -cp "%s"\n'%(target.as_posix(),os.pathsep.join(map(str,classpath)).replace('\\','/'))+''.join(f'"{Path(p).as_posix()}"\n' for p in sources),encoding='utf8')
     java('-m','jdk.compiler/com.sun.tools.javac.Main','@'+str(args),cwd=work)
     return target
-def compile_sources(work,legacy=False):
+def compiled(work,name,classpath,sources,after=None,known=()):
+    """Classes from the shelf, or from the compiler if a source, a library or Java itself is another one. after: what has to hold for new classes."""
+    job=['classes',name,inspect.getsource(javac),[[Path(p).name,shelf.content(p)] for p in [*known,*sources]],java_version()];by=shelf.code(bytecode.__file__);found=shelf.lookup(job,by,None);target=work/name
+    if found:
+        for f,p in found[0].items():g=target/f;g.parent.mkdir(parents=True,exist_ok=True);g.write_bytes(p.bytes())
+        return target
+    javac(target,classpath,sources,work)
+    if after:after(target)
+    shelf.unchanged([*known,*sources],[d for _,d in job[3]])
+    shelf.keep(job,by,{},{f.relative_to(target).as_posix():shelf.piece(f.read_bytes()) for f in target.rglob('*') if f.is_file()},None);return target
+_java=[]
+def java_version():
+    if not _java:_java.append(subprocess.run([os.getenv('WARDROBE_JAVA','java'),'-version'],capture_output=True,text=True,check=True).stderr)
+    return _java[0]
+def compile_sources(work,legacy=False,tests=True):
     """The mod is compiled against tests/api.jar, which only names the parts of the game it uses. The checks run on working stand-ins."""
     stubs=sorted((TESTS/'stubs').rglob('*.java'))
     if not legacy:
-        mod=javac(work/'classes',[API],sorted((REPO/'source/src/main/java').rglob('*.java')),work)
-        bytecode.check(mod)
-        javac(work/'checks',[mod,API],stubs+sorted(TESTS.glob('*.java')),work)
+        ours=sorted((REPO/'source/src/main/java').rglob('*.java'));mod=compiled(work,'classes',[API],ours,bytecode.check,[API])
+        if tests:compiled(work,'checks',[mod,API],stubs+sorted(TESTS.glob('*.java')),None,[API,*ours])
         return mod
     # VV1.4 predates the FinestFashion class and package. Give its tests the original names.
     folder=work/'legacy_source';folder.mkdir();renamed=[]
@@ -63,22 +77,26 @@ def collect(files):
     return content
 
 def smaller(item):
-    """The smallest form of a file, kept beside the temporary files because it takes a while to find."""
-    name,data=item;f=Path(tempfile.gettempdir())/'finest-fashion-small'/hashlib.sha256(data+name[-4:].encode()).hexdigest()[:32]
-    if not f.is_file():
-        f.parent.mkdir(exist_ok=True);t=f.with_name(f'{f.name}.{os.getpid()}');t.write_bytes(pack.mesh(data) if name.endswith('.bin') else pack.picture(data));os.replace(t,f)
-    return f.read_bytes()
-def slim(entries):
-    """Store outfit meshes and all large pictures in less space. The unpacked bytes stay the same, and pack.py checks each mesh."""
-    todo=[(k,v) for k,v in entries.items() if k.startswith('assets/finest_fashion/wardrobe/') and k.endswith(('.bin','.png')) or k.startswith('assets/finest_fashion/textures/') and k.endswith('.png')]
-    with ProcessPoolExecutor(8) as pool:return entries|dict(zip([k for k,_ in todo],pool.map(smaller,todo,chunksize=2)))
-def coded(files):
-    """Pictures from the library become PNG files."""
-    todo=[(k,v) for k,v in files.items() if not isinstance(v,bytes)]
-    with ProcessPoolExecutor(8) as pool:return files|dict(zip([k for k,_ in todo],pool.map(assetlib.png,[v for _,v in todo])))
+    """A mesh or a picture in its smallest form. It holds the same, and pack.py checks each mesh."""
+    name,data=item;mesh=name.endswith('.bin');job=['smaller',mesh,shelf.sha(data)];by=shelf.code(pack.__file__);found=shelf.lookup(job,by,None)
+    if found:return found[0]['file']
+    p=shelf.piece(pack.mesh(data) if mesh else pack.picture(data));shelf.keep(job,by,{},dict(file=p),None);return p
+def shelved(entries):
+    """Every file of the JAR as a piece. What assemble.py made is one already."""
+    slim=lambda k:k.startswith('assets/finest_fashion/wardrobe/') and k.endswith(('.bin','.png')) or k.startswith('assets/finest_fashion/textures/') and k.endswith('.png')
+    todo=[(k,v) for k,v in entries.items() if isinstance(v,bytes)]
+    with ThreadPoolExecutor(8) as pool:return entries|dict(zip([k for k,_ in todo],pool.map(lambda x:smaller(x) if slim(x[0]) else shelf.piece(x[1]),todo)))
+PAINT=shelf.code(pack.__file__,*(ROOT/f'generators/{n}.py' for n in('armory','timber','materials')))
+def painted():
+    """Armor metals and wood. They are painted from numbers alone, so only their Python counts."""
+    job=['painted',inspect.getsource(painted)];by=PAINT;found=shelf.lookup(job,by,None)
+    if not found:
+        from generators import armory,materials,timber
+        made={'armor/wood.png':materials.encoded(timber.sheet()),'textures/item/mannequin.png':pack.picture(materials.encoded(timber.icon())),**{'armor/'+n:materials.encoded(i) for n,i in armory.pictures().items()}};found={k:shelf.piece(v) for k,v in made.items()},None;shelf.keep(job,by,{},*found)
+    return {'assets/finest_fashion/'+k:v for k,v in found[0].items()}
 
 def package(classes,dest,samples=None,frozen=False,pending=False):
-    """Everything in asset-library goes into the JAR, or only what outfits share and some samples made from recipes."""
+    """Everything in asset-library goes into the JAR, or only what outfits share and some samples made from recipes. classes: their folder, or the compiler that is still at work."""
     dest=Path(dest).resolve()
     if dest.parent==(REPO/'latest-jar').resolve():raise ValueError('Use source/build.py to publish')
     if dest.suffix.lower()!='.jar' or dest.is_relative_to(ROOT/'baseline'):raise ValueError('Choose a new JAR path outside baseline')
@@ -86,10 +104,7 @@ def package(classes,dest,samples=None,frozen=False,pending=False):
     resources=REPO/'source/src/main/resources'
     entries={p.relative_to(resources).as_posix():p.read_bytes() for p in resources.rglob('*') if p.is_file() and not p.name.startswith('.')}
     if any(k.endswith('.class') or k.startswith('assets/finest_fashion/wardrobe/') for k in entries):raise ValueError('The wardrobe and compiled classes must stay outside resources')
-    for f in classes.rglob('*.class'):
-        assert f.read_bytes()[:8]==bytes.fromhex('cafebabe0000003d')
-        entries[f.relative_to(classes).as_posix()]=f.read_bytes()
-    directory='assets/finest_fashion/wardrobe/';files,content=assemble.build(only=None if samples is None else (),pending=pending);files=coded(files);content={n:(d,files[directory+n+'.png']) for n,(d,_) in content.items()}
+    directory='assets/finest_fashion/wardrobe/';files,content=assemble.build(only=None if samples is None else (),pending=pending)
     if samples is not None:
         content={n:(d,p) for n,(d,p,_,_) in samples.items()}
         for n,(d,p) in content.items():files[directory+n+'.bin']=d;files[directory+n+'.png']=p
@@ -99,21 +114,16 @@ def package(classes,dest,samples=None,frozen=False,pending=False):
         # Motion is compared on the untouched meshes. foundation.check covers the additions.
         for name in foundation.LAYOUT:files[f'assets/finest_fashion/{name}.bin']=foundation.original(name)
     entries.update(files)
-    from generators import armory,chamber,materials,timber
-    entries.update(chamber.files({n:(d,p,None,None) for n,(d,p) in content.items()}))
-    entries['assets/finest_fashion/armor/wood.png']=materials.encoded(timber.sheet())
-    entries['assets/finest_fashion/textures/item/mannequin.png']=materials.encoded(timber.icon())
-    for name,image in armory.pictures().items():entries['assets/finest_fashion/armor/'+name]=materials.encoded(image)
-    entries=slim(entries)
+    if isinstance(classes,Future):classes=classes.result()
+    for f in classes.rglob('*.class'):
+        b=f.read_bytes();assert b[:8]==bytes.fromhex('cafebabe0000003d');entries[f.relative_to(classes).as_posix()]=b
+    from generators import chamber
+    entries.update(chamber.files(content));entries.update(painted());entries=shelved(entries)
     dest.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         jar=Path(tmp)/'working.jar'
-        with ZipFile(jar,'w',compression=ZIP_DEFLATED) as z:
-            for key,value in sorted(entries.items()):
-                info=ZipInfo(key,(2026,12,29,0,0,0))
-                z.writestr(info,value,compress_type=ZIP_DEFLATED,compresslevel=6)
+        shelf.pack(entries,jar,(2026,12,29,0,0,0))
         with ZipFile(jar) as z:
-            if z.testzip() or any(z.read(k)!=v for k,v in entries.items()):raise ValueError('Corrupt output')
             required=[p.stem+'.class' for p in (REPO/'source/src/main/java/dev/finestfashion').glob('*.java')]+['Wardrobe$Part.class']
             for f in required:z.getinfo('dev/finestfashion/'+f)
             for f in ('json','vsh','fsh'):z.getinfo('assets/finest_fashion/shaders/core/fabric.'+f)
@@ -125,25 +135,25 @@ def gson():
     """Looks are stored with the JSON library of the game. Its checks need an installed Minecraft, like forge_check."""
     import forge_check
     return [p for p in forge_check.libraries() if p.name.startswith('gson-')][-1:]
-def launch(jar,cl,folder,cls,*options):
+# One processor for each Java and its simplest memory manager: the same picture to the last bit for 40% less work, so many more run side by side.
+ALONE=('-XX:ActiveProcessorCount=1','-XX:+UseSerialGC','-Xmx4g')
+def launch(jar,cl,folder,cls,*options,output=None):
     folder.mkdir(exist_ok=True)
     # The checks describe the classic path. AtelierCheck compares the other one with it.
-    java('-Xverify:all','-ea','-Dfinest_fashion.classic=true',*options,'-cp',os.pathsep.join(map(str,[jar,cl] if cl.name=='legacy' else [jar,cl.parent/'checks',*gson(),API])),('dev.rubydress.' if cl.name=='legacy' else 'dev.finestfashion.')+cls,cwd=folder)
-def spare():
-    """Free memory in GB. Where it is not known, there is enough for four checks."""
-    if os.name!='nt':return None
-    import ctypes
-    class State(ctypes.Structure):_fields_=[('size',ctypes.c_uint32),('load',ctypes.c_uint32)]+[(k,ctypes.c_uint64) for k in('all','free','page','pagefree','own','ownfree','more')]
-    s=State(size=ctypes.sizeof(State));ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(s));return min(s.free,s.pagefree)/2**30
+    command=[os.getenv('WARDROBE_JAVA','java'),'-Xverify:all','-ea','-Dfinest_fashion.classic=true',*options,'-cp',os.pathsep.join(map(str,[jar,cl] if cl.name=='legacy' else [jar,cl.parent/'checks',*gson(),API])),('dev.rubydress.' if cl.name=='legacy' else 'dev.finestfashion.')+cls]
+    # The computer stays usable: whatever else runs on it comes first.
+    subprocess.run(command,cwd=folder,check=True,stdout=output,stderr=subprocess.STDOUT if output else None,creationflags=getattr(subprocess,'BELOW_NORMAL_PRIORITY_CLASS',0))
 def together(jobs):
-    """Independent checks, each in its own folder. The first failure still stops the release.
-    Eight side by side on a large computer, and a new one waits while less than 9 GB of memory are free and others still run."""
-    many=8 if spare() is not None and (os.cpu_count() or 4)>=16 else 4;gate=threading.Lock();tally=threading.Lock();running=[0]
+    """Independent jobs, each in its own folder. As many as there are processors, less four, and a new one waits while memory is short. All of them run to the end, then the first failure is raised."""
+    many=max(1,(os.cpu_count() or 4)-4) if shop.spare() else 4;gate=threading.Lock();tally=threading.Lock();running=[0];new=[]
+    def room():
+        """A check holds a little over 1 GB, but not in its first seconds. 10 GB stay free, because a game beside it can take 5 GB at any moment."""
+        free=shop.spare();new[:]=[t for t in new if time.time()-t<20];return free is None or free-1.5*len(new)>=10
     def go(job):
         with gate:
-            if many>4:
-                time.sleep(2)
-                while running[0] and spare()<9:time.sleep(3)
+            time.sleep(.2)
+            while running[0] and not room():time.sleep(1)
+            new.append(time.time())
             with tally:running[0]+=1
         try:return job[0](*job[1:])
         finally:
@@ -192,24 +202,41 @@ def compare(work,classes,empty):
     if wrong:raise ValueError('Changed pose streams '+', '.join(wrong))
     print('Reference streams identical except for the shoes, the fan and the hand that holds it:',len(a))
 
+# Into how many shares the long checks are cut. No share should take much longer than the longest check that cannot be cut.
+SHARES=dict(HandbagCheck=36,GaitCheck=22,UmbrellaCheck=8,ArmorCheck=8,KneeCheck=8,HairCheck=12,FigureCheck=4)
 def checks(ids):
     """Name, class and options of every check of a release. The long ones are cut into shares that run side by side."""
     jobs=[('WardrobeCheck','-Dprobe=true'),('LoadCheck',),('ArmCheck',),('LookCheck','-Dgame=.'),('OwnerCheck',),('BlinkCheck',),('RestCheck',),('RotationCheck',),('UpdateCheck',),('TimberCheck',),('ServerCheck',),('SwayCheck',),('RuffCheck',),('RuffCheck','-Dneck=true')]
-    jobs+=[('FigureCheck',f'-Dshare={i}','-Dof=3') for i in range(3)]
-    for n in('HairCheck','GaitCheck','ArmorCheck','KneeCheck','HandbagCheck','UmbrellaCheck'):jobs+=[(n,f'-Dshare={i}','-Dof=6') for i in range(6)]
+    for n,of in SHARES.items():jobs+=[(n,f'-Dshare={i}',f'-Dof={of}') for i in range(of)]
     jobs+=[('AtelierCheck',f'-Dshare={i}/4') for i in range(4)]
     # Wide gowns on the figures with higher hips, where the hands once sank into the skirt.
     jobs+=[('GaitCheck','-Dlook='+n,'-Dfigure='+f) for n,f in(('rosarium','1-1-3'),('verdant','1-1-4'))]
     own=dict(winter='WinterWardrobeTest',rose='RoseCheck',emerald='PenelopeCheck',celestial='CelestialCheck',accused='AccusedCheck',empress='EmpressCheck',couturiere='CouturiereCheck')
     return jobs+[(own[n],) for n in ids if n in own]+[('GalaCheck','-Dlook='+n) for n in GALA+COUTURE+WINTER if n in ids]
+def java_for(job):
+    """One processor for the many. The first share of every long check, and all checks of loading, drawing order and time, have the threads they get in the game."""
+    return () if job[0] in('LoadCheck','UpdateCheck','ServerCheck','SwayCheck','AtelierCheck','WardrobeCheck','LookCheck') or '-Dshare=0' in job else ALONE
 QUICK=('SwayCheck','WardrobeCheck','ServerCheck','TimberCheck','RestCheck','RotationCheck','UpdateCheck')
 def run(jar,cl,work,wanted=None):
+    """Runs the checks and says for each what it found and how long it took. Every failure is told, not only the first."""
     with ZipFile(jar) as z:ids=z.read('assets/finest_fashion/wardrobe/index.txt').decode().split()
     jobs=[j for j in checks(ids) if not wanted or j[0] in wanted or j[-1].removeprefix('-Dlook=') in wanted]
     if wanted and not jobs:raise ValueError('No check is called '+' or '.join(wanted))
-    # The longest first, so that none of them is left alone at the end.
-    long=('HandbagCheck','GaitCheck','ArmorCheck','AtelierCheck','HairCheck','KneeCheck');jobs.sort(key=lambda j:long.index(j[0]) if j[0] in long else len(long))
-    together([(launch,jar,cl,work/f'{i}_{j[0]}',*j) for i,j in enumerate(jobs)])
+    # The longest first, as they were last time, so that none of them is left alone at the end.
+    found=shelf.lookup(['times'],'',None);times=found[1] if found else {};name=lambda j:' '.join(o.removeprefix('-D') for o in j);jobs.sort(key=lambda j:-times.get(name(j),999))
+    told=threading.Lock();failed=[];t0=time.time();count=[0]
+    def one(i,j):
+        t=time.time();folder=work/f'{i}_{j[0]}';folder.mkdir(exist_ok=True);good=True
+        with open(folder/'told.txt','w+b') as out:
+            try:launch(jar,cl,folder,j[0],*java_for(j),*j[1:],output=out)
+            except subprocess.CalledProcessError:good=False
+        with told:
+            count[0]+=1;took=times[name(j)]=round(time.time()-t,1);print(f"{'passed' if good else 'FAILED'}  {name(j)}  {took:.0f} s, {count[0]} of {len(jobs)}");sys.stdout.flush()
+            sys.stdout.buffer.write((folder/'told.txt').read_bytes());sys.stdout.flush()
+            if not good:failed.append(name(j))
+    together([(one,i,j) for i,j in enumerate(jobs)])
+    shelf.keep(['times'],'',{},{},times);print(f'{len(jobs)-len(failed)} of {len(jobs)} checks passed in {time.time()-t0:.0f} s',flush=True)
+    if failed:print('FAILED: '+', '.join(sorted(failed)),flush=True);raise subprocess.CalledProcessError(1,'checks')
 def main():
     parser=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     commands=parser.add_subparsers(required=True,dest='action')
@@ -239,13 +266,16 @@ def main():
             print('All offline checks passed.')
         elif args.action=='check':run(args.jar.resolve(),compile_sources(work),work,args.names)
         else:
-            foundation.check()
-            import library_check;library_check.check()
-            cl=compile_sources(work)
-            jar=package(cl,work/'candidate.jar',pending=args.pending)
-            # Whoever only wants the JAR has no use for the long pose comparisons. A release runs them all.
-            if not args.unchecked:run(jar,cl,work,QUICK if args.quick else None)
-            args.output.parent.mkdir(parents=True,exist_ok=True);import shutil;shutil.copyfile(jar,args.output);print('Written',args.output)
+            import library_check
+            # The compiler needs nothing from the assets, so both work at once.
+            with ThreadPoolExecutor(1) as beside:
+                classes=beside.submit(compile_sources,work,tests=not args.unchecked);foundation.check();library_check.check()
+                # Whoever only wants the JAR has no use for the long pose comparisons. A release runs them all.
+                jar=package(classes,args.output if args.unchecked else work/'candidate.jar',pending=args.pending)
+            if not args.unchecked:
+                run(jar,classes.result(),work,QUICK if args.quick else None)
+                args.output.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(jar,args.output)
+            print('Written',args.output);shelf.tidy()
     check_base()
 if __name__=='__main__':
     # The compiler or the check has already said what is wrong.

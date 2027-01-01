@@ -1,11 +1,12 @@
 """Whether the asset library is whole. Takes a few seconds and runs before every build.
 
 python asset-library/engine/compatibility-engine/library_check.py [ID ...]"""
-import sys
-from concurrent.futures import ProcessPoolExecutor
+import os,sys
+from concurrent.futures import ProcessPoolExecutor,ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'other-engine'))
 from assetlib import *
+import shelf
 ROOTS=dict(approved=STORAGE,unintegrated=UNINTEGRATED,pending=PENDING)
 def look(job):
     """Everything about one asset that can be seen without the others."""
@@ -99,9 +100,26 @@ def bends():
             if (one!=two).any():bad.append('a lining is bent along other diagonals than its cloth')
             if any(tuple(q) not in {tuple(np.roll(k,-i)) for i in range(4)} for q,k in zip(g,f)):bad.append('a face was turned over')
     return sorted(set(bad))
+def known(job):
+    """One checksum for everything look() sees of an asset: its entry, where it lies, its files, their newest version and which versions there are."""
+    ident,e=job;out=[ident,json.dumps(e,sort_keys=True)]
+    for name,root in ROOTS.items():
+        d=place(ident,root)
+        if not d.is_dir():continue
+        out+=[name,(d/'reproduce').exists()];v=d/'versions';some=[*d.glob('*'),d/'specific-fittings/fittings.json']
+        if v.is_dir():out+=sorted(p.name for p in v.iterdir());some+=(v/f"{ident}-{e['version']}").glob('*') if 'version' in e else ()
+        out+=[(f.name,shelf.content(f)) for f in sorted(some) if f.is_file()]
+    return shelf.sha(repr(out).encode())
 def check(only=None,quiet=False):
-    A=registry()['assets'];jobs=[(i,A[i]) for i in (only or A)]
-    with ProcessPoolExecutor(8) as pool:bad=[x for l in pool.map(look,jobs,chunksize=8) for x in l]
+    """An asset that was found whole is not opened again as long as every byte of it is the same."""
+    A=registry()['assets'];jobs=[(i,A[i]) for i in (only or A)];by=shelf.code(__file__);found=shelf.lookup(['whole'],by,None);whole=set(found[1] if found else ())
+    with ThreadPoolExecutor(16) as pool:now=list(pool.map(known,jobs))
+    todo=[(j,k) for j,k in zip(jobs,now) if k not in whole];bad=[]
+    if todo:
+        with ProcessPoolExecutor(max(1,min(16,(os.cpu_count() or 4)*2//3,len(todo)))) as pool:every=list(pool.map(look,[j for j,_ in todo],chunksize=4))
+        bad=[x for l in every for x in l];whole|={k for (_,k),l in zip(todo,every) if not l}
+    if not only:whole&=set(now)
+    if todo:shelf.keep(['whole'],by,{},{},sorted(whole))
     bad+=together()+bends()
     if bad:raise SystemExit('\n'.join(bad[:60])+f'\n{len(bad)} faults in the asset library')
     if not quiet:print('The asset library is whole:',len(jobs),'assets',flush=True)

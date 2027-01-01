@@ -4,6 +4,7 @@ python source/build.py            every check, for a release
 python source/build.py --quick    only the most important checks, to try something out
 """
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 import hashlib, os, subprocess, sys, shutil, zipfile, tempfile
 here=Path(__file__).resolve().parent
 root=here.parent
@@ -25,13 +26,16 @@ def build(quick=False):
     output=here/f'build/libs/Finest-Fashion-{VERSION}-Forge-1.20.1.jar'
     latest=root/'latest-jar'
     latest.mkdir(exist_ok=True)
-    subprocess.run([sys.executable,'-u',str(root/'asset-library/engine/other-engine/wardrobe.py'),'build','-o',str(output),*(['--quick'] if quick else [])],cwd=root,check=True)
+    sys.path.insert(0,str(root/'asset-library/engine/compatibility-engine'))
+    import forge_check
+    # The comparison with the game needs only the sources, so it is prepared while the JAR is made and checked.
+    with ThreadPoolExecutor(1) as beside:
+        real=beside.submit(forge_check.compiled)
+        subprocess.run([sys.executable,'-u',str(root/'asset-library/engine/other-engine/wardrobe.py'),'build','-o',str(output),*(['--quick'] if quick else [])],cwd=root,check=True)
     with zipfile.ZipFile(output) as jar:
         if jar.testzip() or f'version="{VERSION}"'.encode() not in jar.read('META-INF/mods.toml'):raise ValueError('Broken mod or version')
         if jar.read('assets/finest_fashion/wardrobe/index.txt').splitlines()[:len(IDS)]!=IDS:raise ValueError('Catalog missing or reordered')
-    sys.path.insert(0,str(root/'asset-library/engine/compatibility-engine'))
-    import forge_check
-    count=forge_check.check(output)
+    count=forge_check.check(output,real.result())
     print('Not compared with Forge, because no Minecraft 1.20.1 with Forge 47 was found on this computer.' if count is None else f'All {count} outside references and all classes match Forge',flush=True)
     # The last good JAR stays in place until this moment.
     with tempfile.TemporaryDirectory(dir=latest) as d:

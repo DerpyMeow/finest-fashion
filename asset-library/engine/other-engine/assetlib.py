@@ -76,10 +76,7 @@ class Asset:
 _small={}
 def png(p):
     """Only the row filters that numpy can undo at once, so the whole library is read in seconds."""
-    if p.shape[2]==4 and (p[...,3]==255).all():p=p[...,:3]
-    h,w,k=p.shape;a=np.zeros_like(p);a[:,1:]=p[:,:-1];b=np.zeros_like(p);b[1:]=p[:-1];F=[p,p-a,p-b];cost=np.stack([np.minimum(f.astype("i2"),256-f.astype("i2")).sum((1,2)) for f in F]);best=cost.argmin(0)
-    rows=b"".join(bytes([t])+F[t][i].tobytes() for i,t in enumerate(best));q=zlib.compressobj(9,zlib.DEFLATED,15,9,zlib.Z_FILTERED);body=q.compress(rows)+q.flush();ch=lambda t,d:struct.pack(">I",len(d))+t+d+struct.pack(">I",zlib.crc32(t+d))
-    return b"\x89PNG\r\n\x1a\n"+ch(b"IHDR",struct.pack(">IIBBBBB",w,h,8,{3:2,4:6}[k],0,0,0))+ch(b"IDAT",body)+ch(b"IEND",b"")
+    p=pack.solid(p);return pack.wrap(pack.head(p),pack.squeeze(pack.rows(p,pack.SIMPLE)[0]))
 def pixels(data):
     p=pack.pixels(data)[1];return p if p.shape[2]==4 else np.dstack((p,np.full(p.shape[:2],255,"u1")))
 def _png(pixels):

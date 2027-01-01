@@ -3,7 +3,7 @@
 A copy keeps the outline by angle and height, and one small picture of what the outside looks like. It has about a thousand quads
 where the outfit itself has forty thousand, and it is still recognized at once. The salon hangs it up, stands it on a dress form or
 lays it over the arm of the stylist."""
-import hashlib,os,struct,tempfile,zlib
+import hashlib,io,os,struct,tempfile,zlib
 import numpy as np
 from pathlib import Path
 from .core import TAU,unit
@@ -98,8 +98,12 @@ def classic(name):
     out=[(to,np.asarray(parts[k][0],float)*[16,16,16,1,1,1,1,1],np.asarray(parts[k][1],int)) for k,to in use.items()]
     out+=[(bone,m.vertices,m.faces) for n,_,bone,on,_,m in renewal.panels() if n.startswith(name) and not on]
     return out,picture((foundation.RESOURCES/'textures'/(('vespers' if name=='violet' else 'crimson')+'.png')).read_bytes())
+def kept_at(name,data,png,folder):
+    # The two oldest gowns are read from the baseline and dressed by renewal.py. Everything that has a say in it counts.
+    import foundation,shelf
+    made=(shelf.code(HERE/'racks.py')+''.join(shelf.content(f) for f in sorted(foundation.RESOURCES.rglob('*')) if f.is_file())).encode();src=made+name.encode()+(data or b'')+(png or b'');return made,folder/(hashlib.sha256(src).hexdigest()[:24]+'.npz')
 def job(a):
-    name,data,png,folder=a;src=b''.join((HERE/f).read_bytes() for f in('racks.py','renewal.py','finish.py'))+name.encode()+(data or b'')+(png or b'');kept=folder/(hashlib.sha256(src).hexdigest()[:24]+'.npz')
+    name,data,png,folder=a;kept=kept_at(*a)[1]
     if kept.is_file():
         with np.load(kept) as z:return name,[z['a'],z['b'],z['c']],z['p']
     m,sheet=classic(name) if data is None else (list(panels(data)),picture(png));r,p=copy(m,sheet);t=kept.with_suffix('.new.npz');np.savez(t,a=r[0],b=r[1],c=r[2],p=p);os.replace(t,kept);return name,r,p
@@ -134,10 +138,18 @@ def filler(k):
     g=np.random.default_rng(k);c=np.array([(118,84,92),(96,104,122),(134,120,98),(92,100,84),(120,96,112),(150,136,120)][k%6],float);u=np.linspace(0,TAU,CELL)[None];v=np.linspace(0,1,192)[:,None];f=np.cos(u*int(g.integers(9,15))+g.uniform(0,6))*(.25+.75*np.clip((v-.35)*3,0,1))
     pic=np.zeros((CELL,CELL,3));pic[:192]=c*(1+.20*f)[...,None]*(1-.3*np.exp(-((v-.41)/.016)**2))[...,None];pic[192:]=c*(.92+.12*np.cos(np.linspace(0,TAU*8,CELL)))[None,:,None];return generic(),np.clip(pic,0,255).astype(np.uint8)
 def files(content,places,light):
-    """racks.bin and racks.png. places: (x, top, z, degrees, mode, prop) of the hooks, light: what falls on a plain garment there."""
+    """racks.bin and racks.png. places: (x, top, z, degrees, mode, prop) of the hooks, light: what falls on a plain garment there.
+    content: mesh file and picture of every outfit, or the light copy that assemble.py has made of it already."""
     from concurrent.futures import ProcessPoolExecutor
     folder=Path(tempfile.gettempdir())/'finest-fashion-racks';folder.mkdir(exist_ok=True)
-    with ProcessPoolExecutor(6) as pool:got=list(pool.map(job,[(n,None,None,folder) for n in('violet','crimson')]+[(n,d,p,folder) for n,(d,p,_,_) in content.items() if n!='obsidian']))
+    todo=[(n,None,None,folder) for n in('violet','crimson')]+[(n,*c[:2],folder) for n,c in content.items() if isinstance(c,tuple)]
+    if all(kept_at(*a)[1].is_file() for a in todo):made=dict((n,(r,p)) for n,r,p in map(job,todo))
+    else:
+        with ProcessPoolExecutor(6) as pool:made=dict((n,(r,p)) for n,r,p in pool.map(job,todo))
+    for n,c in content.items():
+        if not isinstance(c,tuple):
+            with np.load(io.BytesIO(c.bytes())) as z:made[n]=[z['a'],z['b'],z['c']],z['p']
+    got=[(n,*made[n]) for n in('violet','crimson',*content) if n!='obsidian']
     if len(got)>len(places):raise ValueError('More outfits than hooks in the salon')
     names=[n for n,_,_ in got];sheet=np.zeros((ROWS*CELL,COLS*CELL,3),np.uint8);points=[];quads=[];head=[];count=0
     # Hooks that are still free carry a second piece of a gown that hangs elsewhere in the room. They have no name, so only the first one leaves the rail when it is worn.
