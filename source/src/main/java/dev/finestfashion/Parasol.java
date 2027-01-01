@@ -29,6 +29,8 @@ final class Parasol {
     private boolean known;private int side=1,since=999,mode;
     /** Share of the umbrella that is there, how far it is open, and how far it is above the head. */
     private boolean settle;private float shown,wasShown,open,wasOpen,over,wasOver,lean,wasLean,need;
+    /** Above the head: where the hand is, and how far the middle of the cloth stays beside the middle of her head. Hair and hat decide. */
+    private float handSide=6.4f,wasSide=6.4f,goalSide=6.4f,handHigh=1.5f,wasHigh=1.5f,goalHigh=1.5f,off,wasOff,goalOff;private Crown fitCrown;private Cut fitCut;private int fitSide;
     private final Spring fore=new Spring(),out=new Spring(),twirl=new Spring();
     private double x,y,z;private float facing;
     void reset(){known=false;shown=wasShown=0;}
@@ -59,6 +61,10 @@ final class Parasol {
             shown=max(0,min(1,shown+(here?.20f:-.25f)));
             open=max(0,min(1,open+(here&&mode!=CLOSED&&shown>.5f?.13f:-.20f)));over=max(0,min(1,over+(mode==OVERHEAD?.12f:-.12f)));
         }
+        // A new hat or another umbrella asks for another height of the hand. It goes there smoothly.
+        wasSide=handSide;wasHigh=handHigh;wasOff=off;
+        if(mode==OVERHEAD)fit(w);if(fresh||fixed){handSide=wasSide=goalSide;handHigh=wasHigh=goalHigh;off=wasOff=goalOff;}
+        else{handSide+=(goalSide-handSide)*.25f;handHigh+=(goalHigh-handHigh)*.25f;off+=(goalOff-off)*.25f;}
         lean+=need>lean?(min(1,need+.04f)-lean)*.55f:(need-lean)*.05f;
         double dx=p.x-x,dy=p.y-y,dz=p.z-z;x=p.x;y=p.y;z=p.z;float spin=(p.yaw-facing)%360;if(spin>180)spin-=360;if(spin<-180)spin+=360;facing=p.yaw;
         if(fixed||dx*dx+dz*dz>2.25||abs(dy)>2.6){dx=dy=dz=0;spin=0;}
@@ -69,12 +75,12 @@ final class Parasol {
 
     // ------------------------------------------------------------------ one frame
     final float[] holds=new float[2],clasps=new float[2];
-    private float share,fold,above,extra,a,b,c;
+    private float share,fold,above,extra,a,b,c,handX=6.4f,handY=1.5f,beside;
     private static float ease(float a){a=max(0,min(1,a));return a*a*(3-2*a);}
     private static float mix(float a,float b,float f){return a+(b-a)*f;}
     void sample(Avatar v,float f){
         holds[0]=holds[1]=clasps[0]=clasps[1]=0;if(!known)return;
-        share=ease(mix(wasShown,shown,f));fold=1-ease(mix(wasOpen,open,f));above=ease(mix(wasOver,over,f));extra=mix(wasLean,lean,f);
+        share=ease(mix(wasShown,shown,f));fold=1-ease(mix(wasOpen,open,f));above=ease(mix(wasOver,over,f));extra=mix(wasLean,lean,f);handX=mix(wasSide,handSide,f);handY=mix(wasHigh,handHigh,f);beside=mix(wasOff,off,f);
         float lively=.35f+.65f*Taste.motion;a=fore.at(f)*lively;b=out.at(f)*lively;c=twirl.at(f)*lively;
     }
     /** Leads the hand to the grip. Called when the pose of the figure is complete. */
@@ -89,7 +95,7 @@ final class Parasol {
     private Contour3 grip(Avatar v,Gait g,float step){
         Purse.Contour body=Purse.Contour.of(v.outfit());
         // Open it rests on the shoulder, or stands beside the face. Closed it hangs from a quiet arm, further out beside a wide skirt.
-        float ox=mix(5.15f,6.9f,above),oy=mix(3.15f,2.9f,above)-.05f*abs(step),oz=mix(-5.1f,-5.0f,above)-.15f*step;
+        float ox=mix(5.15f,handX,above),oy=mix(3.15f,handY,above)-.05f*abs(step),oz=mix(-5.1f,FRONT,above)-.15f*step;
         float lift=ease((body.radius(1.5f,11,15)-6.2f)/3.6f),cx=mix(6.7f,9.3f,lift),cy=mix(9.7f,6.9f,lift)-.9f*g.sunk/2.1f,cz=mix(-1.4f,-2.7f,lift)-.8f*step,k=mode==CLOSED?1:0;
         if(mode==CLOSED&&fold<1)k=fold;
         return new Contour3(side*mix(ox,cx,k),mix(oy,cy,k),mix(oz,cz,k),mix(mix(.30f,.75f,above),.30f+.35f*lift,k),mix(.55f,.35f,k));
@@ -147,19 +153,40 @@ final class Parasol {
         return q;
     }
 
+    /** How far before her the hand is, how far down the handle it holds, and how steep the stick may lean. */
+    private static final float FRONT=-4.6f,SLIDE=2f,STEEP=.5f;private float pad,size=1,hub=17;
+    /** Looks for the place of the hand from which the cloth comes closest to the middle of her head, while the stick passes beside hair and hat. Once for each look. */
+    private void fit(Wardrobe w){
+        if(w==null||w.parasol==null||w.parasol.length==0)return;Crown c=crown(w);Cut k=cut(w.parasol);if(c==fitCrown&&k==fitCut&&side==fitSide)return;fitCrown=c;fitCut=k;fitSide=side;
+        float was=fold,best=99,r=SLIDE-k.hub;fold=0;Matrix4f still=new Matrix4f();
+        // Free room all round first. Only tall feathers and wide brims leave less.
+        for(pad=.55f;pad>-.1f&&best>=99;pad-=.27f)for(float hx=5.8f;hx<10.7f;hx+=.6f)for(float hy=2.9f;hy>-3.2f;hy-=.75f)for(float o=0;o<10;o+=.25f){
+            float cost=o+.45f*(hx-5.8f)+.40f*(2.9f-hy);if(cost>=best)break;
+            over(t0,side*(o-hx),-FRONT,r);at.set(side*hx+t0.x*SLIDE,hy+t0.y*SLIDE,FRONT+t0.z*SLIDE);if(touches(c.head,still,t0,k)||touches(c.body,still,t0,k))continue;
+            best=cost;goalSide=hx;goalHigh=hy;goalOff=o;
+        }
+        if(best>=99){goalSide=7.6f;goalHigh=-3.1f;goalOff=6;}
+        fold=was;pad=0;
+    }
+    /** The direction that ends so far to the side and behind when it is r long. */
+    private static void over(Vector3f to,float x,float z,float r){x/=r;z/=r;float h=(float)hypot(x,z);if(h>STEEP){x*=STEEP/h;z*=STEEP/h;h=STEEP;}to.set(x,-(float)sqrt(1-h*h),z);}
+
+    private final Vector3f neck=new Vector3f();
     private float length=18.7f;private final Vector3f stand=new Vector3f(),down=new Vector3f(),at=new Vector3f(),dir=new Vector3f(),t0=new Vector3f(),t1=new Vector3f();
     /** The direction from the grip to the tip, and where the grip is. e: how far it gives way, from 0 to 1. */
     private void aim(Gait g,float e,float closed,Vector3f to){
         Vector3f palm=arm[side>0?0:1];
-        t0.set(side*(.25f+.95f*e),-.67f+.16f*e,.70f-.16f*e).normalize();t1.set(side*(-.07f+.92f*e),-1f,.13f+.12f*e).normalize();to.set(t0).lerp(t1,above).normalize();
-        to.x+=b;to.z+=a;torso.transformDirection(to);
+        t0.set(side*(.25f+.95f*e),-.67f+.16f*e,.70f-.16f*e).normalize();
+        // Above the head the stick points to a place over her neck, wherever the hand is. To give way it goes outwards.
+        if(above>0){face.transformPosition(0,0,0,neck).mul(16).sub(palm);sky.transformDirection(neck);over(t1,neck.x+side*(beside+10*e),neck.z,SLIDE+hub);}else t1.set(t0);t1.x+=b*.5f;t1.z+=a*.5f;earth.transformDirection(t1);t0.x+=b;t0.z+=a;torso.transformDirection(t0);to.set(t0).lerp(t1,above);
+        to.normalize();
         if(closed>0){
             // Forward and down, and never through the ground.
             sky.transformPosition(palm.x/16,palm.y/16,palm.z/16,t1);float room=(22.4f-g.sunk-t1.y*16)/max(18.7f,length+.2f),down=max(-.2f,min(.80f,room)),flat=(float)sqrt(1-down*down),turn=.10f+1.25f*e;t0.set(side*(float)sin(turn)*flat,down,-(float)cos(turn)*flat);t0.z+=.5f*a;earth.transformDirection(t0);
             to.lerp(t0,closed);if(to.lengthSquared()<.04f)to.set(side*.8f,-.2f,-.5f);
         }
         // Under a tall hat it is also held a little higher, further down the handle.
-        to.normalize();float up=2.6f*e*above*(1-closed);at.set(palm.x+to.x*up,palm.y+to.y*up,palm.z+to.z*up);
+        to.normalize();float up=(SLIDE+.8f*e)*above*(1-closed);at.set(palm.x+to.x*up,palm.y+to.y*up,palm.z+to.z*up);
     }
     /** Whether it touches her head, her shoulders or, closed, the skirt. */
     private boolean hits(Vector3f d,Cut k,Crown w,Purse.Contour body,float closed){
@@ -173,15 +200,15 @@ final class Parasol {
     private boolean touches(float[] p,Matrix4f m,Vector3f d,Cut k){
         for(int j=0;j<p.length;j+=3){
             m.transformPosition(p[j]/16,p[j+1]/16,p[j+2]/16,t1).mul(16).sub(at);float along=t1.dot(d);if(along<0)continue;t1.sub(d.x*along,d.y*along,d.z*along);float r=t1.length();
-            if(along<-k.hub&&r<.45f)return true;
+            if(along<-k.hub&&r<.45f+pad)return true;
             // Below the cloth it is a dome. fold draws it in.
-            float wide=k.wide*(1-.85f*fold)+.5f,below=-k.hub-along;if(r<wide&&below>-2.5f&&below<k.deep*(r/wide)*(r/wide)*(1+1.6f*fold)+.45f+k.low[min(k.low.length-1,(int)(r*k.wide/wide))])return true;
+            float wide=k.wide*(1-.85f*fold)+.5f,below=-k.hub-along;if(r<wide&&below>-2.5f&&below<k.deep*(r/wide)*(r/wide)*(1+1.6f*fold)+.45f+pad*.5f+k.low[min(k.low.length-1,(int)(r*k.wide/wide))])return true;
         }
         return false;
     }
     private void place(Avatar v,Cut k){
         Gait g=v.gait;float closed=mode==CLOSED?ease(fold*1.4f):0;Crown w=crown(v.outfit());Purse.Contour body=Purse.Contour.of(v.outfit());
-        float e=0;length=-k.tip;aim(g,0,closed,dir);
+        float e=0;length=-k.tip;hub=-k.hub*size;aim(g,0,closed,dir);
         if(hits(dir,k,w,body,closed)){float lo=0,hi=1;for(int i=0;i<7;i++){float m=(lo+hi)/2;aim(g,m,closed,dir);if(hits(dir,k,w,body,closed))lo=m;else hi=m;}e=hi;}
         // It gives way within three ticks and comes back slowly, so neither a turning head nor a swinging skirt makes it tremble.
         need=e;tight=e>=1&&hits(dir,k,w,body,closed);if(settle||g.pose!=0){extra=lean=wasLean=e;settle=false;}aim(g,extra,closed,dir);
@@ -193,7 +220,7 @@ final class Parasol {
     void draw(Avatar v,Part[] parts,PoseStack.Pose chest,MultiBufferSource buffers,int light,Dress dress){
         if(!known||parts==null||parts.length==0||v.look==null||share<=.01f)return;
         Cut k=cut(parts);Look.Piece q=v.look.piece("umbrella");float size=q==null?1:q.size,grow=.35f+.65f*share;boolean show=v.look.wood==3;
-        if(show){dir.set(.34f,-.86f,-.38f).normalize();size*=.45f;fold=v.look.shade==CLOSED?1:0;at.set(-dir.x*8*size,8-dir.y*8*size,-dir.z*8*size);side=1;}else place(v,k);
+        if(show){dir.set(.34f,-.86f,-.38f).normalize();size*=.45f;fold=v.look.shade==CLOSED?1:0;at.set(-dir.x*8*size,8-dir.y*8*size,-dir.z*8*size);side=1;}else{this.size=q==null?1:q.size*q.high;place(v,k);}
         turn.identity().rotationTo(0,-1,0,dir.x,dir.y,dir.z).rotateY(show?.3f:c-side*.35f);
         if(q!=null){if(q.pitch!=0||q.yaw!=0||q.roll!=0)turn.rotateY((float)toRadians(q.yaw*side)).rotateX((float)toRadians(q.pitch)).rotateZ((float)toRadians(q.roll*side));at.add(side*q.x,q.y,q.z);}
         float sx=size*grow*(q==null?1:q.wide),sy=size*grow*(q==null?1:q.high),sz=size*grow*(q==null?1:q.deep);
