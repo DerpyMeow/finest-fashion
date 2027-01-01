@@ -9,14 +9,32 @@ import java.util.*;
  */
 public class HairCheck extends WardrobeCheck.Scenario {
  static final int TURN=360,ROWS=270;final float[] map=new float[TURN*ROWS];float[] mid;
- static int cell(float x,float z){return Math.floorMod((int)(Math.toDegrees(Math.atan2(x,z))+360),360);}
+ /** Arc tangents from 0 to 1 in degrees. Between two entries a straight line is right to a hundred-thousandth of a degree. */
+ private static final double[] ARC=new double[2050];
+ static{for(int i=0;i<ARC.length;i++)ARC[i]=Math.toDegrees(Math.atan(i/2048.));}
+ /** Degree of the circle a point lies in. The table answers nearly always. Close to the edge of a degree, and for odd numbers, the exact function is asked. */
+ static int cell(float x,float z){
+  double a=Math.abs(x),b=Math.abs(z);boolean side=a>=b;double t=(side?b/a:a/b)*2048;if(!(t>=0&&t<=2048))return exact(x,z);
+  int i=(int)t;double w=ARC[i]+(t-i)*(ARC[i+1]-ARC[i]);
+  if(side)w=90-w;if(z<0)w=180-w;if(x<0)w=-w;w+=360;i=(int)w;double f=w-i;
+  return f>.001&&f<.999?i>=360?i-360:i:exact(x,z);
+ }
+ static int exact(float x,float z){return Math.floorMod((int)(Math.toDegrees(Math.atan2(x,z))+360),360);}
+ /** The corners of all faces of a panel, sorted so that the processor can work on many at once, and one point of each face. */
+ private float[][] corners=new float[12][0];private float[] px={},py={},pz={};
+ private static void blend(float[] to,float[] a,float[] b,float[] c,float[] d,float p,float q,float r,float s,int n){for(int f=0;f<n;f++)to[f]=16*(p*a[f]+q*b[f]+r*c[f]+s*d[f]);}
  void cloth(Loom l){
   // Open sleeves that hang from the shoulder keep away from the back. Hair falls behind them, not over them.
   Arrays.fill(map,0);mid=Puppet.axis(l,p.crouch,ROWS);
   for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null||!(c.slot==2||c.slot==5||c.slot==8||c.slot==9&&!(l.kit!=null&&l.kit.hangs(c.mesh))||c.slot>=13&&c.slot<=15))continue;
-   for(int f=0;f<c.mesh.index.length;f+=4)for(int i=0;i<=3;i++)for(int k=0;k<=3;k++){
-    float u=i/3f,v=k/3f;float[] q=new float[3];for(int a=0;a<3;a++){float q0=c.data[c.mesh.index[f]*6+a],q1=c.data[c.mesh.index[f+1]*6+a],q2=c.data[c.mesh.index[f+2]*6+a],q3=c.data[c.mesh.index[f+3]*6+a];q[a]=16*((1-u)*(1-v)*q0+u*(1-v)*q1+u*v*q2+(1-u)*v*q3);}
-    int h=(int)((q[1]+1)*10);if(h<0||h>=ROWS)continue;q[2]-=mid[h];int t=cell(q[0],q[2]);float r=(float)Math.hypot(q[0],q[2]);map[h*TURN+t]=Math.max(map[h*TURN+t],r);
+   int[] index=c.mesh.index;float[] data=c.data;int n=index.length/4;
+   if(px.length<n){corners=new float[12][n];px=new float[n];py=new float[n];pz=new float[n];}
+   float[][] q=corners;for(int k=0;k<4;k++)for(int a=0;a<3;a++){float[] to=q[a*4+k];for(int f=0;f<n;f++)to[f]=data[index[f*4+k]*6+a];}
+   // Sixteen points on every face.
+   for(int i=0;i<=3;i++)for(int k=0;k<=3;k++){
+    float u=i/3f,v=k/3f,w0=(1-u)*(1-v),w1=u*(1-v),w2=u*v,w3=(1-u)*v;
+    blend(px,q[0],q[1],q[2],q[3],w0,w1,w2,w3,n);blend(py,q[4],q[5],q[6],q[7],w0,w1,w2,w3,n);blend(pz,q[8],q[9],q[10],q[11],w0,w1,w2,w3,n);
+    for(int f=0;f<n;f++){int h=(int)((py[f]+1)*10);if(h<0||h>=ROWS)continue;float x=px[f],z=pz[f]-mid[h];int t=h*TURN+cell(x,z);float r=(float)Math.sqrt((double)x*x+(double)z*z);if(r>map[t])map[t]=r;}
    }}
  }
  /** Share of the loose hair more than .35 pixel under cloth, and the deepest point. Hair that starts under a bodice edge does not count. */
@@ -24,7 +42,7 @@ public class HairCheck extends WardrobeCheck.Scenario {
   Loom l=Avatar.at.loom;cloth(l);int all=0,under=0;double deep=0;
   for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null||c.slot!=6&&c.slot!=7)continue;
    for(int i=0;i<c.mesh.weight.length;i++){float x=c.data[i*6]*16,y=c.data[i*6+1]*16,z=c.data[i*6+2]*16;if(y<2.5f||y>25)continue;
-    int h=(int)((y+1)*10);if(h>=ROWS)continue;z-=mid[h];int t=cell(x,z);float r=(float)Math.hypot(x,z),m=map[h*TURN+t];all++;double d=m-r;if(d>.35&&d<(z>-1?p.crouch?14:9:5.5)){under++;deep=Math.max(deep,d);}}}
+    int h=(int)((y+1)*10);if(h>=ROWS)continue;z-=mid[h];int t=cell(x,z);float r=(float)Math.sqrt((double)x*x+(double)z*z),m=map[h*TURN+t];all++;double d=m-r;if(d>.35&&d<(z>-1?p.crouch?14:9:5.5)){under++;deep=Math.max(deep,d);}}}
   return new double[]{all==0?0:under/(double)all,deep,all};
  }
  void draw(){d.masked=true;Avatar.at.loom.key=null;Puppet.pose(d.parts,p,tick,p.run?1:.6f,tick);d.m_6494_(stack,type->(x,y,z,r,g,b,a,u,v,o,l,nx,ny,nz)->{},137,p,tick,p.run?1:.6f,.5f,tick,0,0);d.masked=false;}

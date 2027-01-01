@@ -40,7 +40,7 @@ public class GaitCheck extends HairCheck {
   for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null||c.slot!=3&&c.slot!=4)continue;
    for(int i=0;i<c.mesh.weight.length;i++){if(c.mesh.v[i*8+1]*16<10.2f)continue;float x=c.data[i*6]*16,y=c.data[i*6+1]*16,z=c.data[i*6+2]*16;
     if(y<hy-.6f&&y>hy-7.5f&&Math.abs(x)<3.7f&&z>-6&&z<3)face++;
-    int h=(int)((y+1)*10);if(h<0||h>=ROWS)continue;all++;if(p.ride){int X=spot(x),Z=spot(z);if(X<0||Z<0||X>=SPAN||Z>=SPAN||roof[X*SPAN+Z]>y-1)continue;}z-=mid[h];double d=map[h*TURN+cell(x,z)]-Math.hypot(x,z);if(d>1)under++;}}
+    int h=(int)((y+1)*10);if(h<0||h>=ROWS)continue;all++;if(p.ride){int X=spot(x),Z=spot(z);if(X<0||Z<0||X>=SPAN||Z>=SPAN||roof[X*SPAN+Z]>y-1)continue;}z-=mid[h];double d=map[h*TURN+cell(x,z)]-Math.sqrt((double)x*x+(double)z*z);if(d>1)under++;}}
   return new double[]{all==0?0:under/(double)all,face};
  }
  double stride;

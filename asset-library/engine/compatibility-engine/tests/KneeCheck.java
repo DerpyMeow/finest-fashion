@@ -11,6 +11,13 @@ import java.util.*;
 public class KneeCheck extends GaitCheck {
  static final int W=240,H=300;static final float CELL=.12f;
  final float[] skirt=new float[W*H],leg=new float[W*H],body=new float[W*H];
+ /** The part of the picture that is drawn. */
+ int left=0,right=W-1,top=0,foot=H-1;
+ void frame(int l,int r,int t,int f){left=l;right=r;top=t;foot=f;}
+ /** Narrows the frame to what a picture shows. Nothing outside can be covered by anything else. */
+ void round(float[] a){int l=W,r=-1,t=H,f=-1;for(int y=0;y<H;y++)for(int x=0;x<W;x++)if(a[y*W+x]<99){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);f=y;}frame(l,r,t,f);}
+ /** Math.ceil for the small numbers of a picture. */
+ static int up(float a){int i=(int)a;return a>i?i+1:i;}
  /** Draws one panel into a picture of depths. view: 0 from the front, 1 from her left, 2 from her right. */
  void paint(float[] to,Loom.Bolt c,int view){paint(to,c,view,0);}
  /** side: 0 everything, 1 the outer cloth, 2 lining that turns its wrong side to the viewer. */
@@ -20,11 +27,17 @@ public class KneeCheck extends GaitCheck {
    if(side!=0&&in.get(q[f])!=(side==2)||side==2&&c.data[q[f]*6+5]>-.15f)continue;
    for(int k=0;k<4;k++){int o=q[f+k]*6;float x=c.data[o]*16,z=c.data[o+2]*16;X[k]=(view==0||view==3?x:z)/CELL+W/2f;Y[k]=(c.data[o+1]*16-3)/CELL*.75f;Z[k]=view==0?z:view==1?-x:view==2?x:-z;}
    for(int t=0;t<2;t++){
-    int a=0,b=t+1,e=t+2;float d=(X[b]-X[a])*(Y[e]-Y[a])-(X[e]-X[a])*(Y[b]-Y[a]);if(Math.abs(d)<1e-6f)continue;
-    int x0=Math.max(0,(int)Math.ceil(Math.min(X[a],Math.min(X[b],X[e])))),x1=Math.min(W-1,(int)Math.max(X[a],Math.max(X[b],X[e]))),y0=Math.max(0,(int)Math.ceil(Math.min(Y[a],Math.min(Y[b],Y[e])))),y1=Math.min(H-1,(int)Math.max(Y[a],Math.max(Y[b],Y[e])));
+    // Most triangles are so small that they lie between the points of the picture. Those are left at once.
+    float xa=X[0],xb=X[t+1],xe=X[t+2],ya=Y[0],yb=Y[t+1],ye=Y[t+2];
+    int x0=Math.max(left,up(Math.min(xa,Math.min(xb,xe)))),x1=Math.min(right,(int)Math.max(xa,Math.max(xb,xe)));if(x0>x1)continue;
+    int y0=Math.max(top,up(Math.min(ya,Math.min(yb,ye)))),y1=Math.min(foot,(int)Math.max(ya,Math.max(yb,ye)));if(y0>y1)continue;
+    float xba=xb-xa,xea=xe-xa,yba=yb-ya,yea=ye-ya,d=xba*yea-xea*yba;if(Math.abs(d)<1e-6f)continue;
+    float za=Z[0],zb=Z[t+1]-za,ze=Z[t+2]-za;
     for(int y=y0;y<=y1;y++)for(int x=x0;x<=x1;x++){
-     float u=((x-X[a])*(Y[e]-Y[a])-(X[e]-X[a])*(y-Y[a]))/d,v=((X[b]-X[a])*(y-Y[a])-(x-X[a])*(Y[b]-Y[a]))/d;if(u<0||v<0||u+v>1)continue;
-     float z=Z[a]+u*(Z[b]-Z[a])+v*(Z[e]-Z[a]);if(z<to[y*W+x])to[y*W+x]=z;
+     // Whoever lies outside is told by the signs alone.
+     float p=(x-xa)*yea-xea*(y-ya);if(d>0?p<0:p>0)continue;float e1=xba*(y-ya)-(x-xa)*yba;if(d>0?e1<0:e1>0)continue;
+     float u=p/d,v=e1/d;if(u+v>1)continue;
+     float z=za+u*zb+v*ze;if(z<to[y*W+x])to[y*W+x]=z;
     }
    }
   }

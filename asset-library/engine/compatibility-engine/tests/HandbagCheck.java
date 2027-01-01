@@ -20,12 +20,13 @@ public class HandbagCheck extends KneeCheck {
   Loom l=Avatar.at.loom;double best=0,far=0;int points=0;double[] m=new double[3];
   for(int view=0;view<4;view++){
    Arrays.fill(leg,99);Arrays.fill(body,99);
+   // First the piece itself, then of everything else only what lies round it.
+   for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh!=null&&c.slot==slot())paint(leg,c,view);}
+   round(leg);
    for(int b=0;b<l.used;b++){var c=l.bolts.get(b);if(c.mesh==null)continue;
-    if(view==3){for(int i=2;i<c.mesh.weight.length*6;i+=6)c.data[i]=-c.data[i];}
-    paint(c.slot==slot()?leg:body,c,view==3?0:view);
-    if(view==3){for(int i=2;i<c.mesh.weight.length*6;i+=6)c.data[i]=-c.data[i];}
+    if(c.slot!=slot())paint(body,c,view);
     if(view==0&&c.slot==slot())for(int i=0;i<c.mesh.weight.length;i++){for(int k=0;k<3;k++)m[k]+=c.data[i*6+k]*16;points++;}}
-   int n=0;for(int i=0;i<leg.length;i++)if(leg[i]<body[i])n++;best=Math.max(best,n*CELL*CELL/.75);
+   int n=0;for(int i=0;i<leg.length;i++)if(leg[i]<body[i])n++;best=Math.max(best,n*CELL*CELL/.75);frame(0,W-1,0,H-1);
   }
   if(points==0)return new double[]{0,99};for(int k=0;k<3;k++)m[k]/=points;far=Math.sqrt(m[0]*m[0]+(m[1]-11)*(m[1]-11)+m[2]*m[2]);
   return new double[]{best,far};

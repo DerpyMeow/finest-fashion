@@ -136,7 +136,8 @@ def gson():
     import forge_check
     return [p for p in forge_check.libraries() if p.name.startswith('gson-')][-1:]
 # One processor for each Java and its simplest memory manager: the same picture to the last bit for 40% less work, so many more run side by side.
-ALONE=('-XX:ActiveProcessorCount=1','-XX:+UseSerialGC','-Xmx4g')
+# Java would take a 64th of all memory at once. A check needs a quarter of a gigabyte and may have more when it asks.
+ALONE=('-XX:ActiveProcessorCount=1','-XX:+UseSerialGC','-Xms256m','-Xmx4g')
 def launch(jar,cl,folder,cls,*options,output=None):
     folder.mkdir(exist_ok=True)
     # The checks describe the classic path. AtelierCheck compares the other one with it.
@@ -147,8 +148,8 @@ def together(jobs):
     """Independent jobs, each in its own folder. As many as there are processors, less four, and a new one waits while memory is short. All of them run to the end, then the first failure is raised."""
     many=max(1,(os.cpu_count() or 4)-4) if shop.spare() else 4;gate=threading.Lock();tally=threading.Lock();running=[0];new=[]
     def room():
-        """A check holds a little over 1 GB, but not in its first seconds. 10 GB stay free, because a game beside it can take 5 GB at any moment."""
-        free=shop.spare();new[:]=[t for t in new if time.time()-t<20];return free is None or free-1.5*len(new)>=10
+        """A check holds about half a GB, but not in its first seconds. 10 GB stay free, because a game beside it can take 5 GB at any moment."""
+        free=shop.spare();new[:]=[t for t in new if time.time()-t<20];return free is None or free-.7*len(new)>=10
     def go(job):
         with gate:
             time.sleep(.2)
@@ -203,7 +204,10 @@ def compare(work,classes,empty):
     print('Reference streams identical except for the shoes, the fan and the hand that holds it:',len(a))
 
 # Into how many shares the long checks are cut. No share should take much longer than the longest check that cannot be cut.
-SHARES=dict(HandbagCheck=36,GaitCheck=22,UmbrellaCheck=8,ArmorCheck=8,KneeCheck=8,HairCheck=12,FigureCheck=4)
+# Some gowns take five times as long as others when they walk or wear armor, so every look has its own share there. More looks than shares are still all checked.
+SHARES=dict(HandbagCheck=36,GaitCheck=43,UmbrellaCheck=8,ArmorCheck=43,KneeCheck=8,HairCheck=12,FigureCheck=4)
+# Seconds of one share beside all the others, for a computer that has not run them yet.
+ABOUT=dict(GaitCheck=210,OwnerCheck=280,HandbagCheck=200,ArmorCheck=100,HairCheck=90,KneeCheck=70,UmbrellaCheck=70,TimberCheck=110)
 def checks(ids):
     """Name, class and options of every check of a release. The long ones are cut into shares that run side by side."""
     jobs=[('WardrobeCheck','-Dprobe=true'),('LoadCheck',),('ArmCheck',),('LookCheck','-Dgame=.'),('OwnerCheck',),('BlinkCheck',),('RestCheck',),('RotationCheck',),('UpdateCheck',),('TimberCheck',),('ServerCheck',),('SwayCheck',),('RuffCheck',),('RuffCheck','-Dneck=true')]
@@ -223,7 +227,7 @@ def run(jar,cl,work,wanted=None):
     jobs=[j for j in checks(ids) if not wanted or j[0] in wanted or j[-1].removeprefix('-Dlook=') in wanted]
     if wanted and not jobs:raise ValueError('No check is called '+' or '.join(wanted))
     # The longest first, as they were last time, so that none of them is left alone at the end.
-    found=shelf.lookup(['times'],'',None);times=found[1] if found else {};name=lambda j:' '.join(o.removeprefix('-D') for o in j);jobs.sort(key=lambda j:-times.get(name(j),999))
+    found=shelf.lookup(['times'],'',None);times=found[1] if found else {};name=lambda j:' '.join(o.removeprefix('-D') for o in j);jobs.sort(key=lambda j:-times.get(name(j),ABOUT.get(j[0],20)))
     told=threading.Lock();failed=[];t0=time.time();count=[0]
     def one(i,j):
         t=time.time();folder=work/f'{i}_{j[0]}';folder.mkdir(exist_ok=True);good=True
