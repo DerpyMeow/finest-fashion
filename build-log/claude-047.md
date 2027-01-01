@@ -34,11 +34,13 @@ To compare two versions of a check, set `Avatar.self.gait.salt` to a fixed numbe
 |---|---|---|
 | claude-046 | 1397 s (23 min 17 s) | 136 of 138 passed |
 | new measuring and memory, `GaitCheck` in 20 and `ArmorCheck` in 12 parts | 1188 s (19 min 48 s) | 138 of 140 passed |
-| as it is now, 43 parts each | not timed yet: another program filled the memory | |
+| as it is now, 43 parts each, beside games and tests of another project that filled the memory | 2216 s (36 min 56 s) | 192 of 194 passed |
+
+The last row says nothing about the speed: for long stretches only a few checks found room. It shows that all 194 parts run and find the same two faults. The checks filled 21097 seconds of places, which would be about 18 minutes with all 20 places busy. That is an estimate, not a measurement. Two `ArmorCheck` parts (222 and 311 s) ended last, because their length was not known yet. It is now.
 
 * `HairCheck.cell` against the exact function: 60 million points, no difference.
 * Old and new checks with the salt fixed: nine parts of `HairCheck`, `HandbagCheck`, `KneeCheck`, `UmbrellaCheck` and `GaitCheck` say the same to the last byte, among them every drawn point of 2 x 3368 walking frames (`-Dbits=true`).
-* The same two faults as before are found, and no other: `LookCheck` and `GaitCheck` for `tealmedallion` with 6.54 px. 138088 walking frames and 1290 sets of armor in both builds.
+* The same two faults as before are found, and no other: `LookCheck` and `GaitCheck` for `tealmedallion` with 6.54 to 6.58 px. 138088 walking frames and 1290 sets of armor in both builds.
 
 ## Output name and SHA-256
 
